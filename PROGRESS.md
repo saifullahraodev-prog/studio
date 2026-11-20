@@ -588,3 +588,15 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   (voice + SFX only, -14.9 LUFS); standing rule for future Ship Guy videos. Sample `fixes/no-music-check.mp3`.
 - DONE v2 2026-11-16: `videos/2026-11-16-dali-bridge/out/dali-bridge-final-v2.mp4` (no music, voice + SFX, fixed visuals;
   1080p30, 10:29, -15.0 LUFS, peak -4.3 dBFS, 0 black, 0 frozen; render 27 min; 225 MB). Use v2 for upload (v1 kept until owner says delete).
+
+## 2026-11-20: The Ship Guy long-form #6 "Napoleon Surrendered to THIS Ship" (HMS Bellerophon, script draft v1)
+- New machine setup (D:\Studio Project\studio): npm packages, Python 3.12, FFmpeg 9.0.2, faster-whisper 1.2.1 installed; Blender skipped.
+  NOTE: `engine/backwards/` is missing from the repo, so `src/index.ts` fails to bundle; a 30 s demo was rendered from a local
+  entry `out/demo/index.tsx` (ShipGuyVideo only) -> `out/demo-30s-shipcost.mp4` (1080p30, -14.8 LUFS, no black/frozen).
+- Topic research (YouTube view counts 2026-11-20): Napoleon is hot (Epic History Waterloo 994K / 4 weeks, History Matters 1.5M / 13 days)
+  but the Bellerophon surrender has almost no coverage (best 7.8K views). Owner picked it.
+- `videos/2026-11-20-bellerophon/script.md` (9 sections, ~1,710 words ~9:30, 12 fact notes, sources; main source Maitland's own
+  narrative 1826) + `narration.txt` (spoken words only). Voice + SFX only, no music. Hedged lines: chalkboard (secondary source only),
+  drowning count (sources differ).
+- GATE passed 2026-11-20: owner approved script v1, title A "Napoleon Surrendered to THIS Ship… Then 8,000 People Rowed Out
+  to Stare". Next: owner records voice (CapCut, narration.txt; expect 2 parts if CapCut cuts at 10:00), then I build the shot plan.
