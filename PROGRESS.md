@@ -619,3 +619,12 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   NOTE: rendered through a local entry `out/sg/index.tsx` (src/Root.tsx cannot bundle while engine/backwards is missing).
   GATE passed 2026-11-20: owner approved the storyboard. Next: SFX mix (voice + SFX, no music), 60 s test.
   (golden.mjs check not run: it does not cover Ship Guy scenes and cannot bundle while engine/backwards is missing.)
+- 2026-11-20 SOUND: new procedural 1815 sounds in `audio/sfx.py` (cannon, creak, knock, splash, oars, drumroll, shipbell, quill,
+  sea_bed); `tools/shipguy_mix.py` got events6/beds6 for the video #6 templates (sea wash under sea/deck shots, the CC0 crowd
+  recording under the Plymouth crowd, no whoosh on the quiet beats). scipy installed (fast filters). Mix: `--tracks none`
+  (voice + SFX, no music), 611 s, 348 events, -15.0 LUFS, peak -1.4 dBFS.
+  60 s test `videos/2026-11-20-bellerophon/out/test-60s.mp4` (frames 0-1799, 1:42 render, -14.9 LUFS, 0 black, 0 frozen).
+  Owner OK on the test ("Yes, full render").
+- DONE 2026-11-20: `videos/2026-11-20-bellerophon/out/bellerophon-final.mp4` (1080p30, 10:11, -15.0 LUFS, peak -4.4 dBFS,
+  0 black, 0 frozen; render ~16 min; 304 MB; voice + SFX, no music, no burned-in subtitles). `bellerophon.en.srt` (207 cues)
+  for YouTube. Not done yet: thumbnails, youtube-upload.txt.

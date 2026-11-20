@@ -79,6 +79,208 @@ def real_music(segs, dur: float, voice: np.ndarray, set_name: str) -> np.ndarray
     return out.astype(np.float32)
 
 
+# ================================================================== video #6 (Bellerophon 1815)
+TPL6 = {"port1815", "barrel", "rowout", "bello", "map1815", "nile", "trafalgar", "waterloo", "nap", "maitland", "plans", "letter", "race",
+        "boarding", "marines", "cabin", "stern", "devon", "crowd", "painter", "decision", "cage", "lawyer", "farewell", "hulk", "endcard6"}
+
+
+def quiet6(tpl: str, p: dict) -> bool:
+    """the respectful beats: the drowning, France disappearing, the farewell, the candle (no whoosh, no gags)"""
+    st = p.get("step") or p.get("view") or ""
+    return (tpl == "crowd" and st == "calm") or (tpl == "stern") or (tpl == "farewell" and st in ("arms", "thanks", "down", "ports", "hat", "candle"))
+
+
+def events6(tpl: str, p: dict, t0: float, sec: float) -> list:
+    if tpl not in TPL6:
+        return []
+    st = p.get("step") or p.get("view") or p.get("state") or p.get("mode") or p.get("act") or p.get("place") or ""
+    e = []
+
+    def add(dt, name, g=1.0, *extra):
+        e.append((t0 + dt, name, g, *extra))
+    if tpl == "port1815":
+        if st == "night": add(0.6, "shipbell", 0.5)
+        if st == "window": add(0.3, "creak", 0.6)
+        if st == "block": add(0.4, "creak", 0.6); add(sec * 0.7, "hit", 0.4)
+        if st == "frigates": add(0.3, "ding", 0.3)
+    elif tpl == "barrel":
+        if st in ("hold", "ballast", "search", "prep"): add(0.3, "creak", 0.7)
+        if st == "tubes":
+            for k in range(3):
+                add(0.1 + k * 0.67, "knock", 0.9)
+            add(sec * 0.5, "pop", 0.6)
+        if st == "cross": add(0.1, "quill", 0.8); add(0.4, "stamp", 0.8)
+        if st == "prep": add(sec * 0.55, "hit", 0.5)
+        if st == "lid": add(0.3, "creak", 0.8); add(0.9, "pop", 0.7); add(sec * 0.8, "knock", 0.5)
+        if st == "danish": add(0.3, "shipbell", 0.3)
+    elif tpl == "rowout":
+        if st in ("dawn", "flag", "envoys", "brig", "end"): add(0.2, "oars", 0.8)
+        if st == "brigsail": add(0.3, "creak", 0.5)
+    elif tpl == "bello":
+        if st == "launch": add(0.2, "creak", 0.8); add(sec * 0.7, "splash", 0.9); e.append((t0, "crowd_bed", 0.5, sec))
+        if st == "guns":
+            for k in range(8):
+                add(0.2 + k * sec * 0.08, "tick", 0.8)
+            add(sec * 0.8, "ding", 0.5)
+        if st == "crew": add(0.1, "riser", 0.35); add(sec * 0.8, "pop", 0.6)
+        if st == "paint": add(0.2, "quill", 0.7)
+        if st == "calendar":
+            for k in range(4):
+                add(0.3 + k * 0.5, "tick", 0.7)
+        if st in ("old", "dock"): add(0.3, "creak", 0.9)
+        if st == "scars": add(0.4, "pop", 0.5)
+        if st == "name": add(0.3, "ding", 0.35)
+    elif tpl == "nile":
+        if st == "anchor":
+            for k, dt in enumerate((0.3, 1.1, 1.8, 2.6)):
+                if dt < sec: add(dt, "cannon", 0.8 - k * 0.1)
+        if st == "size": add(0.1, "riser", 0.4); add(sec * 0.7, "pop", 0.6)
+        if st == "masts":
+            add(0.2, "cannon", 0.6)
+            for k in range(3):
+                add(0.6 + (6 + k * 10) / 30, "crunch", 0.6)
+        if st == "drift": e.append((t0, "fire_bed", 0.5, sec)); add(0.3, "creak", 0.6)
+        if st == "blast": add(10 / 30, "impact", 1.0)
+        if st == "egypt": add(0.4, "boom", 0.35)
+    elif tpl == "trafalgar":
+        add(0.2, "cannon", 0.5); add(1.4, "cannon", 0.35)
+    elif tpl == "waterloo":
+        if st == "crown": add(0.5, "boing", 0.35); add(1.2, "hit", 0.5)
+        else: add(0.2, "riser", 0.35); add(sec * 0.55 + 0.1, "boom", 0.6)
+    elif tpl == "nap":
+        add(0.3, "pop", 0.5)
+    elif tpl == "maitland":
+        if st in ("scope", "north"): add(0.4, "ding", 0.35)
+        if st == "no": add(0.15, "hit", 0.6)
+        if st == "point": add(0.3, "pop", 0.5)
+    elif tpl == "plans":
+        if st in ("1", "2", "3"): add(0.05, "quill", 0.7); add(0.2, "pop", 0.6)
+        if st == "3": add(0.2, "boing", 0.4)
+        if st == "savary": add(0.3, "pop", 0.5)
+    elif tpl == "letter":
+        if st == "quill": add(0.2, "quill", 0.9); add(1.6, "quill", 0.8); add(sec * 0.88, "stamp", 0.8)
+        if st == "words":
+            for k in range(3):
+                add((4 + k * 14) / 30, "pop", 0.7)
+        if st in ("greek", "law"): add(0.4, "ding", 0.35)
+    elif tpl == "race":
+        if st == "split": add(0.1, "riser", 0.45)
+        if st == "credit": add(0.3, "ding", 0.5)
+        if st == "nowind": add(0.4, "boing", 0.45)
+        if st == "barge": add(0.1, "oars", 1.0); add(1.3, "oars", 0.9)
+    elif tpl == "boarding":
+        if st == "climb": add(0.3, "creak", 0.7)
+        if st == "rule": add(0.4, "stamp", 0.8)
+        if st == "watch":
+            for k in range(4):
+                add(0.2 + k * 0.4, "tick", 0.8)
+    elif tpl == "marines":
+        if st == "line": add(0.2, "drumroll", 0.8)
+        if st == "drill":
+            for k in range(int(sec / 0.67)):
+                add(0.2 + k * 0.67, "stamp", 0.5)
+        if st == "twist": add(0.4, "crunch", 0.35); add(0.7, "boing", 0.3)
+        if st == "dream": add(0.1, "riser", 0.4); add(sec * 0.8, "ding", 0.5)
+    elif tpl == "cabin":
+        add(0.4, "ding", 0.25)
+    elif tpl == "devon":
+        if st == "brixham": add(0.5, "shipbell", 0.5)
+        if st == "fruit": add(0.4, "pop", 0.5)
+        if st == "whisper": add(sec * 0.45, "boing", 0.5); add(sec * 0.6, "oars", 0.9)
+    elif tpl == "map1815":
+        add(0.5, "ding", 0.3)
+    elif tpl == "crowd":
+        if st == "top":
+            add(0.1, "riser", 0.35)
+            for k in range(10):
+                add(0.3 + k * sec * 0.08, "tick", 0.6)
+            add(sec * 0.86, "ding", 0.5)
+        if st == "boat":
+            for k in range(8):
+                add(0.2 + k * 0.12, "pop", 0.5)
+        if st == "wide": add(0.1, "riser", 0.4); add(sec * 0.72, "ding", 0.5)
+        if st == "paper": add(0.3, "stamp", 0.7)
+        if st == "board": add(sec * 0.75, "boing", 0.35)
+        if st == "ram": add(sec * 0.6, "crunch", 0.5)
+        if st == "calm": add(sec * 0.45, "splash", 0.4)
+        if st == "sign": add(0.3, "pop", 0.5)
+    elif tpl == "painter":
+        if st == "sketch": add(0.3, "quill", 0.6)
+        else: add(0.3, "ding", 0.45)
+    elif tpl == "decision":
+        if st == "name": add(0.25, "stamp", 0.9)
+        if st == "list":
+            for k in range(3):
+                add((4 + k * 12) / 30, "pop", 0.6)
+        if st == "general": add(0.3, "quill", 0.5)
+    elif tpl == "lawyer":
+        if st == "chase": add(0.1, "oars", 0.6); add(0.3, "boing", 0.35); add(1.5, "boing", 0.3)
+        if st == "note": add(0.2, "quill", 0.7)
+        if st == "anchor":
+            for k in range(14):
+                add(0.2 + k * 0.12, "tick", 0.9)
+        if st == "sail": add(0.3, "creak", 0.6)
+        if st == "court": add(0.4, "stamp", 0.5)
+    elif tpl == "farewell":
+        if st == "wait":
+            for k in range(6):
+                add(0.2 + k * 0.3, "tick", 0.7)
+        if st == "tap":
+            for k in range(4):
+                add(0.2 + k * 0.33, "tick", 0.6)
+        if st == "tea": add(0.4, "ding", 0.25)
+        if st == "arms": add(0.2, "drumroll", 0.6)
+        if st in ("ships", "north"): add(0.4, "shipbell", 0.35)
+        if st == "voyage": add(0.3, "ding", 0.3)
+    elif tpl == "hulk":
+        if st in ("paint", "captivity"): add(0.3, "quill", 0.4)
+        if st == "waterloo": add(0.5, "boing", 0.4)
+        if st == "breakup": add(0.4, "crunch", 0.6); add(1.6, "crunch", 0.5)
+        if st == "prison": add(0.3, "creak", 0.7)
+        if st == "head": add(0.4, "ding", 0.35)
+    elif tpl == "endcard6":
+        add(0.3, "ding", 0.5)
+    return e
+
+
+SEA6 = {"port1815": 0.9, "rowout": 1.0, "bello": 0.9, "nile": 0.7, "trafalgar": 0.5, "race": 1.0, "boarding": 0.5, "marines": 0.4, "stern": 1.0,
+        "devon": 0.9, "crowd": 0.8, "painter": 0.8, "lawyer": 0.7, "farewell": 0.8, "hulk": 0.5, "endcard6": 0.8, "maitland": 0.4, "barrel": 0.25, "cabin": 0.3}
+CROWD6 = {"hats": 0.6, "sign": 0.6, "guards": 0.5, "wide": 0.7, "bow": 0.6, "stern": 0.6, "cheer": 0.9, "board": 0.6, "crush": 0.7, "ram": 0.7, "top": 0.5, "boat": 0.5, "dusk": 0.25}
+NO_SEA6 = {"map1815", "letter", "plans", "decision", "waterloo", "nap"}
+
+
+def beds6(tl: dict, fps: int, dur: float, n: int) -> np.ndarray:
+    """sea wash under the sea / on-deck shots, the crowd under the Plymouth shots (level curves smoothed over 1 s)"""
+    sea_l = np.zeros(n, dtype=np.float32)
+    crowd_l = np.zeros(n, dtype=np.float32)
+    for b in tl["beats"]:
+        a, z = int(b["from"] / fps * SR), int((b["from"] + b["dur"]) / fps * SR)
+        tpl, p = b["tpl"], b["p"]
+        st = p.get("step") or p.get("view") or p.get("state") or ""
+        lv = SEA6.get(tpl, 0.0)
+        if tpl in NO_SEA6 or (tpl == "crowd" and st == "paper") or (tpl == "farewell" and st in ("voyage", "candle")) \
+                or (tpl == "port1815" and st == "window") or (tpl == "hulk" and st in ("piece", "head", "breakup")):
+            lv = 0.0
+        sea_l[a:z] = lv
+        if tpl == "crowd":
+            crowd_l[a:z] = CROWD6.get(st, 0.0)
+    k = SR
+
+    def smooth(x):
+        c = np.cumsum(np.concatenate([np.zeros(1), x.astype(np.float64)]))
+        i = np.arange(len(x))
+        lo = np.clip(i - k // 2, 0, len(x))
+        hi = np.clip(i + k // 2, 0, len(x))
+        return ((c[hi] - c[lo]) / np.maximum(1, hi - lo)).astype(np.float32)
+    sea = sfx.sea_bed(dur)[:n]
+    out = np.pad(sea, (0, max(0, n - len(sea)))) * smooth(sea_l) * 0.55
+    if crowd_l.max() > 0:
+        crowd = sfx.library_sound("crowd_bed", dur)[:n]
+        crowd = np.pad(crowd, (0, max(0, n - len(crowd))))
+        out = out + crowd * smooth(crowd_l) * 0.5
+    return out.astype(np.float32)
+
+
 def main(slug: str, tracks: str = ""):
     pub = ROOT / "public" / "shipguy" / slug
     tl = json.loads((pub / "timeline.json").read_text(encoding="utf-8"))
@@ -113,9 +315,9 @@ def main(slug: str, tracks: str = ""):
     ev = []
     for i, b in enumerate(tl["beats"]):
         t0 = b["from"] / fps
-        if i > 0:
-            ev.append((t0, "whoosh", 0.45))
         tpl, p = b["tpl"], b["p"]
+        if i > 0 and not quiet6(tpl, p):
+            ev.append((t0, "whoosh", 0.45))
         if tpl == "attack":
             ev.append((t0 + 1.2, "impact", 0.9))
         if tpl == "sea" and p.get("state") == "fire":
@@ -215,8 +417,12 @@ def main(slug: str, tracks: str = ""):
             ev.append((t0 + 0.15, "pop", 0.45))
         if tpl == "endhire":
             ev.append((t0 + 0.2, "ding", 0.5))
+        # --- Bellerophon templates (video #6, 1815): voice + SFX only, quiet beats get no comic sounds
+        ev += events6(tpl, p, t0, sec)
     fx = sfx.render_events(ev, dur)[:n]
     fx = np.pad(fx, (0, max(0, n - len(fx))))
+    if any(b["tpl"] in TPL6 for b in tl["beats"]):
+        fx = fx + beds6(tl, fps, dur, n)
 
     if tracks == "none":
         # owner 2026-11-16: "remove the music, just the video and sfx" -> voice + sound effects only

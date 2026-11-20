@@ -515,3 +515,106 @@ def library_sound(name, dur=None):
         y[-f:] *= np.linspace(1, 0, f, dtype=np.float32)
     peak = float(np.max(np.abs(y))) or 1.0
     return (y / peak * 0.9 * e.get("gain", 1.0)).astype(np.float32)
+
+
+# ── age of sail (video #6, Bellerophon 1815) ────────────────────────────────
+def cannon(sec=1.8):
+    """ship's cannon: sharp crack + deep boom + a short smoky tail"""
+    n = int(sec * SR)
+    crack = _bp(_noise(int(0.05 * SR)), 900, 7000) * np.linspace(1, 0, int(0.05 * SR)) ** 2 * 1.6
+    low = _sine_sweep(85, 30, sec, 0.45) * np.exp(-_t(sec) * 2.6) * 1.2
+    rumble = _lp(_noise(n), 260) * np.exp(-_t(sec) * 2.0) * 3
+    x = low + rumble
+    x[: len(crack)] += crack
+    return norm(_reverb(x, 1.2, 0.3)[:n], 0.95)
+
+
+def creak(sec=1.3):
+    """wooden hull / mast creak: stick-slip pulse train whose rate glides, through a woody band-pass"""
+    n = int(sec * SR)
+    t = _t(sec)
+    rate = 70 + 60 * np.sin(np.pi * t / sec) + 15 * np.sin(2 * np.pi * 2.3 * t)
+    phase = np.cumsum(rate) / SR
+    pulses = (np.diff(np.floor(phase), prepend=0) > 0).astype(float) * (0.6 + 0.4 * _rng.uniform(0, 1, n))
+    x = _bp(pulses + _noise(n) * 0.02, 250, 1600)
+    return norm(x * np.sin(np.pi * t / sec) ** 1.5, 0.7)
+
+
+def knock(sec=0.55):
+    """two knocks on a wooden barrel"""
+    out = np.zeros(int(sec * SR))
+    for p in (0.0, 0.2):
+        L = int(0.12 * SR)
+        k = np.sin(2 * np.pi * 210 * _t(0.12)) * np.exp(-_t(0.12) * 45) + _lp(_noise(L), 2500) * np.exp(-_t(0.12) * 120) * 0.8
+        a = int(p * SR)
+        out[a : a + L] += k[: len(out) - a]
+    return norm(out, 0.9)
+
+
+def splash(sec=1.0):
+    n = int(sec * SR)
+    t = _t(sec)
+    x = _bp(_noise(n), 400, 5000) * np.exp(-t * 5) * (1 - np.exp(-t * 80))
+    x += _lp(_noise(n), 300) * np.exp(-t * 7) * 1.5
+    return norm(x, 0.8)
+
+
+def oars(sec=2.4):
+    """rowing: two soft dips + drips"""
+    out = np.zeros(int(sec * SR))
+    for p in (0.05, 1.15):
+        s = splash(0.7) * 0.6
+        a = int(p * SR)
+        out[a : a + len(s)] += s[: len(out) - a]
+    return norm(out, 0.6)
+
+
+def drumroll(sec=1.7):
+    """military snare roll: crescendo, then one accent"""
+    n = int(sec * SR)
+    out = np.zeros(n)
+    hits = np.arange(0, sec - 0.25, 1 / 26)
+    for i, p in enumerate(hits):
+        L = int(0.05 * SR)
+        h = _bp(_noise(L), 1500, 8000) * np.exp(-_t(0.05) * 70) * (0.25 + 0.6 * p / sec)
+        a = int(p * SR)
+        out[a : a + L] += h
+    a = int((sec - 0.25) * SR)
+    acc = _bp(_noise(int(0.2 * SR)), 300, 8000) * np.exp(-_t(0.2) * 20) * 1.4
+    out[a : a + len(acc)] += acc[: n - a]
+    return norm(out, 0.85)
+
+
+def shipbell(sec=1.8):
+    """ship's bell, two strikes (inharmonic partials)"""
+    out = np.zeros(int(sec * SR))
+    for p in (0.0, 0.32):
+        L = int((sec - p) * SR)
+        tt = np.arange(L) / SR
+        x = sum(a * np.sin(2 * np.pi * 880 * r * tt) * np.exp(-tt * d) for r, a, d in ((1, 1, 2.5), (2.41, 0.5, 4), (3.93, 0.3, 6), (5.4, 0.18, 8)))
+        a = int(p * SR)
+        out[a:] += x[: len(out) - a] * (1 if p == 0 else 0.8)
+    return norm(out, 0.55)
+
+
+def quill(sec=1.4):
+    """quill / chalk scratching"""
+    n = int(sec * SR)
+    t = _t(sec)
+    strokes = (np.sin(2 * np.pi * 3.1 * t) > 0.1) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 7.3 * t)))
+    x = _bp(_noise(n), 2500, 9000) * strokes
+    return norm(x * _env(n, 0.02, 0.15), 0.5)
+
+
+def sea_bed(duration, seed=3):
+    """sea wash for the whole video: low-passed noise with slow swells (multiply by a level curve in the mixer)"""
+    n = int(duration * SR)
+    r = np.random.default_rng(seed)
+    t = np.arange(n) / SR
+    x = _lp(r.uniform(-1, 1, n), 700) * 1.0 + _lp(r.uniform(-1, 1, n), 2600) * 0.25
+    swell = 0.55 + 0.45 * np.sin(2 * np.pi * 0.11 * t) * np.sin(2 * np.pi * 0.047 * t + 1.3)
+    return norm(x * swell, 0.5)
+
+
+SOUNDS.update({"cannon": cannon, "creak": creak, "knock": knock, "splash": splash, "oars": oars, "drumroll": drumroll, "shipbell": shipbell, "quill": quill})
+GAINS.update({"cannon": 0.85, "creak": 0.5, "knock": 0.7, "splash": 0.5, "oars": 0.4, "drumroll": 0.55, "shipbell": 0.45, "quill": 0.3})
