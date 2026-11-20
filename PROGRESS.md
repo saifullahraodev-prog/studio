@@ -600,3 +600,12 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   drowning count (sources differ).
 - GATE passed 2026-11-20: owner approved script v1, title A "Napoleon Surrendered to THIS Ship… Then 8,000 People Rowed Out
   to Stare". Next: owner records voice (CapCut, narration.txt; expect 2 parts if CapCut cuts at 10:00), then I build the shot plan.
+- 2026-11-20 owner sent the voice (one file, 10:38, 24 kHz mono; original kept as `voice-source.wav`) -> `voice.wav` (48 kHz),
+  `words.json` (faster-whisper small, 1,702 words; matches narration.txt apart from number spellings; one dropped word "British"
+  at ~4:50). `shipguy_tighten.py`: 79 pauses > 0.6 s cut to 0.4 s, 28.2 s removed -> 10:10 (originals voice-raw.wav / words-raw.json).
+  Voice loudness -19.3 LUFS (the mixer normalises later). Next: owner spot-check, then shot plan (beats.txt -> timeline.json).
+- 2026-11-20 owner OK'd the voice -> shot plan v1: `beats.txt` (147 beats, avg 4.2 s, max 7.2 s, every word in order) ->
+  `public/shipguy/bellerophon/timeline.json` (611 s); `plan.md` + `plan-shots.md` (Ship Guy in 27 shots as a time-traveller inside
+  the scenes; quiet beats for the drowning and the farewell; voice + SFX only). Needs a new age-of-sail kit
+  `engine/shipguy/templates6.tsx` (~25 scene types, Bellerophon 74 HD ship, Napoleon + Maitland characters).
+  GATE passed 2026-11-20: owner approved the shot plan ("Approved, build it"). Next: build templates6 + characters, storyboard.
