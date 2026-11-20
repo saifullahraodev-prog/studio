@@ -628,3 +628,6 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
 - DONE 2026-11-20: `videos/2026-11-20-bellerophon/out/bellerophon-final.mp4` (1080p30, 10:11, -15.0 LUFS, peak -4.4 dBFS,
   0 black, 0 frozen; render ~16 min; 304 MB; voice + SFX, no music, no burned-in subtitles). `bellerophon.en.srt` (207 cues)
   for YouTube. Not done yet: thumbnails, youtube-upload.txt.
+- Upload kit 2026-11-20: thumbnails A "THE EMPEROR?!" (recommended) / B "HE GAVE UP?!" / C "8,000 PEOPLE"
+  (`engine/shipguy/ThumbBello.tsx`, ShipGuyThumb v=BA/BB/BC; `thumbnails/thumb-A..C.jpg` 1280x720), `youtube-upload.txt`
+  (title + 3 alternatives, 9 chapters, key facts, 8 sources, tags, SRT + end-screen notes).

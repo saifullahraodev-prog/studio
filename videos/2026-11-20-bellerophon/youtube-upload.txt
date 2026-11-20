@@ -1,0 +1,68 @@
+TITLE (use this one)
+Napoleon Surrendered to THIS Ship… Then 8,000 People Rowed Out to Stare
+
+Other title options (for later A/B tests):
+- The Ship That Finally Caught Napoleon
+- Napoleon's Last Voyage as a Free Man
+- Napoleon Almost Escaped in a Barrel (Then Did This Instead)
+
+THUMBNAIL (in the thumbnails folder)
+- thumb-A.jpg  "THE EMPEROR?!": the Bellerophon, Napoleon waving from the deck, a sea of boats, the Ship Guy shocked with binoculars (recommended)
+- thumb-B.jpg  "HE GAVE UP?!": Napoleon in a small boat with a white flag, rowing to the giant warship at dawn (good second for YouTube's thumbnail test)
+- thumb-C.jpg  "8,000 PEOPLE": the crowd of boats around the ship, Napoleon on deck
+
+=====================================================================
+
+DESCRIPTION (paste everything between the lines)
+---------------------------------------------------------------------
+In July 1815, after Waterloo, Napoleon was trapped in a French port with one British warship blocking the way out. One escape plan was to hide him in a barrel, breathing through tubes. Instead, he rowed out and surrendered to that ship: HMS Bellerophon, the "Billy Ruffian", which had fought the French at the Nile and at Trafalgar.
+
+Two weeks later, more than a thousand boats packed with sightseers were circling the ship in Plymouth, just to catch a glimpse of him. This is the story of the deal, the race at dawn, life on board, the crowd, the lawyer who chased an admiral all day, and the last goodbye before St Helena.
+
+⏱ CHAPTERS
+0:00 The most wanted man in Europe
+0:48 The Billy Ruffian
+1:56 Trapped at Rochefort
+3:12 The deal
+4:52 Life on board
+5:38 The celebrity
+7:12 Worse than a cage
+8:27 The last goodbye
+9:24 What happened to the Billy Ruffian
+
+📊 KEY FACTS
+• HMS Bellerophon: 74 guns, launched 1786, nicknamed the "Billy Ruffian"
+• Battle of the Nile (1798): anchored beside the 120-gun L'Orient, lost all three masts, 49 crew killed
+• 15 July 1815: Napoleon came aboard just after 6 a.m. and surrendered to Captain Frederick Maitland
+• 30 July 1815, Plymouth: Maitland counted "upwards of a thousand" boats with at least eight people in each
+• 7 August 1815: moved to HMS Northumberland; landed on St Helena on 17 October 1815; died there in 1821
+• 1824: the Bellerophon was renamed Captivity to free her name for… HMS Waterloo. Broken up in 1836.
+
+🚢 Watch next: The Tiny Mistake That Brought Down a Bridge
+🚢 Also: One Ship Blocked $9.6 Billion a Day (the Ever Given)
+
+📚 SOURCES
+• Frederick Lewis Maitland, The Surrender of Napoleon (1826): https://archive.org/details/surrenderofnapol00mait
+• HMS Bellerophon (1786): https://en.wikipedia.org/wiki/HMS_Bellerophon_(1786)
+• Napoleon's letter to the Prince Regent, 13 July 1815 (Royal Collection Trust): https://rct.uk/collection/exhibitions/waterloo-at-windsor/windsor-castle/letter-of-surrender-from-napoleon-to-the-prince-regent-13-july-1815
+• Napoleon aboard the Bellerophon at Plymouth: https://www.britishempire.co.uk/article/plymouth/bellerophonnapoleon.htm
+• Napoleonic links with Plymouth: https://www.visitplymouth.co.uk/be-inspired/napoleon-bicentennial/napoleonic-links-with-plymouth
+• Royal Museums Greenwich, the Bellerophon at Plymouth: https://www.rmg.co.uk/collections/objects/rmgc-object-14700
+• Eastlake's painting "Napoleon on the Bellerophon": https://en.wikipedia.org/wiki/Napoleon_on_the_Bellerophon
+• HMS Northumberland (1798): https://en.wikipedia.org/wiki/HMS_Northumberland_(1798)
+
+Some sound effects: BigSoundBank.com (CC0)
+
+Subscribe to The Ship Guy for more stories about the biggest, strangest and most famous ships on Earth.
+
+#Napoleon #History #Ships
+---------------------------------------------------------------------
+
+TAGS (YouTube Studio → Show more → Tags; paste as one line)
+napoleon, hms bellerophon, napoleon surrender, napoleon 1815, after waterloo, napoleon st helena, napoleon exile, billy ruffian, captain maitland, battle of the nile, plymouth history, napoleonic wars, royal navy history, age of sail, the ship guy
+
+CATEGORY: Education
+SUBTITLES: upload bellerophon.en.srt under Subtitles (English, "With timing") so YouTube's captions, search and auto-translate work.
+(This video has no subtitles burned into the picture.)
+END SCREEN: the last ~4 seconds show the end card. In YouTube Studio → End screen, add a video element (the Dali video)
+and a Subscribe element over the red button.
