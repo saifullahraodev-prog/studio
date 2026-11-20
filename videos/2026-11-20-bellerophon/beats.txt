@@ -96,7 +96,7 @@ devon place=brixham || [24 JULY] · BRIXHAM || On the twenty-fourth of July, the
 devon place=fruit || NO VISITORS || Nobody is allowed on board. But local boats come out to sell bread and fruit,
 devon place=whisper || || the sailors talk, and within hours the whole coast knows who's on that ship.
 map1815 mode=devon || PLYMOUTH || Two days later the ship is moved to Plymouth, a much bigger port.
-guy act=react bg=paper label=CRAZY || || And that's when it gets crazy.
+guy act=amazed bg=paper label=CRAZY || || And that's when it gets crazy.
 crowd view=sign || TRIPS TO SEE BONEY || People come from all over the country. Local boatmen start selling trips to see him.
 crowd view=guards || || Two guard ships circle the Bellerophon, trying to keep everyone back.
 crowd view=top count=2 || [30 JULY] || On Sunday, the thirtieth of July, Captain Maitland counts more than a thousand boats around his ship,

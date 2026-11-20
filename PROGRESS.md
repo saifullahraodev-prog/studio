@@ -609,3 +609,13 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   the scenes; quiet beats for the drowning and the farewell; voice + SFX only). Needs a new age-of-sail kit
   `engine/shipguy/templates6.tsx` (~25 scene types, Bellerophon 74 HD ship, Napoleon + Maitland characters).
   GATE passed 2026-11-20: owner approved the shot plan ("Approved, build it"). Next: build templates6 + characters, storyboard.
+- 2026-11-20 BUILD: new age-of-sail kit `engine/shipguy/sail.tsx` (parametric SailShip: 74 / 120 / frigate / brig / sloop, falling
+  masts, damage, open gun ports with faces, prison hulk; SternView with repaintable name; RowBoat, Mini crowd people, TopShip,
+  TopBoat, flags uk/fr/dk/white), new 1815 outfits in `guy.tsx` (napoleon, rn, admiral, marine, tar, gent; existing outfits
+  unchanged), `engine/shipguy/templates6.tsx` (26 scene types: port1815, barrel, rowout, bello, map1815 [old-style Atlantic map],
+  nile, trafalgar, waterloo, nap, maitland, plans, letter, race, boarding, marines, cabin, stern, devon, crowd, painter, decision,
+  cage, lawyer, farewell, hulk, endcard6), registered in templates.tsx; GuyT got a `prop=mitre` gag.
+  Storyboard (10 pages, one still per shot): `videos/2026-11-20-bellerophon/storyboard/`, one round of fixes applied.
+  NOTE: rendered through a local entry `out/sg/index.tsx` (src/Root.tsx cannot bundle while engine/backwards is missing).
+  GATE passed 2026-11-20: owner approved the storyboard. Next: SFX mix (voice + SFX, no music), 60 s test.
+  (golden.mjs check not run: it does not cover Ship Guy scenes and cannot bundle while engine/backwards is missing.)

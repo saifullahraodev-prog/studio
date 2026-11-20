@@ -753,6 +753,15 @@ export const GuyT: Tpl = ({ t, d, p, w }) => {
           {bg}
           {extra}
           <Actor a={a} t={t} x={gx} y={gy} s={gs} flip={flip} w={w} id="host" over={over} />
+          {p.prop === "mitre" && (
+            // video #6: a bishop's mitre held up beside him ("they might as well call me Archbishop")
+            <g transform={`translate(${gx + 330 * gs} ${gy - 560 * gs}) scale(${gs * pop(t, 6)}) rotate(${Math.sin(t * 0.15) * 5})`}>
+              <path d="M-110 120 L -120 -60 Q -100 -200 0 -260 Q 100 -200 120 -60 L 110 120 Z" fill="#f4f1e8" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+              <path d="M-14 -250 L -14 120 M14 -250 L 14 120" stroke="#e0b13a" strokeWidth={12} />
+              <path d="M-116 60 L 116 60" stroke="#e0b13a" strokeWidth={14} />
+              <path d="M-30 -110 h 60 M0 -140 v 60" stroke="#c0392b" strokeWidth={12} strokeLinecap="round" />
+            </g>
+          )}
         </g>
         {label && <T3 x={bgk === "phone" ? 1300 : label.length > 10 ? 1400 : 1450} y={460} size={label.length > 12 ? 78 : label.length > 9 ? 92 : 110} color="#ffd23f" s={pop(t, 6)}>{label}</T3>}
       </Svg>

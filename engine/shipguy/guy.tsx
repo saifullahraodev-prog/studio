@@ -19,7 +19,9 @@ export type Mouth = "smile" | "grin" | "smirk" | "flat" | "o" | "scream" | "frow
 export type Face = { eyes: Eyes; brows: Brows; mouth: Mouth; lookX?: number; lookY?: number };
 export type Hand = "mitt" | "open" | "point" | "thumb";
 export type PropName = "clipboard" | "mug" | "spade" | "phone" | "hammer" | "rod" | "magnifier" | "label" | "none";
-export type Outfit = "ship" | "pilot" | "captain" | "officer" | "coverall" | "road";
+export type Outfit = "ship" | "pilot" | "captain" | "officer" | "coverall" | "road"
+  // 1815 (video #6, Bellerophon)
+  | "napoleon" | "rn" | "admiral" | "marine" | "tar" | "gent";
 export type Emote = "sweat" | "!" | "?" | "steam" | "stars" | "idea";
 
 export const IDLE: Pose = { lean: 0, tilt: 0, hipX: 0, hipY: 0, squash: 0, armL: [14, 8], armR: [14, 8], legL: [-5, 0], legR: [5, 0] };
@@ -427,6 +429,54 @@ export const Guy: React.FC<GuyProps> = ({
               {[60, 92, 124].map((yy) => <circle key={yy} cx={0} cy={yy} r={4} fill="#c9ced3" />)}
               <rect x={22} y={54} width={22} height={18} rx={3} fill="none" stroke="#9aa6b1" strokeWidth={3} />
             </g>
+          ) : outfit === "napoleon" ? (
+            <g>
+              {/* grey greatcoat open over the green Chasseur coat + white waistcoat (Maitland, 15 July 1815) */}
+              <path d="M-56 6 Q -66 90 -76 176 Q -40 186 -14 180 L -10 40 L 10 40 L 14 180 Q 40 186 76 176 Q 66 90 56 6 Q 0 -6 -56 6 Z" fill="#8a8f86" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M34 10 Q 58 90 66 172 L 76 176 Q 66 90 56 6 Z" fill="#6f746c" />
+              <path d="M-14 8 L -12 170 L 12 170 L 14 8 Z" fill="#f4f1e8" stroke={INK} strokeWidth={4} />
+              <path d="M-14 8 L -30 70 L -12 120 Z M14 8 L 30 70 L 12 120 Z" fill="#2f5a3a" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+              {[40, 64, 88, 112].map((yy) => <circle key={yy} cx={0} cy={yy} r={3.5} fill="#c9c3b5" />)}
+              <path d="M-36 58 l 4 -10 l 4 10 l 10 0 l -8 6 l 3 10 l -9 -6 l -9 6 l 3 -10 l -8 -6 Z" fill="#e8352b" stroke={INK} strokeWidth={1.5} />
+              <path d="M-22 4 L 0 22 L 22 4" fill="#f4f1e8" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+            </g>
+          ) : outfit === "rn" || outfit === "admiral" ? (
+            <g>
+              {/* Royal Navy 1815: dark blue coat with white lapels + gold lace, white waistcoat */}
+              <path d="M-54 6 Q -62 90 -70 172 Q -36 182 -12 176 L -8 40 L 8 40 L 12 176 Q 36 182 70 172 Q 62 90 54 6 Q 0 -6 -54 6 Z" fill="#1f2c4c" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M32 10 Q 54 90 60 168 L 70 172 Q 62 90 54 6 Z" fill="#17213a" />
+              <path d="M-12 8 L -10 150 L 10 150 L 12 8 Z" fill="#f4f1e8" stroke={INK} strokeWidth={4} />
+              <path d="M-12 8 L -32 20 L -30 110 L -10 120 Z M12 8 L 32 20 L 30 110 L 10 120 Z" fill="#f4f1e8" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+              {[34, 58, 82, 106].map((yy) => <g key={yy}><circle cx={-22} cy={yy} r={3.5} fill="#e0b13a" /><circle cx={22} cy={yy} r={3.5} fill="#e0b13a" /></g>)}
+              {[-1, 1].map((sd) => <g key={sd}><path d={`M${sd * 34} 2 Q ${sd * 64} -2 ${sd * 70} 14 L ${sd * 64} 22 Q ${sd * 50} 12 ${sd * 32} 14 Z`} fill="#e0b13a" stroke={INK} strokeWidth={3} />{[0, 1, 2, 3].map((j) => <line key={j} x1={sd * (56 + j * 3)} y1={18} x2={sd * (56 + j * 3)} y2={34} stroke="#e0b13a" strokeWidth={3} />)}</g>)}
+              {outfit === "admiral" && <path d="M-68 160 h 136 M-68 150 h 136" stroke="#e0b13a" strokeWidth={4} />}
+              <path d="M-16 4 L 0 18 L 16 4" fill="#fff" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+            </g>
+          ) : outfit === "marine" ? (
+            <g>
+              {/* Royal Marine: red coat, white cross belts */}
+              <path d="M-52 6 Q -60 80 -62 152 Q 0 166 62 152 Q 60 80 52 6 Q 0 -6 -52 6 Z" fill="#c0392b" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M30 10 Q 50 80 52 150 L 62 152 Q 60 80 52 6 Z" fill="#9a2c21" />
+              <path d="M-46 10 L 46 140 M46 10 L -46 140" stroke="#f4f1e8" strokeWidth={13} />
+              <path d="M-46 10 L 46 140 M46 10 L -46 140" stroke={INK} strokeWidth={2} opacity={0.5} />
+              <circle cx={0} cy={75} r={9} fill="#e0b13a" stroke={INK} strokeWidth={2} />
+              <path d="M-14 4 L 0 16 L 14 4" fill="#1d2f4f" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+            </g>
+          ) : outfit === "tar" ? (
+            <g>
+              {/* 1815 sailor: short blue jacket, checked shirt, neckerchief */}
+              <path d="M-52 6 Q -60 80 -62 140 Q 0 152 62 140 Q 60 80 52 6 Q 0 -6 -52 6 Z" fill="#2a3a5c" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M-18 6 L -14 130 L 14 130 L 18 6 Z" fill="#e8e2d2" stroke={INK} strokeWidth={3} />
+              {[30, 56, 82, 108].map((yy) => <line key={yy} x1={-15} y1={yy} x2={15} y2={yy} stroke="#9a4a3a" strokeWidth={3} />)}
+              <path d="M-24 4 L 0 30 L 24 4 Z" fill="#c0392b" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+            </g>
+          ) : outfit === "gent" ? (
+            <g>
+              {/* Regency gentleman: dark tail coat, high white collar */}
+              <path d="M-52 6 Q -60 80 -64 160 Q 0 172 64 160 Q 60 80 52 6 Q 0 -6 -52 6 Z" fill="#2d2a36" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M-14 6 L -10 120 L 10 120 L 14 6 Z" fill="#e2c46a" stroke={INK} strokeWidth={3} />
+              <path d="M-26 2 L 0 26 L 26 2 L 14 -6 L 0 8 L -14 -6 Z" fill="#fff" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+            </g>
           ) : outfit === "coverall" ? (
             <g>
               {/* deck crew: blue coveralls with a reflective band, white hard hat */}
@@ -457,6 +507,46 @@ export const Guy: React.FC<GuyProps> = ({
               <path d="M-90 -92 L -86 -66 Q 0 -56 86 -66 L 90 -92 Q 0 -80 -90 -92 Z" fill="#1d2f4f" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
               <path d="M-80 -64 Q 0 -30 80 -64 Q 0 -54 -80 -64 Z" fill={INK} />
               <circle cx={0} cy={-102} r={14} fill="#e0b13a" stroke={INK} strokeWidth={4} />
+            </g>
+          )}
+          {outfit === "napoleon" && (
+            <g transform={`translate(${hatT.dx} ${hatT.dy}) rotate(${hatT.rot} 0 -70)`}>
+              {/* black bicorne worn sideways ("en bataille"), tricolour cockade, a forelock of hair */}
+              <path d="M-30 -96 q 10 26 34 18" fill="#3a2a1e" stroke={INK} strokeWidth={4} />
+              <path d="M-170 -70 Q -110 -88 -60 -150 Q 0 -196 60 -150 Q 110 -88 170 -70 Q 0 -100 -170 -70 Z" fill="#17171b" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M-150 -76 Q 0 -104 150 -76" stroke="#3a3a42" strokeWidth={4} fill="none" />
+              <g transform="translate(78 -112)"><circle r={16} fill="#2b4aa0" stroke={INK} strokeWidth={3} /><circle r={10} fill="#fff" /><circle r={5} fill="#d23a33" /></g>
+            </g>
+          )}
+          {(outfit === "rn" || outfit === "admiral") && (
+            <g transform={`translate(${hatT.dx} ${hatT.dy}) rotate(${hatT.rot} 0 -70)`}>
+              {/* naval officer's bicorne, gold-laced edge */}
+              <path d="M-140 -74 Q -90 -92 -50 -150 Q 0 -186 50 -150 Q 90 -92 140 -74 Q 0 -100 -140 -74 Z" fill="#17171b" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M-140 -74 Q -90 -92 -50 -150 Q 0 -186 50 -150 Q 90 -92 140 -74" stroke="#e0b13a" strokeWidth={outfit === "admiral" ? 7 : 4} fill="none" />
+              <path d="M58 -128 l 12 -24" stroke="#e0b13a" strokeWidth={5} />
+              <circle cx={64} cy={-140} r={9} fill="#17171b" stroke="#e0b13a" strokeWidth={3} />
+            </g>
+          )}
+          {outfit === "marine" && (
+            <g transform={`translate(${hatT.dx} ${hatT.dy}) rotate(${hatT.rot} 0 -70)`}>
+              <path d="M-80 -70 L -70 -190 Q 0 -206 70 -190 L 80 -70 Q 0 -60 -80 -70 Z" fill="#17171b" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <rect x={-80} y={-96} width={160} height={14} fill="#f4f1e8" stroke={INK} strokeWidth={3} />
+              <circle cx={0} cy={-150} r={14} fill="#e0b13a" stroke={INK} strokeWidth={3} />
+              <path d="M-100 -66 Q 0 -54 100 -66 L 104 -56 Q 0 -44 -104 -56 Z" fill="#17171b" stroke={INK} strokeWidth={4} />
+            </g>
+          )}
+          {outfit === "tar" && (
+            <g transform={`translate(${hatT.dx} ${hatT.dy}) rotate(${hatT.rot - 6} 0 -70)`}>
+              <path d="M-70 -86 L -62 -150 Q 0 -166 62 -150 L 70 -86 Z" fill="#26262c" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M-130 -80 Q 0 -100 130 -80 Q 0 -60 -130 -80 Z" fill="#26262c" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+              <path d="M-66 -100 Q 0 -110 66 -100" stroke="#3a3a8a" strokeWidth={8} fill="none" />
+            </g>
+          )}
+          {outfit === "gent" && (
+            <g transform={`translate(${hatT.dx} ${hatT.dy}) rotate(${hatT.rot - 4} 0 -70)`}>
+              <path d="M-66 -84 L -74 -240 Q 0 -252 74 -240 L 66 -84 Z" fill="#1d1d22" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M-120 -80 Q 0 -100 120 -80 Q 0 -66 -120 -80 Z" fill="#1d1d22" stroke={INK} strokeWidth={6} />
+              <rect x={-66} y={-110} width={132} height={14} fill="#4a3a2a" />
             </g>
           )}
           {(outfit === "ship" || outfit === "coverall" || outfit === "road") && (
