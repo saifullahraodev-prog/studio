@@ -1,0 +1,87 @@
+TITLE (use this one)
+This Ship Sank at the Dock. More Died Than on the Titanic.
+
+Other title options (for later A/B tests):
+- The Titanic Fix That Sank Another Ship
+- 844 People Died on a Ship Tied to the Dock
+- The Ship That Rolled Over in 20 Feet of Water
+
+THUMBNAIL (in the thumbnails folder)
+- thumb-A.jpg  "AT THE DOCK?!": the tall Eastland rolling over beside the Chicago dock, the Inspector in shock (recommended)
+- thumb-B.jpg  "MORE DIED HERE": split, the Titanic at sea vs the Eastland on her side at a city dock (good second for YouTube's thumbnail test)
+- thumb-C.jpg  "4 INCHES": the tall narrow ship, its balance point, the Inspector pointing
+
+SUBTITLES: eastland.en.srt (upload as English captions)
+
+=====================================================================
+
+DESCRIPTION (paste everything between the lines)
+---------------------------------------------------------------------
+On 24 July 1915, the SS Eastland rolled over in the Chicago River while still tied to the dock, in water only about 20 feet deep. 844 people died, more passengers than on the Titanic. Most were Western Electric workers and their families, on their way to the company picnic.
+
+Part of the reason was a safety rule written because of the Titanic: more lifeboats for everyone. On a ship that was already dangerously top-heavy, the extra boats and rafts stacked on top were the last straw. This is the story of the rule, the ship, the morning, the missing test, and the simple experiment that now protects every passenger ship in the world.
+
+⏱ CHAPTERS
+0:00 The morning of the picnic
+0:47 The night that changed the rules
+1:51 The ship that was always wobbly
+3:19 Adding safety… on top
+4:06 The morning
+6:24 The real cause
+7:30 The brilliant solution
+8:29 The twist
+
+📊 KEY FACTS
+• Titanic (1912): 20 lifeboats, room for about 1,178 people, more than 2,200 on board. The 1894 British rules topped out at "10,000 tons and upwards"
+• SS Eastland: built 1903, the "Greyhound of the Lakes"; serious lists in 1904, 1906 and 1912; 15–20 tons of concrete added in 1914
+• Seamen's Act, March 1915: more lifeboats and rafts, licensed for about 2,500 passengers
+• 24 July 1915: boarding from 6:30 a.m., gangway closed at 7:10, she rolled over at 7:28. 844 died
+• Heroes: nurse Helen Repa (Western Electric), the crew of the tug Kenosha, deckhand Peter Boyle of the SS Petoskey, who drowned saving others
+• At the hearings, the builder's president said a stability test of the ship was never performed. Nobody was ever found responsible
+• Today: every new passenger ship must pass an inclining experiment, and its weight is checked again at least every five years
+• The Eastland was raised and became the training ship USS Wilmette, which carried President Roosevelt on his August 1943 trip
+
+🚢 Watch next: Napoleon Surrendered to THIS Ship… Then 8,000 People Rowed Out to Stare
+
+📚 SOURCES
+• Britannica, Eastland disaster: https://www.britannica.com/event/Eastland-disaster
+• Smithsonian Magazine: https://www.smithsonianmag.com/history/eastland-disaster-killed-more-passengers-titanic-and-lusitania-why-has-it-been-forgotten-180953146/
+• Eastland Disaster Historical Society, timeline: https://eastlanddisaster.org/history/timeline
+• SS Eastland: https://en.wikipedia.org/wiki/SS_Eastland
+• George W. Hilton, Eastland: Legacy of the Titanic (Stanford University Press, 1995)
+• US Coast Guard, Trident History 1915 EASTLAND: https://www.dco.uscg.mil/Portals/9/DCO%20Documents/5p/CG-5PC/CG-CVC/MIR/Readings/Trident-History-1915-EASTLAND.pdf
+• History.com: https://www.history.com/articles/chicagos-deadliest-day-100-years-ago
+• PBS, The Eastland Tragedy: https://www.pbs.org/video/the-eastland-tragedy-july-24-1915-8qy21g/
+• Helen Repa (Hektoen International): https://hekint.org/2024/03/25/nurse-helen-repa-takes-charge-in-a-disaster/
+• Legal proceedings: https://www.flowerintheriver.com/launch-to-tragedy/eastland-disaster-legal-proceedings
+• Lifeboats of the Titanic: https://en.wikipedia.org/wiki/Lifeboats_of_the_Titanic
+• Seamen's Act: https://en.wikipedia.org/wiki/Seamen%27s_Act
+• USS Wilmette (navsource): https://navsource.org/archives/09/46/46029.htm
+• Roosevelt's 1943 fishing trip (Toronto Public Library): https://digitalarchive.tpl.ca/objects/308118/commemorating-the-1943-fishing-trip-of-the-late-president-ro
+• IMO MSC.1/Circ.1158 (lightweight surveys): https://www.traficom.fi/sites/default/files/media/regulation/22621-MSC_1-Circ_1158_-_tulkinta_SOLAS_II-1.pdf
+
+Some sound effects: BigSoundBank.com (CC0)
+
+Remembering the 844 people who died on 24 July 1915.
+
+#Eastland #Titanic #History
+---------------------------------------------------------------------
+
+TAGS
+Eastland disaster, SS Eastland, Chicago River, 1915, Titanic, lifeboats, ship stability, inclining experiment, Western Electric, Hawthorne Works, maritime history, safety rules, USS Wilmette
+
+=====================================================================
+
+SHORTS (in the shorts folder, 1080x1920, under 60 s each)
+
+1) short-1-cold-open.mp4 (47 s)
+   Title: This ship sank at the dock 😳 #shorts
+   Description: More people died on the Eastland, tied to a Chicago dock, than on the Titanic. Full story on the channel. #Eastland #Titanic #History
+
+2) short-2-toy-boat.mp4 (29 s)
+   Title: Why tall ships roll over #shorts
+   Description: Put a weight low and a boat bobs back. Put it high and it keeps going. That's what sank the Eastland in 1915. #ships #physics #history
+
+3) short-3-president.mp4 (32 s)
+   Title: This ship later carried a president #shorts
+   Description: The Eastland rolled over in 1915… then became the USS Wilmette and carried President Roosevelt in 1943. #Eastland #history #FDR

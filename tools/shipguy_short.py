@@ -1,49 +1,35 @@
-"""The Ship Guy: cut a vertical Short's data from a long-form timeline.
+"""Cut a vertical Short (1080x1920) from a finished 16:9 video: blurred full-height background, the video in the middle,
+a two-line title on top and a "full video" line below. Audio = the video's own mix with short fades.
 
-Usage: python -I tools/shipguy_short.py videos/<dir> <slug> <first_beat> <last_beat>   (1-based, inclusive)
-Writes public/shipguy/<slug>/short.json (beats re-timed from 0 + per-word captions in script spelling)
-and public/shipguy/<slug>/short.wav (the mix for that span, short fade-out).
+Usage: python -I tools/shipguy_short.py <in.mp4> <out.mp4> <start_s> <end_s> "<TITLE LINE 1>" "<TITLE LINE 2>" ["<bottom line>"]
 """
-import json
-import re
 import subprocess
 import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
-from build_video import align  # noqa: E402
-
-TOK = r"[A-Za-z0-9'’\-]+[?.!,]?"
+FONT = "C\\:/Windows/Fonts/arialbd.ttf"
 
 
-def main(vdir, slug, a, b):
-    a, b = int(a) - 1, int(b) - 1
-    pub = ROOT / "public" / "shipguy" / slug
-    tl = json.loads((pub / "timeline.json").read_text(encoding="utf-8"))
-    fps = tl["fps"]
-    beats = tl["beats"][a:b + 1]
-    f0 = beats[0]["from"]
-    f1 = beats[-1]["from"] + beats[-1]["dur"]
-    words = json.loads((ROOT / vdir / "words.json").read_text(encoding="utf-8"))
-    t0, t1 = f0 / fps, f1 / fps
-    span = [w for w in words if t0 - 0.05 <= w["start"] < t1]
-    text = " ".join(x["say"] for x in beats)
-    al = align(text, span)
-    caps, k = [], 0
-    for w in text.split():
-        n = len(re.findall(TOK, w))
-        if n == 0:
-            continue
-        seg = al[k:k + n]; k += n
-        caps.append({"w": w, "s": round(seg[0][1] - t0, 3), "e": round(seg[-1][2] - t0, 3)})
-    out = [{**x, "from": x["from"] - f0} for x in beats]
-    dur = (f1 - f0) / fps
-    (pub / "short.json").write_text(json.dumps({"fps": fps, "frames": f1 - f0, "beats": out, "words": caps}, indent=1), encoding="utf-8")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t0:.3f}", "-t", f"{dur:.3f}", "-i", str(pub / "mix.wav"),
-                    "-af", f"afade=t=out:st={max(0, dur - 0.15):.3f}:d=0.15", str(pub / "short.wav")], check=True)
-    print(f"short: beats {a + 1}-{b + 1}, {dur:.1f}s, {len(caps)} caption words")
+def esc(s: str) -> str:
+    return s.replace("\\", "\\\\").replace(":", "\\:").replace("'", "’").replace(",", "\\,")
+
+
+def main(src, out, a, b, l1, l2, bottom="Full story on the channel"):
+    a, b = float(a), float(b)
+    dur = b - a
+    fs = min(92, int(92 * 17 / max(len(l1), len(l2))))
+    txt = (f"drawtext=fontfile='{FONT}':text='{esc(l1)}':fontsize={fs}:fontcolor=white:borderw=9:bordercolor=black:x=(w-text_w)/2:y=300,"
+           f"drawtext=fontfile='{FONT}':text='{esc(l2)}':fontsize={fs}:fontcolor=#ffd23f:borderw=9:bordercolor=black:x=(w-text_w)/2:y=410,"
+           f"drawtext=fontfile='{FONT}':text='{esc(bottom)}':fontsize=54:fontcolor=white:borderw=6:bordercolor=black:x=(w-text_w)/2:y=1430")
+    fc = (f"[0:v]split=2[bg][fg];"
+          f"[bg]scale=-2:1920,crop=1080:1920,boxblur=30:3,eq=brightness=-0.12[bgb];"
+          f"[fg]scale=1080:-2[fgs];"
+          f"[bgb][fgs]overlay=(W-w)/2:(H-h)/2,{txt},fade=in:st=0:d=0.3,fade=out:st={dur - 0.4:.2f}:d=0.4[v];"
+          f"[0:a]afade=in:st=0:d=0.3,afade=out:st={dur - 0.5:.2f}:d=0.5[aa]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{dur:.3f}", "-i", src, "-filter_complex", fc,
+                    "-map", "[v]", "-map", "[aa]", "-c:v", "libx264", "-crf", "19", "-preset", "medium", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "192k", "-r", "30", out], check=True)
+    print(f"{out}: {dur:.1f}s")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:])

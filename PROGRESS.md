@@ -679,4 +679,8 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
 - 2026-11-27 owner: "Yes, full render". `out/eastland-final.mp4` (9:18, 1080p30, 315 MB, render 14 min). QC: no black / frozen
   frames, -15.5 LUFS, contact sheet checked. GATE C: owner to review the full video. Next (brief step 7): SRT, description with
   chapters + sources, 3 thumbnails, 3 vertical Shorts (cold open, toy-boat demo, Roosevelt twist).
+- 2026-11-27 GATE C approved ("Approved, make extras"). Extras: `eastland.en.srt` (184 cues), `thumbnails/thumb-A..C.jpg`
+  (`engine/shipguy/ThumbEast.tsx`, ShipGuyThumb v=EA/EB/EC), `youtube-upload.txt` (titles, description, chapters, sources, tags,
+  Shorts text), 3 vertical Shorts in `shorts/` via new `tools/shipguy_short.py` (blurred 9:16 background + title):
+  cold open 0:00-0:47, toy boat 3:37-4:06, Roosevelt twist 8:30-9:01 (~-15.7 LUFS). Eastland video #1 complete.
 

@@ -10,6 +10,7 @@ import { EG_THUMBS } from "./ThumbEG";
 import { DALI_THUMBS } from "./ThumbDali";
 import { COST_THUMBS } from "./ThumbCost";
 import { BELLO_THUMBS } from "./ThumbBello";
+import { EAST_THUMBS } from "./ThumbEast";
 
 const Big: React.FC<{ lines: { text: string; color: string; size: number }[]; x: number; y: number; rot?: number; align?: "left" | "right" | "center" }> = ({ lines, x, y, rot = -4, align = "left" }) => (
   <div style={{ position: "absolute", left: x, top: y, transform: `rotate(${rot}deg)`, textAlign: align, lineHeight: 0.92 }}>
@@ -147,4 +148,5 @@ export const ShipGuyThumb: React.FC<{ v: string }> = ({ v }) =>
   DALI_THUMBS[v] ? React.createElement(DALI_THUMBS[v]) :
   COST_THUMBS[v] ? React.createElement(COST_THUMBS[v]) :
   BELLO_THUMBS[v] ? React.createElement(BELLO_THUMBS[v]) :
+  EAST_THUMBS[v] ? React.createElement(EAST_THUMBS[v]) :
   v === "B" ? <ThumbB /> : v === "C" ? <ThumbC /> : v === "D" ? <ThumbD /> : v === "E" ? <ThumbE /> : v === "F" ? <ThumbF /> : <ThumbA />;
