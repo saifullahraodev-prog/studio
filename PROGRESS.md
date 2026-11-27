@@ -665,3 +665,8 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   matches the script apart from number spellings; the timing tool missed 3 words after "Peter Boyle" at ~6:24 but the
   audio has them). `shipguy_tighten.py`: 67 pauses cut to 0.4 s, 27.0 s removed -> 9:16. Voice -21.3 LUFS (mixer normalises).
   Next: owner approves GATE B, then the full shot plan (beats.txt -> timeline.json) timed to this voice.
+- 2026-11-27 GATE B approved by owner ("Approved, start plan"). Full shot plan v1: `videos/2026-11-27-eastland/plan.md` +
+  `plan-shots.md` (148 shots, 9:18, avg 3.8 s, max 6.4 s), written in `plan-src.txt` (4 fields incl. "what we see") ->
+  new `tools/shipguy_plan.py` writes `beats.txt`, runs `shipguy_timeline.py` (slug `eastland`) and writes `plan-shots.md`.
+  Next: owner approves the plan, then build the new sets/variants in templates7.tsx.
+
