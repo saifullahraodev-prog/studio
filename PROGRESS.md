@@ -651,3 +651,9 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   TitanicSide, ChicagoRiver 1915 backdrop); `engine/shipguy/templates7.tsx` (template `east` with 36 key shots).
   GATE B storyboard: `videos/2026-11-27-eastland/storyboard/shot-01..36.png` (1280x720) + `page-1..3.png` overview,
   shot list `storyboard-shots.txt`. GATE B: owner to approve the look and the shot list.
+- 2026-11-27 owner review of GATE B: redrew shots 3, 5, 8, 9, 19, 20, 25, 26, 27, 35. Cold-open cutaway is now a real stern
+  cross-section of the tall, narrow ship tied to the dock (hull, hold, 3 decks, funnel, lifeboats on davits, lamps hanging
+  straight while the rooms tilt); new `EastlandCapsized` (white starboard side up with portholes + name, red bottom paint toward
+  the dock, rudder, funnels/masts lying in the river, floating boats); new `SteamTug` (Kenosha) + `Ambulance1915`;
+  `Water` band over the Titanic shots; toy-boat demo in a glass tank with ghost positions + arrows showing the motion;
+  Roosevelt shot rebuilt (aboard the Wilmette at sunset, silhouette from behind in a wheelchair, fishing). Waiting for GATE B.

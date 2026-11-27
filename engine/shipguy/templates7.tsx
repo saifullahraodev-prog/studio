@@ -11,7 +11,7 @@ import type { Tpl } from "./templates";
 import { Actor, T3, clamp01, pop } from "./templates3";
 import { CruiseHD, TugHD } from "./ships_hd";
 import { Mini, RowBoat, rndS } from "./sail";
-import { ChicagoRiver, E_WHITE, EastlandCapsized, EastlandEnd, EastlandSide, TitanicSide } from "./eastland";
+import { Ambulance1915, ChicagoRiver, E_BUFF, E_FUNNEL, E_WHITE, EastlandCapsized, EastlandEnd, EastlandSide, SteamTug, TitanicSide } from "./eastland";
 
 const YEL = "#ffd23f", RED = "#e8352b", GREEN = "#2f9d55", PAPER = "#f3f1ea";
 const O = (w = 4) => ({ stroke: INK, strokeWidth: w, strokeLinejoin: "round" as const, strokeLinecap: "round" as const });
@@ -25,6 +25,16 @@ const Insp: React.FC<{ x: number; y: number; s?: number; t: number; a?: string; 
   <Per o="inspector" id="insp" a={a} {...r} />;
 const Paper: React.FC = () => <g><rect width={W} height={H} fill={PAPER} />{Array.from({ length: 14 }).map((_, i) => <circle key={i} cx={rndS(i) * W} cy={rndS(i + 30) * H} r={30 + rndS(i + 5) * 70} fill="#e9e5d8" opacity={0.6} />)}</g>;
 const Big: React.FC<{ x: number; y: number; size: number; children: React.ReactNode; color?: string; s?: number; rot?: number }> = (p) => <T3 color={YEL} {...p} />;
+
+/** a band of open water from y down (drawn OVER ships so the hull below the waterline shows through), with a foam line + drifting waves */
+const Water: React.FC<{ y: number; t: number; c1?: string; c2?: string }> = ({ y, t, c1 = "#3d8fc4", c2 = "#1f5a86" }) => (
+  <g>
+    <defs><linearGradient id={`wat${y}${c1.slice(1)}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c1} /><stop offset="1" stopColor={c2} /></linearGradient></defs>
+    <rect x={0} y={y} width={W} height={H - y} fill={`url(#wat${y}${c1.slice(1)})`} opacity={0.86} />
+    <path d={`M0 ${y} ${Array.from({ length: 40 }).map((_, i) => `q 24 ${i % 2 ? 7 : -7} 48 0`).join(" ")}`} fill="none" stroke="#fff" strokeWidth={4} opacity={0.75} />
+    {Array.from({ length: 16 }).map((_, i) => <path key={i} d={`M${((i * 263 + t * (1 + (i % 3) * 0.4)) % 2100) - 80} ${y + 40 + (i % 4) * ((H - y - 60) / 4)} q 20 -9 40 0 q 20 -9 40 0`} stroke="#fff" strokeOpacity={0.35} strokeWidth={4} fill="none" strokeLinecap="round" />)}
+  </g>
+);
 
 // ------------------------------------------------------------------ sets
 /** The Inspector's office: panelled wall, rainy window, desk, ship model */
@@ -98,40 +108,80 @@ export const EastT: Tpl = ({ t, d, p, w }) => {
       );
     }
     case "cutaway": {
-      // dollhouse cut-away from astern: three decks of people, a piano sliding along the floor, plates sliding
-      const list = 10 + ease(k) * 16;
+      // cross-section from astern, dollhouse style: the tall, narrow Eastland tied to the dock (left), leaning away toward the river.
+      // lamps keep hanging straight down while the rooms tilt; people + piano + plates slide to the low side.
+      const list = 8 + ease(k) * 18;
       const slideK = ease(clamp01((t - 6) / Math.max(10, d * 0.7)));
-      const Sil: React.FC<{ x: number; y: number; s?: number; lean: number; hat?: number }> = ({ x, y, s: ss = 1, lean, hat = 0 }) => (
-        <g transform={`translate(${x} ${y}) scale(${ss}) rotate(${-lean * 0.8})`} fill="#2a2f3a">
+      const WY = 850, CX = 1080, SC = 0.78;
+      const halfs = [300, 292, 280];
+      const Sil: React.FC<{ x: number; y: number; s?: number; hat?: number }> = ({ x, y, s: ss = 1, hat = 0 }) => (
+        <g transform={`translate(${x} ${y}) rotate(${-list * 0.75}) scale(${ss})`} fill="#2a2f3a">
           <path d="M-22 0 L -16 -70 Q 0 -86 16 -70 L 22 0 Z" /><circle cx={0} cy={-96} r={20} />
-          {hat % 3 === 0 && <rect x={-26} y={-118} width={52} height={8} rx={3} />}{hat % 3 === 1 && <path d="M-36 -108 Q 0 -126 36 -108 Z" />}
-          <path d="M14 -62 L 44 -96" stroke="#2a2f3a" strokeWidth={9} strokeLinecap="round" />
+          {hat % 3 === 0 && <g><rect x={-14} y={-130} width={28} height={16} /><rect x={-24} y={-116} width={48} height={6} rx={3} /></g>}{hat % 3 === 1 && <path d="M-36 -106 Q 0 -128 36 -106 Q 0 -114 -36 -106 Z" />}
+          <path d={hat % 2 ? "M-14 -62 L -44 -96" : "M14 -62 L 44 -30"} stroke="#2a2f3a" strokeWidth={9} strokeLinecap="round" />
         </g>
       );
+      const rad = (list * Math.PI) / 180;
+      const toW = (x: number, y: number) => [CX + (x * Math.cos(rad) - y * Math.sin(rad)) * SC, WY + (x * Math.sin(rad) + y * Math.cos(rad)) * SC];
+      const [mx, my] = toW(-310, -60);
       return (
-        <Sc bg="#14202e">
-          <rect width={W} height={H} fill="#1d2b3a" />
-          <g transform="translate(820 1000)">
-            <g transform={`rotate(${list})`}>
-              {/* hull + 3 open decks */}
-              <path d="M-700 -40 L 700 -40 Q 690 60 600 90 L -600 90 Q -690 60 -700 -40 Z" fill="#f6f4ee" stroke={INK} strokeWidth={8} />
-              {[0, 1, 2].map((r) => {
-                const fy = -40 - r * 260;
-                return <g key={r}>
-                  <rect x={-680} y={fy - 250} width={1360} height={250} fill={["#efe6d2", "#e8dfcd", "#f2ead8"][r]} stroke={INK} strokeWidth={6} />
-                  <rect x={-680} y={fy - 14} width={1360} height={14} fill="#8a6a44" />
-                  {Array.from({ length: 7 }).map((_, i) => <rect key={i} x={-640 + i * 190} y={fy - 220} width={110} height={70} rx={6} fill="#9fc4dc" stroke={INK} strokeWidth={3} />)}
-                  {Array.from({ length: 9 }).map((_, i) => <Sil key={i} x={-600 + i * 150 + (r % 2) * 50 + slideK * 40 * (i % 3)} y={fy - 14} s={1.05} lean={list} hat={i + r} />)}
-                </g>;
-              })}
-              {/* the piano on the middle deck, sliding downhill along the floor */}
-              <g transform={`translate(${-420 + slideK * 760} ${-40 - 260 - 14})`}><rect x={-120} y={-130} width={240} height={130} rx={6} fill="#1d1d22" stroke={INK} strokeWidth={5} /><rect x={-110} y={-70} width={220} height={22} fill="#f4f1e8" />{Array.from({ length: 11 }).map((_, i) => <rect key={i} x={-106 + i * 20} y={-70} width={8} height={13} fill="#1d1d22" />)}<circle cx={-90} cy={4} r={10} fill="#3a3a40" /><circle cx={90} cy={4} r={10} fill="#3a3a40" /></g>
-              {/* plates sliding on the top deck tables */}
-              <rect x={-300} y={-40 - 520 - 70} width={600} height={16} fill="#8a6a44" />
-              {Array.from({ length: 6 }).map((_, i) => <ellipse key={i} cx={-240 + i * 80 + clamp01(slideK * 1.5 - i * 0.1) * 420} cy={-40 - 520 - 78} rx={30} ry={8} fill="#fff" stroke={INK} strokeWidth={3} />)}
-            </g>
+        <Sc>
+          <defs><linearGradient id="cutsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8fb6d2" /><stop offset="1" stopColor="#f6dfb8" /></linearGradient></defs>
+          <rect width={W} height={H} fill="url(#cutsky)" />
+          {Array.from({ length: 12 }).map((_, i) => <rect key={i} x={i * 170 - 20} y={420 - rndS(i) * 200} width={150} height={500} fill="#b9b2a6" opacity={0.5} />)}
+          {/* brick warehouse + wharf on the left */}
+          <rect x={-10} y={330} width={420} height={WY - 380} fill="#9a4a3a" {...O(4)} />
+          {Array.from({ length: 5 }).map((_, r) => Array.from({ length: 4 }).map((_, c) => <rect key={`${r}${c}`} x={30 + c * 96} y={370 + r * 80} width={44} height={54} fill="#3a3a3e" opacity={0.8} />))}
+          <rect x={-10} y={WY - 60} width={560} height={50} fill="#8a7a62" {...O(4)} />
+          {Array.from({ length: 6 }).map((_, i) => <rect key={i} x={20 + i * 90} y={WY - 10} width={22} height={240} fill="#6a5a46" {...O(2)} />)}
+          <g transform={`translate(500 ${WY - 60})`}><rect x={-16} y={-34} width={32} height={34} rx={6} fill="#3a3a40" {...O(3)} /></g>
+          <path d={`M500 ${WY - 80} Q ${(500 + mx) / 2} ${Math.max(WY - 40, my + 30)} ${mx} ${my}`} fill="none" stroke="#c9a35a" strokeWidth={7} />
+          <rect x={0} y={WY} width={W} height={H - WY} fill="#3f5a57" />
+          {/* the ship */}
+          <g transform={`translate(${CX} ${WY}) rotate(${list}) scale(${SC})`}>
+            {/* hull section: white topsides, dark bottom, the hold */}
+            <path d="M-312 -40 L 312 -40 L 304 120 Q 284 206 0 214 Q -284 206 -304 120 Z" fill={E_WHITE} {...O(7)} />
+            <path d="M-310 14 L 310 14 L 304 120 Q 284 206 0 214 Q -284 206 -304 120 Z" fill="#2a2a2e" />
+            <path d="M-311 12 L 311 12" stroke="#b8432f" strokeWidth={8} />
+            <path d="M-286 -26 L 286 -26 L 280 110 Q 262 186 0 192 Q -262 186 -280 110 Z" fill="#3a3f48" {...O(4)} />
+            <rect x={-80} y={40} width={160} height={110} rx={10} fill="#5a5f68" {...O(3)} /><circle cx={0} cy={95} r={34} fill="#7d848e" {...O(3)} />
+            {[-1, 1].map((sd) => <g key={sd}><rect x={sd < 0 ? -250 : 120} y={130} width={130} height={46} rx={8} fill="#20242a" {...O(2)} /><rect x={sd < 0 ? -250 : 120} y={150} width={130} height={26} rx={6} fill="#3f86b0" /></g>)}
+            {/* three passenger decks, open like a doll's house */}
+            {[0, 1, 2].map((r) => {
+              const fy = -40 - r * 210, cy = fy - 210, half = halfs[r];
+              return <g key={r}>
+                <rect x={-half - 16} y={cy} width={half * 2 + 32} height={210} fill={E_WHITE} {...O(6)} />
+                <rect x={-half} y={cy + 14} width={half * 2} height={196} fill={["#efe2c6", "#e6dccb", "#f1e7d2"][r]} />
+                {[-1, 1].map((sd) => <rect key={sd} x={sd < 0 ? -half + 12 : half - 62} y={cy + 50} width={50} height={80} rx={8} fill="#9fc4dc" {...O(3)} />)}
+                <rect x={-half} y={fy - 12} width={half * 2} height={12} fill="#8a6a44" />
+                {[-130, 130].map((lx) => <g key={lx} transform={`translate(${lx} ${cy + 14}) rotate(${-list})`}><line x1={0} y1={0} x2={0} y2={46} stroke={INK} strokeWidth={3} /><path d="M-22 64 L 22 64 L 12 44 L -12 44 Z" fill="#e0b13a" {...O(2)} /></g>)}
+                {Array.from({ length: 6 }).map((_, i) => {
+                  const x0 = -half + 70 + i * ((half * 2 - 140) / 5);
+                  const x = Math.min(half - 40 - (5 - i) * 34, x0 + slideK * (120 + i * 10));
+                  return <Sil key={i} x={x} y={fy - 12} s={0.72} hat={i + r} />;
+                })}
+              </g>;
+            })}
+            {/* the piano rolling across the middle deck */}
+            <g transform={`translate(${-170 + slideK * 330} ${-250 - 12})`}><rect x={-80} y={-92} width={160} height={92} rx={6} fill="#1d1d22" {...O(4)} /><rect x={-72} y={-50} width={144} height={16} fill="#f4f1e8" />{Array.from({ length: 8 }).map((_, i) => <rect key={i} x={-68 + i * 18} y={-50} width={7} height={10} fill="#1d1d22" />)}<circle cx={-60} cy={2} r={7} fill="#3a3a40" /><circle cx={60} cy={2} r={7} fill="#3a3a40" /></g>
+            {/* a table on the top deck, plates sliding off */}
+            <g transform="translate(-60 -472)"><rect x={-110} y={-56} width={220} height={12} fill="#8a6a44" {...O(3)} /><rect x={-96} y={-44} width={10} height={44} fill="#6a4a2a" /><rect x={86} y={-44} width={10} height={44} fill="#6a4a2a" />
+              {Array.from({ length: 4 }).map((_, i) => { const u = clamp01(slideK * 1.6 - i * 0.15); const px = -70 + i * 46 + u * 200; const off = px > 110; return <ellipse key={i} cx={px} cy={off ? -56 + (px - 110) * 0.9 : -62} rx={20} ry={6} fill="#fff" {...O(2)} />; })}</g>
+            {/* boat deck on top: funnel, lifeboats on davits hanging over both sides, rafts = weight up high */}
+            <rect x={-266} y={-684} width={532} height={14} fill={E_WHITE} {...O(5)} />
+            <path d="M-36 -684 L -32 -900 L 32 -900 L 36 -684 Z" fill={E_BUFF} {...O(5)} /><rect x={-32} y={-900} width={64} height={46} fill={E_FUNNEL} {...O(3)} />
+            {[-1, 1].map((sd) => <g key={sd}>
+              <path d={`M${sd * 210} -684 L ${sd * 210} -770 Q ${sd * 214} -800 ${sd * 300} -800 L ${sd * 300} -780`} fill="none" {...O(6)} />
+              <line x1={sd * 300} y1={-780} x2={sd * 300} y2={-762} {...O(3)} />
+              <g transform={`translate(${sd * 300} -742)`}><path d="M-80 -20 L 80 -20 Q 74 8 44 20 L -44 20 Q -74 8 -80 -20 Z" fill="#fbfaf4" {...O(4)} /><path d="M-76 -20 Q 0 -44 76 -20 Z" fill="#a89a7a" {...O(3)} /><path d="M-74 -8 L 74 -8" stroke="#c8452f" strokeWidth={5} /></g>
+              {[0, 1, 2].map((j) => <rect key={j} x={sd * 120 - 46} y={-700 - j * 14} width={92} height={14} rx={3} fill="#c9a35a" {...O(2)} />)}
+            </g>)}
           </g>
-          <Protractor x={1660} y={330} r={170} deg={list} />
+          {/* river in front: the hull below the waterline shows through */}
+          <rect x={0} y={WY} width={W} height={H - WY} fill="#4c6a67" opacity={0.7} />
+          <path d={`M0 ${WY} ${Array.from({ length: 40 }).map((_, i) => `q 24 ${i % 2 ? 7 : -7} 48 0`).join(" ")}`} fill="none" stroke="#cfe3e0" strokeWidth={4} opacity={0.8} />
+          {Array.from({ length: 10 }).map((_, i) => <path key={i} d={`M${((i * 211 + t * 0.8) % 2000) - 40} ${WY + 50 + (i % 4) * 50} q 18 -6 36 0 t 36 0`} stroke="#9fbcb6" strokeWidth={3} fill="none" />)}
+          <Protractor x={1700} y={420} r={150} deg={list} />
         </Sc>
       );
     }
@@ -189,23 +239,27 @@ export const EastT: Tpl = ({ t, d, p, w }) => {
       const g = 0.2 + ease(clamp01(t / (d * 0.7))) * 0.8;
       return (
         <Sc><Paper />
-          <line x1={120} y1={880} x2={1800} y2={880} {...O(6)} />
-          <g transform="translate(160 880)"><TitanicSide w={420} boats={0} /></g><T3 x={370} y={960} size={50}>10,000 TONS</T3>
-          <g transform="translate(700 880)"><TitanicSide w={1050 * g} boats={20} /></g><T3 x={1200} y={960} size={60} color={RED}>{`${Math.round(46000 * g / 1000) * 1000 >= 46000 ? "46,000" : (Math.round(46000 * g / 1000)).toLocaleString("en-US") + ",000"} TONS`}</T3>
+          <g transform="translate(160 860)"><TitanicSide w={420} boats={0} /></g>
+          <g transform="translate(700 860)"><TitanicSide w={1050 * g} boats={20} /></g>
+          <Water y={860} t={t} />
+          <T3 x={370} y={980} size={50}>10,000 TONS</T3>
+          <T3 x={1200} y={980} size={60} color={YEL}>{`${Math.round(46000 * g / 1000) * 1000 >= 46000 ? "46,000" : (Math.round(46000 * g / 1000)).toLocaleString("en-US") + ",000"} TONS`}</T3>
           <rect x={120} y={140} width={560} height={110} fill="#fff" {...O(5)} /><T3 x={400} y={215} size={44} color={INK}>1894 RULE: "OVER 10,000"</T3>
         </Sc>
       );
     }
     case "davits": {
       const fade = ramp(t, d * 0.4, d * 0.8);
+      const SC = 1.62, X0 = 150, WY = 840;
+      const real = [0, 1, 2, 3, 4, 12, 13, 14, 15, 16, 24, 25, 26, 27, 28, 36, 37, 38, 39, 40];
       return (
-        <Sc><Sky mood="grey" horizon={760} /><Sea mood="grey" horizon={760} t={t} />
-          <g transform="translate(-100 1000) scale(2)"><TitanicSide w={1000} boats={0} /></g>
+        <Sc><Sky mood="grey" horizon={640} /><Sea mood="grey" horizon={640} t={t} />
+          <g transform={`translate(${X0} ${WY})`}><TitanicSide w={1000 * SC} boats={0} /></g>
           {Array.from({ length: 48 }).map((_, i) => {
-            const keep = i % 12 < 5 && i < 48 && (i < 20 || false);
-            const real = [0, 1, 2, 3, 4, 12, 13, 14, 15, 16, 24, 25, 26, 27, 28, 36, 37, 38, 39, 40].includes(i);
-            return <ellipse key={i} cx={260 + (i % 24) * 62} cy={600 - Math.floor(i / 24) * 30} rx={26} ry={10} fill="#fbfaf4" opacity={real ? 1 : 0.55 * (1 - fade)} {...O(2)} strokeDasharray={real ? undefined : "6 5"} />;
+            const ok = real.includes(i);
+            return <ellipse key={i} cx={X0 + (192 + (i % 24) * 25) * SC} cy={WY + (-188 - Math.floor(i / 24) * 11) * SC} rx={10.5 * SC} ry={4.2 * SC} fill="#fbfaf4" opacity={ok ? 1 : 0.6 * (1 - fade)} {...O(2)} strokeDasharray={ok ? undefined : "6 5"} />;
           })}
+          <Water y={WY} t={t} c1="#5d7487" c2="#33475a" />
         </Sc>
       );
     }
@@ -288,25 +342,50 @@ export const EastT: Tpl = ({ t, d, p, w }) => {
       );
     }
     case "toylow": case "toyhigh": {
-      // hero explainer: a toy boat in a tub. weight low = rights itself; weight high = keeps going
+      // hero explainer: a toy boat in a glass tank. weight low = it rocks and comes back; weight high = it keeps going and flips.
+      // the still shows the motion as faded "ghost" positions + an arrow.
       const hi = s === "toyhigh";
-      const push = Math.max(0, Math.sin(clamp01((t - 10) / 30) * Math.PI));
-      const roll = hi ? Math.min(160, ease(clamp01((t - 18) / 40)) * 160) : push * 22 * Math.exp(-Math.max(0, t - 30) / 20) * Math.cos(Math.max(0, t - 25) * 0.25);
+      const WY = 600, CX = 960;
+      const pushK = ease(clamp01((t - 6) / 24));
+      const after = Math.max(0, t - 30);
+      const roll = hi ? (t < 30 ? pushK * 32 : 32 + ease(clamp01(after / 40)) * 148) : (t < 30 ? pushK * 32 : 32 * Math.exp(-after / 18) * Math.cos(after * 0.16));
+      const ghosts = hi ? [[0, 30], [32, 30], [95, 50]] : [[32, 30], [-11, 52]];
+      const Boat: React.FC<{ r: number; op?: number }> = ({ r, op = 1 }) => (
+        <g transform={`translate(${CX} ${WY}) rotate(${r}) translate(0 -30)`} opacity={op}>
+          <path d="M-200 -10 L 200 -10 Q 190 70 120 90 L -120 90 Q -190 70 -200 -10 Z" fill="#e8352b" {...O(6)} />
+          <path d="M-196 6 L 196 6" stroke="#f6f4ee" strokeWidth={8} />
+          <rect x={-12} y={-250} width={24} height={240} fill="#c9a35a" {...O(4)} />
+          <path d="M14 -236 L 160 -40 L 14 -40 Z" fill="#fbfaf4" {...O(4)} />
+          <path d="M-12 -250 L -60 -238 L -12 -226 Z" fill="#2f86c9" {...O(3)} />
+          <g transform={`translate(0 ${hi ? -278 : 50})`}><rect x={-56} y={-34} width={112} height={64} rx={10} fill="#3a3f48" {...O(5)} /><text x={0} y={10} textAnchor="middle" fontFamily={fontFamily} fontWeight={700} fontSize={32} fill="#fff">5 KG</text></g>
+        </g>
+      );
+      const R = 330, P = (a: number) => [CX + R * Math.sin((a * Math.PI) / 180), WY - 30 - R * Math.cos((a * Math.PI) / 180)];
+      const Arrow: React.FC<{ a0: number; a1: number; c: string }> = ({ a0, a1, c }) => {
+        const [x0, y0] = P(a0), [x1, y1] = P(a1);
+        const dir = Math.sign(a1 - a0), ar = (a1 * Math.PI) / 180;
+        const dx = Math.cos(ar) * dir, dy = Math.sin(ar) * dir;
+        return <g><path d={`M${x0} ${y0} A ${R} ${R} 0 0 ${dir > 0 ? 1 : 0} ${x1} ${y1}`} fill="none" stroke={c} strokeWidth={14} strokeLinecap="round" />
+          <path d={`M${x1 + dx * 34} ${y1 + dy * 34} L ${x1 - dy * 22} ${y1 + dx * 22} L ${x1 + dy * 22} ${y1 - dx * 22} Z`} fill={c} /></g>;
+      };
       return (
-        <Sc bg="#eaf2f6">
-          <rect width={W} height={H} fill="#eaf2f6" />
-          <ellipse cx={960} cy={760} rx={760} ry={160} fill="#bcd7e6" {...O(6)} />
-          <rect x={200} y={760} width={1520} height={320} fill="#8fc0db" />
-          <path d="M200 760 Q 960 820 1720 760" fill="none" stroke="#6fa8c8" strokeWidth={6} />
-          <g transform={`translate(960 770) rotate(${roll})`}>
-            <path d="M-200 -10 L 200 -10 Q 190 70 120 90 L -120 90 Q -190 70 -200 -10 Z" fill="#e8352b" {...O(6)} />
-            <rect x={-20} y={-220} width={40} height={210} fill="#f6f4ee" {...O(4)} /><path d="M20 -210 L 150 -60 L 20 -60 Z" fill="#fbfaf4" {...O(4)} />
-            {/* the weight */}
-            <g transform={`translate(0 ${hi ? -260 : 50})`}><rect x={-60} y={-40} width={120} height={70} rx={10} fill="#3a3f48" {...O(5)} /><text x={0} y={10} textAnchor="middle" fontFamily={fontFamily} fontWeight={700} fontSize={36} fill="#fff">5 KG</text></g>
-          </g>
-          {/* the finger */}
-          <g transform={`translate(${1260 - push * 70} 600)`} opacity={t > 6 ? 1 : 0}><path d="M0 0 L 160 -10 Q 220 -6 220 30 L 0 40 Z" fill="#f6dcc4" {...O(5)} /><ellipse cx={-6} cy={20} rx={22} ry={18} fill="#f6dcc4" {...O(4)} /></g>
-          <g transform={`translate(${hi ? 1480 : 440} ${hi ? 360 : 720})`}><path d={hi ? "M0 0 L -360 -60" : "M0 0 L 380 60"} stroke={hi ? RED : GREEN} strokeWidth={10} strokeLinecap="round" strokeDasharray="22 14" /></g>
+        <Sc bg="#eef3f5">
+          <rect width={W} height={H} fill="#eef3f5" />
+          {Array.from({ length: 8 }).map((_, i) => <rect key={i} x={i * 260} y={0} width={4} height={960} fill="#dfe7ea" />)}
+          {/* table + glass tank */}
+          <rect x={160} y={1000} width={1600} height={40} fill="#8a6a44" {...O(5)} /><rect x={220} y={1040} width={40} height={40} fill="#6a4a2a" /><rect x={1660} y={1040} width={40} height={40} fill="#6a4a2a" />
+          <rect x={300} y={WY} width={1320} height={396} fill="#b7dcee" />
+          {ghosts.filter(([, tt]) => t > tt).map(([a], i) => <Boat key={i} r={a} op={0.22} />)}
+          <Boat r={roll} />
+          <rect x={300} y={WY} width={1320} height={396} fill="#4f9fd0" opacity={0.42} />
+          <path d={`M300 ${WY} ${Array.from({ length: 22 }).map((_, i) => `q 30 ${i % 2 ? 6 : -6} 60 0`).join(" ")}`} fill="none" stroke="#fff" strokeWidth={5} opacity={0.9} />
+          <rect x={296} y={330} width={1328} height={670} fill="none" stroke="#9fc4dc" strokeWidth={10} opacity={0.7} />
+          <rect x={290} y={324} width={1340} height={676} fill="none" {...O(4)} />
+          <path d="M330 360 L 330 960" stroke="#fff" strokeWidth={10} opacity={0.5} />
+          {/* the finger gives one gentle push */}
+          {t > 4 && t < 34 && <g transform={`translate(${CX - 90 + pushK * 120} ${WY - 300})`}><path d="M0 0 L -170 -6 Q -230 -2 -230 30 L 0 36 Z" fill="#f6dcc4" {...O(5)} /><ellipse cx={6} cy={18} rx={22} ry={18} fill="#f6dcc4" {...O(4)} /></g>}
+          {t > 30 && (hi ? <Arrow a0={8} a1={120} c={RED} /> : <Arrow a0={30} a1={4} c={GREEN} />)}
+          {t > 30 && <T3 x={hi ? 1440 : 1180} y={hi ? 400 : 250} size={56} color={hi ? RED : GREEN}>{hi ? "FLIPS!" : "COMES BACK"}</T3>}
         </Sc>
       );
     }
@@ -359,10 +438,11 @@ export const EastT: Tpl = ({ t, d, p, w }) => {
     case "capsized": case "kenosha": return (
       <Sc>
         <ChicagoRiver t={t} wy={700} />
-        <g transform="translate(120 760)"><EastlandCapsized w={1500} t={t} people={s === "capsized" ? 1 : 0.6} /></g>
-        {s === "kenosha" && <g><g transform={`translate(${1320 - ease(clamp01(t / (d * 0.5))) * 140} 840) scale(-1 1)`}><TugHD w={520} /></g>
-          {[0, 1, 2].map((i) => <Mini key={i} x={1180 + i * 30} y={710 + ((t * 2 + i * 20) % 40)} s={1} hat={(["bonnet", "top", "round"] as const)[i]} coat="#3a4a66" t={t} seed={i} />)}
-</g>}
+        <g transform="translate(130 770)"><EastlandCapsized w={1480} t={t} people={s === "capsized" ? 1 : 0.6} /></g>
+        {s === "kenosha" && <g><g transform={`translate(${1340 - ease(clamp01(t / (d * 0.5))) * 120} 960)`}><SteamTug w={560} t={t} /></g>
+          <rect x={1100} y={962} width={820} height={30} fill="#3f5a57" opacity={0.6} />
+          {[0, 1, 2].map((i) => <Mini key={i} x={1470 - ease(clamp01(t / (d * 0.5))) * 120 + i * 40} y={918} s={1.2} hat={(["bonnet", "top", "round"] as const)[i]} coat={["#f2efe6", "#3a4a66", "#2a2a33"][i]} t={t} seed={i} />)}
+        </g>}
         <rect width={W} height={H} fill="#0d1a2a" opacity={0.12} />
       </Sc>
     );
@@ -370,9 +450,11 @@ export const EastT: Tpl = ({ t, d, p, w }) => {
       <Sc>
         <ChicagoRiver t={t} wy={600} bridge={false} />
         <rect x={0} y={600} width={W} height={480} fill="#8a7a62" />
-        {[0, 1].map((i) => <g key={i} transform={`translate(${260 + i * 1250} 820)`}><rect x={-160} y={-120} width={320} height={120} rx={14} fill="#2a2f3a" {...O(4)} /><rect x={-120} y={-170} width={200} height={60} fill="#2a2f3a" {...O(4)} /><circle cx={-100} cy={0} r={34} fill="#1d1d22" {...O(3)} /><circle cx={100} cy={0} r={34} fill="#1d1d22" {...O(3)} /><path d="M-30 -80 h 20 v -16 h 16 v 16 h 20 v 16 h -20 v 16 h -16 v -16 h -20 Z" fill="#d23a33" /></g>)}
+        {Array.from({ length: 8 }).map((_, i) => <line key={i} x1={0} y1={640 + i * 56} x2={W} y2={640 + i * 56} stroke="#7a6a54" strokeWidth={3} />)}
+        <Ambulance1915 x={330} y={880} s={0.72} />
+        <Ambulance1915 x={1600} y={880} s={0.72} flip />
         <Per o="nurse" a="point" x={960} y={1060} s={0.72} t={t} id="repa" w={w} face={{ eyes: "dot", brows: "angry", mouth: "flat" }} />
-        {[0, 1].map((i) => <Per key={i} o="crew15" a="talk" x={560 + i * 900} y={1040} s={0.42} t={t + i * 7} id={`str${i}`} pose={{ ...IDLE, armL: [60, 40], armR: [60, 40] }} face={{ eyes: "dot", brows: "worried", mouth: "flat" }} />)}
+        {[0, 1].map((i) => <Per key={i} o="crew15" a="talk" x={600 + i * 760} y={1040} s={0.42} t={t + i * 7} id={`str${i}`} pose={{ ...IDLE, armL: [60, 40], armR: [60, 40] }} face={{ eyes: "dot", brows: "worried", mouth: "flat" }} />)}
         <T3 x={960} y={260} size={50}>WESTERN ELECTRIC NURSE</T3>
       </Sc>
     );
@@ -443,21 +525,62 @@ export const EastT: Tpl = ({ t, d, p, w }) => {
         <g transform={`translate(${160 + k * 100} 800)`}><EastlandSide w={1450} t={t} wilmette smoke /></g>
       </Sc>
     );
-    case "fdr": return (
-      <Sc><Sky mood="dusk" horizon={700} /><Sea mood="dusk" horizon={700} t={t} />
-        <path d="M0 700 Q 300 640 700 690 L 900 700 Z" fill="#4a6a4a" />
-        <g transform="translate(-300 1180) scale(2.2)"><EastlandSide w={1000} t={t} wilmette smoke={false} name={false} /></g>
-        {/* the President seen from behind as a dark silhouette: hat, cigarette holder, wheelchair, a fishing rod */}
-        <g transform="translate(1200 720)" fill="#1d1d22">
-          <circle cx={-100} cy={70} r={46} /><circle cx={60} cy={70} r={46} fill="none" stroke="#1d1d22" strokeWidth={10} />
-          <rect x={-90} y={-80} width={150} height={120} rx={20} /><rect x={-70} y={-150} width={110} height={90} rx={30} />
-          <circle cx={-14} cy={-190} r={44} /><path d="M-70 -214 L 46 -214 L 30 -250 L -54 -250 Z" />
-          <path d="M28 -186 L 96 -210" stroke="#1d1d22" strokeWidth={6} /><circle cx={98} cy={-212} r={5} fill="#ff8a3a" />
-          <path d="M40 -100 L 330 -380" stroke="#1d1d22" strokeWidth={6} /><path d="M330 -380 Q 380 -200 360 20" stroke="#1d1d22" strokeWidth={2} fill="none" />
-        </g>
-        <T3 x={500} y={240} size={70}>AUGUST 1943</T3>
-      </Sc>
-    );
+    case "fdr": {
+      // aboard the USS Wilmette, August 1943: the President seen from behind as a silhouette at the rail, fishing at sunset.
+      const SIL = "#17171c", RIM = { stroke: "#f3a35c", strokeWidth: 3, strokeLinejoin: "round" as const };
+      const bob = Math.sin(t * 0.12) * 4;
+      return (
+        <Sc><Sky mood="dusk" horizon={640} />
+          <Sea mood="dusk" horizon={640} t={t} />
+          {[0, 1, 2, 3].map((i) => <rect key={i} x={1500 - 70 + i * 12} y={650 + i * 22} width={140 - i * 24} height={8} rx={4} fill="#ffd89a" opacity={0.75} />)}
+          {/* far shore with pine trees */}
+          <path d="M300 640 Q 420 600 560 612 Q 680 590 820 622 L 860 640 Z" fill="#2a2d44" />
+          {Array.from({ length: 9 }).map((_, i) => <path key={i} d={`M${340 + i * 54} ${626 - (i % 3) * 6} l 16 -40 l 16 40 Z`} fill="#2a2d44" />)}
+          <path d="M1640 640 Q 1760 606 1920 612 L 1920 640 Z" fill="#2a2d44" />
+          {/* grey steel bulkhead with a life ring */}
+          <rect x={-10} y={220} width={330} height={880} fill="#7d8790" {...O(5)} />
+          {Array.from({ length: 9 }).map((_, i) => <circle key={i} cx={300} cy={260 + i * 70} r={5} fill="#5a636c" />)}
+          <circle cx={150} cy={360} r={50} fill="#4a5a6a" {...O(6)} /><circle cx={150} cy={360} r={34} fill="#f3b27a" opacity={0.6} />
+          <circle cx={150} cy={600} r={86} fill="none" stroke="#f2efe6" strokeWidth={40} /><circle cx={150} cy={600} r={86} fill="none" stroke="#c8452f" strokeWidth={40} strokeDasharray="34 101" />
+          <circle cx={150} cy={600} r={106} fill="none" {...O(3)} /><circle cx={150} cy={600} r={66} fill="none" {...O(3)} />
+          <rect x={40} y={730} width={220} height={44} rx={6} fill="#2f3d5c" {...O(3)} /><text x={150} y={761} textAnchor="middle" fontFamily={fontFamily} fontWeight={700} fontSize={24} fill="#f2efe6">U.S.S. WILMETTE</text>
+          {/* deck + rail */}
+          <rect x={320} y={880} width={1600} height={200} fill="#8a7a62" {...O(4)} />
+          {Array.from({ length: 5 }).map((_, i) => <line key={i} x1={320} y1={910 + i * 36} x2={1920} y2={910 + i * 36} stroke="#76684f" strokeWidth={3} />)}
+          <rect x={320} y={730} width={1600} height={18} rx={6} fill="#5a6068" {...O(3)} />
+          {Array.from({ length: 14 }).map((_, i) => <rect key={i} x={360 + i * 120} y={748} width={12} height={132} fill="#5a6068" />)}
+          {[790, 836].map((y) => <line key={y} x1={320} y1={y} x2={1920} y2={y} stroke="#5a6068" strokeWidth={5} />)}
+          {/* fishing line from the rod tip down to the water, with a little bob */}
+          <path d={`M1450 250 Q 1500 ${470 + bob} 1520 ${690 + bob}`} fill="none" stroke="#d8d0c0" strokeWidth={2.5} />
+          <circle cx={1520} cy={694 + bob} r={9} fill="#e8352b" {...O(2)} /><ellipse cx={1520} cy={704} rx={34} ry={6} fill="none" stroke="#ffcf7a" strokeWidth={2} opacity={0.7} />
+          {/* a navy officer standing at the rail */}
+          <g transform="translate(1720 880)" fill={SIL} {...RIM}>
+            <path d="M-34 0 L -30 -170 L 30 -170 L 34 0 L 8 0 L 0 -110 L -8 0 Z" />
+            <path d="M-50 -170 L -44 -300 Q 0 -320 44 -300 L 50 -170 Z" />
+            <circle cx={0} cy={-338} r={34} />
+            <path d="M-40 -360 Q 0 -392 40 -360 L 46 -356 L -46 -356 Z" /><path d="M-46 -356 L 52 -356 L 60 -346 L -40 -346 Z" />
+          </g>
+          {/* the President: wheelchair from behind, cape over the shoulders, fedora, cigarette holder, fishing rod */}
+          <g transform="translate(1000 880)">
+            <path d="M200 -260 L 450 -630" stroke={SIL} strokeWidth={9} strokeLinecap="round" />
+            <g fill={SIL} {...RIM}>
+              {[-118, 118].map((x) => <ellipse key={x} cx={x} cy={-84} rx={18} ry={84} />)}
+              <rect x={-96} y={-250} width={192} height={200} rx={14} />
+              <path d="M-96 -250 L -116 -282 M96 -250 L 116 -282" strokeWidth={14} stroke={SIL} />
+              <path d="M-150 -170 Q -168 -330 -70 -362 L 70 -362 Q 168 -330 150 -170 Q 0 -150 -150 -170 Z" />
+              <path d="M110 -300 Q 170 -280 200 -260 L 190 -244 Q 150 -262 100 -270 Z" />
+              <rect x={-22} y={-392} width={44} height={40} />
+              <ellipse cx={0} cy={-430} rx={50} ry={54} />
+              <ellipse cx={0} cy={-470} rx={86} ry={14} />
+              <path d="M-52 -472 Q -58 -540 0 -540 Q 58 -540 52 -472 Z" /><path d="M-30 -536 Q 0 -520 30 -536" fill="none" />
+            </g>
+            <path d="M36 -428 L 118 -470" stroke={SIL} strokeWidth={7} strokeLinecap="round" /><circle cx={120} cy={-471} r={6} fill="#ff8a3a" />
+            <path d={`M124 -480 q ${10 + Math.sin(t * 0.1) * 6} -30 0 -60 q -10 -30 6 -60`} fill="none" stroke="#e7dbe6" strokeWidth={4} opacity={0.5} />
+          </g>
+          <T3 x={760} y={240} size={70}>AUGUST 1943</T3>
+        </Sc>
+      );
+    }
     default: return <Sc><Paper /><T3 x={960} y={540} size={60}>{s}</T3></Sc>;
   }
 };

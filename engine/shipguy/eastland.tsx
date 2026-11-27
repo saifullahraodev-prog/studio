@@ -143,24 +143,117 @@ export const EastlandEnd: React.FC<{ h: number; list?: number; t?: number; crowd
   );
 };
 
-// ================================================================== capsized hull (side view from the river bank)
-export const EastlandCapsized: React.FC<{ w: number; t?: number; people?: number }> = ({ w, t = 0, people = 0 }) => (
+/// ================================================================== capsized hull (seen from across the river, a little above)
+// She rolled away from the dock onto her port side: her starboard side faces the sky (a long white "island" people stood on),
+// her keel + red bottom paint face the dock, her decks, funnels and masts lie in the river toward us.
+// Local units: length 1000, bow on the LEFT, y=0 = the waterline along the near (deck) edge.
+export const EastlandCapsized: React.FC<{ w: number; t?: number; people?: number; water?: string }> = ({ w, t = 0, people = 0, water = "#4c6a67" }) => {
+  const side = "M-30 0 L 960 0 Q 1012 -6 1016 -56 Q 1012 -104 952 -112 L 52 -112 Z";
+  const ppl = Array.from({ length: Math.round(people * 46) }).map((_, i) => ({ i, x: 90 + rndS(i + 7) * 840, y: -102 + rndS(i + 51) * 84 })).sort((a, b) => a.y - b.y);
+  return (
+    <g transform={`scale(${w / 1000})`}>
+      {/* masts lying flat in the water toward us */}
+      {[150, 880].map((x, i) => <line key={x} x1={x} y1={4} x2={x + (i ? 40 : -30)} y2={150} stroke="#6a4a2a" strokeWidth={6} />)}
+      {/* the two funnels lying in the river (buff with black tops), mostly under water */}
+      {[[430, 38], [570, 26]].map(([x, r]) => <g key={x} transform={`translate(${x} 6) rotate(${r})`}>
+        <rect x={-24} y={0} width={48} height={150} rx={6} fill={E_BUFF} {...O(3)} /><rect x={-24} y={118} width={48} height={32} fill={E_FUNNEL} {...O(3)} />
+        <ellipse cx={0} cy={150} rx={24} ry={8} fill="#111" />
+      </g>)}
+      {/* the decks + cabin windows, plunging into the water */}
+      <path d="M-10 0 L 945 0 L 935 34 L 10 34 Z" fill={E_WHITE_D} {...O(3)} />
+      {Array.from({ length: 46 }).map((_, i) => <rect key={i} x={30 + i * 20} y={8} width={11} height={18} rx={2} fill="#3f5f80" />)}
+      <Rail x0={20} x1={930} y={0} h={10} />
+      {/* the starboard side (now the "roof"), with portholes + name */}
+      <path d={side} fill={E_WHITE} {...O(4)} />
+      <path d="M-14 -22 L 968 -22" stroke={E_WHITE_D} strokeWidth={4} />
+      <path d="M8 -50 L 1000 -50" stroke={E_WHITE_D} strokeWidth={3} />
+      {Array.from({ length: 40 }).map((_, i) => <ellipse key={i} cx={70 + i * 22} cy={-36} rx={5.5} ry={3.5} fill="#3f5f80" {...O(1)} />)}
+      {Array.from({ length: 30 }).map((_, i) => <ellipse key={i} cx={130 + i * 26} cy={-64} rx={4.5} ry={3} fill="#3f5f80" {...O(1)} />)}
+      <text x={110} y={-74} fontFamily="Georgia, serif" fontWeight={700} fontSize={20} fill={INK} letterSpacing={3} opacity={0.85}>EASTLAND</text>
+      {/* the bottom of the hull, toward the dock: black boot-top + red anti-fouling paint, the keel line */}
+      <path d="M44 -98 L 970 -98 Q 1008 -96 1014 -70 L 1016 -56 Q 1012 -104 952 -112 L 52 -112 Z" fill="#8a2f25" />
+      <path d="M48 -96 L 985 -96" stroke="#1d1d22" strokeWidth={5} />
+      <path d="M52 -112 L 952 -112" stroke={INK} strokeWidth={5} />
+      {/* the stern: rudder + one propeller blade out of the water */}
+      <path d="M996 -100 L 1048 -104 Q 1056 -96 1050 -84 L 1004 -80 Z" fill="#8a2f25" {...O(3)} />
+      <line x1={990} y1={-92} x2={1050} y2={-94} stroke={INK} strokeWidth={2} opacity={0.6} />
+      {/* the river laps over the decks */}
+      <rect x={-200} y={10} width={1450} height={260} fill={water} opacity={0.72} />
+      <path d={`M-40 10 ${Array.from({ length: 34 }).map((_, i) => `q 15 ${i % 2 ? 6 : -6} 30 0`).join(" ")}`} fill="none" stroke="#cfe3e0" strokeWidth={3} opacity={0.8} />
+      {/* floating lifeboats, a raft, a straw hat */}
+      {[[250, 70, -6], [690, 96, 8], [820, 60, -3]].map(([x, y, r], i) => <g key={i} transform={`translate(${x} ${y + Math.sin(t * 0.08 + i) * 2}) rotate(${r})`}><path d="M-34 -10 L 34 -10 Q 30 6 18 8 L -18 8 Q -30 6 -34 -10 Z" fill="#fbfaf4" {...O(2)} /></g>)}
+      <rect x={520} y={60} width={44} height={10} rx={2} fill="#c9a35a" {...O(1.5)} />
+      <g transform={`translate(340 ${120 + Math.sin(t * 0.1) * 2})`}><ellipse rx={18} ry={5} fill="#e8d6a0" {...O(1.5)} /><rect x={-9} y={-9} width={18} height={7} fill="#e8d6a0" {...O(1.5)} /><rect x={-9} y={-5} width={18} height={3} fill="#3a4a66" /></g>
+      {/* rescuers + survivors standing on the side */}
+      {ppl.map(({ i, x, y }) => <Mini key={i} x={x} y={y} s={0.55 + (y + 102) / 84 * 0.15} hat={HATS[i % HATS.length] as any} coat={COATS[i % COATS.length]} t={t} seed={i} wave={i % 5 === 0} />)}
+    </g>
+  );
+};
+
+/** 1915 harbour steam tug (side, bow LEFT): black hull, white deckhouse, tall stack. Local length 1000, waterline y=0. */
+export const SteamTug: React.FC<{ w: number; t?: number; name?: string; smoke?: boolean }> = ({ w, t = 0, name = "KENOSHA", smoke = true }) => (
   <g transform={`scale(${w / 1000})`}>
-    {/* the starboard side, now facing the sky: a long white "island" */}
-    <path d="M10 0 Q 20 -60 80 -70 L 930 -74 Q 990 -66 996 0 Z" fill={E_WHITE} {...O(4)} />
-    <path d="M40 -30 L 960 -34" stroke={E_WHITE_D} strokeWidth={10} />
-    {Array.from({ length: 36 }).map((_, i) => <ellipse key={i} cx={70 + i * 24} cy={-50} rx={5} ry={3} fill="#3f5f80" />)}
-    {/* the keel side toward the dock */}
-    <path d="M10 0 Q 20 -24 60 -26 L 950 -28 Q 990 -24 996 0 Z" fill="#2a2a2e" opacity={0.85} />
-    <path d="M22 -2 L 990 -2" stroke="#b8432f" strokeWidth={5} />
-    {/* tips of the funnels sticking out of the water on the far side */}
-    {[430, 570].map((x) => <path key={x} d={`M${x} 4 l 60 -8 l 6 10 Z`} fill={E_BUFF} {...O(2)} />)}
-    {people > 0 && Array.from({ length: Math.round(people * 40) }).map((_, i) => (
-      <Mini key={i} x={90 + rndS(i + 7) * 820} y={-70 + Math.sin(i) * 2} s={0.7} hat={HATS[i % HATS.length] as any} coat={COATS[i % COATS.length]} t={t} seed={i} wave={i % 4 === 0} />
-    ))}
+    {smoke && <g opacity={0.5}>{[0, 1, 2, 3].map((k) => <circle key={k} cx={560 + k * 50 + ((t * 0.7) % 50)} cy={-470 - k * 30} r={26 + k * 12} fill="#4a4d52" />)}</g>}
+    <line x1={150} y1={-90} x2={140} y2={-380} stroke="#6a4a2a" strokeWidth={8} />
+    <path d="M520 -180 L 524 -440 L 596 -440 L 600 -180 Z" fill="#2a2a2e" {...O(4)} /><rect x={522} y={-400} width={76} height={34} fill="#b8432f" /><rect x={518} y={-452} width={84} height={14} fill="#1d1d22" {...O(3)} />
+    <path d="M610 -300 l 0 -40 m -8 0 l 16 0" {...O(4)} fill="none" />
+    {/* hull: high bow on the left, low towing stern */}
+    <path d="M10 -112 Q 60 -96 140 -92 L 880 -74 Q 960 -72 992 -60 Q 984 -10 940 20 L 160 30 Q 60 26 40 -20 Q 26 -70 10 -112 Z" fill="#1f1f24" {...O(5)} />
+    <path d="M36 -16 Q 60 26 160 30 L 940 20 Q 970 4 980 -8 Z" fill="#8a2f25" />
+    <path d="M14 -104 Q 70 -88 140 -84 L 880 -66 Q 950 -64 990 -54" stroke="#e8d9b0" strokeWidth={6} fill="none" />
+    <path d="M18 -96 Q 0 -60 20 -40" stroke="#c9a35a" strokeWidth={14} fill="none" strokeLinecap="round" />
+    {/* deckhouse + pilot house */}
+    <rect x={300} y={-180} width={460} height={100} rx={6} fill="#f2efe6" {...O(4)} />
+    {Array.from({ length: 6 }).map((_, i) => <circle key={i} cx={360 + i * 70} cy={-130} r={14} fill="#3f5f80" {...O(2)} />)}
+    <rect x={240} y={-290} width={200} height={110} rx={6} fill="#f2efe6" {...O(4)} />
+    {[0, 1, 2].map((i) => <rect key={i} x={256 + i * 62} y={-270} width={48} height={50} rx={4} fill="#3f5f80" {...O(2)} />)}
+    <path d="M226 -296 L 454 -296" {...O(8)} />
+    <circle cx={700} cy={-150} r={22} fill="none" stroke="#e8352b" strokeWidth={10} />
+    {/* towing bitt */}
+    <rect x={860} y={-110} width={26} height={40} fill="#3a3a40" {...O(3)} />
+    <text x={110} y={-46} fontFamily="Georgia, serif" fontWeight={700} fontSize={36} fill="#f2efe6" letterSpacing={3}>{name}</text>
   </g>
 );
 
+/** 1915 motor ambulance (side, facing LEFT), local ~580 wide, ground y=0 */
+export const Ambulance1915: React.FC<{ x: number; y: number; s?: number; flip?: boolean }> = ({ x, y, s = 1, flip }) => {
+  const Wheel: React.FC<{ cx: number }> = ({ cx }) => (
+    <g transform={`translate(${cx} -48)`}>
+      <circle r={48} fill="#1d1d22" {...O(3)} /><circle r={40} fill="#c9a35a" {...O(2)} /><circle r={30} fill="#7a5a36" />
+      {Array.from({ length: 12 }).map((_, i) => <line key={i} x1={0} y1={0} x2={Math.cos(i * Math.PI / 6) * 38} y2={Math.sin(i * Math.PI / 6) * 38} stroke="#e8c98a" strokeWidth={4} />)}
+      <circle r={9} fill="#3a3a40" {...O(2)} />
+    </g>
+  );
+  return (
+    <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
+      <ellipse cx={0} cy={2} rx={270} ry={12} fill="#000" opacity={0.2} />
+      {/* chassis + running board */}
+      <rect x={-230} y={-70} width={460} height={14} fill="#1d1d22" />
+      <path d="M-150 -60 L 70 -60" stroke="#1d1d22" strokeWidth={10} />
+      {/* rear box body: cream with a red cross */}
+      <path d="M-40 -66 L 230 -66 L 230 -300 Q 230 -316 214 -316 L -40 -316 Z" fill="#efe9da" {...O(5)} />
+      <path d="M-50 -316 Q 95 -340 240 -316" fill="#3d4a34" {...O(5)} />
+      <rect x={-20} y={-300} width={232} height={30} fill="#3d4a34" />
+      <text x={96} y={-278} transform={flip ? "translate(192 0) scale(-1 1)" : undefined} textAnchor="middle" fontFamily={fontFamily} fontWeight={700} fontSize={22} fill="#efe9da">AMBULANCE</text>
+      <rect x={140} y={-250} width={70} height={60} rx={4} fill="#9fb4c2" {...O(3)} /><path d="M140 -250 Q 160 -210 175 -250 Q 190 -210 210 -250" fill="#efe9da" opacity={0.9} />
+      <path d="M10 -200 h 34 v -34 h 32 v 34 h 34 v 32 h -34 v 34 h -32 v -34 h -34 Z" fill="#d23a33" {...O(2)} />
+      {/* open driver's cab: roof, post, seat, steering wheel */}
+      <path d="M-160 -300 L -40 -300" {...O(8)} />
+      <line x1={-150} y1={-300} x2={-150} y2={-150} {...O(5)} />
+      <path d="M-100 -80 L -100 -170 Q -100 -184 -84 -184 L -50 -184 L -50 -80 Z" fill="#4a2e22" {...O(3)} />
+      <line x1={-150} y1={-140} x2={-122} y2={-180} {...O(5)} /><ellipse cx={-118} cy={-184} rx={22} ry={6} fill="none" {...O(4)} />
+      {/* hood + brass radiator + lamp */}
+      <path d="M-270 -76 L -270 -170 L -150 -160 L -150 -76 Z" fill="#3d4a34" {...O(4)} />
+      {Array.from({ length: 4 }).map((_, i) => <line key={i} x1={-238 + i * 22} y1={-150} x2={-238 + i * 22} y2={-100} stroke="#232b1e" strokeWidth={4} />)}
+      <rect x={-290} y={-182} width={26} height={110} rx={4} fill="#c9a35a" {...O(4)} />
+      <g transform="translate(-292 -136)"><circle r={18} fill="#e0c37a" {...O(3)} /><circle r={10} fill="#fff6d8" /></g>
+      {/* fenders over the wheels */}
+      <path d="M-280 -60 Q -280 -116 -200 -116 Q -134 -116 -128 -70" fill="none" stroke="#1d1d22" strokeWidth={12} strokeLinecap="round" />
+      <path d="M58 -66 Q 64 -116 120 -116 Q 180 -116 184 -66" fill="none" stroke="#1d1d22" strokeWidth={12} strokeLinecap="round" />
+      <Wheel cx={-200} /><Wheel cx={120} />
+    </g>
+  );
+};
 // ================================================================== Titanic (simple 4-funnel liner, side), for chapter 1
 export const TitanicSide: React.FC<{ w: number; boats?: number }> = ({ w, boats = 20 }) => (
   <g transform={`scale(${w / 1000})`}>
