@@ -21,7 +21,9 @@ export type Hand = "mitt" | "open" | "point" | "thumb";
 export type PropName = "clipboard" | "mug" | "spade" | "phone" | "hammer" | "rod" | "magnifier" | "label" | "none";
 export type Outfit = "ship" | "pilot" | "captain" | "officer" | "coverall" | "road"
   // 1815 (video #6, Bellerophon)
-  | "napoleon" | "rn" | "admiral" | "marine" | "tar" | "gent";
+  | "napoleon" | "rn" | "admiral" | "marine" | "tar" | "gent"
+  // 1915 (Rules Written in Disaster #1, Eastland) + The Inspector (engine/characters/inspector.json colours)
+  | "inspector" | "boater" | "lady" | "nurse" | "crew15" | "engineer15";
 export type Emote = "sweat" | "!" | "?" | "steam" | "stars" | "idea";
 
 export const IDLE: Pose = { lean: 0, tilt: 0, hipX: 0, hipY: 0, squash: 0, armL: [14, 8], armR: [14, 8], legL: [-5, 0], legR: [5, 0] };
@@ -477,6 +479,52 @@ export const Guy: React.FC<GuyProps> = ({
               <path d="M-14 6 L -10 120 L 10 120 L 14 6 Z" fill="#e2c46a" stroke={INK} strokeWidth={3} />
               <path d="M-26 2 L 0 26 L 26 2 L 14 -6 L 0 8 L -14 -6 Z" fill="#fff" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
             </g>
+          ) : outfit === "inspector" ? (
+            <g>
+              {/* The Inspector: tan coat, white shirt + navy tie, gold badge (character bible: inspector.json) */}
+              <path d="M-56 6 Q -64 90 -72 176 Q -36 186 -12 180 L -8 30 L 8 30 L 12 180 Q 36 186 72 176 Q 64 90 56 6 Q 0 -6 -56 6 Z" fill="#C9A36A" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M34 10 Q 58 90 64 172 L 72 176 Q 64 90 56 6 Z" fill="#8E6E3E" />
+              <path d="M-12 6 L -10 150 L 10 150 L 12 6 Z" fill="#f4f1e8" stroke={INK} strokeWidth={4} />
+              <path d="M-8 10 L 8 10 L 6 24 L 12 104 L 0 118 L -12 104 L -6 24 Z" fill="#2F3D5C" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+              <path d="M-12 6 L -34 24 L -26 96 L -10 108 Z M12 6 L 34 24 L 26 96 L 10 108 Z" fill="#b8925a" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+              <g transform="translate(-36 66)"><path d="M0 -14 L 12 -6 L 10 10 L 0 16 L -10 10 L -12 -6 Z" fill="#E2B84A" stroke={INK} strokeWidth={3} /><circle r={4} fill="#b8862f" /></g>
+              {[132, 156].map((yy) => <circle key={yy} cx={-30} cy={yy} r={4} fill="#5b4630" />)}
+            </g>
+          ) : outfit === "boater" ? (
+            <g>
+              {/* 1915 picnic man: white shirt, dark waistcoat, bow tie */}
+              <path d="M-52 6 Q -60 80 -62 152 Q 0 166 62 152 Q 60 80 52 6 Q 0 -6 -52 6 Z" fill="#f2efe6" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M-36 14 Q -42 80 -42 150 Q 0 160 42 150 Q 42 80 36 14 L 12 30 L 0 140 L -12 30 Z" fill="#3a3f52" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+              {[56, 84, 112].map((yy) => <circle key={yy} cx={0} cy={yy} r={4} fill="#c9c3b5" />)}
+              <path d="M-16 8 L 0 16 L 16 8 L 16 24 L 0 16 L -16 24 Z" fill="#9a2c21" stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
+              <path d="M34 60 q 10 -4 14 4" stroke="#e0b13a" strokeWidth={3} fill="none" />
+            </g>
+          ) : outfit === "lady" ? (
+            <g>
+              {/* 1915 picnic lady: long white summer dress to the ankles, sash */}
+              <path d="M-44 6 Q -54 80 -58 150 Q -90 260 -112 330 Q 0 352 112 330 Q 90 260 58 150 Q 54 80 44 6 Q 0 -6 -44 6 Z" fill="#f6f3ea" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M40 150 Q 80 260 100 330 L 112 330 Q 90 260 58 150 Z" fill="#dcd6c8" />
+              <path d="M-58 140 Q 0 156 58 140 L 58 160 Q 0 176 -58 160 Z" fill="#8fb6d9" stroke={INK} strokeWidth={3} />
+              {[-60, -20, 20, 60].map((x) => <path key={x} d={`M${x * 0.7} 170 Q ${x} 250 ${x * 1.4} 326`} stroke="#d8d2c2" strokeWidth={3} fill="none" />)}
+              <path d="M-20 4 Q 0 26 20 4" fill="none" stroke={INK} strokeWidth={4} />
+            </g>
+          ) : outfit === "nurse" ? (
+            <g>
+              {/* 1915 nurse: white uniform, apron, red cross */}
+              <path d="M-46 6 Q -56 80 -60 150 Q -80 240 -96 300 Q 0 320 96 300 Q 80 240 60 150 Q 56 80 46 6 Q 0 -6 -46 6 Z" fill="#fbfbf8" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M-34 40 L 34 40 L 40 280 L -40 280 Z" fill="#eef2f5" stroke={INK} strokeWidth={3} />
+              <path d="M-8 64 h 16 v 14 h 14 v 16 h -14 v 14 h -16 v -14 h -14 v -16 h 14 Z" fill="#d23a33" />
+              <path d="M-20 4 L 0 22 L 20 4" fill="none" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+            </g>
+          ) : outfit === "crew15" || outfit === "engineer15" ? (
+            <g>
+              {/* 1915 ship crew: navy jersey (engineer: grey overalls, sleeves rolled) */}
+              <path d="M-52 6 Q -60 80 -62 152 Q 0 166 62 152 Q 60 80 52 6 Q 0 -6 -52 6 Z" fill={outfit === "crew15" ? "#26324f" : "#7d858c"} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M30 10 Q 50 80 52 150 L 62 152 Q 60 80 52 6 Z" fill={outfit === "crew15" ? "#1c2640" : "#646b72"} />
+              {outfit === "crew15" ? <text x={0} y={82} textAnchor="middle" fontSize={22} fontWeight={700} fill="#f4f1e8" fontFamily="Georgia, serif">EASTLAND</text>
+                : <g><path d="M-30 6 L -26 150 M30 6 L 26 150" stroke="#5b6168" strokeWidth={8} /><rect x={-16} y={40} width={32} height={26} fill="#646b72" stroke={INK} strokeWidth={2} /></g>}
+              <path d="M-22 4 Q 0 22 22 4" fill="none" stroke={INK} strokeWidth={5} />
+            </g>
           ) : outfit === "coverall" ? (
             <g>
               {/* deck crew: blue coveralls with a reflective band, white hard hat */}
@@ -540,6 +588,49 @@ export const Guy: React.FC<GuyProps> = ({
               <path d="M-70 -86 L -62 -150 Q 0 -166 62 -150 L 70 -86 Z" fill="#26262c" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
               <path d="M-130 -80 Q 0 -100 130 -80 Q 0 -60 -130 -80 Z" fill="#26262c" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
               <path d="M-66 -100 Q 0 -110 66 -100" stroke="#3a3a8a" strokeWidth={8} fill="none" />
+            </g>
+          )}
+          {outfit === "inspector" && (
+            <g>
+              {/* round spectacles (always on) + navy peaked cap with gold badge */}
+              <g fill="none" stroke={INK} strokeWidth={5}><circle cx={-32} cy={-14} r={24} /><circle cx={32} cy={-14} r={24} /><path d="M-8 -16 q 8 -8 16 0" /></g>
+              <g fill="#ffffff" opacity={0.25}><circle cx={-32} cy={-14} r={22} /><circle cx={32} cy={-14} r={22} /></g>
+              <g transform={`translate(${hatT.dx} ${hatT.dy}) rotate(${hatT.rot - 3} 0 -70)`}>
+                <path d="M-96 -78 Q -110 -150 0 -162 Q 110 -150 96 -78 Z" fill="#2F3D5C" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+                <rect x={-98} y={-96} width={196} height={22} fill="#1E2638" stroke={INK} strokeWidth={4} />
+                <path d="M-90 -74 Q 0 -40 104 -70 Q 0 -60 -90 -74 Z" fill="#141a28" stroke={INK} strokeWidth={4} />
+                <g transform="translate(0 -122)"><path d="M0 -20 L 16 -8 L 14 12 L 0 20 L -14 12 L -16 -8 Z" fill="#E2B84A" stroke={INK} strokeWidth={4} /></g>
+              </g>
+            </g>
+          )}
+          {outfit === "boater" && (
+            <g transform={`translate(${hatT.dx} ${hatT.dy}) rotate(${hatT.rot - 5} 0 -70)`}>
+              <rect x={-70} y={-132} width={140} height={52} rx={6} fill="#e8cf7a" stroke={INK} strokeWidth={6} />
+              <rect x={-70} y={-104} width={140} height={16} fill="#2a2a33" />
+              {Array.from({ length: 6 }).map((_, i) => <line key={i} x1={-60 + i * 24} y1={-128} x2={-60 + i * 24} y2={-106} stroke="#c9ae55" strokeWidth={3} />)}
+              <path d="M-130 -80 Q 0 -96 130 -80 Q 0 -66 -130 -80 Z" fill="#e8cf7a" stroke={INK} strokeWidth={6} />
+            </g>
+          )}
+          {outfit === "lady" && (
+            <g transform={`translate(${hatT.dx} ${hatT.dy}) rotate(${hatT.rot + 6} 0 -70)`}>
+              <path d="M-40 -92 q 40 -10 80 0" stroke="#5b3a22" strokeWidth={26} strokeLinecap="round" fill="none" />
+              <path d="M-170 -76 Q 0 -110 170 -76 Q 0 -58 -170 -76 Z" fill="#f4ecd8" stroke={INK} strokeWidth={6} />
+              <path d="M-76 -84 Q -70 -150 0 -154 Q 70 -150 76 -84 Z" fill="#f4ecd8" stroke={INK} strokeWidth={6} />
+              <rect x={-76} y={-102} width={152} height={18} fill="#8fb6d9" />
+              {[-50, -26, 40].map((x, i) => <circle key={x} cx={x} cy={-110} r={14} fill={["#e8879e", "#f5c45a", "#e8879e"][i]} stroke={INK} strokeWidth={3} />)}
+            </g>
+          )}
+          {outfit === "nurse" && (
+            <g transform={`translate(${hatT.dx} ${hatT.dy}) rotate(${hatT.rot} 0 -70)`}>
+              <path d="M-40 -92 q 40 -12 80 0" stroke="#4a3020" strokeWidth={24} strokeLinecap="round" fill="none" />
+              <path d="M-74 -86 L -60 -140 Q 0 -160 60 -140 L 74 -86 Q 0 -100 -74 -86 Z" fill="#ffffff" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+              <path d="M-7 -132 h 14 v 10 h 10 v 14 h -10 v 10 h -14 v -10 h -10 v -14 h 10 Z" fill="#d23a33" />
+            </g>
+          )}
+          {(outfit === "crew15" || outfit === "engineer15") && (
+            <g transform={`translate(${hatT.dx} ${hatT.dy}) rotate(${hatT.rot - 8} 0 -70)`}>
+              <path d="M-88 -80 Q -96 -138 0 -142 Q 96 -138 88 -80 Z" fill={outfit === "crew15" ? "#26324f" : "#4a4a50"} stroke={INK} strokeWidth={6} />
+              <path d="M-10 -80 Q 60 -60 118 -76 Q 60 -88 -10 -84 Z" fill={outfit === "crew15" ? "#1a2238" : "#3a3a40"} stroke={INK} strokeWidth={4} />
             </g>
           )}
           {outfit === "gent" && (

@@ -1,0 +1,402 @@
+{
+ "fps": 30,
+ "frames": 5400,
+ "beats": [
+  {
+   "tpl": "east",
+   "p": {
+    "s": "deck"
+   },
+   "cap": "7:20 A.M.",
+   "from": 0,
+   "dur": 150,
+   "say": "It's seven twenty in the morning. You're wearing your best summer clothes...",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "tilt"
+   },
+   "cap": "TILT",
+   "from": 150,
+   "dur": 150,
+   "say": "Then the floor starts to lean.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "cutaway"
+   },
+   "cap": "HOLD ON",
+   "from": 300,
+   "dur": 150,
+   "say": "A piano rolls across the room. Plates slide off the tables.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "reveal"
+   },
+   "cap": "TIED TO THE DOCK",
+   "from": 450,
+   "dur": 150,
+   "say": "This ship is still tied to the dock, in the middle of a city...",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "split"
+   },
+   "cap": "MORE THAN TITANIC",
+   "from": 600,
+   "dur": 150,
+   "say": "More passengers died here than on the Titanic.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "slam"
+   },
+   "cap": "WHY?",
+   "from": 750,
+   "dur": 150,
+   "say": "And part of the reason... was a rule written because of the Titanic.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "boats20"
+   },
+   "cap": "20 BOATS",
+   "from": 900,
+   "dur": 150,
+   "say": "The Titanic carried twenty lifeboats... more than twenty-two hundred people on board.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "tons"
+   },
+   "cap": "10,000 TONS?",
+   "from": 1050,
+   "dur": 150,
+   "say": "The British lifeboat rules dated from 1894... \"ships over ten thousand tons\".",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "davits"
+   },
+   "cap": "48 \u2192 20",
+   "from": 1200,
+   "dur": 150,
+   "say": "The designers had even proposed up to forty-eight lifeboats. The owners chose twenty.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "never"
+   },
+   "cap": "NEVER AGAIN",
+   "from": 1350,
+   "dur": 150,
+   "say": "The world swore: never again. Lifeboats for everyone.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "photo"
+   },
+   "cap": "THE PERFECT FIX?",
+   "from": 1500,
+   "dur": 150,
+   "say": "It sounded like the perfect fix.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "meet"
+   },
+   "cap": "SS EASTLAND",
+   "from": 1650,
+   "dur": 150,
+   "say": "Meet the SS Eastland... the Greyhound of the Lakes.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "y1904"
+   },
+   "cap": "1904",
+   "from": 1800,
+   "dur": 150,
+   "say": "In 1904, with about three thousand people aboard, she leaned so far...",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "y1912"
+   },
+   "cap": "25\u00b0",
+   "from": 1950,
+   "dur": 150,
+   "say": "In 1912, she leaned about twenty-five degrees... while she was still loading passengers.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "concrete"
+   },
+   "cap": "+20 TONS",
+   "from": 2100,
+   "dur": 150,
+   "say": "In 1914, new owners... poured concrete. Fifteen to twenty tons of it.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "margin"
+   },
+   "cap": "4 INCHES",
+   "from": 2250,
+   "dur": 150,
+   "say": "The normal margin was two to four feet... by 1915 the Eastland's was about four inches.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "law"
+   },
+   "cap": "SEAMEN'S ACT",
+   "from": 2400,
+   "dur": 150,
+   "say": "In March 1915, America passed the Seamen's Act.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "crane"
+   },
+   "cap": "MORE LIFEBOATS",
+   "from": 2550,
+   "dur": 150,
+   "say": "So the owners added more lifeboats, and dozens of heavy life rafts.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "toylow"
+   },
+   "cap": "LOW = STABLE",
+   "from": 2700,
+   "dur": 150,
+   "say": "Take a toy boat. Put a weight low down, and it bobs back up.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "toyhigh"
+   },
+   "cap": "HIGH = WOBBLY",
+   "from": 2850,
+   "dur": 150,
+   "say": "Now move the same weight up high. Push it gently... and it keeps going.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "straw"
+   },
+   "cap": "THE LAST STRAW",
+   "from": 3000,
+   "dur": 150,
+   "say": "On a ship this wobbly, they were the last straw.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "board"
+   },
+   "cap": "JULY 24, 1915",
+   "from": 3150,
+   "dur": 150,
+   "say": "Two and a half thousand people walked up the gangway.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "ballast"
+   },
+   "cap": "BALLAST TANKS",
+   "from": 3300,
+   "dur": 150,
+   "say": "The crew opened the ballast tanks... for minutes, nothing seemed to happen.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "roll"
+   },
+   "cap": "7:28 A.M.",
+   "from": 3450,
+   "dur": 150,
+   "say": "At seven twenty-eight, she leaned to forty-five degrees... and slowly rolled over.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "capsized"
+   },
+   "cap": "20 FEET",
+   "from": 3600,
+   "dur": 150,
+   "say": "The river was only about twenty feet deep...",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "kenosha"
+   },
+   "cap": "KENOSHA",
+   "from": 3750,
+   "dur": 150,
+   "say": "The crew of a nearby boat, the Kenosha, pulled right up alongside.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "repa"
+   },
+   "cap": "HELEN REPA",
+   "from": 3900,
+   "dur": 150,
+   "say": "A Western Electric nurse, Helen Repa, took charge.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "boyle"
+   },
+   "cap": "PETER BOYLE",
+   "from": 4050,
+   "dur": 150,
+   "say": "Peter Boyle, a deckhand from another picnic ship... drowned saving others.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "empty"
+   },
+   "cap": "844",
+   "from": 4200,
+   "dur": 150,
+   "say": "844 people died that morning, within a few feet of the dock.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "suspects"
+   },
+   "cap": "THE SUSPECTS",
+   "from": 4350,
+   "dur": 150,
+   "say": "So who sank the Eastland? Let's look at the suspects.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "court"
+   },
+   "cap": "NO STABILITY TEST",
+   "from": 4500,
+   "dur": 150,
+   "say": "The builder's president said a stability test was never performed.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "incline"
+   },
+   "cap": "INCLINING EXPERIMENT",
+   "from": 4650,
+   "dur": 150,
+   "say": "Engineers move heavy test weights across the deck and measure the tilt.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "pass"
+   },
+   "cap": "PASS",
+   "from": 4800,
+   "dur": 150,
+   "say": "...and that's why, today, no passenger ship is allowed to sail until someone has measured how it balances.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "wilmette"
+   },
+   "cap": "USS WILMETTE",
+   "from": 4950,
+   "dur": 150,
+   "say": "She was rebuilt as a navy training ship: the USS Wilmette.",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "fdr"
+   },
+   "cap": "PRESIDENT ROOSEVELT",
+   "from": 5100,
+   "dur": 150,
+   "say": "In August 1943, she carried President Franklin Roosevelt...",
+   "words": []
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "outro"
+   },
+   "cap": "CHECK WHAT IT CHANGES",
+   "from": 5250,
+   "dur": 150,
+   "say": "A safety fix only works if you check what it changes.",
+   "words": []
+  }
+ ]
+}

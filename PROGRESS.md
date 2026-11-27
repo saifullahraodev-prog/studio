@@ -644,3 +644,10 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   the working 2D Ship Guy-style pipeline.
 - GATE A passed 2026-11-27: owner approved script v1, title A "This Ship Sank at the Dock. More Died Than on the Titanic."
   `narration.txt` written (spoken words only). Next: GATE B look decision + storyboard.
+- 2026-11-27 owner chose the **2D Ship Guy-style pipeline** for this video (3D look needs Blender / Mixamo models, both missing).
+  Built: 1915 outfits in `guy.tsx` (inspector [tan coat, tie, badge, spectacles, navy peaked cap per inspector.json], boater,
+  lady, nurse, crew15, engineer15); `engine/shipguy/eastland.tsx` (EastlandSide [tall white decks, 2 funnels, lifeboats + rafts
+  on top, crowd, Wilmette variant], EastlandEnd [the end-on view that shows list/roll, ballast-tank cut-away], EastlandCapsized,
+  TitanicSide, ChicagoRiver 1915 backdrop); `engine/shipguy/templates7.tsx` (template `east` with 36 key shots).
+  GATE B storyboard: `videos/2026-11-27-eastland/storyboard/shot-01..36.png` (1280x720) + `page-1..3.png` overview,
+  shot list `storyboard-shots.txt`. GATE B: owner to approve the look and the shot list.
