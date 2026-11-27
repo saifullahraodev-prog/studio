@@ -11,6 +11,7 @@ import { TEMPLATES5 } from "./templates5";
 
 import { TEMPLATES6 } from "./templates6";
 import { TEMPLATES7 } from "./templates7";
+import { TEMPLATES8 } from "./templates8";
 export type P = Record<string, string>;
 export type Tpl = React.FC<{ t: number; d: number; p: P; w?: number[][] }>; // w = spoken word spans (frames in the beat)
 const txt = (s?: string) => (s ?? "").replace(/_/g, " ");
@@ -873,5 +874,6 @@ export const TEMPLATES: Record<string, Tpl> = {
   ...TEMPLATES4,
   ...TEMPLATES6,
   ...TEMPLATES7,
+  ...TEMPLATES8,
   stat: (props) => (STAT_ICONS.includes(props.p.icon ?? "") ? <StatX {...props} /> : <Stat {...props} />),
 };

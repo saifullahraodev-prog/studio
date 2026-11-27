@@ -13,21 +13,21 @@ import { CruiseHD, TugHD } from "./ships_hd";
 import { Mini, RowBoat, rndS } from "./sail";
 import { Ambulance1915, ChicagoRiver, E_BUFF, E_FUNNEL, E_WHITE, EastlandCapsized, EastlandEnd, EastlandSide, SteamTug, TitanicSide } from "./eastland";
 
-const YEL = "#ffd23f", RED = "#e8352b", GREEN = "#2f9d55", PAPER = "#f3f1ea";
-const O = (w = 4) => ({ stroke: INK, strokeWidth: w, strokeLinejoin: "round" as const, strokeLinecap: "round" as const });
-const Sc: React.FC<{ children: React.ReactNode; bg?: string }> = ({ children, bg }) => <AbsoluteFill style={bg ? { background: bg } : undefined}><Svg>{children}</Svg></AbsoluteFill>;
-const ease = (k: number) => k * k * (3 - 2 * k);
-const Per: React.FC<{ o: Outfit; a?: string; x: number; y: number; s?: number; t: number; id: string; flip?: boolean; w?: number[][]; pose?: Pose; face?: any; extra?: any }> = ({ o, a = "talk", x, y, s = 0.5, t, id, flip, w, pose, face, extra }) => (
+export const YEL = "#ffd23f", RED = "#e8352b", GREEN = "#2f9d55", PAPER = "#f3f1ea";
+export const O = (w = 4) => ({ stroke: INK, strokeWidth: w, strokeLinejoin: "round" as const, strokeLinecap: "round" as const });
+export const Sc: React.FC<{ children: React.ReactNode; bg?: string }> = ({ children, bg }) => <AbsoluteFill style={bg ? { background: bg } : undefined}><Svg>{children}</Svg></AbsoluteFill>;
+export const ease = (k: number) => k * k * (3 - 2 * k);
+export const Per: React.FC<{ o: Outfit; a?: string; x: number; y: number; s?: number; t: number; id: string; flip?: boolean; w?: number[][]; pose?: Pose; face?: any; extra?: any }> = ({ o, a = "talk", x, y, s = 0.5, t, id, flip, w, pose, face, extra }) => (
   <Actor a={a} t={t} x={x} y={y} s={s} flip={flip} w={w} id={id} outfit={o} over={{ ...(pose ? { pose: breathe(pose, t, id.length) } : {}), ...(face ? { face } : {}), ...(extra ?? {}) }} />
 );
 /** The Inspector (clipboard by default) */
-const Insp: React.FC<{ x: number; y: number; s?: number; t: number; a?: string; pose?: Pose; face?: any; flip?: boolean; w?: number[][]; extra?: any }> = ({ a = "clipboard", ...r }) =>
+export const Insp: React.FC<{ x: number; y: number; s?: number; t: number; a?: string; pose?: Pose; face?: any; flip?: boolean; w?: number[][]; extra?: any }> = ({ a = "clipboard", ...r }) =>
   <Per o="inspector" id="insp" a={a} {...r} />;
-const Paper: React.FC = () => <g><rect width={W} height={H} fill={PAPER} />{Array.from({ length: 14 }).map((_, i) => <circle key={i} cx={rndS(i) * W} cy={rndS(i + 30) * H} r={30 + rndS(i + 5) * 70} fill="#e9e5d8" opacity={0.6} />)}</g>;
-const Big: React.FC<{ x: number; y: number; size: number; children: React.ReactNode; color?: string; s?: number; rot?: number }> = (p) => <T3 color={YEL} {...p} />;
+export const Paper: React.FC = () => <g><rect width={W} height={H} fill={PAPER} />{Array.from({ length: 14 }).map((_, i) => <circle key={i} cx={rndS(i) * W} cy={rndS(i + 30) * H} r={30 + rndS(i + 5) * 70} fill="#e9e5d8" opacity={0.6} />)}</g>;
+export const Big: React.FC<{ x: number; y: number; size: number; children: React.ReactNode; color?: string; s?: number; rot?: number }> = (p) => <T3 color={YEL} {...p} />;
 
 /** a band of open water from y down (drawn OVER ships so the hull below the waterline shows through), with a foam line + drifting waves */
-const Water: React.FC<{ y: number; t: number; c1?: string; c2?: string }> = ({ y, t, c1 = "#3d8fc4", c2 = "#1f5a86" }) => (
+export const Water: React.FC<{ y: number; t: number; c1?: string; c2?: string }> = ({ y, t, c1 = "#3d8fc4", c2 = "#1f5a86" }) => (
   <g>
     <defs><linearGradient id={`wat${y}${c1.slice(1)}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c1} /><stop offset="1" stopColor={c2} /></linearGradient></defs>
     <rect x={0} y={y} width={W} height={H - y} fill={`url(#wat${y}${c1.slice(1)})`} opacity={0.86} />
@@ -38,7 +38,7 @@ const Water: React.FC<{ y: number; t: number; c1?: string; c2?: string }> = ({ y
 
 // ------------------------------------------------------------------ sets
 /** The Inspector's office: panelled wall, rainy window, desk, ship model */
-const Office: React.FC<{ t: number; desk?: boolean }> = ({ t, desk = true }) => (
+export const Office: React.FC<{ t: number; desk?: boolean }> = ({ t, desk = true }) => (
   <g>
     <rect width={W} height={H} fill="#5b4632" />
     {Array.from({ length: 9 }).map((_, i) => <rect key={i} x={i * 220 - 20} y={560} width={190} height={300} rx={8} fill="#6a5238" {...O(3)} />)}
@@ -54,7 +54,7 @@ const Office: React.FC<{ t: number; desk?: boolean }> = ({ t, desk = true }) => 
   </g>
 );
 /** a big book (closed or open) */
-const Book: React.FC<{ x: number; y: number; s?: number; title: string; color?: string; open?: number }> = ({ x, y, s = 1, title, color = "#7a2e24", open = 0 }) => (
+export const Book: React.FC<{ x: number; y: number; s?: number; title: string; color?: string; open?: number }> = ({ x, y, s = 1, title, color = "#7a2e24", open = 0 }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     {open > 0.5 ? <g><path d="M-260 -40 Q -130 -70 0 -40 L 0 180 Q -130 150 -260 180 Z" fill="#fbf7ea" {...O(5)} /><path d="M260 -40 Q 130 -70 0 -40 L 0 180 Q 130 150 260 180 Z" fill="#fbf7ea" {...O(5)} />
       {Array.from({ length: 8 }).map((_, i) => <g key={i}><line x1={-230} y1={-10 + i * 22} x2={-30} y2={-14 + i * 22} stroke="#b9ae92" strokeWidth={5} /><line x1={30} y1={-14 + i * 22} x2={230} y2={-10 + i * 22} stroke="#b9ae92" strokeWidth={5} /></g>)}</g>
@@ -62,7 +62,7 @@ const Book: React.FC<{ x: number; y: number; s?: number; title: string; color?: 
         <text x={0} y={18} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={700} fontSize={46} fill="#e0b13a">{title}</text></g>}
   </g>
 );
-const Protractor: React.FC<{ x: number; y: number; r: number; deg: number; label?: boolean }> = ({ x, y, r, deg, label = true }) => (
+export const Protractor: React.FC<{ x: number; y: number; r: number; deg: number; label?: boolean }> = ({ x, y, r, deg, label = true }) => (
   <g transform={`translate(${x} ${y})`}>
     <path d={`M${-r} 0 A ${r} ${r} 0 0 1 ${r} 0 Z`} fill="#fff" opacity={0.85} {...O(5)} />
     {Array.from({ length: 19 }).map((_, i) => { const a = Math.PI - (i * Math.PI) / 18; return <line key={i} x1={Math.cos(a) * r * 0.86} y1={-Math.sin(a) * r * 0.86} x2={Math.cos(a) * r} y2={-Math.sin(a) * r} stroke={INK} strokeWidth={3} />; })}
@@ -71,7 +71,7 @@ const Protractor: React.FC<{ x: number; y: number; r: number; deg: number; label
     {label && <T3 x={0} y={-r - 24} size={r * 0.42} color={deg > 20 ? RED : YEL}>{`${Math.round(deg)}°`}</T3>}
   </g>
 );
-const RiverWide: React.FC<{ t: number; children?: React.ReactNode; dusk?: boolean; crowd?: number }> = ({ t, children, dusk, crowd = 0 }) => (
+export const RiverWide: React.FC<{ t: number; children?: React.ReactNode; dusk?: boolean; crowd?: number }> = ({ t, children, dusk, crowd = 0 }) => (
   <g><ChicagoRiver t={t} wy={700} dusk={dusk} crowd={crowd} />{children}</g>
 );
 
@@ -288,7 +288,7 @@ export const EastT: Tpl = ({ t, d, p, w }) => {
           <rect x={0} y={760} width={W} height={320} fill="#2f6f95" opacity={0.85} />
           <Protractor x={1540} y={560} r={200} deg={deg} />
           {s === "y1904" && <g transform="translate(1160 660)"><path d="M0 0 C 60 -40 120 -20 160 30" stroke="#cfe8f5" strokeWidth={14} fill="none" strokeDasharray="4 10" strokeLinecap="round" /></g>}
-          <T3 x={520} y={240} size={80}>{s === "y1904" ? "~3,000 ABOARD" : "1906 · 1912"}</T3>
+          {s === "y1904" && <T3 x={520} y={240} size={80}>~3,000 ABOARD</T3>}
         </Sc>
       );
     }
@@ -337,7 +337,6 @@ export const EastT: Tpl = ({ t, d, p, w }) => {
           <g transform="translate(160 712)"><EastlandSide w={1400} t={t} boats="many" /></g>
           <g transform="translate(1480 700)"><rect x={-20} y={-600} width={40} height={600} fill="#4a4f58" {...O(3)} /><path d="M0 -600 L -560 -620" stroke="#4a4f58" strokeWidth={22} /><line x1={-520} y1={-620} x2={-520} y2={-420 + drop * 100} {...O(3)} />
             <g transform={`translate(-520 ${-420 + drop * 100})`}><path d="M-60 -14 L 60 -14 Q 52 10 30 14 L -30 14 Q -52 10 -60 -14 Z" fill="#fbfaf4" {...O(3)} /></g></g>
-          <Big x={600} y={240} size={70} s={pop(t, 8)}>+ MORE BOATS · + RAFTS</Big>
         </Sc>
       );
     }

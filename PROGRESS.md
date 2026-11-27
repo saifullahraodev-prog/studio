@@ -669,4 +669,9 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   `plan-shots.md` (148 shots, 9:18, avg 3.8 s, max 6.4 s), written in `plan-src.txt` (4 fields incl. "what we see") ->
   new `tools/shipguy_plan.py` writes `beats.txt`, runs `shipguy_timeline.py` (slug `eastland`) and writes `plan-shots.md`.
   Next: owner approves the plan, then build the new sets/variants in templates7.tsx.
+- 2026-11-27 owner: shot plan approved ("Approved, build it"). New `engine/shipguy/templates8.tsx` (EastMore: every new set +
+  variant of the 148-shot plan; `EastAll` falls back to the storyboard shots in templates7, registered as TEMPLATES8 `east`).
+  templates7 helpers exported. All 148 shots checked on contact sheets (`ShipGuyBoard`, slug `eastland`) and fixed.
+  Mixer: `events7/quiet7/beds7` in `tools/shipguy_mix.py` (318 sound events, river/lake water + crowd beds, quiet morning
+  chapter without whooshes); `--tracks none` -> mix -15.5 LUFS. Next: 60 s test render (0:00-1:00, 720p) for the owner.
 

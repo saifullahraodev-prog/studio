@@ -281,6 +281,115 @@ def beds6(tl: dict, fps: int, dur: float, n: int) -> np.ndarray:
     return out.astype(np.float32)
 
 
+# --- Rules Written in Disaster #1 (Eastland, template "east" with s=<set> v=<variant>): voice + SFX only, no music
+QUIET7 = {"sinking/", "boats20/noseat", "roll/over", "capsized/", "capsized/wide", "capsized/inside", "capsized/depth", "kenosha/", "kenosha/step",
+          "repa/", "repa/ambulance", "boyle/", "boyle/memorial", "empty/", "empty/families", "office/ask", "money/families"}
+
+
+def key7(p: dict) -> str:
+    return f"{p.get('s', '')}/{p.get('v', '')}"
+
+
+def quiet7(tpl: str, p: dict) -> bool:
+    return tpl == "east" and key7(p) in QUIET7
+
+
+def events7(tpl: str, p: dict, t0: float, sec: float) -> list:
+    if tpl != "east":
+        return []
+    k, s = key7(p), p.get("s", "")
+    e = []
+
+    def add(dt, name, g=1.0, *extra):
+        e.append((t0 + dt, name, g, *extra))
+    stamps = {"office/legal": 10 / 30, "court/jury": 14 / 30, "court/nobody": 16 / 30, "money/ruling": 8 / 30, "y1912/1906": 6 / 30,
+              "crane/license": sec * 0.6, "incline/add": sec * 0.7, "court/judge": sec * 0.4, "pass/stamp": 0.2}
+    if k in stamps: add(stamps[k], "stamp", 0.9)
+    if k == "suspects/all":
+        for i in range(5): add(0.2 + i * 0.17, "stamp", 0.7)
+    if k == "incline/5yr":
+        for i in range(4): add(i * sec / 4 + 0.2, "stamp", 0.6)
+    if k == "slam/": add(0.5, "hit", 0.9)
+    if s in ("tilt", "cutaway"): add(0.2, "creak", 0.9); add(sec * 0.5, "creak", 0.6)
+    if k == "cutaway/": add(0.8, "crunch", 0.25)
+    if s == "roll" and k != "roll/over": add(0.2, "creak", 0.55)
+    if k == "roll/": add(0.2, "creak", 0.9); add(sec * 0.6, "creak", 0.7)
+    if k == "roll/over": add(0.1, "creak", 0.8); add(sec * 0.75, "splash", 0.6)
+    if k == "roll/water": add(0.3, "splash", 0.3)
+    if s in ("y1904", "y1912") and k != "y1912/1906": add(0.3, "creak", 0.6)
+    if k == "y1904/hoses": add(0.2, "splash", 0.5)
+    if k in ("ballast/wait", "clock/", "clock/710", "calendar/", "next/hour", "money/"):
+        for i in range(int(sec / 0.5)): add(0.1 + i * 0.5, "tick", 0.5)
+    if k == "clock/710": add(sec * 0.75, "hit", 0.5)
+    if k == "clock/": add(0.2, "shipbell", 0.3)
+    if s == "engine":
+        for i in range(int(sec / 0.45)): add(0.05 + i * 0.45 * (1 + (0.25 * i if k == "engine/stop" else 0)), "knock", 0.35)
+    if k == "engine/stop": add(0.15, "ding", 0.6); add(0.35, "ding", 0.6)
+    if k == "boats20/":
+        for i in range(20): add(0.05 + i * 0.07, "tick", 0.6)
+    if k in ("boats20/seats", "boats20/crowd"): add(0.1, "riser", 0.35); add(sec * 0.8, "pop", 0.6)
+    if k == "never/":
+        for i in range(3): add(0.13 + i * 0.33, "pop", 0.7)
+    if k == "toylow/": add(1.0, "splash", 0.35); add(1.7, "splash", 0.2)
+    if k == "toyhigh/": add(1.0, "splash", 0.3); add(2.4, "splash", 0.7)
+    if k == "storm/": add(0.4, "boom", 0.35)
+    if k == "storm/no": add(0.1, "hit", 0.7)
+    if s == "crane" or s == "raise": add(0.3, "creak", 0.6)
+    if s == "concrete": add(0.3, "crunch", 0.35)
+    if k == "court/judge": add(0.35, "knock", 0.9); add(0.7, "knock", 0.9)
+    if k in ("greyhound/", "meet/sail"): add(0.1, "riser", 0.3)
+    if k == "greyhound/scale": add(sec * 0.5, "boing", 0.4)
+    if k in ("suspects/", "office/guess"):
+        for i in range(5): add(0.13 + i * 0.27, "pop", 0.5)
+    if k in ("suspects/1", "suspects/2", "suspects/3", "suspects/4", "suspects/5", "suspects/missing"): add(0.1, "pop", 0.6)
+    if k == "calendar/": add(0.1, "quill", 0.3)
+    if k == "law/" or k == "law/arrive": add(0.3, "quill", 0.6)
+    if k == "law/boats":
+        for i in range(12): add(0.13 + i * 0.1, "pop", 0.4)
+    if s in ("lakemap",): add(0.2, "quill", 0.5)
+    if s == "wilmette" and k != "wilmette/contrast": add(0.3, "shipbell", 0.35)
+    if k == "wilmette/train": add(0.2, "drumroll", 0.35)
+    if k == "fdr/paper": add(0.1, "whoosh", 0.4)
+    if k == "kenosha/": add(0.4, "shipbell", 0.25)
+    if k == "next/hour": add(sec * 0.6, "boom", 0.4)
+    return e
+
+
+RIVER7 = {"deck", "tilt", "reveal", "picnic", "board", "clock", "fiveships", "roll", "capsized", "kenosha", "boyle", "empty", "crane", "crew", "cutaway", "repa", "raise", "depth"}
+SEA7 = {"split", "davits", "tons", "sinking", "y1904", "y1912", "incline", "pass", "wilmette", "fdr", "next", "meet", "greyhound", "toylow", "toyhigh", "ballast"}
+CROWD7 = {"deck": 0.6, "tilt": 0.5, "reveal": 0.6, "picnic": 0.7, "board": 0.5, "clock": 0.4, "fiveships": 0.4, "hawthorne": 0.3, "y1904": 0.5, "roll": 0.25, "boats20": 0.0}
+
+
+def beds7(tl: dict, fps: int, dur: float, n: int) -> np.ndarray:
+    """river / lake water under the dock and sea shots, a crowd murmur under the busy picnic shots (smoothed over 1 s)"""
+    sea_l = np.zeros(n, dtype=np.float32)
+    crowd_l = np.zeros(n, dtype=np.float32)
+    for b in tl["beats"]:
+        if b["tpl"] != "east":
+            continue
+        a, z = int(b["from"] / fps * SR), int((b["from"] + b["dur"]) / fps * SR)
+        s, v = b["p"].get("s", ""), b["p"].get("v", "")
+        sea_l[a:z] = 0.55 if s in RIVER7 else 0.8 if s in SEA7 and v not in ("decks", "point", "calc", "load", "where", "question", "tools") else 0.0
+        lv = CROWD7.get(s, 0.0)
+        if s == "meet" and v in ("crowd", "sunny"): lv = 0.5
+        if s == "roll" and v == "over": lv = 0.0
+        if s == "picnic" and v == "basket": lv = 0.0
+        crowd_l[a:z] = lv
+    k = SR
+
+    def smooth(x):
+        c = np.cumsum(np.concatenate([np.zeros(1), x.astype(np.float64)]))
+        i = np.arange(len(x))
+        lo = np.clip(i - k // 2, 0, len(x))
+        hi = np.clip(i + k // 2, 0, len(x))
+        return ((c[hi] - c[lo]) / np.maximum(1, hi - lo)).astype(np.float32)
+    sea = sfx.sea_bed(dur)[:n]
+    out = np.pad(sea, (0, max(0, n - len(sea)))) * smooth(sea_l) * 0.5
+    crowd = sfx.library_sound("crowd_bed", dur)[:n]
+    crowd = np.pad(crowd, (0, max(0, n - len(crowd))))
+    return (out + crowd * smooth(crowd_l) * 0.45).astype(np.float32)
+
+
 def main(slug: str, tracks: str = ""):
     pub = ROOT / "public" / "shipguy" / slug
     tl = json.loads((pub / "timeline.json").read_text(encoding="utf-8"))
@@ -316,7 +425,7 @@ def main(slug: str, tracks: str = ""):
     for i, b in enumerate(tl["beats"]):
         t0 = b["from"] / fps
         tpl, p = b["tpl"], b["p"]
-        if i > 0 and not quiet6(tpl, p):
+        if i > 0 and not quiet6(tpl, p) and not quiet7(tpl, p):
             ev.append((t0, "whoosh", 0.45))
         if tpl == "attack":
             ev.append((t0 + 1.2, "impact", 0.9))
@@ -419,10 +528,13 @@ def main(slug: str, tracks: str = ""):
             ev.append((t0 + 0.2, "ding", 0.5))
         # --- Bellerophon templates (video #6, 1815): voice + SFX only, quiet beats get no comic sounds
         ev += events6(tpl, p, t0, sec)
+        ev += events7(tpl, p, t0, sec)
     fx = sfx.render_events(ev, dur)[:n]
     fx = np.pad(fx, (0, max(0, n - len(fx))))
     if any(b["tpl"] in TPL6 for b in tl["beats"]):
         fx = fx + beds6(tl, fps, dur, n)
+    if any(b["tpl"] == "east" for b in tl["beats"]):
+        fx = fx + beds7(tl, fps, dur, n)
 
     if tracks == "none":
         # owner 2026-11-16: "remove the music, just the video and sfx" -> voice + sound effects only
