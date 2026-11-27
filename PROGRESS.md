@@ -631,3 +631,15 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
 - Upload kit 2026-11-20: thumbnails A "THE EMPEROR?!" (recommended) / B "HE GAVE UP?!" / C "8,000 PEOPLE"
   (`engine/shipguy/ThumbBello.tsx`, ShipGuyThumb v=BA/BB/BC; `thumbnails/thumb-A..C.jpg` 1280x720), `youtube-upload.txt`
   (title + 3 alternatives, 9 chapters, key facts, 8 sources, tags, SRT + end-screen notes).
+
+## 2026-11-27: Rules Written in Disaster, long-form #1 "The Titanic Fix That Backfired" (SS Eastland, 1915), script v1
+- Brief from the owner: `D:\THE SHIP GUY\claude-code-video2-eastland-prompt.md`. Branch `video/eastland` (from video/bellerophon).
+- Research: `videos/2026-11-27-eastland/research.md` (every fact with 2+ sources or marked ⚠️; corrections to the brief:
+  Peter Boyle was from SS Petoskey; nickname "Greyhound of the Lakes"; Roosevelt trip worded as "a secret wartime trip the
+  papers called a fishing holiday"; no exact lifeboat count on screen; "over ten thousand tons" not "10,000 tons and upwards").
+- Script v1: `videos/2026-11-27-eastland/script.md` (8 chapters, ~1,430 words ≈ 9:30, keywords per beat, re-hooks, Inspector
+  opens/closes, "…and that's why, today, no passenger ship is allowed to sail until someone has measured how it balances.").
+- OPEN QUESTION for GATE B: the locked 3D look needs Blender (not installed, owner asked to skip it) or the Mixamo body models
+  (`public/models/` is git-ignored and missing on this PC). Options: get the models back, install Blender, or make this video in
+  the working 2D Ship Guy-style pipeline.
+- GATE A: owner to approve the script (and pick the title).
