@@ -642,4 +642,5 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
 - OPEN QUESTION for GATE B: the locked 3D look needs Blender (not installed, owner asked to skip it) or the Mixamo body models
   (`public/models/` is git-ignored and missing on this PC). Options: get the models back, install Blender, or make this video in
   the working 2D Ship Guy-style pipeline.
-- GATE A: owner to approve the script (and pick the title).
+- GATE A passed 2026-11-27: owner approved script v1, title A "This Ship Sank at the Dock. More Died Than on the Titanic."
+  `narration.txt` written (spoken words only). Next: GATE B look decision + storyboard.

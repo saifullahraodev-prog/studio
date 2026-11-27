@@ -1,4 +1,4 @@
-# Rules Written in Disaster, long-form #1: "The Titanic Fix That Backfired". SCRIPT DRAFT v1 (GATE A)
+# Rules Written in Disaster, long-form #1: "The Titanic Fix That Backfired". SCRIPT v1, APPROVED 2026-11-27 (GATE A passed, title A)
 
 16:9, 1080p, about 10 minutes. Narrator voice + **The Inspector** (on-screen host, clipboard, spectacles) who opens and closes.
 About **1,430 spoken words** (≈ 9:30 at 150 words/min). Times below are estimates; real ones come from the recording.
@@ -7,7 +7,7 @@ Every fact is checked in [research.md](research.md) (2+ sources, conflicts liste
 `narration.txt` once you approve this.
 
 **Title (pick one):**
-- A: **This Ship Sank at the Dock. More Died Than on the Titanic.** *(recommended: the strongest curiosity gap, and fully true)*
+- A: **This Ship Sank at the Dock. More Died Than on the Titanic.** ← chosen by the owner
 - B: The Titanic Fix That Backfired
 - C: After the Titanic, They Added Lifeboats. It Made Things Worse.
 
