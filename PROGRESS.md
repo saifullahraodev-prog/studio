@@ -674,4 +674,6 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   templates7 helpers exported. All 148 shots checked on contact sheets (`ShipGuyBoard`, slug `eastland`) and fixed.
   Mixer: `events7/quiet7/beds7` in `tools/shipguy_mix.py` (318 sound events, river/lake water + crowd beds, quiet morning
   chapter without whooshes); `--tracks none` -> mix -15.5 LUFS. Next: 60 s test render (0:00-1:00, 720p) for the owner.
+- 60 s test: `out/eastland-test60.mp4` (0:00-1:00, 1080p, ~2 min render; 720p via --width crops the fixed-size scene SVG, so
+  Ship Guy renders stay 1080p). Subtitles: `shipguy_subs.py` -> 187 cues. QC: no black / frozen frames. Waiting for owner.
 
