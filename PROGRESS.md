@@ -657,3 +657,6 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   the dock, rudder, funnels/masts lying in the river, floating boats); new `SteamTug` (Kenosha) + `Ambulance1915`;
   `Water` band over the Titanic shots; toy-boat demo in a glass tank with ghost positions + arrows showing the motion;
   Roosevelt shot rebuilt (aboard the Wilmette at sunset, silhouette from behind in a wheelchair, fishing). Waiting for GATE B.
+- Owner: Roosevelt must be in the stickman style. New puppet outfit `fdr` in `guy.tsx` (grey suit, navy boat cloak, grey
+  fedora, pince-nez, cigarette holder); shot 35 shows him seated in a wooden wheelchair on big spoked wheels, smiling,
+  fishing over the Wilmette's rail at sunset, a navy officer nearby.

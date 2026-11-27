@@ -23,7 +23,9 @@ export type Outfit = "ship" | "pilot" | "captain" | "officer" | "coverall" | "ro
   // 1815 (video #6, Bellerophon)
   | "napoleon" | "rn" | "admiral" | "marine" | "tar" | "gent"
   // 1915 (Rules Written in Disaster #1, Eastland) + The Inspector (engine/characters/inspector.json colours)
-  | "inspector" | "boater" | "lady" | "nurse" | "crew15" | "engineer15";
+  | "inspector" | "boater" | "lady" | "nurse" | "crew15" | "engineer15"
+  // 1943 (Eastland twist): President Roosevelt aboard the USS Wilmette
+  | "fdr";
 export type Emote = "sweat" | "!" | "?" | "steam" | "stars" | "idea";
 
 export const IDLE: Pose = { lean: 0, tilt: 0, hipX: 0, hipY: 0, squash: 0, armL: [14, 8], armR: [14, 8], legL: [-5, 0], legR: [5, 0] };
@@ -479,6 +481,17 @@ export const Guy: React.FC<GuyProps> = ({
               <path d="M-14 6 L -10 120 L 10 120 L 14 6 Z" fill="#e2c46a" stroke={INK} strokeWidth={3} />
               <path d="M-26 2 L 0 26 L 26 2 L 14 -6 L 0 8 L -14 -6 Z" fill="#fff" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
             </g>
+          ) : outfit === "fdr" ? (
+            <g>
+              {/* President Roosevelt, 1943: grey suit, white shirt, dark tie, navy boat cloak over the shoulders */}
+              <path d="M-50 6 Q -58 80 -60 150 Q 0 162 60 150 Q 58 80 50 6 Q 0 -6 -50 6 Z" fill="#6b7280" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M-14 6 L -10 140 L 10 140 L 14 6 Z" fill="#f4f1e8" stroke={INK} strokeWidth={4} />
+              <path d="M-7 10 L 7 10 L 5 22 L 10 96 L 0 108 L -10 96 L -5 22 Z" fill="#2a2a33" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+              <path d="M-14 6 L -30 22 L -22 90 L -10 100 Z M14 6 L 30 22 L 22 90 L 10 100 Z" fill="#5a606c" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+              <path d="M-40 0 Q -96 30 -104 132 Q -86 140 -66 132 Q -62 60 -40 22 Z" fill="#1f2a44" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+              <path d="M40 0 Q 96 30 104 132 Q 86 140 66 132 Q 62 60 40 22 Z" fill="#1f2a44" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+              <path d="M-40 0 Q 0 -10 40 0 L 30 10 Q 0 4 -30 10 Z" fill="#1f2a44" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+            </g>
           ) : outfit === "inspector" ? (
             <g>
               {/* The Inspector: tan coat, white shirt + navy tie, gold badge (character bible: inspector.json) */}
@@ -588,6 +601,19 @@ export const Guy: React.FC<GuyProps> = ({
               <path d="M-70 -86 L -62 -150 Q 0 -166 62 -150 L 70 -86 Z" fill="#26262c" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
               <path d="M-130 -80 Q 0 -100 130 -80 Q 0 -60 -130 -80 Z" fill="#26262c" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
               <path d="M-66 -100 Q 0 -110 66 -100" stroke="#3a3a8a" strokeWidth={8} fill="none" />
+            </g>
+          )}
+          {outfit === "fdr" && (
+            <g>
+              <g fill="none" stroke={INK} strokeWidth={4}><ellipse cx={-30} cy={-12} rx={20} ry={16} /><ellipse cx={30} cy={-12} rx={20} ry={16} /><path d="M-10 -14 q 10 -6 20 0" /></g>
+              <path d="M26 48 L 126 -6" stroke="#1d1d22" strokeWidth={8} strokeLinecap="round" />
+              <rect x={112} y={-14} width={26} height={12} rx={4} transform="rotate(-28 125 -8)" fill="#f4f1e8" stroke={INK} strokeWidth={3} />
+              <circle cx={138} cy={-15} r={6} fill="#ff8a3a" />
+              <g transform={`translate(${hatT.dx} ${hatT.dy}) rotate(${hatT.rot - 6} 0 -70)`}>
+                <path d="M-72 -82 Q -80 -158 -20 -168 Q 0 -150 20 -168 Q 80 -158 72 -82 Z" fill="#8a8f96" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+                <rect x={-73} y={-106} width={146} height={22} fill="#2a2a33" />
+                <path d="M-140 -78 Q -60 -98 0 -92 Q 70 -98 144 -74 Q 70 -62 0 -66 Q -70 -62 -140 -78 Z" fill="#8a8f96" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+              </g>
             </g>
           )}
           {outfit === "inspector" && (

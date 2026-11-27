@@ -526,8 +526,7 @@ export const EastT: Tpl = ({ t, d, p, w }) => {
       </Sc>
     );
     case "fdr": {
-      // aboard the USS Wilmette, August 1943: the President seen from behind as a silhouette at the rail, fishing at sunset.
-      const SIL = "#17171c", RIM = { stroke: "#f3a35c", strokeWidth: 3, strokeLinejoin: "round" as const };
+      // aboard the USS Wilmette, August 1943: the President (stickman puppet, outfit "fdr") fishing from his wheelchair at sunset.
       const bob = Math.sin(t * 0.12) * 4;
       return (
         <Sc><Sky mood="dusk" horizon={640} />
@@ -550,33 +549,26 @@ export const EastT: Tpl = ({ t, d, p, w }) => {
           <rect x={320} y={730} width={1600} height={18} rx={6} fill="#5a6068" {...O(3)} />
           {Array.from({ length: 14 }).map((_, i) => <rect key={i} x={360 + i * 120} y={748} width={12} height={132} fill="#5a6068" />)}
           {[790, 836].map((y) => <line key={y} x1={320} y1={y} x2={1920} y2={y} stroke="#5a6068" strokeWidth={5} />)}
-          {/* fishing line from the rod tip down to the water, with a little bob */}
-          <path d={`M1450 250 Q 1500 ${470 + bob} 1520 ${690 + bob}`} fill="none" stroke="#d8d0c0" strokeWidth={2.5} />
-          <circle cx={1520} cy={694 + bob} r={9} fill="#e8352b" {...O(2)} /><ellipse cx={1520} cy={704} rx={34} ry={6} fill="none" stroke="#ffcf7a" strokeWidth={2} opacity={0.7} />
           {/* a navy officer standing at the rail */}
-          <g transform="translate(1720 880)" fill={SIL} {...RIM}>
-            <path d="M-34 0 L -30 -170 L 30 -170 L 34 0 L 8 0 L 0 -110 L -8 0 Z" />
-            <path d="M-50 -170 L -44 -300 Q 0 -320 44 -300 L 50 -170 Z" />
-            <circle cx={0} cy={-338} r={34} />
-            <path d="M-40 -360 Q 0 -392 40 -360 L 46 -356 L -46 -356 Z" /><path d="M-46 -356 L 52 -356 L 60 -346 L -40 -346 Z" />
-          </g>
-          {/* the President: wheelchair from behind, cape over the shoulders, fedora, cigarette holder, fishing rod */}
-          <g transform="translate(1000 880)">
-            <path d="M200 -260 L 450 -630" stroke={SIL} strokeWidth={9} strokeLinecap="round" />
-            <g fill={SIL} {...RIM}>
-              {[-118, 118].map((x) => <ellipse key={x} cx={x} cy={-84} rx={18} ry={84} />)}
-              <rect x={-96} y={-250} width={192} height={200} rx={14} />
-              <path d="M-96 -250 L -116 -282 M96 -250 L 116 -282" strokeWidth={14} stroke={SIL} />
-              <path d="M-150 -170 Q -168 -330 -70 -362 L 70 -362 Q 168 -330 150 -170 Q 0 -150 -150 -170 Z" />
-              <path d="M110 -300 Q 170 -280 200 -260 L 190 -244 Q 150 -262 100 -270 Z" />
-              <rect x={-22} y={-392} width={44} height={40} />
-              <ellipse cx={0} cy={-430} rx={50} ry={54} />
-              <ellipse cx={0} cy={-470} rx={86} ry={14} />
-              <path d="M-52 -472 Q -58 -540 0 -540 Q 58 -540 52 -472 Z" /><path d="M-30 -536 Q 0 -520 30 -536" fill="none" />
-            </g>
-            <path d="M36 -428 L 118 -470" stroke={SIL} strokeWidth={7} strokeLinecap="round" /><circle cx={120} cy={-471} r={6} fill="#ff8a3a" />
-            <path d={`M124 -480 q ${10 + Math.sin(t * 0.1) * 6} -30 0 -60 q -10 -30 6 -60`} fill="none" stroke="#e7dbe6" strokeWidth={4} opacity={0.5} />
-          </g>
+          <Per o="captain" a="talk" x={1700} y={1010} s={0.5} t={t + 11} id="aide" pose={{ ...IDLE, armL: [8, 4], armR: [8, 4] }} face={FACES.satisfied} />
+          {/* the President's wheelchair: a wooden chair on big spoked wheels (side view) */}
+          <ellipse cx={1000} cy={1044} rx={200} ry={18} fill="#000" opacity={0.18} />
+          <path d="M905 850 L 886 620" stroke="#7a5532" strokeWidth={20} strokeLinecap="round" />
+          <path d="M870 620 L 906 620" stroke="#7a5532" strokeWidth={16} strokeLinecap="round" />
+          <circle cx={950} cy={930} r={110} fill="none" stroke="#2a2a2e" strokeWidth={14} />
+          <circle cx={950} cy={930} r={94} fill="none" stroke="#9aa0a8" strokeWidth={5} />
+          {Array.from({ length: 12 }).map((_, i) => <line key={i} x1={950} y1={930} x2={950 + Math.cos(i * Math.PI / 6) * 94} y2={930 + Math.sin(i * Math.PI / 6) * 94} stroke="#9aa0a8" strokeWidth={3} />)}
+          <circle cx={950} cy={930} r={12} fill="#3a3a40" {...O(3)} />
+          <path d="M1070 862 L 1088 1010" stroke="#7a5532" strokeWidth={14} strokeLinecap="round" />
+          <circle cx={1090} cy={1024} r={18} fill="#2a2a2e" {...O(3)} />
+          <rect x={1040} y={930} width={100} height={12} rx={4} fill="#5a5f68" {...O(3)} />
+          {/* the President: seated, smiling, holding his fishing rod out over the rail */}
+          <Per o="fdr" a="talk" x={1000} y={1007} s={0.8} t={t} id="fdr" face={FACES.satisfied}
+            pose={{ ...IDLE, armL: [24, 40], armR: [80, 40], legL: [92, -92], legR: [96, -94] }} />
+          <rect x={890} y={840} width={196} height={22} rx={6} fill="#8a6038" {...O(4)} />
+          <line x1={1150} y1={760} x2={1560} y2={330} stroke="#8a5a2b" strokeWidth={9} strokeLinecap="round" />
+          <path d={`M1560 330 Q 1585 ${500 + bob} 1590 ${690 + bob}`} fill="none" stroke="#e8e0d0" strokeWidth={2.5} />
+          <circle cx={1590} cy={694 + bob} r={9} fill="#e8352b" {...O(2)} /><ellipse cx={1590} cy={704} rx={34} ry={6} fill="none" stroke="#ffcf7a" strokeWidth={2} opacity={0.7} />
           <T3 x={760} y={240} size={70}>AUGUST 1943</T3>
         </Sc>
       );
