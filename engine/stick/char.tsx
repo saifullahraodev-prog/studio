@@ -1,0 +1,226 @@
+// Stickbelievable: the channel's stickman. Tapered ink limbs, a big paper head with a three-quarter face,
+// and one signature trait in the accent colour (scarf, aviator goggles or professor glasses + bow tie).
+// Palette: parchment paper, charcoal ink, one accent. Origin = between the feet on the ground, facing +x.
+import React from "react";
+
+export const PAPER = "#F4F1EA", PAPER_D = "#E8E1D2", INK = "#1E1E1E", INK_BACK = "#5A554D";
+export const HEAD = "#FBF8F1", SHADE = "#E4DBCB";
+export type Trait = "scarf" | "aviator" | "professor";
+export const ACCENT: Record<Trait, string> = { scarf: "#D7263D", aviator: "#F2A007", professor: "#1F8A8A" };
+export const TRAIT_NAME: Record<Trait, string> = { scarf: "THE SCARF", aviator: "THE AVIATOR", professor: "THE PROFESSOR" };
+
+export type Pose = {
+  lean: number; tilt: number; hipY: number;
+  armL: [number, number]; armR: [number, number]; legL: [number, number]; legR: [number, number];
+  sx?: number; sy?: number;
+};
+export type Expr = "calm" | "happy" | "shocked" | "angry" | "worried" | "sly" | "determined";
+
+export const POSE: Record<string, Pose> = {
+  stand: { lean: 0, tilt: 0, hipY: 0, armL: [-12, 6], armR: [12, -6], legL: [-6, 2], legR: [6, -2] },
+  hero: { lean: 3, tilt: 7, hipY: 0, armL: [-38, 100], armR: [28, 78], legL: [-9, 4], legR: [11, -5] },
+  run: { lean: 16, tilt: -4, hipY: -14, armL: [-52, 80], armR: [62, 72], legL: [-32, -82], legR: [58, -72] },
+  shock: { lean: -6, tilt: -9, hipY: 46, armL: [-122, -38], armR: [124, 36], legL: [-22, -42], legR: [30, -52], sx: 0.94, sy: 1.07 },
+  aha: { lean: -3, tilt: 9, hipY: 0, armL: [-34, 98], armR: [138, 22], legL: [-7, 3], legR: [13, -6] },
+  think: { lean: 2, tilt: 12, hipY: 0, armL: [-20, 120], armR: [20, 150], legL: [-5, 2], legR: [9, -3] },
+};
+
+const D = Math.PI / 180;
+const R = 72, TORSO = 112, UPPER = 64, LOWER = 60, THIGH = 74, SHIN = 72, HIP = THIGH + SHIN + 6;
+type P = [number, number];
+const dv = (a: number, L: number): P => [Math.sin(a * D) * L, Math.cos(a * D) * L];
+const add = (p: P, q: P): P => [p[0] + q[0], p[1] + q[1]];
+const mul = (p: P, k: number): P => [p[0] * k, p[1] * k];
+
+// a tapered ink stroke from a (width w0) to b (width w1), with round ends
+export const Seg: React.FC<{ a: P; b: P; w0: number; w1: number; fill?: string }> = ({ a, b, w0, w1, fill = INK }) => {
+  const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
+  const pts = [[a[0] + nx * w0 / 2, a[1] + ny * w0 / 2], [b[0] + nx * w1 / 2, b[1] + ny * w1 / 2], [b[0] - nx * w1 / 2, b[1] - ny * w1 / 2], [a[0] - nx * w0 / 2, a[1] - ny * w0 / 2]];
+  return <g fill={fill}><polygon points={pts.map((p) => p.join(",")).join(" ")} /><circle cx={a[0]} cy={a[1]} r={w0 / 2} /><circle cx={b[0]} cy={b[1]} r={w1 / 2} /></g>;
+};
+
+// a flowing ribbon (scarf tails): points along the centre line, width by position 0..1
+export const Ribbon: React.FC<{ pts: P[]; w: (s: number) => number; fill: string; sw?: number }> = ({ pts, w, fill, sw = 5 }) => {
+  const L: P[] = [], Rr: P[] = [];
+  pts.forEach((p, i) => {
+    const q = pts[Math.min(i + 1, pts.length - 1)], o = pts[Math.max(i - 1, 0)];
+    const dx = q[0] - o[0], dy = q[1] - o[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, ww = w(i / (pts.length - 1)) / 2;
+    L.push([p[0] + nx * ww, p[1] + ny * ww]); Rr.push([p[0] - nx * ww, p[1] - ny * ww]);
+  });
+  const d = "M" + L.map((p) => p.join(" ")).join(" L") + " L" + Rr.reverse().map((p) => p.join(" ")).join(" L") + " Z";
+  return <path d={d} fill={fill} stroke={INK} strokeWidth={sw} strokeLinejoin="round" />;
+};
+
+// ---------- face ----------
+const EYES: P[] = [[-8, -2], [36, -2]];
+const Eye: React.FC<{ c: P; i: number; expr: Expr; id: string; look: number }> = ({ c, i, expr, id, look }) => {
+  const big = expr === "shocked";
+  const rx = big ? 16 : 14, ry = big ? 21 : 18, pr = big ? 4.5 : 6.5;
+  const inner = i === 0 ? 1 : -1; // which way is the nose side
+  const cid = `${id}-eye${i}`;
+  // eyelid: y of the lid line at the outer and inner corner (relative to eye centre), or null
+  const lid: [number, number] | null =
+    expr === "angry" ? [-ry - 2, -4] : expr === "determined" ? [-ry + 2, -7] : expr === "sly" ? [-2, -2] : expr === "worried" ? [-6, -ry] : null;
+  const ox = c[0] - inner * rx, ix = c[0] + inner * rx;
+  return (
+    <g>
+      <defs><clipPath id={cid}><ellipse cx={c[0]} cy={c[1]} rx={rx} ry={ry} /></clipPath></defs>
+      <ellipse cx={c[0]} cy={c[1]} rx={rx} ry={ry} fill="#ffffff" />
+      <g clipPath={`url(#${cid})`}>
+        <circle cx={c[0] + look} cy={c[1] + (expr === "sly" ? 6 : 3)} r={pr} fill={INK} />
+        <circle cx={c[0] + look + 2} cy={c[1] + 1} r={pr * 0.32} fill="#ffffff" />
+        {lid && <path d={`M${ox - 4} ${c[1] - ry - 6} L${ix + 4 * inner} ${c[1] - ry - 6} L${ix + 4 * inner} ${c[1] + lid[1]} L${ox - 4 * inner} ${c[1] + lid[0]} Z`} fill={HEAD} />}
+        {lid && <path d={`M${ox - 4 * inner} ${c[1] + lid[0]} L${ix + 4 * inner} ${c[1] + lid[1]}`} stroke={INK} strokeWidth={4} />}
+      </g>
+      <ellipse cx={c[0]} cy={c[1]} rx={rx} ry={ry} fill="none" stroke={INK} strokeWidth={4} />
+    </g>
+  );
+};
+const Brow: React.FC<{ c: P; i: number; expr: Expr }> = ({ c, i, expr }) => {
+  const inner = i === 0 ? 1 : -1, y = c[1] - 32;
+  const o: P = [c[0] - inner * 14, y], n: P = [c[0] + inner * 12, y];
+  let d: string;
+  switch (expr) {
+    case "shocked": d = `M${o[0]} ${y - 12} Q ${c[0]} ${y - 24} ${n[0]} ${y - 12}`; break;
+    case "happy": d = `M${o[0]} ${y - 2} Q ${c[0]} ${y - 13} ${n[0]} ${y - 3}`; break;
+    case "angry": d = `M${o[0]} ${y - 8} L ${n[0]} ${y + 8}`; break;
+    case "determined": d = `M${o[0]} ${y - 4} L ${n[0]} ${y + 4}`; break;
+    case "worried": d = `M${o[0]} ${y + 4} Q ${c[0]} ${y - 2} ${n[0]} ${y - 10}`; break;
+    case "sly": d = i === 1 ? `M${o[0]} ${y - 8} Q ${c[0]} ${y - 20} ${n[0]} ${y - 8}` : `M${o[0]} ${y + 2} L ${n[0]} ${y + 2}`; break;
+    default: d = `M${o[0]} ${y} Q ${c[0]} ${y - 7} ${n[0]} ${y}`;
+  }
+  return <path d={d} fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" />;
+};
+const Mouth: React.FC<{ expr: Expr; accent: string }> = ({ expr }) => {
+  const x = 14, y = 34;
+  switch (expr) {
+    case "happy": return <g><path d={`M${x - 20} ${y - 4} Q ${x} ${y + 24} ${x + 20} ${y - 4} Z`} fill={INK} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d={`M${x - 8} ${y + 10} Q ${x} ${y + 2} ${x + 9} ${y + 10} Q ${x} ${y + 16} ${x - 8} ${y + 10} Z`} fill="#c8484f" /></g>;
+    case "shocked": return <ellipse cx={x} cy={y + 6} rx={10} ry={14} fill={INK} />;
+    case "angry": return <g><rect x={x - 18} y={y - 2} width={36} height={16} rx={6} fill="#ffffff" stroke={INK} strokeWidth={4} /><line x1={x - 16} y1={y + 6} x2={x + 16} y2={y + 6} stroke={INK} strokeWidth={3} /></g>;
+    case "worried": return <path d={`M${x - 18} ${y + 6} q 6 -7 12 0 q 6 7 12 0 q 6 -7 12 0`} fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />;
+    case "sly": return <path d={`M${x - 16} ${y + 6} Q ${x + 2} ${y + 12} ${x + 18} ${y - 4}`} fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" />;
+    case "determined": return <path d={`M${x - 14} ${y + 6} Q ${x} ${y + 2} ${x + 16} ${y + 6}`} fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" />;
+    default: return <path d={`M${x - 15} ${y} Q ${x} ${y + 12} ${x + 16} ${y}`} fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" />;
+  }
+};
+
+// ---------- head (origin = head centre, facing +x) ----------
+export const Head: React.FC<{ trait: Trait; expr: Expr; id: string; look?: number }> = ({ trait, expr, id, look = 3 }) => {
+  const acc = ACCENT[trait], hid = `${id}-head`;
+  return (
+    <g>
+      <defs><clipPath id={hid}><circle r={R} /></clipPath></defs>
+      {trait === "professor" && <g fill={INK}>{[150, 175, 200, 225, 250, 275].map((a, i) => { const p = dv(a, R - 2); return <circle key={i} cx={p[0]} cy={p[1]} r={20 + (i % 2) * 6} />; })}</g>}
+      <circle r={R} fill={HEAD} />
+      <g clipPath={`url(#${hid})`}>
+        <rect x={-R} y={-R} width={2 * R} height={2 * R} fill={SHADE} />
+        <circle cx={10} cy={-10} r={R} fill={HEAD} />
+        {trait === "aviator" && <g>
+          <path d={`M${-R} ${-R} H${R} V-38 Q 10 -30 ${-R} -24 Z`} fill={INK} />
+          <path d="M-72 -30 Q -52 -36 -44 -30 Q -42 0 -50 18 Q -62 22 -74 14 Z" fill={INK} />
+          <path d="M-60 -48 Q 0 -60 64 -50" fill="none" stroke={HEAD} strokeWidth={2.5} strokeDasharray="5 6" opacity={0.6} />
+        </g>}
+      </g>
+      {trait === "scarf" && <g fill="none" stroke={INK} strokeWidth={7} strokeLinecap="round">
+        <path d="M-18 -66 Q -34 -92 -6 -86" /><path d="M2 -68 Q 2 -98 24 -82" />
+      </g>}
+      <circle r={R} fill="none" stroke={INK} strokeWidth={7} />
+      {EYES.map((c, i) => <Eye key={i} c={c} i={i} expr={expr} id={id} look={look} />)}
+      {trait !== "aviator" && EYES.map((c, i) => <Brow key={i} c={c} i={i} expr={expr} />)}
+      {trait === "aviator" && EYES.map((c, i) => <Brow key={i} c={[c[0], c[1] + 2]} i={i} expr={expr} />)}
+      <Mouth expr={expr} accent={acc} />
+      {trait === "aviator" && <path d="M-50 16 Q -20 64 26 62" fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />}
+      {trait === "aviator" && <g>
+        <path d="M-64 -46 Q 0 -62 66 -44" fill="none" stroke={INK} strokeWidth={10} />
+        {[[-2, -54], [40, -52]].map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r={17} fill={acc} stroke={INK} strokeWidth={6} />
+          <path d={`M${x - 9} ${y - 3} Q ${x - 7} ${y - 10} ${x} ${y - 11}`} fill="none" stroke="#fff6dc" strokeWidth={4} strokeLinecap="round" /></g>)}
+        <path d="M15 -54 Q 19 -60 23 -54" fill="none" stroke={INK} strokeWidth={6} />
+      </g>}
+      {trait === "professor" && <g fill="none" stroke={INK}>
+        {EYES.map((c, i) => <circle key={i} cx={c[0]} cy={c[1]} r={23} strokeWidth={5.5} fill="#ffffff" fillOpacity={0.12} />)}
+        <path d="M15 -4 Q 14 -10 13 -4" strokeWidth={5} />
+        <path d="M-31 -6 L -64 -14" strokeWidth={5} />
+        <path d={`M${EYES[1][0] + 8} ${-18} Q ${EYES[1][0] + 13} ${-14} ${EYES[1][0] + 14} ${-8}`} stroke="#ffffff" strokeWidth={3.5} strokeLinecap="round" opacity={0.9} />
+      </g>}
+    </g>
+  );
+};
+
+// ---------- the whole stickman ----------
+export type StickProps = {
+  trait: Trait; pose: Pose; expr: Expr; id: string; x: number; y: number; s: number;
+  t?: number; flip?: boolean; look?: number; prop?: "none" | "bulb" | "roll"; shadow?: boolean;
+};
+export const Stick: React.FC<StickProps> = ({ trait, pose: p, expr, id, x, y, s, t = 0, flip, look, prop = "none", shadow = true }) => {
+  const acc = ACCENT[trait];
+  const hip: P = [0, -HIP - p.hipY];
+  const u: P = [Math.sin(p.lean * D), -Math.cos(p.lean * D)];
+  const neck = add(hip, mul(u, TORSO)), shoulder = add(hip, mul(u, TORSO - 18));
+  const uh: P = [Math.sin((p.lean + p.tilt) * D), -Math.cos((p.lean + p.tilt) * D)];
+  const hc = add(neck, mul(uh, R - 2));
+  const leg = (side: number, a: [number, number]) => { const h: P = [hip[0] + side * 5, hip[1]]; const k = add(h, dv(a[0], THIGH)); return { h, k, f: add(k, dv(a[0] + a[1], SHIN)), sa: a[0] + a[1] }; };
+  const arm = (a: [number, number]) => { const e = add(shoulder, dv(a[0], UPPER)); return { e, h: add(e, dv(a[0] + a[1], LOWER)) }; };
+  const lL = leg(-1, p.legL), lR = leg(1, p.legR), aL = arm(p.armL), aR = arm(p.armR);
+  const Boot = ({ f, sa, c }: { f: P; sa: number; c: string }) => <g transform={`translate(${f[0]} ${f[1]}) rotate(${-sa})`}>
+    <path d="M-8 -9 Q 4 -12 14 -6 Q 26 -2 26 6 L -10 6 Q -14 0 -8 -9 Z" fill={c} /></g>;
+  const Limb = ({ a, b, c, w0, w1, wm, col }: { a: P; b: P; c: P; w0: number; wm: number; w1: number; col: string }) =>
+    <g><Seg a={a} b={b} w0={w0} w1={wm} fill={col} /><Seg a={b} b={c} w0={wm} w1={w1} fill={col} /></g>;
+  // scarf tails flutter behind the neck
+  const tail = (k: number, amp: number) => Array.from({ length: 14 }).map((_, i): P => {
+    const q = i / 13; return [neck[0] - 12 - q * (150 + k * 20), neck[1] + 8 + q * (26 + k * 30) + Math.sin(t * 0.22 + q * 5 + k) * amp * q];
+  });
+  const sc = `translate(${x} ${y}) scale(${(flip ? -1 : 1) * s} ${s})`;
+  const sq = `scale(${p.sx ?? 1} ${p.sy ?? 1})`;
+  return (
+    <g transform={sc}>
+      {shadow && <ellipse cx={0} cy={4} rx={78 * (1 - Math.min(0.5, p.hipY / 200))} ry={13} fill={INK} opacity={0.13} />}
+      <g transform={sq}>
+        {trait === "scarf" && <g>
+          <Ribbon pts={tail(1, 16)} w={(q) => 24 - q * 8} fill={acc} />
+          <Ribbon pts={tail(0, 12)} w={(q) => 26 - q * 8} fill={acc} />
+          {[0, 1].map((k) => { const e = tail(k, k ? 16 : 12)[13]; return <g key={k} stroke={INK} strokeWidth={4} strokeLinecap="round">{[-7, 0, 7].map((o) => <line key={o} x1={e[0]} y1={e[1] + o} x2={e[0] - 14} y2={e[1] + o + 2} />)}</g>; })}
+        </g>}
+        <Limb a={lL.h} b={lL.k} c={lL.f} w0={19} wm={15} w1={12} col={INK_BACK} />
+        <Boot f={lL.f} sa={lL.sa} c={INK_BACK} />
+        <Limb a={shoulder} b={aL.e} c={aL.h} w0={15} wm={12} w1={10} col={INK_BACK} />
+        <circle cx={aL.h[0]} cy={aL.h[1]} r={11} fill={INK_BACK} />
+        <Seg a={hip} b={neck} w0={18} w1={24} />
+        <Limb a={lR.h} b={lR.k} c={lR.f} w0={20} wm={16} w1={12} col={INK} />
+        <Boot f={lR.f} sa={lR.sa} c={INK} />
+        <g transform={`translate(${hc[0]} ${hc[1]}) rotate(${p.lean + p.tilt})`}><Head trait={trait} expr={expr} id={id} look={look} /></g>
+        {trait === "scarf" && <g transform={`translate(${neck[0]} ${neck[1] + 8}) rotate(${p.lean})`}>
+          <rect x={-34} y={-14} width={68} height={28} rx={14} fill={acc} stroke={INK} strokeWidth={6} />
+          <path d="M-20 -12 Q -16 0 -20 12 M 2 -13 Q 6 0 2 13" fill="none" stroke={INK} strokeWidth={3} opacity={0.45} />
+        </g>}
+        {trait === "professor" && <g transform={`translate(${neck[0]} ${neck[1] + 4}) rotate(${p.lean})`}>
+          <path d="M0 0 L -30 -16 L -30 16 Z M0 0 L 30 -16 L 30 16 Z" fill={acc} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+          <rect x={-8} y={-9} width={16} height={18} rx={5} fill={acc} stroke={INK} strokeWidth={5} />
+        </g>}
+        {trait === "aviator" && <g transform={`translate(${neck[0]} ${neck[1] + 2}) rotate(${p.lean})`}>
+          <path d="M-26 -8 Q 0 8 26 -8 L 20 10 Q 0 22 -20 10 Z" fill={acc} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+        </g>}
+        <Limb a={shoulder} b={aR.e} c={aR.h} w0={16} wm={13} w1={10} col={INK} />
+        <circle cx={aR.h[0]} cy={aR.h[1]} r={12} fill={INK} />
+        {prop === "bulb" && <Bulb x={aR.h[0]} y={aR.h[1] - 70} acc={acc} />}
+        {prop === "roll" && <g transform={`translate(${aR.h[0]} ${aR.h[1]}) rotate(-28)`}>
+          <rect x={-70} y={-16} width={140} height={32} rx={6} fill={PAPER_D} stroke={INK} strokeWidth={5} />
+          <ellipse cx={70} cy={0} rx={8} ry={16} fill={PAPER} stroke={INK} strokeWidth={5} /><path d="M70 0 m -3 0 a 3 3 0 1 0 6 0" fill="none" stroke={INK} strokeWidth={3} />
+          <rect x={-22} y={-17} width={14} height={34} fill={acc} stroke={INK} strokeWidth={4} />
+          <circle r={12} fill={INK} />
+        </g>}
+      </g>
+    </g>
+  );
+};
+
+export const Bulb: React.FC<{ x: number; y: number; acc: string; s?: number }> = ({ x, y, acc, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    {Array.from({ length: 8 }).map((_, i) => { const a = (i / 8) * 360 - 90, p0 = [Math.cos(a * D) * 50, Math.sin(a * D) * 50 - 6], p1 = [Math.cos(a * D) * 74, Math.sin(a * D) * 74 - 6];
+      return <line key={i} x1={p0[0]} y1={p0[1]} x2={p1[0]} y2={p1[1]} stroke={acc} strokeWidth={8} strokeLinecap="round" />; })}
+    <path d="M-28 -6 A 30 30 0 1 1 28 -6 Q 18 10 16 24 L -16 24 Q -18 10 -28 -6 Z" fill="#fffbe9" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+    <path d="M-8 22 L -4 2 L 4 10 L 8 22" fill="none" stroke={INK} strokeWidth={3.5} />
+    <rect x={-17} y={24} width={34} height={16} rx={4} fill={PAPER_D} stroke={INK} strokeWidth={5} />
+    <path d="M-12 -18 Q -8 -28 2 -30" fill="none" stroke={INK} strokeWidth={4} strokeLinecap="round" opacity={0.35} />
+  </g>
+);
