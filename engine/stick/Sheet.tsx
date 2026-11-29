@@ -78,7 +78,7 @@ const Card: React.FC<{ x: number; y: number; w: number; h: number }> = ({ x, y, 
 
 const FACES: Expr[] = ["happy", "shocked", "angry", "worried", "sly"];
 const FACE_LABEL: Record<string, string> = { happy: "HAPPY", shocked: "SHOCKED", angry: "ANGRY", worried: "WORRIED", sly: "SLY" };
-const LETTER: Record<Trait, string> = { scarf: "A", aviator: "B", professor: "C" };
+const LETTER: Record<Trait, string> = { scarf: "A", aviator: "B", professor: "C", none: "" };
 
 const OptionSheet: React.FC<{ trait: Trait; t: number }> = ({ trait, t }) => {
   const acc = ACCENT[trait];

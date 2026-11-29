@@ -1,7 +1,7 @@
 # Stickbelievable Short #1: "The Man Who Walked Into the Smoke"
 
 Channel: Stickbelievable · Format: Short, 9:16, target ~60 s (~160 words) · Star: The Scarf (narrator/guide, appears in cut-aways)
-Status: DRAFT for GATE A (owner approval)
+Status: GATE A APPROVED by owner 2026-11-30
 
 **Title:** He Walked Into a Poison Tunnel… and the Papers Ignored Him
 **Alt titles:** The Inventor Who Had to Pretend to Be His Own Assistant · An Elephant Inspired This Life-Saving Mask
