@@ -1,0 +1,887 @@
+[
+ {
+  "word": "July,",
+  "start": 0.0,
+  "end": 0.2
+ },
+ {
+  "word": "1916.",
+  "start": 0.74,
+  "end": 1.58
+ },
+ {
+  "word": "A",
+  "start": 2.3,
+  "end": 2.46
+ },
+ {
+  "word": "tunnel",
+  "start": 2.46,
+  "end": 2.72
+ },
+ {
+  "word": "under",
+  "start": 2.72,
+  "end": 2.98
+ },
+ {
+  "word": "Lake",
+  "start": 2.98,
+  "end": 3.26
+ },
+ {
+  "word": "Erie",
+  "start": 3.26,
+  "end": 3.58
+ },
+ {
+  "word": "just",
+  "start": 3.58,
+  "end": 3.88
+ },
+ {
+  "word": "exploded.",
+  "start": 3.88,
+  "end": 4.44
+ },
+ {
+  "word": "Two",
+  "start": 5.12,
+  "end": 5.3
+ },
+ {
+  "word": "rescue",
+  "start": 5.3,
+  "end": 5.6
+ },
+ {
+  "word": "teams",
+  "start": 5.6,
+  "end": 5.94
+ },
+ {
+  "word": "went",
+  "start": 5.94,
+  "end": 6.18
+ },
+ {
+  "word": "in",
+  "start": 6.18,
+  "end": 6.3
+ },
+ {
+  "word": "after",
+  "start": 6.3,
+  "end": 6.52
+ },
+ {
+  "word": "the",
+  "start": 6.52,
+  "end": 6.66
+ },
+ {
+  "word": "workers.",
+  "start": 6.66,
+  "end": 6.9
+ },
+ {
+  "word": "Most",
+  "start": 7.68,
+  "end": 8.04
+ },
+ {
+  "word": "of",
+  "start": 8.04,
+  "end": 8.16
+ },
+ {
+  "word": "them",
+  "start": 8.16,
+  "end": 8.26
+ },
+ {
+  "word": "never",
+  "start": 8.26,
+  "end": 8.46
+ },
+ {
+  "word": "came",
+  "start": 8.46,
+  "end": 8.66
+ },
+ {
+  "word": "out.",
+  "start": 8.66,
+  "end": 8.88
+ },
+ {
+  "word": "The",
+  "start": 9.52,
+  "end": 9.68
+ },
+ {
+  "word": "killer",
+  "start": 9.68,
+  "end": 9.96
+ },
+ {
+  "word": "was",
+  "start": 9.96,
+  "end": 10.26
+ },
+ {
+  "word": "the",
+  "start": 10.26,
+  "end": 10.42
+ },
+ {
+  "word": "gas.",
+  "start": 10.42,
+  "end": 10.66
+ },
+ {
+  "word": "And",
+  "start": 11.36,
+  "end": 11.76
+ },
+ {
+  "word": "it",
+  "start": 11.76,
+  "end": 11.86
+ },
+ {
+  "word": "hangs",
+  "start": 11.86,
+  "end": 12.14
+ },
+ {
+  "word": "right",
+  "start": 12.14,
+  "end": 12.4
+ },
+ {
+  "word": "at",
+  "start": 12.4,
+  "end": 12.52
+ },
+ {
+  "word": "head",
+  "start": 12.52,
+  "end": 12.7
+ },
+ {
+  "word": "height.",
+  "start": 12.7,
+  "end": 12.92
+ },
+ {
+  "word": "In",
+  "start": 13.86,
+  "end": 14.04
+ },
+ {
+  "word": "1916,",
+  "start": 14.04,
+  "end": 14.74
+ },
+ {
+  "word": "nobody",
+  "start": 15.06,
+  "end": 15.28
+ },
+ {
+  "word": "had",
+  "start": 15.28,
+  "end": 15.58
+ },
+ {
+  "word": "a",
+  "start": 15.58,
+  "end": 15.66
+ },
+ {
+  "word": "mask",
+  "start": 15.66,
+  "end": 15.96
+ },
+ {
+  "word": "that",
+  "start": 15.96,
+  "end": 16.16
+ },
+ {
+  "word": "worked",
+  "start": 16.16,
+  "end": 16.36
+ },
+ {
+  "word": "down",
+  "start": 16.36,
+  "end": 16.58
+ },
+ {
+  "word": "there,",
+  "start": 16.58,
+  "end": 16.84
+ },
+ {
+  "word": "except",
+  "start": 17.26,
+  "end": 17.62
+ },
+ {
+  "word": "one",
+  "start": 17.62,
+  "end": 18.0
+ },
+ {
+  "word": "man,",
+  "start": 18.0,
+  "end": 18.3
+ },
+ {
+  "word": "Garrett",
+  "start": 18.9,
+  "end": 19.14
+ },
+ {
+  "word": "Morgan,",
+  "start": 19.14,
+  "end": 19.5
+ },
+ {
+  "word": "a",
+  "start": 20.14,
+  "end": 20.28
+ },
+ {
+  "word": "Cleveland",
+  "start": 20.28,
+  "end": 20.56
+ },
+ {
+  "word": "inventor",
+  "start": 20.56,
+  "end": 21.0
+ },
+ {
+  "word": "who",
+  "start": 21.0,
+  "end": 21.28
+ },
+ {
+  "word": "left",
+  "start": 21.28,
+  "end": 21.44
+ },
+ {
+  "word": "school",
+  "start": 21.44,
+  "end": 21.76
+ },
+ {
+  "word": "after",
+  "start": 21.76,
+  "end": 22.04
+ },
+ {
+  "word": "sixth",
+  "start": 22.04,
+  "end": 22.3
+ },
+ {
+  "word": "grade.",
+  "start": 22.3,
+  "end": 22.6
+ },
+ {
+  "word": "Years",
+  "start": 23.52,
+  "end": 23.78
+ },
+ {
+  "word": "earlier,",
+  "start": 23.78,
+  "end": 24.22
+ },
+ {
+  "word": "he'd",
+  "start": 24.4,
+  "end": 24.56
+ },
+ {
+  "word": "watched",
+  "start": 24.56,
+  "end": 24.82
+ },
+ {
+  "word": "circus",
+  "start": 24.82,
+  "end": 25.18
+ },
+ {
+  "word": "elephants",
+  "start": 25.18,
+  "end": 25.54
+ },
+ {
+  "word": "poke",
+  "start": 25.54,
+  "end": 25.9
+ },
+ {
+  "word": "their",
+  "start": 25.9,
+  "end": 26.08
+ },
+ {
+  "word": "trunks",
+  "start": 26.08,
+  "end": 26.3
+ },
+ {
+  "word": "under",
+  "start": 26.3,
+  "end": 26.5
+ },
+ {
+  "word": "the",
+  "start": 26.5,
+  "end": 26.62
+ },
+ {
+  "word": "tent",
+  "start": 26.62,
+  "end": 26.82
+ },
+ {
+  "word": "for",
+  "start": 26.82,
+  "end": 26.98
+ },
+ {
+  "word": "fresh",
+  "start": 26.98,
+  "end": 27.24
+ },
+ {
+  "word": "air.",
+  "start": 27.24,
+  "end": 27.5
+ },
+ {
+  "word": "So",
+  "start": 27.96,
+  "end": 28.2
+ },
+ {
+  "word": "he",
+  "start": 28.2,
+  "end": 28.34
+ },
+ {
+  "word": "built",
+  "start": 28.34,
+  "end": 28.52
+ },
+ {
+  "word": "a",
+  "start": 28.52,
+  "end": 28.64
+ },
+ {
+  "word": "hood",
+  "start": 28.64,
+  "end": 28.86
+ },
+ {
+  "word": "with",
+  "start": 28.86,
+  "end": 29.02
+ },
+ {
+  "word": "a",
+  "start": 29.02,
+  "end": 29.18
+ },
+ {
+  "word": "long",
+  "start": 29.18,
+  "end": 29.38
+ },
+ {
+  "word": "tube",
+  "start": 29.38,
+  "end": 29.68
+ },
+ {
+  "word": "hanging",
+  "start": 29.68,
+  "end": 29.96
+ },
+ {
+  "word": "near",
+  "start": 29.96,
+  "end": 30.2
+ },
+ {
+  "word": "the",
+  "start": 30.2,
+  "end": 30.3
+ },
+ {
+  "word": "floor,",
+  "start": 30.3,
+  "end": 30.58
+ },
+ {
+  "word": "where",
+  "start": 30.82,
+  "end": 30.94
+ },
+ {
+  "word": "the",
+  "start": 30.94,
+  "end": 31.04
+ },
+ {
+  "word": "clean",
+  "start": 31.04,
+  "end": 31.26
+ },
+ {
+  "word": "air",
+  "start": 31.26,
+  "end": 31.44
+ },
+ {
+  "word": "is.",
+  "start": 31.44,
+  "end": 31.64
+ },
+ {
+  "word": "The",
+  "start": 32.12,
+  "end": 32.42
+ },
+ {
+  "word": "police",
+  "start": 32.42,
+  "end": 32.64
+ },
+ {
+  "word": "called",
+  "start": 32.64,
+  "end": 32.88
+ },
+ {
+  "word": "him.",
+  "start": 32.88,
+  "end": 33.06
+ },
+ {
+  "word": "He",
+  "start": 33.44,
+  "end": 33.58
+ },
+ {
+  "word": "grabbed",
+  "start": 33.58,
+  "end": 33.84
+ },
+ {
+  "word": "his",
+  "start": 33.84,
+  "end": 33.96
+ },
+ {
+  "word": "brother",
+  "start": 33.96,
+  "end": 34.18
+ },
+ {
+  "word": "and",
+  "start": 34.18,
+  "end": 34.44
+ },
+ {
+  "word": "drove",
+  "start": 34.44,
+  "end": 34.66
+ },
+ {
+  "word": "there",
+  "start": 34.66,
+  "end": 34.88
+ },
+ {
+  "word": "in",
+  "start": 34.88,
+  "end": 35.02
+ },
+ {
+  "word": "his",
+  "start": 35.02,
+  "end": 35.12
+ },
+ {
+  "word": "pajamas.",
+  "start": 35.12,
+  "end": 35.46
+ },
+ {
+  "word": "He",
+  "start": 36.24,
+  "end": 36.44
+ },
+ {
+  "word": "walked",
+  "start": 36.44,
+  "end": 36.7
+ },
+ {
+  "word": "into",
+  "start": 36.7,
+  "end": 36.9
+ },
+ {
+  "word": "the",
+  "start": 36.9,
+  "end": 37.04
+ },
+ {
+  "word": "smoke",
+  "start": 37.04,
+  "end": 37.34
+ },
+ {
+  "word": "and",
+  "start": 37.34,
+  "end": 38.06
+ },
+ {
+  "word": "carried",
+  "start": 38.06,
+  "end": 38.42
+ },
+ {
+  "word": "men",
+  "start": 38.42,
+  "end": 38.66
+ },
+ {
+  "word": "out",
+  "start": 38.66,
+  "end": 38.94
+ },
+ {
+  "word": "alive.",
+  "start": 38.94,
+  "end": 39.38
+ },
+ {
+  "word": "The",
+  "start": 40.34,
+  "end": 40.56
+ },
+ {
+  "word": "next",
+  "start": 40.56,
+  "end": 40.74
+ },
+ {
+  "word": "day,",
+  "start": 40.74,
+  "end": 40.98
+ },
+ {
+  "word": "the",
+  "start": 41.06,
+  "end": 41.12
+ },
+ {
+  "word": "newspapers",
+  "start": 41.12,
+  "end": 41.36
+ },
+ {
+  "word": "praised",
+  "start": 41.36,
+  "end": 41.86
+ },
+ {
+  "word": "everyone",
+  "start": 41.86,
+  "end": 42.3
+ },
+ {
+  "word": "else,",
+  "start": 42.3,
+  "end": 42.66
+ },
+ {
+  "word": "not",
+  "start": 43.12,
+  "end": 43.34
+ },
+ {
+  "word": "him.",
+  "start": 43.34,
+  "end": 43.54
+ },
+ {
+  "word": "Because",
+  "start": 44.22,
+  "end": 44.54
+ },
+ {
+  "word": "he",
+  "start": 44.54,
+  "end": 44.68
+ },
+ {
+  "word": "was",
+  "start": 44.68,
+  "end": 44.8
+ },
+ {
+  "word": "black,",
+  "start": 44.8,
+  "end": 45.08
+ },
+ {
+  "word": "he'd",
+  "start": 45.44,
+  "end": 45.6
+ },
+ {
+  "word": "sold",
+  "start": 45.6,
+  "end": 45.8
+ },
+ {
+  "word": "his",
+  "start": 45.8,
+  "end": 45.96
+ },
+ {
+  "word": "hood",
+  "start": 45.96,
+  "end": 46.12
+ },
+ {
+  "word": "by",
+  "start": 46.12,
+  "end": 46.28
+ },
+ {
+  "word": "hiring",
+  "start": 46.28,
+  "end": 46.54
+ },
+ {
+  "word": "a",
+  "start": 46.54,
+  "end": 46.7
+ },
+ {
+  "word": "white",
+  "start": 46.7,
+  "end": 46.9
+ },
+ {
+  "word": "actor",
+  "start": 46.9,
+  "end": 47.28
+ },
+ {
+  "word": "to",
+  "start": 47.28,
+  "end": 47.42
+ },
+ {
+  "word": "play",
+  "start": 47.42,
+  "end": 47.58
+ },
+ {
+  "word": "the",
+  "start": 47.58,
+  "end": 47.72
+ },
+ {
+  "word": "inventor",
+  "start": 47.72,
+  "end": 48.08
+ },
+ {
+  "word": "while",
+  "start": 48.08,
+  "end": 48.66
+ },
+ {
+  "word": "he",
+  "start": 48.66,
+  "end": 48.82
+ },
+ {
+  "word": "pretended",
+  "start": 48.82,
+  "end": 49.16
+ },
+ {
+  "word": "to",
+  "start": 49.16,
+  "end": 49.32
+ },
+ {
+  "word": "be",
+  "start": 49.32,
+  "end": 49.42
+ },
+ {
+  "word": "the",
+  "start": 49.42,
+  "end": 49.54
+ },
+ {
+  "word": "assistant.",
+  "start": 49.54,
+  "end": 49.84
+ },
+ {
+  "word": "So",
+  "start": 50.64,
+  "end": 50.96
+ },
+ {
+  "word": "he",
+  "start": 50.96,
+  "end": 51.18
+ },
+ {
+  "word": "invented",
+  "start": 51.18,
+  "end": 51.46
+ },
+ {
+  "word": "again",
+  "start": 51.46,
+  "end": 51.72
+ },
+ {
+  "word": "a",
+  "start": 51.72,
+  "end": 52.38
+ },
+ {
+  "word": "traffic",
+  "start": 52.38,
+  "end": 52.66
+ },
+ {
+  "word": "signal",
+  "start": 52.66,
+  "end": 53.06
+ },
+ {
+  "word": "that",
+  "start": 53.06,
+  "end": 53.26
+ },
+ {
+  "word": "stopped",
+  "start": 53.26,
+  "end": 53.5
+ },
+ {
+  "word": "everyone",
+  "start": 53.5,
+  "end": 53.88
+ },
+ {
+  "word": "before",
+  "start": 53.88,
+  "end": 54.24
+ },
+ {
+  "word": "it",
+  "start": 54.24,
+  "end": 54.48
+ },
+ {
+  "word": "changed.",
+  "start": 54.48,
+  "end": 54.8
+ },
+ {
+  "word": "That",
+  "start": 54.8,
+  "end": 55.5
+ },
+ {
+  "word": "pause",
+  "start": 55.5,
+  "end": 55.9
+ },
+ {
+  "word": "between",
+  "start": 55.9,
+  "end": 56.2
+ },
+ {
+  "word": "stop",
+  "start": 56.2,
+  "end": 56.52
+ },
+ {
+  "word": "and",
+  "start": 56.52,
+  "end": 56.7
+ },
+ {
+  "word": "go?",
+  "start": 56.7,
+  "end": 56.92
+ },
+ {
+  "word": "It's",
+  "start": 57.36,
+  "end": 57.84
+ },
+ {
+  "word": "the",
+  "start": 57.84,
+  "end": 57.94
+ },
+ {
+  "word": "job",
+  "start": 57.94,
+  "end": 58.16
+ },
+ {
+  "word": "your",
+  "start": 58.16,
+  "end": 58.4
+ },
+ {
+  "word": "yellow",
+  "start": 58.4,
+  "end": 58.7
+ },
+ {
+  "word": "light",
+  "start": 58.7,
+  "end": 58.9
+ },
+ {
+  "word": "does",
+  "start": 58.9,
+  "end": 59.1
+ },
+ {
+  "word": "today.",
+  "start": 59.1,
+  "end": 59.34
+ }
+]

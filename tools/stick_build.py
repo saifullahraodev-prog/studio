@@ -1,0 +1,104 @@
+"""Stickbelievable: time a Short's beats to the voice, then build the sound mix.
+
+Usage: python -I tools/stick_build.py videos/<date>-<slug> <slug>
+Needs: narration-for-voice.txt (one beat per line after the 2-line header + blank), voice.wav, words.json,
+       sfx.json (optional: per beat list of [offset_s, name, gain] and a "music" mood per beat).
+Writes public/stick/<slug>/{timeline.json, voice.wav, mix.wav}.
+Music: sfx.music_bed moods, ducked under the voice (sidechain from the voice level). Loudness -14 LUFS.
+"""
+import json
+import re
+import shutil
+import subprocess
+import sys
+import wave
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "audio"))
+import sfx  # noqa: E402
+
+SR = sfx.SR
+FPS = 30
+TAIL = 0.8  # seconds of picture after the last word
+
+
+def read_wav(p: Path) -> np.ndarray:
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(p), "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+
+
+def write_wav(p: Path, x: np.ndarray):
+    with wave.open(str(p), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+
+
+def toks(s: str):
+    return [w for w in re.split(r"\s+", s.replace("...", " ").replace("…", " ").strip()) if w]
+
+
+def main(vdir: str, slug: str):
+    vd = ROOT / vdir
+    lines = [l.strip() for l in (vd / "narration-for-voice.txt").read_text(encoding="utf-8").splitlines()[3:] if l.strip()]
+    words = json.loads((vd / "words.json").read_text(encoding="utf-8"))
+    counts = [len(toks(l)) for l in lines]
+    if sum(counts) != len(words):
+        print(f"warning: script has {sum(counts)} words, voice transcript has {len(words)}; matching by text")
+    beats, k = [], 0
+    for i, c in enumerate(counts):
+        ws = words[k:k + c]
+        beats.append({"i": i, "start": ws[0]["start"], "words": [{"w": w["word"], "s": w["start"], "e": w["end"]} for w in ws]})
+        k += c
+    voice = read_wav(vd / "voice.wav")
+    dur = len(voice) / SR + TAIL
+    for i, b in enumerate(beats):
+        # a beat starts a little before its first word, ends where the next one starts
+        b["start"] = 0.0 if i == 0 else max(0.0, b["start"] - 0.12)
+    for i, b in enumerate(beats):
+        b["end"] = beats[i + 1]["start"] if i + 1 < len(beats) else dur
+        b["from"] = round(b["start"] * FPS)
+        b["dur"] = round(b["end"] * FPS) - b["from"]
+    frames = round(dur * FPS)
+    pub = ROOT / "public" / "stick" / slug
+    pub.mkdir(parents=True, exist_ok=True)
+    (pub / "timeline.json").write_text(json.dumps({"fps": FPS, "frames": frames, "beats": beats}, indent=1), encoding="utf-8")
+    shutil.copy(vd / "voice.wav", pub / "voice.wav")
+
+    # ---- sound
+    plan = json.loads((vd / "sfx.json").read_text(encoding="utf-8")) if (vd / "sfx.json").exists() else {}
+    n = int(dur * SR)
+    voice = np.pad(voice, (0, max(0, n - len(voice))))[:n]
+    ev, segs = [], []
+    for b in beats:
+        bp = plan.get(str(b["i"] + 1), {})
+        for off, name, g in bp.get("fx", []):
+            ev.append((b["start"] + off, name, g))
+        mood = bp.get("music", segs[-1][2] if segs else "tense")
+        if segs and segs[-1][2] == mood:
+            segs[-1] = (segs[-1][0], b["end"], mood)
+        else:
+            segs.append((b["start"], b["end"], mood))
+    fx = sfx.render_events(ev, dur)[:n]
+    fx = np.pad(fx, (0, max(0, n - len(fx))))
+    music = sfx.music_bed(segs, dur)[:n]
+    music = np.pad(music, (0, max(0, n - len(music))))
+    # duck: music drops under speech, comes back up in the gaps (60 ms window, 250 ms smoothing)
+    win = int(0.06 * SR)
+    lvl = np.sqrt(np.convolve(voice ** 2, np.ones(win) / win, mode="same"))
+    speech = (lvl > 0.02).astype(np.float32)
+    sm = int(0.25 * SR)
+    speech = np.convolve(speech, np.ones(sm) / sm, mode="same")
+    duck = 0.26 - 0.15 * np.clip(speech, 0, 1)
+    mix = voice * 1.0 + music * duck + fx * 0.4
+    tmp = pub / "mix-raw.wav"
+    write_wav(tmp, mix / max(1.0, np.abs(mix).max()))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), str(pub / "mix.wav")], check=True)
+    tmp.unlink()
+    print(f"{len(beats)} beats, {frames} frames ({dur:.1f}s), {len(ev)} sound events, {len(segs)} music segments")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

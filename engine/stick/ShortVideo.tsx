@@ -1,0 +1,124 @@
+// Stickbelievable vertical Short (1080x1920): beats from public/stick/<slug>/timeline.json (tools/stick_build.py),
+// art per beat from the story file, a moving camera (push-ins, focus shifts, whip-pans, shakes, handheld drift),
+// live 2-4 word captions in the upper-middle with key words in the accent colour, and the mixed sound.
+import React from "react";
+import { AbsoluteFill, Audio, CalculateMetadataFunction, staticFile, useCurrentFrame } from "remotion";
+import { fontFamily } from "../shipguy/scenes";
+import { ACCENT, INK, PAPER } from "./char";
+import { cl, ez, MORGAN_SHOTS, SW, SH } from "./morgan";
+import { PaperBg } from "./Sheet";
+
+type Word = { w: string; s: number; e: number };
+type Beat = { i: number; start: number; end: number; from: number; dur: number; words: Word[] };
+export type StickShortProps = { slug: string; beats?: Beat[]; fps?: number };
+
+export const calcStickShort: CalculateMetadataFunction<StickShortProps> = async ({ props }) => {
+  const tl = await (await fetch(staticFile(`stick/${props.slug}/timeline.json`))).json();
+  return { durationInFrames: tl.frames, fps: tl.fps, props: { ...props, beats: tl.beats, fps: tl.fps } };
+};
+
+// camera per beat: focus at start -> end, zoom start -> end, whip-pan in, shake window [from, to] in frames
+type Cam = { f0: [number, number]; f1?: [number, number]; z0: number; z1: number; whip?: boolean; shake?: [number, number] };
+const CAMS: Record<string, Cam[]> = {
+  "garrett-morgan": [
+    { f0: [540, 1350], z0: 1.0, z1: 1.14, shake: [13, 40] },
+    { f0: [420, 1150], z0: 1.12, z1: 1.0 },
+    { f0: [520, 1080], z0: 1.0, z1: 1.12 },
+    { f0: [540, 900], f1: [540, 760], z0: 1.0, z1: 1.1, whip: true },
+    { f0: [540, 1050], z0: 1.08, z1: 1.0 },
+    { f0: [420, 1050], f1: [760, 760], z0: 1.0, z1: 1.14, whip: true },
+    { f0: [640, 1150], f1: [260, 900], z0: 1.0, z1: 1.12, whip: true },
+    { f0: [540, 1000], z0: 1.0, z1: 1.1, whip: true },
+    { f0: [240, 760], f1: [560, 1200], z0: 1.18, z1: 1.0, whip: true },
+    { f0: [560, 1150], z0: 1.0, z1: 1.12, whip: true },
+    { f0: [540, 940], f1: [720, 1060], z0: 1.0, z1: 1.16, whip: true },
+    { f0: [540, 1000], f1: [800, 1050], z0: 1.0, z1: 1.16, whip: true },
+    { f0: [540, 1250], z0: 1.08, z1: 1.0, whip: true, shake: [24, 40] },
+    { f0: [540, 1150], f1: [690, 700], z0: 1.0, z1: 1.12, whip: true },
+  ],
+};
+// words to light up in the accent colour, per beat
+const KEYS: Record<string, string[][]> = {
+  "garrett-morgan": [["exploded", "1916"], ["two", "rescue"], ["never"], ["gas", "head", "height"], ["nobody"], ["garrett", "morgan", "sixth"],
+    ["elephants", "trunks"], ["hood", "tube", "floor"], ["pajamas", "police"], ["smoke", "alive"], ["not", "him"], ["black", "white", "actor", "assistant"],
+    ["traffic", "signal", "stopped", "everyone"], ["yellow", "stop", "go"]],
+};
+
+type Chunk = { words: Word[]; s: number; beat: number };
+const chunks = (beats: Beat[]): Chunk[] => {
+  const out: Chunk[] = [];
+  beats.forEach((b, bi) => {
+    let cur: Word[] = [];
+    b.words.forEach((w, k) => {
+      const prev = cur[cur.length - 1];
+      if (cur.length && (cur.length >= 3 || /[.,?!:;]$/.test(prev.w) || w.s - prev.e > 0.3)) { out.push({ words: cur, s: cur[0].s, beat: bi }); cur = []; }
+      cur.push(w);
+      if (k === b.words.length - 1) out.push({ words: cur, s: cur[0].s, beat: bi });
+    });
+  });
+  return out;
+};
+
+const Caption: React.FC<{ ch: Chunk; t: number; keys: string[]; dark?: boolean }> = ({ ch, t, keys, dark }) => {
+  const clean = (w: string) => w.replace(/[^A-Za-z0-9']/g, "").toLowerCase();
+  const txt = ch.words.map((w) => w.w.replace(/[.,;:]$/, "").toUpperCase()).join(" ");
+  const size = Math.min(104, 940 / (txt.length * 0.62));
+  const k = ez(t / 4);
+  return (
+    <g transform={`translate(${SW / 2} 470) scale(${0.82 + 0.18 * k})`} opacity={k}>
+      <ellipse cx={0} cy={-size * 0.34} rx={Math.min(560, txt.length * size * 0.36 + 60)} ry={size * 0.95} fill={dark ? INK : PAPER} opacity={0.55} filter="url(#capGlow)" />
+      <text x={0} y={0} fontFamily={fontFamily} fontWeight={700} fontSize={size} textAnchor="middle" stroke={INK} strokeWidth={size * 0.16} paintOrder="stroke fill" strokeLinejoin="round" letterSpacing={1.5}>
+        {ch.words.map((w, i) => {
+          const c = clean(w.w), hot = keys.includes(c) || /\d/.test(c);
+          return <tspan key={i} fill={hot ? (c === "yellow" ? "#F2B705" : ACCENT.scarf) : PAPER}>{w.w.replace(/[.,;:]$/, "").toUpperCase()}{i < ch.words.length - 1 ? " " : ""}</tspan>;
+        })}
+      </text>
+    </g>
+  );
+};
+
+export const StickShort: React.FC<StickShortProps> = ({ slug, beats = [], fps = 30 }) => {
+  const f = useCurrentFrame();
+  if (!beats.length) return null;
+  let bi = beats.findIndex((b) => f >= b.from && f < b.from + b.dur);
+  if (bi < 0) bi = beats.length - 1;
+  const b = beats[bi], t = f - b.from, d = b.dur;
+  const shots = MORGAN_SHOTS; // one story per file; pick by slug when there are more
+  const Shot = shots[Math.min(bi, shots.length - 1)].fn;
+  const cam = (CAMS[slug] ?? [])[bi] ?? { f0: [540, 1000], z0: 1, z1: 1.08 };
+  const k = ez(t / d);
+  const f1 = cam.f1 ?? cam.f0;
+  const fx = cam.f0[0] + (f1[0] - cam.f0[0]) * k, fy = cam.f0[1] + (f1[1] - cam.f0[1]) * k;
+  const z = cam.z0 + (cam.z1 - cam.z0) * k;
+  // handheld drift + impact shake
+  let dx = Math.sin(f * 0.05) * 7 + Math.sin(f * 0.13) * 3, dy = Math.cos(f * 0.043) * 6;
+  if (cam.shake && t >= cam.shake[0] && t <= cam.shake[1]) { const a = 1 - (t - cam.shake[0]) / (cam.shake[1] - cam.shake[0]); dx += Math.sin(t * 2.7) * 22 * a; dy += Math.cos(t * 3.1) * 16 * a; }
+  // whip-pan in: slide from the right with horizontal blur for 7 frames
+  const wk = cam.whip && t < 7 ? 1 - ez(t / 7) : 0;
+  dx += wk * 320;
+  // keep the zoomed frame covering the screen: pull the focus so edges never show
+  const cx = fx, cy = fy; // zoom >= 1 about a point inside the frame always covers it
+  const cap = chunks(beats).filter((c) => c.s <= f / fps + 0.02).pop();
+  const capT = cap ? f - Math.round(cap.s * fps) : 0;
+  const keys = (KEYS[slug] ?? [])[cap?.beat ?? 0] ?? [];
+  const showCap = cap && f / fps < (beats[cap.beat].words[beats[cap.beat].words.length - 1].e + 0.6);
+  return (
+    <AbsoluteFill style={{ background: PAPER }}>
+      <svg width={SW} height={SH} viewBox={`0 0 ${SW} ${SH}`}>
+        <defs><filter id="capGlow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation={22} /></filter><filter id="whip" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation={`${wk * 26} 0`} /></filter></defs>
+        <PaperBg w={SW} h={SH} />
+        <g filter={wk > 0.02 ? "url(#whip)" : undefined}>
+          <g transform={`translate(${dx} ${dy}) translate(${cx} ${cy}) scale(${z}) translate(${-cx} ${-cy})`}>
+            <rect x={-200} y={-200} width={SW + 400} height={SH + 400} fill={PAPER} />
+            <PaperBg w={SW} h={SH} />
+            <Shot t={t} d={d} />
+          </g>
+        </g>
+        <rect width={SW} height={SH} fill="url(#vign)" />
+        {showCap && cap && <Caption ch={cap} t={capT} keys={keys} dark={slug === "garrett-morgan" && cap.beat === 8} />}
+      </svg>
+      <Audio src={staticFile(`stick/${slug}/mix.wav`)} />
+    </AbsoluteFill>
+  );
+};
+export { cl };
