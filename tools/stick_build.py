@@ -4,7 +4,9 @@ Usage: python -I tools/stick_build.py videos/<date>-<slug> <slug>
 Needs: narration-for-voice.txt (one beat per line after the 2-line header + blank), voice.wav, words.json,
        sfx.json (optional: per beat list of [offset_s, name, gain] and a "music" mood per beat).
 Writes public/stick/<slug>/{timeline.json, voice.wav, mix.wav}.
-Music: sfx.music_bed moods, ducked under the voice (sidechain from the voice level). Loudness -14 LUFS.
+Music: sfx.music_bed moods, kept low and ducked under the voice (sidechain from the voice level).
+SFX: softened (gentle low-pass), placed in a small room (short reverb) and dipped under speech so they blend.
+Loudness -14 LUFS.
 """
 import json
 import re
@@ -23,6 +25,8 @@ import sfx  # noqa: E402
 SR = sfx.SR
 FPS = 30
 TAIL = 0.8  # seconds of picture after the last word
+MUSIC_GAP, MUSIC_UNDER = 0.13, 0.055  # music level between lines / under the voice
+FX_GAIN = 0.34
 
 
 def read_wav(p: Path) -> np.ndarray:
@@ -91,8 +95,13 @@ def main(vdir: str, slug: str):
     speech = (lvl > 0.02).astype(np.float32)
     sm = int(0.25 * SR)
     speech = np.convolve(speech, np.ones(sm) / sm, mode="same")
-    duck = 0.26 - 0.15 * np.clip(speech, 0, 1)
-    mix = voice * 1.0 + music * duck + fx * 0.4
+    sp = np.clip(speech, 0, 1)
+    duck = MUSIC_GAP - (MUSIC_GAP - MUSIC_UNDER) * sp  # owner 2026-12-01: music was too loud
+    # owner 2026-12-01: SFX should blend: take the edge off, give them a shared small room, dip them under the voice
+    fx = sfx._lp(fx, 6500)
+    fx = sfx._reverb(fx, 0.5, 0.22)[:n]
+    fx = fx * (1.0 - 0.35 * sp)
+    mix = voice * 1.0 + music * duck + fx * FX_GAIN
     tmp = pub / "mix-raw.wav"
     write_wav(tmp, mix / max(1.0, np.abs(mix).max()))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), str(pub / "mix.wav")], check=True)

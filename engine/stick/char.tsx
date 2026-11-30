@@ -10,7 +10,7 @@ export const ACCENT: Record<Trait, string> = { scarf: "#D7263D", aviator: "#F2A0
 export const TRAIT_NAME: Record<Trait, string> = { scarf: "THE SCARF", aviator: "THE AVIATOR", professor: "THE PROFESSOR", none: "" };
 // costume kit for the story cast (the star keeps his scarf; everyone else is told apart by hat + shirt)
 export type Hat = "none" | "bowler" | "top" | "miner" | "cap" | "hood";
-export type Kit = { hat?: Hat; stache?: boolean; shirt?: string; stripes?: boolean; bow?: boolean; lamp?: number; medal?: boolean };
+export type Kit = { hat?: Hat; stache?: boolean; shirt?: string; stripes?: boolean; bow?: boolean; lamp?: number; medal?: boolean; skin?: string };
 export const CANVAS = "#BDB194", JACKET = "#3B3733";
 
 export type Pose = {
@@ -57,7 +57,7 @@ export const Ribbon: React.FC<{ pts: P[]; w: (s: number) => number; fill: string
 
 // ---------- face ----------
 const EYES: P[] = [[-8, -2], [36, -2]];
-const Eye: React.FC<{ c: P; i: number; expr: Expr; id: string; look: number }> = ({ c, i, expr, id, look }) => {
+const Eye: React.FC<{ c: P; i: number; expr: Expr; id: string; look: number; skin?: string }> = ({ c, i, expr, id, look, skin = HEAD }) => {
   const big = expr === "shocked";
   const rx = big ? 16 : 14, ry = big ? 21 : 18, pr = big ? 4.5 : 6.5;
   const inner = i === 0 ? 1 : -1; // which way is the nose side
@@ -73,7 +73,7 @@ const Eye: React.FC<{ c: P; i: number; expr: Expr; id: string; look: number }> =
       <g clipPath={`url(#${cid})`}>
         <circle cx={c[0] + look} cy={c[1] + (expr === "sly" ? 6 : 3)} r={pr} fill={INK} />
         <circle cx={c[0] + look + 2} cy={c[1] + 1} r={pr * 0.32} fill="#ffffff" />
-        {lid && <path d={`M${ox - 4} ${c[1] - ry - 6} L${ix + 4 * inner} ${c[1] - ry - 6} L${ix + 4 * inner} ${c[1] + lid[1]} L${ox - 4 * inner} ${c[1] + lid[0]} Z`} fill={HEAD} />}
+        {lid && <path d={`M${ox - 4} ${c[1] - ry - 6} L${ix + 4 * inner} ${c[1] - ry - 6} L${ix + 4 * inner} ${c[1] + lid[1]} L${ox - 4 * inner} ${c[1] + lid[0]} Z`} fill={skin} />}
         {lid && <path d={`M${ox - 4 * inner} ${c[1] + lid[0]} L${ix + 4 * inner} ${c[1] + lid[1]}`} stroke={INK} strokeWidth={4} />}
       </g>
       <ellipse cx={c[0]} cy={c[1]} rx={rx} ry={ry} fill="none" stroke={INK} strokeWidth={4} />
@@ -136,17 +136,19 @@ const HatArt: React.FC<{ hat: Hat; lamp: number; id: string }> = ({ hat, lamp, i
   }
 };
 
+// darker version of a skin colour for the shadow side of the head
+const shadeOf = (hex: string) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.84).toString(16).padStart(2, "0")).join("");
 // ---------- head (origin = head centre, facing +x) ----------
 export const Head: React.FC<{ trait: Trait; expr: Expr; id: string; look?: number; kit?: Kit }> = ({ trait, expr, id, look = 3, kit = {} }) => {
-  const acc = ACCENT[trait], hid = `${id}-head`;
+  const acc = ACCENT[trait], hid = `${id}-head`, SK = kit.skin ?? HEAD, SKD = kit.skin ? shadeOf(kit.skin) : SHADE;
   return (
     <g>
       <defs><clipPath id={hid}><circle r={R} /></clipPath></defs>
       {trait === "professor" && <g fill={INK}>{[150, 175, 200, 225, 250, 275].map((a, i) => { const p = dv(a, R - 2); return <circle key={i} cx={p[0]} cy={p[1]} r={20 + (i % 2) * 6} />; })}</g>}
-      <circle r={R} fill={HEAD} />
+      <circle r={R} fill={SK} />
       <g clipPath={`url(#${hid})`}>
-        <rect x={-R} y={-R} width={2 * R} height={2 * R} fill={SHADE} />
-        <circle cx={10} cy={-10} r={R} fill={HEAD} />
+        <rect x={-R} y={-R} width={2 * R} height={2 * R} fill={SKD} />
+        <circle cx={10} cy={-10} r={R} fill={SK} />
         {trait === "aviator" && <g>
           <path d={`M${-R} ${-R} H${R} V-38 Q 10 -30 ${-R} -24 Z`} fill={INK} />
           <path d="M-72 -30 Q -52 -36 -44 -30 Q -42 0 -50 18 Q -62 22 -74 14 Z" fill={INK} />
@@ -157,7 +159,7 @@ export const Head: React.FC<{ trait: Trait; expr: Expr; id: string; look?: numbe
         <path d="M-18 -66 Q -34 -92 -6 -86" /><path d="M2 -68 Q 2 -98 24 -82" />
       </g>}
       <circle r={R} fill="none" stroke={INK} strokeWidth={7} />
-      {EYES.map((c, i) => <Eye key={i} c={c} i={i} expr={expr} id={id} look={look} />)}
+      {EYES.map((c, i) => <Eye key={i} c={c} i={i} expr={expr} id={id} look={look} skin={SK} />)}
       {trait !== "aviator" && EYES.map((c, i) => <Brow key={i} c={c} i={i} expr={expr} />)}
       {trait === "aviator" && EYES.map((c, i) => <Brow key={i} c={[c[0], c[1] + 2]} i={i} expr={expr} />)}
       <Mouth expr={expr} accent={acc} />

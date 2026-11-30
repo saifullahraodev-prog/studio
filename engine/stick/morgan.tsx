@@ -17,11 +17,12 @@ const walkP = (t: number, speed = 9) => lerpP(WALK, WALK2, (Math.sin((t / speed)
 const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
 // the cast
-const MORGAN: Kit = { hat: "bowler", stache: true, shirt: JACKET };
-const MORGAN_PJ: Kit = { hat: "bowler", stache: true, shirt: "#EDE6D6", stripes: true };
-const FRANK_PJ: Kit = { hat: "cap", shirt: "#EDE6D6", stripes: true };
+const SKIN = "#A06F4C", SKIN2 = "#8E6244"; // Garrett Morgan and his brother Frank were Black: the story depends on it
+const MORGAN: Kit = { hat: "bowler", stache: true, shirt: JACKET, skin: SKIN };
+const MORGAN_PJ: Kit = { hat: "bowler", stache: true, shirt: "#EDE6D6", stripes: true, skin: SKIN };
+const FRANK_PJ: Kit = { hat: "cap", shirt: "#EDE6D6", stripes: true, skin: SKIN2 };
 const MINER: Kit = { hat: "miner", lamp: 1, shirt: INK_BACK };
-const HOODED: Kit = { hat: "hood", shirt: JACKET };
+const HOODED: Kit = { hat: "hood", shirt: JACKET, skin: SKIN };
 const P = (o: Partial<Pose>): Pose => ({ ...POSE.stand, ...o });
 const WALK = P({ lean: 6, armL: [-26, 22], armR: [28, 34], legL: [-22, -12], legR: [24, -8] });
 const WALK2 = P({ lean: 6, armL: [20, 30], armR: [-24, 20], legL: [20, -6], legR: [-20, -14] });
@@ -185,7 +186,7 @@ const Tent: React.FC<{ x: number; y: number; w: number; h: number; lift: number 
   const st = 10;
   return (
     <g transform={`translate(${x} ${y})`}>
-      <defs><clipPath id="tentc"><path d={`M${-w / 2} 0 L ${-w / 2} ${-h * 0.5} L 0 ${-h} L ${w / 2} ${-h * 0.5} L ${w / 2} 0 L ${w * 0.1} 0 Q ${w * 0.25} ${-lift} ${w * 0.4} 0 Z`} /></clipPath></defs>
+      <defs><clipPath id="tentc"><path d={`M${-w / 2} 0 L ${-w / 2} ${-h * 0.5} L 0 ${-h} L ${w / 2} ${-h * 0.5} L ${w / 2} 0 L ${w * 0.4} 0 Q ${w * 0.25} ${-lift} ${w * 0.1} 0 Z`} /></clipPath></defs>
       <g clipPath="url(#tentc)">
         {Array.from({ length: st }).map((_, i) => <rect key={i} x={-w / 2 + (i * w) / st} y={-h} width={w / st} height={h} fill={i % 2 ? PAPER : "#D9CFBB"} />)}
       </g>
@@ -222,8 +223,17 @@ const S2: ShotFn = ({ t }) => (
 );
 const S3: ShotFn = ({ t }) => (
   <g><TunnelSide smoke={1} />
-    <Smoke x={540} y={1040} s={2.2} o={0.95} seed={31} n={12} />
-    {[[200, 1120, 0.9], [380, 1090, 0.6], [560, 1060, 0.35], [720, 1040, 0.15]].map(([x, y, o], i) => <g key={i} opacity={cl(1 - (t - 6 - i * 9) / 18)}><circle cx={x} cy={y} r={60} fill="#FFF3C4" opacity={o * 0.55} /><circle cx={x} cy={y} r={14} fill="#FFF3C4" opacity={o} /></g>)}
+    {[0, 1, 2, 3, 4].map((i) => { const x = 150 + i * 120 + t * 4.2, gone = cl((x - 560) / 200), lamp = cl(1 - (x - 640) / 300);
+      return <g key={i}>
+        <g opacity={1 - gone}><Stick trait="none" pose={walkP(t + i * 4)} expr="worried" id={`r3${i}`} x={x} y={1268} s={0.62} kit={MINER} t={t} /></g>
+        <g opacity={lamp * (gone > 0.2 ? 1 : 0)}><circle cx={x + 30} cy={1268 - 250} r={56} fill="#FFF3C4" opacity={0.35} /><circle cx={x + 30} cy={1268 - 250} r={12} fill="#FFF3C4" /></g>
+      </g>; })}
+    <Smoke x={900} y={1060} s={2.3} o={0.95} seed={31} n={12} />
+    <Smoke x={760} y={1150} s={1.3} o={0.8} seed={37} />
+    <g opacity={ez((t - 26) / 6)}>
+      <Stick trait="none" pose={lerpP(walkP(t, 7), P({ lean: -14, tilt: 18, armR: [150, 40], armL: [-40, 20], legL: [-10, -10], legR: [14, -6] }), 0.45)} expr="worried" id="r3s" x={720 - Math.max(0, t - 26) * 5} y={1268} s={0.62} kit={MINER} t={t} flip />
+      {[0, 1, 2].map((k) => <circle key={k} cx={690 - Math.max(0, t - 26) * 5 - k * 26} cy={1060 - k * 22 - ((t * 2) % 30)} r={10 + k * 4} fill={SMOKE} opacity={0.5} />)}
+    </g>
   </g>
 );
 const S4: ShotFn = ({ t }) => (
@@ -241,23 +251,38 @@ const S4: ShotFn = ({ t }) => (
     <T x={140} y={1520} size={44} anchor="start">CLEAN AIR ↓ LOW</T>
   </g>
 );
-const S5: ShotFn = ({ t }) => (
-  <g>
-    <Table x={90} y={1100} w={900} />
-    {/* wet rag */}
-    <g transform="translate(240 1060)"><path d="M-110 40 Q -90 -60 -20 -40 Q 40 -90 100 -30 Q 120 20 80 40 Z" fill="#E4DCCB" {...O(6)} />
-      {[-60, 0, 50].map((x) => <path key={x} d={`M${x} 46 q -8 26 0 34 q 8 -8 0 -34`} fill="#9cc0d4" {...O(3)} />)}<T x={0} y={170} size={40}>WET RAG</T></g>
-    {/* sponge mask */}
-    <g transform="translate(540 1050)"><ellipse cx={0} cy={0} rx={90} ry={60} fill="#E7C66B" {...O(6)} />{Array.from({ length: 9 }).map((_, i) => <circle key={i} cx={(rnd(i) - 0.5) * 130} cy={(rnd(i + 4) - 0.5) * 70} r={8} fill={INK} opacity={0.3} />)}
-      <path d="M-90 0 Q -140 -40 -150 -100 M90 0 Q 140 -40 150 -100" fill="none" {...O(5)} /><T x={0} y={180} size={40}>SPONGE</T></g>
-    {/* heavy helmet with a hose that ends nowhere */}
-    <g transform="translate(830 1000)"><path d="M-80 90 Q -100 -60 0 -80 Q 100 -60 80 90 Z" fill="#9A938A" {...O(6)} /><circle cx={0} cy={0} r={34} fill="#E8EEF0" {...O(6)} />
-      <path d="M70 60 Q 140 80 120 160 Q 110 200 150 220" fill="none" {...O(10)} /><path d="M140 210 l 26 30 M150 228 l 32 -6" {...O(5)} />
-      <T x={0} y={230} size={40}>HELMET</T></g>
-    <Stamp x={240} y={1020} s={0.9 * popS(t, 14)} /><Stamp x={540} y={1030} s={0.9 * popS(t, 29)} rot={8} /><Stamp x={830} y={1000} s={0.9 * popS(t, 44)} rot={-4} />
-    <Ground y={1360} line={false} />
+// a face covering drawn over a standing stickman's head (head centre = feet y - 334 * s)
+const FaceGear: React.FC<{ x: number; y: number; s: number; kind: "rag" | "sponge" | "helmet" }> = ({ x, y, s, kind }) => (
+  <g transform={`translate(${x} ${y - 334 * s}) scale(${s})`}>
+    {kind === "rag" && <g><path d="M-58 18 Q 10 10 72 18 Q 74 50 54 68 Q 10 82 -38 66 Q -62 44 -58 18 Z" fill="#E4DCCB" {...O(6)} />
+      <path d="M-58 26 Q -100 22 -118 42 M-58 34 Q -96 46 -104 70" fill="none" {...O(6)} />
+      {[-20, 20].map((dx) => <path key={dx} d={`M${dx} 70 q -6 18 0 26 q 6 -8 0 -26`} fill="#9cc0d4" {...O(3)} />)}</g>}
+    {kind === "sponge" && <g><path d="M-66 22 Q -30 16 -16 28 M68 26 Q 90 6 72 -24" fill="none" {...O(5)} />
+      <ellipse cx={26} cy={36} rx={44} ry={30} fill="#E7C66B" {...O(6)} />
+      {Array.from({ length: 7 }).map((_, i) => <circle key={i} cx={26 + (rnd(i) - 0.5) * 62} cy={36 + (rnd(i + 4) - 0.5) * 34} r={6} fill={INK} opacity={0.3} />)}</g>}
+    {kind === "helmet" && <g><path d="M-96 96 Q -112 -96 0 -104 Q 112 -96 96 96 Z" fill="#9A938A" {...O(7)} />
+      <circle cx={18} cy={-6} r={44} fill="#E8EEF0" {...O(6)} /><circle cx={18} cy={-6} r={30} fill="none" stroke={INK} strokeWidth={3} opacity={0.3} />
+      <path d="M-90 40 Q -170 60 -160 150 Q -156 190 -200 210" fill="none" {...O(12)} /><path d="M-208 200 l -22 28 M-196 214 l -30 -2" {...O(5)} /></g>}
   </g>
 );
+const S5: ShotFn = ({ t }) => {
+  const bob = (i: number) => Math.max(0, Math.sin(t * 0.5 + i * 2)) * 6; // coughing
+  const R5: [number, "rag" | "sponge" | "helmet", string][] = [[220, "rag", "WET RAG"], [540, "sponge", "SPONGE"], [860, "helmet", "SMOKE HELMET"]];
+  return (
+  <g>
+    <TunnelSide smoke={0} />
+    <g transform={`translate(540 ${650 - 30 * (1 - ez(t / 8))}) scale(${popS(t, 1)})`}><rect x={-120} y={-56} width={240} height={112} rx={10} fill="#FBF8F1" {...O(6)} /><T x={0} y={26} size={76}>1916</T></g>
+    <g opacity={0.9}><rect x={0} y={900} width={SW} height={240} fill={RED} opacity={0.18} />
+      {Array.from({ length: 30 }).map((_, i) => <path key={i} d={`M${i * 42 - 80 + ((t * 1.5) % 42)} 1140 L ${i * 42 + 50 + ((t * 1.5) % 42)} 900`} stroke={RED} strokeWidth={4} opacity={0.35} />)}
+      <T x={60} y={960} size={44} color={RED} anchor="start" outline={false}>GAS</T></g>
+    {R5.map(([x, kind, label], i) => <g key={kind} transform={`translate(0 ${bob(i)})`}>
+      <Stick trait="none" pose={P({ armR: [120, 70], armL: [-20, 30] })} expr="worried" id={`k5${i}`} x={x} y={1300} s={0.95} t={t} kit={kind === "helmet" ? { shirt: INK_BACK } : MINER} />
+      <FaceGear x={x} y={1300} s={0.95} kind={kind} />
+      <T x={x} y={1400} size={38} w={300}>{label}</T></g>)}
+    <Stamp x={220} y={1000} s={0.9 * popS(t, 36)} /><Stamp x={540} y={1000} s={0.9 * popS(t, 52)} rot={8} /><Stamp x={860} y={990} s={0.9 * popS(t, 66)} rot={-4} />
+  </g>
+  );
+};
 const S6: ShotFn = ({ t }) => (
   <g>
     <g opacity={0.25} filter="url(#farBlur)">{[0, 1, 2, 3].map((i) => <rect key={i} x={120 + i * 220} y={560} width={160} height={260} fill="none" {...O(6)} />)}</g>
@@ -273,19 +298,46 @@ const S6: ShotFn = ({ t }) => (
     </Paper>
   </g>
 );
-const S7: ShotFn = ({ t }) => (
+// an elephant trunk growing out from under the tent edge (k = 0..1), curling up at the tip to sniff the air
+const Trunk: React.FC<{ x: number; y: number; k: number; t: number; s?: number; seed?: number }> = ({ x, y, k, t, s = 1, seed = 0 }) => {
+  const w = Math.sin(t * 0.12 + seed) * 12;
+  const c: [number, number][] = [[0, 0], [110, 30], [190 + w, -60], [150 + w, -200]];
+  const B = (q: number): [number, number] => { const m = 1 - q; return [0, 1].map((j) => m * m * m * c[0][j] + 3 * m * m * q * c[1][j] + 3 * m * q * q * c[2][j] + q * q * q * c[3][j]) as [number, number]; };
+  const pts = Array.from({ length: 24 }).map((_, i) => B((i / 23) * k));
+  const d = "M" + pts.map((p) => p.join(" ")).join(" L ");
+  const tip = pts[pts.length - 1];
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <path d={d} fill="none" stroke={INK} strokeWidth={46} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} fill="none" stroke="#9A938A" strokeWidth={34} strokeLinecap="round" strokeLinejoin="round" />
+      {pts.filter((_, i) => i % 4 === 2).map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={9} fill="none" stroke={INK} strokeWidth={3} opacity={0.35} />)}
+      {k > 0.6 && <g><circle cx={tip[0] + 4} cy={tip[1] - 6} r={6} fill={INK} /><circle cx={tip[0] - 8} cy={tip[1] + 2} r={5} fill={INK} /></g>}
+    </g>
+  );
+};
+const S7: ShotFn = ({ t }) => {
+  const k1 = ez((t - 58) / 18), k2 = ez((t - 70) / 18);
+  return (
   <g>
     <circle cx={900} cy={560} r={70} fill={AMBER} opacity={0.75} {...O(6)} />
     {Array.from({ length: 10 }).map((_, i) => { const a = (i / 10) * Math.PI * 2; return <line key={i} x1={900 + Math.cos(a) * 95} y1={560 + Math.sin(a) * 95} x2={900 + Math.cos(a) * 130} y2={560 + Math.sin(a) * 130} stroke={AMBER} strokeWidth={8} strokeLinecap="round" />; })}
     {[0, 1, 2].map((i) => <path key={i} d={`M${560 + i * 70} 760 q 14 -20 0 -40 q -14 -20 0 -40`} fill="none" {...O(4)} opacity={0.35} />)}
     <Ground y={1380} />
-    <Tent x={640} y={1382} w={760} h={720} lift={130 * ez((t - 6) / 16)} />
-    <g opacity={ez((t - 12) / 10)} transform={`translate(${-60 * (1 - ez((t - 12) / 14))} 0)`}><Elephant x={770} y={1380} s={0.86} /></g>
-    <Stick trait="none" pose={P({ lean: -3, tilt: -10, armR: [120, 40], armL: [-20, 10] })} expr={t > 80 ? "happy" : "shocked"} id="m7" x={170} y={1384} s={1.1} t={t} kit={MORGAN} look={4} />
-    <Bulb x={200} y={760} acc={RED} s={1.1 * popS(t, 80)} />
+    <path d="M676 1382 Q 790 1170 904 1382 Z" fill={INK} opacity={0.9} />
+    <Tent x={600} y={1382} w={760} h={720} lift={220 * ez((t - 40) / 16)} />
+    {/* elephant shadows on the canvas */}
+    {/* two elephants peek from the dark gap under the canvas */}
+    {[[716, 1318, k1], [826, 1330, k2]].map(([ex, ey, k], i) => <g key={i} opacity={k}>{[0, 26].map((o) => <g key={o}><ellipse cx={ex + o} cy={ey} rx={10} ry={12} fill="#ffffff" /><circle cx={ex + o + 3} cy={ey + 2} r={5} fill={INK} /></g>)}</g>)}
+    {k1 > 0 && <Trunk x={710} y={1370} k={k1} t={t} s={1.35} />}
+    {k2 > 0 && <Trunk x={830} y={1374} k={k2} t={t} s={1.1} seed={2} />}
+    {[0, 1, 2].map((i) => { const q = ((t - 92 + i * 9) % 28) / 28; return t > 92 && <g key={i} opacity={Math.sin(q * Math.PI) * 0.9}>
+      <path d={`M${1080 - q * 90} ${1060 + i * 40} q -30 -16 -60 0 q -30 16 -60 0`} fill="none" stroke="#6aa6c9" strokeWidth={7} strokeLinecap="round" /></g>; })}
+    <Stick trait="none" pose={P({ lean: -3, tilt: -10, armR: [120, 40], armL: [-20, 10] })} expr={t > 108 ? "happy" : "shocked"} id="m7" x={150} y={1384} s={1.1} t={t} kit={MORGAN} look={4} />
+    <Bulb x={180} y={760} acc={RED} s={1.1 * popS(t, 110)} />
     <NearGrass x={1000} y={1940} s={1.2} flip />
   </g>
-);
+  );
+};
 const S8: ShotFn = ({ t }) => (
   <g>
     <Paper x={540} y={1000} w={940} h={1080} fill="#E9EEF0">
@@ -347,7 +399,7 @@ const S11: ShotFn = ({ t }) => (
       <path d="M-420 -320 H 420 M-420 -306 H 420" {...O(4)} />
       <T x={0} y={-270} size={30} w={600}>JULY 26, 1916 · CLEVELAND</T>
       <T x={0} y={-180} size={66}>TUNNEL HEROES</T><T x={0} y={-112} size={66}>HONORED!</T>
-      <g transform="translate(0 110) scale(0.82)">{[["n1", "bowler"], ["n2", "cap"], ["n3", "top"]].map(([id, h], k) => <Portrait key={id} x={-405 + k * 270} y={0} id={id} hat={h as Kit["hat"]} />)}<Portrait x={405} y={0} id="n4" empty /></g>
+      <g transform="translate(0 110) scale(0.82)">{[["n1", "miner"], ["n2", "cap"], ["n3", "top"]].map(([id, h], k) => <Portrait key={id} x={-405 + k * 270} y={0} id={id} hat={h as Kit["hat"]} />)}<Portrait x={405} y={0} id="n4" empty /></g>
       {Array.from({ length: 4 }).map((_, i) => <path key={i} d={`M-420 ${260 + i * 34} H ${420 - (i % 2) * 120}`} {...O(4)} opacity={0.3} />)}
     </Paper></g></g>
     <Ground y={1600} />
@@ -360,9 +412,11 @@ const S12: ShotFn = ({ t }) => (
     {Array.from({ length: 9 }).map((_, i) => <path key={i} d={`M${i * 130} 600 q 30 390 0 780`} fill="none" stroke={INK} strokeWidth={5} opacity={0.3} />)}
     <path d="M0 600 H 1080 V 670 Q 540 740 0 670 Z" fill={RED} {...O(6)} />
     <rect x={0} y={1300} width={SW} height={90} fill="#B79C72" {...O(7)} />
-    <g opacity={ez((t - 8) / 6)}><Paper x={540} y={800 - 200 * (1 - ez((t - 8) / 10))} w={520} h={120} rot={-3}><T x={0} y={22} size={58}>THE INVENTOR!</T></Paper></g>
-    <Stick trait="none" pose={lerpP(P({ lean: 0, tilt: 0, armR: [140, 20], armL: [-140, -20] }), P({ lean: 34, tilt: 14, armR: [24, -112], armL: [-100, 14], legL: [-8, 0], legR: [8, 0] }), ez((t - 70) / 12))} expr="happy" id="a12" x={440} y={1300} s={1.2} t={t} kit={{ hat: "top", shirt: "#F3EEE2", bow: true }} />
-    <Stick trait="none" pose={P({ lean: 0, tilt: t > 120 ? -10 : 0, armR: [40, 70], armL: [-20, 60] })} expr={t > 120 ? "sly" : "calm"} look={t > 120 ? 3 : -3} id="m12" x={800} y={1300} s={1.05} t={t} kit={{ stache: true, shirt: "#8C8478" }} />
+    {([[800, ez((t - 14) / 6) * (1 - ez((t - 62) / 8)) + ez((t - 134) / 8)], [330, ez((t - 70) / 8) * (1 - ez((t - 130) / 8))]] as [number, number][]).map(([sx, k], i) => <g key={i} opacity={k}>
+      <path d={`M${sx - 50} 640 L ${sx - 190} 1305 L ${sx + 190} 1305 L ${sx + 50} 640 Z`} fill="#FFF3C4" opacity={0.28} /><ellipse cx={sx} cy={1305} rx={200} ry={34} fill="#FFF3C4" opacity={0.45} /></g>)}
+    <g opacity={ez((t - 98) / 6)}><Paper x={630} y={770 - 200 * (1 - ez((t - 98) / 10))} w={440} h={110} rot={-3}><T x={0} y={20} size={52}>THE INVENTOR!</T></Paper></g>
+    <Stick trait="none" pose={lerpP(P({ lean: 0, tilt: 0, armR: [140, 20], armL: [-140, -20] }), P({ lean: 34, tilt: 14, armR: [24, -112], armL: [-100, 14], legL: [-8, 0], legR: [8, 0] }), ez((t - 104) / 12))} expr="happy" id="a12" x={330} y={1300} s={1.2} t={t} kit={{ hat: "top", shirt: "#F3EEE2", bow: true }} />
+    <Stick trait="none" pose={P({ lean: 0, tilt: t > 140 ? -10 : 0, armR: [40, 70], armL: [-20, 60] })} expr={t > 140 ? "sly" : "calm"} look={t > 140 ? 3 : -3} id="m12" x={800} y={1300} s={1.05} t={t} kit={{ stache: true, shirt: "#8C8478", skin: SKIN }} />
     <HoodObj x={905} y={1135} s={0.36} rot={0} />
     <g filter="url(#nearBlur)">{Array.from({ length: 7 }).map((_, i) => <g key={i}><circle cx={80 + i * 160} cy={1600 + (i % 2) * 30} r={100} fill={INK} /><rect x={-10 + i * 160} y={1640 + (i % 2) * 30} width={180} height={400} rx={60} fill={INK} /></g>)}</g>
   </g>
