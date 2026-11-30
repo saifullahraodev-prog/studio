@@ -78,8 +78,8 @@ def main(vdir: str, slug: str):
     ev, segs = [], []
     for b in beats:
         bp = plan.get(str(b["i"] + 1), {})
-        for off, name, g in bp.get("fx", []):
-            ev.append((b["start"] + off, name, g))
+        for off, name, g, *rest in bp.get("fx", []):  # optional 4th value: length (s) for library sounds
+            ev.append((b["start"] + off, name, g, *rest))
         mood = bp.get("music", segs[-1][2] if segs else "tense")
         if segs and segs[-1][2] == mood:
             segs[-1] = (segs[-1][0], b["end"], mood)

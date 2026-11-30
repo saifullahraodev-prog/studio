@@ -38,12 +38,30 @@ const CAMS: Record<string, Cam[]> = {
     { f0: [540, 1250], z0: 1.08, z1: 1.0, whip: true, shake: [24, 40] },
     { f0: [540, 1150], f1: [690, 700], z0: 1.0, z1: 1.12, whip: true },
   ],
+  "harry-coover": [
+    { f0: [540, 1100], f1: [560, 1000], z0: 1.0, z1: 1.12 },
+    { f0: [560, 1000], f1: [640, 900], z0: 1.0, z1: 1.12, whip: true },
+    { f0: [500, 1150], f1: [560, 1100], z0: 1.04, z1: 1.18, whip: true },
+    { f0: [640, 900], f1: [420, 1000], z0: 1.1, z1: 1.0, whip: true },
+    { f0: [540, 1000], f1: [760, 950], z0: 1.0, z1: 1.12, whip: true },
+    { f0: [600, 1000], f1: [580, 1050], z0: 1.0, z1: 1.15, whip: true },
+    { f0: [600, 1050], z0: 1.05, z1: 1.15, whip: true, shake: [58, 78] },
+    { f0: [540, 1100], f1: [540, 850], z0: 1.0, z1: 1.08, whip: true },
+    { f0: [540, 960], z0: 1.1, z1: 1.0, whip: true },
+    { f0: [480, 950], f1: [480, 880], z0: 1.0, z1: 1.15, whip: true },
+    { f0: [520, 1150], f1: [560, 1150], z0: 1.0, z1: 1.12, whip: true },
+    { f0: [450, 1000], f1: [600, 950], z0: 1.0, z1: 1.12, whip: true },
+    { f0: [520, 1100], f1: [520, 1000], z0: 1.0, z1: 1.1, whip: true },
+  ],
 };
 // words to light up in the accent colour, per beat
 const KEYS: Record<string, string[][]> = {
   "garrett-morgan": [["exploded", "1916"], ["two", "rescue"], ["never"], ["gas", "head", "height"], ["nobody"], ["garrett", "morgan", "sixth"],
     ["elephants", "trunks"], ["hood", "tube", "floor"], ["pajamas", "police"], ["smoke", "alive"], ["not", "him"], ["black", "white", "actor", "assistant"],
     ["traffic", "signal", "stopped", "everyone"], ["yellow", "stop", "go"]],
+  "harry-coover": [["superglue", "accident", "twice"], ["harry", "coover", "gun", "sights"], ["hopeless", "sticks", "everything"], ["shelf", "forgets"],
+    ["nine", "jet"], ["fred", "joyner", "prisms"], ["stuck", "good"], ["seconds", "heat", "clamps"], ["eastman"],
+    ["tv", "host", "single", "drop"], ["medics", "vietnam", "wounds"], ["doctors", "stitches"], ["shelved", "national", "medal", "technology"]],
 };
 
 type Chunk = { words: Word[]; s: number; beat: number };
