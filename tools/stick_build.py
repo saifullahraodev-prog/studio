@@ -25,7 +25,7 @@ import sfx  # noqa: E402
 SR = sfx.SR
 FPS = 30
 TAIL = 0.8  # seconds of picture after the last word
-MUSIC_GAP, MUSIC_UNDER = 0.13, 0.055  # music level between lines / under the voice
+MUSIC_GAP, MUSIC_UNDER = 0.085, 0.035  # music level between lines / under the voice
 FX_GAIN = 0.34
 
 

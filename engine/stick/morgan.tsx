@@ -9,12 +9,12 @@ export const SW = 1080, SH = 1920;
 const RED = ACCENT.scarf, AMBER = "#F2B705", WATER = "#C9D3CF", SMOKE = "#8E877B", NIGHT = "#2A2724";
 export const cl = (x: number) => Math.max(0, Math.min(1, x));
 export const ez = (x: number) => { const k = cl(x); return k * k * (3 - 2 * k); };
-const popS = (t: number, at: number) => { const k = (t - at) / 7; return k <= 0 ? 0 : k >= 1 ? 1 : 1 + Math.sin(k * Math.PI) * 0.25 * (1 - k) + (k - 1) * 0 ; };
-const lerpP = (a: Pose, b: Pose, k: number): Pose => ({ ...a, lean: a.lean + (b.lean - a.lean) * k, tilt: a.tilt + (b.tilt - a.tilt) * k, hipY: a.hipY + (b.hipY - a.hipY) * k,
+export const popS = (t: number, at: number) => { const k = (t - at) / 7; return k <= 0 ? 0 : k >= 1 ? 1 : 1 + Math.sin(k * Math.PI) * 0.25 * (1 - k) + (k - 1) * 0 ; };
+export const lerpP = (a: Pose, b: Pose, k: number): Pose => ({ ...a, lean: a.lean + (b.lean - a.lean) * k, tilt: a.tilt + (b.tilt - a.tilt) * k, hipY: a.hipY + (b.hipY - a.hipY) * k,
   armL: [a.armL[0] + (b.armL[0] - a.armL[0]) * k, a.armL[1] + (b.armL[1] - a.armL[1]) * k], armR: [a.armR[0] + (b.armR[0] - a.armR[0]) * k, a.armR[1] + (b.armR[1] - a.armR[1]) * k],
   legL: [a.legL[0] + (b.legL[0] - a.legL[0]) * k, a.legL[1] + (b.legL[1] - a.legL[1]) * k], legR: [a.legR[0] + (b.legR[0] - a.legR[0]) * k, a.legR[1] + (b.legR[1] - a.legR[1]) * k] });
-const walkP = (t: number, speed = 9) => lerpP(WALK, WALK2, (Math.sin((t / speed) * Math.PI) + 1) / 2);
-const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+export const walkP = (t: number, speed = 9) => lerpP(WALK, WALK2, (Math.sin((t / speed) * Math.PI) + 1) / 2);
+export const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
 // the cast
 const SKIN = "#A06F4C", SKIN2 = "#8E6244"; // Garrett Morgan and his brother Frank were Black: the story depends on it
@@ -23,33 +23,33 @@ const MORGAN_PJ: Kit = { hat: "bowler", stache: true, shirt: "#EDE6D6", stripes:
 const FRANK_PJ: Kit = { hat: "cap", shirt: "#EDE6D6", stripes: true, skin: SKIN2 };
 const MINER: Kit = { hat: "miner", lamp: 1, shirt: INK_BACK };
 const HOODED: Kit = { hat: "hood", shirt: JACKET, skin: SKIN };
-const P = (o: Partial<Pose>): Pose => ({ ...POSE.stand, ...o });
-const WALK = P({ lean: 6, armL: [-26, 22], armR: [28, 34], legL: [-22, -12], legR: [24, -8] });
-const WALK2 = P({ lean: 6, armL: [20, 30], armR: [-24, 20], legL: [20, -6], legR: [-20, -14] });
+export const P = (o: Partial<Pose>): Pose => ({ ...POSE.stand, ...o });
+export const WALK = P({ lean: 6, armL: [-26, 22], armR: [28, 34], legL: [-22, -12], legR: [24, -8] });
+export const WALK2 = P({ lean: 6, armL: [20, 30], armR: [-24, 20], legL: [20, -6], legR: [-20, -14] });
 
-const T: React.FC<{ x: number; y: number; size: number; color?: string; anchor?: "start" | "middle" | "end"; rot?: number; w?: number; children: React.ReactNode; outline?: boolean }> =
+export const T: React.FC<{ x: number; y: number; size: number; color?: string; anchor?: "start" | "middle" | "end"; rot?: number; w?: number; children: React.ReactNode; outline?: boolean }> =
   ({ x, y, size, color = INK, anchor = "middle", rot = 0, w = 700, children, outline }) => (
     <text x={x} y={y} transform={rot ? `rotate(${rot} ${x} ${y})` : undefined} fontFamily={fontFamily} fontWeight={w} fontSize={size} fill={color} textAnchor={anchor}
       stroke={outline ? INK : undefined} strokeWidth={outline ? size * 0.14 : undefined} paintOrder="stroke fill" strokeLinejoin="round">{children}</text>
   );
-const O = (w = 6) => ({ stroke: INK, strokeWidth: w, strokeLinejoin: "round" as const, strokeLinecap: "round" as const });
+export const O = (w = 6) => ({ stroke: INK, strokeWidth: w, strokeLinejoin: "round" as const, strokeLinecap: "round" as const });
 
-const Smoke: React.FC<{ x: number; y: number; s?: number; o?: number; seed?: number; n?: number; color?: string }> = ({ x, y, s = 1, o = 0.85, seed = 1, n = 9, color = SMOKE }) => (
+export const Smoke: React.FC<{ x: number; y: number; s?: number; o?: number; seed?: number; n?: number; color?: string }> = ({ x, y, s = 1, o = 0.85, seed = 1, n = 9, color = SMOKE }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
     {Array.from({ length: n }).map((_, i) => <circle key={i} cx={(rnd(seed + i) - 0.5) * 260} cy={(rnd(seed + i + 40) - 0.5) * 120} r={50 + rnd(seed + i + 9) * 50} fill={color} />)}
     {Array.from({ length: n }).map((_, i) => <circle key={i} cx={(rnd(seed + i) - 0.5) * 260 - 10} cy={(rnd(seed + i + 40) - 0.5) * 120 - 12} r={(50 + rnd(seed + i + 9) * 50) * 0.7} fill="#ffffff" opacity={0.1} />)}
   </g>
 );
-const Ground: React.FC<{ y: number; fill?: string; line?: boolean }> = ({ y, fill = PAPER_D, line = true }) => (
+export const Ground: React.FC<{ y: number; fill?: string; line?: boolean }> = ({ y, fill = PAPER_D, line = true }) => (
   <g><rect x={0} y={y} width={SW} height={SH - y} fill={fill} />{line && <path d={`M0 ${y} H${SW}`} {...O(7)} />}
     {Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M${60 + i * 170 + (i % 2) * 40} ${y + 60 + (i % 3) * 70} h ${40 + (i % 2) * 30}`} {...O(4)} opacity={0.22} />)}</g>
 );
-const NearGrass: React.FC<{ x: number; y: number; s: number; flip?: boolean }> = ({ x, y, s, flip }) => (
+export const NearGrass: React.FC<{ x: number; y: number; s: number; flip?: boolean }> = ({ x, y, s, flip }) => (
   <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`} filter="url(#nearBlur)" fill={INK}>
     <path d="M0 0 Q 10 -90 40 -140 Q 22 -80 26 0 Z M20 0 Q 50 -70 100 -100 Q 60 -50 54 0 Z M-30 0 Q -40 -60 -70 -110 Q -20 -70 4 0 Z M40 0 Q 70 -40 130 -50 Q 80 -20 76 0 Z" />
   </g>
 );
-const Stamp: React.FC<{ x: number; y: number; s?: number; rot?: number }> = ({ x, y, s = 1, rot = -12 }) => (
+export const Stamp: React.FC<{ x: number; y: number; s?: number; rot?: number }> = ({ x, y, s = 1, rot = -12 }) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}><path d="M-60 -60 L 60 60 M 60 -60 L -60 60" stroke={RED} strokeWidth={26} strokeLinecap="round" /></g>
 );
 
@@ -195,7 +195,7 @@ const Tent: React.FC<{ x: number; y: number; w: number; h: number; lift: number 
     </g>
   );
 };
-const Paper: React.FC<{ x: number; y: number; w: number; h: number; rot?: number; children?: React.ReactNode; fill?: string }> = ({ x, y, w, h, rot = 0, children, fill = "#FBF8F1" }) => (
+export const Paper: React.FC<{ x: number; y: number; w: number; h: number; rot?: number; children?: React.ReactNode; fill?: string }> = ({ x, y, w, h, rot = 0, children, fill = "#FBF8F1" }) => (
   <g transform={`translate(${x} ${y}) rotate(${rot})`}>
     <rect x={-w / 2 + 12} y={-h / 2 + 14} width={w} height={h} fill={INK} opacity={0.14} />
     <rect x={-w / 2} y={-h / 2} width={w} height={h} fill={fill} {...O(6)} />

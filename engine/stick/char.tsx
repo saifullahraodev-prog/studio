@@ -9,8 +9,11 @@ export type Trait = "scarf" | "aviator" | "professor" | "none";
 export const ACCENT: Record<Trait, string> = { scarf: "#D7263D", aviator: "#F2A007", professor: "#1F8A8A", none: "#D7263D" };
 export const TRAIT_NAME: Record<Trait, string> = { scarf: "THE SCARF", aviator: "THE AVIATOR", professor: "THE PROFESSOR", none: "" };
 // costume kit for the story cast (the star keeps his scarf; everyone else is told apart by hat + shirt)
-export type Hat = "none" | "bowler" | "top" | "miner" | "cap" | "hood";
-export type Kit = { hat?: Hat; stache?: boolean; shirt?: string; stripes?: boolean; bow?: boolean; lamp?: number; medal?: boolean; skin?: string };
+export type Hat = "none" | "bowler" | "top" | "miner" | "cap" | "hood" | "army" | "medic";
+export type Kit = { hat?: Hat; stache?: boolean; shirt?: string; stripes?: boolean; bow?: boolean; lamp?: number; medal?: boolean; skin?: string;
+  coat?: "lab" | "suit"; tie?: string; glasses?: boolean; hair?: "side" | "crew" | "bald" };
+// darken a #rrggbb colour (shadow side of cloth, skin)
+export const shadeOf = (hex: string, k = 0.84) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * k).toString(16).padStart(2, "0")).join("");
 export const CANVAS = "#BDB194", JACKET = "#3B3733";
 
 export type Pose = {
@@ -35,6 +38,7 @@ type P = [number, number];
 const dv = (a: number, L: number): P => [Math.sin(a * D) * L, Math.cos(a * D) * L];
 const add = (p: P, q: P): P => [p[0] + q[0], p[1] + q[1]];
 const mul = (p: P, k: number): P => [p[0] * k, p[1] * k];
+const sub = (p: P, q: P): P => [p[0] - q[0], p[1] - q[1]];
 
 // a tapered ink stroke from a (width w0) to b (width w1), with round ends
 export const Seg: React.FC<{ a: P; b: P; w0: number; w1: number; fill?: string }> = ({ a, b, w0, w1, fill = INK }) => {
@@ -132,12 +136,15 @@ const HatArt: React.FC<{ hat: Hat; lamp: number; id: string }> = ({ hat, lamp, i
         <path d="M-64 -50 Q -40 -80 0 -88" fill="none" stroke={INK} strokeWidth={3.5} opacity={0.3} />
       </g>;
     }
+    case "army": return <g><path d="M-80 -20 Q -80 -112 2 -114 Q 84 -112 84 -20 Z" fill="#6B7050" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M-96 -18 H 100" stroke={INK} strokeWidth={9} strokeLinecap="round" /><path d="M-50 -96 Q -10 -108 30 -104" fill="none" stroke="#ffffff" strokeWidth={4} opacity={0.25} strokeLinecap="round" /></g>;
+    case "medic": return <g><path d="M-80 -20 Q -80 -112 2 -114 Q 84 -112 84 -20 Z" fill="#6B7050" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M-96 -18 H 100" stroke={INK} strokeWidth={9} strokeLinecap="round" />
+      <circle cx={10} cy={-66} r={28} fill="#ffffff" stroke={INK} strokeWidth={4} /><path d="M10 -84 V -48 M-8 -66 H 28" stroke={ACCENT.none} strokeWidth={11} /></g>;
     default: return null;
   }
 };
 
-// darker version of a skin colour for the shadow side of the head
-const shadeOf = (hex: string) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.84).toString(16).padStart(2, "0")).join("");
 // ---------- head (origin = head centre, facing +x) ----------
 export const Head: React.FC<{ trait: Trait; expr: Expr; id: string; look?: number; kit?: Kit }> = ({ trait, expr, id, look = 3, kit = {} }) => {
   const acc = ACCENT[trait], hid = `${id}-head`, SK = kit.skin ?? HEAD, SKD = kit.skin ? shadeOf(kit.skin) : SHADE;
@@ -164,6 +171,11 @@ export const Head: React.FC<{ trait: Trait; expr: Expr; id: string; look?: numbe
       {trait === "aviator" && EYES.map((c, i) => <Brow key={i} c={[c[0], c[1] + 2]} i={i} expr={expr} />)}
       <Mouth expr={expr} accent={acc} />
       {kit.stache && <path d="M-8 24 Q 4 10 16 19 Q 28 10 40 24 Q 28 28 16 23 Q 4 28 -8 24 Z" fill={INK} />}
+      {kit.hair === "side" && <path d="M-70 -20 Q -78 -66 -36 -70 Q -60 -60 -56 -34 Q -66 -30 -70 -20 Z M-30 -70 Q 10 -80 40 -62 Q 4 -64 -24 -58 Z" fill={INK} />}
+      {kit.hair === "crew" && <path d="M-66 -34 Q -64 -78 0 -80 Q 60 -78 66 -40 L 56 -50 L 44 -46 L 30 -56 L 14 -50 L -4 -58 L -22 -50 L -40 -56 L -52 -44 Z" fill={INK} />}
+      {kit.glasses && <g fill="none" stroke={INK} strokeWidth={5}>{EYES.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={23} fill="#ffffff" fillOpacity={0.12} />)}
+        <path d="M15 -6 Q 14 -12 13 -6" /><path d="M-31 -6 L -66 -14" />
+        {EYES.map(([x, y], i) => <path key={i} d={`M${x - 12} ${y - 10} Q ${x - 6} ${y - 16} ${x + 2} ${y - 16}`} stroke="#ffffff" strokeWidth={3.5} strokeLinecap="round" opacity={0.9} />)}</g>}
       <HatArt hat={kit.hat ?? "none"} lamp={kit.lamp ?? 0} id={id} />
       {trait === "aviator" && <path d="M-50 16 Q -20 64 26 62" fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />}
       {trait === "aviator" && <g>
@@ -222,7 +234,17 @@ export const Stick: React.FC<StickProps> = ({ trait, pose: p, expr, id, x, y, s,
         <circle cx={aL.h[0]} cy={aL.h[1]} r={11} fill={INK_BACK} />
         <Seg a={hip} b={neck} w0={18} w1={24} />
         {kit.shirt && (() => { const pr: P = [-u[1], u[0]], a1 = add(neck, mul(pr, 30)), a2 = add(neck, mul(pr, -30)), b1 = add(add(hip, mul(pr, 25)), mul(u, -16)), b2 = add(add(hip, mul(pr, -25)), mul(u, -16));
-          return <g><path d={`M${a1} L${b1} L${b2} L${a2} Z`} fill={kit.shirt} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+          const long = kit.coat === "lab" ? 70 : 0, c1 = add(b1, add(mul(u, -long), mul(pr, long * 0.18))), c2 = add(b2, add(mul(u, -long), mul(pr, -long * 0.18)));
+          const mid = (k: number): P => add(mul(neck, 1 - k), mul(add(hip, mul(u, -16 - long)), k)), back = (k: number) => add(add(a2, mul(sub(c2, a2), k)), mul(pr, 13));
+          return <g><path d={`M${a1} L${c1} L${c2} L${a2} Z`} fill={kit.shirt} />
+            <path d={`M${a2} L${c2} L${back(1)} L${back(0)} Z`} fill={shadeOf(kit.shirt, 0.8)} />
+            <path d={`M${a1} L${c1} L${c2} L${a2} Z`} fill="none" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+            {kit.coat && (() => { const n = neck, q1 = add(add(n, mul(pr, 16)), mul(u, -34)), q2 = add(add(n, mul(pr, -16)), mul(u, -34)), m = mid(0.42);
+              return <g><path d={`M${add(n, mul(pr, 24))} L${q1} L${m} L${q2} L${add(n, mul(pr, -24))}`} fill={kit.coat === "suit" ? "#F3EEE2" : shadeOf(kit.shirt, 0.92)} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+                {kit.tie && <path d={`M${add(n, mul(u, -6))} L${add(add(n, mul(u, -30)), mul(pr, 6))} L${mid(0.4)} L${add(add(n, mul(u, -30)), mul(pr, -6))} Z`} fill={kit.tie} stroke={INK} strokeWidth={3} />}
+                {[0.55, 0.75].map((k) => { const b = mid(k); return <circle key={k} cx={b[0]} cy={b[1]} r={4} fill={INK} />; })}
+                {kit.coat === "lab" && (() => { const k0 = add(mid(0.62), mul(pr, 12)); return <g><rect x={k0[0] - 2} y={k0[1] - 6} width={24} height={22} fill="none" stroke={INK} strokeWidth={3} opacity={0.6} /><path d={`M${k0[0] + 6} ${k0[1] - 14} V ${k0[1] + 2}`} stroke={ACCENT.none} strokeWidth={4} /></g>; })()}
+              </g>; })()}
             {kit.stripes && [-14, 0, 14].map((o) => { const c1 = add(neck, mul(pr, o)), c2 = add(add(hip, mul(pr, o * 0.85)), mul(u, -14)); return <line key={o} x1={c1[0]} y1={c1[1]} x2={c2[0]} y2={c2[1]} stroke={INK} strokeWidth={4} opacity={0.4} />; })}
             {kit.medal && (() => { const m = add(add(neck, mul(u, -42)), mul(pr, 12)); return <g><path d={`M${m[0] - 6} ${m[1] - 16} L ${m[0]} ${m[1]} L ${m[0] + 6} ${m[1] - 16}`} fill="none" stroke={ACCENT.none} strokeWidth={5} /><circle cx={m[0]} cy={m[1] + 6} r={9} fill="#E9C46A" stroke={INK} strokeWidth={4} /></g>; })()}
           </g>; })()}
