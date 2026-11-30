@@ -684,3 +684,16 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   Shorts text), 3 vertical Shorts in `shorts/` via new `tools/shipguy_short.py` (blurred 9:16 background + title):
   cold open 0:00-0:47, toy boat 3:37-4:06, Roosevelt twist 8:30-9:01 (~-15.7 LUFS). Eastland video #1 complete.
 
+
+## New: "Stickbelievable" channel (2D stickman true stories, started 2026-11-30)
+- Shorts test first (6 Shorts, 3/week), then 6-10 min long videos as the main uploads. Setup guide:
+  `docs/stickman-channel-setup.md` (name @Stickbelievable, checked free; owner creates the channel + uploads branding).
+- Character: **A "Scarf"** (crimson #D7263D scarf, two-hair cowlick), palette #F4F1EA / #1E1E1E + accent.
+  Code: `engine/stick/{char,Sheet,Brand}.tsx`; branding in `docs/stickbelievable/branding/` (profile, banner, watermark).
+- Test stories: `docs/stickbelievable/test-shorts-stories.md` (order: Morgan, Coover, Anderson, Graham, Epperson, Cochrane).
+- Short #1 Garrett Morgan (`videos/2026-11-30-sb-garrett-morgan/`): GATE A script, GATE B 14-shot storyboard,
+  owner voice -> `tools/stick_build.py` (timeline + SFX + ducked music, -14 LUFS) -> `StickShort` composition
+  (`engine/stick/{morgan,ShortVideo}.tsx`: camera push-ins/whips/shake, live 2-3 word captions). Render ~2 min.
+  QC: 60.3 s, no black/frozen frames, -16.3 LUFS. **GATE C approved 2026-11-30.** Upload sheet `upload.md`
+  (title, description + sources, tags, settings, pinned comment), cover frame `cover/cover-recommended.png` (0:39).
+  Next: owner uploads; Short #2 Harry Coover (super glue).
