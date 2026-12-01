@@ -19,7 +19,7 @@ export type Mouth = "smile" | "grin" | "smirk" | "flat" | "o" | "scream" | "frow
 export type Face = { eyes: Eyes; brows: Brows; mouth: Mouth; lookX?: number; lookY?: number };
 export type Hand = "mitt" | "open" | "point" | "thumb";
 export type PropName = "clipboard" | "mug" | "spade" | "phone" | "hammer" | "rod" | "magnifier" | "label" | "radio" | "binoculars" | "mic" | "hose" | "extinguisher" | "torch" | "none";
-export type Outfit = "ship" | "pilot" | "captain" | "officer" | "coverall" | "road" | "jersey" | "aviator" | "fire";
+export type Outfit = "ship" | "pilot" | "captain" | "officer" | "coverall" | "road" | "jersey" | "aviator" | "fire" | "greek" | "king" | "rower";
 export type Emote = "sweat" | "!" | "?" | "steam" | "stars" | "idea";
 
 export const IDLE: Pose = { lean: 0, tilt: 0, hipX: 0, hipY: 0, squash: 0, armL: [14, 8], armR: [14, 8], legL: [-5, 0], legR: [5, 0] };
@@ -499,6 +499,23 @@ export const Guy: React.FC<GuyProps> = ({
               <path d="M-34 6 L -24 96 M34 6 L 24 96" stroke="#2a2d33" strokeWidth={10} fill="none" />
               <rect x={-14} y={30} width={28} height={30} rx={6} fill="#5a636c" stroke={INK} strokeWidth={4} />
             </g>
+          ) : outfit === "greek" || outfit === "rower" ? (
+            <g>
+              {/* ancient Greek: knee-length chiton (white for citizens/leaders, undyed tan for rowers) + a red cloak over one shoulder */}
+              <path d="M-52 6 Q -62 80 -66 156 Q 0 170 66 156 Q 62 80 52 6 Q 0 -6 -52 6 Z" fill={outfit === "rower" ? "#d8c29a" : "#f4f1e6"} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M30 10 Q 52 80 56 154 L 66 156 Q 62 80 52 6 Z" fill="#000" opacity={0.1} />
+              <path d="M-60 140 Q 0 152 62 140" fill="none" stroke={outfit === "rower" ? "#a8885a" : "#c9a23a"} strokeWidth={6} />
+              <path d="M-8 72 Q 0 76 8 72" fill="none" stroke="#a8885a" strokeWidth={8} />
+              {outfit === "greek" && <path d="M-52 6 Q -20 0 40 10 L 56 60 Q 10 90 -40 150 Q -62 120 -64 80 Q -60 40 -52 6 Z" fill="#b8432f" stroke={INK} strokeWidth={6} strokeLinejoin="round" />}
+            </g>
+          ) : outfit === "king" ? (
+            <g>
+              {/* Persian king: long purple robe with gold bands, wide sleeves */}
+              <path d="M-54 6 Q -70 90 -78 168 Q 0 182 78 168 Q 70 90 54 6 Q 0 -6 -54 6 Z" fill="#5a2a7a" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M-6 6 L -6 172 M6 6 L 6 172" stroke="#e0b13a" strokeWidth={6} />
+              <path d="M-74 150 Q 0 164 74 150" fill="none" stroke="#e0b13a" strokeWidth={8} />
+              <path d="M-20 4 L 0 24 L 20 4" fill="none" stroke="#e0b13a" strokeWidth={5} />
+            </g>
           ) : outfit === "aviator" ? (
             <g>
               {/* naval aviator: olive flight suit, survival vest (harness) */}
@@ -567,6 +584,20 @@ export const Guy: React.FC<GuyProps> = ({
                 <rect x={-34} y={-150} width={68} height={50} rx={10} fill="#fff" stroke={INK} strokeWidth={4} />
                 <text x={0} y={-114} textAnchor="middle" fontSize={26} fontWeight={700} fill="#c94a3a">FIRE</text>
               </g>
+            </g>
+          )}
+          {outfit === "king" && (
+            <g transform={`translate(${hatT.dx} ${hatT.dy}) rotate(${hatT.rot - 2} 0 -70)`}>
+              {/* tall gold crown, ridged */}
+              <path d="M-74 -92 L -80 -190 L 80 -190 L 74 -92 Q 0 -78 -74 -92 Z" fill="#e0b13a" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              {[-50, -25, 0, 25, 50].map((x) => <path key={x} d={`M${x} -186 L ${x} -98`} stroke="#b8862a" strokeWidth={5} />)}
+              <path d="M-80 -190 L -60 -214 L -40 -190 L -20 -214 L 0 -190 L 20 -214 L 40 -190 L 60 -214 L 80 -190" fill="#e0b13a" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+            </g>
+          )}
+          {outfit === "rower" && (
+            <g transform={`translate(${hatT.dx} ${hatT.dy}) rotate(${hatT.rot - 4} 0 -70)`}>
+              {/* simple headband */}
+              <path d="M-96 -70 Q 0 -96 96 -70" fill="none" stroke="#a8885a" strokeWidth={14} />
             </g>
           )}
           {outfit === "aviator" && (

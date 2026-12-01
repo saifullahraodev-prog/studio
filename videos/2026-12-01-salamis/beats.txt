@@ -1,0 +1,34 @@
+# How 370 Greek Ships Beat an Empire's Navy (The Ship Guy #9, Battle of Salamis). Retention-first: ~3.5 s shots, a sound on every cut, NO music.
+# Built part by part. PART 1 = hook (contrast + puzzle + promise) + the silver + Themistocles and the empire + the trireme. Templates: engine/shipguy/templates9.tsx.
+# A war story: no gags over the burning of Athens or the wreckage; the Ship Guy reacts only in the explainers. People are simple figures, no gore.
+# --- 0. Hook
+fleets9 mode=vs || || About three hundred and seventy ships, against more than a thousand.
+odds9 || ON PAPER || Same kind of warship on both sides. The Greeks had fewer of them. Their city had just been burned. On paper, they should have been wiped out.
+fleets9 mode=flip || IN ONE DAY || Instead, in one day, the biggest navy in the world was smashed to pieces, and the Greeks lost only about forty ships.
+cards9 || NOT BETTER SHIPS || They didn't win with better ships. They won with a pile of silver, a riddle, and a trick. Here's how it worked, step by step.
+cards9 mode=one || STEP 1 || It starts with the silver.
+# --- 1. The silver
+mine9 || [483 BC] || In the year four hundred and eighty-three before Christ, miners near Athens hit a huge new seam of silver. Suddenly, the city was rich.
+coins9 || FREE MONEY || The plan was simple. Share it out. Every citizen would get ten drachmas. Free money.
+coins9 mode=no || BUILD SHIPS || But one man stood up and said: no. Don't share it. Build ships. Two hundred warships. And the people of Athens agreed.
+# --- 2. Themistocles and the empire
+them9 || THEMISTOCLES || The man who stood up was called Themistocles. A politician. Ambitious, clever, and very good at getting people to do what he wanted.
+map9 mode=aegina || THE OFFICIAL REASON || His official reason for the ships was a war with a nearby island, Aegina. But many historians think he was really looking further east. At Persia.
+map9 mode=empire || EGYPT TO INDIA || The Persian Empire was the largest the world had ever known. It stretched from Egypt to India. And it had a score to settle with Athens.
+map9 mode=marathon || [490 BC] || Ten years earlier, a Persian army had landed in Greece and been beaten at a place called Marathon.
+xerxes9 || A NEW KING || Now a new king, Xerxes, was coming back. And this time, he was bringing everything.
+map9 mode=invade || [480 BC] || In four hundred and eighty, Xerxes crossed into Europe with one of the largest armies of the ancient world. And next to it, along the coast, sailed his navy.
+count9 || HOW BIG? || How big? The Greek historian Herodotus counted one thousand two hundred and seven warships.
+count9 mode=modern || STILL ABOUT 2× || Most modern historians think the real number was smaller, maybe six to eight hundred. But even that was about twice what the Greeks could put together.
+fleets9 mode=peoples stage=0 || NOT JUST PERSIANS || And these weren't just Persian ships. They came from all over the empire.
+fleets9 mode=peoples stage=1 || PHOENICIANS || Phoenicians from the coast of what's now Lebanon, the best sailors of the time.
+fleets9 mode=peoples stage=2 || EGYPTIANS · GREEKS || Egyptians. Even Greeks from the cities of Asia Minor, which Persia ruled.
+# --- 3. The trireme
+tri9 mode=title || THE TRIREME || The ships on both sides were the same basic design. The trireme.
+tri9 mode=xray || THREE LEVELS || A trireme was a long, narrow wooden warship, about thirty-five metres long, with around a hundred and seventy rowers sitting in three levels, one above the other.
+tri9 mode=sail || ALL MUSCLE || It had a mast and a sail for long trips, but in battle, the sail came down and it was all muscle.
+tri9 mode=ram || BRONZE RAM || And at the front, right at the waterline, was its main weapon. A bronze ram.
+ram9 || PUNCH A HOLE || A trireme didn't really fight with arrows or swords. It fought by smashing into the side of an enemy ship and punching a hole in it.
+ram9 mode=turn || ROOM TO TURN || So in a sea battle, the winner was usually the side whose rowers were faster, more organised, and had room to turn.
+rowers9 || FREE MEN || In Athens, those rowers were mostly free men, many of them from the poorest citizens.
+rowers9 mode=flute || ONE MACHINE || They trained to pull together, in time with a flute player who kept the rhythm. One hundred and seventy people, moving like a single machine.

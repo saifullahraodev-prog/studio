@@ -2,16 +2,18 @@
 // Layout: blurred full-bleed copy of the scene behind, the scene itself large in the middle, title band on top,
 // word-by-word captions below the scene (inside the Shorts safe area: clear of the bottom UI and right-side buttons).
 import React from "react";
-import { AbsoluteFill, Audio, CalculateMetadataFunction, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, CalculateMetadataFunction, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { INK } from "./art";
 import { fontFamily } from "./scenes";
 import { Beat, BeatView } from "./Video";
 
 type Word = { w: string; s: number; e: number };
-export type ShortProps = { slug: string; beats?: Beat[]; words?: Word[]; title?: string };
+export type ShortProps = { slug: string; name?: string; beats?: Beat[]; words?: Word[]; title?: string; cta?: string };
+export const CTA_SEC = 3.0; // must match CTA_SEC in tools/shipguy_short.py (pop + ding under the banner)
+const stem = (name?: string) => (name ? `short-${name}` : "short");
 
 export const calcShipGuyShort: CalculateMetadataFunction<ShortProps> = async ({ props }) => {
-  const res = await fetch(staticFile(`shipguy/${props.slug}/short.json`));
+  const res = await fetch(staticFile(`shipguy/${props.slug}/${stem(props.name)}.json`));
   const d = (await res.json()) as { frames: number; beats: Beat[]; words: Word[] };
   return { durationInFrames: d.frames, props: { ...props, beats: d.beats, words: d.words } };
 };
@@ -30,7 +32,7 @@ const CENTER_Y = 930;
 
 const ShortShot: React.FC<{ b: Beat }> = ({ b }) => {
   const t = useCurrentFrame();
-  const f = FRAME[b.tpl] ?? { zoom: 1.3, fx: 0.5 };
+  const f = FRAME[b.tpl] ?? { zoom: 1.55, fx: 0.5 }; // bigger default so the scene fills more of the phone
   const s = (1080 * f.zoom) / 1920;
   const h = 1080 * s;
   const left = 540 - 1920 * s * f.fx;
@@ -72,7 +74,7 @@ const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
       {c.map((w, j) => {
         const on = t >= w.s - 0.03 && t < (c[j + 1]?.s ?? w.e + 0.4);
         return (
-          <span key={j} style={{ fontFamily, fontWeight: 700, fontSize: 104, lineHeight: 1.1, margin: "0 12px", display: "inline-block",
+          <span key={j} style={{ fontFamily, fontWeight: 700, fontSize: 104, lineHeight: 1.1, margin: "0 22px", display: "inline-block",
             color: on ? "#ffd23f" : "#ffffff", WebkitTextStroke: `16px ${INK}`, paintOrder: "stroke fill", textShadow: `0 8px 0 ${INK}`,
             transform: on ? "scale(1.08)" : undefined }}>
             {w.w.replace(/[,]$/, "").toUpperCase()}
@@ -83,7 +85,33 @@ const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
   );
 };
 
-export const ShipGuyShort: React.FC<ShortProps> = ({ slug, beats = [], words = [], title = "THE BIGGEST SHIP|EVER BUILT" }) => (
+
+/** Call to action for the last CTA_SEC seconds: banner pointing at YouTube's related-video link + pulsing subscribe. */
+const Cta: React.FC<{ text: string }> = ({ text }) => {
+  const f = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const t = f - (durationInFrames - CTA_SEC * 30);
+  if (t < 0) return null;
+  const k = interpolate(t, [0, 8], [0, 1], { extrapolateRight: "clamp" });
+  const settle = 1 + 0.12 * Math.sin(Math.min(1, t / 10) * Math.PI);
+  const bob = Math.abs(Math.sin(t * 0.25)) * 18;
+  const pulse = 1 + 0.06 * Math.sin(t * 0.4);
+  return (
+    <>
+      <div style={{ position: "absolute", left: 60, right: 140, top: 1530, height: 100, borderRadius: 26, background: "#ffd23f",
+        border: `7px solid ${INK}`, boxShadow: `0 8px 0 ${INK}`, display: "flex", alignItems: "center", justifyContent: "space-between",
+        padding: "0 22px 0 30px", opacity: k, transform: `translateY(${(1 - k) * 120}px) scale(${settle})` }}>
+        <span style={{ fontFamily, fontWeight: 700, fontSize: 50, color: INK }}>▶ {text}</span>
+        <span style={{ fontFamily, fontWeight: 700, fontSize: 36, color: "#fff", background: "#e8352b", border: `5px solid ${INK}`,
+          borderRadius: 40, padding: "6px 20px", transform: `scale(${pulse})` }}>SUBSCRIBE</span>
+      </div>
+      <div style={{ position: "absolute", left: 110, top: 1645 + bob, opacity: k, fontFamily, fontWeight: 700, fontSize: 56, color: "#ffd23f",
+        WebkitTextStroke: `10px ${INK}`, paintOrder: "stroke fill" }}>⬇ tap the link</div>
+    </>
+  );
+};
+
+export const ShipGuyShort: React.FC<ShortProps> = ({ slug, name, beats = [], words = [], title = "THE BIGGEST SHIP|EVER BUILT", cta = "FULL STORY" }) => (
   <AbsoluteFill style={{ background: "#0d1626" }}>
     {beats.map((b, i) => (
       <Sequence key={i} from={b.from} durationInFrames={b.dur} premountFor={15}>
@@ -98,6 +126,7 @@ export const ShipGuyShort: React.FC<ShortProps> = ({ slug, beats = [], words = [
       ))}
     </div>
     <Captions words={words} />
-    <Audio src={staticFile(`shipguy/${slug}/short.wav`)} />
+    <Cta text={cta} />
+    <Audio src={staticFile(`shipguy/${slug}/${stem(name)}.wav`)} />
   </AbsoluteFill>
 );
