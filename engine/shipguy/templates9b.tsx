@@ -350,14 +350,35 @@ const Narrow9: Tpl = ({ t, d, p }) => {
 const Trick9: Tpl = ({ t, d, p, w }) => {
   const m = p.mode ?? "think";
   if (m === "think") {
+    // night outside the commanders' tents: Themistocles looks back at them; his thought bubble shows the fleet sailing away... then the risky idea (a small boat + a message)
+    const idea = t > d * 0.55;
     return (
       <AbsoluteFill>
         <Svg>
-          <rect width={W} height={H} fill="#141a28" />
-          <circle cx={960} cy={620} r={360} fill={LAMP} opacity={0.12} />
-          <rect x={700} y={760} width={520} height={60} rx={8} fill="#6a4a2a" {...O(5)} />
-          <g transform="translate(1100 740)"><path d="M-30 0 Q 0 -20 30 0 L 20 14 L -20 14 Z" fill="#c98a3a" {...O(3)} /><path d={`M0 -14 q ${-8 + Math.sin(t * 0.5) * 3} -16 0 -34 q ${8 + Math.sin(t * 0.4) * 3} 16 0 34 Z`} fill={LAMP} /></g>
-          <Actor a="think" t={t} x={880} y={1000} s={0.6} id="themT" outfit="greek" w={w} over={{ face: { eyes: "half", brows: "one", mouth: "flat", lookX: 0.6 } }} />
+          <NightSky t={t} />
+          <rect x={0} y={700} width={W} height={380} fill="#2a2a24" />
+          {[0, 1, 2, 3].map((i) => <g key={i} transform={`translate(${1060 + i * 230} 720)`}>
+            <path d="M-110 0 L 0 -170 L 110 0 Z" fill="#c9a87a" {...O(5)} /><path d="M-26 0 L 0 -60 L 26 0 Z" fill={LAMP} opacity={0.85} />
+            <circle cx={0} cy={-60} r={90} fill={LAMP} opacity={0.08} />
+          </g>)}
+          <Actor a="talk" t={t} x={500} y={1020} s={0.7} id="themT" outfit="greek" w={w} over={{ flip: false, face: { eyes: "half", brows: "angry", mouth: "flat", lookX: 1 } }} />
+          {/* thought bubble */}
+          <g transform="translate(560 330)">
+            <circle cx={-40} cy={300} r={14} fill="#f4f1e6" {...O(4)} /><circle cx={-10} cy={250} r={22} fill="#f4f1e6" {...O(4)} />
+            <ellipse cx={60} cy={60} rx={330} ry={190} fill="#f4f1e6" {...O(6)} />
+            {!idea && <g>
+              {Array.from({ length: 4 }).map((_, i) => { const u = clamp01((t - i * 6) / 60); return <g key={i} transform={`translate(${-160 + u * 300 + (i % 2) * 50} ${-10 + i * 42}) scale(0.13)`}><TriTop t={t} oars={false} /></g>; })}
+              <path d="M260 60 l 40 0 m -16 -14 l 16 14 l -16 14" stroke={INK} strokeWidth={8} fill="none" />
+              <g transform={`translate(60 60) scale(${pop(t, d * 0.3)})`}><path d="M-120 -100 L 120 100 M120 -100 L -120 100" stroke={RED} strokeWidth={18} strokeLinecap="round" opacity={0.85} /></g>
+            </g>}
+            {idea && <g transform={`scale(${pop(t, d * 0.55)})`}>
+              <path d="M-140 80 Q -140 50 -110 46 L 0 46 Q 30 50 30 80 Q -50 96 -140 80 Z" fill="#5a4a3a" {...O(5)} transform="translate(0 0)" />
+              <rect x={-90} y={10} width={60} height={40} rx={4} fill="#e8d6a6" {...O(4)} />
+              <path d="M60 40 l 120 0 m -24 -16 l 24 16 l -24 16" stroke={INK} strokeWidth={8} fill="none" />
+              {Array.from({ length: 4 }).map((_, i) => <g key={i} transform={`translate(${260 + (i % 2) * 50} ${-10 + i * 36}) rotate(180) scale(0.09)`}><TriTop side="pe" oars={false} /></g>)}
+              <Txt x={60} y={-60} s={40} c={RED}>RISKY</Txt>
+            </g>}
+          </g>
         </Svg>
       </AbsoluteFill>
     );

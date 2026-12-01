@@ -44,23 +44,68 @@ const Dawn9: Tpl = ({ t, d }) => {
 const Throne9: Tpl = ({ t, d, p, w }) => {
   const m = p.mode ?? "watch";
   if (m === "quote") {
+    // what Xerxes thought he saw vs what really happened, then his words in a speech bubble
+    const sink = (u: number) => clamp01(u);
     return (
       <AbsoluteFill>
         <Svg>
           <rect width={W} height={H} fill="#e8c88a" />
-          <rect x={160} y={300} width={520} height={600} rx={16} fill="#e0b13a" {...O(8)} />
-          <Actor a="talk" t={t} x={420} y={1000} s={0.72} id="xq" outfit="king" w={w} over={{ face: { eyes: "wide", brows: "up", mouth: "o" }, pose: { ...IDLE, armR: [120, 20] }, handR: "point" }} />
-          <g transform={`translate(1230 470) scale(${pop(t, d * 0.35)})`}>
-            <rect x={-560} y={-210} width={1120} height={420} rx={24} fill="#f4f1e6" {...O(8)} />
-            <Txt x={0} y={-60} s={64}>"MY MEN HAVE BECOME WOMEN,</Txt>
-            <Txt x={0} y={40} s={64}>AND MY WOMEN MEN."</Txt>
-            <Txt x={300} y={150} s={34} c="#8a6a3a">HERODOTUS 8.88</Txt>
+          <rect x={80} y={420} width={420} height={560} rx={16} fill="#e0b13a" {...O(8)} />
+          <Actor a="talk" t={t} x={290} y={1020} s={0.78} id="xq" outfit="king" w={w} over={{ face: { eyes: "wide", brows: "up", mouth: "grin" }, pose: { ...IDLE, armR: [120, 20] }, handR: "point" }} />
+          {/* the speech bubble */}
+          <g transform={`translate(960 230) scale(${pop(t, d * 0.45)})`}>
+            <path d="M-420 -120 Q -420 -170 -370 -170 L 370 -170 Q 420 -170 420 -120 L 420 80 Q 420 130 370 130 L -200 130 L -330 230 L -290 130 L -370 130 Q -420 130 -420 80 Z" fill="#f4f1e6" {...O(7)} />
+            <Txt x={0} y={-60} s={46}>"MY MEN HAVE BECOME WOMEN,</Txt>
+            <Txt x={0} y={20} s={46}>AND MY WOMEN MEN."</Txt>
+            <Txt x={240} y={100} s={28} c="#8a6a3a">HERODOTUS 8.88</Txt>
           </g>
+          {/* two panels: what he thought / what happened */}
+          {[0, 1].map((i) => {
+            const k = sink((t - 4 - i * d * 0.2) / 30);
+            return <g key={i} transform={`translate(${880 + i * 540} 720) scale(${pop(t, 2 + i * d * 0.2)})`}>
+              <rect x={-240} y={-170} width={480} height={330} rx={16} fill="#bcd9ea" {...O(6)} />
+              <rect x={-240} y={40} width={480} height={120} fill={AEGEAN} />
+              <g transform={`translate(-170 ${50 + k * 22}) rotate(${k * 10} 300 0) scale(0.55)`}><Trireme L={600} t={t} side={i === 0 ? "gr" : "pe"} oars={0} water={false} /></g>
+              <rect x={-240} y={62} width={480} height={98} fill={AEGEAN} opacity={0.6} />
+              <Txt x={0} y={-120} s={34}>{i === 0 ? "WHAT HE THOUGHT" : "WHAT HAPPENED"}</Txt>
+              <Txt x={0} y={-80} s={28} c={i === 0 ? "#2f6fb0" : RED}>{i === 0 ? "A GREEK SHIP SANK" : "HER OWN SIDE SANK"}</Txt>
+              <g transform="translate(190 -120)">{i === 0 ? <path d="M-20 -20 L 20 20 M20 -20 L -20 20" stroke={RED} strokeWidth={10} /> : <path d="M-22 0 L -6 16 L 22 -16" stroke="#3f9a4f" strokeWidth={10} fill="none" />}</g>
+            </g>;
+          })}
         </Svg>
       </AbsoluteFill>
     );
   }
   const scribes = m === "scribes";
+  if (scribes) {
+    // Xerxes points at the battle; two scribes write on tablets; close-up: NAME · FATHER · CITY (Herodotus 8.90)
+    return (
+      <AbsoluteFill>
+        <Svg>
+          <Dawn />
+          <rect x={0} y={520} width={W} height={160} fill={AEGEAN} />
+          {Array.from({ length: 12 }).map((_, i) => <g key={i} transform={`translate(${700 + i * 100 + Math.sin(t * 0.05 + i) * 10} ${570 + (i % 3) * 36}) scale(0.05)`}><TriTop side={i % 4 === 0 ? "gr" : "pe"} t={t} oars={false} /></g>)}
+          <path d="M0 1080 L 0 660 Q 600 620 1100 700 Q 1500 760 1920 720 L 1920 1080 Z" fill="#b8a878" {...O(6)} />
+          <rect x={100} y={500} width={380} height={480} rx={14} fill="#e0b13a" {...O(8)} />
+          <Actor a="talk" t={t} x={290} y={1010} s={0.66} id="xs" outfit="king" w={w} over={{ face: { eyes: "dot", brows: "up", mouth: "o", lookX: 1 }, pose: { ...IDLE, armR: [110, 10] }, handR: "point" }} />
+          {[0, 1].map((i) => <g key={i}>
+            <rect x={640 + i * 300} y={930} width={120} height={60} rx={6} fill="#8a6a3a" {...O(4)} />
+            <Actor a="talk" t={t + i * 5} x={700 + i * 300} y={1000} s={0.44} id={`scr${i}`} outfit="greek" over={{ pose: { ...IDLE, armR: [70, 50], armL: [60, 40] }, face: { eyes: "dot", brows: "up", mouth: "flat", lookY: 0.6 } }} />
+            <g transform={`translate(${760 + i * 300} 880) rotate(-10)`}><rect x={-46} y={-30} width={92} height={62} rx={5} fill="#c9a87a" {...O(4)} /></g>
+          </g>)}
+          {/* the close-up tablet */}
+          <g transform={`translate(1560 360) rotate(-3) scale(${pop(t, 6)})`}>
+            <rect x={-320} y={-200} width={640} height={420} rx={20} fill="#8a6a3a" {...O(8)} />
+            <rect x={-290} y={-170} width={580} height={360} rx={10} fill="#3a2a1e" />
+            {["NAME", "FATHER", "CITY"].map((lab, q) => <g key={lab} transform={`translate(-260 ${-100 + q * 110})`}>
+              <Txt x={0} y={0} s={40} c="#e8d6a6" a="start">{lab}</Txt>
+              <rect x={220} y={-24} width={300 * clamp01((t - 10 - q * 14) / 20)} height={14} rx={6} fill="#e8d6a6" />
+            </g>)}
+          </g>
+        </Svg>
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill>
       <Svg>
@@ -71,14 +116,8 @@ const Throne9: Tpl = ({ t, d, p, w }) => {
         {Array.from({ length: 16 }).map((_, i) => <g key={i} transform={`translate(${200 + i * 100 + Math.sin(t * 0.05 + i) * 10} ${620 + (i % 3) * 40}) scale(0.05)`}><TriTop side={i % 4 === 0 ? "gr" : "pe"} t={t} oars={false} /></g>)}
         {/* the hillside of Aegaleos */}
         <path d="M0 1080 L 0 700 Q 600 640 1100 760 Q 1500 860 1920 820 L 1920 1080 Z" fill="#b8a878" {...O(6)} />
-        <rect x={scribes ? 260 : 700} y={560} width={360} height={420} rx={14} fill="#e0b13a" {...O(8)} />
-        <Actor a="watch" t={t} x={scribes ? 440 : 880} y={1000} s={0.62} id="xw" outfit="king" w={w} over={{ face: { eyes: "dot", brows: "one", mouth: "smirk", lookY: 0.3 }, pose: { ...IDLE, armL: [30, -120], armR: [30, -120] } }} />
-        {scribes && [0, 1].map((i) => (
-          <g key={i}>
-            <Actor a="talk" t={t + i * 5} x={1000 + i * 380} y={1020} s={0.5} id={`scr${i}`} outfit="greek" over={{ pose: { ...IDLE, armR: [70, 40], armL: [60, 30] }, face: { eyes: "dot", brows: "up", mouth: "flat", lookY: 0.5 } }} />
-            <g transform={`translate(${1060 + i * 380} 860) rotate(-8)`}><rect x={-60} y={-40} width={120} height={84} rx={6} fill="#c9a87a" {...O(4)} />{Array.from({ length: 4 }).map((_, q) => <rect key={q} x={-46} y={-26 + q * 18} width={92 * clamp01((t - q * 12 - i * 6) / 20)} height={6} rx={3} fill="#5a3a2a" />)}</g>
-          </g>
-        ))}
+        <rect x={700} y={560} width={360} height={420} rx={14} fill="#e0b13a" {...O(8)} />
+        <Actor a="watch" t={t} x={880} y={1000} s={0.62} id="xw" outfit="king" w={w} over={{ face: { eyes: "dot", brows: "one", mouth: "smirk", lookY: 0.3 }, pose: { ...IDLE, armL: [30, -120], armR: [30, -120] } }} />
       </Svg>
     </AbsoluteFill>
   );
@@ -87,24 +126,44 @@ const Throne9: Tpl = ({ t, d, p, w }) => {
 /** top view of the strait: the Persian columns crowd in / the Greeks come out */
 const Jam9: Tpl = ({ t, d, p }) => {
   const greeks = p.mode === "greeks";
-  const k = greeks ? 1 : ease(t / Math.max(40, d));
-  const g = greeks ? ease(t / Math.max(30, d)) : 0;
+  if (!greeks) {
+    // close bird's-eye view of the narrows: the channel funnels in to the left; Persian rows squeeze together as they push in
+    const k = ease(t / Math.max(40, d));
+    return (
+      <AbsoluteFill>
+        <Svg>
+          <rect width={W} height={H} fill={AEGEAN} />
+          {Array.from({ length: 24 }).map((_, i) => <path key={i} d={`M${(rnd(i) * W + t * 0.6) % W} ${rnd(i + 30) * H} q 14 -6 28 0`} stroke="#8cc8e4" strokeWidth={4} fill="none" />)}
+          <path d="M0 0 L 1920 0 L 1920 120 Q 1200 160 600 360 Q 300 440 0 440 Z" fill={LAND} {...O(6)} />
+          <path d="M0 1080 L 1920 1080 L 1920 960 Q 1200 920 600 720 Q 300 640 0 640 Z" fill={LAND} {...O(6)} />
+          {Array.from({ length: 40 }).map((_, i) => {
+            const row = Math.floor(i / 5), col = i % 5;
+            const x = 2000 - row * 200 - k * 900 - (row * 60 * k);
+            const half = x > 600 ? 360 - ((1920 - x) / 1320) * 210 : 120; // channel half-width shrinks to the left
+            const y = 540 + (col - 2) * (half * 0.42);
+            return <g key={i} transform={`translate(${x} ${y + Math.sin(t * 0.2 + i) * 4}) rotate(${180 + (rnd(i) - 0.5) * 30 * k}) scale(0.16)`}><TriTop side="pe" t={t + i} /></g>;
+          })}
+          <g opacity={ramp(t, d * 0.4, d * 0.5)}><path d="M1500 180 L 700 400" stroke={YEL} strokeWidth={10} strokeDasharray="22 14" /><path d="M1500 900 L 700 680" stroke={YEL} strokeWidth={10} strokeDasharray="22 14" /><T3 x={600} y={300} size={50} color={YEL}>NARROWER</T3></g>
+        </Svg>
+      </AbsoluteFill>
+    );
+  }
+  const g = ease(t / Math.max(30, d));
   return (
     <AbsoluteFill>
       <Svg>
         <StraitMap t={t} />
         {Array.from({ length: 45 }).map((_, i) => {
           const col = i % 5, row = Math.floor(i / 5);
-          const u = clamp01(k * 1.2 - row * 0.04);
-          const squeeze = 1 - u * 0.55;
-          const x = 1800 - u * 640 - row * 26 * (1 - u) + col * 10, y = 1000 - u * 420 + (col - 2) * 60 * squeeze + row * 6;
-          return <g key={i} transform={`translate(${x} ${y}) rotate(${-150 + (rnd(i) - 0.5) * 40 * u}) scale(0.09)`}><TriTop side="pe" t={t + i} oars={false} /></g>;
+          const squeeze = 0.45;
+          const x = 1160 + col * 10, y = 580 + (col - 2) * 60 * squeeze + row * 6;
+          return <g key={i} transform={`translate(${x - row * 0} ${y}) rotate(${-150 + (rnd(i) - 0.5) * 40}) scale(0.09)`}><TriTop side="pe" t={t + i} oars={false} /></g>;
         })}
         {Array.from({ length: 14 }).map((_, i) => {
           const x = 520 + (i % 7) * 50 + g * 380, y = 560 + Math.floor(i / 7) * 60 + g * 40;
           return <g key={`g${i}`} transform={`translate(${x} ${y}) rotate(${-20 + g * 50}) scale(0.1)`}><TriTop t={t + i} /></g>;
         })}
-        {greeks && <g opacity={ramp(t, 6, 14)}>{[0, 1, 2].map((i) => <path key={i} d={`M${900 + i * 40} ${520 + i * 50} l 120 40`} stroke={YEL} strokeWidth={10} markerEnd="" />)}</g>}
+        <g opacity={ramp(t, 6, 14)}>{[0, 1, 2].map((i) => <path key={i} d={`M${900 + i * 40} ${520 + i * 50} l 120 40`} stroke={YEL} strokeWidth={10} />)}</g>
       </Svg>
     </AbsoluteFill>
   );
