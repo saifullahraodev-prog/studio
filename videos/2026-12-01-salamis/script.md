@@ -280,6 +280,7 @@ And if you want to see what it was actually like to row one of those ships, with
 
 ## Fact notes (please read before recording)
 
+0. **Hook "more than a thousand":** that's the ancient count (Herodotus 1,207; Aeschylus 1,000+207). The body then says modern historians think fewer, but still about twice the Greeks. If you'd rather be safe in the hook too, change it to "against two, maybe three times as many".
 1. **Numbers:** every ancient number is an estimate. The script gives Herodotus' 1,207 and then says most modern historians think fewer
    (Britannica ~800; many scholars ~600). Greek fleet: Herodotus 378 (said as "about three hundred and seventy").
 2. **Ten drachmas each / 200 ships:** Herodotus 7.144. (Aristotle gives a different version, 100 ships; the script follows Herodotus.)
