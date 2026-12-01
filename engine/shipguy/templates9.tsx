@@ -15,7 +15,7 @@ import { O, Txt, ease } from "./templates7";
 export const GR = "#2a2420", GR_TRIM = "#b8432f", PE = "#6b4a2a", PE_TRIM = "#2f6fb0", BRONZE = "#c98a3a", LAND = "#d8c79a", LAND_D = "#b8a878", AEGEAN = "#3a83ad";
 
 // ================================================================== the trireme, side view (stern left, bow right, waterline y = 0, design 1000)
-export const Trireme: React.FC<{ L?: number; t?: number; side?: "gr" | "pe"; sail?: number; oars?: number; xray?: number; water?: boolean; eye?: boolean }> = ({ L = 1200, t = 0, side = "gr", sail = 0, oars = 1, xray = 0, water = true, eye = true }) => {
+export const Trireme: React.FC<{ L?: number; t?: number; side?: "gr" | "pe"; sail?: number; oars?: number; xray?: number; water?: boolean; eye?: boolean; tall?: boolean }> = ({ L = 1200, t = 0, side = "gr", sail = 0, oars = 1, xray = 0, water = true, eye = true, tall = false }) => {
   const k = L / 1000, sw = (w: number) => w / k;
   const hull = side === "gr" ? GR : PE, trim = side === "gr" ? GR_TRIM : PE_TRIM;
   const stroke = Math.sin(t * 0.35);
@@ -39,6 +39,8 @@ export const Trireme: React.FC<{ L?: number; t?: number; side?: "gr" | "pe"; sai
       <path d="M960 -8 L 1000 -6" stroke="#f2c27a" strokeWidth={sw(3)} />
       {/* painted eye on the bow */}
       {eye && <g transform="translate(905 -32)"><ellipse rx={20} ry={11} fill="#f4f1e6" {...O(sw(3))} /><circle r={7} fill={side === "gr" ? "#2f6fb0" : RED} /><circle r={3} fill={INK} /></g>}
+      {/* Persian/Phoenician ships: higher decks with a raised bulwark hung with shields */}
+      {tall && <g><rect x={150} y={-130} width={720} height={66} fill={side === "gr" ? GR : PE} {...O(sw(4))} />{Array.from({ length: 12 }).map((_, i) => <circle key={i} cx={180 + i * 58} cy={-98} r={20} fill={i % 2 ? PE_TRIM : "#e0b13a"} {...O(sw(3))} />)}</g>}
       {/* deck + small stern cabin for the helmsman */}
       <path d="M100 -60 L 880 -66" stroke="#8a6a3a" strokeWidth={sw(6)} />
       <path d="M86 -60 L 120 -96 L 160 -96 L 170 -62" fill={hull} {...O(sw(3))} />

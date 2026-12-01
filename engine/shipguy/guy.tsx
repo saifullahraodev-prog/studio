@@ -19,7 +19,7 @@ export type Mouth = "smile" | "grin" | "smirk" | "flat" | "o" | "scream" | "frow
 export type Face = { eyes: Eyes; brows: Brows; mouth: Mouth; lookX?: number; lookY?: number };
 export type Hand = "mitt" | "open" | "point" | "thumb";
 export type PropName = "clipboard" | "mug" | "spade" | "phone" | "hammer" | "rod" | "magnifier" | "label" | "radio" | "binoculars" | "mic" | "hose" | "extinguisher" | "torch" | "none";
-export type Outfit = "ship" | "pilot" | "captain" | "officer" | "coverall" | "road" | "jersey" | "aviator" | "fire" | "greek" | "king" | "rower";
+export type Outfit = "ship" | "pilot" | "captain" | "officer" | "coverall" | "road" | "jersey" | "aviator" | "fire" | "greek" | "king" | "rower" | "queen";
 export type Emote = "sweat" | "!" | "?" | "steam" | "stars" | "idea";
 
 export const IDLE: Pose = { lean: 0, tilt: 0, hipX: 0, hipY: 0, squash: 0, armL: [14, 8], armR: [14, 8], legL: [-5, 0], legR: [5, 0] };
@@ -508,6 +508,13 @@ export const Guy: React.FC<GuyProps> = ({
               <path d="M-8 72 Q 0 76 8 72" fill="none" stroke="#a8885a" strokeWidth={8} />
               {outfit === "greek" && <path d="M-52 6 Q -20 0 40 10 L 56 60 Q 10 90 -40 150 Q -62 120 -64 80 Q -60 40 -52 6 Z" fill="#b8432f" stroke={INK} strokeWidth={6} strokeLinejoin="round" />}
             </g>
+          ) : outfit === "queen" ? (
+            <g>
+              {/* queen: long crimson dress with a gold belt */}
+              <path d="M-50 6 Q -70 90 -80 170 Q 0 184 80 170 Q 70 90 50 6 Q 0 -6 -50 6 Z" fill="#a8283a" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M-56 70 Q 0 82 56 70" fill="none" stroke="#e0b13a" strokeWidth={10} />
+              <path d="M-20 4 L 0 22 L 20 4" fill="none" stroke="#e0b13a" strokeWidth={5} />
+            </g>
           ) : outfit === "king" ? (
             <g>
               {/* Persian king: long purple robe with gold bands, wide sleeves */}
@@ -592,6 +599,15 @@ export const Guy: React.FC<GuyProps> = ({
               <path d="M-74 -92 L -80 -190 L 80 -190 L 74 -92 Q 0 -78 -74 -92 Z" fill="#e0b13a" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
               {[-50, -25, 0, 25, 50].map((x) => <path key={x} d={`M${x} -186 L ${x} -98`} stroke="#b8862a" strokeWidth={5} />)}
               <path d="M-80 -190 L -60 -214 L -40 -190 L -20 -214 L 0 -190 L 20 -214 L 40 -190 L 60 -214 L 80 -190" fill="#e0b13a" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+            </g>
+          )}
+          {outfit === "queen" && (
+            <g transform={`translate(${hatT.dx} ${hatT.dy}) rotate(${hatT.rot - 2} 0 -70)`}>
+              {/* long dark hair falling at the sides + a gold diadem */}
+              <path d="M-104 -40 Q -120 60 -96 150 L -70 150 Q -86 60 -80 -20 Z" fill="#2a1a14" stroke={INK} strokeWidth={5} />
+              <path d="M104 -40 Q 120 60 96 150 L 70 150 Q 86 60 80 -20 Z" fill="#2a1a14" stroke={INK} strokeWidth={5} />
+              <path d="M-100 -60 Q -96 -120 0 -126 Q 96 -120 100 -60 Q 0 -100 -100 -60 Z" fill="#2a1a14" stroke={INK} strokeWidth={6} />
+              <path d="M-70 -96 L -50 -130 L -30 -104 L 0 -140 L 30 -104 L 50 -130 L 70 -96 Q 0 -110 -70 -96 Z" fill="#e0b13a" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
             </g>
           )}
           {outfit === "rower" && (
