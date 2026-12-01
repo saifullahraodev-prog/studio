@@ -1,14 +1,14 @@
 # The Ship Guy, long-form #9: "How 370 Greek Ships Beat an Empire's Navy" (Battle of Salamis). SCRIPT DRAFT v1 (for approval)
 
 16:9, same 2D pipeline as Costa Concordia (animated Ship Guy, code-drawn scenes, burned-in subtitles), **no music: voice + sound effects only**.
-Built part by part (stills + your OK per part). About 1,640 spoken words: ~9:10 at your CapCut voice's pace (Costa: 1,700 words = 9:28).
+Built part by part (stills + your OK per part). About 1,740 spoken words: ~9:40 at your CapCut voice's pace (Costa: 1,700 words = 9:28).
 *(Italics = what we see.)* The spoken words only go in `narration.txt` (paste that into CapCut, not this file).
 
 **Why this topic (analytics, 1 Dec, last 28 days):** ancient-ship videos are now the best long performers (Trireme 297 views, 9.5 h watch
 time, 5.4% CTR; "Ancient Ships Without Engines" 10.2% CTR), and the Trireme Shorts got 1,000+ views. This is the big story those triremes
 were built for, told with a money hook (the silver vote) because money titles still click best.
 
-**Retention plan:** the hook is a choice (free money vs 200 warships) and a 3-year time jump to the battle. Each section ends on a small
+**Retention plan (hook v2, owner: v1 "not convincing enough"):** start inside the battle morning (the throne, the trapped fleet, the burned city) with a twist ("they're exactly where they want to be"), then jump back to the silver vote. Each section ends on a small
 open loop (the oracle's riddle, the argument, the secret message, Aristides' news). The battle pays off at ~6:30; the silver pays off at the end.
 **Tone:** a war, so no gags in the burning of Athens or the wreckage shots; the Ship Guy reacts only in the explainers (whiteboard, magnifier).
 People are simple figures; no gore.
@@ -22,26 +22,34 @@ Plutarch; Britannica for modern estimates.
 
 ---
 
-## 0. Hook: the silver
+## 0. Hook: the trap
+
+It's a September morning, four hundred and eighty years before Christ. On a hill above the sea, the most powerful man in the world sits on a throne. He's come to watch his navy win a war.
+*[(no title, straight in) dawn, a hill above a strait; a figure on a throne seen from behind; a card "SEPTEMBER, 480 BC"]*
+
+Below him, hundreds and hundreds of warships are rowing into a narrow strait. At the other end, trapped, about three hundred and seventy Greek ships.
+*[from above: a huge fleet rowing into a narrow strait; at the far end a small fleet with "~370" on it]*
+
+Behind them, their city is still smoking. The enemy has just burned it. Their families are hiding on the island right next to them. If they lose here, it's over.
+*[(quiet) across the water, smoke rising over a city; small figures of families on the island shore]*
+
+But the Greeks aren't trapped. They're exactly where they want to be. This whole morning is a trick, planned by one man.
+*[the Greek ships turn to face the enemy; a stamp: "IT'S A TRAP" (but for the Persians); the Ship Guy on a rock, eyebrows up]*
+
+And his plan didn't start with a battle. It started three years earlier, with a pile of silver, and money that nobody ever got.
+*[rewind: the strait fades into a dark mine tunnel; a pile of silver coins; date card 483 BC]*
+
+So how did a small fleet beat an empire? Let's go back to the silver.
+*[the Ship Guy (on a quay) with a magnifier over a silver coin]*
 
 In the year four hundred and eighty-three before Christ, miners near Athens hit a huge new seam of silver. Suddenly, the city was rich.
-*[a dark mine tunnel; a pickaxe strikes; silver glitter bursts out; date card 483 BC]*
+*[a pickaxe strikes; silver glitter bursts out of the rock]*
 
 The plan was simple. Share it out. Every citizen would get ten drachmas. Free money.
 *[a town square: a big pile of silver coins; a counter "10 DRACHMAS EACH"; citizens cheering]*
 
-But one man stood up and said: no. Don't share it. Build ships. Two hundred warships.
-*[a man on the speakers' rock raising a hand: "NO."; coins turn into a row of ship silhouettes; "200 WARSHIPS"]*
-
-And the people of Athens agreed.
-*[a vote: hands go up across the crowd]*
-
-Three years later, those ships would face the biggest navy the world had ever seen, in a narrow strait next to a small island called Salamis. And what happened there decided the future of Greece.
-*[3 years later: a narrow strait, a small fleet on one side, a huge fleet filling the horizon on the other; the label SALAMIS]*
-
-So how did a small fleet beat an empire? Let's go back to the silver.
-*[the Ship Guy (on a quay) with a magnifier over a silver coin; rewind]*
-
+But one man stood up and said: no. Don't share it. Build ships. Two hundred warships. And the people of Athens agreed.
+*[a man on the speakers' rock raising a hand: "NO."; coins turn into a row of ship silhouettes, "200 WARSHIPS"; hands go up in a vote]*
 
 ## 1. Themistocles and the empire
 
@@ -186,7 +194,7 @@ Now the Greeks had no choice. They would have to fight.
 As the sun came up, the Persian fleet moved into the strait.
 *[dawn: the strait from above; the Persian fleet enters]*
 
-On the shore, under a hill called Aegaleos, Xerxes himself sat watching on his throne. Next to him were scribes, ready to write down the names of the captains who fought bravely.
+Remember the man on the throne? That was Xerxes. He sat on the shore, under a hill called Aegaleos, watching. Next to him were scribes, ready to write down the names of the captains who fought bravely.
 *[Xerxes on a golden throne under a hill, scribes with tablets beside him]*
 
 The Persian ships pushed into the narrow channel. And the further they went, the more crowded it got.
