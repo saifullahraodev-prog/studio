@@ -10,7 +10,7 @@ import { Actor, T3, clamp01, pop } from "./templates3";
 import { NightSky, rnd, YEL, RED, LAMP } from "./templates5";
 import { DaySky, OpenSea } from "./templates6";
 import { O, Txt, ease } from "./templates7";
-import { AegeanMap, AEGEAN, AP, LAND, LAND_D, Place, TriTop } from "./templates9";
+import { AegeanMap, AEGEAN, AP, LAND, LAND_D, Place, TriTop, Trireme } from "./templates9";
 
 // ================================================================== the Salamis strait (top view). Island bottom-left, Attica top + right.
 export const SP: Record<string, [number, number]> = { EAST: [1560, 900], BAY: [640, 640], WEST: [300, 230], AEGALEOS: [1180, 300], PIRAEUS: [1620, 560], PSYTTALEIA: [1380, 760] };
@@ -32,23 +32,33 @@ export const StraitMap: React.FC<{ night?: boolean; t?: number }> = ({ night, t 
 };
 
 // ================================================================== 3. the riddle
-const Delphi9: Tpl = ({ t }) => (
+const Delphi9: Tpl = ({ t, w }) => (
   <AbsoluteFill>
     <Svg>
-      <DaySky hz={900} />
-      <path d="M0 1080 L 0 520 Q 300 300 620 360 Q 900 180 1200 320 Q 1500 200 1920 380 L 1920 1080 Z" fill="#9a8a6a" {...O(6)} />
-      <path d="M0 1080 L 0 760 Q 500 620 960 660 Q 1400 640 1920 720 L 1920 1080 Z" fill="#b8a878" {...O(5)} />
-      {/* the temple on the mountainside */}
-      <g transform="translate(1180 560)">
-        <path d="M-260 -180 L 0 -280 L 260 -180 Z" fill="#f4f1e6" {...O(6)} />
-        <rect x={-250} y={-180} width={500} height={30} fill="#f4f1e6" {...O(5)} />
-        {Array.from({ length: 6 }).map((_, i) => <rect key={i} x={-230 + i * 88} y={-150} width={30} height={150} fill="#f4f1e6" {...O(4)} />)}
-        <rect x={-270} y={0} width={540} height={30} fill="#e8e3d6" {...O(5)} />
-        <path d="M-40 -60 Q -20 -120 0 -80 Q 20 -140 40 -70" stroke="#c9cbc4" strokeWidth={10} fill="none" opacity={0.7} />
+      <DaySky hz={1080} />
+      {/* the grey cliffs above Delphi */}
+      <path d="M0 0 L 520 0 L 560 300 Q 500 520 380 700 L 0 760 Z" fill="#9aa0a0" {...O(6)} />
+      <path d="M1920 0 L 1400 0 L 1360 280 Q 1420 520 1540 700 L 1920 760 Z" fill="#9aa0a0" {...O(6)} />
+      {[120, 260, 1560, 1720].map((x, i) => <path key={i} d={`M${x} 40 L ${x + 30} 600`} stroke="#7a8080" strokeWidth={5} />)}
+      {/* the temple of Apollo, close */}
+      <g transform="translate(960 700)">
+        <path d="M-470 -400 L 0 -540 L 470 -400 Z" fill="#f4f1e6" {...O(7)} />
+        <path d="M-300 -420 L 0 -505 L 300 -420 Z" fill="#e8e3d6" />
+        <rect x={-460} y={-400} width={920} height={44} fill="#f4f1e6" {...O(6)} />
+        {Array.from({ length: 8 }).map((_, i) => <g key={i}><rect x={-430 + i * 118} y={-356} width={56} height={340} fill="#f4f1e6" {...O(5)} />{[0, 1, 2].map((q) => <line key={q} x1={-418 + i * 118 + q * 16} y1={-350} x2={-418 + i * 118 + q * 16} y2={-22} stroke="#d9d4c4" strokeWidth={4} />)}</g>)}
+        {/* the dark doorway: smoke and a glow from the oracle's chamber */}
+        <rect x={-90} y={-300} width={180} height={284} fill="#2a2420" {...O(5)} />
+        <rect x={-90} y={-300} width={180} height={284} fill="#ffb03a" opacity={0.18 + 0.08 * Math.sin(t * 0.2)} />
+        {[0, 1, 2].map((i) => { const u = ((t * 0.5 + i * 20) % 60) / 60; return <circle key={i} cx={Math.sin(t * 0.1 + i) * 20} cy={-120 - u * 300} r={30 + u * 60} fill="#c9cbc4" opacity={0.45 * (1 - u)} />; })}
+        {Array.from({ length: 4 }).map((_, i) => <rect key={i} x={-500 + i * 20} y={-16 + i * 28} width={1000 - i * 40} height={28} fill="#e8e3d6" {...O(4)} />)}
       </g>
-      {/* steps and messengers climbing */}
-      {Array.from({ length: 8 }).map((_, i) => <rect key={i} x={700 + i * 50} y={900 - i * 40} width={90} height={14} fill="#e8e3d6" {...O(3)} />)}
-      {[0, 1, 2].map((i) => { const u = clamp01((t * 0.012) + i * 0.15); return <Actor key={i} a="talk" t={t + i * 9} x={720 + u * 360 + i * 40} y={900 - u * 300 - i * 30} s={0.28} id={`msg${i}`} outfit="greek" />; })}
+      {/* an altar with a fire in front */}
+      <g transform="translate(560 940)"><rect x={-90} y={-80} width={180} height={80} fill="#e8e3d6" {...O(5)} />{[0, 1, 2].map((i) => <path key={i} d={`M${-50 + i * 50} -80 q 14 ${-40 - Math.abs(Math.sin(t * 0.4 + i)) * 40} 28 0 Z`} fill={i % 2 ? "#ffb03a" : "#ff6a2a"} />)}</g>
+      {/* the Athenian messengers climbing the steps with a gift */}
+      <Actor a="talk" t={t} x={1180} y={1000} s={0.52} id="msgA" outfit="greek" w={w} over={{ face: { eyes: "dot", brows: "worried", mouth: "flat", lookY: -0.4 }, pose: { ...IDLE, armL: [80, 30], armR: [80, 30] } }} />
+      <rect x={1214} y={800} width={70} height={52} rx={6} fill="#e0b13a" {...O(4)} />
+      <Actor a="talk" t={t + 9} x={1420} y={1040} s={0.5} id="msgB" outfit="greek" over={{ face: { eyes: "dot", brows: "worried", mouth: "flat", lookY: -0.4 } }} />
+      <Txt x={960} y={334} s={34} c="#8a7a5a">DELPHI</Txt>
     </Svg>
   </AbsoluteFill>
 );
@@ -254,15 +264,38 @@ const Athens9: Tpl = ({ t, d, p }) => {
 
 // ================================================================== 5. the argument
 const Bay9: Tpl = ({ t, d }) => {
-  const n = Math.round(ease((t - 4) / Math.max(30, d * 0.7)) * 370);
-  const flags = ["#2f6fb0", "#c94a3a", "#e0a23b", "#4f8a5b", "#8a5aa8", "#f4f1e6"];
+  // Herodotus 8.43-48 (+8.1 for Corinth and Megara): the contingents at Salamis, 378 in all
+  const rows: [string, number, string][] = [["ATHENS", 180, "#2f6fb0"], ["CORINTH", 40, "#c94a3a"], ["AEGINA", 30, "#4f8a5b"], ["MEGARA", 20, "#e0a23b"], ["SPARTA", 16, "#8a5aa8"], ["OTHERS", 92, "#9aa4ad"]];
+  const k = ease((t - 4) / Math.max(30, d * 0.7));
+  const n = Math.round(k * 378);
   return (
     <AbsoluteFill>
       <Svg>
-        <StraitMap t={t} />
-        {Array.from({ length: 24 }).map((_, i) => <g key={i} transform={`translate(${380 + (i % 6) * 70 + (Math.floor(i / 6) % 2) * 30} ${470 + Math.floor(i / 6) * 50}) rotate(-20) scale(0.07)`}><TriTop t={t + i} oars={false} /><rect x={-120} y={-200} width={240} height={120} fill={flags[i % flags.length]} {...O(10)} /></g>)}
-        <g transform="translate(1500 900)"><rect x={-200} y={-60} width={400} height={120} rx={16} fill="#0b1426" {...O(6)} /><text x={0} y={30} textAnchor="middle" fontFamily="monospace" fontWeight={700} fontSize={84} fill="#f4f1e6">{n}</text></g>
-        <T3 x={380} y={960} size={44}>SALAMIS</T3>
+        <DaySky hz={520} />
+        {/* the mainland across the strait */}
+        <path d="M0 520 Q 300 420 700 450 Q 1000 400 1300 440 Q 1600 420 1920 470 L 1920 520 Z" fill="#b8a878" {...O(5)} />
+        <rect x={0} y={520} width={W} height={560} fill={AEGEAN} />
+        {/* rows of triremes in the bay, far to near, each with its city colour on the stern */}
+        {[0, 1, 2].map((r) => Array.from({ length: 7 - r }).map((_, i) => {
+          const sc = [0.2, 0.28, 0.4][r], y = [600, 700, 860][r], x = -120 + i * (r === 2 ? 470 : r === 1 ? 330 : 260) + (r % 2) * 120;
+          const c = rows[(i + r * 2) % 5][2];
+          return <g key={`${r}${i}`} transform={`translate(${x} ${y + Math.sin(t * 0.1 + i) * 3})`}><Trireme L={1000 * sc} t={t + i * 3} oars={0.6} water={false} /><rect x={30 * sc * 3} y={-140 * sc} width={60 * sc} height={40 * sc} fill={c} {...O(3)} /></g>;
+        }))}
+        <rect x={0} y={900} width={W} height={180} fill="#d8c79a" {...O(5)} />
+        {/* the contingents panel */}
+        <g transform="translate(1340 150)">
+          <rect x={-40} y={-50} width={600} height={560} rx={20} fill="#0b1426" opacity={0.88} {...O(6)} />
+          {rows.map(([lab, v, c], i) => {
+            const kk = clamp01(k * 1.6 - i * 0.1);
+            return <g key={lab} transform={`translate(0 ${10 + i * 66})`}>
+              <Txt x={0} y={20} s={32} c="#f4f1e6" a="start">{lab}</Txt>
+              <rect x={180} y={-6} width={(v / 180) * 260 * kk} height={34} rx={6} fill={c} {...O(3)} />
+              <Txt x={190 + (v / 180) * 260 * kk} y={22} s={30} c="#f4f1e6" a="start">{kk > 0.9 ? String(v) : ""}</Txt>
+            </g>;
+          })}
+          <line x1={0} y1={420} x2={520} y2={420} stroke="#5a636c" strokeWidth={4} />
+          <text x={260} y={485} textAnchor="middle" fontFamily="monospace" fontWeight={700} fontSize={64} fill={YEL}>{n}</text>
+        </g>
       </Svg>
     </AbsoluteFill>
   );

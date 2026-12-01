@@ -291,4 +291,5 @@ And if you want to see what it was actually like to row one of those ships, with
 7. **Losses:** Diodorus' numbers, said as an estimate.
 8. **Aeschylus fought against the Persians:** he fought at Marathon (his own epitaph says so); the script doesn't claim he was at Salamis.
 9. **The Parthenon was paid for "in part" by the alliance's money:** the standard ancient account (Plutarch, Pericles 12); said as "in part".
+9b. **Shot 43 contingents** (on screen only): Athens 180, Aegina 30, Sparta 16 (Herodotus 8.43-46); Corinth 40 and Megara 20 ("same as at Artemisium", 8.1); others the rest of Herodotus' 378 total (8.48).
 10. **The end screen** points to "How Did Ancient Greek Warships Move So Fast? The Trireme Explained" (your best long video by watch time).

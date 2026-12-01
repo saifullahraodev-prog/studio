@@ -422,29 +422,67 @@ const Ram9: Tpl = ({ t, d, p }) => {
 };
 
 /** the rowers: free men (cut-away, three levels pulling together) / the flute player keeping time */
-const Rowers9: Tpl = ({ t, p }) => {
+const Rowers9: Tpl = ({ t, d, p, w }) => {
   const flute = p.mode === "flute";
   const beat = Math.sin(t * 0.35);
+  if (!flute) {
+    // free men, many of them the poorest citizens: they walk from the poor quarter, along the quay and up the plank onto the trireme
+    return (
+      <AbsoluteFill>
+        <Svg>
+          <DaySky hz={640} />
+          {/* the poor quarter on the hill: small mud-brick houses */}
+          <path d="M1100 640 Q 1400 420 1920 380 L 1920 640 Z" fill="#c9b98a" {...O(5)} />
+          {Array.from({ length: 9 }).map((_, i) => <g key={i} transform={`translate(${1260 + (i % 5) * 130} ${560 - Math.floor(i / 5) * 90 - (i % 5) * 18})`}><rect x={-44} y={-60} width={88} height={60} fill={["#b8a07a", "#a8906a", "#c9b08a"][i % 3]} {...O(4)} /><rect x={-12} y={-34} width={24} height={34} fill="#5a4a3a" /><path d="M-52 -60 L 52 -60" stroke="#8a6a4a" strokeWidth={10} /></g>)}
+          <g transform={`translate(1580 300) scale(${pop(t, 8)})`}><rect x={-250} y={-46} width={500} height={92} rx={16} fill="#f4f1e6" {...O(6)} /><Txt x={0} y={18} s={44}>THE POOREST CITIZENS</Txt></g>
+          <rect x={0} y={640} width={W} height={440} fill={AEGEAN} />
+          <rect x={1040} y={720} width={880} height={360} fill="#a8aaa4" {...O(6)} />
+          <rect x={1040} y={720} width={880} height={16} fill="#c9cbc4" />
+          <g transform="translate(60 760)"><Trireme L={1000} t={0} oars={0} water={false} /></g>
+          <path d="M960 708 L 1060 728" stroke="#8a6a3a" strokeWidth={14} />
+          {/* the rowers walking down from the houses, along the quay, up the plank */}
+          {Array.from({ length: 7 }).map((_, i) => {
+            const u = ((t * 0.9 + i * 60) % 420) / 420;
+            const x = 1860 - u * 900, y = u < 0.9 ? 722 : 722 - (u - 0.9) * 140;
+            return <Actor key={i} a="talk" t={t + i * 5} x={x} y={y} s={0.36} id={`brd${i}`} outfit="rower" w={w} over={{ flip: true, face: { eyes: "dot", brows: "none", mouth: "smile", lookX: -1 }, pose: { ...IDLE, armR: [30 + Math.sin(t * 0.3 + i) * 20, 10], armL: [-30 - Math.sin(t * 0.3 + i) * 20, 10] } }} />;
+          })}
+          <g transform={`translate(440 540) scale(${pop(t, d * 0.5)})`}><rect x={-200} y={-46} width={400} height={92} rx={16} fill={YEL} {...O(6)} /><Txt x={0} y={18} s={48}>NOT SLAVES</Txt></g>
+        </Svg>
+      </AbsoluteFill>
+    );
+  }
+  // the cross-section of a trireme: three levels of rowers per side, every oar moving on the same beat; the flute player keeps time on deck
+  const cx = 960, wl = 780;
+  const seats: [number, number, number, number][] = [[520, 470, 380, 476], [610, 600, 455, 612], [680, 712, 548, 740]]; // rower x,y + oar port x,y (left side)
   return (
     <AbsoluteFill>
       <Svg>
-        <rect width={W} height={H} fill="#5a4a3a" />
-        {[0, 1, 2].map((r) => <rect key={r} x={0} y={360 + r * 230} width={W} height={20} fill="#8a6a3a" {...O(4)} />)}
-        {[0, 1, 2].map((r) => Array.from({ length: 6 }).map((_, i) => {
-          const x = 200 + i * 280 + r * 60, y = 340 + r * 230;
-          return <g key={`${r}-${i}`}>
-            <line x1={x + 50} y1={y - 70} x2={x + 190 + beat * 40} y2={y + 30} stroke="#c9a87a" strokeWidth={12} />
-            <Actor a="row" t={t} x={x} y={y} s={0.3} id={`rw${r}${i}`} outfit="rower" over={{ pose: { ...IDLE, hipY: -96, legL: [-80, -6], legR: [-74, -10], armL: [70 + beat * 25, 10], armR: [70 + beat * 25, 10], lean: beat * 12 }, face: { eyes: "dot", brows: "angry", mouth: "flat" }, shadow: false, feet: "fwd" }} />
-          </g>;
+        <rect width={W} height={H} fill="#bcd9ea" />
+        <rect x={0} y={wl} width={W} height={H - wl} fill={AEGEAN} />
+        {/* oars first (behind the hull), both sides, all on the beat */}
+        {[-1, 1].map((sd) => seats.map(([rx, ry, px, py], i) => {
+          const hx = sd < 0 ? rx - 30 : 2 * cx - rx + 30, hy = ry - 30, ox = sd < 0 ? px : 2 * cx - px;
+          const ang = Math.atan2(py - hy, ox - hx) + sd * beat * 0.16;
+          const L = 520;
+          return <line key={`${sd}${i}`} x1={hx} y1={hy} x2={ox + Math.cos(ang) * L} y2={py + Math.sin(ang) * L} stroke="#a8784a" strokeWidth={14} strokeLinecap="round" />;
         }))}
-        {flute && <g>
-          <rect x={1600} y={0} width={320} height={H} fill="#4a3a2a" />
-          <Actor a="talk" t={t} x={1760} y={1040} s={0.5} id="flute9" outfit="greek" over={{ pose: { ...IDLE, armL: [50, 70], armR: [50, 70] }, face: { eyes: "closed", brows: "up", mouth: "o" }, blink: true }} />
-          {/* the aulos: two pipes from the mouth down to the hands (face stays clear) */}
-          <path d="M1752 858 L 1712 960 M1778 858 L 1818 960" stroke="#c9a23a" strokeWidth={9} strokeLinecap="round" />
-          {[0, 1, 2].map((i) => { const u = ((t * 0.7 + i * 10) % 30) / 30; return <T3 key={i} x={1640 - u * 200} y={720 - u * 160} size={50} color={YEL} o={1 - u}>♪</T3>; })}
-          <g transform="translate(1760 300) scale(0.65)"><rect x={-220} y={-56} width={440} height={112} rx={18} fill="#0b1426" {...O(6)} /><text x={0} y={22} textAnchor="middle" fontFamily="monospace" fontWeight={700} fontSize={64} fill={YEL}>{beat > 0 ? "PULL" : "· · ·"}</text></g>
-        </g>}
+        {/* hull section with outriggers and the deck */}
+        <path d={`M400 420 L 1520 420 L 1520 470 Q 1500 760 1220 880 Q 960 960 700 880 Q 420 760 400 470 Z`} fill="#3a322a" {...O(8)} />
+        <path d={`M430 440 L 1490 440 Q 1470 740 1210 850 Q 960 930 710 850 Q 450 740 430 440 Z`} fill="#e8d6a6" />
+        {[-1, 1].map((sd) => <rect key={sd} x={sd < 0 ? 340 : 1500} y={448} width={80} height={44} fill="#5a4a3a" {...O(5)} />)}
+        <rect x={380} y={404} width={1160} height={26} fill="#8a6a3a" {...O(5)} />
+        {/* the rowers, three per side, facing the stern */}
+        {[-1, 1].map((sd) => seats.map(([rx, ry], i) => (
+          <Actor key={`r${sd}${i}`} a="talk" t={t} x={sd < 0 ? rx : 2 * cx - rx} y={ry + 40} s={0.3} id={`cs${sd}${i}`} outfit="rower"
+            over={{ flip: sd > 0, pose: { ...IDLE, hipY: -96, legL: [-80, -6], legR: [-74, -10], armL: [80 + beat * 25, 20], armR: [80 + beat * 25, 20], lean: beat * 10 }, shadow: false, feet: "fwd", face: { eyes: "dot", brows: "angry", mouth: "flat" } }} />
+        )))}
+        <T3 x={300} y={330} size={34} o={ramp(t, 6, 12)}>TOP</T3><T3 x={300} y={600} size={34} o={ramp(t, 10, 16)}>MIDDLE</T3><T3 x={360} y={760} size={34} o={ramp(t, 14, 20)}>BOTTOM</T3>
+        <rect x={0} y={wl} width={W} height={H - wl} fill={AEGEAN} opacity={0.55} />
+        {/* the flute player on deck */}
+        <Actor a="talk" t={t} x={cx} y={404} s={0.42} id="flute9" outfit="greek" over={{ pose: { ...IDLE, armL: [50, 70], armR: [50, 70] }, face: { eyes: "closed", brows: "up", mouth: "o" }, blink: true }} />
+        <path d={`M${cx - 6} 262 L ${cx - 40} 340 M${cx + 10} 262 L ${cx + 44} 340`} stroke="#c9a23a" strokeWidth={8} strokeLinecap="round" />
+        {[0, 1, 2].map((i) => { const u = ((t * 0.35 + i * 6) % 18) / 18; return <circle key={i} cx={cx} cy={230} r={110 + u * 240} fill="none" stroke={YEL} strokeWidth={6} opacity={(1 - u) * 0.8} />; })}
+        <g transform="translate(1680 200)"><rect x={-170} y={-56} width={340} height={112} rx={18} fill="#0b1426" {...O(6)} /><text x={0} y={22} textAnchor="middle" fontFamily="monospace" fontWeight={700} fontSize={64} fill={YEL}>{beat > 0 ? "PULL" : "· · ·"}</text></g>
       </Svg>
     </AbsoluteFill>
   );
