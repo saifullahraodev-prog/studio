@@ -711,3 +711,5 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
 - 2026-12-01: owner APPROVED Salamis Part 2 storyboard.
 - 2026-12-01: Salamis Part 3 (beats 59-75, the battle): `engine/shipguy/templates9c.tsx` (dawn9, throne9, jam9, wind9, chaos9, ramming9, wreck9 quiet, artemisia9, dusk9 quiet, losses9); Trireme `tall` (Persian high decks with shields); outfit "queen" (Artemisia). Boards p3-p4 sent. Owner still cannot download the CapCut mp3.
 - 2026-12-01: owner flagged 50/61/62/72 -> redrawn: Themistocles outside the tents with a thought bubble (fleet sailing away, X; then the risky idea: boat + message); scribes with a NAME/FATHER/CITY tablet close-up while Xerxes points; a funnel-shaped narrows with Persian rows squeezing; Xerxes quote as a speech bubble + WHAT HE THOUGHT / WHAT HAPPENED panels.
+- 2026-12-01: owner APPROVED Salamis Part 3 storyboard.
+- 2026-12-01: Salamis Part 4 (beats 76-90: Xerxes goes home, Plataea, Aeschylus, the alliance, the Parthenon, back to the silver, end card -> Trireme video): `engine/shipguy/templates9d.tsx`. Boards p4-p5 sent. All 90 beats built on stand-in timing; real voice still missing.

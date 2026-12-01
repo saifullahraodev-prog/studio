@@ -23,6 +23,7 @@ import { TEMPLATES8D } from "./templates8d";
 import { TEMPLATES9 } from "./templates9";
 import { TEMPLATES9B } from "./templates9b";
 import { TEMPLATES9C } from "./templates9c";
+import { TEMPLATES9D } from "./templates9d";
 
 export type P = Record<string, string>;
 export type Tpl = React.FC<{ t: number; d: number; p: P; w?: number[][] }>; // w = spoken word spans (frames in the beat)
@@ -899,5 +900,6 @@ export const TEMPLATES: Record<string, Tpl> = {
   ...TEMPLATES9,
   ...TEMPLATES9B,
   ...TEMPLATES9C,
+  ...TEMPLATES9D,
   stat: (props) => (STAT_ICONS.includes(props.p.icon ?? "") ? <StatX {...props} /> : <Stat {...props} />),
 };

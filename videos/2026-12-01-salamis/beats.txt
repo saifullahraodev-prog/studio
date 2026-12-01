@@ -87,3 +87,21 @@ throne9 mode=quote || || From the shore, Xerxes thought she had sunk a Greek shi
 dusk9 || BY EVENING || By the evening, the battle was over.
 losses9 || THE LOSSES || One later Greek historian, Diodorus, wrote that the Greeks lost forty ships, and the Persians more than two hundred, not counting the ones that were captured.
 losses9 mode=est || WHO WON || Like every number from this war, it's an estimate. But everyone agrees on who won.
+# ================= PART 4 = what it changed + back to the silver (sections 8-9). Templates: engine/shipguy/templates9d.tsx.
+# --- 8. What it changed
+retreat9 || THE BRIDGE HOME || Xerxes still had a huge army in Greece. But according to Herodotus, he was now afraid the Greek fleet would sail north and destroy the bridge he needed to get home.
+retreat9 mode=home || BACK TO ASIA || So he went back to Asia, and left a general behind to finish the job.
+plataea9 || [479 BC] || He never did. A year later, the Greeks beat the remaining Persian army on land, at Plataea.
+plataea9 mode=over || THE INVASION WAS OVER || The invasion was over.
+play9 || [472 BC] || Eight years after the battle, an Athenian writer called Aeschylus put on a play about it, called The Persians.
+play9 mode=vet || A VETERAN || Aeschylus had fought against the Persians himself.
+play9 mode=nums || || And in his play, the Persian fleet is a thousand ships. The Greek fleet, about three hundred.
+league9 || THE STRONGEST NAVY || And Athens? Its navy became the most powerful in Greece. Dozens of cities joined an alliance with Athens at its head, and paid money into a shared treasury to keep the fleet at sea.
+parthenon9 || A NEW TEMPLE || And the Acropolis the Persians had burned? A few decades later, the Athenians built a new temple on top of it. The Parthenon.
+parthenon9 mode=paid || GOLDEN AGE || Paid for, in part, with money from that same alliance. The navy built Athens' golden age.
+# --- 9. Back to the silver
+mine9 || BACK TO THE SILVER || So let's go back to that silver.
+coins9 || A BIT OF MONEY || Ten drachmas each. That's what every Athenian could have had. A bit of money in their pocket.
+wall9 || THE WOODEN WALL || Instead, they voted to build ships. And three years later, those ships were the wooden wall that the oracle had talked about.
+end9 || ONE MAN || All because one man convinced a city to spend its lucky break on the future, instead of on itself.
+endcard9 || || And if you want to see what it was actually like to row one of those ships, with a hundred and seventy people pulling in perfect time, that video is right here.
