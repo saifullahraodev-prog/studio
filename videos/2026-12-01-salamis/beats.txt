@@ -32,3 +32,39 @@ ram9 || PUNCH A HOLE || A trireme didn't really fight with arrows or swords. It 
 ram9 mode=turn || ROOM TO TURN || So in a sea battle, the winner was usually the side whose rowers were faster, more organised, and had room to turn.
 rowers9 || FREE MEN || In Athens, those rowers were mostly free men, many of them from the poorest citizens.
 rowers9 mode=flute || ONE MACHINE || They trained to pull together, in time with a flute player who kept the rhythm. One hundred and seventy people, moving like a single machine.
+# ================= PART 2 = the riddle, Athens burns, the argument, the trick (sections 3-6). Templates: engine/shipguy/templates9b.tsx.
+# --- 3. The wooden wall (step 2: the riddle)
+delphi9 || STEP 2: THE RIDDLE || Before the war, the Athenians did what Greeks did in a crisis. They asked the oracle at Delphi for advice.
+oracle9 mode=burn || RUN || The answer was frightening. Run. Athens will burn.
+oracle9 mode=wall || A WALL OF WOOD || But it also said something strange. That a wall of wood would not fall.
+oracle9 mode=island || AN ISLAND || And it mentioned an island. Divine Salamis.
+riddle9 mode=fence || WHAT DID IT MEAN? || The Athenians argued about what it meant. A wooden wall around the Acropolis? Some thought so.
+riddle9 mode=ships || THE SHIPS || Themistocles had a different answer. The wooden wall, he said, was the ships.
+riddle9 mode=divine || GOOD NEWS? || And the line about Salamis? He said it was good news. The oracle called the island divine. If it meant disaster for Athens, he argued, it would have called it something much darker.
+# --- 4. Athens burns
+map9b mode=thermo || [480 BC] || In the summer of four hundred and eighty, the Persian army broke through the Greek defence at Thermopylae, and the road to Athens was open.
+art9 || THREE DAYS || At the same time, out at sea, the Greek fleet had already fought the Persian navy for three days, off a headland called Artemisium. Neither side really won.
+art9 mode=storm || A HUGE STORM || But the Persians had a bigger problem. On the way south, a huge storm had wrecked many of their ships. Herodotus says at least four hundred.
+map9b mode=back || STILL BIGGER || Even so, the Persian fleet was still bigger. And after Thermopylae, the Greek ships had to pull back.
+athens9 mode=leave || UNTHINKABLE || So the Athenians did something almost unthinkable. They left their own city.
+map9b mode=evac || ACROSS THE WATER || Families were sent across the water. To Troezen, to Aegina, and to the island of Salamis, just off the coast. The men went to the ships.
+athens9 mode=burn || || The Persians marched into an almost empty Athens. They took the Acropolis, looted the temples, and burned it.
+athens9 mode=smoke || || From Salamis, the Athenians could see the smoke.
+# --- 5. The argument
+bay9 || ~[370] SHIPS || Now the whole Greek fleet was gathered in the bay at Salamis. About three hundred and seventy ships, from many different cities.
+council9 || NO AGREEMENT || And they could not agree on what to do.
+map9b mode=isthmus || SAIL AWAY? || Many of the commanders wanted to sail away, south, to defend the narrow land bridge into the Peloponnese.
+narrow9 mode=open || OPEN WATER || Themistocles said that would be a disaster. In open water, the Persians could use their numbers to surround the Greek ships.
+narrow9 mode=strait || THE NARROWS || But here, between Salamis and the mainland, the water was narrow. In a narrow strait, it's not about how many ships you have. It's about how many can actually fight at once.
+council9 mode=threat || A NEW CITY? || He argued, he threatened, and he even said the Athenians would sail off and start a new city somewhere else if the others left.
+council9 mode=stay || FOR NOW || The Greeks stayed. For now.
+# --- 6. The trick (step 3)
+trick9 mode=think || STEP 3: THE TRICK || But Themistocles didn't trust them to keep that promise. So he did something risky.
+trick9 mode=boat || SICINNUS || He sent a man named Sicinnus, a servant from his own household, in a small boat across to the Persian fleet, with a secret message.
+trick9 mode=msg || || The message said, more or less: the Greeks are scared, and they are planning to run away tonight. If you move now, you can trap them.
+trick9 mode=believe || THEY BELIEVED IT || The Persians believed it.
+night9 || BLOCK THE EXITS || That night, they sent ships to block the exits around Salamis, and the rest of the fleet waited in position, ready for the Greeks to try to escape.
+night9 mode=row || ALL NIGHT || Their crews rowed and waited all night. Nobody ran.
+aristides9 || ARISTIDES || Meanwhile, back on Salamis, the Greek commanders were still arguing, when a man arrived in the dark. Aristides. A famous Athenian who had once been Themistocles' great rival, and had been sent into exile.
+aristides9 mode=news || SURROUNDED || He had slipped past the Persian ships, and he brought news. You can stop arguing, he said. You're surrounded. There's no way out.
+council9 mode=fight || NO CHOICE || Now the Greeks had no choice. They would have to fight.
