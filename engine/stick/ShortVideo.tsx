@@ -7,7 +7,9 @@ import { fontFamily } from "../shipguy/scenes";
 import { ACCENT, INK, PAPER } from "./char";
 import { cl, ez, MORGAN_SHOTS, SW, SH } from "./morgan";
 import { COOVER_SHOTS } from "./coover";
-const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }> }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS };
+import { ANDERSON_SHOTS } from "./anderson";
+import { Grade, Light } from "./cine";
+const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS };
 import { PaperBg } from "./Sheet";
 
 type Word = { w: string; s: number; e: number };
@@ -99,13 +101,13 @@ const Caption: React.FC<{ ch: Chunk; t: number; keys: string[]; dark?: boolean }
 
 // storyboard still: one beat of a story at time t of an assumed beat length d (no timeline needed)
 export const StickBeat: React.FC<{ slug: string; i: number; t: number; d?: number }> = ({ slug, i, t, d = 150 }) => {
-  const Shot = (SHOTS[slug] ?? MORGAN_SHOTS)[i].fn;
+  const sh = (SHOTS[slug] ?? MORGAN_SHOTS)[i], Shot = sh.fn;
   return (
     <AbsoluteFill style={{ background: PAPER }}>
       <svg width={SW} height={SH} viewBox={`0 0 ${SW} ${SH}`}>
         <PaperBg w={SW} h={SH} />
         <Shot t={t} d={d} />
-        <rect width={SW} height={SH} fill="url(#vign)" />
+        {sh.light ? <Grade l={sh.light} t={t} /> : <rect width={SW} height={SH} fill="url(#vign)" />}
       </svg>
     </AbsoluteFill>
   );
@@ -118,7 +120,7 @@ export const StickShort: React.FC<StickShortProps> = ({ slug, beats = [], fps = 
   if (bi < 0) bi = beats.length - 1;
   const b = beats[bi], t = f - b.from, d = b.dur;
   const shots = SHOTS[slug] ?? MORGAN_SHOTS;
-  const Shot = shots[Math.min(bi, shots.length - 1)].fn;
+  const cur = shots[Math.min(bi, shots.length - 1)], Shot = cur.fn;
   const cam = (CAMS[slug] ?? [])[bi] ?? { f0: [540, 1000], z0: 1, z1: 1.08 };
   const k = ez(t / d);
   const f1 = cam.f1 ?? cam.f0;
@@ -148,7 +150,7 @@ export const StickShort: React.FC<StickShortProps> = ({ slug, beats = [], fps = 
             <Shot t={t} d={d} />
           </g>
         </g>
-        <rect width={SW} height={SH} fill="url(#vign)" />
+        {cur.light ? <Grade l={cur.light} t={f} /> : <rect width={SW} height={SH} fill="url(#vign)" />}
         {showCap && cap && <Caption ch={cap} t={capT} keys={keys} dark={slug === "garrett-morgan" && cap.beat === 8} />}
       </svg>
       <Audio src={staticFile(`stick/${slug}/mix.wav`)} />
