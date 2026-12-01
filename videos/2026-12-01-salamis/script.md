@@ -1,15 +1,14 @@
 # The Ship Guy, long-form #9: "How 370 Greek Ships Beat an Empire's Navy" (Battle of Salamis). SCRIPT DRAFT v1 (for approval)
 
 16:9, same 2D pipeline as Costa Concordia (animated Ship Guy, code-drawn scenes, burned-in subtitles), **no music: voice + sound effects only**.
-Built part by part (stills + your OK per part). About 1,740 spoken words: ~9:40 at your CapCut voice's pace (Costa: 1,700 words = 9:28).
+Built part by part (stills + your OK per part). About 1,660 spoken words: ~9:15 at your CapCut voice's pace (Costa: 1,700 words = 9:28).
 *(Italics = what we see.)* The spoken words only go in `narration.txt` (paste that into CapCut, not this file).
 
 **Why this topic (analytics, 1 Dec, last 28 days):** ancient-ship videos are now the best long performers (Trireme 297 views, 9.5 h watch
 time, 5.4% CTR; "Ancient Ships Without Engines" 10.2% CTR), and the Trireme Shorts got 1,000+ views. This is the big story those triremes
 were built for, told with a money hook (the silver vote) because money titles still click best.
 
-**Retention plan (hook v2, owner: v1 "not convincing enough"):** start inside the battle morning (the throne, the trapped fleet, the burned city) with a twist ("they're exactly where they want to be"), then jump back to the silver vote. Each section ends on a small
-open loop (the oracle's riddle, the argument, the secret message, Aristides' news). The battle pays off at ~6:30; the silver pays off at the end.
+**Retention plan (hook v3; owner: scene-setting hooks like Felicity/Costa didn't work):** copy the hook style of the ship-cost video (64% still watching at 0:30, the channel's best): a hard contrast (370 vs 1,000+), a "this shouldn't have happened" puzzle, and a clear promise of the journey (silver, riddle, trick, step by step), all inside ~20 s, then straight into step 1.
 **Tone:** a war, so no gags in the burning of Athens or the wreckage shots; the Ship Guy reacts only in the explainers (whiteboard, magnifier).
 People are simple figures; no gore.
 
@@ -22,25 +21,22 @@ Plutarch; Britannica for modern estimates.
 
 ---
 
-## 0. Hook: the trap
+## 0. Hook: the impossible win (paradox + promise, like the ship-cost video)
 
-It's a September morning, four hundred and eighty years before Christ. On a hill above the sea, the most powerful man in the world sits on a throne. He's come to watch his navy win a war.
-*[(no title, straight in) dawn, a hill above a strait; a figure on a throne seen from behind; a card "SEPTEMBER, 480 BC"]*
+About three hundred and seventy ships, against more than a thousand.
+*[a split screen: a small fleet labelled ~370 vs a huge fleet labelled 1,000+ (counters rolling up)]*
 
-Below him, hundreds and hundreds of warships are rowing into a narrow strait. At the other end, trapped, about three hundred and seventy Greek ships.
-*[from above: a huge fleet rowing into a narrow strait; at the far end a small fleet with "~370" on it]*
+Same kind of warship on both sides. The Greeks had fewer of them. Their city had just been burned. On paper, they should have been wiped out.
+*[three quick icons ticking on: SAME SHIPS ✓ · FEWER ✗ · CITY BURNED ✗; a scale tipping hard toward the Persians; "WIPED OUT?"]*
 
-Behind them, their city is still smoking. The enemy has just burned it. Their families are hiding on the island right next to them. If they lose here, it's over.
-*[(quiet) across the water, smoke rising over a city; small figures of families on the island shore]*
+Instead, in one day, the biggest navy in the world was smashed to pieces, and the Greeks lost only about forty ships.
+*[the scale flips; the big fleet breaks apart; loss counter "GREEKS: ~40"; the Ship Guy on a rock, jaw drops]*
 
-But the Greeks aren't trapped. They're exactly where they want to be. This whole morning is a trick, planned by one man.
-*[the Greek ships turn to face the enemy; a stamp: "IT'S A TRAP" (but for the Persians); the Ship Guy on a rock, eyebrows up]*
+They didn't win with better ships. They won with a pile of silver, a riddle, and a trick. Here's how it worked, step by step.
+*[three cards flip over one by one: SILVER · RIDDLE · TRICK; a numbered path 1-2-3 appears]*
 
-And his plan didn't start with a battle. It started three years earlier, with a pile of silver, and money that nobody ever got.
-*[rewind: the strait fades into a dark mine tunnel; a pile of silver coins; date card 483 BC]*
-
-So how did a small fleet beat an empire? Let's go back to the silver.
-*[the Ship Guy (on a quay) with a magnifier over a silver coin]*
+It starts with the silver.
+*[card 1 (SILVER) zooms in: a dark mine tunnel; date card 483 BC]*
 
 In the year four hundred and eighty-three before Christ, miners near Athens hit a huge new seam of silver. Suddenly, the city was rich.
 *[a pickaxe strikes; silver glitter bursts out of the rock]*
@@ -194,7 +190,7 @@ Now the Greeks had no choice. They would have to fight.
 As the sun came up, the Persian fleet moved into the strait.
 *[dawn: the strait from above; the Persian fleet enters]*
 
-Remember the man on the throne? That was Xerxes. He sat on the shore, under a hill called Aegaleos, watching. Next to him were scribes, ready to write down the names of the captains who fought bravely.
+On the shore, under a hill called Aegaleos, Xerxes himself sat watching on his throne. Next to him were scribes, ready to write down the names of the captains who fought bravely.
 *[Xerxes on a golden throne under a hill, scribes with tablets beside him]*
 
 The Persian ships pushed into the narrow channel. And the further they went, the more crowded it got.
