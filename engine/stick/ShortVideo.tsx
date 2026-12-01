@@ -55,6 +55,20 @@ const CAMS: Record<string, Cam[]> = {
     { f0: [450, 1000], f1: [600, 950], z0: 1.0, z1: 1.12, whip: true },
     { f0: [520, 1100], f1: [520, 1000], z0: 1.0, z1: 1.1, whip: true },
   ],
+  "mary-anderson": [
+    { f0: [700, 1100], f1: [820, 1080], z0: 1.0, z1: 1.14 },
+    { f0: [540, 1000], f1: [680, 1250], z0: 1.0, z1: 1.1, whip: true },
+    { f0: [540, 1200], f1: [540, 1350], z0: 1.0, z1: 1.1, whip: true },
+    { f0: [540, 950], f1: [540, 900], z0: 1.0, z1: 1.08, whip: true },
+    { f0: [540, 1300], f1: [540, 1000], z0: 1.05, z1: 1.0, whip: true },
+    { f0: [520, 1100], f1: [700, 950], z0: 1.0, z1: 1.12, whip: true },
+    { f0: [520, 1400], f1: [540, 1300], z0: 1.0, z1: 1.1, whip: true },
+    { f0: [540, 1200], z0: 1.1, z1: 1.0, whip: true },
+    { f0: [540, 1100], f1: [540, 1400], z0: 1.0, z1: 1.1, whip: true },
+    { f0: [540, 1250], z0: 1.0, z1: 1.12, whip: true },
+    { f0: [540, 1000], z0: 1.1, z1: 1.0, whip: true },
+    { f0: [540, 1000], f1: [560, 1000], z0: 1.0, z1: 1.08, whip: true },
+  ],
 };
 // words to light up in the accent colour, per beat
 const KEYS: Record<string, string[][]> = {
@@ -64,6 +78,8 @@ const KEYS: Record<string, string[][]> = {
   "harry-coover": [["superglue", "accident", "twice"], ["harry", "coover", "gun", "sights"], ["hopeless", "sticks", "everything"], ["shelf", "forgets"],
     ["nine", "jet"], ["fred", "joyner", "prisms"], ["stuck", "good"], ["seconds", "heat", "clamps"], ["eastman"],
     ["tv", "host", "single", "drop"], ["medics", "vietnam", "wounds"], ["doctors", "stitches"], ["shelved", "national", "medal", "technology"]],
+  "mary-anderson": [["again", "hand"], ["mary", "anderson"], ["rubber", "blade", "lever"], ["sweeps", "seat"], ["laughed"], ["crash"],
+    ["canada", "no", "commercial", "value"], ["nobody", "drawer"], ["single", "cent"], ["every", "car"], ["hall", "fame"], ["windshield", "lever"]],
 };
 
 type Chunk = { words: Word[]; s: number; beat: number };
