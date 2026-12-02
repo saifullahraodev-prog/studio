@@ -1,0 +1,67 @@
+TITLE (use this one)
+How 370 Greek Ships Beat an Empire's Navy
+
+Other title options (for later A/B tests):
+- The Silver Mine That Saved Greece
+- How Did Greek Warships Beat 1,000 Persian Ships?
+- Free Money or 200 Warships?
+
+THUMBNAIL (in the thumbnails folder)
+- thumb-SA.jpg  "370 vs 1,000+": a few Greek triremes facing a huge Persian fleet in a narrow strait, the Ship Guy amazed on a rock (recommended)
+- thumb-SB.jpg  "RAM!": a Greek trireme's bronze ram smashing into a Persian ship, close up (good second for YouTube's thumbnail test)
+- thumb-SC.jpg  "FREE MONEY?": a pile of silver coins turning into warships
+
+=====================================================================
+
+DESCRIPTION (paste everything between the lines)
+---------------------------------------------------------------------
+About 370 Greek ships against more than a thousand. Same kind of warship on both sides, fewer of them, and their city had just been burned. On paper, the Greeks should have been wiped out.
+
+Instead, in one day in 480 BC, in the narrow strait next to the island of Salamis, the biggest navy in the world was smashed to pieces. This is how it happened, step by step: a pile of silver, a riddle from the oracle at Delphi, and a trick.
+
+⏱ CHAPTERS
+0:00 370 vs 1,000+
+0:26 The silver
+0:44 Themistocles and Persia
+1:48 The trireme
+2:34 The wooden wall
+3:07 Athens burns
+3:55 The argument
+4:32 The trick
+5:25 The battle
+6:51 What it changed
+7:42 Back to the silver
+
+📊 KEY FACTS
+• 483 BC: a new seam of silver at Laurium; instead of sharing it out (10 drachmas each), Athens built 200 warships (Herodotus 7.144)
+• Persian fleet: 1,207 triremes according to Herodotus (7.89); modern historians think fewer, perhaps 600–800
+• Greek fleet at Salamis: 378 ships (Herodotus 8.48); Athens sent 180 of them
+• Trireme: ~35 m long, ~170 rowers in three levels, a bronze ram at the waterline
+• The oracle's "wooden wall": Themistocles said it meant the ships (Herodotus 7.141–143)
+• Sicinnus' message to the Persians, Aristides' news ("we are surrounded"), Xerxes watching from below Mount Aegaleos (Herodotus 8.75–90)
+• Losses (Diodorus 11.19): Greeks 40 ships, Persians more than 200 plus captured ships; all numbers are estimates
+• 479 BC: the Greeks beat the remaining Persian army at Plataea; 472 BC: Aeschylus' play The Persians
+
+🚢 Watch next: How Did Ancient Greek Warships Move So Fast? The Trireme Explained
+🚢 Also: What Was Life REALLY Like Aboard an Ancient Ship?
+
+📚 SOURCES
+• Herodotus, Histories, books 7–8 (Godley translation): https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/home.html
+• Aeschylus, The Persians (Smyth translation): https://en.wikisource.org/wiki/Aeschylus_(Smyth_1927)_v1/The_Persians
+• Diodorus Siculus 11.19 (Oldfather translation): https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/11A*.html
+• Plutarch, Life of Themistocles (the morning wind)
+• Britannica, Battle of Salamis: https://www.britannica.com/event/Battle-of-Salamis
+
+Subscribe to The Ship Guy for more stories about the biggest, strangest and most surprising ships in history.
+
+#Salamis #AncientGreece #Trireme
+---------------------------------------------------------------------
+
+TAGS (YouTube Studio → Show more → Tags; paste as one line)
+battle of salamis, salamis 480 bc, trireme, greek trireme, themistocles, xerxes, persian wars, ancient naval battle, ancient greek navy, wooden wall oracle, artemisia, ancient ships, the ship guy
+
+CATEGORY: Education
+SUBTITLES: the video already has subtitles burned in. Also upload salamis.en.srt under Subtitles (English, "With timing")
+so YouTube's own captions, search and auto-translate work.
+END SCREEN: the last ~12 seconds point to the Trireme video. In YouTube Studio → End screen, place the video element over the
+dark "170 ROWERS" card (left side) and a Subscribe element over the red button.

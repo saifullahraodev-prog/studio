@@ -12,6 +12,7 @@ import { CARRIER_THUMBS } from "./ThumbCarrier";
 import { FELICITY_THUMBS } from "./ThumbFelicity";
 import { COST_THUMBS } from "./ThumbCost";
 import { COSTA_THUMBS } from "./ThumbCosta";
+import { SALAMIS_THUMBS } from "./ThumbSalamis";
 
 const Big: React.FC<{ lines: { text: string; color: string; size: number }[]; x: number; y: number; rot?: number; align?: "left" | "right" | "center" }> = ({ lines, x, y, rot = -4, align = "left" }) => (
   <div style={{ position: "absolute", left: x, top: y, transform: `rotate(${rot}deg)`, textAlign: align, lineHeight: 0.92 }}>
@@ -148,6 +149,7 @@ export const ShipGuyThumb: React.FC<{ v: string }> = ({ v }) =>
   EG_THUMBS[v] ? React.createElement(EG_THUMBS[v]) :
   FELICITY_THUMBS[v] ? React.createElement(FELICITY_THUMBS[v]) :
   COSTA_THUMBS[v] ? React.createElement(COSTA_THUMBS[v]) :
+  SALAMIS_THUMBS[v] ? React.createElement(SALAMIS_THUMBS[v]) :
   CARRIER_THUMBS[v] ? React.createElement(CARRIER_THUMBS[v]) :
   DALI_THUMBS[v] ? React.createElement(DALI_THUMBS[v]) :
   COST_THUMBS[v] ? React.createElement(COST_THUMBS[v]) :
