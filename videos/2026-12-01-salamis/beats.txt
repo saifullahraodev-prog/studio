@@ -76,7 +76,7 @@ throne9 mode=scribes || THE SCRIBES || Next to him were scribes, ready to write 
 jam9 || MORE CROWDED || The Persian ships pushed into the narrow channel. And the further they went, the more crowded it got.
 wind9 || THE MORNING WIND || The Greek writer Plutarch, much later, says Themistocles also waited for the right moment. A morning wind that came off the sea and made the water choppy.
 wind9 mode=side || LOW AND STEADY || The Greek ships sat low and steady. The taller Persian ships rocked and turned side-on.
-jam9 mode=greeks || || Then the Greeks came out to meet them.
+sortie9 || || Then the Greeks came out to meet them.
 chaos9 || CHAOS || What happened next was chaos. With so many Persian ships packed into such a small space, they couldn't turn. They couldn't spread out.
 chaos9 mode=crash || CRASH || Ships at the front tried to back away and crashed into ships behind them.
 ramming9 || RAM! || And the Greek triremes did exactly what they were built for. They rammed.
@@ -100,7 +100,7 @@ league9 || THE STRONGEST NAVY || And Athens? Its navy became the most powerful i
 parthenon9 || A NEW TEMPLE || And the Acropolis the Persians had burned? A few decades later, the Athenians built a new temple on top of it. The Parthenon.
 parthenon9 mode=paid || GOLDEN AGE || Paid for, in part, with money from that same alliance. The navy built Athens' golden age.
 # --- 9. Back to the silver
-mine9 || BACK TO THE SILVER || So let's go back to that silver.
+coin9 || BACK TO THE SILVER || So let's go back to that silver.
 coins9 || A BIT OF MONEY || Ten drachmas each. That's what every Athenian could have had. A bit of money in their pocket.
 wall9 || THE WOODEN WALL || Instead, they voted to build ships. And three years later, those ships were the wooden wall that the oracle had talked about.
 end9 || ONE MAN || All because one man convinced a city to spend its lucky break on the future, instead of on itself.

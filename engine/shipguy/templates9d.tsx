@@ -74,9 +74,17 @@ const Play9: Tpl = ({ t, d, p, w }) => {
         {Array.from({ length: 30 }).map((_, i) => <circle key={i} cx={200 + (i % 15) * 110 + (Math.floor(i / 15) % 2) * 50} cy={470 + Math.floor(i / 15) * 50 - Math.sin((i % 15) / 14 * Math.PI) * 60} r={14} fill={["#c94a3a", "#3a73b8", "#e0a23b", "#4f8a5b"][i % 4]} {...O(2)} />)}
         <ellipse cx={960} cy={900} rx={700} ry={160} fill="#e8d6a6" {...O(6)} />
         {m === "theatre" && <g>
-          <Actor a="talk" t={t} x={760} y={920} s={0.5} id="act1" outfit="king" over={{ face: { eyes: "closed", brows: "worried", mouth: "frown" }, blink: true, pose: { ...IDLE, armL: [140, 10], armR: [140, 10] } }} />
-          <Actor a="talk" t={t + 5} x={1160} y={920} s={0.5} id="act2" outfit="greek" over={{ face: { eyes: "dot", brows: "up", mouth: "o" }, flip: true }} />
-          <g transform={`translate(960 260) scale(${pop(t, 8)})`}><rect x={-280} y={-60} width={560} height={120} rx={14} fill="#1d2025" {...O(6)} /><Txt x={0} y={22} s={56} c={YEL}>"THE PERSIANS"</Txt></g>
+          {/* the stage building (skene) with masks hanging on it, a chorus of Persian elders mourning, the audience in the foreground */}
+          <rect x={0} y={0} width={W} height={H} fill="#d9c79a" />
+          <rect x={260} y={180} width={1400} height={560} fill="#e8dcc0" {...O(8)} />
+          {Array.from({ length: 6 }).map((_, i) => <rect key={i} x={300 + i * 240} y={240} width={40} height={500} fill="#f4f1e6" {...O(4)} />)}
+          <rect x={820} y={430} width={280} height={310} fill="#5a3a2a" {...O(5)} />
+          {[[480, 330], [1440, 330]].map(([x, y], i) => <g key={i} transform={`translate(${x} ${y})`}><ellipse rx={56} ry={70} fill="#f4f1e6" {...O(5)} /><ellipse cx={-20} cy={-10} rx={10} ry={6} fill={INK} /><ellipse cx={20} cy={-10} rx={10} ry={6} fill={INK} /><path d={i === 0 ? "M-22 34 Q 0 18 22 34" : "M-22 26 Q 0 42 22 26"} stroke={INK} strokeWidth={6} fill="none" /></g>)}
+          <g transform={`translate(960 250) scale(${pop(t, 6)})`}><rect x={-300} y={-56} width={600} height={112} rx={14} fill="#1d2025" {...O(6)} /><Txt x={0} y={22} s={56} c={YEL}>"THE PERSIANS"</Txt></g>
+          <rect x={0} y={740} width={W} height={340} fill="#e8d6a6" {...O(5)} />
+          {Array.from({ length: 5 }).map((_, i) => <Actor key={i} a="talk" t={t + i * 6} x={520 + i * 220} y={860} s={0.42} id={`ch${i}`} outfit="king" over={{ hat: { dx: 0, dy: -3000, rot: 0 }, face: { eyes: "closed", brows: "worried", mouth: "frown" }, blink: true, pose: { ...IDLE, armL: [150 + Math.sin(t * 0.2 + i) * 10, 10], armR: [150 + Math.sin(t * 0.2 + i) * 10, 10] } }} />)}
+          {/* audience: backs of heads */}
+          {Array.from({ length: 14 }).map((_, i) => <g key={i} transform={`translate(${70 + i * 140} ${1040 + (i % 2) * 20})`}><circle r={52} fill="#e8e3d6" {...O(5)} /><path d="M-52 60 Q 0 20 52 60" fill={["#c94a3a", "#3a73b8", "#e0a23b", "#4f8a5b"][i % 4]} {...O(4)} /></g>)}
         </g>}
         {m === "vet" && <g>
           <Actor a="talk" t={t} x={960} y={960} s={0.62} id="aesch" outfit="greek" w={w} over={{ face: { eyes: "half", brows: "one", mouth: "flat" } }} />
@@ -133,20 +141,81 @@ const Parthenon9: Tpl = ({ t, d, p }) => {
   );
 };
 
-/** the coins become ships, the ships form a wooden wall across the strait */
+/** the oracle's wooden wall: palisade stakes fade into a tight row of Greek triremes across the strait */
 const Wall9: Tpl = ({ t, d }) => {
-  const k = ease(t / Math.max(30, d * 0.7));
+  const k = ease((t - d * 0.2) / Math.max(20, d * 0.45));
+  const hz = 560;
   return (
     <AbsoluteFill>
       <Svg>
-        <StraitMap t={t} />
-        {Array.from({ length: 16 }).map((_, i) => {
-          const fx = 760 + (i % 4) * 40, fy = 860 + Math.floor(i / 4) * 30; // coin pile
-          const tx = 820 + i * 26, ty = 540 + i * 22; // line across the strait
-          const x = fx + (tx - fx) * k, y = fy + (ty - fy) * k;
-          return k < 0.4 ? <ellipse key={i} cx={x} cy={y} rx={24} ry={9} fill="#c9cfd5" {...O(3)} /> : <g key={i} transform={`translate(${x} ${y}) rotate(-60) scale(0.12)`}><TriTop t={t + i} /></g>;
-        })}
-        <g opacity={ramp(t, d * 0.6, d * 0.7)}><path d="M800 520 L 1240 900" stroke={YEL} strokeWidth={8} strokeDasharray="16 12" fill="none" /><T3 x={1420} y={700} size={50} color={YEL}>THE WOODEN WALL</T3></g>
+        <DaySky hz={hz} />
+        <path d="M0 560 Q 400 470 900 500 Q 1400 460 1920 520 L 1920 560 Z" fill="#b8a878" {...O(5)} />
+        <rect x={0} y={hz} width={W} height={H - hz} fill="#3a83ad" />
+        {Array.from({ length: 14 }).map((_, i) => <path key={i} d={`M${((i * 151 + t * 1.2) % (W + 200)) - 100} ${hz + 40 + (i % 5) * 80} q 22 -8 44 0 t 44 0`} stroke="#bfe6f5" strokeWidth={5} fill="none" />)}
+        {/* coins drop in first */}
+        {Array.from({ length: 12 }).map((_, i) => { const u = clamp01((t - i * 2) / 16); return <ellipse key={`c${i}`} cx={200 + i * 140} cy={-40 + u * (hz + 120)} rx={30} ry={12} fill="#c9cfd5" {...O(3)} opacity={1 - k} />; })}
+        {/* the wooden wall of the oracle (fades out) */}
+        <g opacity={1 - k}>{Array.from({ length: 30 }).map((_, i) => <path key={i} d={`M${120 + i * 58} ${hz + 200} L ${120 + i * 58} ${hz + 20} L ${140 + i * 58} ${hz - 10} L ${160 + i * 58} ${hz + 20} L ${160 + i * 58} ${hz + 200} Z`} fill="#a8692e" {...O(4)} />)}<rect x={100} y={hz + 90} width={1760} height={22} fill="#7a4a1e" {...O(3)} /></g>
+        {/* ...becomes a wall of ships, bows overlapping */}
+        <g opacity={k}>{Array.from({ length: 6 }).map((_, i) => <g key={i} transform={`translate(${-200 + i * 360} ${hz + 160 + (i % 2) * 70})`}><Trireme L={620} t={t} water={false} /></g>)}</g>
+        <g transform={`translate(960 280) scale(${pop(t, d * 0.65)})`}><rect x={-330} y={-60} width={660} height={120} rx={16} fill="#f4f1e6" {...O(6)} /><Txt x={0} y={22} s={56}>WOODEN WALL = SHIPS</Txt></g>
+      </Svg>
+    </AbsoluteFill>
+  );
+};
+
+/** back to the silver: a big Athenian silver coin with the owl spins in, rewind lines */
+const Coin9: Tpl = ({ t, d }) => {
+  const spin = Math.cos(t * 0.12);
+  return (
+    <AbsoluteFill>
+      <Svg>
+        <rect width={W} height={H} fill="#1d1a18" />
+        {Array.from({ length: 8 }).map((_, i) => <rect key={i} x={0} y={(i * 151 + t * 30) % H} width={W} height={5} fill="#fff" opacity={0.08} />)}
+        <g transform="translate(160 160)"><path d="M0 0 L 50 -34 L 50 34 Z M50 0 L 100 -34 L 100 34 Z" fill="#fff" opacity={0.7} /></g>
+        <circle cx={960} cy={560} r={420} fill="#c9cfd5" opacity={0.07} />
+        <g transform={`translate(960 560) scale(${Math.max(0.08, Math.abs(spin))} 1)`}>
+          <circle r={300} fill="#c9cfd5" {...O(10)} />
+          <circle r={260} fill="none" stroke="#9aa4ad" strokeWidth={6} />
+          {spin > 0 ? (
+            <g>
+              {/* the owl */}
+              <ellipse cx={0} cy={40} rx={110} ry={140} fill="#9aa4ad" {...O(6)} />
+              <circle cx={-46} cy={-30} r={40} fill="#e8ecef" {...O(5)} /><circle cx={46} cy={-30} r={40} fill="#e8ecef" {...O(5)} />
+              <circle cx={-46} cy={-30} r={16} fill={INK} /><circle cx={46} cy={-30} r={16} fill={INK} />
+              <path d="M-12 6 L 0 28 L 12 6 Z" fill="#e0b13a" {...O(3)} />
+              <path d="M-80 -100 L -50 -70 M80 -100 L 50 -70" stroke={INK} strokeWidth={8} />
+              <Txt x={150} y={-150} s={60} c="#5a636c">ΑΘΕ</Txt>
+            </g>
+          ) : (
+            <g><Txt x={0} y={30} s={110} c="#5a636c">483 BC</Txt></g>
+          )}
+        </g>
+        <T3 x={960} y={980} size={44} color="#c9cfd5" o={ramp(t, d * 0.4, d * 0.5)}>SILVER FROM LAURIUM</T3>
+      </Svg>
+    </AbsoluteFill>
+  );
+};
+
+/** Greeks come out: side view, the Greek line rows out from behind Salamis toward the packed Persian ships */
+const Sortie9: Tpl = ({ t, d }) => {
+  const k = ease(t / Math.max(30, d));
+  const hz = 560;
+  return (
+    <AbsoluteFill>
+      <Svg>
+        <defs><linearGradient id="srt9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7d93c2" /><stop offset="1" stopColor="#f7d9a8" /></linearGradient></defs>
+        <rect width={W} height={H} fill="url(#srt9)" />
+        <rect x={0} y={hz} width={W} height={H - hz} fill="#3a83ad" />
+        {Array.from({ length: 14 }).map((_, i) => <path key={i} d={`M${((i * 151 + t * 2) % (W + 200)) - 100} ${hz + 30 + (i % 5) * 90} q 22 -8 44 0 t 44 0`} stroke="#bfe6f5" strokeWidth={5} fill="none" />)}
+        {/* the packed Persian line, far right */}
+        {Array.from({ length: 5 }).map((_, i) => <g key={i} transform={`translate(${1260 + i * 70} ${hz + 20 + i * 14}) scale(-1 1)`}><Trireme L={520} t={t} side="pe" tall water={false} /></g>)}
+        {/* Greek triremes rowing out from behind the headland */}
+        {Array.from({ length: 4 }).map((_, i) => { const u = clamp01(k * 1.3 - i * 0.12); return <g key={i} transform={`translate(${-500 + u * 1000 + i * 40} ${hz + 70 + i * 90})`}><Trireme L={620 + i * 60} t={t * 2} water={false} /></g>; })}
+        {/* the rocky tip of Salamis in the foreground-left */}
+        <path d="M0 1080 L 0 520 Q 80 500 150 560 Q 220 660 230 820 Q 240 960 200 1080 Z" fill="#9a8a6a" {...O(6)} />
+        <rect x={0} y={hz + 300} width={W} height={H - hz - 300} fill="#3a83ad" opacity={0.25} />
+        {Array.from({ length: 4 }).map((_, i) => { const u = clamp01(k * 1.3 - i * 0.12); return <circle key={i} cx={-500 + u * 1000 + i * 40 + (620 + i * 60) * 1.005} cy={hz + 70 + i * 90 - 4} r={10} fill="#fff7c2" opacity={u > 0.3 ? 0.6 + 0.4 * Math.sin(t * 0.5 + i) : 0} />; })}
       </Svg>
     </AbsoluteFill>
   );
@@ -185,5 +254,5 @@ const Endcard9: Tpl = ({ t, w }) => (
   </AbsoluteFill>
 );
 
-export const TEMPLATES9D: Record<string, Tpl> = { retreat9: Retreat9, plataea9: Plataea9, play9: Play9, league9: League9, parthenon9: Parthenon9, wall9: Wall9, end9: End9, endcard9: Endcard9 };
+export const TEMPLATES9D: Record<string, Tpl> = { sortie9: Sortie9, coin9: Coin9, retreat9: Retreat9, plataea9: Plataea9, play9: Play9, league9: League9, parthenon9: Parthenon9, wall9: Wall9, end9: End9, endcard9: Endcard9 };
 export const _u9d = [rnd, INK, H];
