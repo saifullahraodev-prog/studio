@@ -618,3 +618,69 @@ def sea_bed(duration, seed=3):
 
 SOUNDS.update({"cannon": cannon, "creak": creak, "knock": knock, "splash": splash, "oars": oars, "drumroll": drumroll, "shipbell": shipbell, "quill": quill})
 GAINS.update({"cannon": 0.85, "creak": 0.5, "knock": 0.7, "splash": 0.5, "oars": 0.4, "drumroll": 0.55, "shipbell": 0.45, "quill": 0.3})
+
+
+# ── Stickbelievable Short #4 (office / kitchen sounds) ──────────────────────
+def typing(sec=1.6, rate=11.0, seed=5):
+    """Electric typewriter: irregular key strikes (bright click + body thump)."""
+    rng = np.random.default_rng(seed)
+    out = np.zeros(int(sec * SR))
+    t = 0.0
+    while t < sec - 0.05:
+        n = int(0.05 * SR)
+        click = _bp(_noise(n), 2500, 7000) * _env(n, 0.0005, 0.02) * (0.7 + 0.3 * rng.random())
+        thump = np.sin(2 * np.pi * (180 + 60 * rng.random()) * _t(0.05)) * _env(n, 0.001, 0.03) * 0.5
+        _add(out, click + thump, t)
+        t += (1 / rate) * (0.6 + 0.8 * rng.random())
+    return norm(out, 0.8)
+
+
+def typebell(sec=1.2):
+    """Carriage-return bell + the carriage sliding back."""
+    b = np.zeros(int(sec * SR))
+    tt = _t(0.9)
+    bell = (np.sin(2 * np.pi * 2350 * tt) + 0.4 * np.sin(2 * np.pi * 5600 * tt)) * np.exp(-tt * 6)
+    _add(b, bell * 0.7, 0)
+    n = int(0.35 * SR)
+    zip_ = _bp(_noise(n), 800, 3000) * _env(n, 0.01, 0.1) * 0.5
+    _add(b, zip_, 0.25)
+    return norm(b, 0.8)
+
+
+def blender(sec=2.6):
+    """Motor whine spinning up, a steady churn, then winding down."""
+    tt = _t(sec)
+    f = 140 + 90 * np.clip(tt / 0.4, 0, 1) - 60 * np.clip((tt - sec + 0.4) / 0.4, 0, 1)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    motor = np.sign(np.sin(ph)) * 0.25 + np.sin(ph * 2) * 0.3
+    churn = _bp(_noise(len(tt)), 300, 1600) * (0.5 + 0.5 * np.sin(2 * np.pi * 7 * tt))
+    env = np.clip(tt / 0.15, 0, 1) * np.clip((sec - tt) / 0.3, 0, 1)
+    return norm(_lp(motor + churn * 0.6, 3000) * env, 0.8)
+
+
+def crumple(sec=0.6, seed=8):
+    rng = np.random.default_rng(seed)
+    out = np.zeros(int(sec * SR))
+    for _ in range(26):
+        n = int(0.015 * SR)
+        _add(out, _bp(_noise(n), 1500, 6000) * _env(n, 0.0005, 0.01) * rng.random(), rng.random() * (sec - 0.05))
+    return norm(out, 0.7)
+
+
+def phonering(sec=1.4):
+    tt = _t(sec)
+    trill = (np.sin(2 * np.pi * 1250 * tt) + np.sin(2 * np.pi * 1650 * tt)) * (np.sin(2 * np.pi * 20 * tt) > 0)
+    return norm(trill * np.clip((sec - tt) / 0.1, 0, 1), 0.6)
+
+
+def chaching(sec=1.3):
+    out = np.zeros(int(sec * SR))
+    _add(out, crunch(0.18) * 0.5, 0)
+    tt = _t(1.0)
+    for f0, at in ((2637, 0.12), (3520, 0.2)):
+        _add(out, (np.sin(2 * np.pi * f0 * tt) + 0.3 * np.sin(2 * np.pi * f0 * 2.7 * tt)) * np.exp(-tt * 5) * 0.6, at)
+    return norm(out, 0.8)
+
+
+SOUNDS.update({"typing": typing, "typebell": typebell, "blender": blender, "crumple": crumple, "phonering": phonering, "chaching": chaching})
+GAINS.update({"typing": 0.35, "typebell": 0.4, "blender": 0.35, "crumple": 0.45, "phonering": 0.3, "chaching": 0.5})

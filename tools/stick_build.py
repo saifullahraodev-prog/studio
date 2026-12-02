@@ -57,7 +57,14 @@ def main(vdir: str, slug: str):
         beats.append({"i": i, "start": ws[0]["start"], "words": [{"w": w["word"], "s": w["start"], "e": w["end"]} for w in ws]})
         k += c
     voice = read_wav(vd / "voice.wav")
+    plan = json.loads((vd / "sfx.json").read_text(encoding="utf-8")) if (vd / "sfx.json").exists() else {}
+    loop = bool(plan.get("loop"))
     dur = len(voice) / SR + TAIL
+    if loop:
+        # loop Shorts (owner 2026-12-03: "the loop should be much smoother"): no tail of silence; the picture ends a breath
+        # after the last word and the length lands on the music's beat grid, so the groove carries straight into the start
+        step = sfx.beat_step()
+        dur = np.ceil((words[-1]["end"] + 0.22) / step) * step
     for i, b in enumerate(beats):
         # a beat starts a little before its first word, ends where the next one starts
         b["start"] = 0.0 if i == 0 else max(0.0, b["start"] - 0.12)
@@ -72,12 +79,13 @@ def main(vdir: str, slug: str):
     shutil.copy(vd / "voice.wav", pub / "voice.wav")
 
     # ---- sound
-    plan = json.loads((vd / "sfx.json").read_text(encoding="utf-8")) if (vd / "sfx.json").exists() else {}
     n = int(dur * SR)
     voice = np.pad(voice, (0, max(0, n - len(voice))))[:n]
     ev, segs = [], []
     for b in beats:
         bp = plan.get(str(b["i"] + 1), {})
+        if not isinstance(bp, dict):
+            continue
         for off, name, g, *rest in bp.get("fx", []):  # optional 4th value: length (s) for library sounds
             ev.append((b["start"] + off, name, g, *rest))
         mood = bp.get("music", segs[-1][2] if segs else "tense")
@@ -102,6 +110,9 @@ def main(vdir: str, slug: str):
     fx = sfx._reverb(fx, 0.5, 0.22)[:n]
     fx = fx * (1.0 - 0.35 * sp)
     mix = voice * 1.0 + music * duck + fx * FX_GAIN
+    if loop:  # 8 ms edge ramps: no click where the end meets the start
+        r = int(0.008 * SR)
+        mix[:r] *= np.linspace(0, 1, r); mix[-r:] *= np.linspace(1, 0, r)
     tmp = pub / "mix-raw.wav"
     write_wav(tmp, mix / max(1.0, np.abs(mix).max()))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(tmp), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", str(SR), str(pub / "mix.wav")], check=True)

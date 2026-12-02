@@ -697,3 +697,15 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   QC: 60.3 s, no black/frozen frames, -16.3 LUFS. **GATE C approved 2026-11-30.** Upload sheet `upload.md`
   (title, description + sources, tags, settings, pinned comment), cover frame `cover/cover-recommended.png` (0:39).
   Next: owner uploads; Short #2 Harry Coover (super glue).
+- Short #2 Harry Coover (`videos/2026-12-01-sb-harry-coover/`): art pass v2 (shaded clothes, lab coats, glasses, hair, Toon props),
+  quieter music; rendered with the owner's voice (66 s, -14.6 LUFS), upload sheet done.
+- Cinematic kit `engine/stick/cine.tsx` (light presets, depth blur / rack focus, haze, rays, glows, snow/rain/bokeh, grade).
+- Short #3 Mary Anderson (`videos/2026-12-02-sb-mary-anderson/`): first cinematic Short; rendered (61.8 s), upload sheet done.
+- Short #4 Bette Graham / Liquid Paper (`videos/2026-12-03-sb-bette-graham/`, 2026-12-03): owner asked for better objects,
+  expressions, close-ups, actions, a stronger script and a smoother loop. Added `engine/stick/props.tsx` (typewriter, bottle,
+  brushes, blender, desk, bin, clock, calendar, cheque, conveyor, close-up hands), char.tsx v4 (laugh/wink/scared/furious/sad/
+  smug/starry, auto-blink, talking mouth, sweat/blush/vein/steam/tears/sparkle, curls, lashes, lips, pearls, apron, held props),
+  shots cut inside each beat (wide -> close-up -> reaction), camera punch-ins + beat-fraction shakes, periodic drift.
+  Loop: last line flows into line 1, shot 15 ends on shot 1's first frame (PSNR 48.8 dB), `"loop": true` in sfx.json
+  makes stick_build end on the music beat grid with no silent tail. New sounds: typing, typebell, blender, crumple,
+  phonering, chaching. Script + 35-frame storyboard + upload sheet done; WAITING for the owner's voice.

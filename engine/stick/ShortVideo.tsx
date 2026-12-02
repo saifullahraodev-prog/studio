@@ -8,8 +8,9 @@ import { ACCENT, INK, PAPER } from "./char";
 import { cl, ez, MORGAN_SHOTS, SW, SH } from "./morgan";
 import { COOVER_SHOTS } from "./coover";
 import { ANDERSON_SHOTS } from "./anderson";
+import { GRAHAM_SHOTS } from "./graham";
 import { Grade, Light } from "./cine";
-const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS };
+const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS };
 import { PaperBg } from "./Sheet";
 
 type Word = { w: string; s: number; e: number };
@@ -22,7 +23,8 @@ export const calcStickShort: CalculateMetadataFunction<StickShortProps> = async 
 };
 
 // camera per beat: focus at start -> end, zoom start -> end, whip-pan in, shake window [from, to] in frames
-type Cam = { f0: [number, number]; f1?: [number, number]; z0: number; z1: number; whip?: boolean; shake?: [number, number] };
+// shakeU / punch are fractions of the beat (independent of the voice timing); punch = quick zoom kick on an emphasised word
+type Cam = { f0: [number, number]; f1?: [number, number]; z0: number; z1: number; whip?: boolean; shake?: [number, number]; shakeU?: [number, number]; punch?: number[] };
 const CAMS: Record<string, Cam[]> = {
   "garrett-morgan": [
     { f0: [540, 1350], z0: 1.0, z1: 1.14, shake: [13, 40] },
@@ -69,6 +71,24 @@ const CAMS: Record<string, Cam[]> = {
     { f0: [540, 1000], z0: 1.1, z1: 1.0, whip: true },
     { f0: [540, 1000], f1: [560, 1000], z0: 1.0, z1: 1.08, whip: true },
   ],
+  // Short #4: beat 1 starts exactly where beat 15 ends (same focus, zoom 1, no whip) so the loop is invisible
+  "bette-graham": [
+    { f0: [540, 960], f1: [540, 1050], z0: 1.0, z1: 1.1, shakeU: [0.69, 0.8], punch: [0.5, 0.69, 0.88] },
+    { f0: [540, 1100], f1: [520, 1200], z0: 1.0, z1: 1.12, whip: true, punch: [0.5] },
+    { f0: [540, 1100], f1: [600, 1200], z0: 1.0, z1: 1.08, punch: [0.2] },
+    { f0: [540, 1300], f1: [560, 1100], z0: 1.0, z1: 1.1, whip: true, punch: [0.32, 0.55] },
+    { f0: [560, 1300], f1: [640, 1350], z0: 1.0, z1: 1.16, whip: true },
+    { f0: [400, 1200], f1: [540, 1100], z0: 1.0, z1: 1.1, whip: true, punch: [0.48, 0.76] },
+    { f0: [520, 1250], f1: [600, 1150], z0: 1.0, z1: 1.14, whip: true, shakeU: [0.35, 0.42], punch: [0.7] },
+    { f0: [560, 1400], f1: [540, 1300], z0: 1.0, z1: 1.1, whip: true, punch: [0.48] },
+    { f0: [600, 950], f1: [560, 1300], z0: 1.0, z1: 1.1, whip: true, punch: [0.42 * 0.3, 0.42] },
+    { f0: [540, 1300], f1: [540, 1250], z0: 1.0, z1: 1.1, whip: true, shakeU: [0.6, 0.7], punch: [0.44] },
+    { f0: [540, 1400], f1: [560, 1250], z0: 1.0, z1: 1.1, whip: true, punch: [0.28] },
+    { f0: [540, 1300], f1: [560, 1300], z0: 1.0, z1: 1.1, whip: true, shakeU: [0.44, 0.55], punch: [0.36, 0.44, 0.6] },
+    { f0: [540, 1500], f1: [540, 1100], z0: 1.0, z1: 1.1, whip: true, punch: [0.3] },
+    { f0: [540, 1400], f1: [540, 1300], z0: 1.0, z1: 1.12, whip: true, punch: [0.58] },
+    { f0: [540, 960], z0: 1.0, z1: 1.0, whip: true },
+  ],
 };
 // words to light up in the accent colour, per beat
 const KEYS: Record<string, string[][]> = {
@@ -79,7 +99,11 @@ const KEYS: Record<string, string[][]> = {
     ["nine", "jet"], ["fred", "joyner", "prisms"], ["stuck", "good"], ["seconds", "heat", "clamps"], ["eastman"],
     ["tv", "host", "single", "drop"], ["medics", "vietnam", "wounds"], ["doctors", "stitches"], ["shelved", "national", "medal", "technology"]],
   "mary-anderson": [["again", "hand"], ["mary", "anderson"], ["rubber", "blade", "lever"], ["sweeps", "seat"], ["laughed"], ["crash"],
-    ["canada", "no", "commercial", "value"], ["nobody", "drawer"], ["single", "cent"], ["every", "car"], ["hall", "fame"], ["windshield", "lever"]],
+    ["canada", "no", "commercial", "value"], ["nobody", "drawer"], ["single", "cent"], ["every", "car"], ["hall", "fame"],     ["windshield", "lever"]],
+  "bette-graham": [["wrong", "name", "fired"], ["mistake", "out", "secret"], ["rewind", "bette", "graham", "single", "mom"], ["electric", "wrong", "smeared"],
+    ["every", "single", "typo", "whole", "page"], ["holiday", "windows", "erase", "paint", "over"], ["white", "paint", "blender"], ["nail", "polish", "bottle"],
+    ["one", "dab", "gone", "five", "years", "secret"], ["secretaries", "everyone", "bottle"], ["mistake", "out", "son", "garage", "dollar"],
+    ["busy", "company's", "fired", "best", "mistake"], ["liquid", "paper", "twenty-five", "million"], ["gillette", "forty-seven", "half", "million"], ["dallas"]],
 };
 
 type Chunk = { words: Word[]; s: number; beat: number };
@@ -141,10 +165,13 @@ export const StickShort: React.FC<StickShortProps> = ({ slug, beats = [], fps = 
   const k = ez(t / d);
   const f1 = cam.f1 ?? cam.f0;
   const fx = cam.f0[0] + (f1[0] - cam.f0[0]) * k, fy = cam.f0[1] + (f1[1] - cam.f0[1]) * k;
-  const z = cam.z0 + (cam.z1 - cam.z0) * k;
-  // handheld drift + impact shake
-  let dx = Math.sin(f * 0.05) * 7 + Math.sin(f * 0.13) * 3, dy = Math.cos(f * 0.043) * 6;
-  if (cam.shake && t >= cam.shake[0] && t <= cam.shake[1]) { const a = 1 - (t - cam.shake[0]) / (cam.shake[1] - cam.shake[0]); dx += Math.sin(t * 2.7) * 22 * a; dy += Math.cos(t * 3.1) * 16 * a; }
+  let z = cam.z0 + (cam.z1 - cam.z0) * k;
+  (cam.punch ?? []).forEach((p) => { const q = (t - p * d) / 8; if (q >= 0 && q < 1) z += 0.07 * Math.sin(q * Math.PI) * (1 - q * 0.5); });
+  // handheld drift (periodic over the whole video so the last frame matches the first: loops stay seamless) + impact shake
+  const N = beats[beats.length - 1].from + beats[beats.length - 1].dur, per = (w: number) => (2 * Math.PI * Math.max(1, Math.round((N * w) / (2 * Math.PI)))) / N;
+  let dx = Math.sin(f * per(0.05)) * 7 + Math.sin(f * per(0.13)) * 3, dy = Math.cos(f * per(0.043)) * 6 - 6;
+  const shk = cam.shake ?? (cam.shakeU ? [cam.shakeU[0] * d, cam.shakeU[1] * d] : undefined);
+  if (shk && t >= shk[0] && t <= shk[1]) { const a = 1 - (t - shk[0]) / (shk[1] - shk[0]); dx += Math.sin(t * 2.7) * 22 * a; dy += Math.cos(t * 3.1) * 16 * a; }
   // whip-pan in: slide from the right with horizontal blur for 7 frames
   const wk = cam.whip && t < 7 ? 1 - ez(t / 7) : 0;
   dx += wk * 320;
