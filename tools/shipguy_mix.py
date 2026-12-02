@@ -116,7 +116,7 @@ def main(slug: str, tracks: str = ""):
         tpl, p = b["tpl"], b["p"]
         if i > 0:
             # carrier video: the Forrestal part is quiet (a soft cut sound only, no comic sounds)
-            quiet8 = tpl in ("drift8", "lifeboat8", "ladder8", "rescue8", "captain8", "dawn8", "diver8", "empty8") or (tpl == "night8" and p.get("mode") == "quiet") or (tpl == "list8" and p.get("mode") in ("deg", "high", "walls"))
+            quiet8 = tpl in ("drift8", "lifeboat8", "ladder8", "rescue8", "captain8", "dawn8", "diver8", "empty8") or (tpl == "night8" and p.get("mode") == "quiet") or (tpl == "list8" and p.get("mode") in ("deg", "high", "walls")) or tpl in ("wreck9", "dusk9") or (tpl == "athens9" and p.get("mode") in ("burn", "smoke"))
             ev.append((t0, "whoosh", 0.15 if tpl in ("forrestal", "fremantle") or quiet8 else 0.45))
         if tpl == "attack":
             ev.append((t0 + 1.2, "impact", 0.9))
@@ -453,6 +453,44 @@ def main(slug: str, tracks: str = ""):
         if tpl == "court8": ev.append((t0 + 0.6, "hit", 0.45)); (st == "upheld") and ev.append((t0 + 0.9, "stamp", 0.7))
         if tpl == "find8" and p.get("n", "0") != "0": ev.append((t0 + 0.3, "stamp", 0.6))
         if tpl == "endcard8": ev.append((t0 + 0.2, "ding", 0.5))
+        # --- Salamis templates (video #9). Athens burning, the wreckage and dusk are quiet (soft cut only, via quiet8 above).
+        if tpl == "fleets9": ev.append((t0 + 0.2, "riser", 0.3)); ev.append((t0 + 1.0, "boom" if st == "flip" else "pop", 0.4))
+        if tpl == "odds9":
+            for k in range(3): ev.append((t0 + 0.3 + k * (b["dur"] / fps) / 4.5, "ding" if k == 0 else "hit", 0.35))
+        if tpl == "cards9":
+            for k in range(3 if st != "one" else 1): ev.append((t0 + 0.3 + k * (b["dur"] / fps - 0.6) / 3, "pop", 0.45))
+        if tpl == "mine9": ev.append((t0 + 0.6, "crunch", 0.3)); ev.append((t0 + 0.9, "ding", 0.45))
+        if tpl == "coins9": ev.append((t0 + 0.3, "stamp" if st == "no" else "ding", 0.55))
+        if tpl in ("them9", "xerxes9", "delphi9", "bay9", "league9"): ev.append((t0 + 0.4, "pop", 0.4))
+        if tpl in ("map9", "map9b", "retreat9", "tow8x"): ev.append((t0 + 0.4, "ding", 0.3))
+        if tpl == "count9": ev.append((t0 + 0.15, "riser", 0.35)); ev.append((t0 + 1.4, "boing" if st == "" else "pop", 0.3))
+        if tpl == "tri9": ev.append((t0 + 0.3, "pop" if st != "ram" else "ding", 0.4))
+        if tpl == "ram9" or tpl == "ramming9": ev.append((t0 + (b["dur"] / fps) * (0.45 if tpl == "ramming9" else 0.6), "crunch", 0.6)); ev.append((t0 + (b["dur"] / fps) * 0.47, "impact", 0.5))
+        if tpl == "rowers9":
+            for k in range(4): ev.append((t0 + 0.4 + k * 0.9, "tick", 0.5))
+        if tpl == "oracle9": ev.append((t0 + 0.4, "hiss", 0.3))
+        if tpl == "riddle9": ev.append((t0 + 0.4, "pop" if st != "ships" else "ding", 0.4))
+        if tpl == "art9" and st == "storm": ev.append((t0 + 0.2, "boom", 0.35))
+        if tpl == "council9": ev.append((t0 + 0.3, "hit" if st == "threat" else "pop", 0.35))
+        if tpl == "narrow9": ev.append((t0 + 0.4, "ding", 0.35))
+        if tpl == "trick9": ev.append((t0 + 0.4, "pop" if st != "msg" else "hiss", 0.35))
+        if tpl == "night9" and st == "row":
+            for k in range(4): ev.append((t0 + 0.4 + k * 0.8, "tick", 0.5))
+        if tpl == "aristides9" and st == "news": ev.append((t0 + 0.3, "hit", 0.45))
+        if tpl == "throne9": ev.append((t0 + 0.4, "pop", 0.35))
+        if tpl == "jam9" or tpl == "chaos9": ev.append((t0 + 0.6, "crunch", 0.3))
+        if tpl == "sortie9": ev.append((t0 + 0.3, "riser", 0.4))
+        if tpl == "wind9": ev.append((t0 + 0.2, "hiss", 0.35))
+        if tpl == "artemisia9" and st == "ram": ev.append((t0 + (b["dur"] / fps) * 0.55, "crunch", 0.55))
+        if tpl == "losses9": ev.append((t0 + 0.6, "stamp" if st == "est" else "pop", 0.55))
+        if tpl == "plataea9": ev.append((t0 + 0.4, "hit" if st == "over" else "pop", 0.4))
+        if tpl == "play9": ev.append((t0 + 0.4, "ding", 0.35))
+        if tpl == "parthenon9":
+            for k in range(3): ev.append((t0 + 0.3 + k * 0.5, "pop", 0.35))
+        if tpl == "coin9": ev.append((t0 + 0.2, "whoosh", 0.4)); ev.append((t0 + 0.6, "ding", 0.5))
+        if tpl == "wall9": ev.append((t0 + (b["dur"] / fps) * 0.5, "riser", 0.4)); ev.append((t0 + (b["dur"] / fps) * 0.68, "ding", 0.5))
+        if tpl == "end9": ev.append((t0 + 0.4, "pop", 0.35))
+        if tpl == "endcard9": ev.append((t0 + 0.2, "ding", 0.5))
     fx = sfx.render_events(ev, dur)[:n]
     fx = np.pad(fx, (0, max(0, n - len(fx))))
 
