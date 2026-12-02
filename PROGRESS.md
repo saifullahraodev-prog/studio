@@ -708,4 +708,5 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   shots cut inside each beat (wide -> close-up -> reaction), camera punch-ins + beat-fraction shakes, periodic drift.
   Loop: last line flows into line 1, shot 15 ends on shot 1's first frame (PSNR 48.8 dB), `"loop": true` in sfx.json
   makes stick_build end on the music beat grid with no silent tail. New sounds: typing, typebell, blender, crumple,
-  phonering, chaching. Script + 35-frame storyboard + upload sheet done; WAITING for the owner's voice.
+  phonering, chaching. Script + 35-frame storyboard + upload sheet done. Owner voice 2026-12-03 (64.5 s): rendered `out/bette-graham-short.mp4`
+  (64.6 s, no black/frozen frames, -15.7 LUFS, last frame = first frame), cover 0:03 (FIRED!). Waiting for owner review.

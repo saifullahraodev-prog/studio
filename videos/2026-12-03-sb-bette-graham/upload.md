@@ -1,6 +1,6 @@
 # Upload sheet: Stickbelievable Short #4 (Bette Graham / Liquid Paper)
 
-Video file (after your voice): `videos/2026-12-03-sb-bette-graham/out/bette-graham-short.mp4`
+Video file: `videos/2026-12-03-sb-bette-graham/out/bette-graham-short.mp4`
 
 ## Title (pick one)
 1. **Fired for One Mistake. Her Invention Sold for $47 Million.** (recommended)
@@ -39,7 +39,11 @@ liquid paper, bette nesmith graham, bette graham, white out, correction fluid, w
 - **No end screen and no "subscribe" at the end:** the video loops back into its first line, and loops count as rewatches.
 
 ## Cover (thumbnail frame)
-Pick the **"FIRED!" burst** moment (beat 1, about 0:03, once the voice is in; I'll give the exact time with the render). Second choice: the LIQUID PAPER bottle close-up (beat 13).
+In the Shorts cover picker choose **0:03**, the yellow **"FIRED!"** burst over the furious boss holding the letter (`cover/cover-recommended.png`).
+Second choice: **1:01**, Bette laughing at the $47.5 million (`cover/cover-alt.png`).
+
+## Video facts (QC 2026-12-03)
+64.6 s, 1080x1920, 30 fps · no black or frozen frames · loudness -15.7 LUFS · the last frame matches the first (seamless loop).
 
 ## Pinned comment
 ```

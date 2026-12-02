@@ -140,7 +140,7 @@ const G1: ShotFn = ({ t, d }) => {
     );
   }
   if (c === 1) {
-    const v = (u - 0.5) / 0.38, mad = v > 0.45;
+    const v = (u - 0.5) / 0.38, mad = v > 0.55;
     return (
       <g>
         <Sky l="interior" id="g1s2" />
@@ -149,7 +149,7 @@ const G1: ShotFn = ({ t, d }) => {
         <Stick trait="none" pose={P({ lean: mad ? 10 : 0, tilt: mad ? 8 : -8, armR: [mad ? 125 : 100, mad ? 15 : 10], armL: [40, 70] })} expr={mad ? "furious" : "angry"} fx={mad ? ["vein", "steam"] : []}
           talk={mad ? Math.abs(Math.sin(t * 0.8)) : 0} id="g1b" x={430} y={2350} s={2.7} t={t} kit={BOSS} look={mad ? 4 : 2}
           hold={<Sheet x={40} y={60} w={120} h={150} size={8} y0={22} lead={1.6} rot={-12} lines={["TEXAS BANK", "", "Dear Sir,", "", "Sincerely,", "THE MISTAKE", "OUT COMPANY"]} />} />
-        <Burst x={560} y={830} s={popS(t, d * 0.69)} text="FIRED!" />
+        <Burst x={560} y={830} s={popS(t, d * 0.73)} text="FIRED!" />
       </g>
     );
   }
@@ -163,9 +163,9 @@ const G1: ShotFn = ({ t, d }) => {
 };
 // 2: ECU the signature circled in red -> Bette, busted, shows the little bottle
 const G2: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.5]);
+  const u = t / d, c = cutOf(u, [0.62]);
   if (c === 0) {
-    const ring = kk(u, 0.12, 0.34);
+    const ring = kk(u, 0.28, 0.48);
     return (
       <g>
         <Sky l="interior" id="g2s" />
@@ -174,12 +174,12 @@ const G2: ShotFn = ({ t, d }) => {
         <Sheet x={560} y={2150} w={1000} h={1500} size={46} y0={120} lead={1.55} rot={-4} lines={[...LETTER.slice(3), SIGN]} />
         <g transform="rotate(-4 560 2150)">
           <ellipse cx={420} cy={1040} rx={400} ry={62} fill="none" stroke={RED} strokeWidth={10} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ring} transform="rotate(-2 420 1040)" />
-          <g opacity={kk(u, 0.34, 0.4)}><T x={860} y={930} size={110} w={900} color={RED} rot={8}>?!</T></g>
+          <g opacity={kk(u, 0.5, 0.56)}><T x={860} y={930} size={110} w={900} color={RED} rot={8}>?!</T></g>
         </g>
       </g>
     );
   }
-  const v = (u - 0.5) / 0.5, show = kk(v, 0.25, 0.45);
+  const v = (u - 0.62) / 0.38, show = kk(v, 0.1, 0.35);
   return (
     <g>
       <Sky l="interior" id="g2s2" />
@@ -226,7 +226,7 @@ const G3: ShotFn = ({ t, d }) => {
 };
 // 4: low-angle ECU keys hammering -> "Dear Sirr," typo -> eraser smears it -> rack focus to her horrified face
 const G4: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.32, 0.55]);
+  const u = t / d, c = cutOf(u, [0.4, 0.62]);
   if (c === 0) {
     return (
       <g>
@@ -242,7 +242,7 @@ const G4: ShotFn = ({ t, d }) => {
   }
   const typo = <tspan><tspan>Dear Sir</tspan><tspan fill={RED}>r</tspan><tspan>,</tspan></tspan>;
   if (c === 1) {
-    const v = (u - 0.32) / 0.23;
+    const v = (u - 0.4) / 0.22;
     return (
       <g>
         <rect x={-300} y={-300} width={SW + 600} height={SH + 600} fill="#5E4230" />
@@ -253,7 +253,7 @@ const G4: ShotFn = ({ t, d }) => {
       </g>
     );
   }
-  const v = (u - 0.55) / 0.45, rub = Math.sin(t * 1.5) * 50, smear = kk(v, 0.05, 0.6), f = lerp(0, 1.6, kk(v, 0.68, 0.82));
+  const v = (u - 0.62) / 0.38, rub = Math.sin(t * 1.5) * 50, smear = kk(v, 0.05, 0.6), f = lerp(0, 1.6, kk(v, 0.68, 0.82));
   return (
     <g>
       <Sky l="interior" id="g4s3" />
@@ -310,7 +310,7 @@ const WindowArt: React.FC<{ slip: number; cover: number; id: string }> = ({ slip
   </g>
 );
 const G6: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.48, 0.76]);
+  const u = t / d, c = cutOf(u, [0.5, 0.68]), C1 = 2, C2 = 1;
   const glass = (
     <g>
       <rect x={-300} y={-300} width={SW + 600} height={SH + 600} fill="#22304A" />
@@ -319,7 +319,7 @@ const G6: ShotFn = ({ t, d }) => {
     </g>
   );
   if (c === 0) {
-    const slip = kk(u, 0.2, 0.26), cover = kk(u, 0.36, 0.46), paintY = u < 0.2 ? Math.sin(t * 0.6) * 30 : 0;
+    const slip = kk(u, 0.2, 0.26), cover = 0, paintY = u < 0.2 ? Math.sin(t * 0.6) * 30 : 0;
     return (
       <g>
         <Sky l="night" id="g6s" />
@@ -330,15 +330,15 @@ const G6: ShotFn = ({ t, d }) => {
         <rect x={-300} y={1400} width={SW + 600} height={800} fill="#4A3324" />
         {/* step ladder + Bette painting */}
         <path d="M190 1880 L 260 1460 L 330 1880 M210 1760 H 310 M230 1620 H 290" fill="none" stroke="#8A6040" strokeWidth={16} strokeLinecap="round" />
-        <Stick trait="none" pose={P({ lean: 6, tilt: 4, armR: [140 + paintY / 6, 20], armL: [-10, 30], legL: [-4, 2], legR: [4, -2] })} expr={u > 0.24 && u < 0.36 ? "shocked" : "determined"}
-          fx={u > 0.24 && u < 0.36 ? ["sweat"] : []} id="g6b" x={260} y={1470} s={1.05} t={t} kit={BETTE} look={4}
-          hold={<PaintBrush s={0.8} rot={-150} paint={u > 0.3 ? "#FBF8F1" : RED} />} />
+        <Stick trait="none" pose={P({ lean: 6, tilt: 4, armR: [140 + paintY / 6, 20], armL: [-10, 30], legL: [-4, 2], legR: [4, -2] })} expr={u > 0.24 ? "shocked" : "determined"}
+          fx={u > 0.24 ? ["sweat"] : []} id="g6b" x={260} y={1470} s={1.05} t={t} kit={BETTE} look={4}
+          hold={<PaintBrush s={0.8} rot={-150} paint={RED} />} />
         <g transform="translate(120 1460)"><rect x={-40} y={-60} width={80} height={60} rx={8} fill="#C9CDD0" {...O(4)} /><rect x={-40} y={-60} width={80} height={16} fill={RED} /></g>
       </g>
     );
   }
-  if (c === 1) {
-    const v = (u - 0.48) / 0.28, cover = kk(v, 0.1, 0.85), bx = 600 + Math.sin(v * 9) * 70, by = lerp(500, 1000, cover);
+  if (c === C1) {
+    const v = (u - 0.68) / 0.32, cover = kk(v, 0.1, 0.85), bx = 600 + Math.sin(v * 9) * 70, by = lerp(500, 1000, cover);
     return (
       <g>
         <Sky l="night" id="g6s2" />
@@ -353,14 +353,14 @@ const G6: ShotFn = ({ t, d }) => {
       </g>
     );
   }
-  const v = (u - 0.76) / 0.24;
+  const v = (u - 0.5) / 0.18;
   return (
     <g>
       <Sky l="night" id="g6s3" />
       <Depth id="g6o3" z={1.6} haze={LIGHT.night.haze}>{glass}</Depth>
       <Glow id="g6g" x={600} y={1000} r={600} color="#FFE7A8" op={0.5 * kk(v, 0.1, 0.3)} />
       <Stick trait="none" pose={P({ lean: -4, tilt: -8, armR: [150, 30], armL: [-20, 40] })} expr="starry" fx={["sparkle"]} id="g6c" x={470} y={2330} s={2.6} t={t} kit={BETTE} look={5} />
-      <g transform={`translate(820 1000) scale(${popS(t, d * 0.8) * 1.7})`} opacity={popS(t, d * 0.8) > 0 ? 1 : 0}><Bulb x={0} y={0} acc="#F2B705" /></g>
+      <g transform={`translate(820 1000) scale(${popS(t, d * 0.53) * 1.7})`} opacity={popS(t, d * 0.53) > 0 ? 1 : 0}><Bulb x={0} y={0} acc="#F2B705" /></g>
     </g>
   );
 };
@@ -433,25 +433,25 @@ const G8: ShotFn = ({ t, d }) => {
 };
 // 9: ECU "Dear Sri," -> dab -> gone -> retyped; then the calendar flies 1951 -> 1956 while she says "shh"
 const G9: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.42]);
+  const u = t / d, c = cutOf(u, [0.5]);
   if (c === 0) {
-    const v = u / 0.42, dab = kk(v, 0.25, 0.32), retype = kk(v, 0.62, 0.9), bx = lerp(1400, 400, kk(v, 0.08, 0.25)) + (v > 0.4 ? kk(v, 0.4, 0.55) * 900 : 0);
+    const v = u / 0.5, dab = kk(v, 0.48, 0.55), retype = kk(v, 0.62, 0.85), bx = lerp(1400, 400, kk(v, 0.1, 0.42)) + (v > 0.56 ? kk(v, 0.56, 0.7) * 900 : 0);
     return (
       <g>
         <rect x={-300} y={-300} width={SW + 600} height={SH + 600} fill="#5E4230" />
         <Glow id="g9g" x={540} y={1200} r={800} color="#FFD08A" op={0.35} />
         <Sheet x={540} y={2200} w={1100} h={1600} size={80} y0={240} lead={1.5} lines={["", <TypeT key="x" x={0} y={0} size={80}>Dear S<tspan fill={dab > 0.5 ? "none" : RED}>ri</tspan>,</TypeT>]} />
-        {dab > 0 && <ellipse cx={366} cy={934} rx={58 * popS(t, 0.25 * 0.42 * d)} ry={48 * popS(t, 0.25 * 0.42 * d)} fill="#FDFCF8" stroke="#E9E4D6" strokeWidth={4} />}
+        {dab > 0 && <ellipse cx={366} cy={934} rx={58 * popS(t, 0.48 * 0.5 * d)} ry={48 * popS(t, 0.48 * 0.5 * d)} fill="#FDFCF8" stroke="#E9E4D6" strokeWidth={4} />}
         {retype > 0 && <TypeT x={318} y={960} size={80}>{typed("ir", retype * 1.01)}</TypeT>}
-        <g opacity={kk(v, 0.9, 0.95)}><T x={760} y={1180} size={90} w={900} color={TEAL} rot={-6} outline>GONE!</T></g>
-        <g transform={`translate(${bx} ${880 - (v > 0.25 && v < 0.32 ? 20 : 0)})`}>
+        <g opacity={kk(v, 0.8, 0.86)}><T x={760} y={1180} size={90} w={900} color={TEAL} rot={-6} outline>GONE!</T></g>
+        <g transform={`translate(${bx} ${880 - (v > 0.48 && v < 0.55 ? 20 : 0)})`}>
           <CapBrush s={2.2} rot={-30} />
           <Hand x={60} y={-160} rot={-150} s={1.5} grip="pinch" arm={900} />
         </g>
       </g>
     );
   }
-  const v = (u - 0.42) / 0.58, pr = kk(v, 0.02, 0.6) * 5, yr = 1951 + Math.min(5, Math.floor(pr)), fl = pr >= 5 ? 0 : pr % 1, bossX = lerp(-200, 1300, kk(v, 0.25, 0.95));
+  const v = (u - 0.5) / 0.5, pr = kk(v, 0.02, 0.6) * 5, yr = 1951 + Math.min(5, Math.floor(pr)), fl = pr >= 5 ? 0 : pr % 1, bossX = lerp(-200, 1300, kk(v, 0.25, 0.95));
   return (
     <g>
       <Sky l="interior" id="g9s" />
@@ -505,7 +505,7 @@ const G10: ShotFn = ({ t, d }) => {
 const G11: ShotFn = ({ t, d }) => {
   const u = t / d, c = cutOf(u, [0.28]);
   if (c === 0) {
-    const v = u / 0.28, slap = kk(v, 0.25, 0.4);
+    const v = u / 0.28, slap = kk(v, 0.38, 0.48);
     return (
       <g>
         <Sky l="day" id="g11s" />
@@ -513,7 +513,7 @@ const G11: ShotFn = ({ t, d }) => {
         <Toon id="g11t" d="M-60 1600 H 1140 V 1960 H -60 Z" fill="#B88A55" off={[0, 14]} />
         <Bottle x={540} y={1640} s={3.2} id="g11bt" label={slap > 0.5 ? "MISTAKE OUT" : ""} labelC={TEAL} />
         {slap > 0.5 && <g transform="translate(540 1640) scale(3.2)">{[[-70, -150], [70, -170], [0, -230]].map(([x, y], i) => { const k = 0.6 + 0.4 * Math.sin(t * 0.4 + i * 2); return <path key={i} d={`M${x} ${y - 14 * k} Q ${x + 2} ${y - 2} ${x + 14 * k} ${y} Q ${x + 2} ${y + 2} ${x} ${y + 14 * k} Q ${x - 2} ${y + 2} ${x - 14 * k} ${y} Q ${x - 2} ${y - 2} ${x} ${y - 14 * k} Z`} fill="#FFE27A" stroke={INK} strokeWidth={2} />; })}</g>}
-        <g transform={`translate(${lerp(1300, 620, slap) + kk(v, 0.55, 0.8) * 600} ${lerp(1100, 1300, slap) - kk(v, 0.55, 0.8) * 300})`}><Hand x={0} y={0} rot={-150} s={1.8} grip="open" arm={800} /></g>
+        <g transform={`translate(${lerp(1300, 620, slap) + kk(v, 0.6, 0.85) * 600} ${lerp(1100, 1300, slap) - kk(v, 0.6, 0.85) * 300})`}><Hand x={0} y={0} rot={-150} s={1.8} grip="open" arm={800} /></g>
       </g>
     );
   }
@@ -544,9 +544,9 @@ const G11: ShotFn = ({ t, d }) => {
 };
 // 12: swamped (phone + orders) she signs the bank letter wrong -> boss: FIRED stamp -> walks out with her box... and grins
 const G12: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.36, 0.6]);
+  const u = t / d, c = cutOf(u, [0.5, 0.7]);
   if (c === 0) {
-    const v = u / 0.36, ring = Math.sin(t * 2.5) * 6;
+    const v = u / 0.5, ring = Math.sin(t * 2.5) * 6;
     return (
       <g>
         <Sky l="interior" id="g12s" />
@@ -561,18 +561,18 @@ const G12: ShotFn = ({ t, d }) => {
     );
   }
   if (c === 1) {
-    const v = (u - 0.36) / 0.24;
+    const v = (u - 0.5) / 0.2;
     return (
       <g>
         <Sky l="interior" id="g12s2" />
         <Depth id="g12b2" z={1.6} haze={LIGHT.interior.haze}><Office t={t} door={-400} win={120} /></Depth>
         <Stick trait="none" pose={P({ lean: -4, tilt: -12, armR: [150, 20], armL: [-150, -20] })} expr="scared" fx={["sweat"]} id="g12be" x={260} y={1900} s={1.3} t={t} kit={BETTE} />
         <Stick trait="none" pose={P({ lean: 6, tilt: 10, armR: [95, -5], armL: [150, 10] })} expr="furious" fx={["vein", "steam"]} talk={Math.abs(Math.sin(t * 0.9))} id="g12bo" x={820} y={2050} s={1.8} t={t} kit={BOSS} flip />
-        <Stamp x={540} y={1050} s={popS(t, d * 0.44)} text="FIRED" rot={-12} />
+        <Stamp x={540} y={1050} s={popS(t, d * 0.62)} text="FIRED" rot={-12} />
       </g>
     );
   }
-  const v = (u - 0.6) / 0.4, walk = kk(v, 0, 0.45), turn = v > 0.5;
+  const v = (u - 0.7) / 0.3, walk = kk(v, 0, 0.3), turn = v > 0.32;
   return (
     <g>
       <Sky l="day" id="g12s3" />
@@ -583,11 +583,11 @@ const G12: ShotFn = ({ t, d }) => {
         <rect x={180} y={420} width={720} height={110} fill="#2B2E31" {...O(5)} /><T x={540} y={495} size={54} w={900} color={GOLD}>TEXAS BANK & TRUST</T>
       </Depth>
       <rect x={-300} y={1600} width={SW + 600} height={600} fill="#B5AA94" />
-      <Rays id="g12r" x={1000} y={100} angle={40} spread={30} len={2000} color="#FFF4D6" op={0.4 * kk(v, 0.5, 0.7)} />
-      <Stick trait="none" pose={turn ? P({ lean: -4, tilt: -6, armR: [60, 80], armL: [40, 80] }) : walkP(t, 9)} expr={turn ? (v > 0.7 ? "smug" : "calm") : "sad"} fx={turn && v > 0.7 ? ["sparkle"] : []}
+      <Rays id="g12r" x={1000} y={100} angle={40} spread={30} len={2000} color="#FFF4D6" op={0.4 * kk(v, 0.32, 0.5)} />
+      <Stick trait="none" pose={turn ? P({ lean: -4, tilt: -6, armR: [60, 80], armL: [40, 80] }) : walkP(t, 9)} expr={turn ? (v > 0.45 ? "smug" : "calm") : "sad"} fx={turn && v > 0.45 ? ["sparkle"] : []}
         id="g12w" x={lerp(470, 560, walk)} y={lerp(1640, 1880, walk)} s={lerp(1.1, 1.7, walk)} t={t} kit={BETTE} look={turn ? -6 : 4} flip={turn}
         hold={<g transform="translate(-20 -40)"><Box x={0} y={140} s={0.55} id="g12bx" /></g>} />
-      <g opacity={kk(v, 0.78, 0.86)}><T x={540} y={1050} size={84} w={900} color="#FFF4D6" outline>BEST MISTAKE</T><T x={540} y={1150} size={84} w={900} color="#FFF4D6" outline>EVER</T></g>
+      <g opacity={kk(v, 0.4, 0.5)}><T x={540} y={1050} size={84} w={900} color="#FFF4D6" outline>BEST MISTAKE</T><T x={540} y={1150} size={84} w={900} color="#FFF4D6" outline>EVER</T></g>
     </g>
   );
 };
@@ -596,7 +596,7 @@ const fmt = (n: number) => Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d)
 const G13: ShotFn = ({ t, d }) => {
   const u = t / d, c = cutOf(u, [0.3]);
   if (c === 0) {
-    const v = u / 0.3, peel = kk(v, 0.2, 0.6);
+    const v = u / 0.3, peel = kk(v, 0.4, 0.75);
     return (
       <g>
         <Sky l="day" id="g13s" />
@@ -633,7 +633,7 @@ const G13: ShotFn = ({ t, d }) => {
 };
 // 14: boardroom: the cheque slides across the long table (rack focus) -> her jaw drops -> she laughs
 const G14: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.58]);
+  const u = t / d, c = cutOf(u, [0.72]);
   if (c === 0) {
     const slide = kk(u, 0.08, 0.42), f = lerp(1.6, 0, kk(u, 0.3, 0.42));
     return (
@@ -652,7 +652,7 @@ const G14: ShotFn = ({ t, d }) => {
       </g>
     );
   }
-  const v = (u - 0.58) / 0.42, laugh = v > 0.45;
+  const v = (u - 0.72) / 0.28, laugh = v > 0.4;
   return (
     <g>
       <Sky l="day" id="g14s2" />

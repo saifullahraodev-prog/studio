@@ -1,0 +1,942 @@
+[
+ {
+  "word": "A",
+  "start": 0.0,
+  "end": 0.14
+ },
+ {
+  "word": "secretary",
+  "start": 0.14,
+  "end": 0.5
+ },
+ {
+  "word": "signed",
+  "start": 0.5,
+  "end": 1.04
+ },
+ {
+  "word": "a",
+  "start": 1.04,
+  "end": 1.2
+ },
+ {
+  "word": "letter",
+  "start": 1.2,
+  "end": 1.34
+ },
+ {
+  "word": "with",
+  "start": 1.34,
+  "end": 1.58
+ },
+ {
+  "word": "the",
+  "start": 1.58,
+  "end": 1.72
+ },
+ {
+  "word": "wrong",
+  "start": 1.72,
+  "end": 1.94
+ },
+ {
+  "word": "name",
+  "start": 1.94,
+  "end": 2.28
+ },
+ {
+  "word": "and",
+  "start": 2.28,
+  "end": 2.6
+ },
+ {
+  "word": "got",
+  "start": 2.6,
+  "end": 2.76
+ },
+ {
+  "word": "fired.",
+  "start": 2.76,
+  "end": 3.1
+ },
+ {
+  "word": "The",
+  "start": 3.76,
+  "end": 3.88
+ },
+ {
+  "word": "name",
+  "start": 3.88,
+  "end": 4.04
+ },
+ {
+  "word": "she",
+  "start": 4.04,
+  "end": 4.18
+ },
+ {
+  "word": "typed?",
+  "start": 4.18,
+  "end": 4.44
+ },
+ {
+  "word": "The",
+  "start": 4.8,
+  "end": 4.9
+ },
+ {
+  "word": "Mistake",
+  "start": 4.9,
+  "end": 5.12
+ },
+ {
+  "word": "Out",
+  "start": 5.12,
+  "end": 5.36
+ },
+ {
+  "word": "company.",
+  "start": 5.36,
+  "end": 5.7
+ },
+ {
+  "word": "Her",
+  "start": 6.1,
+  "end": 6.2
+ },
+ {
+  "word": "own",
+  "start": 6.2,
+  "end": 6.38
+ },
+ {
+  "word": "secret",
+  "start": 6.38,
+  "end": 6.6
+ },
+ {
+  "word": "business.",
+  "start": 6.6,
+  "end": 7.0
+ },
+ {
+  "word": "Rewind.",
+  "start": 7.52,
+  "end": 8.04
+ },
+ {
+  "word": "Dallas,",
+  "start": 8.7,
+  "end": 8.7
+ },
+ {
+  "word": "1951.",
+  "start": 8.88,
+  "end": 9.86
+ },
+ {
+  "word": "Bette",
+  "start": 10.22,
+  "end": 10.43
+ },
+ {
+  "word": "Graham,",
+  "start": 10.43,
+  "end": 10.64
+ },
+ {
+  "word": "single",
+  "start": 10.96,
+  "end": 11.16
+ },
+ {
+  "word": "mom,",
+  "start": 11.16,
+  "end": 11.44
+ },
+ {
+  "word": "bank",
+  "start": 11.74,
+  "end": 11.88
+ },
+ {
+  "word": "secretary.",
+  "start": 11.88,
+  "end": 12.32
+ },
+ {
+  "word": "Her",
+  "start": 12.78,
+  "end": 12.9
+ },
+ {
+  "word": "new",
+  "start": 12.9,
+  "end": 13.04
+ },
+ {
+  "word": "electric",
+  "start": 13.04,
+  "end": 13.4
+ },
+ {
+  "word": "typewriter",
+  "start": 13.4,
+  "end": 13.86
+ },
+ {
+  "word": "was",
+  "start": 13.86,
+  "end": 14.12
+ },
+ {
+  "word": "fast.",
+  "start": 14.12,
+  "end": 14.4
+ },
+ {
+  "word": "One",
+  "start": 14.8,
+  "end": 15.04
+ },
+ {
+  "word": "wrong",
+  "start": 15.04,
+  "end": 15.22
+ },
+ {
+  "word": "key",
+  "start": 15.22,
+  "end": 15.5
+ },
+ {
+  "word": "and",
+  "start": 15.5,
+  "end": 15.84
+ },
+ {
+  "word": "the",
+  "start": 15.84,
+  "end": 15.94
+ },
+ {
+  "word": "eraser",
+  "start": 15.94,
+  "end": 16.24
+ },
+ {
+  "word": "just",
+  "start": 16.24,
+  "end": 16.54
+ },
+ {
+  "word": "smeared",
+  "start": 16.54,
+  "end": 16.82
+ },
+ {
+  "word": "the",
+  "start": 16.82,
+  "end": 16.96
+ },
+ {
+  "word": "ink.",
+  "start": 16.96,
+  "end": 17.24
+ },
+ {
+  "word": "So",
+  "start": 17.62,
+  "end": 17.76
+ },
+ {
+  "word": "every",
+  "start": 17.76,
+  "end": 18.12
+ },
+ {
+  "word": "single",
+  "start": 18.12,
+  "end": 18.42
+ },
+ {
+  "word": "typo",
+  "start": 18.42,
+  "end": 18.88
+ },
+ {
+  "word": "meant",
+  "start": 18.88,
+  "end": 19.06
+ },
+ {
+  "word": "typing",
+  "start": 19.06,
+  "end": 19.4
+ },
+ {
+  "word": "the",
+  "start": 19.4,
+  "end": 19.64
+ },
+ {
+  "word": "whole",
+  "start": 19.64,
+  "end": 19.84
+ },
+ {
+  "word": "page",
+  "start": 19.84,
+  "end": 20.1
+ },
+ {
+  "word": "again.",
+  "start": 20.1,
+  "end": 20.42
+ },
+ {
+  "word": "Then",
+  "start": 20.8,
+  "end": 21.1
+ },
+ {
+  "word": "painting",
+  "start": 21.1,
+  "end": 21.52
+ },
+ {
+  "word": "the",
+  "start": 21.52,
+  "end": 21.7
+ },
+ {
+  "word": "bank's",
+  "start": 21.7,
+  "end": 21.98
+ },
+ {
+  "word": "holiday",
+  "start": 21.98,
+  "end": 22.22
+ },
+ {
+  "word": "windows",
+  "start": 22.22,
+  "end": 22.64
+ },
+ {
+  "word": "for",
+  "start": 22.64,
+  "end": 22.9
+ },
+ {
+  "word": "extra",
+  "start": 22.9,
+  "end": 23.22
+ },
+ {
+  "word": "cash,",
+  "start": 23.22,
+  "end": 23.6
+ },
+ {
+  "word": "she",
+  "start": 23.86,
+  "end": 23.98
+ },
+ {
+  "word": "saw",
+  "start": 23.98,
+  "end": 24.26
+ },
+ {
+  "word": "it.",
+  "start": 24.26,
+  "end": 24.46
+ },
+ {
+  "word": "Artists",
+  "start": 24.82,
+  "end": 25.3
+ },
+ {
+  "word": "don't",
+  "start": 25.3,
+  "end": 25.68
+ },
+ {
+  "word": "erase.",
+  "start": 25.68,
+  "end": 25.9
+ },
+ {
+  "word": "They",
+  "start": 26.3,
+  "end": 26.42
+ },
+ {
+  "word": "paint",
+  "start": 26.42,
+  "end": 26.66
+ },
+ {
+  "word": "over.",
+  "start": 26.66,
+  "end": 26.94
+ },
+ {
+  "word": "That",
+  "start": 26.94,
+  "end": 27.42
+ },
+ {
+  "word": "night,",
+  "start": 27.42,
+  "end": 27.64
+ },
+ {
+  "word": "she",
+  "start": 27.76,
+  "end": 27.88
+ },
+ {
+  "word": "mixed",
+  "start": 27.88,
+  "end": 28.14
+ },
+ {
+  "word": "white",
+  "start": 28.14,
+  "end": 28.36
+ },
+ {
+  "word": "paint",
+  "start": 28.36,
+  "end": 28.62
+ },
+ {
+  "word": "in",
+  "start": 28.62,
+  "end": 28.82
+ },
+ {
+  "word": "her",
+  "start": 28.82,
+  "end": 28.96
+ },
+ {
+  "word": "kitchen",
+  "start": 28.96,
+  "end": 29.18
+ },
+ {
+  "word": "blender,",
+  "start": 29.18,
+  "end": 29.58
+ },
+ {
+  "word": "poured",
+  "start": 29.98,
+  "end": 30.14
+ },
+ {
+  "word": "it",
+  "start": 30.14,
+  "end": 30.3
+ },
+ {
+  "word": "into",
+  "start": 30.3,
+  "end": 30.52
+ },
+ {
+  "word": "an",
+  "start": 30.52,
+  "end": 30.66
+ },
+ {
+  "word": "old",
+  "start": 30.66,
+  "end": 30.88
+ },
+ {
+  "word": "nail",
+  "start": 30.88,
+  "end": 31.08
+ },
+ {
+  "word": "polish",
+  "start": 31.08,
+  "end": 31.44
+ },
+ {
+  "word": "bottle,",
+  "start": 31.44,
+  "end": 31.72
+ },
+ {
+  "word": "and",
+  "start": 31.92,
+  "end": 31.94
+ },
+ {
+  "word": "took",
+  "start": 31.94,
+  "end": 32.14
+ },
+ {
+  "word": "it",
+  "start": 32.14,
+  "end": 32.26
+ },
+ {
+  "word": "to",
+  "start": 32.26,
+  "end": 32.36
+ },
+ {
+  "word": "work.",
+  "start": 32.36,
+  "end": 32.6
+ },
+ {
+  "word": "Typo.",
+  "start": 33.02,
+  "end": 33.46
+ },
+ {
+  "word": "One",
+  "start": 33.74,
+  "end": 34.0
+ },
+ {
+  "word": "dab.",
+  "start": 34.0,
+  "end": 34.2
+ },
+ {
+  "word": "Gone.",
+  "start": 34.62,
+  "end": 34.84
+ },
+ {
+  "word": "For",
+  "start": 35.14,
+  "end": 35.22
+ },
+ {
+  "word": "five",
+  "start": 35.22,
+  "end": 35.54
+ },
+ {
+  "word": "years,",
+  "start": 35.54,
+  "end": 35.82
+ },
+ {
+  "word": "she",
+  "start": 35.98,
+  "end": 36.12
+ },
+ {
+  "word": "kept",
+  "start": 36.12,
+  "end": 36.38
+ },
+ {
+  "word": "it",
+  "start": 36.38,
+  "end": 36.52
+ },
+ {
+  "word": "secret.",
+  "start": 36.52,
+  "end": 36.82
+ },
+ {
+  "word": "Then",
+  "start": 37.22,
+  "end": 37.38
+ },
+ {
+  "word": "the",
+  "start": 37.38,
+  "end": 37.54
+ },
+ {
+  "word": "other",
+  "start": 37.54,
+  "end": 37.72
+ },
+ {
+  "word": "secretaries",
+  "start": 37.72,
+  "end": 38.28
+ },
+ {
+  "word": "found",
+  "start": 38.28,
+  "end": 38.5
+ },
+ {
+  "word": "out.",
+  "start": 38.5,
+  "end": 38.78
+ },
+ {
+  "word": "Everyone",
+  "start": 39.14,
+  "end": 39.48
+ },
+ {
+  "word": "wanted",
+  "start": 39.48,
+  "end": 39.92
+ },
+ {
+  "word": "a",
+  "start": 39.92,
+  "end": 40.08
+ },
+ {
+  "word": "bottle.",
+  "start": 40.08,
+  "end": 40.32
+ },
+ {
+  "word": "She",
+  "start": 40.74,
+  "end": 40.88
+ },
+ {
+  "word": "called",
+  "start": 40.88,
+  "end": 41.08
+ },
+ {
+  "word": "it",
+  "start": 41.08,
+  "end": 41.24
+ },
+ {
+  "word": "Mistake",
+  "start": 41.24,
+  "end": 41.52
+ },
+ {
+  "word": "Out.",
+  "start": 41.52,
+  "end": 41.86
+ },
+ {
+  "word": "Her",
+  "start": 42.18,
+  "end": 42.28
+ },
+ {
+  "word": "son",
+  "start": 42.28,
+  "end": 42.56
+ },
+ {
+  "word": "and",
+  "start": 42.56,
+  "end": 42.78
+ },
+ {
+  "word": "his",
+  "start": 42.78,
+  "end": 42.9
+ },
+ {
+  "word": "friends",
+  "start": 42.9,
+  "end": 43.2
+ },
+ {
+  "word": "filled",
+  "start": 43.2,
+  "end": 43.5
+ },
+ {
+  "word": "bottles",
+  "start": 43.5,
+  "end": 43.88
+ },
+ {
+  "word": "in",
+  "start": 43.88,
+  "end": 44.12
+ },
+ {
+  "word": "the",
+  "start": 44.12,
+  "end": 44.22
+ },
+ {
+  "word": "garage.",
+  "start": 44.22,
+  "end": 44.42
+ },
+ {
+  "word": "A",
+  "start": 44.88,
+  "end": 45.0
+ },
+ {
+  "word": "dollar",
+  "start": 45.0,
+  "end": 45.24
+ },
+ {
+  "word": "an",
+  "start": 45.24,
+  "end": 45.46
+ },
+ {
+  "word": "hour.",
+  "start": 45.46,
+  "end": 45.66
+ },
+ {
+  "word": "She",
+  "start": 46.0,
+  "end": 46.14
+ },
+ {
+  "word": "got",
+  "start": 46.14,
+  "end": 46.32
+ },
+ {
+  "word": "so",
+  "start": 46.32,
+  "end": 46.6
+ },
+ {
+  "word": "busy,",
+  "start": 46.6,
+  "end": 46.9
+ },
+ {
+  "word": "she",
+  "start": 47.12,
+  "end": 47.22
+ },
+ {
+  "word": "signed",
+  "start": 47.22,
+  "end": 47.46
+ },
+ {
+  "word": "a",
+  "start": 47.46,
+  "end": 47.58
+ },
+ {
+  "word": "bank",
+  "start": 47.58,
+  "end": 47.76
+ },
+ {
+  "word": "letter",
+  "start": 47.76,
+  "end": 48.0
+ },
+ {
+  "word": "with",
+  "start": 48.0,
+  "end": 48.2
+ },
+ {
+  "word": "her",
+  "start": 48.2,
+  "end": 48.32
+ },
+ {
+  "word": "company's",
+  "start": 48.32,
+  "end": 48.78
+ },
+ {
+  "word": "name.",
+  "start": 48.78,
+  "end": 48.98
+ },
+ {
+  "word": "Fired.",
+  "start": 49.44,
+  "end": 49.76
+ },
+ {
+  "word": "Best",
+  "start": 50.2,
+  "end": 50.42
+ },
+ {
+  "word": "mistake",
+  "start": 50.42,
+  "end": 50.78
+ },
+ {
+  "word": "she",
+  "start": 50.78,
+  "end": 51.0
+ },
+ {
+  "word": "ever",
+  "start": 51.0,
+  "end": 51.26
+ },
+ {
+  "word": "made.",
+  "start": 51.26,
+  "end": 51.54
+ },
+ {
+  "word": "She",
+  "start": 51.76,
+  "end": 51.9
+ },
+ {
+  "word": "renamed",
+  "start": 51.9,
+  "end": 52.3
+ },
+ {
+  "word": "it",
+  "start": 52.3,
+  "end": 52.5
+ },
+ {
+  "word": "Liquid",
+  "start": 52.5,
+  "end": 52.76
+ },
+ {
+  "word": "Paper.",
+  "start": 52.76,
+  "end": 53.12
+ },
+ {
+  "word": "By",
+  "start": 53.12,
+  "end": 53.58
+ },
+ {
+  "word": "1975,",
+  "start": 53.58,
+  "end": 54.24
+ },
+ {
+  "word": "25",
+  "start": 54.86,
+  "end": 55.4
+ },
+ {
+  "word": "million",
+  "start": 55.4,
+  "end": 55.96
+ },
+ {
+  "word": "bottles",
+  "start": 55.96,
+  "end": 56.36
+ },
+ {
+  "word": "a",
+  "start": 56.36,
+  "end": 56.58
+ },
+ {
+  "word": "year.",
+  "start": 56.58,
+  "end": 56.88
+ },
+ {
+  "word": "In",
+  "start": 57.16,
+  "end": 57.24
+ },
+ {
+  "word": "1979,",
+  "start": 57.24,
+  "end": 58.0
+ },
+ {
+  "word": "Gillette",
+  "start": 58.32,
+  "end": 58.72
+ },
+ {
+  "word": "bought",
+  "start": 58.72,
+  "end": 58.94
+ },
+ {
+  "word": "it",
+  "start": 58.94,
+  "end": 59.06
+ },
+ {
+  "word": "for",
+  "start": 59.06,
+  "end": 59.24
+ },
+ {
+  "word": "$47.5",
+  "start": 59.24,
+  "end": 60.36
+ },
+ {
+  "word": "million,",
+  "start": 60.36,
+  "end": 60.88
+ },
+ {
+  "word": "all",
+  "start": 61.58,
+  "end": 62.06
+ },
+ {
+  "word": "because",
+  "start": 62.06,
+  "end": 62.34
+ },
+ {
+  "word": "one",
+  "start": 62.34,
+  "end": 62.72
+ },
+ {
+  "word": "day",
+  "start": 62.72,
+  "end": 63.02
+ },
+ {
+  "word": "at",
+  "start": 63.02,
+  "end": 63.42
+ },
+ {
+  "word": "a",
+  "start": 63.42,
+  "end": 63.52
+ },
+ {
+  "word": "bank",
+  "start": 63.52,
+  "end": 63.76
+ },
+ {
+  "word": "in",
+  "start": 63.76,
+  "end": 63.92
+ },
+ {
+  "word": "Dallas.",
+  "start": 63.92,
+  "end": 64.22
+ }
+]
