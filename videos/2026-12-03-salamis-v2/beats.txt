@@ -1,0 +1,123 @@
+# REMAKE of "How 370 Greek Ships Beat an Empire's Navy" (Salamis) in look v2 (owner 2026-12-03): new voice (CapCut "Dan Dan"),
+# faster pacing (~3 s shots, long sentences split), individual characters, first-person / cinematic shots, maps on a candle-lit table.
+# PART 1 = hook + the silver + Themistocles and the empire + the trireme. Templates: engine/shipguy/templates10.tsx.
+# --- 0. Hook
+rail10 mode=few || ~370 SHIPS || About three hundred and seventy ships,
+rail10 mode=many || 1,000+ || against more than a thousand.
+twin10 || SAME WARSHIP || Same kind of warship on both sides.
+twin10 mode=fewer || FEWER || The Greeks had fewer of them.
+burn10 || || Their city had just been burned.
+grim10 || ON PAPER || On paper, they should have been wiped out.
+ram10 || IN ONE DAY || Instead, in one day, the biggest navy in the world was smashed to pieces,
+grim10 mode=cheer || ONLY ~40 LOST || and the Greeks lost only about forty ships.
+twin10 || NOT BETTER SHIPS || They didn't win with better ships.
+three10 || || They won with a pile of silver, a riddle, and a trick.
+three10 mode=go || STEP BY STEP || Here's how it worked, step by step.
+coin10 || STEP 1: SILVER || It starts with the silver.
+# --- 1. The silver
+mine10 || [483 BC] || In the year four hundred and eighty-three before Christ, miners near Athens hit a huge new seam of silver.
+mine10 mode=rich || RICH || Suddenly, the city was rich.
+pnyx10 mode=share || SHARE IT OUT || The plan was simple. Share it out.
+coin10 mode=ten || 10 DRACHMAS EACH || Every citizen would get ten drachmas. Free money.
+pnyx10 mode=stand || NO. || But one man stood up and said: no.
+them10 mode=ships || BUILD SHIPS || Don't share it. Build ships. Two hundred warships.
+pnyx10 mode=vote || AGREED || And the people of Athens agreed.
+# --- 2. Themistocles and the empire
+them10 || THEMISTOCLES || The man who stood up was called Themistocles. A politician.
+them10 mode=tags || CLEVER || Ambitious, clever, and very good at getting people to do what he wanted.
+table10 of=map9 mode=aegina || THE OFFICIAL REASON || His official reason for the ships was a war with a nearby island, Aegina.
+them10 mode=east || PERSIA? || But many historians think he was really looking further east. At Persia.
+table10 of=map9 mode=empire || EGYPT TO INDIA || The Persian Empire was the largest the world had ever known. It stretched from Egypt to India.
+xerxes10 mode=score || A SCORE TO SETTLE || And it had a score to settle with Athens.
+table10 of=map9 mode=marathon || [490 BC] || Ten years earlier, a Persian army had landed in Greece and been beaten at a place called Marathon.
+xerxes10 || XERXES || Now a new king, Xerxes, was coming back. And this time, he was bringing everything.
+table10 of=map9 mode=invade || [480 BC] || In four hundred and eighty, Xerxes crossed into Europe with one of the largest armies of the ancient world.
+horizon10 || HIS NAVY || And next to it, along the coast, sailed his navy.
+horizon10 mode=count || 1,207 || How big? The Greek historian Herodotus counted one thousand two hundred and seven warships.
+table10 of=count9 mode=modern || STILL ABOUT 2× || Most modern historians think the real number was smaller, maybe six to eight hundred. But even that was about twice what the Greeks could put together.
+peoples10 stage=0 || NOT JUST PERSIANS || And these weren't just Persian ships. They came from all over the empire.
+peoples10 stage=1 || PHOENICIANS || Phoenicians from the coast of what's now Lebanon, the best sailors of the time.
+peoples10 stage=2 || EGYPTIANS · GREEKS || Egyptians. Even Greeks from the cities of Asia Minor, which Persia ruled.
+# --- 3. The trireme
+tri10 mode=title || THE TRIREME || The ships on both sides were the same basic design. The trireme.
+tri10 mode=long || ~35 M LONG || A trireme was a long, narrow wooden warship, about thirty-five metres long,
+table10 of=tri9 mode=xray || THREE LEVELS || with around a hundred and seventy rowers sitting in three levels, one above the other.
+tri10 mode=sail || ALL MUSCLE || It had a mast and a sail for long trips, but in battle, the sail came down and it was all muscle.
+tri10 mode=ram || BRONZE RAM || And at the front, right at the waterline, was its main weapon. A bronze ram.
+ram10 mode=hole || PUNCH A HOLE || A trireme didn't really fight with arrows or swords. It fought by smashing into the side of an enemy ship and punching a hole in it.
+table10 of=ram9 mode=turn || ROOM TO TURN || So in a sea battle, the winner was usually the side whose rowers were faster, more organised, and had room to turn.
+hull10 mode=faces || FREE MEN || In Athens, those rowers were mostly free men, many of them from the poorest citizens.
+hull10 || ONE MACHINE || They trained to pull together, in time with a flute player who kept the rhythm. One hundred and seventy people, moving like a single machine.
+# ================= PART 2 = the riddle, Athens burns, the argument, the trick (sections 3-6). Templates: engine/shipguy/templates9b.tsx.
+# --- 3. The wooden wall (step 2: the riddle)
+delphi9 || STEP 2: THE RIDDLE || Before the war, the Athenians did what Greeks did in a crisis. They asked the oracle at Delphi for advice.
+oracle9 mode=burn || RUN || The answer was frightening. Run. Athens will burn.
+oracle9 mode=wall || A WALL OF WOOD || But it also said something strange. That a wall of wood would not fall.
+oracle9 mode=island || AN ISLAND || And it mentioned an island. Divine Salamis.
+riddle9 mode=fence || WHAT DID IT MEAN? || The Athenians argued about what it meant. A wooden wall around the Acropolis? Some thought so.
+riddle9 mode=ships || THE SHIPS || Themistocles had a different answer. The wooden wall, he said, was the ships.
+riddle9 mode=divine || GOOD NEWS? || And the line about Salamis? He said it was good news. The oracle called the island divine. If it meant disaster for Athens, he argued, it would have called it something much darker.
+# --- 4. Athens burns
+map9b mode=thermo || [480 BC] || In the summer of four hundred and eighty, the Persian army broke through the Greek defence at Thermopylae, and the road to Athens was open.
+art9 || THREE DAYS || At the same time, out at sea, the Greek fleet had already fought the Persian navy for three days, off a headland called Artemisium. Neither side really won.
+art9 mode=storm || A HUGE STORM || But the Persians had a bigger problem. On the way south, a huge storm had wrecked many of their ships. Herodotus says at least four hundred.
+map9b mode=back || STILL BIGGER || Even so, the Persian fleet was still bigger. And after Thermopylae, the Greek ships had to pull back.
+athens9 mode=leave || UNTHINKABLE || So the Athenians did something almost unthinkable. They left their own city.
+map9b mode=evac || ACROSS THE WATER || Families were sent across the water. To Troezen, to Aegina, and to the island of Salamis, just off the coast. The men went to the ships.
+athens9 mode=burn || || The Persians marched into an almost empty Athens. They took the Acropolis, looted the temples, and burned it.
+athens9 mode=smoke || || From Salamis, the Athenians could see the smoke.
+# --- 5. The argument
+bay9 || ~[370] SHIPS || Now the whole Greek fleet was gathered in the bay at Salamis. About three hundred and seventy ships, from many different cities.
+council9 || NO AGREEMENT || And they could not agree on what to do.
+map9b mode=isthmus || SAIL AWAY? || Many of the commanders wanted to sail away, south, to defend the narrow land bridge into the Peloponnese.
+narrow9 mode=open || OPEN WATER || Themistocles said that would be a disaster. In open water, the Persians could use their numbers to surround the Greek ships.
+narrow9 mode=strait || THE NARROWS || But here, between Salamis and the mainland, the water was narrow. In a narrow strait, it's not about how many ships you have. It's about how many can actually fight at once.
+council9 mode=threat || A NEW CITY? || He argued, he threatened, and he even said the Athenians would sail off and start a new city somewhere else if the others left.
+council9 mode=stay || FOR NOW || The Greeks stayed. For now.
+# --- 6. The trick (step 3)
+trick9 mode=think || STEP 3: THE TRICK || But Themistocles didn't trust them to keep that promise. So he did something risky.
+trick9 mode=boat || SICINNUS || He sent a man named Sicinnus, a servant from his own household, in a small boat across to the Persian fleet, with a secret message.
+trick9 mode=msg || || The message said, more or less: the Greeks are scared, and they are planning to run away tonight. If you move now, you can trap them.
+trick9 mode=believe || THEY BELIEVED IT || The Persians believed it.
+night9 || BLOCK THE EXITS || That night, they sent ships to block the exits around Salamis, and the rest of the fleet waited in position, ready for the Greeks to try to escape.
+night9 mode=row || ALL NIGHT || Their crews rowed and waited all night. Nobody ran.
+aristides9 || ARISTIDES || Meanwhile, back on Salamis, the Greek commanders were still arguing, when a man arrived in the dark. Aristides. A famous Athenian who had once been Themistocles' great rival, and had been sent into exile.
+aristides9 mode=news || SURROUNDED || He had slipped past the Persian ships, and he brought news. You can stop arguing, he said. You're surrounded. There's no way out.
+council9 mode=fight || NO CHOICE || Now the Greeks had no choice. They would have to fight.
+# ================= PART 3 = the battle in the narrows (section 7). Templates: engine/shipguy/templates9c.tsx.
+# No gore: wrecked ships and planks only, no bodies. The wreckage shot is quiet.
+dawn9 || DAWN || As the sun came up, the Persian fleet moved into the strait.
+throne9 || XERXES WATCHES || On the shore, under a hill called Aegaleos, Xerxes himself sat watching on his throne.
+throne9 mode=scribes || THE SCRIBES || Next to him were scribes, ready to write down the names of the captains who fought bravely.
+jam9 || MORE CROWDED || The Persian ships pushed into the narrow channel. And the further they went, the more crowded it got.
+wind9 || THE MORNING WIND || The Greek writer Plutarch, much later, says Themistocles also waited for the right moment. A morning wind that came off the sea and made the water choppy.
+wind9 mode=side || LOW AND STEADY || The Greek ships sat low and steady. The taller Persian ships rocked and turned side-on.
+sortie9 || || Then the Greeks came out to meet them.
+chaos9 || CHAOS || What happened next was chaos. With so many Persian ships packed into such a small space, they couldn't turn. They couldn't spread out.
+chaos9 mode=crash || CRASH || Ships at the front tried to back away and crashed into ships behind them.
+ramming9 || RAM! || And the Greek triremes did exactly what they were built for. They rammed.
+wreck9 || || The ancient writers say the sea was so full of wreckage you could hardly see the water.
+artemisia9 || QUEEN ARTEMISIA || There's one strange story from that day. Queen Artemisia, who commanded ships on the Persian side, was being chased by an Athenian trireme.
+artemisia9 mode=ram || HER OWN SIDE || To escape, she rammed a ship from her own side and sank it.
+throne9 mode=quote || || From the shore, Xerxes thought she had sunk a Greek ship. According to Herodotus, he said: my men have become women, and my women have become men.
+dusk9 || BY EVENING || By the evening, the battle was over.
+losses9 || THE LOSSES || One later Greek historian, Diodorus, wrote that the Greeks lost forty ships, and the Persians more than two hundred, not counting the ones that were captured.
+losses9 mode=est || WHO WON || Like every number from this war, it's an estimate. But everyone agrees on who won.
+# ================= PART 4 = what it changed + back to the silver (sections 8-9). Templates: engine/shipguy/templates9d.tsx.
+# --- 8. What it changed
+retreat9 || THE BRIDGE HOME || Xerxes still had a huge army in Greece. But according to Herodotus, he was now afraid the Greek fleet would sail north and destroy the bridge he needed to get home.
+retreat9 mode=home || BACK TO ASIA || So he went back to Asia, and left a general behind to finish the job.
+plataea9 || [479 BC] || He never did. A year later, the Greeks beat the remaining Persian army on land, at Plataea.
+plataea9 mode=over || THE INVASION WAS OVER || The invasion was over.
+play9 || [472 BC] || Eight years after the battle, an Athenian writer called Aeschylus put on a play about it, called The Persians.
+play9 mode=vet || A VETERAN || Aeschylus had fought against the Persians himself.
+play9 mode=nums || || And in his play, the Persian fleet is a thousand ships. The Greek fleet, about three hundred.
+league9 || THE STRONGEST NAVY || And Athens? Its navy became the most powerful in Greece. Dozens of cities joined an alliance with Athens at its head, and paid money into a shared treasury to keep the fleet at sea.
+parthenon9 || A NEW TEMPLE || And the Acropolis the Persians had burned? A few decades later, the Athenians built a new temple on top of it. The Parthenon.
+parthenon9 mode=paid || GOLDEN AGE || Paid for, in part, with money from that same alliance. The navy built Athens' golden age.
+# --- 9. Back to the silver
+coin9 || BACK TO THE SILVER || So let's go back to that silver.
+coins9 || A BIT OF MONEY || Ten drachmas each. That's what every Athenian could have had. A bit of money in their pocket.
+wall9 || THE WOODEN WALL || Instead, they voted to build ships. And three years later, those ships were the wooden wall that the oracle had talked about.
+end9 || ONE MAN || All because one man convinced a city to spend its lucky break on the future, instead of on itself.
+endcard9 || || And if you want to see what it was actually like to row one of those ships, with a hundred and seventy people pulling in perfect time, that video is right here.

@@ -12,8 +12,8 @@ import { rnd } from "./templates5";
 import { Trireme } from "./templates9";
 import { greekLook, persianLook, Look } from "./looks";
 
-const Blur: React.FC<{ id: string; sd: number }> = ({ id, sd }) => <defs><filter id={id} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={sd} /></filter></defs>;
-const Golden: React.FC<{ hz: number }> = ({ hz }) => (
+export const Blur: React.FC<{ id: string; sd: number }> = ({ id, sd }) => <defs><filter id={id} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={sd} /></filter></defs>;
+export const Golden: React.FC<{ hz: number }> = ({ hz }) => (
   <g>
     <defs>
       <linearGradient id="st-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a9bdd0" /><stop offset="0.6" stopColor="#f0cf9e" /><stop offset="1" stopColor="#f7dcae" /></linearGradient>
@@ -24,20 +24,20 @@ const Golden: React.FC<{ hz: number }> = ({ hz }) => (
     <circle cx={1380} cy={hz - 160} r={70} fill="#fff6dc" opacity={0.9} />
   </g>
 );
-const Haze: React.FC<{ y: number; o?: number }> = ({ y, o = 0.35 }) => (
+export const Haze: React.FC<{ y: number; o?: number }> = ({ y, o = 0.35 }) => (
   <g>
     <defs><linearGradient id={`hz${y}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f7dcae" stopOpacity={0} /><stop offset="0.5" stopColor="#f7dcae" stopOpacity={o} /><stop offset="1" stopColor="#f7dcae" stopOpacity={0} /></linearGradient></defs>
     <rect x={0} y={y - 200} width={W} height={400} fill={`url(#hz${y})`} />
   </g>
 );
-const Dust: React.FC<{ t: number; n?: number }> = ({ t, n = 40 }) => (
+export const Dust: React.FC<{ t: number; n?: number }> = ({ t, n = 40 }) => (
   <g>{Array.from({ length: n }).map((_, i) => <circle key={i} cx={(rnd(i) * W + t * (0.3 + rnd(i + 3))) % W} cy={rnd(i + 40) * H - Math.sin(t * 0.02 + i) * 20} r={1.5 + rnd(i + 7) * 3} fill="#fff6dc" opacity={0.2 + rnd(i + 9) * 0.3} />)}</g>
 );
-const Rays: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+export const Rays: React.FC<{ x: number; y: number }> = ({ x, y }) => (
   <g opacity={0.07}>{Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M${x} ${y} L ${x - 900 + i * 260} 1080 L ${x - 820 + i * 260} 1080 Z`} fill="#fff6dc" />)}</g>
 );
 /** a round shield (hoplon) with a painted emblem */
-const Hoplon: React.FC<{ x: number; y: number; s: number; c: string; emblem: number }> = ({ x, y, s, c, emblem }) => (
+export const Hoplon: React.FC<{ x: number; y: number; s: number; c: string; emblem: number }> = ({ x, y, s, c, emblem }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <circle r={100} fill="#c98a3a" stroke={INK} strokeWidth={8} />
     <circle r={80} fill={c} stroke={INK} strokeWidth={5} />
@@ -95,8 +95,8 @@ const St1: Tpl = ({ t }) => {
 
 // 2. first person at the oar (redrawn 2026-12-03, owner: rowing shot "not convincing"): you sit on a bench below deck,
 // your own hands grip your oar; the line of rowers ahead pulls the same stroke, every oar runs to a bright oar-port in the hull
-const SK = "#fbfaf7";
-const BackOf: React.FC<{ x: number; y: number; s: number; hairC: string; lean: number; bald?: boolean; tunic?: string; sweat?: boolean }> = ({ x, y, s, hairC, lean, bald, tunic = "#d8c29a", sweat }) => (
+export const SK = "#fbfaf7";
+export const BackOf: React.FC<{ x: number; y: number; s: number; hairC: string; lean: number; bald?: boolean; tunic?: string; sweat?: boolean }> = ({ x, y, s, hairC, lean, bald, tunic = "#d8c29a", sweat }) => (
   <g transform={`translate(${x} ${y}) scale(${s}) rotate(${lean})`}>
     {/* elbows out to the sides, hands forward on the oar (hidden by the body) */}
     {[-1, 1].map((sd) => <g key={sd}>
@@ -114,7 +114,7 @@ const BackOf: React.FC<{ x: number; y: number; s: number; hairC: string; lean: n
   </g>
 );
 /** your own fist closed round the oar shaft, seen from behind: back of the hand, knuckles on top, forearm coming up from below */
-const MyFist: React.FC<{ x: number; y: number; side: -1 | 1 }> = ({ x, y, side }) => {
+export const MyFist: React.FC<{ x: number; y: number; side: -1 | 1 }> = ({ x, y, side }) => {
   const arm = `M${x + side * 260} 1160 Q ${x + side * 120} ${y + 120} ${x} ${y + 26}`;
   return (
     <g>
