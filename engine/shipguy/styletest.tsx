@@ -152,26 +152,41 @@ const St2: Tpl = ({ t }) => {
   );
 };
 
-// 3. close two-shot: a young first-timer and an old veteran, the deck and crew out of focus
-const St3: Tpl = ({ t, w }) => (
-  <AbsoluteFill>
-    <Svg>
-      <Blur id="b3" sd={9} />
-      <Golden hz={700} />
-      <g filter="url(#b3)">
-        <rect x={0} y={620} width={W} height={460} fill="#3a83ad" />
-        <g transform="translate(-200 760) scale(1.4)"><Trireme L={1600} t={t} water={false} oars={0} /></g>
-        {Array.from({ length: 7 }).map((_, i) => <Actor key={i} a="talk" t={t + i * 9} x={120 + i * 290} y={780} s={0.42} id={`bg3${i}`} outfit={i % 2 ? "rower" : "greek"} over={{ look: greekLook(300 + i), shadow: false, flip: i % 2 === 0 }} />)}
-      </g>
-      <Haze y={640} o={0.2} />
-      <Actor a="worried" t={t} x={640} y={1380} s={1.7} id="young" outfit="rower"
-        over={{ look: { hair: "bowl", hairC: "#8a5a2a", freckles: true, ears: true, nose: "small", tunicC: "#d8c29a" }, face: { eyes: "wide", brows: "worried", mouth: "wavy", lookX: 0.6 }, pose: { ...IDLE, armL: [10, -30], armR: [10, -30] } }} />
-      <Actor a="talk" t={t} x={1300} y={1360} s={1.8} id="vet" outfit="greek" w={w}
-        over={{ look: { hair: "receding", hairC: "#b8b0a8", beard: "full", beardC: "#b8b0a8", stache: "thick", age: 2, scar: true, brows: "thick", nose: "big", tunicC: "#c9c3b0", cloakC: "#2f5f8a" }, face: { eyes: "half", brows: "one", mouth: "smile", lookX: -0.6 }, flip: true, pose: { ...IDLE, armL: [30, -120], armR: [30, -120] } }} />
-      <Dust t={t} n={25} />
-    </Svg>
-  </AbsoluteFill>
-);
+// 3. close two-shot ON the deck (owner 2026-12-03: "not convincing"): the veteran points out the Persian fleet, the young
+// first-timer grips the rail and stares; both eye-lines go to the same far, soft target, so the shot tells a story
+const St3: Tpl = ({ t }) => {
+  const sway = Math.sin(t * 0.05) * 4;
+  return (
+    <AbsoluteFill>
+      <Svg>
+        <Blur id="b3" sd={7} />
+        <Blur id="b3n" sd={18} />
+        <Golden hz={640} />
+        <g filter="url(#b3)">
+          <rect x={0} y={600} width={W} height={480} fill="#3a83ad" />
+          <rect x={0} y={600} width={W} height={20} fill="#f7dcae" opacity={0.5} />
+          {Array.from({ length: 6 }).map((_, i) => <g key={i} transform={`translate(${-80 + i * 220} ${650 + (i % 2) * 22}) scale(-0.34 0.34)`}><Trireme L={900} t={t} side="pe" tall water={false} oars={0} /></g>)}
+        </g>
+        <Haze y={630} o={0.3} />
+        <g transform={`translate(0 ${sway})`}>
+          {/* inside of the hull: the bulwark (side wall) and the rail on top */}
+          <rect x={-20} y={960} width={W + 40} height={160} fill="#7a5230" />
+          {Array.from({ length: 3 }).map((_, i) => <line key={i} x1={0} y1={1000 + i * 40} x2={W} y2={1000 + i * 40} stroke="#5e3d22" strokeWidth={5} />)}
+          {Array.from({ length: 7 }).map((_, i) => <rect key={i} x={60 + i * 300} y={960} width={26} height={160} fill="#5e3d22" />)}
+          <rect x={-20} y={936} width={W + 40} height={34} rx={10} fill="#9a6a3c" stroke={INK} strokeWidth={8} />
+          <rect x={-20} y={940} width={W + 40} height={8} fill="#c4935a" opacity={0.7} />
+        </g>
+        {/* the young rower: both hands on the rail, staring at the fleet */}
+        <Actor a="watch" t={t} x={680} y={1420} s={1.6} id="young" outfit="rower"
+          over={{ look: { hair: "wavy", hairC: "#4a2e1c", freckles: true, ears: true, nose: "small", tunicC: "#d8c29a" }, face: { eyes: "wide", brows: "worried", mouth: "wavy", lookX: -0.9, lookY: 0 }, pose: { ...IDLE, lean: -4, armL: [22, 34], armR: [22, 34] }, handL: "mitt", handR: "mitt", shadow: false, emote: undefined }} />
+        {/* the veteran: one hand on the boy's shoulder, the other pointing out to sea */}
+        <Actor a="talk" t={t} x={1440} y={1330} s={1.85} id="vet" outfit="greek" flip
+          over={{ look: { hair: "receding", hairC: "#8f8a84", beard: "full", beardC: "#8f8a84", stache: "thick", age: 2, scar: true, brows: "thick", nose: "big", tunicC: "#c9c3b0", cloakC: "#2f5f8a" }, face: { eyes: "half", brows: "one", mouth: "flat", lookX: -0.8, lookY: -0.3 }, pose: { ...IDLE, tilt: -3, armR: [116, 2], armL: [40, -60] }, handR: "point", shadow: false }} />
+        <Dust t={t} n={22} />
+      </Svg>
+    </AbsoluteFill>
+  );
+};
 
 // 4. marines packed at the rail: different helmets, armour, shields; spears at different angles; the tall Persian line soft in the distance
 const St4: Tpl = ({ t }) => {
