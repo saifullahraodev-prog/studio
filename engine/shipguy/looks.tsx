@@ -28,16 +28,27 @@ export const LookBack: React.FC<{ look?: Look; skin: string }> = ({ look, skin }
     <g>
       {look.ears && [-1, 1].map((sd) => <ellipse key={sd} cx={sd * 104} cy={2} rx={20} ry={28} fill={skin} {...S(7)} />)}
       {b === "stubble" && <g opacity={0.55}>{Array.from({ length: 46 }).map((_, i) => { const a = Math.PI * (0.12 + (i / 46) * 0.76); const r = 70 + (i % 3) * 10; return <circle key={i} cx={Math.cos(a) * r} cy={Math.sin(a) * r + 6} r={2.6} fill={c} />; })}</g>}
-      {(b === "short" || b === "full" || b === "long") && (
-        <g>
-          <path d={b === "short"
-            ? "M-64 54 Q -66 92 -34 104 Q 0 114 34 104 Q 66 92 64 54 Q 48 64 30 66 Q 0 72 -30 66 Q -48 64 -64 54 Z"
-            : b === "full"
-              ? "M-70 48 Q -78 108 -34 128 Q 0 140 34 128 Q 78 108 70 48 Q 54 60 34 64 Q 0 72 -34 64 Q -54 60 -70 48 Z"
-              : "M-70 48 Q -78 124 -32 168 Q 0 190 32 168 Q 78 124 70 48 Q 54 60 34 64 Q 0 72 -34 64 Q -54 60 -70 48 Z"} fill={c} {...S(6)} />
-          <ellipse cx={0} cy={46} rx={30} ry={15} fill={skin} />
-        </g>
-      )}
+      {(b === "short" || b === "full" || b === "long") && (() => {
+        // a natural beard: hugs the jaw from just below the ears, a soft wavy lower edge (not a smooth bib), hair strands, a little shading
+        const depth = b === "short" ? 88 : b === "full" ? 112 : 148;
+        // rounded lower edge made of soft scallops (curly ends), following a U-shaped jaw
+        const n = 6, ys = (u: number) => 44 + Math.pow(Math.sin(u * Math.PI), 0.7) * (depth - 44);
+        let edge = `-78 ${ys(0)}`;
+        for (let i = 0; i < n; i++) {
+          const u0 = i / n, u1 = (i + 1) / n, um = (u0 + u1) / 2;
+          const x1 = -78 + u1 * 156, xm = -78 + um * 156;
+          edge += ` Q ${xm} ${ys(um) + 16} ${x1} ${ys(u1)}`;
+        }
+        const d = `M-96 4 Q -102 34 -78 ${ys(0)} ${edge.replace(/^-78 [0-9.]+ /, "")} Q 102 34 96 4 Q 80 40 52 52 Q 26 46 0 52 Q -26 46 -52 52 Q -80 40 -96 4 Z`;
+        return (
+          <g>
+            <path d={d} fill={c} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+            <path d={d} fill="#000" opacity={0.12} transform="translate(0 6) scale(1 0.98)" clipPath="none" />
+            {Array.from({ length: 12 }).map((_, i) => { const x = -60 + i * 11; const y0 = 58 + (i % 3) * 8; return <path key={i} d={`M${x} ${y0} q ${i % 2 ? 4 : -4} ${depth * 0.25} 0 ${depth * 0.45}`} stroke="#000" strokeOpacity={0.22} strokeWidth={4} fill="none" strokeLinecap="round" />; })}
+            <ellipse cx={0} cy={47} rx={26} ry={13} fill={skin} />
+          </g>
+        );
+      })()}
       {b === "goatee" && <g><path d="M-26 64 Q 0 120 26 64 Q 0 76 -26 64 Z" fill={c} {...S(5)} /></g>}
     </g>
   );
@@ -133,9 +144,11 @@ const pick = <T,>(arr: T[], i: number) => arr[Math.floor(r(i) * arr.length) % ar
 export const greekLook = (seed: number, opts: { helmet?: boolean } = {}): Look => {
   const age = Math.floor(r(seed + 1) * 3);
   const hairC = age === 2 ? pick(["#7a7068", "#b8b0a8", "#e8e4dc"], seed + 2) : pick(HAIR_C.slice(0, 5), seed + 2);
+  const hair = pick<Hair>(["short", "curly", "bowl", "wavy", "receding", "spiky", "topknot", "short", "curly"], seed + 3);
+  const hc = hair === "spiky" && hairC === "#c9a23a" ? "#5a3a22" : hairC;
   return {
-    hair: pick<Hair>(["short", "curly", "bowl", "wavy", "receding", "spiky", "topknot", "short", "curly"], seed + 3),
-    hairC, beardC: hairC,
+    hair,
+    hairC: hc, beardC: hc,
     beard: pick<Beard>(["none", "stubble", "short", "full", "none", "full", "long", "goatee"], seed + 4),
     stache: pick<Stache>(["none", "none", "thin", "thick", "droopy", "none"], seed + 5),
     age, ears: r(seed + 6) > 0.6, scar: r(seed + 7) > 0.88, freckles: r(seed + 8) > 0.85, brows: r(seed + 9) > 0.7 ? "thick" : "normal",

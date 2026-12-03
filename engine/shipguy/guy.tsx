@@ -162,6 +162,17 @@ const MittHand: React.FC<{ x: number; y: number; a: number; hand: Hand; side: 1 
   </g>
 );
 
+/** kit-v2 hand: a skin-coloured fist/palm with an outline (open = fingers spread, point = one finger) */
+const FleshHand: React.FC<{ x: number; y: number; a: number; hand: Hand; side: 1 | -1 }> = ({ x, y, a, hand, side }) => (
+  <g transform={`translate(${x} ${y}) rotate(${-a})`}>
+    {hand === "open" && [-26, -9, 9, 26].map((r, i) => <line key={i} x1={0} y1={14} x2={Math.sin(r * D) * 36} y2={14 + Math.cos(r * D) * 36} stroke={INK} strokeWidth={16} strokeLinecap="round" />)}
+    {hand === "open" && [-26, -9, 9, 26].map((r, i) => <line key={`f${i}`} x1={0} y1={14} x2={Math.sin(r * D) * 36} y2={14 + Math.cos(r * D) * 36} stroke={SKIN} strokeWidth={6} strokeLinecap="round" />)}
+    {hand === "point" && <g><line x1={0} y1={14} x2={0} y2={50} stroke={INK} strokeWidth={16} strokeLinecap="round" /><line x1={0} y1={14} x2={0} y2={50} stroke={SKIN} strokeWidth={6} strokeLinecap="round" /></g>}
+    <ellipse cx={0} cy={14} rx={18} ry={19} fill={SKIN} stroke={INK} strokeWidth={6} />
+    <ellipse cx={side * 15} cy={4} rx={6} ry={10} fill={SKIN} stroke={INK} strokeWidth={4} transform={`rotate(${side * -35} ${side * 15} 4)`} />
+  </g>
+);
+
 const Held: React.FC<{ prop: PropName; x: number; y: number }> = ({ prop, x, y }) => {
   if (prop === "clipboard") return (
     <g transform={`translate(${x - 40} ${y - 70}) rotate(-6)`}>
@@ -402,8 +413,19 @@ export const Guy: React.FC<GuyProps> = ({
     const fdir = feet === "fwd" ? 1 : side;
     return (
       <g key={side}>
-        <polyline points={`${hx},${hy} ${kx},${ky} ${fx},${fy}`} fill="none" stroke={INK} strokeWidth={LIMB} strokeLinejoin="round" strokeLinecap="round" />
-        <ellipse cx={fx + fdir * 16} cy={fy - 2} rx={30} ry={14} fill={INK} transform={`rotate(${(h + k) * -0.25} ${fx} ${fy})`} />
+        {look ? (
+          <g>
+            <polyline points={`${hx},${hy} ${kx},${ky} ${fx},${fy}`} fill="none" stroke={INK} strokeWidth={34} strokeLinejoin="round" strokeLinecap="round" />
+            <polyline points={`${hx},${hy} ${kx},${ky} ${fx},${fy}`} fill="none" stroke={SKIN} strokeWidth={22} strokeLinejoin="round" strokeLinecap="round" />
+            <path d={`M${fx - 14} ${fy - 30} L ${fx + 14} ${fy - 30}`} stroke="#8a5a2a" strokeWidth={6} />
+            <ellipse cx={fx + fdir * 14} cy={fy - 4} rx={30} ry={13} fill="#8a5a2a" stroke={INK} strokeWidth={6} transform={`rotate(${(h + k) * -0.25} ${fx} ${fy})`} />
+          </g>
+        ) : (
+          <g>
+            <polyline points={`${hx},${hy} ${kx},${ky} ${fx},${fy}`} fill="none" stroke={INK} strokeWidth={LIMB} strokeLinejoin="round" strokeLinecap="round" />
+            <ellipse cx={fx + fdir * 16} cy={fy - 2} rx={30} ry={14} fill={INK} transform={`rotate(${(h + k) * -0.25} ${fx} ${fy})`} />
+          </g>
+        )}
       </g>
     );
   };
@@ -421,8 +443,10 @@ export const Guy: React.FC<GuyProps> = ({
     const a2 = a1 + side * eA;
     const [wx, wy] = at(ex, ey, a2, LOWER);
     return {
-      line: <polyline key={`a${side}`} points={`${sx},${sy} ${ex},${ey} ${wx},${wy}`} fill="none" stroke={INK} strokeWidth={LIMB} strokeLinejoin="round" strokeLinecap="round" />,
-      hand: <MittHand key={`h${side}`} x={wx} y={wy} a={a2} hand={hand} side={side} />,
+      line: look
+        ? <g key={`a${side}`}><polyline points={`${sx},${sy} ${ex},${ey} ${wx},${wy}`} fill="none" stroke={INK} strokeWidth={30} strokeLinejoin="round" strokeLinecap="round" /><polyline points={`${sx},${sy} ${ex},${ey} ${wx},${wy}`} fill="none" stroke={SKIN} strokeWidth={18} strokeLinejoin="round" strokeLinecap="round" /></g>
+        : <polyline key={`a${side}`} points={`${sx},${sy} ${ex},${ey} ${wx},${wy}`} fill="none" stroke={INK} strokeWidth={LIMB} strokeLinejoin="round" strokeLinecap="round" />,
+      hand: look ? <FleshHand key={`h${side}`} x={wx} y={wy} a={a2} hand={hand} side={side} /> : <MittHand key={`h${side}`} x={wx} y={wy} a={a2} hand={hand} side={side} />,
       wx, wy,
     };
   };
