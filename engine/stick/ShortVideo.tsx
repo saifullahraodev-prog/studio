@@ -9,8 +9,9 @@ import { cl, ez, MORGAN_SHOTS, SW, SH } from "./morgan";
 import { COOVER_SHOTS } from "./coover";
 import { ANDERSON_SHOTS } from "./anderson";
 import { GRAHAM_SHOTS } from "./graham";
-import { Grade, Light } from "./cine";
-const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS };
+import { SPENCER_SHOTS, SPENCER_CAMS, SPENCER_KEYS } from "./spencer";
+import { CamCtx, Grade, Light } from "./cine";
+const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS };
 import { PaperBg } from "./Sheet";
 
 type Word = { w: string; s: number; e: number };
@@ -24,8 +25,17 @@ export const calcStickShort: CalculateMetadataFunction<StickShortProps> = async 
 
 // camera per beat: focus at start -> end, zoom start -> end, whip-pan in, shake window [from, to] in frames
 // shakeU / punch are fractions of the beat (independent of the voice timing); punch = quick zoom kick on an emphasised word
-type Cam = { f0: [number, number]; f1?: [number, number]; z0: number; z1: number; whip?: boolean; shake?: [number, number]; shakeU?: [number, number]; punch?: number[] };
+// v5: kf = camera keyframes [u, x, y, zoom] (eased between keys: push to a face on the word, pull back, ...);
+//     foc = focus keyframes [u, focusDistance] (rack focus; Lyr layers in the shot blur by distance from it, more when zoomed)
+export type Cam = { f0: [number, number]; f1?: [number, number]; z0: number; z1: number; whip?: boolean; shake?: [number, number]; shakeU?: [number, number]; punch?: number[];
+  kf?: [number, number, number, number][]; foc?: [number, number][] };
+const keyAt = <T extends number[]>(ks: T[], u: number): number[] => {
+  if (u <= ks[0][0]) return ks[0].slice(1);
+  for (let i = 1; i < ks.length; i++) if (u <= ks[i][0]) { const a = ks[i - 1], b = ks[i], k = ez((u - a[0]) / Math.max(1e-6, b[0] - a[0])); return a.slice(1).map((v, j) => v + (b[j + 1] - v) * k); }
+  return ks[ks.length - 1].slice(1);
+};
 const CAMS: Record<string, Cam[]> = {
+  "percy-spencer": SPENCER_CAMS,
   "garrett-morgan": [
     { f0: [540, 1350], z0: 1.0, z1: 1.14, shake: [13, 40] },
     { f0: [420, 1150], z0: 1.12, z1: 1.0 },
@@ -92,6 +102,7 @@ const CAMS: Record<string, Cam[]> = {
 };
 // words to light up in the accent colour, per beat
 const KEYS: Record<string, string[][]> = {
+  "percy-spencer": SPENCER_KEYS,
   "garrett-morgan": [["exploded", "1916"], ["two", "rescue"], ["never"], ["gas", "head", "height"], ["nobody"], ["garrett", "morgan", "sixth"],
     ["elephants", "trunks"], ["hood", "tube", "floor"], ["pajamas", "police"], ["smoke", "alive"], ["not", "him"], ["black", "white", "actor", "assistant"],
     ["traffic", "signal", "stopped", "everyone"], ["yellow", "stop", "go"]],
@@ -139,14 +150,35 @@ const Caption: React.FC<{ ch: Chunk; t: number; keys: string[]; dark?: boolean }
   );
 };
 
-// storyboard still: one beat of a story at time t of an assumed beat length d (no timeline needed)
+// the camera for beat bi at local time t (frame f of the whole video, N = total frames for the periodic drift; N = 0: no drift)
+const camAt = (slug: string, bi: number, t: number, d: number, f: number, N: number) => {
+  const cam = (CAMS[slug] ?? [])[bi] ?? { f0: [540, 1000], z0: 1, z1: 1.08 } as Cam;
+  const u = t / d, k = ez(u), f1 = cam.f1 ?? cam.f0;
+  let fx = cam.f0[0] + (f1[0] - cam.f0[0]) * k, fy = cam.f0[1] + (f1[1] - cam.f0[1]) * k, z = cam.z0 + (cam.z1 - cam.z0) * k;
+  if (cam.kf) [fx, fy, z] = keyAt(cam.kf, u);
+  const focus = cam.foc ? keyAt(cam.foc, u)[0] : 0;
+  (cam.punch ?? []).forEach((p) => { const q = (t - p * d) / 8; if (q >= 0 && q < 1) z += 0.07 * Math.sin(q * Math.PI) * (1 - q * 0.5); });
+  let dx = 0, dy = 0;
+  if (N > 0) { const per = (w: number) => (2 * Math.PI * Math.max(1, Math.round((N * w) / (2 * Math.PI)))) / N;
+    dx = Math.sin(f * per(0.05)) * 7 + Math.sin(f * per(0.13)) * 3; dy = Math.cos(f * per(0.043)) * 6 - 6; }
+  const shk = cam.shake ?? (cam.shakeU ? [cam.shakeU[0] * d, cam.shakeU[1] * d] : undefined);
+  if (shk && t >= shk[0] && t <= shk[1]) { const a = 1 - (t - shk[0]) / (shk[1] - shk[0]); dx += Math.sin(t * 2.7) * 22 * a; dy += Math.cos(t * 3.1) * 16 * a; }
+  const wk = cam.whip && t < 7 ? 1 - ez(t / 7) : 0;
+  dx += wk * 320;
+  return { fx, fy, z, dx, dy, wk, focus };
+};
+
+// storyboard still: one beat of a story at time t of an assumed beat length d (no timeline needed), through the camera
 export const StickBeat: React.FC<{ slug: string; i: number; t: number; d?: number }> = ({ slug, i, t, d = 150 }) => {
   const sh = (SHOTS[slug] ?? MORGAN_SHOTS)[i], Shot = sh.fn;
+  const c = CAMS[slug]?.[i]?.kf ? camAt(slug, i, t, d, t, 0) : { fx: 540, fy: 960, z: 1, dx: 0, dy: 0, wk: 0, focus: 0 };
   return (
     <AbsoluteFill style={{ background: PAPER }}>
       <svg width={SW} height={SH} viewBox={`0 0 ${SW} ${SH}`}>
         <PaperBg w={SW} h={SH} />
-        <Shot t={t} d={d} />
+        <g transform={`translate(${c.dx} ${c.dy}) translate(${c.fx} ${c.fy}) scale(${c.z}) translate(${-c.fx} ${-c.fy})`}>
+          <CamCtx.Provider value={{ focus: c.focus, zoom: c.z }}><Shot t={t} d={d} /></CamCtx.Provider>
+        </g>
         {sh.light ? <Grade l={sh.light} t={t} /> : <rect width={SW} height={SH} fill="url(#vign)" />}
       </svg>
     </AbsoluteFill>
@@ -161,20 +193,9 @@ export const StickShort: React.FC<StickShortProps> = ({ slug, beats = [], fps = 
   const b = beats[bi], t = f - b.from, d = b.dur;
   const shots = SHOTS[slug] ?? MORGAN_SHOTS;
   const cur = shots[Math.min(bi, shots.length - 1)], Shot = cur.fn;
-  const cam = (CAMS[slug] ?? [])[bi] ?? { f0: [540, 1000], z0: 1, z1: 1.08 };
-  const k = ez(t / d);
-  const f1 = cam.f1 ?? cam.f0;
-  const fx = cam.f0[0] + (f1[0] - cam.f0[0]) * k, fy = cam.f0[1] + (f1[1] - cam.f0[1]) * k;
-  let z = cam.z0 + (cam.z1 - cam.z0) * k;
-  (cam.punch ?? []).forEach((p) => { const q = (t - p * d) / 8; if (q >= 0 && q < 1) z += 0.07 * Math.sin(q * Math.PI) * (1 - q * 0.5); });
-  // handheld drift (periodic over the whole video so the last frame matches the first: loops stay seamless) + impact shake
-  const N = beats[beats.length - 1].from + beats[beats.length - 1].dur, per = (w: number) => (2 * Math.PI * Math.max(1, Math.round((N * w) / (2 * Math.PI)))) / N;
-  let dx = Math.sin(f * per(0.05)) * 7 + Math.sin(f * per(0.13)) * 3, dy = Math.cos(f * per(0.043)) * 6 - 6;
-  const shk = cam.shake ?? (cam.shakeU ? [cam.shakeU[0] * d, cam.shakeU[1] * d] : undefined);
-  if (shk && t >= shk[0] && t <= shk[1]) { const a = 1 - (t - shk[0]) / (shk[1] - shk[0]); dx += Math.sin(t * 2.7) * 22 * a; dy += Math.cos(t * 3.1) * 16 * a; }
-  // whip-pan in: slide from the right with horizontal blur for 7 frames
-  const wk = cam.whip && t < 7 ? 1 - ez(t / 7) : 0;
-  dx += wk * 320;
+  // handheld drift is periodic over the whole video so the last frame matches the first (seamless loop)
+  const N = beats[beats.length - 1].from + beats[beats.length - 1].dur;
+  const { fx, fy, z, dx, dy, wk, focus } = camAt(slug, bi, t, d, f, N);
   // keep the zoomed frame covering the screen: pull the focus so edges never show
   const cx = fx, cy = fy; // zoom >= 1 about a point inside the frame always covers it
   const cap = chunks(beats).filter((c) => c.s <= f / fps + 0.02).pop();
@@ -190,7 +211,7 @@ export const StickShort: React.FC<StickShortProps> = ({ slug, beats = [], fps = 
           <g transform={`translate(${dx} ${dy}) translate(${cx} ${cy}) scale(${z}) translate(${-cx} ${-cy})`}>
             <rect x={-200} y={-200} width={SW + 400} height={SH + 400} fill={PAPER} />
             <PaperBg w={SW} h={SH} />
-            <Shot t={t} d={d} />
+            <CamCtx.Provider value={{ focus, zoom: z }}><Shot t={t} d={d} /></CamCtx.Provider>
           </g>
         </g>
         {cur.light ? <Grade l={cur.light} t={f} /> : <rect width={SW} height={SH} fill="url(#vign)" />}

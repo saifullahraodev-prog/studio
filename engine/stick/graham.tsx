@@ -715,4 +715,4 @@ export const GRAHAM_SHOTS: { fn: ShotFn; light: Light }[] = [
   { fn: G9, light: "interior" }, { fn: G10, light: "interior" }, { fn: G11, light: "day" }, { fn: G12, light: "interior" },
   { fn: G13, light: "day" }, { fn: G14, light: "day" }, { fn: G15, light: "interior" },
 ];
-export { SH, shadeOf };
+export { SH, shadeOf, Burst, Stamp, Bubble, Tag };

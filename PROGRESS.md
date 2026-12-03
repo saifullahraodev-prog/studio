@@ -710,3 +710,12 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   makes stick_build end on the music beat grid with no silent tail. New sounds: typing, typebell, blender, crumple,
   phonering, chaching. Script + 35-frame storyboard + upload sheet done. Owner voice 2026-12-03 (64.5 s): rendered `out/bette-graham-short.mp4`
   (64.6 s, no black/frozen frames, -15.7 LUFS, last frame = first frame), cover 0:03 (FIRED!). Waiting for owner review.
+- Short #5 Percy Spencer / the microwave (`videos/2026-12-03-sb-percy-spencer/`, 2026-12-03): owner asked for better-looking
+  characters and objects, a camera that zooms and focuses on the character with the background blurred, a more gripping
+  story, a stronger hook and a smoother loop. Added char.tsx v5 (opt-in kit fields: cloth sleeves/trousers, shoes, skin
+  hands, soft-shaded heads with rim light + blush, soft shadows, navy/newsboy hats, shirt pocket), cine.tsx lens
+  (`CamCtx` + `<Lyr z>`: blur grows with distance from the focus plane AND with zoom; `Waves`; `lab` + `sepia` lights),
+  camera v2 in ShortVideo (`kf` keyframes [u,x,y,zoom] with hard cuts, `foc` rack-focus keys; storyboard stills now go
+  through the camera). `engine/stick/spencer.tsx`: magnetron, melting candy bar, popcorn, kettle + egg splat, Radarange,
+  microwave, dollar bills, 1912 newspaper, spool mill, navy ship; 15 shots. Loop: blurred zoom into his pocket hands over
+  to shot 1 frame 0. Script + fact check + 35-frame storyboard + upload sheet done. GATE: waiting for the owner's voice.

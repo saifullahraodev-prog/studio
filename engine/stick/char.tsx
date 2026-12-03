@@ -9,10 +9,12 @@ export type Trait = "scarf" | "aviator" | "professor" | "none";
 export const ACCENT: Record<Trait, string> = { scarf: "#D7263D", aviator: "#F2A007", professor: "#1F8A8A", none: "#D7263D" };
 export const TRAIT_NAME: Record<Trait, string> = { scarf: "THE SCARF", aviator: "THE AVIATOR", professor: "THE PROFESSOR", none: "" };
 // costume kit for the story cast (the star keeps his scarf; everyone else is told apart by hat + shirt)
-export type Hat = "none" | "bowler" | "top" | "miner" | "cap" | "hood" | "army" | "medic" | "lady" | "driver";
+export type Hat = "none" | "bowler" | "top" | "miner" | "cap" | "hood" | "army" | "medic" | "lady" | "driver" | "navy" | "newsboy";
 export type Kit = { hat?: Hat; stache?: boolean; shirt?: string; stripes?: boolean; bow?: boolean; lamp?: number; medal?: boolean; skin?: string;
   coat?: "lab" | "suit"; tie?: string; glasses?: boolean; hair?: "side" | "crew" | "bald" | "bun" | "curls"; dress?: string;
-  hairC?: string; lips?: boolean; lashes?: boolean; pearls?: boolean; apron?: string };
+  hairC?: string; lips?: boolean; lashes?: boolean; pearls?: boolean; apron?: string;
+  // v5 (Short #5): cloth limbs, shoes, soft-shaded head, skin hands, soft ground shadow
+  sleeve?: string; pants?: string; shoe?: string; soft?: boolean; pocket?: string };
 // face extras drawn on top of the head
 export type FaceFx = "sweat" | "blush" | "vein" | "tears" | "steam" | "sparkle" | "dizzy";
 // darken a #rrggbb colour (shadow side of cloth, skin)
@@ -196,6 +198,11 @@ const HatArt: React.FC<{ hat: Hat; lamp: number; id: string }> = ({ hat, lamp, i
     case "medic": return <g><path d="M-80 -20 Q -80 -112 2 -114 Q 84 -112 84 -20 Z" fill="#6B7050" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
       <path d="M-96 -18 H 100" stroke={INK} strokeWidth={9} strokeLinecap="round" />
       <circle cx={10} cy={-66} r={28} fill="#ffffff" stroke={INK} strokeWidth={4} /><path d="M10 -84 V -48 M-8 -66 H 28" stroke={ACCENT.none} strokeWidth={11} /></g>;
+    case "navy": return <g><path d="M-74 -40 Q -70 -92 0 -94 Q 70 -92 74 -40 Z" fill="#F7F5EE" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M-84 -40 Q 0 -26 84 -40 L 80 -26 Q 0 -12 -80 -26 Z" fill="#E4E0D4" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M-50 -80 Q -10 -90 30 -86" fill="none" stroke="#ffffff" strokeWidth={5} strokeLinecap="round" /></g>;
+    case "newsboy": return <g><path d="M-74 -26 Q -84 -104 0 -108 Q 84 -106 80 -40 Q 60 -30 -74 -26 Z" fill="#6E6152" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M20 -38 Q 80 -46 116 -30 Q 100 -18 30 -24 Z" fill="#5A4F43" stroke={INK} strokeWidth={5} strokeLinejoin="round" /><circle cx={2} cy={-106} r={9} fill="#5A4F43" stroke={INK} strokeWidth={4} /></g>;
     default: return null;
   }
 };
@@ -213,10 +220,14 @@ export const Head: React.FC<{ trait: Trait; expr: Expr; id: string; look?: numbe
       {kit.hair === "curls" && <g>{CURL.map((c, i) => <circle key={i} cx={c.p[0]} cy={c.p[1]} r={c.r} fill={HC} stroke={INK} strokeWidth={10} />)}{CURL.map((c, i) => <circle key={`f${i}`} cx={c.p[0]} cy={c.p[1]} r={c.r} fill={HC} />)}
         {CURL.slice(1, 7).map((c, i) => <path key={`h${i}`} d={`M${c.p[0] - 8} ${c.p[1] - 6} q 8 -8 14 0`} fill="none" stroke="#ffffff" strokeWidth={3} opacity={0.3} strokeLinecap="round" />)}</g>}
       {trait === "professor" && <g fill={INK}>{[150, 175, 200, 225, 250, 275].map((a, i) => { const p = dv(a, R - 2); return <circle key={i} cx={p[0]} cy={p[1]} r={20 + (i % 2) * 6} />; })}</g>}
+      {kit.soft && <defs><radialGradient id={`${hid}-g`} cx="0.6" cy="0.32" r="0.78"><stop offset="0" stopColor="#FFFFFF" stopOpacity={0.55} /><stop offset="0.45" stopColor="#FFFFFF" stopOpacity={0} /></radialGradient></defs>}
       <circle r={R} fill={SK} />
       <g clipPath={`url(#${hid})`}>
         <rect x={-R} y={-R} width={2 * R} height={2 * R} fill={SKD} />
         <circle cx={10} cy={-10} r={R} fill={SK} />
+        {kit.soft && <circle r={R} fill={`url(#${hid}-g)`} />}
+        {kit.soft && <path d={`M${-R + 8} 20 A ${R - 8} ${R - 8} 0 0 0 10 ${R - 8}`} fill="none" stroke="#FFE9C8" strokeWidth={5} opacity={0.75} strokeLinecap="round" />}
+        {kit.soft && EYES.map(([x, y], i) => <ellipse key={`bl${i}`} cx={x + (i ? 10 : -10)} cy={y + 30} rx={13} ry={6.5} fill="#E8798A" opacity={0.28} />)}
         {trait === "aviator" && <g>
           <path d={`M${-R} ${-R} H${R} V-38 Q 10 -30 ${-R} -24 Z`} fill={INK} />
           <path d="M-72 -30 Q -52 -36 -44 -30 Q -42 0 -50 18 Q -62 22 -74 14 Z" fill={INK} />
@@ -278,8 +289,22 @@ export const Stick: React.FC<StickProps> = ({ trait, pose: p, expr, id, x, y, s,
   const lL = leg(-1, p.legL), lR = leg(1, p.legR), aL = arm(p.armL), aR = arm(p.armR);
   const Boot = ({ f, sa, c }: { f: P; sa: number; c: string }) => <g transform={`translate(${f[0]} ${f[1]}) rotate(${-sa})`}>
     <path d="M-8 -9 Q 4 -12 14 -6 Q 26 -2 26 6 L -10 6 Q -14 0 -8 -9 Z" fill={c} /></g>;
-  const Limb = ({ a, b, c, w0, w1, wm, col }: { a: P; b: P; c: P; w0: number; wm: number; w1: number; col: string }) =>
-    <g><Seg a={a} b={b} w0={w0} w1={wm} fill={col} /><Seg a={b} b={c} w0={wm} w1={w1} fill={col} /></g>;
+  const Limb = ({ a, b, c, w0, w1, wm, col, cloth, cuff = 1 }: { a: P; b: P; c: P; w0: number; wm: number; w1: number; col: string; cloth?: string; cuff?: number }) => {
+    if (!cloth) return <g><Seg a={a} b={b} w0={w0} w1={wm} fill={col} /><Seg a={b} b={c} w0={wm} w1={w1} fill={col} /></g>;
+    // cloth limb: ink outline, cloth fill, then a bare ink wrist/ankle past the cuff
+    const e = add(b, mul(sub(c, b), cuff)), W = 1.75;
+    return <g><Seg a={b} b={c} w0={wm * 0.9} w1={w1} fill={INK} />
+      <Seg a={a} b={b} w0={w0 * W + 9} w1={wm * W + 9} fill={INK} /><Seg a={b} b={e} w0={wm * W + 9} w1={w1 * W + 9} fill={INK} />
+      <Seg a={a} b={b} w0={w0 * W} w1={wm * W} fill={cloth} /><Seg a={b} b={e} w0={wm * W} w1={w1 * W} fill={cloth} />
+      <path d={`M${a[0] + 4} ${a[1] + 2} L ${b[0] + 4} ${b[1]}`} stroke="#ffffff" strokeWidth={4} opacity={0.18} strokeLinecap="round" /></g>;
+  };
+  const backC = (c?: string) => (c ? shadeOf(c, 0.74) : undefined);
+  const HandBall = ({ h, back }: { h: P; back?: boolean }) => kit.soft
+    ? <g><circle cx={h[0]} cy={h[1]} r={15} fill={back ? shadeOf(kit.skin ?? HEAD, 0.85) : kit.skin ?? HEAD} stroke={INK} strokeWidth={5} /><circle cx={h[0] - 4} cy={h[1] - 5} r={4} fill="#fff" opacity={0.5} /></g>
+    : <circle cx={h[0]} cy={h[1]} r={back ? 11 : 12} fill={back ? INK_BACK : INK} />;
+  const Shoe = ({ f, sa, c }: { f: P; sa: number; c: string }) => <g transform={`translate(${f[0]} ${f[1]}) rotate(${-sa})`}>
+    <path d="M-14 -14 Q 6 -20 22 -10 Q 40 -4 38 8 L -16 8 Q -22 -2 -14 -14 Z" fill={c} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    <path d="M-4 -12 Q 10 -16 20 -10" fill="none" stroke="#fff" strokeWidth={3.5} opacity={0.35} strokeLinecap="round" /></g>;
   // scarf tails flutter behind the neck
   const tail = (k: number, amp: number) => Array.from({ length: 14 }).map((_, i): P => {
     const q = i / 13; return [neck[0] - 12 - q * (150 + k * 20), neck[1] + 8 + q * (26 + k * 30) + Math.sin(t * 0.22 + q * 5 + k) * amp * q];
@@ -288,18 +313,20 @@ export const Stick: React.FC<StickProps> = ({ trait, pose: p, expr, id, x, y, s,
   const sq = `scale(${p.sx ?? 1} ${p.sy ?? 1})`;
   return (
     <g transform={sc}>
-      {shadow && <ellipse cx={0} cy={4} rx={78 * (1 - Math.min(0.5, p.hipY / 200))} ry={13} fill={INK} opacity={0.13} />}
+      {shadow && !kit.soft && <ellipse cx={0} cy={4} rx={78 * (1 - Math.min(0.5, p.hipY / 200))} ry={13} fill={INK} opacity={0.13} />}
+      {shadow && kit.soft && <g><defs><radialGradient id={`${id}-sh`}><stop offset="0" stopColor="#000" stopOpacity={0.32} /><stop offset="0.6" stopColor="#000" stopOpacity={0.12} /><stop offset="1" stopColor="#000" stopOpacity={0} /></radialGradient></defs>
+        <ellipse cx={6} cy={6} rx={120 * (1 - Math.min(0.5, p.hipY / 200))} ry={22} fill={`url(#${id}-sh)`} /></g>}
       <g transform={sq}>
         {trait === "scarf" && <g>
           <Ribbon pts={tail(1, 16)} w={(q) => 24 - q * 8} fill={acc} />
           <Ribbon pts={tail(0, 12)} w={(q) => 26 - q * 8} fill={acc} />
           {[0, 1].map((k) => { const e = tail(k, k ? 16 : 12)[13]; return <g key={k} stroke={INK} strokeWidth={4} strokeLinecap="round">{[-7, 0, 7].map((o) => <line key={o} x1={e[0]} y1={e[1] + o} x2={e[0] - 14} y2={e[1] + o + 2} />)}</g>; })}
         </g>}
-        <Limb a={lL.h} b={lL.k} c={lL.f} w0={19} wm={15} w1={12} col={INK_BACK} />
-        <Boot f={lL.f} sa={lL.sa} c={INK_BACK} />
-        <Limb a={shoulder} b={aL.e} c={aL.h} w0={15} wm={12} w1={10} col={INK_BACK} />
+        <Limb a={lL.h} b={lL.k} c={lL.f} w0={19} wm={15} w1={12} col={INK_BACK} cloth={backC(kit.pants)} cuff={0.92} />
+        {kit.shoe ? <Shoe f={lL.f} sa={lL.sa} c={shadeOf(kit.shoe, 0.75)} /> : <Boot f={lL.f} sa={lL.sa} c={INK_BACK} />}
+        <Limb a={shoulder} b={aL.e} c={aL.h} w0={15} wm={12} w1={10} col={INK_BACK} cloth={backC(kit.sleeve)} cuff={0.8} />
         {holdL && <g transform={`translate(${aL.h[0]} ${aL.h[1]})`}>{holdL}</g>}
-        <circle cx={aL.h[0]} cy={aL.h[1]} r={11} fill={INK_BACK} />
+        <HandBall h={aL.h} back />
         <Seg a={hip} b={neck} w0={18} w1={24} />
         {kit.shirt && (() => { const pr: P = [-u[1], u[0]], a1 = add(neck, mul(pr, 30)), a2 = add(neck, mul(pr, -30)), b1 = add(add(hip, mul(pr, 25)), mul(u, -16)), b2 = add(add(hip, mul(pr, -25)), mul(u, -16));
           const long = kit.coat === "lab" ? 70 : 0, c1 = add(b1, add(mul(u, -long), mul(pr, long * 0.18))), c2 = add(b2, add(mul(u, -long), mul(pr, -long * 0.18)));
@@ -313,6 +340,9 @@ export const Stick: React.FC<StickProps> = ({ trait, pose: p, expr, id, x, y, s,
                 {[0.55, 0.75].map((k) => { const b = mid(k); return <circle key={k} cx={b[0]} cy={b[1]} r={4} fill={INK} />; })}
                 {kit.coat === "lab" && (() => { const k0 = add(mid(0.62), mul(pr, 12)); return <g><rect x={k0[0] - 2} y={k0[1] - 6} width={24} height={22} fill="none" stroke={INK} strokeWidth={3} opacity={0.6} /><path d={`M${k0[0] + 6} ${k0[1] - 14} V ${k0[1] + 2}`} stroke={ACCENT.none} strokeWidth={4} /></g>; })()}
               </g>; })()}
+            {kit.pocket && (() => { const m = add(add(neck, mul(u, -44)), mul(pr, 14)); return <g transform={`translate(${m[0]} ${m[1]}) rotate(${p.lean})`}>
+              <rect x={-8} y={-22} width={22} height={18} rx={2} fill={kit.pocket} stroke={INK} strokeWidth={3} transform="rotate(-8)" />
+              <path d="M-14 -6 H 20 V 14 Q 3 20 -14 14 Z" fill={shadeOf(kit.shirt!, 0.9)} stroke={INK} strokeWidth={3.5} strokeLinejoin="round" /></g>; })()}
             {kit.stripes && [-14, 0, 14].map((o) => { const c1 = add(neck, mul(pr, o)), c2 = add(add(hip, mul(pr, o * 0.85)), mul(u, -14)); return <line key={o} x1={c1[0]} y1={c1[1]} x2={c2[0]} y2={c2[1]} stroke={INK} strokeWidth={4} opacity={0.4} />; })}
             {kit.medal && (() => { const m = add(add(neck, mul(u, -42)), mul(pr, 12)); return <g><path d={`M${m[0] - 6} ${m[1] - 16} L ${m[0]} ${m[1]} L ${m[0] + 6} ${m[1] - 16}`} fill="none" stroke={ACCENT.none} strokeWidth={5} /><circle cx={m[0]} cy={m[1] + 6} r={9} fill="#E9C46A" stroke={INK} strokeWidth={4} /></g>; })()}
           </g>; })()}
@@ -320,8 +350,8 @@ export const Stick: React.FC<StickProps> = ({ trait, pose: p, expr, id, x, y, s,
           const dd = `M${b[0]} ${b[1]} C ${b[0] - 50} ${b[1] + 60} ${g[0] + 10} ${g[1] - 160} ${g[0]} ${g[1]}`;
           return <g><path d={dd} fill="none" stroke={INK} strokeWidth={24} strokeLinecap="round" /><path d={dd} fill="none" stroke={ACCENT.none} strokeWidth={13} strokeLinecap="round" />
             <path d={dd} fill="none" stroke={INK} strokeWidth={2.5} strokeDasharray="3 13" opacity={0.6} /><circle cx={g[0]} cy={g[1]} r={12} fill={INK} /></g>; })()}
-        <Limb a={lR.h} b={lR.k} c={lR.f} w0={20} wm={16} w1={12} col={INK} />
-        <Boot f={lR.f} sa={lR.sa} c={INK} />
+        <Limb a={lR.h} b={lR.k} c={lR.f} w0={20} wm={16} w1={12} col={INK} cloth={kit.pants} cuff={0.92} />
+        {kit.shoe ? <Shoe f={lR.f} sa={lR.sa} c={kit.shoe} /> : <Boot f={lR.f} sa={lR.sa} c={INK} />}
         {kit.dress && (() => { const pr: P = [-u[1], u[0]], top1 = add(add(hip, mul(pr, 26)), mul(u, 30)), top2 = add(add(hip, mul(pr, -26)), mul(u, 30));
           const f = (lL.f[1] + lR.f[1]) / 2 - 22, b1: P = [hip[0] + 70, f], b2: P = [hip[0] - 66, f], m: P = [hip[0], f + 10];
           return <g><path d={`M${top1} Q ${b1[0] - 4} ${(top1[1] + f) / 2} ${b1} Q ${m[0]} ${m[1]} ${b2} Q ${b2[0] + 4} ${(top2[1] + f) / 2} ${top2} Z`} fill={kit.dress} />
@@ -345,9 +375,9 @@ export const Stick: React.FC<StickProps> = ({ trait, pose: p, expr, id, x, y, s,
           <path d="M-26 -8 Q 0 8 26 -8 L 20 10 Q 0 22 -20 10 Z" fill={acc} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
         </g>}
         {kit.bow && <g transform={`translate(${neck[0]} ${neck[1] + 6}) rotate(${p.lean})`}><path d="M0 0 L -18 -10 L -18 10 Z M0 0 L 18 -10 L 18 10 Z" fill={INK} /></g>}
-        <Limb a={shoulder} b={aR.e} c={aR.h} w0={16} wm={13} w1={10} col={INK} />
+        <Limb a={shoulder} b={aR.e} c={aR.h} w0={16} wm={13} w1={10} col={INK} cloth={kit.sleeve} cuff={0.8} />
         {hold && <g transform={`translate(${aR.h[0]} ${aR.h[1]})`}>{hold}</g>}
-        <circle cx={aR.h[0]} cy={aR.h[1]} r={12} fill={INK} />
+        <HandBall h={aR.h} />
         {prop === "bulb" && <Bulb x={aR.h[0]} y={aR.h[1] - 70} acc={acc} />}
         {prop === "roll" && <g transform={`translate(${aR.h[0]} ${aR.h[1]}) rotate(-28)`}>
           <rect x={-70} y={-16} width={140} height={32} rx={6} fill={PAPER_D} stroke={INK} strokeWidth={5} />

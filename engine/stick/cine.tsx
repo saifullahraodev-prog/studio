@@ -8,7 +8,7 @@
 import React from "react";
 import { SH, SW } from "./morgan";
 
-export type Light = "day" | "snow" | "sunset" | "night" | "dawn" | "interior" | "lamp";
+export type Light = "day" | "snow" | "sunset" | "night" | "dawn" | "interior" | "lamp" | "lab" | "sepia";
 export const LIGHT: Record<Light, { sky: [string, string, string]; haze: string; tint: string; tintOp: number; vign: number }> = {
   day: { sky: ["#9EC3DD", "#CFE1EA", "#F1EEE4"], haze: "#DCE6EA", tint: "#FFE7B8", tintOp: 0.18, vign: 0.32 },
   snow: { sky: ["#8FA3B5", "#B9C7D3", "#E3E8EC"], haze: "#D5DDE4", tint: "#BFD4EA", tintOp: 0.28, vign: 0.38 },
@@ -17,6 +17,8 @@ export const LIGHT: Record<Light, { sky: [string, string, string]; haze: string;
   dawn: { sky: ["#7D8FB3", "#E8B9A0", "#F6DEC2"], haze: "#EBCFBE", tint: "#FFC9A0", tintOp: 0.22, vign: 0.4 },
   interior: { sky: ["#4A3A2E", "#7A5E44", "#A88763"], haze: "#8A6D50", tint: "#FFB867", tintOp: 0.3, vign: 0.55 },
   lamp: { sky: ["#141A2A", "#2A2C3A", "#3E3A40"], haze: "#3A3540", tint: "#FF9F4A", tintOp: 0.32, vign: 0.62 },
+  lab: { sky: ["#22302F", "#3E5350", "#6C807A"], haze: "#5E716C", tint: "#FFB070", tintOp: 0.24, vign: 0.5 },
+  sepia: { sky: ["#5A4632", "#9A7A56", "#D9BE92"], haze: "#C9A97C", tint: "#E0A860", tintOp: 0.36, vign: 0.6 },
 };
 
 export const Sky: React.FC<{ l: Light; id?: string }> = ({ l, id = "sky" }) => {
@@ -114,5 +116,41 @@ export const Bokeh: React.FC<{ t: number; n?: number; colors?: string[]; y0?: nu
     <defs><filter id="bkb" filterUnits="userSpaceOnUse" x={-200} y={-200} width={SW + 400} height={SH + 400}><feGaussianBlur stdDeviation={6} /></filter></defs>
     <g filter="url(#bkb)">{Array.from({ length: n }).map((_, i) => { const k = i + seed * 30, r = 20 + rn(k) * 46;
       return <circle key={i} cx={rn(k + 1) * SW + Math.sin(t * 0.02 + k) * 10} cy={y0 + rn(k + 2) * (y1 - y0)} r={r} fill={colors[i % colors.length]} opacity={0.25 + rn(k + 4) * 0.35} />; })}</g>
+  </g>
+);
+
+// ---------- v5 lens (Short #5) ----------
+// The camera publishes its focus distance and zoom; <Lyr z> layers read them. Blur grows with |z - focus| AND with zoom,
+// so a push-in on a face melts the background (shallow depth of field), and a rack focus is just a focus keyframe.
+export const CamCtx = React.createContext<{ focus: number; zoom: number }>({ focus: 0, zoom: 1 });
+export const Lyr: React.FC<{ id: string; z: number; focus?: number; haze?: string; children: React.ReactNode; maxBlur?: number }> = ({ id, z, focus, haze = "#D5DDE4", children, maxBlur = 22 }) => {
+  const cam = React.useContext(CamCtx), f = focus ?? cam.focus, dof = 1 + Math.max(0, cam.zoom - 1) * 2.6;
+  const b = Math.min(maxBlur, Math.abs(z - f) * 5.5 * dof), h = z > 0 ? Math.min(0.6, z * 0.17) : 0;
+  if (b < 0.3 && h < 0.01) return <g>{children}</g>;
+  return (
+    <g>
+      <defs>
+        <filter id={`ly-${id}`} filterUnits="userSpaceOnUse" x={-600} y={-600} width={SW + 1200} height={SH + 1200}>
+          <feGaussianBlur in="SourceGraphic" stdDeviation={b} result="b" />
+          <feFlood floodColor={haze} floodOpacity={h} result="f" />
+          <feComposite in="f" in2="b" operator="in" result="fh" />
+          <feMerge><feMergeNode in="b" /><feMergeNode in="fh" /></feMerge>
+        </filter>
+      </defs>
+      <g filter={`url(#ly-${id})`}>{children}</g>
+    </g>
+  );
+};
+// a local focus override for one sub-shot (cuts inside a beat can each have their own focus plane)
+export const Focus: React.FC<{ f: number; children: React.ReactNode }> = ({ f, children }) => {
+  const cam = React.useContext(CamCtx);
+  return <CamCtx.Provider value={{ ...cam, focus: f }}>{children}</CamCtx.Provider>;
+};
+// invisible microwaves made visible: concentric arcs spreading from a source, fading out
+export const Waves: React.FC<{ x: number; y: number; t: number; dir?: number; spread?: number; n?: number; len?: number; color?: string; op?: number; speed?: number }> =
+  ({ x, y, t, dir = 0, spread = 70, n = 6, len = 700, color = "#FF9A5A", op = 0.55, speed = 7 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${dir})`} style={{ mixBlendMode: "screen" }} fill="none" strokeLinecap="round">
+    {Array.from({ length: n }).map((_, i) => { const r = ((t * speed + (i * len) / n) % len) + 20, k = 1 - r / len, a = (spread / 2) * (Math.PI / 180);
+      return <path key={i} d={`M${Math.cos(-a) * r} ${Math.sin(-a) * r} A ${r} ${r} 0 0 1 ${Math.cos(a) * r} ${Math.sin(a) * r}`} stroke={color} strokeWidth={10 * k + 3} opacity={op * k} />; })}
   </g>
 );
