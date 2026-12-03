@@ -3,6 +3,7 @@
 // vest with white stripes, black stick limbs, black mitten hands, oval feet, soft ground shadow.
 // Local units: feet on y = 0, about 640 units from feet to hat top at s = 1. Frame-driven only.
 import React from "react";
+import { Look, LookBack, LookFront } from "./looks";
 import { Easing } from "remotion";
 import { INK } from "./art";
 
@@ -383,11 +384,12 @@ export type GuyProps = {
   emote?: Emote; emoteT?: number; boil?: boolean; shadow?: boolean; feet?: "out" | "fwd";
   outfit?: Outfit; id?: string; shades?: boolean;
   jersey?: string; // flight-deck jersey colour (outfit "jersey")
+  look?: Look; // character kit v2: hair, facial hair, age, helmets
 };
 
 export const Guy: React.FC<GuyProps> = ({
   x, y, s = 1, flip, t, pose = IDLE, face = FACES.happy, talk = 0, blink, handL = "mitt", handR = "mitt",
-  prop = "none", hat, emote, emoteT = 0, boil = true, shadow = true, feet = "out", outfit = "ship", id = "guy", shades = false, jersey = "#ffd23f",
+  prop = "none", hat, emote, emoteT = 0, boil = true, shadow = true, feet = "out", outfit = "ship", id = "guy", shades = false, jersey = "#ffd23f", look,
 }) => {
   const p = pose;
   const sq = p.squash; // + = squashed (wider, shorter), - = stretched
@@ -554,7 +556,9 @@ export const Guy: React.FC<GuyProps> = ({
         {/* head + face + hat */}
         <g transform={`translate(${hx} ${hy}) rotate(${headRot})`}>
           <circle r={HEAD_R} fill={boil ? `url(#${id}-head)` : SKIN} stroke={INK} strokeWidth={8} />
+          <LookBack look={look} skin={SKIN} />
           <FaceArt face={face} blink={blink ?? blinking(t)} talk={talk} />
+          <LookFront look={look} skin={SKIN} />
           {shades && <g><path d="M-62 -24 h52 q4 0 4 4 q-2 26 -26 26 q-26 -2 -30 -26 Z M10 -24 h52 q4 0 4 4 q-2 26 -26 26 q-26 -2 -30 -26 Z" fill="#111" stroke={INK} strokeWidth={4} /><line x1={-6} y1={-18} x2={10} y2={-18} stroke={INK} strokeWidth={6} /><path d="M-50 -16 l 14 0" stroke="#fff" strokeWidth={4} opacity={0.6} /></g>}
           {outfit === "captain" && (
             <g transform={`translate(${hatT.dx} ${hatT.dy}) rotate(${hatT.rot - 4} 0 -70)`}>
@@ -610,7 +614,7 @@ export const Guy: React.FC<GuyProps> = ({
               <path d="M-70 -96 L -50 -130 L -30 -104 L 0 -140 L 30 -104 L 50 -130 L 70 -96 Q 0 -110 -70 -96 Z" fill="#e0b13a" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
             </g>
           )}
-          {outfit === "rower" && (
+          {outfit === "rower" && !look?.hair && (
             <g transform={`translate(${hatT.dx} ${hatT.dy}) rotate(${hatT.rot - 4} 0 -70)`}>
               {/* simple headband */}
               <path d="M-96 -70 Q 0 -96 96 -70" fill="none" stroke="#a8885a" strokeWidth={14} />
