@@ -11,7 +11,8 @@ import type { Tpl } from "./templates";
 import { Actor, clamp01 } from "./templates3";
 import { rnd } from "./templates5";
 import { O, ease } from "./templates7";
-import { BRONZE, Trireme, TEMPLATES9 } from "./templates9";
+import { BRONZE, TEMPLATES9 } from "./templates9";
+import { Trireme2 } from "./ships10";
 import { TEMPLATES9B } from "./templates9b";
 import { greekLook, Look } from "./looks";
 import { BackOf, Blur, Dust, Golden, Haze, MyFist, Rays, SK } from "./styletest";
@@ -58,8 +59,8 @@ const Bulwark: React.FC<{ y: number; t: number }> = ({ y, t }) => {
   );
 };
 /** a side-view trireme placed with its waterline at (x, y), bow to the right unless flip */
-const Ship: React.FC<{ x: number; y: number; s: number; t: number; side?: "gr" | "pe"; flip?: boolean; sail?: number; oars?: number }> = ({ x, y, s, t, side = "gr", flip, sail = 0, oars = 1 }) => (
-  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s}) translate(-520 0)`}><Trireme L={1000} t={t} side={side} tall={side === "pe"} water={false} sail={sail} oars={oars} /></g>
+const Ship: React.FC<{ x: number; y: number; s: number; t: number; side?: "gr" | "pe"; flip?: boolean; sail?: number; oars?: number; sea?: string }> = ({ x, y, s, t, side = "gr", flip, sail = 0, oars = 1, sea }) => (
+  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}><Trireme2 t={t} side={side} sail={sail} oars={oars} sea={sea ?? (y < 640 ? "#4f8cb0" : "#2f6f96")} seed={Math.round(x) % 7} crew={s > 0.2} /></g>
 );
 
 // ================================================================== HOOK
@@ -93,7 +94,7 @@ const RailShot: React.FC<{ t: number; d: number; many: boolean; count?: boolean 
           <Bulwark y={880} t={t} />
         </Push>
         {/* a marine beside you: calm with friends around, staring when the horizon fills */}
-        <Actor a="watch" t={t} x={1700} y={1500} s={1.5} id="r10m" outfit="greek"
+        <Actor a="watch" t={t} x={1620} y={1500} s={1.5} id="r10m" outfit="greek"
           over={{ look: { ...greekLook(12, { helmet: true }), helmet: "pilos" }, flip: true, shadow: false, face: many ? { eyes: "wide", brows: "worried", mouth: "o", lookX: -0.8, lookY: -0.2 } : { eyes: "half", brows: "none", mouth: "flat", lookX: -0.8 }, pose: { ...IDLE, armL: [24, 20], armR: [24, 20] } }} />
         {[[640, -1], [1120, 1]].map(([x, sd]) => <MyFist key={x} x={x} y={900 + Math.sin(t * 0.05) * 4} side={sd as -1 | 1} />)}
         <Dust t={t} n={26} />
@@ -186,11 +187,11 @@ const Grim10: Tpl = ({ t, p, w }) => {
           <Bulwark y={936} t={t} />
         </Push>
         <Actor a={cheer ? "cheer" : "watch"} t={t} x={680} y={1420} s={1.6} id="g10y" outfit="rower"
-          over={{ look: YOUNG, shadow: false, emote: undefined, hat: undefined,
+          over={{ rot: Math.sin(t * 0.05 + 9) * 1.4, look: YOUNG, shadow: false, emote: undefined, hat: undefined,
             face: cheer ? { eyes: "happy", brows: "up", mouth: "grin" } : { eyes: "wide", brows: "worried", mouth: "wavy", lookX: -0.9 },
             pose: cheer ? { ...IDLE, armL: [150, -10], armR: [150, -10] } : { ...IDLE, lean: -4, armL: [22, 34], armR: [22, 34] }, handL: cheer ? "open" : "mitt", handR: cheer ? "open" : "mitt" }} />
         <Actor a="talk" t={t} x={1440} y={1330} s={1.85} id="g10v" outfit="greek" flip w={w}
-          over={{ look: VET, shadow: false,
+          over={{ rot: Math.sin(t * 0.05 + 9) * 1.4, look: VET, shadow: false,
             face: cheer ? { eyes: "happy", brows: "up", mouth: "smile" } : { eyes: "half", brows: "worried", mouth: "frown", lookX: -0.6 },
             pose: cheer ? { ...IDLE, armR: [60, 90], armL: [40, -60] } : { ...IDLE, armL: [30, -120], armR: [30, -120] }, handR: "mitt" }} />
         <Dust t={t} n={22} />
@@ -247,7 +248,7 @@ const Three10: Tpl = ({ t, d, w }) => {
   return (
     <AbsoluteFill>
       <Svg>
-        <defs><radialGradient id="th-lamp" cx="0.5" cy="0.35" r="0.7"><stop offset="0" stopColor="#7a5634" /><stop offset="1" stopColor="#1a120c" /></radialGradient></defs>
+        <defs><radialGradient id="th-lamp" cx="0.5" cy="0.35" r="0.7"><stop offset="0" stopColor="#b8804a" /><stop offset="1" stopColor="#2a1a10" /></radialGradient></defs>
         <Push t={t} k={0.0004}>
           <rect width={W} height={H} fill="url(#th-lamp)" />
           <path d="M0 700 L 1920 700 L 1920 1080 L 0 1080 Z" fill="#5a3a22" />
@@ -256,7 +257,7 @@ const Three10: Tpl = ({ t, d, w }) => {
             const k = ease((t - go(i)) / 9), x = 420 + i * 540;
             return <g key={i} opacity={k} transform={`translate(${x} ${780 - k * 20}) scale(1.5)`}>
               <ellipse cx={0} cy={40} rx={230} ry={40} fill="#000" opacity={0.25} />
-              <circle cx={0} cy={-160} r={260} fill="#ffd98a" opacity={0.08} />
+              <circle cx={0} cy={-120} r={240} fill="#ffd98a" opacity={0.16} />
               {i === 0 && <g>{Array.from({ length: 22 }).map((_, q) => <ellipse key={q} cx={((q * 53) % 260) - 130 + (q % 2) * 10} cy={20 - Math.floor(q / 6) * 30} rx={40} ry={14} fill="#d6dbe0" {...O(4)} />)}<ellipse cx={0} cy={-90} rx={40} ry={14} fill="#eef1f3" {...O(4)} /></g>}
               {i === 1 && <g><path d="M-60 30 L -20 -120 M60 30 L 20 -120 M0 30 L 0 -120" stroke="#c98a3a" strokeWidth={14} /><ellipse cx={0} cy={-124} rx={80} ry={20} fill={BRONZE} {...O(5)} />{Array.from({ length: 4 }).map((_, q) => { const u = ((t * 0.5 + q * 25) % 100) / 100; return <circle key={q} cx={Math.sin(u * 6 + q) * 30} cy={-150 - u * 260} r={30 + u * 50} fill="#d8d0c8" opacity={0.4 * (1 - u)} />; })}</g>}
               {i === 2 && <g><rect x={-130} y={-60} width={260} height={110} rx={10} fill="#e8d6a6" {...O(5)} transform="rotate(-8)" /><path d="M-90 -30 L 70 -50 M-90 0 L 50 -16" stroke="#6a5a48" strokeWidth={6} transform="rotate(-8)" /><circle cx={80} cy={20} r={26} fill="#b8432f" {...O(4)} /></g>}
@@ -327,7 +328,7 @@ const Coin10: Tpl = ({ t, d, p }) => {
 /** the Laurium mine: an oil-lamp tunnel, a miner strikes and silver glitters (rich = carts of silver ore heading out to the light) */
 const Mine10: Tpl = ({ t, d, p }) => {
   const rich = p.mode === "rich";
-  const hitAt = rich ? -100 : d * 0.55, hit = t > hitAt;
+  const hitAt = rich ? -100 : p.mode === "dig" ? 1e9 : Math.min(10, d * 0.3), hit = t > hitAt;
   const swing = Math.sin(t * 0.3);
   return (
     <AbsoluteFill>
@@ -349,7 +350,7 @@ const Mine10: Tpl = ({ t, d, p }) => {
           {[[520, 300], [1180, 260]].map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r={90} fill="#ffb03a" opacity={0.12} /><ellipse cx={x} cy={y + 10} rx={22} ry={10} fill="#8a6a3a" {...O(4)} /><path d={`M${x + 14} ${y + 2} q 6 -22 0 -30 q -8 12 0 30 Z`} fill="#ffcf6a" /></g>)}
           {rich && Array.from({ length: 3 }).map((_, i) => { const x = 360 + i * 520 + ((t * 2) % 120); return <g key={i}><rect x={x - 110} y={760} width={220} height={110} rx={10} fill="#6a4a2a" {...O(6)} />{Array.from({ length: 7 }).map((_, q) => <circle key={q} cx={x - 80 + q * 26} cy={752 - (q % 2) * 16} r={22} fill="#c9cfd5" {...O(4)} />)}<circle cx={x - 70} cy={880} r={22} fill="#3a2a1e" {...O(5)} /><circle cx={x + 70} cy={880} r={22} fill="#3a2a1e" {...O(5)} /></g>; })}
         </Push>
-        {!rich && <Actor a="dig" t={t} x={1120} y={1130} s={0.95} id="mn10a" outfit="rower" over={{ look: MINER, shadow: false, face: hit ? { eyes: "wide", brows: "up", mouth: "o", lookX: 0.8 } : { eyes: "half", brows: "angry", mouth: "teeth", lookX: 0.8 }, pose: hit ? { ...IDLE, armL: [40, 20], armR: [40, 20] } : { ...IDLE, lean: 10 + swing * 8, armR: [70 + swing * 40, 50], armL: [80 + swing * 40, 30] } }} />}
+        {!rich && <Actor a="dig" t={t} x={1120} y={1130} s={0.95} id="mn10a" outfit="rower" over={{ rot: Math.sin(t * 0.05 + 9) * 1.4, look: MINER, shadow: false, face: hit ? { eyes: "wide", brows: "up", mouth: "o", lookX: 0.8 } : { eyes: "half", brows: "angry", mouth: "teeth", lookX: 0.8 }, pose: hit ? { ...IDLE, armL: [40, 20], armR: [40, 20] } : { ...IDLE, lean: 10 + swing * 8, armR: [70 + swing * 40, 50], armL: [80 + swing * 40, 30] } }} />}
         {rich && [[520, 1180, 0.9, 3], [1420, 1220, 1.0, 21]].map(([x, y, s, sd], i) => <Actor key={i} a="cheer" t={t + i * 7} x={x} y={y} s={s} id={`mnr${i}`} outfit="rower" over={{ look: greekLook(sd), shadow: false, hat: undefined }} />)}
         <Dust t={t} n={46} />
         <Grade id="mn10" warm={0.04} v={0.65} />
@@ -369,7 +370,7 @@ const Pnyx10: Tpl = ({ t, d, p, w }) => {
   return (
     <AbsoluteFill>
       <Svg>
-        <Blur id="px10f" sd={4} /><Blur id="px10n" sd={10} />
+        <Blur id="px10f" sd={4} /><Blur id="px10n" sd={2.5} />
         <Push t={t} k={0.0005} cy={460}>
           <Golden hz={520} />
           <g filter="url(#px10f)">
@@ -453,7 +454,7 @@ const Xerxes10: Tpl = ({ t, p, w }) => {
           <path d="M760 1080 L 776 600 Q 960 540 1144 600 L 1160 1080 Z" fill="#6a2a5a" />
         </Push>
         <Actor a="talk" t={t} x={960} y={1460} s={1.75} id="xx10x" outfit="king" w={w}
-          over={{ look: XERX, shadow: false, face: score ? { eyes: "half", brows: "angry", mouth: "frown" } : { eyes: "half", brows: "angry", mouth: "smirk" }, pose: { ...IDLE, armL: [50, 40], armR: score ? [100, 10] : [50, 40] }, handR: score ? "point" : "mitt" }} />
+          over={{ rot: Math.sin(t * 0.05 + 10) * 1.4, look: XERX, shadow: false, face: score ? { eyes: "half", brows: "angry", mouth: "frown" } : { eyes: "half", brows: "angry", mouth: "smirk" }, pose: { ...IDLE, armL: [50, 40], armR: score ? [100, 10] : [50, 40] }, handR: score ? "point" : "mitt" }} />
         <Dust t={t} n={30} />
         <Grade id="xx10" warm={0.03} v={0.6} />
       </Svg>
@@ -527,7 +528,7 @@ const Peoples10: Tpl = ({ t, p }) => {
  * comes down; ram = close on the bronze ram cutting through the water */
 const Tri10: Tpl = ({ t, d, p }) => {
   const mode = p.mode ?? "title";
-  const sail = mode === "sail" ? 1 - ease((t - d * 0.4) / 20) : 0;
+  const sail = mode === "sail" ? 1 - ease((t - 6) / 24) : mode === "sailup" ? 1 : 0;
   return (
     <AbsoluteFill>
       <Svg>
@@ -545,7 +546,7 @@ const Tri10: Tpl = ({ t, d, p }) => {
           ) : mode === "long" ? (
             <Ship x={1500 - t * 4} y={860} s={1.6} t={t} />
           ) : (
-            <Ship x={820 + t * 1.2} y={830} s={1.05} t={t} sail={mode === "sail" ? sail : 0} />
+            <Ship x={820 + t * 1.2} y={830} s={1.05} t={t} sail={sail} />
           )}
           <rect x={0} y={mode === "ram" ? 840 : 850} width={W} height={240} fill="#245c80" opacity={0.75} />
         </Push>
@@ -578,8 +579,8 @@ const Hull10: Tpl = ({ t, p }) => {
               <Actor a="talk" t={t + i * 11} x={x} y={1240 + (i % 2) * 30} s={i === 1 || i === 2 ? 1.15 : 0.95} id={`hlf${i}`} outfit="rower"
                 over={{ look: { ...greekLook(sd), cloakC: "none", tunicC: ["#c9c3b0", "#a8b8c8", "#d8c29a", "#9ab08a"][i] }, shadow: false,
                   face: [{ eyes: "half", brows: "none", mouth: "flat" }, { eyes: "dot", brows: "up", mouth: "smile" }, { eyes: "half", brows: "angry", mouth: "teeth" }, { eyes: "dot", brows: "worried", mouth: "wavy" }][i] as never,
-                  pose: { ...IDLE, lean: beat * 6, armL: [34 + beat * 8, 76], armR: [34 + beat * 8, 76] } }} />
-              {(() => { const sc = i === 1 || i === 2 ? 1.15 : 0.95, yy = 1240 + (i % 2) * 30 - 250 * sc + beat * 8; return <path d={`M${x - 300 * sc} ${yy} L ${x + 300 * sc} ${yy}`} stroke="#8a6038" strokeWidth={30 * sc} strokeLinecap="round" />; })()}
+                  pose: { ...IDLE, lean: beat * 6, armL: [14, 24], armR: [14, 24] } }} />
+              {(() => { const sc = i === 1 || i === 2 ? 1.15 : 0.95, yy = 1240 + (i % 2) * 30 - 170 * sc + beat * 8; return <path d={`M${x - 300 * sc} ${yy} L ${x + 300 * sc} ${yy}`} stroke="#8a6038" strokeWidth={40 * sc} strokeLinecap="round" />; })()}
             </g>
           ))}
           <Dust t={t} n={36} />

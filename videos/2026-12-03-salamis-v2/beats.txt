@@ -15,7 +15,8 @@ three10 || || They won with a pile of silver, a riddle, and a trick.
 three10 mode=go || STEP BY STEP || Here's how it worked, step by step.
 coin10 || STEP 1: SILVER || It starts with the silver.
 # --- 1. The silver
-mine10 || [483 BC] || In the year four hundred and eighty-three before Christ, miners near Athens hit a huge new seam of silver.
+mine10 mode=dig || [483 BC] || In the year four hundred and eighty-three before Christ, miners near Athens
+mine10 || SILVER! || hit a huge new seam of silver.
 mine10 mode=rich || RICH || Suddenly, the city was rich.
 pnyx10 mode=share || SHARE IT OUT || The plan was simple. Share it out.
 coin10 mode=ten || 10 DRACHMAS EACH || Every citizen would get ten drachmas. Free money.
@@ -34,7 +35,8 @@ xerxes10 || XERXES || Now a new king, Xerxes, was coming back. And this time, he
 table10 of=map9 mode=invade || [480 BC] || In four hundred and eighty, Xerxes crossed into Europe with one of the largest armies of the ancient world.
 horizon10 || HIS NAVY || And next to it, along the coast, sailed his navy.
 horizon10 mode=count || 1,207 || How big? The Greek historian Herodotus counted one thousand two hundred and seven warships.
-table10 of=count9 mode=modern || STILL ABOUT 2× || Most modern historians think the real number was smaller, maybe six to eight hundred. But even that was about twice what the Greeks could put together.
+table10 of=count9 mode=modern || 600–800? || Most modern historians think the real number was smaller, maybe six to eight hundred.
+twin10 mode=fewer || STILL ABOUT 2× || But even that was about twice what the Greeks could put together.
 peoples10 stage=0 || NOT JUST PERSIANS || And these weren't just Persian ships. They came from all over the empire.
 peoples10 stage=1 || PHOENICIANS || Phoenicians from the coast of what's now Lebanon, the best sailors of the time.
 peoples10 stage=2 || EGYPTIANS · GREEKS || Egyptians. Even Greeks from the cities of Asia Minor, which Persia ruled.
@@ -42,12 +44,17 @@ peoples10 stage=2 || EGYPTIANS · GREEKS || Egyptians. Even Greeks from the citi
 tri10 mode=title || THE TRIREME || The ships on both sides were the same basic design. The trireme.
 tri10 mode=long || ~35 M LONG || A trireme was a long, narrow wooden warship, about thirty-five metres long,
 table10 of=tri9 mode=xray || THREE LEVELS || with around a hundred and seventy rowers sitting in three levels, one above the other.
-tri10 mode=sail || ALL MUSCLE || It had a mast and a sail for long trips, but in battle, the sail came down and it was all muscle.
-tri10 mode=ram || BRONZE RAM || And at the front, right at the waterline, was its main weapon. A bronze ram.
-ram10 mode=hole || PUNCH A HOLE || A trireme didn't really fight with arrows or swords. It fought by smashing into the side of an enemy ship and punching a hole in it.
-table10 of=ram9 mode=turn || ROOM TO TURN || So in a sea battle, the winner was usually the side whose rowers were faster, more organised, and had room to turn.
+tri10 mode=sailup || A SAIL FOR TRAVEL || It had a mast and a sail for long trips,
+tri10 mode=sail || ALL MUSCLE || but in battle, the sail came down and it was all muscle.
+tri10 mode=title || AT THE WATERLINE || And at the front, right at the waterline,
+tri10 mode=ram || BRONZE RAM || was its main weapon. A bronze ram.
+twin10 || NO ARROWS, NO SWORDS || A trireme didn't really fight with arrows or swords.
+ram10 mode=hole || PUNCH A HOLE || It fought by smashing into the side of an enemy ship and punching a hole in it.
+hull10 || FASTER || So in a sea battle, the winner was usually the side whose rowers were faster,
+table10 of=ram9 mode=turn || ROOM TO TURN || more organised, and had room to turn.
 hull10 mode=faces || FREE MEN || In Athens, those rowers were mostly free men, many of them from the poorest citizens.
-hull10 || ONE MACHINE || They trained to pull together, in time with a flute player who kept the rhythm. One hundred and seventy people, moving like a single machine.
+hull10 || IN TIME || They trained to pull together, in time with a flute player who kept the rhythm.
+tri10 mode=long || ONE MACHINE || One hundred and seventy people, moving like a single machine.
 # ================= PART 2 = the riddle, Athens burns, the argument, the trick (sections 3-6). Templates: engine/shipguy/templates9b.tsx.
 # --- 3. The wooden wall (step 2: the riddle)
 delphi9 || STEP 2: THE RIDDLE || Before the war, the Athenians did what Greeks did in a crisis. They asked the oracle at Delphi for advice.

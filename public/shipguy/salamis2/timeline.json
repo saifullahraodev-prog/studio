@@ -494,11 +494,13 @@
   },
   {
    "tpl": "mine10",
-   "p": {},
+   "p": {
+    "mode": "dig"
+   },
    "cap": "[483 BC]",
    "from": 907,
-   "dur": 184,
-   "say": "In the year four hundred and eighty-three before Christ, miners near Athens hit a huge new seam of silver.",
+   "dur": 110,
+   "say": "In the year four hundred and eighty-three before Christ, miners near Athens",
    "words": [
     [
      4,
@@ -547,34 +549,44 @@
     [
      106,
      114
+    ]
+   ]
+  },
+  {
+   "tpl": "mine10",
+   "p": {},
+   "cap": "SILVER!",
+   "from": 1017,
+   "dur": 74,
+   "say": "hit a huge new seam of silver.",
+   "words": [
+    [
+     4,
+     13
     ],
     [
-     114,
-     123
+     13,
+     19
     ],
     [
-     123,
-     129
+     19,
+     29
     ],
     [
-     129,
-     139
+     29,
+     38
     ],
     [
-     139,
-     148
+     38,
+     49
     ],
     [
-     148,
-     159
+     49,
+     54
     ],
     [
-     159,
-     164
-    ],
-    [
-     164,
-     173
+     54,
+     63
     ]
    ]
   },
@@ -1558,10 +1570,10 @@
     "of": "count9",
     "mode": "modern"
    },
-   "cap": "STILL ABOUT 2\u00d7",
+   "cap": "600\u2013800?",
    "from": 3075,
-   "dur": 261,
-   "say": "Most modern historians think the real number was smaller, maybe six to eight hundred. But even that was about twice what the Greeks could put together.",
+   "dur": 155,
+   "say": "Most modern historians think the real number was smaller, maybe six to eight hundred.",
    "words": [
     [
      5,
@@ -1618,54 +1630,66 @@
     [
      136,
      140
+    ]
+   ]
+  },
+  {
+   "tpl": "twin10",
+   "p": {
+    "mode": "fewer"
+   },
+   "cap": "STILL ABOUT 2\u00d7",
+   "from": 3230,
+   "dur": 106,
+   "say": "But even that was about twice what the Greeks could put together.",
+   "words": [
+    [
+     5,
+     11
     ],
     [
-     160,
-     166
+     11,
+     18
     ],
     [
-     166,
-     173
+     18,
+     27
     ],
     [
-     173,
-     182
+     27,
+     33
     ],
     [
-     182,
-     188
+     33,
+     39
     ],
     [
-     188,
-     194
+     39,
+     50
     ],
     [
-     194,
-     205
+     50,
+     60
     ],
     [
-     205,
-     215
+     60,
+     64
     ],
     [
-     215,
-     219
+     64,
+     71
     ],
     [
-     219,
-     226
+     71,
+     78
     ],
     [
-     226,
-     233
+     78,
+     84
     ],
     [
-     233,
-     239
-    ],
-    [
-     239,
-     250
+     84,
+     95
     ]
    ]
   },
@@ -2057,12 +2081,12 @@
   {
    "tpl": "tri10",
    "p": {
-    "mode": "sail"
+    "mode": "sailup"
    },
-   "cap": "ALL MUSCLE",
+   "cap": "A SAIL FOR TRAVEL",
    "from": 4177,
-   "dur": 159,
-   "say": "It had a mast and a sail for long trips, but in battle, the sail came down and it was all muscle.",
+   "dur": 68,
+   "say": "It had a mast and a sail for long trips,",
    "words": [
     [
      4,
@@ -2103,66 +2127,78 @@
     [
      52,
      62
-    ],
-    [
-     72,
-     78
-    ],
-    [
-     78,
-     82
-    ],
-    [
-     82,
-     88
-    ],
-    [
-     100,
-     103
-    ],
-    [
-     103,
-     111
-    ],
-    [
-     111,
-     117
-    ],
-    [
-     117,
-     125
-    ],
-    [
-     125,
-     133
-    ],
-    [
-     133,
-     136
-    ],
-    [
-     136,
-     140
-    ],
-    [
-     140,
-     145
-    ],
-    [
-     145,
-     153
     ]
    ]
   },
   {
    "tpl": "tri10",
    "p": {
-    "mode": "ram"
+    "mode": "sail"
    },
-   "cap": "BRONZE RAM",
+   "cap": "ALL MUSCLE",
+   "from": 4245,
+   "dur": 91,
+   "say": "but in battle, the sail came down and it was all muscle.",
+   "words": [
+    [
+     4,
+     10
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     14,
+     20
+    ],
+    [
+     32,
+     35
+    ],
+    [
+     35,
+     43
+    ],
+    [
+     43,
+     49
+    ],
+    [
+     49,
+     57
+    ],
+    [
+     57,
+     65
+    ],
+    [
+     65,
+     68
+    ],
+    [
+     68,
+     72
+    ],
+    [
+     72,
+     77
+    ],
+    [
+     77,
+     85
+    ]
+   ]
+  },
+  {
+   "tpl": "tri10",
+   "p": {
+    "mode": "title"
+   },
+   "cap": "AT THE WATERLINE",
    "from": 4336,
-   "dur": 132,
-   "say": "And at the front, right at the waterline, was its main weapon. A bronze ram.",
+   "dur": 67,
+   "say": "And at the front, right at the waterline,",
    "words": [
     [
      4,
@@ -2195,46 +2231,56 @@
     [
      51,
      65
-    ],
-    [
-     72,
-     75
-    ],
-    [
-     75,
-     79
-    ],
-    [
-     79,
-     87
-    ],
-    [
-     87,
-     97
-    ],
-    [
-     108,
-     111
-    ],
-    [
-     111,
-     119
-    ],
-    [
-     119,
-     129
     ]
    ]
   },
   {
-   "tpl": "ram10",
+   "tpl": "tri10",
    "p": {
-    "mode": "hole"
+    "mode": "ram"
    },
-   "cap": "PUNCH A HOLE",
+   "cap": "BRONZE RAM",
+   "from": 4403,
+   "dur": 65,
+   "say": "was its main weapon. A bronze ram.",
+   "words": [
+    [
+     5,
+     8
+    ],
+    [
+     8,
+     12
+    ],
+    [
+     12,
+     20
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     41,
+     44
+    ],
+    [
+     44,
+     52
+    ],
+    [
+     52,
+     62
+    ]
+   ]
+  },
+  {
+   "tpl": "twin10",
+   "p": {},
+   "cap": "NO ARROWS, NO SWORDS",
    "from": 4468,
-   "dur": 214,
-   "say": "A trireme didn't really fight with arrows or swords. It fought by smashing into the side of an enemy ship and punching a hole in it.",
+   "dur": 89,
+   "say": "A trireme didn't really fight with arrows or swords.",
    "words": [
     [
      5,
@@ -2271,87 +2317,96 @@
     [
      69,
      80
-    ],
-    [
-     94,
-     99
-    ],
-    [
-     99,
-     107
-    ],
-    [
-     107,
-     115
-    ],
-    [
-     115,
-     124
-    ],
-    [
-     124,
-     133
-    ],
-    [
-     133,
-     137
-    ],
-    [
-     137,
-     145
-    ],
-    [
-     145,
-     149
-    ],
-    [
-     149,
-     153
-    ],
-    [
-     153,
-     160
-    ],
-    [
-     160,
-     171
-    ],
-    [
-     171,
-     184
-    ],
-    [
-     184,
-     195
-    ],
-    [
-     195,
-     202
-    ],
-    [
-     202,
-     208
-    ],
-    [
-     208,
-     213
-    ],
-    [
-     213,
-     219
     ]
    ]
   },
   {
-   "tpl": "table10",
+   "tpl": "ram10",
    "p": {
-    "of": "ram9",
-    "mode": "turn"
+    "mode": "hole"
    },
-   "cap": "ROOM TO TURN",
+   "cap": "PUNCH A HOLE",
+   "from": 4557,
+   "dur": 125,
+   "say": "It fought by smashing into the side of an enemy ship and punching a hole in it.",
+   "words": [
+    [
+     5,
+     10
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     18,
+     26
+    ],
+    [
+     26,
+     35
+    ],
+    [
+     35,
+     44
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     48,
+     56
+    ],
+    [
+     56,
+     60
+    ],
+    [
+     60,
+     64
+    ],
+    [
+     64,
+     71
+    ],
+    [
+     71,
+     82
+    ],
+    [
+     82,
+     95
+    ],
+    [
+     95,
+     106
+    ],
+    [
+     106,
+     113
+    ],
+    [
+     113,
+     119
+    ],
+    [
+     119,
+     124
+    ],
+    [
+     124,
+     130
+    ]
+   ]
+  },
+  {
+   "tpl": "hull10",
+   "p": {},
+   "cap": "FASTER",
    "from": 4682,
-   "dur": 228,
-   "say": "So in a sea battle, the winner was usually the side whose rowers were faster, more organised, and had room to turn.",
+   "dur": 154,
+   "say": "So in a sea battle, the winner was usually the side whose rowers were faster,",
    "words": [
     [
      5,
@@ -2412,34 +2467,47 @@
     [
      128,
      139
+    ]
+   ]
+  },
+  {
+   "tpl": "table10",
+   "p": {
+    "of": "ram9",
+    "mode": "turn"
+   },
+   "cap": "ROOM TO TURN",
+   "from": 4836,
+   "dur": 74,
+   "say": "more organised, and had room to turn.",
+   "words": [
+    [
+     4,
+     10
     ],
     [
-     158,
-     164
+     10,
+     21
     ],
     [
-     164,
-     175
+     21,
+     36
     ],
     [
-     175,
-     190
+     36,
+     41
     ],
     [
-     190,
-     195
+     41,
+     47
     ],
     [
-     195,
-     201
+     47,
+     53
     ],
     [
-     201,
-     207
-    ],
-    [
-     207,
-     216
+     53,
+     62
     ]
    ]
   },
@@ -2518,10 +2586,10 @@
   {
    "tpl": "hull10",
    "p": {},
-   "cap": "ONE MACHINE",
+   "cap": "IN TIME",
    "from": 5067,
-   "dur": 231,
-   "say": "They trained to pull together, in time with a flute player who kept the rhythm. One hundred and seventy people, moving like a single machine.",
+   "dur": 111,
+   "say": "They trained to pull together, in time with a flute player who kept the rhythm.",
    "words": [
     [
      4,
@@ -2582,46 +2650,58 @@
     [
      96,
      104
+    ]
+   ]
+  },
+  {
+   "tpl": "tri10",
+   "p": {
+    "mode": "long"
+   },
+   "cap": "ONE MACHINE",
+   "from": 5178,
+   "dur": 120,
+   "say": "One hundred and seventy people, moving like a single machine.",
+   "words": [
+    [
+     5,
+     9
     ],
     [
-     116,
-     120
+     9,
+     12
     ],
     [
-     120,
-     123
+     12,
+     16
     ],
     [
-     123,
-     127
+     16,
+     20
     ],
     [
-     127,
-     131
+     20,
+     44
     ],
     [
-     131,
-     155
+     53,
+     63
     ],
     [
-     164,
-     174
+     63,
+     71
     ],
     [
-     174,
-     182
+     71,
+     74
     ],
     [
-     182,
-     185
+     74,
+     84
     ],
     [
-     185,
-     195
-    ],
-    [
-     195,
-     211
+     84,
+     100
     ]
    ]
   },

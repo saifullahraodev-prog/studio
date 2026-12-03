@@ -30,6 +30,72 @@ def write_wav(p: Path, x: np.ndarray):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(y.tobytes())
 
 
+# --- ambience beds (owner 2026-12-03, Salamis remake: "sound effects" need work): a quiet bed under every look-v2 shot,
+# chosen by place (sea, crowd, mine, below deck, fire, room). Procedural, no music.
+AMB_KIND = {"rail10": "sea", "twin10": "sea", "grim10": "sea", "ram10": "sea", "horizon10": "sea", "peoples10": "sea", "tri10": "sea",
+            "pnyx10": "crowd", "them10": "crowd", "mine10": "cave", "hull10": "hull", "burn10": "fire", "xerxes10": "wind",
+            "table10": "room", "three10": "room", "coin10": "wind"}
+
+
+def _amb(kind: str, n: int, seed: int) -> np.ndarray:
+    rng = np.random.default_rng(seed)
+    t = np.arange(n) / SR
+    noise = rng.uniform(-1, 1, n)
+    if kind == "sea":
+        swell = 0.55 + 0.45 * np.sin(2 * np.pi * 0.11 * t + seed) ** 2
+        x = sfx._lp(noise, 420) * swell + sfx._bp(rng.uniform(-1, 1, n), 1800, 5000) * 0.25 * swell ** 2
+    elif kind == "wind":
+        x = sfx._bp(noise, 180, 900) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.07 * t + seed))
+    elif kind == "crowd":
+        x = np.zeros(n)
+        for v in range(6):
+            syl = np.abs(np.sin(2 * np.pi * rng.uniform(2.5, 4.5) * t + rng.uniform(0, 6))) ** 3
+            x += sfx._bp(rng.uniform(-1, 1, n), rng.uniform(250, 450), rng.uniform(1400, 2600)) * syl
+    elif kind == "cave":
+        x = sfx._lp(noise, 110)
+        for _ in range(max(1, n // (SR * 2))):
+            p0 = int(rng.uniform(0, max(1, n - SR * 0.3)))
+            L = int(0.25 * SR)
+            x[p0:p0 + L] += np.sin(2 * np.pi * rng.uniform(900, 1500) * np.arange(L) / SR) * np.exp(-np.arange(L) / (0.04 * SR)) * 0.08
+    elif kind == "hull":
+        x = sfx._lp(noise, 260)
+        for k in range(int(n / SR)):
+            p0 = int((0.4 + k) * SR)
+            if p0 + int(0.35 * SR) < n:
+                L = int(0.35 * SR); u = np.arange(L) / SR
+                x[p0:p0 + L] += np.sin(2 * np.pi * (240 - 120 * u / 0.35) * u) * np.exp(-u / 0.12) * 0.25  # wood creak
+                x[p0:p0 + L] += sfx._lp(rng.uniform(-1, 1, L), 140) * np.exp(-u / 0.05) * 2.0  # oar thump
+    elif kind == "fire":
+        x = sfx._lp(noise, 700) * 0.5
+        for _ in range(int(n / SR * 30)):
+            p0 = int(rng.uniform(0, max(1, n - 300)))
+            x[p0:p0 + 200] += rng.uniform(-1, 1, 200) * rng.uniform(0.2, 0.8)
+        x += sfx._bp(rng.uniform(-1, 1, n), 150, 600) * 0.6
+    else:  # room: candle-lit quiet
+        x = sfx._lp(noise, 160)
+    r = np.sqrt(np.mean(x ** 2)) or 1
+    return (x / r).astype(np.float32)
+
+
+def ambience(tl: dict, n: int) -> np.ndarray:
+    fps = tl["fps"]
+    out = np.zeros(n, dtype=np.float32)
+    fade = int(0.3 * SR)
+    for i, b in enumerate(tl["beats"]):
+        kind = AMB_KIND.get(b["tpl"])
+        if not kind:
+            continue
+        a = int(b["from"] / fps * SR); e = min(n, int((b["from"] + b["dur"]) / fps * SR) + fade)
+        if e <= a:
+            continue
+        seg = _amb(kind, e - a, i)
+        env = np.ones(e - a, dtype=np.float32)
+        f = min(fade, (e - a) // 2)
+        env[:f] = np.linspace(0, 1, f); env[-f:] = np.linspace(1, 0, f)
+        out[a:e] += seg * env * {"sea": 0.05, "wind": 0.04, "crowd": 0.035, "cave": 0.05, "hull": 0.05, "fire": 0.045, "room": 0.02}[kind]
+    return out
+
+
 TRACKS_DIR = ROOT / "audio" / "library" / "howwe"  # YouTube Audio Library tracks (licence in audio/LICENSES.md)
 TRACK_SETS = {
     # owner 2026-11-16: "the music is too loud and annoying" -> real, calm tracks instead of the code-made bed
@@ -114,9 +180,11 @@ def main(slug: str, tracks: str = ""):
     for i, b in enumerate(tl["beats"]):
         t0 = b["from"] / fps
         tpl, p = b["tpl"], b["p"]
+        if tpl == "table10":  # remake (look v2): a map/diagram from video #9 on a table -> that template's sound
+            tpl = p.get("of", "map9")
         if i > 0:
             # carrier video: the Forrestal part is quiet (a soft cut sound only, no comic sounds)
-            quiet8 = tpl in ("drift8", "lifeboat8", "ladder8", "rescue8", "captain8", "dawn8", "diver8", "empty8") or (tpl == "night8" and p.get("mode") == "quiet") or (tpl == "list8" and p.get("mode") in ("deg", "high", "walls")) or tpl in ("wreck9", "dusk9") or (tpl == "athens9" and p.get("mode") in ("burn", "smoke"))
+            quiet8 = tpl in ("drift8", "lifeboat8", "ladder8", "rescue8", "captain8", "dawn8", "diver8", "empty8") or (tpl == "night8" and p.get("mode") == "quiet") or (tpl == "list8" and p.get("mode") in ("deg", "high", "walls")) or tpl in ("wreck9", "dusk9") or (tpl == "athens9" and p.get("mode") in ("burn", "smoke")) or tpl == "burn10"
             ev.append((t0, "whoosh", 0.15 if tpl in ("forrestal", "fremantle") or quiet8 else 0.45))
         if tpl == "attack":
             ev.append((t0 + 1.2, "impact", 0.9))
@@ -491,12 +559,28 @@ def main(slug: str, tracks: str = ""):
         if tpl == "wall9": ev.append((t0 + (b["dur"] / fps) * 0.5, "riser", 0.4)); ev.append((t0 + (b["dur"] / fps) * 0.68, "ding", 0.5))
         if tpl == "end9": ev.append((t0 + 0.4, "pop", 0.35))
         if tpl == "endcard9": ev.append((t0 + 0.2, "ding", 0.5))
+        # --- Salamis remake (look v2, templates10). burn10 is quiet (soft cut only, via quiet8 above).
+        dd = b["dur"] / fps
+        if tpl == "rail10" and st == "many": ev.append((t0 + 0.1, "riser", 0.4)); ev.append((t0 + dd * 0.6, "boom", 0.3))
+        if tpl == "ram10": hit_t = min(18, b["dur"] * 0.35) / fps; ev.append((t0 + hit_t - 0.05, "impact", 0.7)); ev.append((t0 + hit_t, "crunch", 0.6))
+        if tpl == "three10":
+            for k in range(3): ev.append((t0 + dd * (0.3 + k * 0.22), "pop", 0.4))
+        if tpl == "coin10":
+            if st == "ten":
+                for k in range(10): ev.append((t0 + (4 + k * max(2.5, b["dur"] * 0.6 / 10) + 8) / fps, "tick", 0.8))
+            else: ev.append((t0 + 0.3, "ding", 0.5))
+        if tpl == "mine10": (st != "rich") and ev.append((t0 + dd * 0.55, "crunch", 0.45)); ev.append((t0 + (dd * 0.6 if st != "rich" else 0.4), "ding", 0.45))
+        if tpl == "pnyx10" and st == "stand": ev.append((t0 + 0.3, "stamp", 0.45))
+        if tpl == "horizon10": ev.append((t0 + 0.15, "riser", 0.35 if st == "count" else 0.2))
+        if tpl == "tri10" and st == "ram": ev.append((t0 + 0.3, "hiss", 0.35))
+        if tpl == "hull10":
+            for k in range(int(dd / 1.0)): ev.append((t0 + 0.4 + k * 1.0, "tick", 0.5))
     fx = sfx.render_events(ev, dur)[:n]
     fx = np.pad(fx, (0, max(0, n - len(fx))))
 
     if tracks == "none":
         # owner 2026-11-16: "remove the music, just the video and sfx" -> voice + sound effects only
-        mix = voice * 1.0 + fx * 0.3
+        mix = voice * 1.0 + fx * 0.3 + ambience(tl, len(voice)) * 0.4  # ambience ~17 dB under the voice
     elif tracks:
         music = real_music(segs_raw, dur, voice, tracks)
         mix = voice * 1.0 + music * 0.075 + fx * 0.3   # real tracks, well under the voice
