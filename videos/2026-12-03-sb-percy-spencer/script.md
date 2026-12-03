@@ -1,6 +1,6 @@
 # Stickbelievable Short #5: "The Candy Bar That Invented the Microwave"
 
-Channel: Stickbelievable · Short, 9:16, ~60 s (about 175 words) · Status: script + storyboard for owner approval, 2026-12-03
+Channel: Stickbelievable · Short, 9:16, ~60 s (about 175 words) · Status: owner voice recorded 2026-12-04 (73.5 s); rendered
 
 **Title:** He Discovered the Microwave by Accident. They Paid Him $2.
 
@@ -48,7 +48,7 @@ Percy Spencer has everything a Short needs:
 | 5 | By the war, he ran Raytheon's tube division. One hundred magnetrons a day became two thousand six hundred. | A wartime factory line; the counter rolls from 100 to 2,600 as the belt speeds up | 100 → 2,600 |
 | 6 | So when his candy bar melted, he didn't shrug. He got curious. | A coworker shrugs, "MEH.", and gets a red X → push into Percy's eyes: starry eyes, a light bulb, the background melts into bokeh | DIDN'T SHRUG, CURIOUS |
 | 7 | He held a bag of popcorn kernels next to the tube. | Close-up: his hand brings a POPCORN bag up to the glowing horn; the focus racks from his face to the bag, and the bag starts to puff | POPCORN |
-| 8 | Pop. Pop. Popcorn all over the lab. | POP! Kernels burst toward the lens → wide: popcorn rains over the lab while Percy laughs and coworkers catch it | POP |
+| 8 | Pop. Pop. Pop. Popcorn all over the lab. | POP! Kernels burst toward the lens → wide: popcorn rains over the lab while Percy laughs and coworkers catch it | POP |
 | 9 | Next, an egg. A coworker leaned in for a closer look. | An egg is lowered into a kettle by the horn → a coworker leans right over it while the kettle trembles; Percy backs off, sweating | EGG, CLOSER |
 | 10 | It exploded in his face. | White flash → the coworker's face is covered in egg, with dizzy stars; SPLAT!; Percy tries not to laugh | EXPLODED |
 | 11 | Percy had just discovered microwave cooking. | Hero pose; the waves turn into light rays; a "MICROWAVE COOKING" stamp | MICROWAVE COOKING |

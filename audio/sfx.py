@@ -465,9 +465,10 @@ def render_events(events, duration):
             if key not in cache:
                 cache[key] = library_sound(name, dur)
         elif name in SOUNDS:
-            key = name
+            dur = ev[3] if len(ev) > 3 else None  # optional length (s) for sounds that take one (hum, popcorn, ...)
+            key = (name, dur)
             if key not in cache:
-                cache[key] = SOUNDS[name]() * GAINS[name]
+                cache[key] = (SOUNDS[name](dur) if dur else SOUNDS[name]()) * GAINS[name]
         else:
             continue
         _add(out, cache[key] * g, max(0.0, t))
@@ -684,3 +685,59 @@ def chaching(sec=1.3):
 
 SOUNDS.update({"typing": typing, "typebell": typebell, "blender": blender, "crumple": crumple, "phonering": phonering, "chaching": chaching})
 GAINS.update({"typing": 0.35, "typebell": 0.4, "blender": 0.35, "crumple": 0.45, "phonering": 0.3, "chaching": 0.5})
+
+
+# ── Stickbelievable Short #5 (lab / microwave sounds) ───────────────────────
+def hum(sec=2.0):
+    """Magnetron / transformer hum: 120 Hz buzz with harmonics and a slow wobble, soft edges."""
+    tt = _t(sec)
+    w = 1 + 0.15 * np.sin(2 * np.pi * 3 * tt)
+    x = sum(np.sin(2 * np.pi * 120 * k * tt) / k for k in (1, 2, 3, 5)) * w + _bp(_noise(len(tt)), 2000, 6000) * 0.05
+    return norm(x * np.clip(tt / 0.15, 0, 1) * np.clip((sec - tt) / 0.3, 0, 1), 0.7)
+
+
+def popcorn(sec=1.8, seed=4):
+    """A burst of kernels popping: sparse at first, then a flurry."""
+    rng = np.random.default_rng(seed)
+    out = np.zeros(int(sec * SR))
+    t = 0.0
+    while t < sec - 0.1:
+        _add(out, pop(0.06 + 0.04 * rng.random()) * (0.5 + 0.5 * rng.random()), t)
+        t += 0.02 + 0.22 * (1 - t / sec) * rng.random()
+    return norm(out, 0.85)
+
+
+def splat(sec=0.6):
+    """Wet egg splat: a low thud + a squelchy band of noise."""
+    n = int(sec * SR)
+    tt = _t(sec)
+    thud = np.sin(2 * np.pi * (90 + 60 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 14)
+    sq = _bp(_noise(n), 400, 2500) * np.exp(-tt * 9) * (1 + 0.6 * np.sin(2 * np.pi * 38 * tt))
+    return norm(thud * 0.8 + sq * 0.7, 0.85)
+
+
+def rewind(sec=0.9):
+    """Tape rewind: a fast chirpy sweep with flutter."""
+    tt = _t(sec)
+    f = 600 + 2600 * (tt / sec) ** 0.6
+    x = np.sin(2 * np.pi * np.cumsum(f * (1 + 0.08 * np.sin(2 * np.pi * 40 * tt))) / SR)
+    return norm(_lp(np.sign(x) * 0.4 + x, 5000) * np.clip(tt / 0.05, 0, 1) * np.clip((sec - tt) / 0.1, 0, 1), 0.55)
+
+
+def wahwah(sec=2.2):
+    """Sad trombone: four falling notes, the last one wobbling."""
+    out = np.zeros(int(sec * SR))
+    for i, (f0, d) in enumerate(((311, 0.38), (294, 0.38), (277, 0.38), (262, 1.0))):
+        tt = _t(d)
+        vib = 1 + (0.03 * np.sin(2 * np.pi * 6 * tt) if i == 3 else 0)
+        ph = 2 * np.pi * np.cumsum(f0 * vib) / SR
+        x = sum(np.sin(ph * k) * a for k, a in ((1, 1), (2, 0.6), (3, 0.4), (4, 0.2)))
+        _add(out, _lp(x, 1800) * _env(len(tt), 0.03, 0.12 if i < 3 else 0.5), i * 0.4)
+    return norm(out, 0.7)
+
+
+SOUNDS.update({"hum": hum, "popcorn": popcorn, "splat": splat, "rewind": rewind, "wahwah": wahwah})
+GAINS.update({"hum": 0.25, "popcorn": 0.5, "splat": 0.7, "rewind": 0.35, "wahwah": 0.45})
+
+SOUNDS["sea"] = lambda sec=3.0: sea_bed(sec)
+GAINS["sea"] = 0.6

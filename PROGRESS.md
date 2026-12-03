@@ -718,4 +718,7 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   camera v2 in ShortVideo (`kf` keyframes [u,x,y,zoom] with hard cuts, `foc` rack-focus keys; storyboard stills now go
   through the camera). `engine/stick/spencer.tsx`: magnetron, melting candy bar, popcorn, kettle + egg splat, Radarange,
   microwave, dollar bills, 1912 newspaper, spool mill, navy ship; 15 shots. Loop: blurred zoom into his pocket hands over
-  to shot 1 frame 0. Script + fact check + 35-frame storyboard + upload sheet done. GATE: waiting for the owner's voice.
+  to shot 1 frame 0. Script + fact check + 35-frame storyboard + upload sheet done. Owner voice 2026-12-04 (73.5 s; "Pop" x3,
+  transcript fixes magnetotron -> magnetron): cuts synced to the words, new sounds hum/popcorn/splat/rewind/wahwah (sad trombone
+  on "$2"), rendered `out/percy-spencer-short.mp4` (73.7 s, no black/frozen frames, -15.3 LUFS, last frame = first frame).
+  Cover 0:52 (SPLAT!), alt 1:08 ($2). Waiting for owner review.

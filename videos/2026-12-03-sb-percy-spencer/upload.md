@@ -1,6 +1,6 @@
 # Upload sheet: Stickbelievable Short #5 (Percy Spencer / the microwave)
 
-Video file: `videos/2026-12-03-sb-percy-spencer/out/percy-spencer-short.mp4` (after you record the voice and I render)
+Video file: `videos/2026-12-03-sb-percy-spencer/out/percy-spencer-short.mp4`
 
 ## Title (pick one)
 1. **He Discovered the Microwave by Accident. They Paid Him $2.** (recommended)
@@ -41,7 +41,11 @@ microwave, percy spencer, who invented the microwave, microwave oven history, ac
 - **No end screen and no "subscribe" at the end:** the video loops back into its first line, and loops count as rewatches.
 
 ## Cover (thumbnail frame)
-I'll pick the frame after the render. Expected best: the **SPLAT!** egg face (shot 10) or the starry-eyed idea close-up (shot 6).
+In the Shorts cover picker choose **0:52**: the yellow **SPLAT!** burst over the coworker's egg-covered face, with Percy laughing behind (`cover/cover-recommended.png`).
+Second choice: **1:08**, the open envelope with two one-dollar bills and a big **$2** (`cover/cover-alt.png`).
+
+## Video facts (QC 2026-12-04)
+73.7 s, 1080x1920, 30 fps · no black or frozen frames · loudness -15.3 LUFS · the last frame matches the first (seamless loop; only the caption differs).
 
 ## Pinned comment
 ```

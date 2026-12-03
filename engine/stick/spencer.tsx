@@ -264,10 +264,10 @@ const PocketECU: React.FC<{ t: number; melt: number }> = ({ t, melt }) => (
   </g>
 );
 const S1: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.45, 0.75]);
-  if (c === 0) return <PocketECU t={t} melt={kk(u, 0.04, 0.42)} />;
+  const u = t / d, c = cutOf(u, [0.42, 0.73]);
+  if (c === 0) return <PocketECU t={t} melt={kk(u, 0.03, 0.38)} />;
   if (c === 1) {
-    const v = (u - 0.45) / 0.3;
+    const v = (u - 0.42) / 0.31;
     return (
       <g>
         <Sky l="lab" id="s1s" />
@@ -278,7 +278,7 @@ const S1: ShotFn = ({ t, d }) => {
       </g>
     );
   }
-  const v = (u - 0.75) / 0.25;
+  const v = (u - 0.73) / 0.27;
   return (
     <g>
       <Sky l="lab" id="s1s3" />
@@ -292,7 +292,7 @@ const S1: ShotFn = ({ t, d }) => {
 };
 // 2: 1945, Raytheon lab: Percy beside the magnetron (name tag) -> close-up of the magnetron, rack focus out to the radar dish
 const S2: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.55]);
+  const u = t / d, c = cutOf(u, [0.51]);
   if (c === 0) return (
     <g>
       <Sky l="lab" id="s2s" />
@@ -301,10 +301,10 @@ const S2: ShotFn = ({ t, d }) => {
       <Waves x={920} y={1150} t={t} spread={60} len={600} n={5} op={0.3} />
       {ST({ t, x: 330, y: 1820, s: 1.75, id: "s2p", expr: "happy", look: 5, pose: { lean: -2, tilt: 4, armR: [70, 70], armL: [-40, 60] } })}
       <Tag x={60} y={240} k={kk(u, 0.02, 0.18)} text="RAYTHEON LAB · 1945" />
-      <Tag x={110} y={1000} k={kk(u, 0.2, 0.34)} text="PERCY SPENCER" size={40} />
+      <Tag x={110} y={1000} k={kk(u, 0.25, 0.36)} text="PERCY SPENCER" size={40} />
     </g>
   );
-  const v = (u - 0.55) / 0.45;
+  const v = (u - 0.51) / 0.49;
   return (
     <g>
       <Sky l="lab" id="s2s2" />
@@ -312,7 +312,7 @@ const S2: ShotFn = ({ t, d }) => {
       <Lyr id="s2m2" z={0}><Magnetron x={430} y={1240} s={1.45} t={t} id="s2m2" /></Lyr>
       <Waves x={760} y={1190} t={t} spread={60} len={700} n={6} op={0.4} />
       <g opacity={kk(v, 0.05, 0.2) * (1 - kk(v, 0.5, 0.6))}><Tag x={110} y={820} k={1} text="MAGNETRON" size={54} /></g>
-      <g opacity={kk(v, 0.55, 0.7)}><Tag x={580} y={700} k={1} text="RADAR" size={54} /></g>
+      <g opacity={kk(v, 0.6, 0.7)}><Tag x={580} y={700} k={1} text="RADAR" size={54} /></g>
     </g>
   );
 };
@@ -334,7 +334,7 @@ const Spools: React.FC<{ t: number }> = ({ t }) => (
   </g>
 );
 const S3: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.12, 0.48]);
+  const u = t / d, c = cutOf(u, [0.14, 0.45]);
   if (c === 0) return (
     <g>
       <g transform={`translate(${-u * 900} 0)`}><Sky l="lab" id="s3r" /><Lab t={t} id="s3rl" /></g>
@@ -344,7 +344,7 @@ const S3: ShotFn = ({ t, d }) => {
     </g>
   );
   if (c === 1) {
-    const v = (u - 0.12) / 0.36;
+    const v = (u - 0.14) / 0.31;
     return (
       <g>
         <Sky l="sepia" id="s3s" />
@@ -359,7 +359,7 @@ const S3: ShotFn = ({ t, d }) => {
       </g>
     );
   }
-  const v = (u - 0.48) / 0.52, sun = ez(v);
+  const v = (u - 0.45) / 0.55, sun = kk(u, 0.7, 0.92);
   const sky = `rgb(${lerp(255, 230, sun)}, ${lerp(196, 120, sun)}, ${lerp(140, 80, sun)})`;
   return (
     <g>
@@ -442,7 +442,7 @@ const MiniMag: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }
   </g>
 );
 const S5: ShotFn = ({ t, d }) => {
-  const u = t / d, n = Math.round(lerp(100, 2600, kk(u, 0.42, 0.85)) / 10) * 10, speed = lerp(2, 14, kk(u, 0.42, 0.85));
+  const u = t / d, n = Math.round(lerp(100, 2600, kk(u, 0.6, 0.82)) / 10) * 10, speed = lerp(2, 14, kk(u, 0.6, 0.82));
   const off = (t * speed) % 140;
   return (
     <g>
@@ -458,13 +458,13 @@ const S5: ShotFn = ({ t, d }) => {
       {Array.from({ length: 22 }).map((_, i) => <circle key={i} cx={-400 + i * 70 + (off % 70)} cy={1475} r={10} fill="#9AA2A6" {...O(2)} />)}
       {Array.from({ length: 12 }).map((_, i) => <MiniMag key={i} x={-280 + i * 140 + off} y={1440} s={1.1} />)}
       <rect x={-400} y={1510} width={SW + 800} height={800} fill="#3A3F3C" />
-      {ST({ kit: PERCY, t, x: 300, y: 1880, s: 1.6, id: "s5p", expr: u > 0.6 ? "laugh" : "determined", look: 6, pose: { lean: 4, tilt: 4, armR: [108, 18], armL: [-30, 40] } })}
+      {ST({ kit: PERCY, t, x: 300, y: 1880, s: 1.6, id: "s5p", expr: u > 0.8 ? "laugh" : "determined", look: 6, pose: { lean: 4, tilt: 4, armR: [108, 18], armL: [-30, 40] } })}
       {/* counter board */}
       <g transform="translate(640 900)">
         <rect x={-300} y={-150} width={600} height={300} rx={20} fill="#1C2220" {...O(7)} />
         <text x={0} y={-80} fontFamily={MONO} fontWeight={700} fontSize={40} textAnchor="middle" fill="#C9D0D3">MAGNETRONS / DAY</text>
-        <text x={0} y={60} fontFamily={MONO} fontWeight={700} fontSize={130} textAnchor="middle" fill={u > 0.84 ? GOLD : "#6CFFB0"}>{n.toLocaleString("en-US")}</text>
-        {u > 0.84 && <Glow id="s5g" x={0} y={20} r={320} color={GOLD} op={0.35} />}
+        <text x={0} y={60} fontFamily={MONO} fontWeight={700} fontSize={130} textAnchor="middle" fill={u > 0.82 ? GOLD : "#6CFFB0"}>{n.toLocaleString("en-US")}</text>
+        {u > 0.82 && <Glow id="s5g" x={0} y={20} r={320} color={GOLD} op={0.35} />}
       </g>
       <Tag x={60} y={240} k={kk(u, 0.02, 0.2)} text="WORLD WAR II · RAYTHEON" />
     </g>
@@ -472,9 +472,9 @@ const S5: ShotFn = ({ t, d }) => {
 };
 // 6: back in the lab: the coworker shrugs, Percy doesn't (X) -> push into his eyes: the glint of the magnetron, an idea
 const S6: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.5]);
+  const u = t / d, c = cutOf(u, [0.68]);
   if (c === 0) {
-    const v = u / 0.5;
+    const v = u / 0.68;
     return (
       <g>
         <Sky l="lab" id="s6s" />
@@ -482,19 +482,19 @@ const S6: ShotFn = ({ t, d }) => {
         {ST({ kit: COWORK, t, x: 300, y: 1820, s: 1.5, id: "s6c", expr: "sly", look: 6, pose: { armR: [130, -110], armL: [-130, 110], tilt: 10 } })}
         {ST({ t, x: 760, y: 1820, s: 1.5, id: "s6p", expr: "determined", look: -6, flip: true, pose: { armR: [100, 35], armL: [-20, 40] }, hold: <GooBar t={t} /> })}
         <Bubble x={300} y={1020} s={popS(t, d * 0.08)} text="MEH." tail={[-20, 90]} />
-        <g opacity={kk(v, 0.45, 0.6)}><path d="M120 1050 L 480 1500 M480 1050 L 120 1500" stroke={RED} strokeWidth={30} strokeLinecap="round" opacity={0.85} /></g>
+        <g opacity={kk(v, 0.7, 0.8)}><path d="M120 1050 L 480 1500 M480 1050 L 120 1500" stroke={RED} strokeWidth={30} strokeLinecap="round" opacity={0.85} /></g>
       </g>
     );
   }
-  const v = (u - 0.5) / 0.5;
+  const v = (u - 0.68) / 0.32;
   return (
     <g>
       <Sky l="lab" id="s6s2" />
       <Lyr id="s6b2" z={2.6} haze={LIGHT.lab.haze}><Lab t={t} id="s6l2" /><Magnetron x={900} y={1100} s={0.9} t={t} id="s6m" /></Lyr>
       <Bokeh t={t} n={18} colors={["#FFB070", "#FFD38A", "#9CC8FF"]} y0={500} y1={1300} />
-      {ST({ t, x: 470, y: 2460, s: 3.4, id: "s6p2", expr: v < 0.45 ? "sly" : "starry", fx: v > 0.45 ? ["sparkle"] : [], look: 6, pose: { tilt: 4 } })}
+      {ST({ t, x: 470, y: 2460, s: 3.4, id: "s6p2", expr: v < 0.22 ? "sly" : "starry", fx: v > 0.22 ? ["sparkle"] : [], look: 6, pose: { tilt: 4 } })}
       <g opacity={0.7}>{[0, 1].map((i) => <path key={i} d={`M${470 + 3.4 * (i ? 36 : -8) * 1.0 - 30} ${2460 - 3.4 * 336} q 20 -14 40 0`} stroke="#FFB070" strokeWidth={8} fill="none" />)}</g>
-      <g transform={`translate(820 900) scale(${popS(t, d * 0.75) * 1.6})`} opacity={popS(t, d * 0.75) > 0 ? 1 : 0}><Bulb x={0} y={0} acc={GOLD} /></g>
+      <g transform={`translate(820 900) scale(${popS(t, d * 0.78) * 1.6})`} opacity={popS(t, d * 0.78) > 0 ? 1 : 0}><Bulb x={0} y={0} acc={GOLD} /></g>
     </g>
   );
 };
@@ -517,13 +517,13 @@ const S7: ShotFn = ({ t, d }) => {
 };
 // 8: POP: kernels burst toward the lens -> wide: popcorn rains over the lab, Percy laughs, coworkers catch it
 const S8: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.3]);
+  const u = t / d, c = cutOf(u, [0.4]);
   const corn = (n: number, k: number, cx: number, cy: number, spread: number, big = 1) => Array.from({ length: n }).map((_, i) => {
     const a = rnd(i * 3 + 1) * Math.PI * 2, sp = (0.4 + rnd(i * 5 + 2)) * spread, kk2 = cl(k - rnd(i + 9) * 0.3);
     return kk2 > 0 ? <Kernel key={i} x={cx + Math.cos(a) * sp * kk2} y={cy + Math.sin(a) * sp * kk2 * 0.8 + kk2 * kk2 * 300} r={(22 + rnd(i) * 18) * big} rot={t * 6 + i * 40} /> : null;
   });
   if (c === 0) {
-    const v = u / 0.3;
+    const v = kk(u, 0.02, 0.4);
     return (
       <g>
         <Sky l="lab" id="s8s" />
@@ -532,11 +532,11 @@ const S8: ShotFn = ({ t, d }) => {
         <PopBag x={530} y={1440} s={1.1} puff={1} t={t} rot={-6} />
         {corn(16, v * 1.3, 540, 1080, 700)}
         <Lyr id="s8f" z={-1.6}>{corn(5, v * 1.2, 540, 1000, 1100, 3)}</Lyr>
-        <Burst x={560} y={760} s={popS(t, d * 0.05) * 0.9} text="POP!" size={130} />
+        {[0.03, 0.16, 0.27].map((p, i) => <Burst key={i} x={[560, 330, 760][i]} y={[760, 980, 1180][i]} s={popS(t, d * p) * [0.9, 0.7, 0.8][i]} text="POP!" size={130} rot={[-6, 8, -12][i]} />)}
       </g>
     );
   }
-  const v = (u - 0.3) / 0.7;
+  const v = (u - 0.4) / 0.6;
   return (
     <g>
       <Sky l="lab" id="s8s2" />
@@ -552,9 +552,9 @@ const S8: ShotFn = ({ t, d }) => {
 };
 // 9: an egg goes into a kettle by the horn -> a coworker leans in for a closer look while the kettle trembles; Percy backs off
 const S9: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.35]);
+  const u = t / d, c = cutOf(u, [0.4]);
   if (c === 0) {
-    const v = u / 0.35, down = kk(v, 0.1, 0.7);
+    const v = u / 0.4, down = kk(v, 0.1, 0.7);
     return (
       <g>
         <Sky l="lab" id="s9s" />
@@ -569,7 +569,7 @@ const S9: ShotFn = ({ t, d }) => {
       </g>
     );
   }
-  const v = (u - 0.35) / 0.65, shake = kk(v, 0.1, 1);
+  const v = (u - 0.4) / 0.6, shake = kk(v, 0.1, 1);
   return (
     <g>
       <Sky l="lab" id="s9s2" />
@@ -619,7 +619,7 @@ const S11: ShotFn = ({ t, d }) => {
       <Waves x={540} y={1150} t={t} dir={-90} spread={160} len={1000} n={7} op={0.35} />
       {Array.from({ length: 10 }).map((_, i) => <Kernel key={i} x={rnd(i + 3) * SW} y={700 + rnd(i + 8) * 900 + Math.sin(t * 0.08 + i) * 30} r={22} rot={t * 2 + i * 50} />)}
       {ST({ t, x: 540, y: 2100, s: 2.3, id: "s11p", expr: "happy", fx: ["sparkle"], look: 2, pose: { lean: 2, tilt: 6, armR: [128, 30], armL: [-40, 70] } })}
-      <Stamp x={540} y={880} s={popS(t, d * 0.45) * 0.82} text="MICROWAVE COOKING" w={980} size={84} color={GOLD} rot={-6} />
+      <Stamp x={540} y={880} s={popS(t, d * 0.5) * 0.82} text="MICROWAVE COOKING" w={980} size={84} color={GOLD} rot={-6} />
     </g>
   );
 };
@@ -634,16 +634,16 @@ const S12: ShotFn = ({ t, d }) => {
         <Lyr id="s12b" z={1.8} haze={LIGHT.lab.haze}><Lab t={t} id="s12l" floor={1700} /></Lyr>
         <Radarange x={660} y={1760} s={1.24} t={t} id="s12r" />
         {ST({ t, x: 260, y: 1760, s: 1.6, id: "s12p", expr: v < 0.5 ? "shocked" : "happy", look: 4, pose: { tilt: -16, armR: [70, 60], armL: [-30, 40] } })}
-        <g opacity={kk(v, 0.35, 0.55)}>
+        <g opacity={kk(v, 0.45, 0.6)}>
           <path d={`M980 1760 V ${1760 - 1240}`} stroke={GOLD} strokeWidth={10} />
           {Array.from({ length: 7 }).map((_, i) => <path key={i} d={`M960 ${1760 - i * 206} H 1000`} stroke={GOLD} strokeWidth={8} />)}
-          <g transform={`translate(960 ${1760 - 1240 * kk(v, 0.35, 0.8)})`}><rect x={-160} y={-40} width={150} height={70} rx={10} fill={INK} /><text x={-85} y={10} fontFamily={MONO} fontWeight={700} fontSize={44} textAnchor="middle" fill={GOLD}>6 FT</text></g>
+          <g transform={`translate(960 ${1760 - 1240 * kk(v, 0.55, 0.87)})`}><rect x={-160} y={-40} width={150} height={70} rx={10} fill={INK} /><text x={-85} y={10} fontFamily={MONO} fontWeight={700} fontSize={44} textAnchor="middle" fill={GOLD}>6 FT</text></g>
         </g>
         <Tag x={60} y={240} k={kk(v, 0.05, 0.25)} text="RADARANGE · 1947" />
       </g>
     );
   }
-  const v = (u - 0.55) / 0.45, push = v * 60, needle = lerp(-120, 120, kk(v, 0.25, 0.8));
+  const v = (u - 0.55) / 0.45, push = v * 60, needle = lerp(-120, 120, kk(v, 0.15, 0.5));
   return (
     <g>
       <Sky l="lab" id="s12s2" />
@@ -658,7 +658,7 @@ const S12: ShotFn = ({ t, d }) => {
         <circle r={170} fill="#F3EEE2" {...O(8)} />
         {Array.from({ length: 9 }).map((_, i) => { const a = (-120 + i * 30) * Math.PI / 180; return <path key={i} d={`M${Math.sin(a) * 130} ${-Math.cos(a) * 130} L ${Math.sin(a) * 155} ${-Math.cos(a) * 155}`} stroke={INK} strokeWidth={6} />; })}
         <path d={`M0 0 L ${Math.sin(needle * Math.PI / 180) * 130} ${-Math.cos(needle * Math.PI / 180) * 130}`} stroke={RED} strokeWidth={10} strokeLinecap="round" /><circle r={14} fill={INK} />
-        <text x={0} y={90} fontFamily={MONO} fontWeight={700} fontSize={50} textAnchor="middle" fill={INK}>{Math.round(lerp(0, 750, kk(v, 0.25, 0.8)))} LB</text>
+        <text x={0} y={90} fontFamily={MONO} fontWeight={700} fontSize={50} textAnchor="middle" fill={INK}>{Math.round(lerp(0, 750, kk(v, 0.15, 0.5)))} LB</text>
       </g>
     </g>
   );
@@ -672,9 +672,9 @@ const House: React.FC<{ x: number; y: number; on: number }> = ({ x, y, on }) => 
   </g>
 );
 const S13: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.5]);
+  const u = t / d, c = cutOf(u, [0.25]);
   if (c === 0) {
-    const v = u / 0.5;
+    const v = u / 0.25;
     return (
       <g>
         <Sky l="night" id="s13s" />
@@ -692,14 +692,14 @@ const S13: ShotFn = ({ t, d }) => {
       </g>
     );
   }
-  const v = (u - 0.5) / 0.5;
+  const v = (u - 0.25) / 0.75;
   return (
     <g>
       <Sky l="night" id="s13s2" />
       <rect x={-400} y={1500} width={SW + 800} height={800} fill="#1E2A3A" />
-      {Array.from({ length: 10 }).map((_, i) => { const r = Math.floor(i / 5), cI = i % 5, on = i === 7 ? 0 : kk(v, 0.05 + i * 0.05, 0.12 + i * 0.05);
+      {Array.from({ length: 10 }).map((_, i) => { const r = Math.floor(i / 5), cI = i % 5, on = i === 7 ? 0 : kk(v, 0.03 + i * 0.035, 0.08 + i * 0.035);
         return <House key={i} x={140 + cI * 200} y={1000 + r * 330} on={on} />; })}
-      <T x={540} y={1700} size={190} color={GOLD} outline w={900}>{`${Math.min(9, Math.floor(kk(v, 0.05, 0.6) * 9.99))} / 10`}</T>
+      <T x={540} y={1700} size={190} color={GOLD} outline w={900}>{`${Math.min(9, Math.floor(kk(v, 0.03, 0.4) * 9.99))} / 10`}</T>
       <T x={540} y={1800} size={44} color="#FFF4D6" w={700}>AMERICAN HOMES</T>
     </g>
   );
@@ -747,7 +747,7 @@ const S14: ShotFn = ({ t, d }) => {
       <Lyr id="s14b3" z={2.6} haze={LIGHT.interior.haze}>{Office}</Lyr>
       {ST({ kit: PERCY_SUIT, t, x: 520, y: 2420, s: 3.3, id: "s14p3", expr: "calm", look: 0, pose: { armR: [70, 70], armL: [-20, 30] },
         hold: <g transform="rotate(-20) scale(0.14)"><Bill x={0} y={0} /><Bill x={30} y={40} rot={8} /></g> })}
-      <Bubble x={820} y={1040} s={popS(t, d * 0.8)} text="..." size={70} tail={[-80, 90]} />
+      <Bubble x={820} y={1040} s={popS(t, d * 0.88)} text="..." size={70} tail={[-80, 90]} />
     </g>
   );
 };
@@ -785,22 +785,22 @@ export const SPENCER_SHOTS: { fn: ShotFn; light: Light }[] = [
 ];
 // camera: kf [u, x, y, zoom] with near-duplicate keys at cuts (hard cut), foc [u, focus] (0 = the character plane)
 export const SPENCER_CAMS: Cam[] = [
-  { f0: [540, 960], z0: 1, z1: 1, kf: [[0, 540, 960, 1], [0.42, 560, 1060, 1.16], [0.45, 560, 1060, 1.16], [0.451, 520, 1200, 1.0], [0.74, 520, 1180, 1.14], [0.75, 520, 1180, 1.14], [0.751, 640, 1300, 1.0], [1, 660, 1260, 1.1]],
-    foc: [[0, 0], [1, 0]], punch: [0.46, 0.76], shakeU: [0.46, 0.52] },
-  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 1100, 1.0], [0.4, 380, 1280, 1.22], [0.55, 380, 1280, 1.22], [0.551, 520, 1200, 1.0], [1, 640, 1000, 1.12]],
-    foc: [[0, 0], [0.55, 0], [0.75, 0], [0.86, 2.2]] },
-  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 960, 1.0], [0.12, 540, 960, 1.0], [0.121, 540, 1300, 1.0], [0.48, 300, 1300, 1.18], [0.481, 540, 1300, 1.0], [1, 420, 1350, 1.16]], punch: [0.13] },
+  { f0: [540, 960], z0: 1, z1: 1, kf: [[0, 540, 960, 1], [0.4, 560, 1060, 1.16], [0.42, 560, 1060, 1.16], [0.421, 520, 1200, 1.0], [0.72, 520, 1180, 1.14], [0.73, 520, 1180, 1.14], [0.731, 640, 1300, 1.0], [1, 660, 1260, 1.1]],
+    foc: [[0, 0], [1, 0]], punch: [0.43, 0.58], shakeU: [0.43, 0.49] },
+  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 1100, 1.0], [0.4, 380, 1280, 1.22], [0.51, 380, 1280, 1.22], [0.511, 520, 1200, 1.0], [1, 640, 1000, 1.12]],
+    foc: [[0, 0], [0.51, 0], [0.78, 0], [0.86, 2.2]] },
+  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 960, 1.0], [0.14, 540, 960, 1.0], [0.141, 540, 1300, 1.0], [0.45, 300, 1300, 1.18], [0.451, 540, 1300, 1.0], [1, 420, 1350, 1.16]], punch: [0.03, 0.48] },
   { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 1000, 1.0], [0.25, 540, 900, 1.1], [0.4, 540, 800, 1.3], [0.401, 540, 1300, 1.0], [1, 380, 1350, 1.18]] },
-  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 260, 1400, 1.2], [0.4, 260, 1400, 1.12], [0.6, 600, 1000, 1.0], [1, 640, 950, 1.12]], punch: [0.86], foc: [[0, 0], [0.4, 0], [0.6, -0.4]] },
-  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 1300, 1.0], [0.5, 540, 1300, 1.08], [0.501, 470, 1250, 1.0], [0.75, 470, 1300, 1.18], [1, 520, 1300, 1.32]], punch: [0.32, 0.76] },
+  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 260, 1400, 1.2], [0.36, 260, 1400, 1.12], [0.5, 600, 1000, 1.0], [1, 640, 950, 1.12]], punch: [0.81], foc: [[0, 0], [0.36, 0], [0.5, -0.4]] },
+  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 1300, 1.0], [0.68, 540, 1300, 1.08], [0.681, 470, 1250, 1.0], [0.85, 470, 1300, 1.18], [1, 520, 1300, 1.3]], punch: [0.5, 0.77] },
   { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 500, 1200, 1.0], [1, 600, 1250, 1.16]], foc: [[0, 1.3], [0.3, 1.3], [0.5, 0], [1, 0]] },
-  { f0: [540, 960], z0: 1, z1: 1, kf: [[0, 540, 1100, 1.12], [0.3, 540, 1100, 1.0], [0.301, 540, 1300, 1.0], [1, 540, 1250, 1.1]], shakeU: [0.0, 0.18], punch: [0.04, 0.36, 0.55] },
-  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 500, 1300, 1.0], [0.35, 500, 1250, 1.1], [0.351, 560, 1400, 1.0], [1, 560, 1320, 1.3]], foc: [[0, 0], [1, 0]] },
+  { f0: [540, 960], z0: 1, z1: 1, kf: [[0, 540, 1100, 1.12], [0.4, 540, 1100, 1.0], [0.401, 540, 1300, 1.0], [1, 540, 1250, 1.1]], shakeU: [0.02, 0.36], punch: [0.03, 0.16, 0.27, 0.44] },
+  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 500, 1300, 1.0], [0.4, 500, 1250, 1.1], [0.401, 560, 1400, 1.0], [1, 560, 1320, 1.3]], foc: [[0, 0], [1, 0]] },
   { f0: [540, 960], z0: 1, z1: 1, kf: [[0, 540, 1300, 1.0], [0.15, 540, 1300, 1.25], [0.151, 500, 1300, 1.12], [1, 500, 1250, 1.0]], shakeU: [0.0, 0.3], punch: [0.16] },
-  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 1400, 1.0], [1, 540, 1300, 1.18]], punch: [0.46] },
+  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 1400, 1.0], [1, 540, 1300, 1.18]], punch: [0.52] },
   { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 560, 1700, 1.15], [0.45, 560, 800, 1.0], [0.55, 560, 1000, 1.0], [0.551, 540, 1200, 1.0], [1, 540, 1100, 1.1]], shakeU: [0.6, 0.66] },
-  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 420, 1300, 1.0], [0.5, 460, 1250, 1.12], [0.501, 540, 1250, 1.0], [1, 540, 1250, 1.06]] },
-  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 1300, 1.0], [0.4, 540, 1300, 1.08], [0.401, 540, 1100, 1.0], [0.72, 540, 1150, 1.1], [0.721, 520, 1300, 1.0], [1, 520, 1300, 1.14]], punch: [0.6], foc: [[0, 0], [1, 0]] },
+  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 420, 1300, 1.0], [0.25, 460, 1250, 1.08], [0.251, 540, 1250, 1.0], [1, 540, 1250, 1.06]], punch: [0.27, 0.42] },
+  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 1300, 1.0], [0.4, 540, 1300, 1.08], [0.401, 540, 1100, 1.0], [0.72, 540, 1150, 1.1], [0.721, 520, 1300, 1.0], [1, 520, 1300, 1.14]], punch: [0.8], foc: [[0, 0], [1, 0]] },
   { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 960, 1.0], [1, 540, 960, 1.0]], foc: [[0, 0], [1, 0]] },
 ];
 export const SPENCER_KEYS: string[][] = [
