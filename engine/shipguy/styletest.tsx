@@ -93,58 +93,88 @@ const St1: Tpl = ({ t }) => {
   );
 };
 
-// 2. first person at the oar: below the top deck, your forearms and hands on the oar handle, the rower ahead pulling with you
-const BackOf: React.FC<{ x: number; y: number; s: number; hairC: string; lean: number; bald?: boolean; tunic?: string }> = ({ x, y, s, hairC, lean, bald, tunic = "#d8c29a" }) => (
+// 2. first person at the oar (redrawn 2026-12-03, owner: rowing shot "not convincing"): you sit on a bench below deck,
+// your own hands grip your oar; the line of rowers ahead pulls the same stroke, every oar runs to a bright oar-port in the hull
+const SK = "#fbfaf7";
+const BackOf: React.FC<{ x: number; y: number; s: number; hairC: string; lean: number; bald?: boolean; tunic?: string; sweat?: boolean }> = ({ x, y, s, hairC, lean, bald, tunic = "#d8c29a", sweat }) => (
   <g transform={`translate(${x} ${y}) scale(${s}) rotate(${lean})`}>
-    {[-1, 1].map((sd) => <path key={sd} d={`M${sd * 56} -150 Q ${sd * 120} -100 ${sd * 120} -20`} stroke={INK} strokeWidth={16} fill="none" strokeLinecap="round" />)}
+    {/* elbows out to the sides, hands forward on the oar (hidden by the body) */}
+    {[-1, 1].map((sd) => <g key={sd}>
+      <polyline points={`${sd * 54},-160 ${sd * 112},-96 ${sd * 40},-70`} fill="none" stroke={INK} strokeWidth={34} strokeLinejoin="round" strokeLinecap="round" />
+      <polyline points={`${sd * 54},-160 ${sd * 112},-96 ${sd * 40},-70`} fill="none" stroke={SK} strokeWidth={20} strokeLinejoin="round" strokeLinecap="round" />
+    </g>)}
     <path d="M-72 0 Q -84 -120 -62 -184 Q 0 -204 62 -184 Q 84 -120 72 0 Z" fill={tunic} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
     <path d="M-40 -150 Q 0 -120 40 -150" stroke="#000" strokeWidth={10} fill="none" opacity={0.12} />
     <path d="M-6 -176 L -2 -12" stroke="#000" strokeWidth={6} opacity={0.12} />
-    <circle cx={0} cy={-262} r={86} fill="#f6f5f2" stroke={INK} strokeWidth={8} />
-    {!bald && <path d="M-88 -252 Q -96 -352 0 -352 Q 96 -352 88 -252 Q 66 -228 40 -236 Q 0 -222 -40 -236 Q -66 -228 -88 -252 Z" fill={hairC} stroke={INK} strokeWidth={7} />}
-    {bald && <path d="M-88 -252 Q -84 -202 -60 -188 M88 -252 Q 84 -202 60 -188" stroke={hairC} strokeWidth={16} fill="none" />}
-    {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * 86} cy={-258} rx={14} ry={22} fill="#f6f5f2" stroke={INK} strokeWidth={6} />)}
-    {/* sweat */}
-    <path d="M60 -300 q 6 10 0 16 q -6 -6 0 -16 Z" fill="#9fd3ee" stroke={INK} strokeWidth={3} />
+    {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * 84} cy={-258} rx={16} ry={24} fill={SK} stroke={INK} strokeWidth={6} />)}
+    <circle cx={0} cy={-262} r={86} fill={SK} stroke={INK} strokeWidth={8} />
+    {!bald && <path d="M-88 -248 Q -98 -352 0 -352 Q 98 -352 88 -248 Q 70 -214 44 -206 Q 0 -196 -44 -206 Q -70 -214 -88 -248 Z" fill={hairC} stroke={INK} strokeWidth={7} strokeLinejoin="round" />}
+    {bald && <path d="M-86 -246 Q -80 -200 -56 -186 Q 0 -176 56 -186 Q 80 -200 86 -246" stroke={hairC} strokeWidth={22} fill="none" strokeLinecap="round" />}
+    {sweat && <path d="M50 -196 q 7 12 0 19 q -7 -7 0 -19 Z" fill="#9fd3ee" stroke={INK} strokeWidth={3} />}
   </g>
 );
+/** your own fist closed round the oar shaft, seen from behind: back of the hand, knuckles on top, forearm coming up from below */
+const MyFist: React.FC<{ x: number; y: number; side: -1 | 1 }> = ({ x, y, side }) => {
+  const arm = `M${x + side * 260} 1160 Q ${x + side * 120} ${y + 120} ${x} ${y + 26}`;
+  return (
+    <g>
+      <path d={arm} stroke={INK} strokeWidth={112} fill="none" strokeLinecap="round" />
+      <path d={arm} stroke={SK} strokeWidth={94} fill="none" strokeLinecap="round" />
+      <path d={`M${x + side * 230} 1140 Q ${x + side * 110} ${y + 130} ${x + side * 26} ${y + 50}`} stroke="#cfd6dc" strokeWidth={30} fill="none" strokeLinecap="round" opacity={0.6} />
+      <rect x={x - 84} y={y - 58} width={168} height={112} rx={46} fill={SK} stroke={INK} strokeWidth={8} />
+      {/* knuckles and the curled fingers wrapping over the shaft */}
+      <path d={`M${x - 70} ${y - 30} Q ${x - 52} ${y - 52} ${x - 34} ${y - 30} Q ${x - 17} ${y - 52} ${x} ${y - 30} Q ${x + 17} ${y - 52} ${x + 34} ${y - 30} Q ${x + 52} ${y - 52} ${x + 70} ${y - 30}`} fill="none" stroke={INK} strokeWidth={5} opacity={0.55} />
+      {[-35, 0, 35].map((fx) => <path key={fx} d={`M${x + fx} ${y - 30} L ${x + fx} ${y + 6}`} stroke={INK} strokeWidth={5} opacity={0.4} strokeLinecap="round" />)}
+      {/* thumb on the inner side */}
+      <ellipse cx={x - side * 78} cy={y + 8} rx={30} ry={22} fill={SK} stroke={INK} strokeWidth={7} transform={`rotate(${side * 25} ${x - side * 78} ${y + 8})`} />
+    </g>
+  );
+};
 const St2: Tpl = ({ t }) => {
   const beat = Math.sin(t * 0.35);
+  // rowers ahead of you, nearest first (perspective: smaller and higher toward the bow)
+  const row = [0.8, 0.47, 0.32, 0.24, 0.19, 0.16];
+  const hair = ["#8a5a2a", "#2a1a14", "#9a9088", "#5a3a22", "#c9a23a", "#3a2a20"];
+  const tunic = ["#c9c3b0", "#a8b8c8", "#d8c29a", "#9ab08a", "#d8c29a", "#b8a080"];
+  const P = (k: number) => { const sc = row[k]; return { sc, x: 800 + sc * 90, y: 380 + sc * 760, wx: 1180 + sc * 760 }; };
   return (
     <AbsoluteFill>
       <Svg>
-        <Blur id="b2-far" sd={3} /><Blur id="b2-mid" sd={1.5} />
-        <defs><radialGradient id="st2-glow" cx="0.5" cy="0.45" r="0.7"><stop offset="0" stopColor="#c9945a" /><stop offset="1" stopColor="#2a1c12" /></radialGradient></defs>
+        <Blur id="b2-far" sd={2.5} /><Blur id="b2-left" sd={6} />
+        <defs><radialGradient id="st2-glow" cx="0.6" cy="0.45" r="0.75"><stop offset="0" stopColor="#c08a52" /><stop offset="1" stopColor="#2a1c12" /></radialGradient></defs>
         <rect width={W} height={H} fill="url(#st2-glow)" />
-        {/* the curved hull ribs and the deck above with light coming through the gaps */}
-        {Array.from({ length: 7 }).map((_, i) => <path key={i} d={`M${-100 + i * 340} 0 Q ${80 + i * 300} 520 ${-40 + i * 320} 1080`} stroke="#3a2818" strokeWidth={30 - i * 2} fill="none" opacity={0.7} />)}
-        <rect x={0} y={0} width={W} height={150} fill="#2a1c12" />
-        {Array.from({ length: 9 }).map((_, i) => <rect key={i} x={i * 220} y={150} width={200} height={14} fill="#fff2c8" opacity={0.5} />)}
-        {Array.from({ length: 9 }).map((_, i) => <path key={`l${i}`} d={`M${i * 220} 164 L ${i * 220 - 180} 1080 L ${i * 220 + 20} 1080 L ${i * 220 + 200} 164 Z`} fill="#fff2c8" opacity={0.05} />)}
-        {/* rows of rowers ahead (both sides), getting smaller toward the bow */}
-        <g filter="url(#b2-far)">
-          {Array.from({ length: 5 }).map((_, i) => <line key={`ol${i}`} x1={640 - i * 70 - 40} y1={640 - i * 26} x2={640 - i * 70 - 360 + beat * 30} y2={820 - i * 26} stroke="#7a5432" strokeWidth={18 - i * 2} />)}
-          {Array.from({ length: 5 }).map((_, i) => <line key={`or${i}`} x1={1280 + i * 70 + 40} y1={640 - i * 26} x2={1280 + i * 70 + 360 - beat * 30} y2={820 - i * 26} stroke="#7a5432" strokeWidth={18 - i * 2} />)}
-          {Array.from({ length: 5 }).map((_, i) => <BackOf key={`l${i}`} x={640 - i * 70} y={660 - i * 26} s={0.42 - i * 0.05} hairC={["#2a1a14", "#8a5a2a", "#5a3a22", "#b8b0a8", "#3a2a20"][i]} lean={beat * 7} bald={i === 3} tunic={["#d8c29a", "#a8b8c8", "#c9c3b0", "#d9b46a", "#b8a080"][i]} />)}
-          {Array.from({ length: 5 }).map((_, i) => <BackOf key={`r${i}`} x={1280 + i * 70} y={660 - i * 26} s={0.42 - i * 0.05} hairC={["#5a3a22", "#2a1a14", "#c9a23a", "#3a2a20", "#7a7068"][i]} lean={beat * 7} tunic={["#c9c3b0", "#d8c29a", "#9ab08a", "#d8c29a", "#a8b8c8"][i]} />)}
-          <Actor a="talk" t={t} x={960} y={520} s={0.2} id="flt" outfit="greek" over={{ look: greekLook(5), face: { eyes: "closed", brows: "up", mouth: "o" }, blink: true }} />
+        <rect x={640} y={360} width={540} height={280} fill="#6a4628" opacity={0.6} />
+        {/* the deck above, light coming through the plank gaps */}
+        <path d={`M0 0 L ${W} 0 L ${W} 120 L 1180 360 L 640 360 L 0 160 Z`} fill="#2a1c12" />
+        {/* cross-beams of the deck, closer together toward the bow, thin bright gaps between them */}
+        {[0, 70, 150, 210, 256, 292, 320, 342].map((y, i) => { const k = y / 360, xl = 640 * k, xr = W - (W - 1180) * k - 0, yr = 120 + (y / 360) * 240;
+          return <g key={i}><path d={`M${xl} ${y + 160 * (1 - k)} L ${xr} ${y * 0 + yr}`} stroke="#fff2c8" strokeWidth={Math.max(2, 7 * (1 - k))} opacity={0.4} /></g>; })}
+        {/* the hull wall on the right, planks running to the bow */}
+        <path d={`M${W} 120 L 1180 360 L 1180 640 L ${W} 1080 Z`} fill="#5a3c22" />
+        {Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M${W} ${220 + i * 150} L 1180 ${400 + i * 44}`} stroke="#3e2816" strokeWidth={6} />)}
+        {/* sunlight beams from the oar-ports */}
+        {row.map((_, k) => { const q = P(k); const py = q.y - 120 * q.sc; return <path key={k} d={`M${q.wx} ${py - 40 * q.sc} L ${q.wx - 700 * q.sc} ${py + 500 * q.sc} L ${q.wx - 420 * q.sc} ${py + 560 * q.sc} L ${q.wx} ${py + 40 * q.sc} Z`} fill="#fff2c8" opacity={0.08} />; })}
+        {/* the other side of the ship, across the gangway: soft and dim */}
+        <g filter="url(#b2-left)" opacity={0.75}>
+          {row.slice(0, 5).map((sc, k) => <BackOf key={k} x={430 - sc * 300} y={470 + sc * 600} s={sc * 0.9} hairC={hair[(k + 3) % 6]} lean={beat * 6} tunic={tunic[(k + 2) % 6]} />)}
         </g>
-        {/* the rower right in front of you, pulling */}
-        <g filter="url(#b2-mid)"><BackOf x={960} y={1060} s={1.05} hairC="#8a5a2a" lean={beat * 9} tunic="#c9c3b0" /></g>
-        {/* his oar and yours */}
-        <path d={`M300 ${700 + beat * 14} L 1920 ${560 + beat * 14}`} stroke="#7a5432" strokeWidth={34} strokeLinecap="round" opacity={0.85} />
-        <path d={`M-60 ${930 + beat * 22} L 1980 ${850 + beat * 22}`} stroke="#a8784a" strokeWidth={80} strokeLinecap="round" />
-        <path d={`M-60 ${905 + beat * 22} L 1980 ${825 + beat * 22}`} stroke="#c9945a" strokeWidth={12} strokeLinecap="round" />
-        {/* your forearms (sleeves) and hands */}
-        {[700, 1180].map((x, i) => {
-          const y = 905 + beat * 22 - (x - 700) * 0.04;
-          return <g key={i}>
-            <path d={`M${i === 0 ? 360 : 1520} 1120 Q ${i === 0 ? 520 : 1360} 1010 ${x + (i === 0 ? -30 : 30)} ${y + 20}`} stroke="#d8c29a" strokeWidth={110} fill="none" strokeLinecap="round" />
-            <path d={`M${i === 0 ? 360 : 1520} 1120 Q ${i === 0 ? 520 : 1360} 1010 ${x + (i === 0 ? -30 : 30)} ${y + 20}`} stroke="#000" strokeWidth={110} fill="none" strokeLinecap="round" opacity={0.08} />
-            <ellipse cx={x} cy={y} rx={76} ry={56} fill="#fff" stroke={INK} strokeWidth={8} />
-            {[-40, -14, 12, 38].map((fx) => <path key={fx} d={`M${x + fx} ${y - 44} Q ${x + fx + 4} ${y - 6} ${x + fx} ${y + 34}`} stroke={INK} strokeWidth={4} fill="none" opacity={0.45} />)}
+        {/* the line of rowers ahead of you, each oar running to its port */}
+        {row.slice().reverse().map((_, rk) => {
+          const k = row.length - 1 - rk, q = P(k), oy = q.y - 110 * q.sc + beat * 14 * q.sc;
+          const body = <BackOf x={q.x} y={q.y} s={q.sc} hairC={hair[k]} lean={beat * 7} bald={k === 2} tunic={tunic[k]} sweat={k === 0} />;
+          return <g key={k} filter={k > 1 ? "url(#b2-far)" : undefined}>
+            <path d={`M${q.x} ${oy} L ${q.wx} ${oy - 10 * q.sc}`} stroke="#8a6038" strokeWidth={26 * q.sc} strokeLinecap="round" />
+            <ellipse cx={q.wx} cy={oy - 10 * q.sc} rx={14 * q.sc} ry={30 * q.sc} fill="#fff2c8" />
+            <rect x={q.x - 150 * q.sc} y={q.y - 30 * q.sc} width={300 * q.sc + (q.wx - q.x) * 0.5} height={40 * q.sc} fill="#6e4a2a" stroke={INK} strokeWidth={6 * q.sc} />
+            {body}
           </g>;
         })}
+        {/* your oar: the handle right in front of you, running out to the hull */}
+        <path d={`M-80 ${1000 + beat * 22} L 1980 ${880 + beat * 22}`} stroke={INK} strokeWidth={84} strokeLinecap="round" />
+        <path d={`M-80 ${1000 + beat * 22} L 1980 ${880 + beat * 22}`} stroke="#a8784a" strokeWidth={68} strokeLinecap="round" />
+        <path d={`M-80 ${984 + beat * 22} L 1980 ${864 + beat * 22}`} stroke="#c9945a" strokeWidth={12} strokeLinecap="round" />
+        {/* your hands */}
+        {[[700, -1], [1120, 1]].map(([x, sd]) => <MyFist key={x} x={x} y={959 + beat * 22 - (x - 700) * 0.0586} side={sd as -1 | 1} />)}
         <Dust t={t} n={40} />
         <defs><radialGradient id="st2-vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.55" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.55" /></radialGradient></defs><rect width={W} height={H} fill="url(#st2-vig)" />
       </Svg>
