@@ -12,6 +12,7 @@ export type Helmet = "none" | "attic" | "pilos" | "corinthian" | "tiara" | "cap"
 export type Look = {
   hair?: Hair; hairC?: string; beard?: Beard; beardC?: string; stache?: Stache;
   helmet?: Helmet; helmetC?: string; crest?: string; age?: number; ears?: boolean; scar?: boolean; freckles?: boolean; brows?: "thick" | "normal";
+  nose?: "none" | "small" | "big" | "hook"; tunicC?: string; cloakC?: string; armour?: string;
 };
 
 export const HAIR_C = ["#2a1a14", "#5a3a22", "#8a5a2a", "#c9a23a", "#3a2a20", "#7a7068", "#b8b0a8", "#e8e4dc"];
@@ -30,10 +31,10 @@ export const LookBack: React.FC<{ look?: Look; skin: string }> = ({ look, skin }
       {(b === "short" || b === "full" || b === "long") && (
         <g>
           <path d={b === "short"
-            ? "M-86 34 Q -90 84 -40 100 Q 0 112 40 100 Q 90 84 86 34 Q 66 52 40 60 Q 0 70 -40 60 Q -66 52 -86 34 Z"
+            ? "M-64 54 Q -66 92 -34 104 Q 0 114 34 104 Q 66 92 64 54 Q 48 64 30 66 Q 0 72 -30 66 Q -48 64 -64 54 Z"
             : b === "full"
-              ? "M-80 36 Q -88 104 -36 128 Q 0 140 36 128 Q 88 104 80 36 Q 64 52 38 60 Q 0 70 -38 60 Q -64 52 -80 36 Z"
-              : "M-80 36 Q -88 120 -34 168 Q 0 190 34 168 Q 88 120 80 36 Q 64 52 38 60 Q 0 70 -38 60 Q -64 52 -80 36 Z"} fill={c} {...S(6)} />
+              ? "M-70 48 Q -78 108 -34 128 Q 0 140 34 128 Q 78 108 70 48 Q 54 60 34 64 Q 0 72 -34 64 Q -54 60 -70 48 Z"
+              : "M-70 48 Q -78 124 -32 168 Q 0 190 32 168 Q 78 124 70 48 Q 54 60 34 64 Q 0 72 -34 64 Q -54 60 -70 48 Z"} fill={c} {...S(6)} />
           <ellipse cx={0} cy={46} rx={30} ry={15} fill={skin} />
         </g>
       )}
@@ -60,6 +61,9 @@ export const LookFront: React.FC<{ look?: Look; skin: string }> = ({ look, skin 
       {look.freckles && <g fill="#c9895a" opacity={0.7}>{[-1, 1].map((sd) => [0, 1, 2].map((i) => <circle key={`${sd}${i}`} cx={sd * (44 + i * 8)} cy={18 + (i % 2) * 6} r={3} />))}</g>}
       {look.scar && <path d="M40 -44 L 58 4 M44 -30 l 10 -4 M50 -16 l 10 -4" stroke="#b8505a" strokeWidth={4} fill="none" strokeLinecap="round" />}
       {look.brows === "thick" && [-1, 1].map((sd) => <path key={sd} d={`M${sd * 18} -36 Q ${sd * 34} -46 ${sd * 52} -36`} stroke={hc} strokeWidth={12} fill="none" strokeLinecap="round" />)}
+      {look.nose === "small" && <path d="M-4 6 Q 8 16 -2 22" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />}
+      {look.nose === "big" && <path d="M-6 -2 Q 22 18 -4 26" stroke={INK} strokeWidth={6} fill="#f6f5f2" strokeLinecap="round" />}
+      {look.nose === "hook" && <path d="M-6 -8 Q 26 4 10 22 L -4 22" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />}
       {/* mustache: between the nose line and the mouth (y 18..36), never over the mouth */}
       {st === "thin" && <path d="M-34 30 Q -16 18 0 26 Q 16 18 34 30" stroke={sc} strokeWidth={8} fill="none" strokeLinecap="round" />}
       {st === "thick" && <path d="M-46 34 Q -40 12 -12 16 Q 0 22 12 16 Q 40 12 46 34 Q 24 26 0 30 Q -24 26 -46 34 Z" fill={sc} {...S(5)} />}
@@ -68,11 +72,11 @@ export const LookFront: React.FC<{ look?: Look; skin: string }> = ({ look, skin 
       {/* hair */}
       {hair === "short" && <path d="M-100 -30 Q -104 -104 -10 -112 Q 92 -112 102 -36 Q 80 -70 50 -62 Q 30 -80 0 -70 Q -30 -82 -50 -64 Q -80 -72 -100 -30 Z" fill={hc} {...S(6)} />}
       {hair === "bowl" && <path d="M-102 -34 Q -110 -116 0 -116 Q 110 -116 102 -34 L 94 -48 L -94 -48 Z" fill={hc} {...S(6)} />}
-      {hair === "curly" && <g>{Array.from({ length: 11 }).map((_, i) => { const a = Math.PI * (1.05 + (i / 10) * 0.9); return <circle key={i} cx={Math.cos(a) * 94} cy={Math.sin(a) * 94 - 8} r={30} fill={hc} {...S(5)} />; })}<circle cx={0} cy={-96} r={34} fill={hc} {...S(5)} /></g>}
-      {hair === "wavy" && <path d="M-106 10 Q -116 -60 -80 -96 Q -30 -130 30 -118 Q 100 -100 108 -20 Q 112 20 100 40 Q 98 -10 80 -40 Q 60 -64 20 -66 Q -30 -60 -60 -40 Q -90 -14 -96 40 Q -104 30 -106 10 Z" fill={hc} {...S(6)} />}
+      {hair === "curly" && <g>{Array.from({ length: 11 }).map((_, i) => { const a = Math.PI * (1.05 + (i / 10) * 0.9); return <circle key={i} cx={Math.cos(a) * 98} cy={Math.sin(a) * 98 - 10} r={20} fill={hc} {...S(5)} />; })}<path d="M-90 -50 Q -96 -112 0 -116 Q 96 -112 90 -50 Q 0 -80 -90 -50 Z" fill={hc} {...S(5)} /></g>}
+      {hair === "wavy" && <path d="M-104 -16 Q -114 -70 -80 -100 Q -30 -130 30 -118 Q 100 -100 106 -30 Q 108 -10 100 0 Q 96 -30 80 -50 Q 60 -66 20 -68 Q -30 -62 -60 -50 Q -88 -34 -96 4 Q -104 -2 -104 -16 Z" fill={hc} {...S(6)} />}
       {hair === "long" && <g><path d="M-108 120 Q -124 -40 -80 -96 Q -30 -128 30 -120 Q 104 -104 112 -10 Q 118 70 104 128 L 84 128 Q 92 40 82 -30 Q 60 -64 0 -66 Q -60 -64 -82 -30 Q -92 40 -84 128 Z" fill={hc} {...S(6)} /></g>}
       {hair === "topknot" && <g><path d="M-100 -30 Q -104 -104 -10 -112 Q 92 -112 102 -36 Q 70 -66 0 -68 Q -70 -66 -100 -30 Z" fill={hc} {...S(6)} /><circle cx={0} cy={-122} r={26} fill={hc} {...S(5)} /></g>}
-      {hair === "spiky" && <path d="M-100 -30 L -96 -86 L -70 -76 L -60 -120 L -30 -92 L -4 -130 L 20 -94 L 52 -122 L 64 -82 L 98 -90 L 102 -32 Q 60 -64 0 -66 Q -60 -64 -100 -30 Z" fill={hc} {...S(6)} />}
+      {hair === "spiky" && <path d="M-102 -30 Q -106 -70 -88 -92 L -96 -110 L -64 -100 Q -50 -124 -22 -116 L -14 -136 L 8 -114 Q 40 -126 62 -104 L 88 -112 L 84 -86 Q 104 -66 102 -32 Q 60 -64 0 -66 Q -60 -64 -102 -30 Z" fill={hc} {...S(6)} />}
       {hair === "receding" && <g>{[-1, 1].map((sd) => <path key={sd} d={`M${sd * 104} 10 Q ${sd * 112} -50 ${sd * 70} -86 Q ${sd * 82} -40 ${sd * 84} 12 Z`} fill={hc} {...S(5)} />)}<path d="M-30 -100 q 30 -14 60 0" stroke="#fff" strokeWidth={6} opacity={0.6} fill="none" /></g>}
       {look.helmet === "headband" && <path d="M-102 -42 Q 0 -78 102 -42" stroke={look.helmetC ?? "#b8432f"} strokeWidth={16} fill="none" />}
       <HelmetArt look={look} skin={skin} />
@@ -137,6 +141,10 @@ export const greekLook = (seed: number, opts: { helmet?: boolean } = {}): Look =
     age, ears: r(seed + 6) > 0.6, scar: r(seed + 7) > 0.88, freckles: r(seed + 8) > 0.85, brows: r(seed + 9) > 0.7 ? "thick" : "normal",
     helmet: opts.helmet ? pick<Helmet>(["attic", "pilos", "corinthian", "attic", "pilos"], seed + 10) : r(seed + 10) > 0.8 ? "headband" : "none",
     helmetC: pick(["#d9a441", "#c98a3a", "#b8b0a0"], seed + 11),
+    nose: pick(["none", "small", "big", "hook", "none", "small"] as const, seed + 14),
+    tunicC: pick(["#f4f1e6", "#d8c29a", "#a8b8c8", "#d9b46a", "#c9c3b0", "#b8a080", "#9ab08a"], seed + 15),
+    cloakC: pick(["#b8432f", "#2f5f8a", "none", "#8a5a3a", "none", "#5a7a4a"], seed + 16),
+    armour: opts.helmet ? pick(["#e8dcc0", "#d9c08a", "#c9a86a"], seed + 17) : undefined,
     crest: opts.helmet && r(seed + 12) > 0.45 ? pick(["#c94a3a", "#2f2a26", "#f4f1e6", "#2f6fb0"], seed + 13) : undefined,
   };
 };

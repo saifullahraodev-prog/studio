@@ -504,11 +504,13 @@ export const Guy: React.FC<GuyProps> = ({
           ) : outfit === "greek" || outfit === "rower" ? (
             <g>
               {/* ancient Greek: knee-length chiton (white for citizens/leaders, undyed tan for rowers) + a red cloak over one shoulder */}
-              <path d="M-52 6 Q -62 80 -66 156 Q 0 170 66 156 Q 62 80 52 6 Q 0 -6 -52 6 Z" fill={outfit === "rower" ? "#d8c29a" : "#f4f1e6"} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M-52 6 Q -62 80 -66 156 Q 0 170 66 156 Q 62 80 52 6 Q 0 -6 -52 6 Z" fill={look?.tunicC ?? (outfit === "rower" ? "#d8c29a" : "#f4f1e6")} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              {look?.armour && <path d="M-50 10 Q -56 60 -58 104 L 58 104 Q 56 60 50 10 Q 0 0 -50 10 Z" fill={look.armour} stroke={INK} strokeWidth={6} strokeLinejoin="round" />}
+              {look?.armour && [0, 1, 2, 3, 4].map((i) => <rect key={i} x={-58 + i * 24} y={104} width={20} height={34} fill={look.armour} stroke={INK} strokeWidth={4} />)}
               <path d="M30 10 Q 52 80 56 154 L 66 156 Q 62 80 52 6 Z" fill="#000" opacity={0.1} />
               <path d="M-60 140 Q 0 152 62 140" fill="none" stroke={outfit === "rower" ? "#a8885a" : "#c9a23a"} strokeWidth={6} />
               <path d="M-8 72 Q 0 76 8 72" fill="none" stroke="#a8885a" strokeWidth={8} />
-              {outfit === "greek" && <path d="M-52 6 Q -20 0 40 10 L 56 60 Q 10 90 -40 150 Q -62 120 -64 80 Q -60 40 -52 6 Z" fill="#b8432f" stroke={INK} strokeWidth={6} strokeLinejoin="round" />}
+              {outfit === "greek" && look?.cloakC !== "none" && <path d="M-52 6 Q -20 0 40 10 L 56 60 Q 10 90 -40 150 Q -62 120 -64 80 Q -60 40 -52 6 Z" fill={look?.cloakC ?? "#b8432f"} stroke={INK} strokeWidth={6} strokeLinejoin="round" />}
             </g>
           ) : outfit === "queen" ? (
             <g>

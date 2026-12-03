@@ -16,8 +16,8 @@ const Blur: React.FC<{ id: string; sd: number }> = ({ id, sd }) => <defs><filter
 const Golden: React.FC<{ hz: number }> = ({ hz }) => (
   <g>
     <defs>
-      <linearGradient id="st-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8a9ac2" /><stop offset="0.6" stopColor="#f2c08a" /><stop offset="1" stopColor="#f7dcae" /></linearGradient>
-      <radialGradient id="st-sun" cx="0.72" cy="0.38" r="0.5"><stop offset="0" stopColor="#fff2c8" stopOpacity="0.95" /><stop offset="1" stopColor="#fff2c8" stopOpacity="0" /></radialGradient>
+      <linearGradient id="st-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a9bdd0" /><stop offset="0.6" stopColor="#f0cf9e" /><stop offset="1" stopColor="#f7dcae" /></linearGradient>
+      <radialGradient id="st-sun" cx="0.72" cy="0.38" r="0.45"><stop offset="0" stopColor="#fff2c8" stopOpacity="0.7" /><stop offset="1" stopColor="#fff2c8" stopOpacity="0" /></radialGradient>
     </defs>
     <rect width={W} height={H} fill="url(#st-sky)" />
     <rect width={W} height={H} fill="url(#st-sun)" />
@@ -31,10 +31,10 @@ const Haze: React.FC<{ y: number; o?: number }> = ({ y, o = 0.35 }) => (
   </g>
 );
 const Dust: React.FC<{ t: number; n?: number }> = ({ t, n = 40 }) => (
-  <g>{Array.from({ length: n }).map((_, i) => <circle key={i} cx={(rnd(i) * W + t * (0.3 + rnd(i + 3))) % W} cy={rnd(i + 40) * H - Math.sin(t * 0.02 + i) * 20} r={1.5 + rnd(i + 7) * 3} fill="#fff6dc" opacity={0.35 + rnd(i + 9) * 0.4} />)}</g>
+  <g>{Array.from({ length: n }).map((_, i) => <circle key={i} cx={(rnd(i) * W + t * (0.3 + rnd(i + 3))) % W} cy={rnd(i + 40) * H - Math.sin(t * 0.02 + i) * 20} r={1.5 + rnd(i + 7) * 3} fill="#fff6dc" opacity={0.2 + rnd(i + 9) * 0.3} />)}</g>
 );
 const Rays: React.FC<{ x: number; y: number }> = ({ x, y }) => (
-  <g opacity={0.18}>{Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M${x} ${y} L ${x - 900 + i * 260} 1080 L ${x - 820 + i * 260} 1080 Z`} fill="#fff6dc" />)}</g>
+  <g opacity={0.07}>{Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M${x} ${y} L ${x - 900 + i * 260} 1080 L ${x - 820 + i * 260} 1080 Z`} fill="#fff6dc" />)}</g>
 );
 /** a round shield (hoplon) with a painted emblem */
 const Hoplon: React.FC<{ x: number; y: number; s: number; c: string; emblem: number }> = ({ x, y, s, c, emblem }) => (
@@ -48,33 +48,43 @@ const Hoplon: React.FC<{ x: number; y: number; s: number; c: string; emblem: num
   </g>
 );
 
-// 1. the night before / morning on the beach: a crowd where every face is different, in three depth layers
+// 1. on the beach before the battle: a packed crowd, every face different, people doing things, three depth layers
 const St1: Tpl = ({ t }) => {
-  const looks: Look[] = [greekLook(3), greekLook(11), greekLook(27), greekLook(41), greekLook(58), greekLook(73), greekLook(90)];
-  const faces = [FACES.worried, { eyes: "half", brows: "angry", mouth: "flat" }, FACES.talk, FACES.scared, { eyes: "dot", brows: "one", mouth: "smirk" }, FACES.confident, { eyes: "dot", brows: "worried", mouth: "wavy" }] as const;
+  const acts: [number, number, number, string, Partial<{ flip: boolean; prop: "mug" | "radio"; pose: typeof IDLE; face: object }>][] = [
+    // x, y, scale, act, extras
+    [150, 1010, 0.62, "talk", { flip: false, face: FACES.talk }],
+    [330, 990, 0.58, "watch", { flip: true, face: { eyes: "half", brows: "one", mouth: "smirk" } }],
+    [520, 1040, 0.66, "relax", { prop: "mug", face: FACES.satisfied }],
+    [700, 980, 0.54, "worried", { face: FACES.scared }],
+    [860, 1030, 0.64, "fold", { face: { eyes: "half", brows: "angry", mouth: "flat" } }],
+    [1040, 990, 0.56, "talk", { flip: true, face: FACES.happy }],
+    [1220, 1050, 0.68, "point", { face: { eyes: "dot", brows: "up", mouth: "o" } }],
+    [1400, 985, 0.55, "watch", { face: { eyes: "dot", brows: "worried", mouth: "wavy" } }],
+    [1560, 1020, 0.62, "talk", { flip: true, face: FACES.confident }],
+    [1740, 1000, 0.58, "fold", { face: { eyes: "closed", brows: "worried", mouth: "frown" } }],
+  ];
   return (
     <AbsoluteFill>
       <Svg>
         <Blur id="b-far" sd={3.5} /><Blur id="b-near" sd={10} />
         <Golden hz={620} />
-        <path d="M0 640 Q 500 560 1000 600 Q 1500 560 1920 620 L 1920 700 L 0 700 Z" fill="#c9a87a" opacity={0.7} />
-        <rect x={0} y={640} width={W} height={100} fill="#7ab0c8" opacity={0.75} />
-        {/* far: beached triremes and a crowd, soft */}
+        <path d="M0 640 Q 500 570 1000 600 Q 1500 570 1920 620 L 1920 700 L 0 700 Z" fill="#c9a87a" opacity={0.6} />
+        <rect x={0} y={640} width={W} height={100} fill="#7ab0c8" opacity={0.7} />
         <g filter="url(#b-far)">
           {[0, 1, 2].map((i) => <g key={i} transform={`translate(${-100 + i * 700} 700) scale(0.6)`}><Trireme L={900} t={t} water={false} oars={0} /></g>)}
-          {Array.from({ length: 22 }).map((_, i) => <Actor key={i} a="talk" t={t + i * 7} x={60 + i * 88} y={800} s={0.2} id={`far${i}`} outfit={i % 3 ? "rower" : "greek"} over={{ look: greekLook(200 + i, { helmet: i % 4 === 0 }), shadow: false }} />)}
+          {Array.from({ length: 30 }).map((_, i) => <Actor key={i} a={i % 3 ? "talk" : "watch"} t={t + i * 7} x={30 + i * 66} y={810 + (i % 3) * 14} s={0.2 + (i % 4) * 0.02} id={`far${i}`} outfit={i % 3 ? "rower" : "greek"} over={{ look: greekLook(200 + i, { helmet: i % 4 === 0 }), shadow: false, flip: i % 2 === 0 }} />)}
         </g>
-        <path d="M0 760 L 1920 760 L 1920 1080 L 0 1080 Z" fill="#d8c08a" />
-        <Haze y={760} />
-        {/* mid: seven different men, sharp */}
-        {looks.map((lk, i) => (
-          <Actor key={i} a={i === 2 ? "talk" : i === 4 ? "fold" : "watch"} t={t + i * 11} x={200 + i * 250} y={1010 - (i % 2) * 24} s={0.56} id={`mid${i}`} outfit={i % 2 ? "rower" : "greek"}
-            over={{ look: lk, face: faces[i] as never, pose: i === 4 ? { ...IDLE, armL: [30, -120], armR: [30, -120] } : i === 3 ? { ...IDLE, armL: [10, -30], armR: [10, -30] } : IDLE }} />
+        <path d="M0 780 L 1920 780 L 1920 1080 L 0 1080 Z" fill="#d8c08a" />
+        <Haze y={780} o={0.25} />
+        {/* second row, slightly smaller, behind the front row */}
+        {Array.from({ length: 9 }).map((_, i) => <Actor key={`r2${i}`} a="watch" t={t + i * 9} x={240 + i * 190} y={920} s={0.44} id={`r2${i}`} outfit={i % 2 ? "rower" : "greek"} over={{ look: greekLook(120 + i * 3), flip: i % 3 === 0, face: [FACES.talk, FACES.worried, FACES.confident][i % 3] }} />)}
+        {/* front row: ten individuals doing different things */}
+        {acts.map(([x, y, sc, a, ex], i) => (
+          <Actor key={i} a={a} t={t + i * 11} x={x} y={y} s={sc} id={`mid${i}`} outfit={i % 2 ? "rower" : "greek"} over={{ look: greekLook(3 + i * 13), ...ex } as never} />
         ))}
-        {/* near: out-of-focus shoulders at the frame edges */}
         <g filter="url(#b-near)">
-          <Actor a="talk" t={t} x={-60} y={1500} s={1.5} id="nearL" outfit="greek" over={{ look: greekLook(7), face: FACES.confident }} />
-          <Actor a="talk" t={t + 5} x={1990} y={1520} s={1.6} id="nearR" outfit="rower" over={{ look: greekLook(19), face: FACES.worried, flip: true }} />
+          <Actor a="talk" t={t} x={-40} y={1560} s={1.6} id="nearL" outfit="greek" over={{ look: greekLook(7), face: FACES.confident }} />
+          <Actor a="talk" t={t + 5} x={1990} y={1580} s={1.7} id="nearR" outfit="rower" over={{ look: greekLook(19), face: FACES.worried, flip: true }} />
         </g>
         <Rays x={1380} y={460} />
         <Dust t={t} />
@@ -83,18 +93,19 @@ const St1: Tpl = ({ t }) => {
   );
 };
 
-// 2. first person at the oar: your hands on the handle, the rower in front of you, light through the oar ports
-const BackOf: React.FC<{ x: number; y: number; s: number; hairC: string; lean: number; bald?: boolean }> = ({ x, y, s, hairC, lean, bald }) => (
+// 2. first person at the oar: below the top deck, your forearms and hands on the oar handle, the rower ahead pulling with you
+const BackOf: React.FC<{ x: number; y: number; s: number; hairC: string; lean: number; bald?: boolean; tunic?: string }> = ({ x, y, s, hairC, lean, bald, tunic = "#d8c29a" }) => (
   <g transform={`translate(${x} ${y}) scale(${s}) rotate(${lean})`}>
-    {/* tunic back, arms reaching forward to his oar */}
-    <path d="M-70 0 Q -80 -120 -60 -180 Q 0 -200 60 -180 Q 80 -120 70 0 Z" fill="#d8c29a" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
-    <path d="M-8 -170 L -4 -10" stroke="#b8a07a" strokeWidth={8} />
-    {[-1, 1].map((sd) => <path key={sd} d={`M${sd * 60} -160 Q ${sd * 110} -120 ${sd * 90} -60`} stroke={INK} strokeWidth={14} fill="none" strokeLinecap="round" />)}
-    {/* the back of his head */}
-    <circle cx={0} cy={-260} r={86} fill="#f6f5f2" stroke={INK} strokeWidth={8} />
-    {!bald && <path d="M-88 -250 Q -96 -350 0 -350 Q 96 -350 88 -250 Q 60 -230 40 -236 Q 0 -222 -40 -236 Q -60 -230 -88 -250 Z" fill={hairC} stroke={INK} strokeWidth={7} />}
-    {bald && <path d="M-88 -250 Q -84 -200 -60 -186 M88 -250 Q 84 -200 60 -186" stroke={hairC} strokeWidth={16} fill="none" />}
-    {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * 86} cy={-256} rx={14} ry={22} fill="#f6f5f2" stroke={INK} strokeWidth={6} />)}
+    {[-1, 1].map((sd) => <path key={sd} d={`M${sd * 56} -150 Q ${sd * 120} -100 ${sd * 120} -20`} stroke={INK} strokeWidth={16} fill="none" strokeLinecap="round" />)}
+    <path d="M-72 0 Q -84 -120 -62 -184 Q 0 -204 62 -184 Q 84 -120 72 0 Z" fill={tunic} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+    <path d="M-40 -150 Q 0 -120 40 -150" stroke="#000" strokeWidth={10} fill="none" opacity={0.12} />
+    <path d="M-6 -176 L -2 -12" stroke="#000" strokeWidth={6} opacity={0.12} />
+    <circle cx={0} cy={-262} r={86} fill="#f6f5f2" stroke={INK} strokeWidth={8} />
+    {!bald && <path d="M-88 -252 Q -96 -352 0 -352 Q 96 -352 88 -252 Q 66 -228 40 -236 Q 0 -222 -40 -236 Q -66 -228 -88 -252 Z" fill={hairC} stroke={INK} strokeWidth={7} />}
+    {bald && <path d="M-88 -252 Q -84 -202 -60 -188 M88 -252 Q 84 -202 60 -188" stroke={hairC} strokeWidth={16} fill="none" />}
+    {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * 86} cy={-258} rx={14} ry={22} fill="#f6f5f2" stroke={INK} strokeWidth={6} />)}
+    {/* sweat */}
+    <path d="M60 -300 q 6 10 0 16 q -6 -6 0 -16 Z" fill="#9fd3ee" stroke={INK} strokeWidth={3} />
   </g>
 );
 const St2: Tpl = ({ t }) => {
@@ -102,43 +113,46 @@ const St2: Tpl = ({ t }) => {
   return (
     <AbsoluteFill>
       <Svg>
-        <Blur id="b2-far" sd={4} /><Blur id="b2-near" sd={7} />
-        <rect width={W} height={H} fill="#3a2c20" />
-        <radialGradient id="st2-glow" cx="0.6" cy="0.4" r="0.6"><stop offset="0" stopColor="#ffcf8a" stopOpacity="0.35" /><stop offset="1" stopColor="#ffcf8a" stopOpacity="0" /></radialGradient>
+        <Blur id="b2-far" sd={3} /><Blur id="b2-mid" sd={1.5} />
+        <defs><radialGradient id="st2-glow" cx="0.5" cy="0.45" r="0.7"><stop offset="0" stopColor="#c9945a" /><stop offset="1" stopColor="#2a1c12" /></radialGradient></defs>
         <rect width={W} height={H} fill="url(#st2-glow)" />
-        {/* hull planks + oar ports with daylight pouring in */}
-        {Array.from({ length: 10 }).map((_, i) => <line key={i} x1={0} y1={80 + i * 60} x2={W} y2={40 + i * 64} stroke="#3a2c20" strokeWidth={6} />)}
+        {/* the curved hull ribs and the deck above with light coming through the gaps */}
+        {Array.from({ length: 7 }).map((_, i) => <path key={i} d={`M${-100 + i * 340} 0 Q ${80 + i * 300} 520 ${-40 + i * 320} 1080`} stroke="#3a2818" strokeWidth={30 - i * 2} fill="none" opacity={0.7} />)}
+        <rect x={0} y={0} width={W} height={150} fill="#2a1c12" />
+        {Array.from({ length: 9 }).map((_, i) => <rect key={i} x={i * 220} y={150} width={200} height={14} fill="#fff2c8" opacity={0.5} />)}
+        {Array.from({ length: 9 }).map((_, i) => <path key={`l${i}`} d={`M${i * 220} 164 L ${i * 220 - 180} 1080 L ${i * 220 + 20} 1080 L ${i * 220 + 200} 164 Z`} fill="#fff2c8" opacity={0.05} />)}
+        {/* rows of rowers ahead (both sides), getting smaller toward the bow */}
         <g filter="url(#b2-far)">
-          {Array.from({ length: 6 }).map((_, i) => <g key={i}><rect x={1300 + i * 70} y={300 + i * 30} width={40} height={30} rx={6} fill="#fff2c8" /><path d={`M${1320 + i * 70} ${315 + i * 30} L ${700 - i * 60} 1080 L ${800 - i * 60} 1080 Z`} fill="#fff2c8" opacity={0.08} /></g>)}
-          {/* rows of rowers further forward, small and soft */}
-          {Array.from({ length: 5 }).map((_, i) => <BackOf key={`l${i}`} x={420 - i * 60 + (i % 2) * 20} y={760 - i * 40} s={0.5 - i * 0.06} hairC={["#2a1a14", "#8a5a2a", "#5a3a22", "#b8b0a8", "#3a2a20"][i]} lean={beat * 6} bald={i === 3} />)}
-          {Array.from({ length: 4 }).map((_, i) => <BackOf key={`r${i}`} x={1460 + i * 40} y={760 - i * 40} s={0.46 - i * 0.06} hairC={["#5a3a22", "#2a1a14", "#c9a23a", "#3a2a20"][i]} lean={beat * 6} />)}
-          <BackOf x={1060} y={560} s={0.35} hairC="#5a3a22" lean={beat * 6} />
-          <BackOf x={820} y={600} s={0.4} hairC="#2a1a14" lean={beat * 6} />
-          {/* the flute player at the far end */}
-          <Actor a="talk" t={t} x={1500} y={560} s={0.22} id="flt" outfit="greek" over={{ look: greekLook(5), face: { eyes: "closed", brows: "up", mouth: "o" }, blink: true }} />
+          {Array.from({ length: 5 }).map((_, i) => <line key={`ol${i}`} x1={640 - i * 70 - 40} y1={640 - i * 26} x2={640 - i * 70 - 360 + beat * 30} y2={820 - i * 26} stroke="#7a5432" strokeWidth={18 - i * 2} />)}
+          {Array.from({ length: 5 }).map((_, i) => <line key={`or${i}`} x1={1280 + i * 70 + 40} y1={640 - i * 26} x2={1280 + i * 70 + 360 - beat * 30} y2={820 - i * 26} stroke="#7a5432" strokeWidth={18 - i * 2} />)}
+          {Array.from({ length: 5 }).map((_, i) => <BackOf key={`l${i}`} x={640 - i * 70} y={660 - i * 26} s={0.42 - i * 0.05} hairC={["#2a1a14", "#8a5a2a", "#5a3a22", "#b8b0a8", "#3a2a20"][i]} lean={beat * 7} bald={i === 3} tunic={["#d8c29a", "#a8b8c8", "#c9c3b0", "#d9b46a", "#b8a080"][i]} />)}
+          {Array.from({ length: 5 }).map((_, i) => <BackOf key={`r${i}`} x={1280 + i * 70} y={660 - i * 26} s={0.42 - i * 0.05} hairC={["#5a3a22", "#2a1a14", "#c9a23a", "#3a2a20", "#7a7068"][i]} lean={beat * 7} tunic={["#c9c3b0", "#d8c29a", "#9ab08a", "#d8c29a", "#a8b8c8"][i]} />)}
+          <Actor a="talk" t={t} x={960} y={520} s={0.2} id="flt" outfit="greek" over={{ look: greekLook(5), face: { eyes: "closed", brows: "up", mouth: "o" }, blink: true }} />
         </g>
-        {/* the rower right in front of you */}
-        <BackOf x={900} y={1000} s={1.1} hairC="#8a5a2a" lean={beat * 8} />
-        {/* your oar: the handle across the bottom, the loom going out through the port */}
-        <path d={`M${-60} ${930 + beat * 20} L ${1980} ${860 + beat * 20}`} stroke="#a8784a" strokeWidth={70} strokeLinecap="round" />
-        <path d={`M${-60} ${930 + beat * 20} L ${1980} ${860 + beat * 20}`} stroke={INK} strokeWidth={6} opacity={0.4} />
-        {/* your hands gripping it */}
-        <g filter="url(#b2-near)" opacity={0.25}><rect x={0} y={0} width={W} height={120} fill="#000" /></g>
-        {[620, 1180].map((x, i) => <g key={i} transform={`translate(${x} ${918 + beat * 20 - (x - 620) * 0.034}) rotate(${-2})`}>
-          <path d={`M${i === 0 ? -260 : 260} 220 Q ${i === 0 ? -120 : 120} 120 ${i === 0 ? -40 : 40} 20`} stroke="#d8c29a" strokeWidth={90} fill="none" strokeLinecap="round" />
-          <path d={`M${i === 0 ? -260 : 260} 220 Q ${i === 0 ? -120 : 120} 120 ${i === 0 ? -40 : 40} 20`} stroke={INK} strokeWidth={6} fill="none" opacity={0.5} />
-          <ellipse cx={0} cy={0} rx={70} ry={52} fill="#fff" stroke={INK} strokeWidth={8} />
-          {[-36, -12, 12, 36].map((fx) => <path key={fx} d={`M${fx} -40 Q ${fx + 4} -4 ${fx} 30`} stroke={INK} strokeWidth={4} fill="none" opacity={0.5} />)}
-        </g>)}
-        <Dust t={t} n={30} />
-        <rect width={W} height={H} fill="none" stroke="#000" strokeWidth={160} opacity={0.35} />
+        {/* the rower right in front of you, pulling */}
+        <g filter="url(#b2-mid)"><BackOf x={960} y={1060} s={1.05} hairC="#8a5a2a" lean={beat * 9} tunic="#c9c3b0" /></g>
+        {/* his oar and yours */}
+        <path d={`M300 ${700 + beat * 14} L 1920 ${560 + beat * 14}`} stroke="#7a5432" strokeWidth={34} strokeLinecap="round" opacity={0.85} />
+        <path d={`M-60 ${930 + beat * 22} L 1980 ${850 + beat * 22}`} stroke="#a8784a" strokeWidth={80} strokeLinecap="round" />
+        <path d={`M-60 ${905 + beat * 22} L 1980 ${825 + beat * 22}`} stroke="#c9945a" strokeWidth={12} strokeLinecap="round" />
+        {/* your forearms (sleeves) and hands */}
+        {[700, 1180].map((x, i) => {
+          const y = 905 + beat * 22 - (x - 700) * 0.04;
+          return <g key={i}>
+            <path d={`M${i === 0 ? 360 : 1520} 1120 Q ${i === 0 ? 520 : 1360} 1010 ${x + (i === 0 ? -30 : 30)} ${y + 20}`} stroke="#d8c29a" strokeWidth={110} fill="none" strokeLinecap="round" />
+            <path d={`M${i === 0 ? 360 : 1520} 1120 Q ${i === 0 ? 520 : 1360} 1010 ${x + (i === 0 ? -30 : 30)} ${y + 20}`} stroke="#000" strokeWidth={110} fill="none" strokeLinecap="round" opacity={0.08} />
+            <ellipse cx={x} cy={y} rx={76} ry={56} fill="#fff" stroke={INK} strokeWidth={8} />
+            {[-40, -14, 12, 38].map((fx) => <path key={fx} d={`M${x + fx} ${y - 44} Q ${x + fx + 4} ${y - 6} ${x + fx} ${y + 34}`} stroke={INK} strokeWidth={4} fill="none" opacity={0.45} />)}
+          </g>;
+        })}
+        <Dust t={t} n={40} />
+        <defs><radialGradient id="st2-vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.55" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.55" /></radialGradient></defs><rect width={W} height={H} fill="url(#st2-vig)" />
       </Svg>
     </AbsoluteFill>
   );
 };
 
-// 3. close two-shot: a young first-timer and an old veteran, the deck behind them out of focus
+// 3. close two-shot: a young first-timer and an old veteran, the deck and crew out of focus
 const St3: Tpl = ({ t, w }) => (
   <AbsoluteFill>
     <Svg>
@@ -147,21 +161,22 @@ const St3: Tpl = ({ t, w }) => (
       <g filter="url(#b3)">
         <rect x={0} y={620} width={W} height={460} fill="#3a83ad" />
         <g transform="translate(-200 760) scale(1.4)"><Trireme L={1600} t={t} water={false} oars={0} /></g>
-        {Array.from({ length: 6 }).map((_, i) => <Actor key={i} a="talk" t={t + i * 9} x={200 + i * 320} y={760} s={0.42} id={`bg3${i}`} outfit="rower" over={{ look: greekLook(300 + i), shadow: false }} />)}
+        {Array.from({ length: 7 }).map((_, i) => <Actor key={i} a="talk" t={t + i * 9} x={120 + i * 290} y={780} s={0.42} id={`bg3${i}`} outfit={i % 2 ? "rower" : "greek"} over={{ look: greekLook(300 + i), shadow: false, flip: i % 2 === 0 }} />)}
       </g>
-      <Haze y={640} o={0.25} />
-      <Actor a="worried" t={t} x={600} y={1430} s={1.55} id="young" outfit="rower"
-        over={{ look: { hair: "bowl", hairC: "#8a5a2a", freckles: true, ears: true }, face: { eyes: "wide", brows: "worried", mouth: "wavy", lookX: 0.6 } }} />
-      <Actor a="talk" t={t} x={1320} y={1430} s={1.6} id="vet" outfit="greek" w={w}
-        over={{ look: { hair: "receding", hairC: "#b8b0a8", beard: "full", beardC: "#b8b0a8", stache: "thick", age: 2, scar: true, brows: "thick" }, face: { eyes: "half", brows: "one", mouth: "smile", lookX: -0.6 }, flip: true }} />
+      <Haze y={640} o={0.2} />
+      <Actor a="worried" t={t} x={640} y={1380} s={1.7} id="young" outfit="rower"
+        over={{ look: { hair: "bowl", hairC: "#8a5a2a", freckles: true, ears: true, nose: "small", tunicC: "#d8c29a" }, face: { eyes: "wide", brows: "worried", mouth: "wavy", lookX: 0.6 }, pose: { ...IDLE, armL: [10, -30], armR: [10, -30] } }} />
+      <Actor a="talk" t={t} x={1300} y={1360} s={1.8} id="vet" outfit="greek" w={w}
+        over={{ look: { hair: "receding", hairC: "#b8b0a8", beard: "full", beardC: "#b8b0a8", stache: "thick", age: 2, scar: true, brows: "thick", nose: "big", tunicC: "#c9c3b0", cloakC: "#2f5f8a" }, face: { eyes: "half", brows: "one", mouth: "smile", lookX: -0.6 }, flip: true, pose: { ...IDLE, armL: [30, -120], armR: [30, -120] } }} />
       <Dust t={t} n={25} />
     </Svg>
   </AbsoluteFill>
 );
 
-// 4. marines at the rail: different helmets and shield emblems; the tall Persian line soft in the distance
+// 4. marines packed at the rail: different helmets, armour, shields; spears at different angles; the tall Persian line soft in the distance
 const St4: Tpl = ({ t }) => {
-  const shieldC = ["#b8432f", "#2f6fb0", "#2a2420", "#4f8a5b"];
+  const shieldC = ["#b8432f", "#2f6fb0", "#2a2420", "#4f8a5b", "#d9a441", "#8a5aa8"];
+  const xs = [300, 560, 820, 1080, 1340, 1600];
   return (
     <AbsoluteFill>
       <Svg>
@@ -172,20 +187,21 @@ const St4: Tpl = ({ t }) => {
           {Array.from({ length: 6 }).map((_, i) => <g key={i} transform={`translate(${200 + i * 300} ${600 + (i % 2) * 20}) scale(-0.42 0.42)`}><Trireme L={900} t={t} side="pe" tall water={false} oars={0} /></g>)}
           {Array.from({ length: 6 }).map((_, i) => <Actor key={i} a="watch" t={t + i * 5} x={180 + i * 300} y={590} s={0.13} id={`pe${i}`} outfit="king" over={{ look: persianLook(i), hat: { dx: 0, dy: -40000, rot: 0 }, shadow: false }} />)}
         </g>
-        <Haze y={600} o={0.3} />
-        {/* the deck rail */}
+        <Haze y={600} o={0.25} />
         <rect x={0} y={930} width={W} height={150} fill="#2a2420" />
         <rect x={0} y={900} width={W} height={36} fill="#5a4030" stroke={INK} strokeWidth={6} />
-        {[0, 1, 2, 3].map((i) => (
-          <g key={i}>
-            <Actor a="watch" t={t + i * 13} x={420 + i * 360} y={1060} s={0.68} id={`mar${i}`} outfit="greek"
-              over={{ look: greekLook(500 + i * 7, { helmet: true }), face: [FACES.confident, { eyes: "dot", brows: "angry", mouth: "teeth" }, FACES.worried, { eyes: "half", brows: "angry", mouth: "flat" }][i] as never, pose: IDLE }} />
-            <Hoplon x={420 + i * 360 + 70} y={890} s={0.95} c={shieldC[i]} emblem={i} />
-            <line x1={420 + i * 360 - 80} y1={1000} x2={420 + i * 360 - 60} y2={440} stroke="#6a4a2a" strokeWidth={10} />
-            <path d={`M${420 + i * 360 - 66} 440 l 6 -40 l 8 40 Z`} fill="#c9cfd5" stroke={INK} strokeWidth={4} />
-          </g>
-        ))}
-        {/* over-the-shoulder: a blurred helmet and crest in the near left corner */}
+        {xs.map((x, i) => {
+          const back = i % 2 === 1, sc = back ? 0.6 : 0.7, y = back ? 1010 : 1070;
+          const spearA = -8 + (i * 5) % 16;
+          return (
+            <g key={i}>
+              <g transform={`rotate(${spearA} ${x - 70} 1000)`}><line x1={x - 70} y1={1000} x2={x - 70} y2={420} stroke="#6a4a2a" strokeWidth={10} /><path d={`M${x - 76} 420 l 6 -40 l 8 40 Z`} fill="#c9cfd5" stroke={INK} strokeWidth={4} /></g>
+              <Actor a="watch" t={t + i * 13} x={x} y={y} s={sc} id={`mar${i}`} outfit="greek"
+                over={{ look: greekLook(500 + i * 7, { helmet: true }), face: [FACES.confident, { eyes: "dot", brows: "angry", mouth: "teeth" }, FACES.worried, { eyes: "half", brows: "angry", mouth: "flat" }, { eyes: "wide", brows: "worried", mouth: "o" }, FACES.talk][i] as never, flip: i % 3 === 2 }} />
+              <Hoplon x={x + (i % 3 === 2 ? -70 : 70)} y={y - 170} s={sc * 1.3} c={shieldC[i]} emblem={i % 4} />
+            </g>
+          );
+        })}
         <g filter="url(#b4-near)"><Actor a="watch" t={t} x={40} y={1700} s={1.9} id="ots" outfit="greek" over={{ look: greekLook(77, { helmet: true }), flip: true }} /></g>
         <Rays x={1380} y={400} />
         <Dust t={t} n={30} />
