@@ -37,19 +37,37 @@ export const BeatView: React.FC<{ b: Beat; t: number }> = ({ b, t }) => {
   );
 };
 
-const Shot: React.FC<{ b: Beat }> = ({ b }) => {
+const QUIET_V2 = ["burn10", "wreck10", "dusk10"];
+const isV2 = (tpl: string) => /^[a-z]+10[a-d]?$/.test(tpl);
+/** look-v2 cut type, deterministic per cut: same scene continuing = plain cut; otherwise a mix of zoom-in, zoom-out, sideways
+ * slide and plain cuts so no two transitions in a row feel the same. Mirrored in tools/shipguy_mix.py (v2_trans). */
+export const v2Trans = (i: number, tpl: string, prev?: string): "none" | "cut" | "zin" | "zout" | "slide" => {
+  if (i === 0 || !prev) return "none";
+  if (QUIET_V2.includes(tpl) || QUIET_V2.includes(prev)) return "cut";
+  if (tpl === prev) return "cut";
+  const h = (i * 37 + 11) % 10;
+  return h < 3 ? "cut" : h < 6 ? "zin" : h < 8 ? "zout" : "slide";
+};
+
+const Shot: React.FC<{ b: Beat; i: number; prev?: string; next?: string }> = ({ b, i, prev, next }) => {
   const t = useCurrentFrame();
   // quick whip-in: slide + fade over 6 frames so cuts feel lively, not abrupt
   const k = interpolate(t, [0, 6], [0, 1], { extrapolateRight: "clamp" });
-  // look v2 (Salamis remake, owner 2026-12-04: "add some zoom in and out whoosh for transition"): every cut is a zoom-through:
-  // the outgoing shot punches in over its last 5 frames, the new one starts zoomed in and settles out over 7 frames, with a
-  // brief motion blur; the mixer puts a whoosh on the same cut
-  if (/^[a-z]+10[a-d]?$/.test(b.tpl) && !["burn10", "wreck10", "dusk10"].includes(b.tpl)) { // quiet war shots keep a soft cut
-    const zin = interpolate(t, [0, 7], [1.18, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 3) });
-    const zout = interpolate(t, [b.dur - 5, b.dur], [1, 1.14], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (x) => x * x });
-    const blur = Math.max(interpolate(t, [0, 6], [6, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }), interpolate(t, [b.dur - 4, b.dur], [0, 5], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+  // look v2 (Salamis remake, owner 2026-12-04): zoom transitions, but VARIED and not on every cut ("the whooshes are too
+  // consistent, repetitive"). v2Trans() decides per cut (same function as tools/shipguy_mix.py, which adds the matching sound).
+  if (isV2(b.tpl)) {
+    const kind = v2Trans(i, b.tpl, prev), nextKind = next ? v2Trans(i + 1, next, b.tpl) : "none";
+    const e = (x: number) => 1 - Math.pow(1 - x, 3);
+    const c = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+    let sc = 1, tx = 0, blur = 0, op = 1;
+    if (kind === "zin") { sc *= interpolate(t, [0, 7], [1.16, 1], { ...c, easing: e }); blur = interpolate(t, [0, 6], [6, 0], c); }
+    if (kind === "zout") { sc *= interpolate(t, [0, 9], [0.9, 1], { ...c, easing: e }); blur = interpolate(t, [0, 6], [4, 0], c); }
+    if (kind === "slide") { tx = interpolate(t, [0, 7], [i % 2 ? 140 : -140, 0], { ...c, easing: e }); blur = interpolate(t, [0, 6], [7, 0], c); }
+    if (kind === "cut" || kind === "none") op = interpolate(t, [0, 4], [0.6, 1], c);
+    // the outgoing shot punches in only when the next cut is a zoom-in
+    if (nextKind === "zin") { sc *= interpolate(t, [b.dur - 5, b.dur], [1, 1.12], { ...c, easing: (x) => x * x }); blur = Math.max(blur, interpolate(t, [b.dur - 4, b.dur], [0, 5], c)); }
     return (
-      <AbsoluteFill style={{ transform: `scale(${zin * zout})`, filter: blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : undefined }}>
+      <AbsoluteFill style={{ opacity: op, transform: `translateX(${tx}px) scale(${sc})`, filter: blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : undefined }}>
         <BeatView b={b} t={t} />
       </AbsoluteFill>
     );
@@ -92,7 +110,7 @@ export const ShipGuyVideo: React.FC<ShipGuyProps> = ({ slug, beats = [], music, 
   <AbsoluteFill style={{ background: "#000" }}>
     {beats.map((b, i) => (
       <Sequence key={i} from={b.from} durationInFrames={b.dur} premountFor={15}>
-        <Shot b={b} />
+        <Shot b={b} i={i} prev={beats[i - 1]?.tpl} next={beats[i + 1]?.tpl} />
       </Sequence>
     ))}
     {subs && <Subtitles subs={subs} />}

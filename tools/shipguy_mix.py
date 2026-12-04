@@ -5,6 +5,7 @@ Reads public/shipguy/<slug>/timeline.json + voice.wav, writes public/shipguy/<sl
 Music mood per beat comes from the beat's `music=` param (sticky until changed); default "investigate".
 """
 import json
+import re
 import subprocess
 import sys
 import wave
@@ -101,6 +102,54 @@ def ambience(tl: dict, n: int) -> np.ndarray:
     return out
 
 
+# --- look-v2 transitions (owner 2026-12-04: "the whooshes are too consistent, repetitive"): a different sound for each kind of
+# cut, with random length/pitch/level per cut, and silence on plain cuts. v2_trans mirrors v2Trans in engine/shipguy/Video.tsx.
+QUIET_V2 = ("burn10", "wreck10", "dusk10")
+
+
+def v2_trans(i, tpl, prev):
+    if i == 0 or not prev:
+        return "none"
+    if tpl in QUIET_V2 or prev in QUIET_V2 or tpl == prev:
+        return "cut"
+    h = (i * 37 + 11) % 10
+    return "cut" if h < 3 else "zin" if h < 6 else "zout" if h < 8 else "slide"
+
+
+def _sweep(sec, f0, f1, shape, seed):
+    r = np.random.default_rng(seed)
+    n = int(sec * SR); u = np.linspace(0, 1, n)
+    centre = f0 + (f1 - f0) * u ** 1.4
+    x = sfx._bp(r.uniform(-1, 1, n), centre * 0.7, centre * 1.35)
+    x = sfx._lp(x, 3000)
+    env = u ** 2.2 * (1 - u ** 12) if shape == "rise" else (1 - u) ** 2.4 * np.minimum(1, u * 30) if shape == "fall" else np.sin(np.pi * u) ** 2
+    y = x * env
+    return (y / (np.max(np.abs(y)) or 1)).astype(np.float32)
+
+
+def trans_track(tl, n):
+    fps = tl["fps"]; beats = tl["beats"]
+    out = np.zeros(n, dtype=np.float32)
+    for i, b in enumerate(beats):
+        if not re.match(r"^[a-z]+10[a-d]?$", b["tpl"]):
+            continue
+        kind = v2_trans(i, b["tpl"], beats[i - 1]["tpl"] if i else None)
+        if kind in ("none", "cut"):
+            continue
+        r = np.random.default_rng(1000 + i)
+        t0 = b["from"] / fps
+        if kind == "zin":    # air rushing in, peaking right on the cut
+            sec = r.uniform(0.32, 0.55); s = _sweep(sec, r.uniform(250, 500), r.uniform(1600, 3200), "rise", i); start = t0 - sec * 0.9
+        elif kind == "zout":  # a puff that opens out and falls away after the cut
+            sec = r.uniform(0.4, 0.7); s = _sweep(sec, r.uniform(1400, 2600), r.uniform(200, 400), "fall", i); start = t0 - 0.03
+        else:                 # quick sideways swish
+            sec = r.uniform(0.18, 0.28); s = _sweep(sec, r.uniform(700, 1100), r.uniform(1800, 2800), "mid", i); start = t0 - sec * 0.5
+        g = r.uniform(0.022, 0.038)
+        a = max(0, int(start * SR)); e = min(n, a + len(s))
+        out[a:e] += s[: e - a] * g
+    return out
+
+
 TRACKS_DIR = ROOT / "audio" / "library" / "howwe"  # YouTube Audio Library tracks (licence in audio/LICENSES.md)
 TRACK_SETS = {
     # owner 2026-11-16: "the music is too loud and annoying" -> real, calm tracks instead of the code-made bed
@@ -190,8 +239,10 @@ def main(slug: str, tracks: str = ""):
         if i > 0:
             # carrier video: the Forrestal part is quiet (a soft cut sound only, no comic sounds)
             quiet8 = tpl in ("drift8", "lifeboat8", "ladder8", "rescue8", "captain8", "dawn8", "diver8", "empty8") or (tpl == "night8" and p.get("mode") == "quiet") or (tpl == "list8" and p.get("mode") in ("deg", "high", "walls")) or tpl in ("wreck9", "dusk9") or (tpl == "athens9" and p.get("mode") in ("burn", "smoke")) or tpl in ("burn10", "wreck10", "dusk10")
-            v2 = tpl.endswith("10") or b["tpl"] == "table10"
-            ev.append((t0 - (0.12 if v2 else 0), "whoosh", 0.15 if tpl in ("forrestal", "fremantle") or quiet8 else 0.32 if v2 else 0.45))  # v2: zoom-through whoosh
+            v2 = bool(re.match(r"^[a-z]+10[a-d]?$", b["tpl"]))
+            if not v2:
+                ev.append((t0, "whoosh", 0.15 if tpl in ("forrestal", "fremantle") or quiet8 else 0.45))
+            # look v2: the transition sound comes from trans_track() (varied, not on every cut)
         if tpl == "attack":
             ev.append((t0 + 1.2, "impact", 0.9))
         if tpl == "sea" and p.get("state") == "fire":
@@ -600,7 +651,7 @@ def main(slug: str, tracks: str = ""):
     if tracks == "none":
         # owner 2026-11-16: "remove the music, just the video and sfx" -> voice + sound effects only
         # owner 2026-12-04: the procedural ambience beds sounded "like something electric" -> removed (voice + SFX only)
-        mix = voice * 1.0 + fx * 0.3
+        mix = voice * 1.0 + fx * 0.3 + trans_track(tl, len(voice))
     elif tracks:
         music = real_music(segs_raw, dur, voice, tracks)
         mix = voice * 1.0 + music * 0.075 + fx * 0.3   # real tracks, well under the voice
