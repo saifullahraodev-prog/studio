@@ -41,6 +41,19 @@ const Shot: React.FC<{ b: Beat }> = ({ b }) => {
   const t = useCurrentFrame();
   // quick whip-in: slide + fade over 6 frames so cuts feel lively, not abrupt
   const k = interpolate(t, [0, 6], [0, 1], { extrapolateRight: "clamp" });
+  // look v2 (Salamis remake, owner 2026-12-04: "add some zoom in and out whoosh for transition"): every cut is a zoom-through:
+  // the outgoing shot punches in over its last 5 frames, the new one starts zoomed in and settles out over 7 frames, with a
+  // brief motion blur; the mixer puts a whoosh on the same cut
+  if (/^[a-z]+10[a-d]?$/.test(b.tpl) && !["burn10", "wreck10", "dusk10"].includes(b.tpl)) { // quiet war shots keep a soft cut
+    const zin = interpolate(t, [0, 7], [1.18, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 3) });
+    const zout = interpolate(t, [b.dur - 5, b.dur], [1, 1.14], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (x) => x * x });
+    const blur = Math.max(interpolate(t, [0, 6], [6, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }), interpolate(t, [b.dur - 4, b.dur], [0, 5], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+    return (
+      <AbsoluteFill style={{ transform: `scale(${zin * zout})`, filter: blur > 0.2 ? `blur(${blur.toFixed(1)}px)` : undefined }}>
+        <BeatView b={b} t={t} />
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{ opacity: 0.85 + 0.15 * k, transform: `translateX(${(1 - k) * 60}px) scale(${1.02 - 0.02 * k})` }}>
       <BeatView b={b} t={t} />

@@ -582,10 +582,10 @@ export const Guy: React.FC<GuyProps> = ({
         {/* head + face + hat */}
         <g transform={`translate(${hx} ${hy}) rotate(${headRot})`}>
           <circle r={HEAD_R} fill={boil ? `url(#${id}-head)` : SKIN} stroke={INK} strokeWidth={8} />
-          <LookBack look={look} skin={SKIN} />
+          <LookBack look={look} skin={SKIN} lx={(face.lookX ?? 0) * 16} />
           {/* kit-v2 people: the expression brows themselves get the hair colour and weight (no second, static pair) */}
           <FaceArt face={face} blink={blink ?? blinking(t)} talk={talk} browC={look?.brows === "thick" ? (look.hairC ?? INK) : INK} browW={look?.brows === "thick" ? 13 : look ? 8 : 6} />
-          <LookFront look={look} skin={SKIN} />
+          <LookFront look={look} skin={SKIN} lx={(face.lookX ?? 0) * 16} />
           {shades && <g><path d="M-62 -24 h52 q4 0 4 4 q-2 26 -26 26 q-26 -2 -30 -26 Z M10 -24 h52 q4 0 4 4 q-2 26 -26 26 q-26 -2 -30 -26 Z" fill="#111" stroke={INK} strokeWidth={4} /><line x1={-6} y1={-18} x2={10} y2={-18} stroke={INK} strokeWidth={6} /><path d="M-50 -16 l 14 0" stroke="#fff" strokeWidth={4} opacity={0.6} /></g>}
           {outfit === "captain" && (
             <g transform={`translate(${hatT.dx} ${hatT.dy}) rotate(${hatT.rot - 4} 0 -70)`}>

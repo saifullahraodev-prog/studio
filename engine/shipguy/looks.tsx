@@ -20,7 +20,7 @@ export const HAIR_C = ["#2a1a14", "#5a3a22", "#8a5a2a", "#c9a23a", "#3a2a20", "#
 const S = (w = 6) => ({ stroke: INK, strokeWidth: w, strokeLinejoin: "round" as const, strokeLinecap: "round" as const });
 
 /** drawn BEFORE the face (beard mass sits under the mouth line, with a skin-coloured lip area) */
-export const LookBack: React.FC<{ look?: Look; skin: string }> = ({ look, skin }) => {
+export const LookBack: React.FC<{ look?: Look; skin: string; lx?: number }> = ({ look, skin, lx = 0 }) => {
   if (!look) return null;
   const c = look.beardC ?? look.hairC ?? HAIR_C[1];
   const b = look.beard ?? "none";
@@ -45,7 +45,7 @@ export const LookBack: React.FC<{ look?: Look; skin: string }> = ({ look, skin }
             <path d={`M-100 40 Q -60 ${depth - 10} 0 ${depth} Q 60 ${depth - 10} 100 40 Q 60 ${depth - 50} 0 ${depth - 40} Q -60 ${depth - 50} -100 40 Z`} fill="#000" opacity={0.1} />
             {Array.from({ length: 16 }).map((_, i) => { const x = -84 + i * 11.2; const y0 = 30 + Math.abs(x) * 0.25 + (i % 3) * 8; return <path key={i} d={`M${x} ${y0} q ${i % 2 ? 4 : -4} ${(depth - y0) * 0.35} ${x * 0.06} ${(depth - y0) * 0.7}`} stroke="#000" strokeOpacity={0.2} strokeWidth={4} fill="none" strokeLinecap="round" />; })}
             {/* lips area */}
-            <ellipse cx={0} cy={46} rx={26} ry={13} fill={skin} />
+            <ellipse cx={lx * 0.7} cy={46} rx={26} ry={13} fill={skin} />
           </g>
         );
       })()}
@@ -56,7 +56,7 @@ export const LookBack: React.FC<{ look?: Look; skin: string }> = ({ look, skin }
 };
 
 /** drawn AFTER the face: age marks, scar, mustache, hair, helmet */
-export const LookFront: React.FC<{ look?: Look; skin: string }> = ({ look, skin }) => {
+export const LookFront: React.FC<{ look?: Look; skin: string; lx?: number }> = ({ look, skin, lx = 0 }) => {
   if (!look) return null;
   const hc = look.hairC ?? HAIR_C[0];
   const sc = look.beardC ?? hc;
@@ -72,6 +72,8 @@ export const LookFront: React.FC<{ look?: Look; skin: string }> = ({ look, skin 
       </g>}
       {look.freckles && <g fill="#c9895a" opacity={0.7}>{[-1, 1].map((sd) => [0, 1, 2].map((i) => <circle key={`${sd}${i}`} cx={sd * (44 + i * 8)} cy={18 + (i % 2) * 6} r={3} />))}</g>}
       {look.scar && <path d="M40 -44 L 58 4 M44 -30 l 10 -4 M50 -16 l 10 -4" stroke="#b8505a" strokeWidth={4} fill="none" strokeLinecap="round" />}
+      {/* owner 2026-12-04: "the nose ... moving from place to place": nose + mustache move WITH the eyes/mouth (same lookX shift) */}
+      <g transform={`translate(${lx * 0.8} 0)`}>
       {look.nose === "small" && <path d="M-4 6 Q 8 16 -2 22" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />}
       {look.nose === "big" && <path d="M-6 -2 Q 22 18 -4 26" stroke={INK} strokeWidth={6} fill="#f6f5f2" strokeLinecap="round" />}
       {look.nose === "hook" && <path d="M-6 -8 Q 26 4 10 22 L -4 22" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />}
@@ -80,6 +82,7 @@ export const LookFront: React.FC<{ look?: Look; skin: string }> = ({ look, skin 
       {st === "thick" && <path d="M-46 34 Q -40 12 -12 16 Q 0 22 12 16 Q 40 12 46 34 Q 24 26 0 30 Q -24 26 -46 34 Z" fill={sc} {...S(5)} />}
       {st === "droopy" && <path d="M-50 58 Q -46 14 -10 18 Q 0 24 10 18 Q 46 14 50 58 Q 34 34 0 30 Q -34 34 -50 58 Z" fill={sc} {...S(5)} />}
       {st === "curled" && <path d="M-60 16 q -10 -16 6 -18 q 14 2 26 16 Q 0 22 28 14 q 12 -14 26 -16 q 16 2 6 18 Q 30 34 0 30 Q -30 34 -60 16 Z" fill={sc} {...S(5)} />}
+      </g>
       {/* hair */}
       {hair === "short" && <path d="M-100 -30 Q -104 -104 -10 -112 Q 92 -112 102 -36 Q 80 -70 50 -62 Q 30 -80 0 -70 Q -30 -82 -50 -64 Q -80 -72 -100 -30 Z" fill={hc} {...S(6)} />}
       {hair === "bowl" && <path d="M-102 -34 Q -110 -116 0 -116 Q 110 -116 102 -34 L 94 -48 L -94 -48 Z" fill={hc} {...S(6)} />}

@@ -191,7 +191,7 @@ def main(slug: str, tracks: str = ""):
             # carrier video: the Forrestal part is quiet (a soft cut sound only, no comic sounds)
             quiet8 = tpl in ("drift8", "lifeboat8", "ladder8", "rescue8", "captain8", "dawn8", "diver8", "empty8") or (tpl == "night8" and p.get("mode") == "quiet") or (tpl == "list8" and p.get("mode") in ("deg", "high", "walls")) or tpl in ("wreck9", "dusk9") or (tpl == "athens9" and p.get("mode") in ("burn", "smoke")) or tpl in ("burn10", "wreck10", "dusk10")
             v2 = tpl.endswith("10") or b["tpl"] == "table10"
-            ev.append((t0, "whoosh", 0.15 if tpl in ("forrestal", "fremantle") or quiet8 else 0.06 if v2 else 0.45))
+            ev.append((t0 - (0.12 if v2 else 0), "whoosh", 0.15 if tpl in ("forrestal", "fremantle") or quiet8 else 0.32 if v2 else 0.45))  # v2: zoom-through whoosh
         if tpl == "attack":
             ev.append((t0 + 1.2, "impact", 0.9))
         if tpl == "sea" and p.get("state") == "fire":
@@ -599,7 +599,8 @@ def main(slug: str, tracks: str = ""):
 
     if tracks == "none":
         # owner 2026-11-16: "remove the music, just the video and sfx" -> voice + sound effects only
-        mix = voice * 1.0 + fx * 0.3 + ambience(tl, len(voice)) * 0.4  # ambience ~17 dB under the voice
+        # owner 2026-12-04: the procedural ambience beds sounded "like something electric" -> removed (voice + SFX only)
+        mix = voice * 1.0 + fx * 0.3
     elif tracks:
         music = real_music(segs_raw, dur, voice, tracks)
         mix = voice * 1.0 + music * 0.075 + fx * 0.3   # real tracks, well under the voice
