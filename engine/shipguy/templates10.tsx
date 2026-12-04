@@ -136,34 +136,58 @@ const Twin10: Tpl = ({ t, p }) => {
   );
 };
 
-/** quiet: families on the beach of Salamis, backs to us, watching smoke rise over Athens across the water */
+/** quiet (owner 2026-12-04: "the fire scene can be better"): dusk on the beach of Salamis. Across the water the whole hill of the
+ * Acropolis burns; a huge smoke column, lit orange from below, spreads over the sky; the glow streaks across the water;
+ * embers drift. Families stand at the waterline (on the sand) in silhouette: a mother with a child's hand, an old man, a couple. */
 const Burn10: Tpl = ({ t }) => {
-  const smoke = (i: number) => { const u = ((t * 0.6 + i * 40) % 240) / 240; return { y: 470 - u * 360, r: 40 + u * 120, o: 0.55 * (1 - u) }; };
+  const fl = (i: number) => Math.abs(Math.sin(t * 0.35 + i * 1.7));
   return (
     <AbsoluteFill>
       <Svg>
-        <Blur id="bn10" sd={3} /><Blur id="bn10s" sd={14} />
-        <defs><linearGradient id="bn-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4a3a4a" /><stop offset="0.6" stopColor="#c8704a" /><stop offset="1" stopColor="#e8a060" /></linearGradient></defs>
-        <Push t={t} k={0.0003}>
+        <Blur id="bn10" sd={2.5} /><Blur id="bn10s" sd={22} /><Blur id="bn10g" sd={40} />
+        <defs><filter id="bn-sil" x="-10%" y="-10%" width="120%" height="120%"><feFlood floodColor="#2a1c20" /><feComposite in2="SourceAlpha" operator="in" /></filter></defs>
+        <defs>
+          <linearGradient id="bn-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1e1424" /><stop offset="0.55" stopColor="#6a2e2a" /><stop offset="0.9" stopColor="#e07a3a" /></linearGradient>
+          <linearGradient id="bn-smoke" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#c8602a" stopOpacity="0.9" /><stop offset="0.35" stopColor="#4a2a26" stopOpacity="0.9" /><stop offset="1" stopColor="#1a1218" stopOpacity="0.8" /></linearGradient>
+          <linearGradient id="bn-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3a2a36" /><stop offset="1" stopColor="#120e18" /></linearGradient>
+        </defs>
+        <Push t={t} k={0.0004} cy={520}>
           <rect width={W} height={H} fill="url(#bn-sky)" />
-          <g filter="url(#bn10)">
-            <rect x={0} y={560} width={W} height={200} fill="#5a7a8a" />
-            {/* the mainland and the hill of the Acropolis, glowing */}
-            <path d="M600 560 Q 760 470 900 480 Q 980 420 1080 430 Q 1180 470 1400 560 Z" fill="#4a3a32" />
-            <rect x={930} y={440} width={130} height={24} fill="#3a2a22" />
-            {Array.from({ length: 5 }).map((_, i) => <path key={i} d={`M${950 + i * 24} ${450 - Math.abs(Math.sin(t * 0.3 + i)) * 26} q 10 20 0 30 q -12 -12 0 -30 Z`} fill="#ffb03a" />)}
+          {/* the smoke column: billows rising from the hill and spreading out over the sky */}
+          <g filter="url(#bn10s)">
+            {Array.from({ length: 16 }).map((_, i) => { const u = ((t * 0.35 + i * 22) % 340) / 340; const x = 1000 + Math.sin(i * 1.3) * 60 + u * u * 520 * (i % 2 ? 1 : -0.4); const y = 470 - u * 520; return <circle key={i} cx={x} cy={y} r={70 + u * 260} fill="url(#bn-smoke)" opacity={0.85 - u * 0.35} />; })}
           </g>
-          <g filter="url(#bn10s)">{Array.from({ length: 6 }).map((_, i) => { const s = smoke(i); return <circle key={i} cx={1000 + Math.sin(i + t * 0.01) * 40 + (470 - s.y) * 0.3} cy={s.y} r={s.r} fill="#2a2228" opacity={s.o} />; })}</g>
-          <Haze y={560} o={0.25} />
-          {/* the beach */}
-          <path d="M0 760 Q 960 720 1920 770 L 1920 1080 L 0 1080 Z" fill="#c9a878" />
+          {/* the glow behind the hill */}
+          <g filter="url(#bn10g)"><ellipse cx={1000} cy={480} rx={520} ry={130} fill="#ff8a3a" opacity={0.55 + fl(0) * 0.1} /></g>
+          {/* Athens across the water: the city, the hill, the temples on top, in flames */}
+          <g filter="url(#bn10)">
+            <path d="M300 560 L 360 540 L 420 548 L 480 530 L 560 540 L 620 520 L 700 530 Q 820 430 960 420 Q 1120 410 1230 470 L 1300 530 L 1380 520 L 1440 540 L 1520 530 L 1600 548 L 1700 552 L 1700 570 L 300 570 Z" fill="#1e1416" />
+            <rect x={880} y={392} width={200} height={14} fill="#1e1416" />
+            {Array.from({ length: 9 }).map((_, i) => <rect key={i} x={890 + i * 22} y={350} width={9} height={44} fill="#1e1416" />)}
+            <path d="M880 352 L 1080 352 L 980 328 Z" fill="#1e1416" />
+            {Array.from({ length: 22 }).map((_, i) => { const x = 700 + i * 30 + Math.sin(i) * 10, base = i > 5 && i < 16 ? 420 + Math.abs(i - 10.5) * 6 : 520; const h = 24 + fl(i) * 34 + (i > 5 && i < 16 ? 30 : 0); return <path key={i} d={`M${x - 10} ${base} q 10 -${h} 0 -${h + 20} q 16 ${h * 0.6} 10 ${h + 20} Z`} fill={i % 3 ? "#ffb03a" : "#ff6a2a"} />; })}
+          </g>
+          {/* the strait: dark water with the fire reflected in long streaks */}
+          <rect x={0} y={570} width={W} height={510} fill="url(#bn-sea)" />
+          {Array.from({ length: 18 }).map((_, i) => { const y = 584 + i * 14 + i * i * 0.8, w = 40 + Math.sin(t * 0.2 + i) * 20 + i * 8; return <rect key={i} x={980 - w + Math.sin(t * 0.1 + i * 2) * 30} y={y} width={w * 2} height={3 + i * 0.3} rx={2} fill="#ff9a4a" opacity={0.55 - i * 0.025} />; })}
+          {/* embers drifting over the water */}
+          {Array.from({ length: 34 }).map((_, i) => { const u = ((t * (0.6 + rnd(i) * 0.6) + i * 40) % 400) / 400; return <circle key={i} cx={760 + rnd(i + 3) * 500 + u * 300 * (rnd(i + 5) - 0.3)} cy={520 - u * 420} r={1.5 + rnd(i + 7) * 2.5} fill="#ffc06a" opacity={0.9 * (1 - u)} />; })}
         </Push>
-        {/* watchers from behind: one holding a child's hand, an old man, a woman */}
-        {[[380, 1060, 0.9, "#5a3a22", "#a8b8c8"], [700, 1110, 1.15, "#b8b0a8", "#c9c3b0"], [1180, 1080, 1.0, "#2a1a14", "#b8432f"], [1440, 1000, 0.55, "#8a5a2a", "#d8c29a"], [1660, 1070, 0.95, "#3a2a20", "#9ab08a"]].map(([x, y, s, h, c], i) => (
-          <BackOf key={i} x={x as number} y={y as number} s={s as number} hairC={h as string} lean={Math.sin(t * 0.04 + i) * 1.5} bald={i === 1} tunic={c as string} />
+        {/* the beach of Salamis, close and dark */}
+        <path d="M0 860 Q 960 820 1920 870 L 1920 1080 L 0 1080 Z" fill="#0e080a" />
+        <path d="M0 862 Q 960 822 1920 872" stroke="#c8703a" strokeWidth={4} opacity={0.6} fill="none" />
+        {/* families in silhouette, rim-lit by the fire */}
+        {[[300, 1040, 1.0, "#3a2a2a", 0, false], [470, 1060, 0.62, "#3a2a2a", -3, false], [820, 1070, 1.12, "#2a2020", 2, true], [1290, 1050, 1.0, "#2a1e1e", -2, false], [1480, 1060, 1.08, "#3a2a2a", 3, false], [1720, 1040, 0.9, "#2a2020", 0, false]].map(([x, y, s, c, lean, bald], i) => (
+          <g key={i}>
+            <g filter="url(#bn-sil)"><BackOf x={x as number} y={y as number} s={s as number} hairC="#140e10" lean={(lean as number) + Math.sin(t * 0.03 + i) * 1} bald={bald as boolean} tunic={c as string} /></g>
+            <g transform={`translate(${x} ${y}) scale(${s}) rotate(${lean})`}><path d="M-74 -306 A 86 86 0 0 1 74 -306" stroke="#ff9a4a" strokeWidth={7} fill="none" opacity={0.75} /><path d="M-62 -184 Q 0 -204 62 -184" stroke="#ff9a4a" strokeWidth={5} fill="none" opacity={0.5} /></g>
+          </g>
         ))}
-        <Dust t={t} n={30} />
-        <Grade id="bn10" warm={0.04} v={0.6} />
+        {/* a mother holding the child's hand */}
+        <path d="M352 900 Q 400 920 440 910" stroke="#2a1c20" strokeWidth={14} strokeLinecap="round" fill="none" />
+        {/* an arm around a shoulder */}
+        <path d="M1340 800 Q 1400 780 1460 800" stroke="#2a1c20" strokeWidth={16} strokeLinecap="round" fill="none" />
+        <Grade id="bn10" warm={0.03} v={0.7} />
       </Svg>
     </AbsoluteFill>
   );
