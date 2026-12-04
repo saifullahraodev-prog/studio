@@ -107,25 +107,33 @@ aristides10 || ARISTIDES || Aristides. A famous Athenian who had once been Themi
 aristides10 mode=boat || SLIPPED PAST || He had slipped past the Persian ships, and he brought news.
 aristides10 mode=news || SURROUNDED || You can stop arguing, he said. You're surrounded. There's no way out.
 council10 mode=fight || NO CHOICE || Now the Greeks had no choice. They would have to fight.
-# ================= PART 3 = the battle in the narrows (section 7). Templates: engine/shipguy/templates9c.tsx.
-# No gore: wrecked ships and planks only, no bodies. The wreckage shot is quiet.
-dawn9 || DAWN || As the sun came up, the Persian fleet moved into the strait.
-throne9 || XERXES WATCHES || On the shore, under a hill called Aegaleos, Xerxes himself sat watching on his throne.
-throne9 mode=scribes || THE SCRIBES || Next to him were scribes, ready to write down the names of the captains who fought bravely.
-jam9 || MORE CROWDED || The Persian ships pushed into the narrow channel. And the further they went, the more crowded it got.
-wind9 || THE MORNING WIND || The Greek writer Plutarch, much later, says Themistocles also waited for the right moment. A morning wind that came off the sea and made the water choppy.
-wind9 mode=side || LOW AND STEADY || The Greek ships sat low and steady. The taller Persian ships rocked and turned side-on.
-sortie9 || || Then the Greeks came out to meet them.
-chaos9 || CHAOS || What happened next was chaos. With so many Persian ships packed into such a small space, they couldn't turn. They couldn't spread out.
-chaos9 mode=crash || CRASH || Ships at the front tried to back away and crashed into ships behind them.
-ramming9 || RAM! || And the Greek triremes did exactly what they were built for. They rammed.
-wreck9 || || The ancient writers say the sea was so full of wreckage you could hardly see the water.
-artemisia9 || QUEEN ARTEMISIA || There's one strange story from that day. Queen Artemisia, who commanded ships on the Persian side, was being chased by an Athenian trireme.
-artemisia9 mode=ram || HER OWN SIDE || To escape, she rammed a ship from her own side and sank it.
-throne9 mode=quote || || From the shore, Xerxes thought she had sunk a Greek ship. According to Herodotus, he said: my men have become women, and my women have become men.
-dusk9 || BY EVENING || By the evening, the battle was over.
-losses9 || THE LOSSES || One later Greek historian, Diodorus, wrote that the Greeks lost forty ships, and the Persians more than two hundred, not counting the ones that were captured.
-losses9 mode=est || WHO WON || Like every number from this war, it's an estimate. But everyone agrees on who won.
+# ================= PART 3 = the battle in the narrows. Look v2, templates: engine/shipguy/templates10c.tsx.
+# No gore: wrecked ships and planks only, no bodies. The wreckage and dusk shots are quiet.
+dawn10 || DAWN || As the sun came up,
+dawn10 mode=enter || INTO THE STRAIT || the Persian fleet moved into the strait.
+throne10 mode=hill || MOUNT AEGALEOS || On the shore, under a hill called Aegaleos,
+throne10 mode=watch || XERXES WATCHES || Xerxes himself sat watching on his throne.
+throne10 mode=scribes || THE SCRIBES || Next to him were scribes, ready to write down the names of the captains who fought bravely.
+table10 of=jam9 || NARROWER || The Persian ships pushed into the narrow channel.
+crowd10 || MORE CROWDED || And the further they went, the more crowded it got.
+wind10 mode=them || THE RIGHT MOMENT || The Greek writer Plutarch, much later, says Themistocles also waited for the right moment.
+wind10 || THE MORNING WIND || A morning wind that came off the sea and made the water choppy.
+wind10 mode=steady || LOW AND STEADY || The Greek ships sat low and steady.
+wind10 mode=rock || TALL, ROCKING || The taller Persian ships rocked and turned side-on.
+charge10 || || Then the Greeks came out to meet them.
+chaos10 || CHAOS || What happened next was chaos.
+table10 of=chaos9 || CAN'T TURN || With so many Persian ships packed into such a small space, they couldn't turn. They couldn't spread out.
+crash10 || CRASH || Ships at the front tried to back away and crashed into ships behind them.
+ram10 || RAM! || And the Greek triremes did exactly what they were built for. They rammed.
+wreck10 || || The ancient writers say the sea was so full of wreckage you could hardly see the water.
+artemisia10 || QUEEN ARTEMISIA || There's one strange story from that day. Queen Artemisia, who commanded ships on the Persian side,
+artemisia10 mode=chase || CHASED || was being chased by an Athenian trireme.
+ram10 mode=own || HER OWN SIDE || To escape, she rammed a ship from her own side and sank it.
+throne10 mode=pleased || "A GREEK SHIP!" || From the shore, Xerxes thought she had sunk a Greek ship.
+throne10 mode=quote || HERODOTUS 8.88 || According to Herodotus, he said: my men have become women, and my women have become men.
+dusk10 || BY EVENING || By the evening, the battle was over.
+table10 of=losses9 || THE LOSSES || One later Greek historian, Diodorus, wrote that the Greeks lost forty ships, and the Persians more than two hundred, not counting the ones that were captured.
+table10 of=losses9 mode=est || WHO WON || Like every number from this war, it's an estimate. But everyone agrees on who won.
 # ================= PART 4 = what it changed + back to the silver (sections 8-9). Templates: engine/shipguy/templates9d.tsx.
 # --- 8. What it changed
 retreat9 || THE BRIDGE HOME || Xerxes still had a huge army in Greece. But according to Herodotus, he was now afraid the Greek fleet would sail north and destroy the bridge he needed to get home.

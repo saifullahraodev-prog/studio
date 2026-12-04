@@ -36,7 +36,9 @@ AMB_KIND = {"rail10": "sea", "twin10": "sea", "grim10": "sea", "ram10": "sea", "
             "pnyx10": "crowd", "them10": "crowd", "mine10": "cave", "hull10": "hull", "burn10": "fire", "xerxes10": "wind",
             "table10": "room", "three10": "room", "coin10": "wind",
             "delphi10": "wind", "oracle10": "room", "argue10": "crowd", "them10b": "crowd", "road10": "wind", "art10": "sea", "leave10": "sea",
-            "acro10": "fire", "bay10": "sea", "council10": "room", "narrows10": "sea", "trick10": "room", "night10": "sea", "aristides10": "room"}
+            "acro10": "fire", "bay10": "sea", "council10": "room", "narrows10": "sea", "trick10": "room", "night10": "sea", "aristides10": "room",
+            "dawn10": "sea", "throne10": "wind", "crowd10": "sea", "wind10": "wind", "charge10": "sea", "chaos10": "sea", "crash10": "sea",
+            "wreck10": "sea", "artemisia10": "sea", "dusk10": "sea"}
 
 
 def _amb(kind: str, n: int, seed: int) -> np.ndarray:
@@ -186,7 +188,7 @@ def main(slug: str, tracks: str = ""):
             tpl = p.get("of", "map9")
         if i > 0:
             # carrier video: the Forrestal part is quiet (a soft cut sound only, no comic sounds)
-            quiet8 = tpl in ("drift8", "lifeboat8", "ladder8", "rescue8", "captain8", "dawn8", "diver8", "empty8") or (tpl == "night8" and p.get("mode") == "quiet") or (tpl == "list8" and p.get("mode") in ("deg", "high", "walls")) or tpl in ("wreck9", "dusk9") or (tpl == "athens9" and p.get("mode") in ("burn", "smoke")) or tpl == "burn10"
+            quiet8 = tpl in ("drift8", "lifeboat8", "ladder8", "rescue8", "captain8", "dawn8", "diver8", "empty8") or (tpl == "night8" and p.get("mode") == "quiet") or (tpl == "list8" and p.get("mode") in ("deg", "high", "walls")) or tpl in ("wreck9", "dusk9") or (tpl == "athens9" and p.get("mode") in ("burn", "smoke")) or tpl in ("burn10", "wreck10", "dusk10")
             v2 = tpl.endswith("10") or b["tpl"] == "table10"
             ev.append((t0, "whoosh", 0.15 if tpl in ("forrestal", "fremantle") or quiet8 else 0.06 if v2 else 0.45))
         if tpl == "attack":
@@ -582,6 +584,10 @@ def main(slug: str, tracks: str = ""):
         if tpl == "council10" and st == "threat": ev.append((t0 + 20 / fps, "hit", 0.6))
         if tpl == "council10" and st == "fight": ev.append((t0 + 0.3, "stamp", 0.5))
         if tpl == "acro10" and st == "burn": ev.append((t0 + 0.2, "fire", 0.5))
+        # Part 3 (templates10c): the battle
+        if tpl == "charge10": ev.append((t0 + 0.1, "riser", 0.45))
+        if tpl == "crash10": hit_t = min(24, b["dur"] * 0.45) / fps; ev.append((t0 + hit_t, "crunch", 0.65)); ev.append((t0 + hit_t, "impact", 0.5))
+        if tpl == "chaos10": ev.append((t0 + 0.5, "crunch", 0.35)); ev.append((t0 + 1.6, "hit", 0.3))
         if tpl == "hull10":
             for k in range(int(dd / 1.0)): ev.append((t0 + 0.4 + k * 1.0, "tick", 0.5))
     fx = sfx.render_events(ev, dur)[:n]

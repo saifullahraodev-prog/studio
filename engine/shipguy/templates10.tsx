@@ -14,6 +14,8 @@ import { O, ease } from "./templates7";
 import { BRONZE, TEMPLATES9, TriTop } from "./templates9";
 import { Trireme2 } from "./ships10";
 import { TEMPLATES9B } from "./templates9b";
+import { TEMPLATES9C } from "./templates9c";
+import { TEMPLATES9D } from "./templates9d";
 import { greekLook, Look } from "./looks";
 import { BackOf, Blur, Dust, Golden, Haze, MyFist, Rays, SK } from "./styletest";
 
@@ -227,7 +229,8 @@ const Grim10: Tpl = ({ t, p, w }) => {
 
 /** the ram strike, seen from above (owner: side views overlapped and didn't read): a Greek trireme drives its bronze ram
  * into the side of an enemy ship; planks and spray fly, the camera shakes, the enemy hull cracks */
-const Ram10: Tpl = ({ t, d }) => {
+const Ram10: Tpl = ({ t, d, p }) => {
+  const own = p.mode === "own"; // Artemisia: a Persian-side ship rams its own side
   const hitAt = Math.min(18, d * 0.35);
   const k = ease(t / hitAt), after = Math.max(0, t - hitAt);
   const shake = after > 0 && after < 12 ? Math.sin(after * 2.6) * (12 - after) * 1.2 : 0;
@@ -249,7 +252,7 @@ const Ram10: Tpl = ({ t, d }) => {
             <g transform={`translate(${-420 + k * 980} 560)`}>
               {[0, 1, 2].map((i) => <path key={i} d={`M-480 ${-70 + i * 70} Q -900 ${-110 + i * 110} -1300 ${-150 + i * 150}`} stroke="#e8f6fc" strokeWidth={10 - i * 2} fill="none" opacity={0.35} />)}
               <ellipse cx={0} cy={0} rx={520} ry={110} fill="#0e2a3a" opacity={0.25} />
-              <TriTop s={0.95} t={t} />
+              <TriTop s={0.95} t={t} side={own ? "pe" : "gr"} />
             </g>
             {/* impact: spray + planks from the point of the ram */}
             {after > 0 && Array.from({ length: 22 }).map((_, i) => {
@@ -638,7 +641,8 @@ const Hull10: Tpl = ({ t, p }) => {
 /** any map or diagram from video #9 laid on a candle-lit table: same facts, new look (of = template id) */
 const Table10: Tpl = (props) => {
   const { t, p } = props;
-  const Inner = (TEMPLATES9 as Record<string, Tpl>)[p.of ?? "map9"] ?? (TEMPLATES9B as Record<string, Tpl>)[p.of ?? "map9b"];
+  const of = p.of ?? "map9";
+  const Inner = ({ ...TEMPLATES9, ...TEMPLATES9B, ...TEMPLATES9C, ...TEMPLATES9D } as Record<string, Tpl>)[of];
   const flick = 0.92 + Math.sin(t * 0.7) * 0.03 + Math.sin(t * 1.9) * 0.02;
   return (
     <AbsoluteFill style={{ background: "#1a110a" }}>

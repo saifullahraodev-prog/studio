@@ -5558,12 +5558,12 @@
    ]
   },
   {
-   "tpl": "dawn9",
+   "tpl": "dawn10",
    "p": {},
    "cap": "DAWN",
    "from": 11262,
-   "dur": 114,
-   "say": "As the sun came up, the Persian fleet moved into the strait.",
+   "dur": 39,
+   "say": "As the sun came up,",
    "words": [
     [
      4,
@@ -5584,44 +5584,58 @@
     [
      29,
      36
-    ],
-    [
-     43,
-     45
-    ],
-    [
-     45,
-     55
-    ],
-    [
-     55,
-     64
-    ],
-    [
-     64,
-     74
-    ],
-    [
-     74,
-     82
-    ],
-    [
-     82,
-     86
-    ],
-    [
-     86,
-     98
     ]
    ]
   },
   {
-   "tpl": "throne9",
-   "p": {},
-   "cap": "XERXES WATCHES",
+   "tpl": "dawn10",
+   "p": {
+    "mode": "enter"
+   },
+   "cap": "INTO THE STRAIT",
+   "from": 11301,
+   "dur": 75,
+   "say": "the Persian fleet moved into the strait.",
+   "words": [
+    [
+     4,
+     6
+    ],
+    [
+     6,
+     16
+    ],
+    [
+     16,
+     25
+    ],
+    [
+     25,
+     35
+    ],
+    [
+     35,
+     43
+    ],
+    [
+     43,
+     47
+    ],
+    [
+     47,
+     59
+    ]
+   ]
+  },
+  {
+   "tpl": "throne10",
+   "p": {
+    "mode": "hill"
+   },
+   "cap": "MOUNT AEGALEOS",
    "from": 11376,
-   "dur": 163,
-   "say": "On the shore, under a hill called Aegaleos, Xerxes himself sat watching on his throne.",
+   "dur": 78,
+   "say": "On the shore, under a hill called Aegaleos,",
    "words": [
     [
      5,
@@ -5654,39 +5668,51 @@
     [
      51,
      70
-    ],
-    [
-     82,
-     91
-    ],
-    [
-     91,
-     106
-    ],
-    [
-     106,
-     116
-    ],
-    [
-     116,
-     128
-    ],
-    [
-     128,
-     135
-    ],
-    [
-     135,
-     140
-    ],
-    [
-     140,
-     148
     ]
    ]
   },
   {
-   "tpl": "throne9",
+   "tpl": "throne10",
+   "p": {
+    "mode": "watch"
+   },
+   "cap": "XERXES WATCHES",
+   "from": 11454,
+   "dur": 85,
+   "say": "Xerxes himself sat watching on his throne.",
+   "words": [
+    [
+     4,
+     13
+    ],
+    [
+     13,
+     28
+    ],
+    [
+     28,
+     38
+    ],
+    [
+     38,
+     50
+    ],
+    [
+     50,
+     57
+    ],
+    [
+     57,
+     62
+    ],
+    [
+     62,
+     70
+    ]
+   ]
+  },
+  {
+   "tpl": "throne10",
    "p": {
     "mode": "scribes"
    },
@@ -5766,12 +5792,14 @@
    ]
   },
   {
-   "tpl": "jam9",
-   "p": {},
-   "cap": "MORE CROWDED",
+   "tpl": "table10",
+   "p": {
+    "of": "jam9"
+   },
+   "cap": "NARROWER",
    "from": 11701,
-   "dur": 178,
-   "say": "The Persian ships pushed into the narrow channel. And the further they went, the more crowded it got.",
+   "dur": 83,
+   "say": "The Persian ships pushed into the narrow channel.",
    "words": [
     [
      4,
@@ -5804,56 +5832,68 @@
     [
      61,
      73
-    ],
-    [
-     88,
-     94
-    ],
-    [
-     94,
-     97
-    ],
-    [
-     97,
-     103
-    ],
-    [
-     103,
-     110
-    ],
-    [
-     110,
-     117
-    ],
-    [
-     125,
-     128
-    ],
-    [
-     128,
-     133
-    ],
-    [
-     133,
-     144
-    ],
-    [
-     144,
-     150
-    ],
-    [
-     150,
-     157
     ]
    ]
   },
   {
-   "tpl": "wind9",
+   "tpl": "crowd10",
    "p": {},
-   "cap": "THE MORNING WIND",
+   "cap": "MORE CROWDED",
+   "from": 11784,
+   "dur": 95,
+   "say": "And the further they went, the more crowded it got.",
+   "words": [
+    [
+     5,
+     11
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     14,
+     20
+    ],
+    [
+     20,
+     27
+    ],
+    [
+     27,
+     34
+    ],
+    [
+     42,
+     45
+    ],
+    [
+     45,
+     50
+    ],
+    [
+     50,
+     61
+    ],
+    [
+     61,
+     67
+    ],
+    [
+     67,
+     74
+    ]
+   ]
+  },
+  {
+   "tpl": "wind10",
+   "p": {
+    "mode": "them"
+   },
+   "cap": "THE RIGHT MOMENT",
    "from": 11879,
-   "dur": 262,
-   "say": "The Greek writer Plutarch, much later, says Themistocles also waited for the right moment. A morning wind that came off the sea and made the water choppy.",
+   "dur": 142,
+   "say": "The Greek writer Plutarch, much later, says Themistocles also waited for the right moment.",
    "words": [
     [
      5,
@@ -5910,70 +5950,80 @@
     [
      134,
      146
-    ],
-    [
-     146,
-     163
-    ],
-    [
-     163,
-     171
-    ],
-    [
-     171,
-     181
-    ],
-    [
-     181,
-     188
-    ],
-    [
-     188,
-     195
-    ],
-    [
-     195,
-     201
-    ],
-    [
-     201,
-     206
-    ],
-    [
-     206,
-     213
-    ],
-    [
-     213,
-     223
-    ],
-    [
-     223,
-     230
-    ],
-    [
-     230,
-     235
-    ],
-    [
-     235,
-     241
-    ],
-    [
-     241,
-     256
     ]
    ]
   },
   {
-   "tpl": "wind9",
+   "tpl": "wind10",
+   "p": {},
+   "cap": "THE MORNING WIND",
+   "from": 12021,
+   "dur": 120,
+   "say": "A morning wind that came off the sea and made the water choppy.",
+   "words": [
+    [
+     4,
+     21
+    ],
+    [
+     21,
+     29
+    ],
+    [
+     29,
+     39
+    ],
+    [
+     39,
+     46
+    ],
+    [
+     46,
+     53
+    ],
+    [
+     53,
+     59
+    ],
+    [
+     59,
+     64
+    ],
+    [
+     64,
+     71
+    ],
+    [
+     71,
+     81
+    ],
+    [
+     81,
+     88
+    ],
+    [
+     88,
+     93
+    ],
+    [
+     93,
+     99
+    ],
+    [
+     99,
+     114
+    ]
+   ]
+  },
+  {
+   "tpl": "wind10",
    "p": {
-    "mode": "side"
+    "mode": "steady"
    },
    "cap": "LOW AND STEADY",
    "from": 12141,
-   "dur": 150,
-   "say": "The Greek ships sat low and steady. The taller Persian ships rocked and turned side-on.",
+   "dur": 60,
+   "say": "The Greek ships sat low and steady.",
    "words": [
     [
      4,
@@ -6002,43 +6052,55 @@
     [
      41,
      47
-    ],
-    [
-     64,
-     67
-    ],
-    [
-     67,
-     74
-    ],
-    [
-     74,
-     85
-    ],
-    [
-     85,
-     94
-    ],
-    [
-     94,
-     110
-    ],
-    [
-     110,
-     115
-    ],
-    [
-     115,
-     124
-    ],
-    [
-     124,
-     139
     ]
    ]
   },
   {
-   "tpl": "sortie9",
+   "tpl": "wind10",
+   "p": {
+    "mode": "rock"
+   },
+   "cap": "TALL, ROCKING",
+   "from": 12201,
+   "dur": 90,
+   "say": "The taller Persian ships rocked and turned side-on.",
+   "words": [
+    [
+     4,
+     7
+    ],
+    [
+     7,
+     14
+    ],
+    [
+     14,
+     25
+    ],
+    [
+     25,
+     34
+    ],
+    [
+     34,
+     50
+    ],
+    [
+     50,
+     55
+    ],
+    [
+     55,
+     64
+    ],
+    [
+     64,
+     79
+    ]
+   ]
+  },
+  {
+   "tpl": "charge10",
    "p": {},
    "cap": "",
    "from": 12291,
@@ -6080,12 +6142,12 @@
    ]
   },
   {
-   "tpl": "chaos9",
+   "tpl": "chaos10",
    "p": {},
    "cap": "CHAOS",
    "from": 12349,
-   "dur": 233,
-   "say": "What happened next was chaos. With so many Persian ships packed into such a small space, they couldn't turn. They couldn't spread out.",
+   "dur": 62,
+   "say": "What happened next was chaos.",
    "words": [
     [
      4,
@@ -6106,86 +6168,96 @@
     [
      37,
      48
-    ],
-    [
-     66,
-     71
-    ],
-    [
-     71,
-     76
-    ],
-    [
-     76,
-     82
-    ],
-    [
-     82,
-     91
-    ],
-    [
-     91,
-     102
-    ],
-    [
-     102,
-     111
-    ],
-    [
-     111,
-     118
-    ],
-    [
-     118,
-     125
-    ],
-    [
-     125,
-     129
-    ],
-    [
-     129,
-     135
-    ],
-    [
-     135,
-     146
-    ],
-    [
-     160,
-     163
-    ],
-    [
-     163,
-     173
-    ],
-    [
-     173,
-     181
-    ],
-    [
-     201,
-     205
-    ],
-    [
-     205,
-     213
-    ],
-    [
-     213,
-     219
-    ],
-    [
-     219,
-     225
     ]
    ]
   },
   {
-   "tpl": "chaos9",
+   "tpl": "table10",
    "p": {
-    "mode": "crash"
+    "of": "chaos9"
    },
+   "cap": "CAN'T TURN",
+   "from": 12411,
+   "dur": 171,
+   "say": "With so many Persian ships packed into such a small space, they couldn't turn. They couldn't spread out.",
+   "words": [
+    [
+     4,
+     9
+    ],
+    [
+     9,
+     14
+    ],
+    [
+     14,
+     20
+    ],
+    [
+     20,
+     29
+    ],
+    [
+     29,
+     40
+    ],
+    [
+     40,
+     49
+    ],
+    [
+     49,
+     56
+    ],
+    [
+     56,
+     63
+    ],
+    [
+     63,
+     67
+    ],
+    [
+     67,
+     73
+    ],
+    [
+     73,
+     84
+    ],
+    [
+     98,
+     101
+    ],
+    [
+     101,
+     111
+    ],
+    [
+     111,
+     119
+    ],
+    [
+     139,
+     143
+    ],
+    [
+     143,
+     151
+    ],
+    [
+     151,
+     157
+    ],
+    [
+     157,
+     163
+    ]
+   ]
+  },
+  {
+   "tpl": "crash10",
+   "p": {},
    "cap": "CRASH",
    "from": 12582,
    "dur": 127,
@@ -6250,7 +6322,7 @@
    ]
   },
   {
-   "tpl": "ramming9",
+   "tpl": "ram10",
    "p": {},
    "cap": "RAM!",
    "from": 12709,
@@ -6312,7 +6384,7 @@
    ]
   },
   {
-   "tpl": "wreck9",
+   "tpl": "wreck10",
    "p": {},
    "cap": "",
    "from": 12839,
@@ -6390,12 +6462,12 @@
    ]
   },
   {
-   "tpl": "artemisia9",
+   "tpl": "artemisia10",
    "p": {},
    "cap": "QUEEN ARTEMISIA",
    "from": 13005,
-   "dur": 256,
-   "say": "There's one strange story from that day. Queen Artemisia, who commanded ships on the Persian side, was being chased by an Athenian trireme.",
+   "dur": 182,
+   "say": "There's one strange story from that day. Queen Artemisia, who commanded ships on the Persian side,",
    "words": [
     [
      5,
@@ -6460,41 +6532,53 @@
     [
      163,
      175
-    ],
-    [
-     187,
-     191
-    ],
-    [
-     191,
-     198
-    ],
-    [
-     198,
-     206
-    ],
-    [
-     206,
-     215
-    ],
-    [
-     215,
-     218
-    ],
-    [
-     218,
-     232
-    ],
-    [
-     232,
-     246
     ]
    ]
   },
   {
-   "tpl": "artemisia9",
+   "tpl": "artemisia10",
    "p": {
-    "mode": "ram"
+    "mode": "chase"
+   },
+   "cap": "CHASED",
+   "from": 13187,
+   "dur": 74,
+   "say": "was being chased by an Athenian trireme.",
+   "words": [
+    [
+     5,
+     9
+    ],
+    [
+     9,
+     16
+    ],
+    [
+     16,
+     24
+    ],
+    [
+     24,
+     33
+    ],
+    [
+     33,
+     36
+    ],
+    [
+     36,
+     50
+    ],
+    [
+     50,
+     64
+    ]
+   ]
+  },
+  {
+   "tpl": "ram10",
+   "p": {
+    "mode": "own"
    },
    "cap": "HER OWN SIDE",
    "from": 13261,
@@ -6556,14 +6640,14 @@
    ]
   },
   {
-   "tpl": "throne9",
+   "tpl": "throne10",
    "p": {
-    "mode": "quote"
+    "mode": "pleased"
    },
-   "cap": "",
+   "cap": "\"A GREEK SHIP!\"",
    "from": 13365,
-   "dur": 257,
-   "say": "From the shore, Xerxes thought she had sunk a Greek ship. According to Herodotus, he said: my men have become women, and my women have become men.",
+   "dur": 101,
+   "say": "From the shore, Xerxes thought she had sunk a Greek ship.",
    "words": [
     [
      4,
@@ -6608,75 +6692,87 @@
     [
      78,
      89
-    ],
-    [
-     105,
-     114
-    ],
-    [
-     114,
-     121
-    ],
-    [
-     121,
-     137
-    ],
-    [
-     140,
-     142
-    ],
-    [
-     142,
-     149
-    ],
-    [
-     164,
-     168
-    ],
-    [
-     168,
-     175
-    ],
-    [
-     175,
-     181
-    ],
-    [
-     181,
-     189
-    ],
-    [
-     189,
-     199
-    ],
-    [
-     215,
-     221
-    ],
-    [
-     221,
-     225
-    ],
-    [
-     225,
-     232
-    ],
-    [
-     232,
-     238
-    ],
-    [
-     238,
-     244
-    ],
-    [
-     244,
-     254
     ]
    ]
   },
   {
-   "tpl": "dusk9",
+   "tpl": "throne10",
+   "p": {
+    "mode": "quote"
+   },
+   "cap": "HERODOTUS 8.88",
+   "from": 13466,
+   "dur": 156,
+   "say": "According to Herodotus, he said: my men have become women, and my women have become men.",
+   "words": [
+    [
+     4,
+     13
+    ],
+    [
+     13,
+     20
+    ],
+    [
+     20,
+     36
+    ],
+    [
+     39,
+     41
+    ],
+    [
+     41,
+     48
+    ],
+    [
+     63,
+     67
+    ],
+    [
+     67,
+     74
+    ],
+    [
+     74,
+     80
+    ],
+    [
+     80,
+     88
+    ],
+    [
+     88,
+     98
+    ],
+    [
+     114,
+     120
+    ],
+    [
+     120,
+     124
+    ],
+    [
+     124,
+     131
+    ],
+    [
+     131,
+     137
+    ],
+    [
+     137,
+     143
+    ],
+    [
+     143,
+     153
+    ]
+   ]
+  },
+  {
+   "tpl": "dusk10",
    "p": {},
    "cap": "BY EVENING",
    "from": 13622,
@@ -6714,8 +6810,10 @@
    ]
   },
   {
-   "tpl": "losses9",
-   "p": {},
+   "tpl": "table10",
+   "p": {
+    "of": "losses9"
+   },
    "cap": "THE LOSSES",
    "from": 13685,
    "dur": 283,
@@ -6828,8 +6926,9 @@
    ]
   },
   {
-   "tpl": "losses9",
+   "tpl": "table10",
    "p": {
+    "of": "losses9",
     "mode": "est"
    },
    "cap": "WHO WON",
