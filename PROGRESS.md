@@ -722,3 +722,15 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   transcript fixes magnetotron -> magnetron): cuts synced to the words, new sounds hum/popcorn/splat/rewind/wahwah (sad trombone
   on "$2"), rendered `out/percy-spencer-short.mp4` (73.7 s, no black/frozen frames, -15.3 LUFS, last frame = first frame).
   Cover 0:52 (SPLAT!), alt 1:08 ($2). Waiting for owner review.
+- Short #6 Josephine Cochrane / the dishwasher (`videos/2026-12-05-sb-josephine-cochrane/`, 2026-12-05): owner said the
+  Short #5 legs were very thick and one leg stuck out of the character; asked for pro zoom-ins/outs, better-looking characters
+  and story objects, and the best script. Cause: cloth legs 1.75x + thick outline, and the front leg was drawn over the shirt
+  hem. Fix = char.tsx v6 (opt-in `body: "v6"`; Shorts #1-5 unchanged): both legs under a shaped shirt (rounded shoulders,
+  waist, hem) joined by a trouser seat, slim 1.22x trousers with a crease, smaller hands; new `gown` (floor-length Victorian
+  skirt with bustle, legs hidden), `puff` sleeves, `lace` collar + brooch, `belt`, chef hat. Checked with a character lineup
+  (debug shot index 15: stand / walk / run / shock). `engine/stick/cochrane-kit.tsx`: heirloom china that chips (masked notch
+  + cracks + shards), teacups, plate stacks, a depth-sorted wheel of wire slots, the copper machine (X-ray cutaway with water
+  jets), shed, 1880s dining room, night kitchen + wash tub, patent, 1893 fair (Ferris wheel, White City, crowds), hotel kitchen,
+  1950s kitchen, lit-up town, modern dishwasher. `engine/stick/cochrane.tsx`: 15 shots with pull-back reveals, push-ins, a
+  dolly zoom, a tilt up the debt tower, parallax tracking, rack focus; loop pushes into a plate in a modern dishwasher and lands
+  on shot 1 frame 0. Script (189 words) + fact check + 35-frame storyboard + upload sheet done. GATE: waiting for the owner's voice.

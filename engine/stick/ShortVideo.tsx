@@ -10,8 +10,9 @@ import { COOVER_SHOTS } from "./coover";
 import { ANDERSON_SHOTS } from "./anderson";
 import { GRAHAM_SHOTS } from "./graham";
 import { SPENCER_SHOTS, SPENCER_CAMS, SPENCER_KEYS } from "./spencer";
+import { COCHRANE_SHOTS, COCHRANE_CAMS, COCHRANE_KEYS } from "./cochrane";
 import { CamCtx, Grade, Light } from "./cine";
-const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS };
+const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS };
 import { PaperBg } from "./Sheet";
 
 type Word = { w: string; s: number; e: number };
@@ -36,6 +37,7 @@ const keyAt = <T extends number[]>(ks: T[], u: number): number[] => {
 };
 const CAMS: Record<string, Cam[]> = {
   "percy-spencer": SPENCER_CAMS,
+  "josephine-cochrane": COCHRANE_CAMS,
   "garrett-morgan": [
     { f0: [540, 1350], z0: 1.0, z1: 1.14, shake: [13, 40] },
     { f0: [420, 1150], z0: 1.12, z1: 1.0 },
@@ -103,6 +105,7 @@ const CAMS: Record<string, Cam[]> = {
 // words to light up in the accent colour, per beat
 const KEYS: Record<string, string[][]> = {
   "percy-spencer": SPENCER_KEYS,
+  "josephine-cochrane": COCHRANE_KEYS,
   "garrett-morgan": [["exploded", "1916"], ["two", "rescue"], ["never"], ["gas", "head", "height"], ["nobody"], ["garrett", "morgan", "sixth"],
     ["elephants", "trunks"], ["hood", "tube", "floor"], ["pajamas", "police"], ["smoke", "alive"], ["not", "him"], ["black", "white", "actor", "assistant"],
     ["traffic", "signal", "stopped", "everyone"], ["yellow", "stop", "go"]],
