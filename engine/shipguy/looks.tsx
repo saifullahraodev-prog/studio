@@ -72,11 +72,8 @@ export const LookFront: React.FC<{ look?: Look; skin: string; lx?: number }> = (
       </g>}
       {look.freckles && <g fill="#c9895a" opacity={0.7}>{[-1, 1].map((sd) => [0, 1, 2].map((i) => <circle key={`${sd}${i}`} cx={sd * (44 + i * 8)} cy={18 + (i % 2) * 6} r={3} />))}</g>}
       {look.scar && <path d="M40 -44 L 58 4 M44 -30 l 10 -4 M50 -16 l 10 -4" stroke="#b8505a" strokeWidth={4} fill="none" strokeLinecap="round" />}
-      {/* owner 2026-12-04: "the nose ... moving from place to place": nose + mustache move WITH the eyes/mouth (same lookX shift) */}
+      {/* owner 2026-12-04: no noses ("they are good without the nose"); the mustache moves WITH the mouth (same lookX shift) */}
       <g transform={`translate(${lx * 0.8} 0)`}>
-      {look.nose === "small" && <path d="M-4 6 Q 8 16 -2 22" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />}
-      {look.nose === "big" && <path d="M-6 -2 Q 22 18 -4 26" stroke={INK} strokeWidth={6} fill="#f6f5f2" strokeLinecap="round" />}
-      {look.nose === "hook" && <path d="M-6 -8 Q 26 4 10 22 L -4 22" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />}
       {/* mustache: between the nose line and the mouth (y 18..36), never over the mouth */}
       {st === "thin" && <path d="M-34 30 Q -16 18 0 26 Q 16 18 34 30" stroke={sc} strokeWidth={8} fill="none" strokeLinecap="round" />}
       {st === "thick" && <path d="M-46 34 Q -40 12 -12 16 Q 0 22 12 16 Q 40 12 46 34 Q 24 26 0 30 Q -24 26 -46 34 Z" fill={sc} {...S(5)} />}
