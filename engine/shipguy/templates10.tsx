@@ -11,7 +11,7 @@ import type { Tpl } from "./templates";
 import { Actor, clamp01 } from "./templates3";
 import { rnd } from "./templates5";
 import { O, ease } from "./templates7";
-import { BRONZE, TEMPLATES9 } from "./templates9";
+import { BRONZE, TEMPLATES9, TriTop } from "./templates9";
 import { Trireme2 } from "./ships10";
 import { TEMPLATES9B } from "./templates9b";
 import { greekLook, Look } from "./looks";
@@ -21,7 +21,7 @@ import { BackOf, Blur, Dust, Golden, Haze, MyFist, Rays, SK } from "./styletest"
 export const THEM: Look = { hair: "short", hairC: "#2a1a14", beard: "short", beardC: "#2a1a14", brows: "thick", nose: "hook", tunicC: "#e8e0cc", cloakC: "#a8432f" };
 export const VET: Look = { hair: "receding", hairC: "#8f8a84", beard: "full", beardC: "#8f8a84", stache: "thick", age: 2, scar: true, brows: "thick", nose: "big", tunicC: "#c9c3b0", cloakC: "#2f5f8a" };
 export const YOUNG: Look = { hair: "wavy", hairC: "#4a2e1c", freckles: true, ears: true, nose: "small", tunicC: "#d8c29a" };
-export const XERX: Look = { hair: "long", hairC: "#1a1410", beard: "long", beardC: "#1a1410", stache: "curled", brows: "thick", nose: "big" };
+export const XERX: Look = { hair: "long", hairC: "#1a1410", beard: "long", beardC: "#1a1410", stache: "thick", brows: "thick", nose: "big" };
 export const MINER: Look = { hair: "curly", hairC: "#3a2a20", beard: "stubble", beardC: "#3a2a20", nose: "big", tunicC: "#8a7a62", ears: true };
 
 // ------------------------------------------------------------------ shared camera + grade
@@ -60,7 +60,7 @@ const Bulwark: React.FC<{ y: number; t: number }> = ({ y, t }) => {
 };
 /** a side-view trireme placed with its waterline at (x, y), bow to the right unless flip */
 const Ship: React.FC<{ x: number; y: number; s: number; t: number; side?: "gr" | "pe"; flip?: boolean; sail?: number; oars?: number; sea?: string }> = ({ x, y, s, t, side = "gr", flip, sail = 0, oars = 1, sea }) => (
-  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}><Trireme2 t={t} side={side} sail={sail} oars={oars} sea={sea ?? (y < 640 ? "#4f8cb0" : "#2f6f96")} seed={Math.round(x) % 7} crew={s > 0.2} /></g>
+  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}><Trireme2 t={t} side={side} sail={sail} oars={oars} sea={sea ?? (y < 640 ? "#4f8cb0" : "#2f6f96")} seed={Math.round(y * 7 + s * 100) % 7} crew={s > 0.2} /></g>
 );
 
 // ================================================================== HOOK
@@ -124,8 +124,8 @@ const Twin10: Tpl = ({ t, p }) => {
             </g>
           ) : (
             <g>
-              <Ship x={520 + glide} y={830} s={0.95} t={t} />
-              <Ship x={1420 - glide} y={790} s={0.88} t={t + 9} side="pe" flip />
+              <Ship x={1380 - glide * 0.6} y={720} s={0.55} t={t + 9} side="pe" flip />
+              <Ship x={560 + glide} y={900} s={0.92} t={t} />
             </g>
           )}
         </Push>
@@ -201,39 +201,45 @@ const Grim10: Tpl = ({ t, p, w }) => {
   );
 };
 
-/** the ram strike, close and low: a Greek bow drives its bronze ram into a Persian hull; planks and spray fly */
+/** the ram strike, seen from above (owner: side views overlapped and didn't read): a Greek trireme drives its bronze ram
+ * into the side of an enemy ship; planks and spray fly, the camera shakes, the enemy hull cracks */
 const Ram10: Tpl = ({ t, d }) => {
   const hitAt = Math.min(18, d * 0.35);
   const k = ease(t / hitAt), after = Math.max(0, t - hitAt);
-  const shake = after > 0 && after < 12 ? Math.sin(after * 2.6) * (12 - after) * 1.4 : 0;
+  const shake = after > 0 && after < 12 ? Math.sin(after * 2.6) * (12 - after) * 1.2 : 0;
+  const push = Math.min(1, after / 30);
   return (
     <AbsoluteFill>
       <Svg>
-        <Blur id="rm10" sd={3} />
-        <g transform={`translate(${shake} ${shake * 0.4})`}>
-          <Push t={t} k={0.0008}>
-            <Golden hz={520} />
-            <Sea hz={520} t={t} />
-            <g filter="url(#rm10)">{Array.from({ length: 6 }).map((_, i) => <Ship key={i} x={160 + i * 330} y={560 + (i % 2) * 14} s={0.16} t={t + i * 5} side={i % 2 ? "pe" : "gr"} flip={i % 2 === 1} />)}</g>
-            <Haze y={540} o={0.25} />
-            {/* the Persian ship side-on, filling the right half */}
-            <g transform={`rotate(${after > 0 ? Math.min(6, after * 0.25) : 0} 1300 900)`}><Ship x={1500} y={900} s={1.5} t={t} side="pe" flip oars={0} /></g>
-            {/* the Greek bow coming in from the left */}
-            <g transform={`translate(${-900 + k * 760} 0)`}><Ship x={700} y={960} s={1.9} t={t} oars={0.8} /></g>
-            {/* impact: planks + spray */}
-            {after > 0 && Array.from({ length: 18 }).map((_, i) => {
-              const u = Math.min(1, after / 26), a = -Math.PI * (0.15 + rnd(i) * 0.7), r = 80 + rnd(i + 3) * 380;
-              const x = 1060 + Math.cos(a) * r * u, y = 900 + Math.sin(a) * r * u + u * u * 160;
+        <defs><radialGradient id="rm-sea" cx="0.5" cy="0.45" r="0.8"><stop offset="0" stopColor="#3f88b0" /><stop offset="1" stopColor="#1c4e6e" /></radialGradient></defs>
+        <g transform={`translate(${shake} ${shake * 0.5})`}>
+          <Push t={t} k={0.0008} cx={1000} cy={560}>
+            <rect x={-100} y={-100} width={W + 200} height={H + 200} fill="url(#rm-sea)" />
+            {Array.from({ length: 40 }).map((_, i) => { const x = (rnd(i) * 2100 + t * 0.6) % 2100 - 90, y = rnd(i + 9) * 1080; return <path key={i} d={`M${x} ${y} q 18 -6 36 0`} stroke="#cfe9f5" strokeWidth={3} fill="none" opacity={0.35} />; })}
+            {/* the enemy ship lying across the frame, pushed sideways by the blow */}
+            <g transform={`translate(${1180 + push * 40} ${520}) rotate(${-90 + push * 8})`}>
+              <ellipse cx={0} cy={0} rx={560} ry={150} fill="#0e2a3a" opacity={0.25} />
+              <TriTop s={0.95} side="pe" t={t} broken={after > 0 ? Math.min(1, after / 8) : 0} />
+            </g>
+            {/* the Greek ship coming in from the left, its wake behind it */}
+            <g transform={`translate(${-420 + k * 980} 560)`}>
+              {[0, 1, 2].map((i) => <path key={i} d={`M-480 ${-70 + i * 70} Q -900 ${-110 + i * 110} -1300 ${-150 + i * 150}`} stroke="#e8f6fc" strokeWidth={10 - i * 2} fill="none" opacity={0.35} />)}
+              <ellipse cx={0} cy={0} rx={520} ry={110} fill="#0e2a3a" opacity={0.25} />
+              <TriTop s={0.95} t={t} />
+            </g>
+            {/* impact: spray + planks from the point of the ram */}
+            {after > 0 && Array.from({ length: 22 }).map((_, i) => {
+              const u = Math.min(1, after / 24), a = rnd(i) * Math.PI * 2, r = 60 + rnd(i + 3) * 380;
+              const x = 1100 + Math.cos(a) * r * u, y = 560 + Math.sin(a) * r * u;
               return i % 3 === 0
-                ? <circle key={i} cx={x} cy={y} r={10 + rnd(i + 7) * 14} fill="#e8f6fc" opacity={1 - u} />
-                : <rect key={i} x={x} y={y} width={46} height={14} fill="#8a6a3a" {...O(4)} transform={`rotate(${i * 47 + after * 9} ${x} ${y})`} opacity={1 - u * 0.6} />;
+                ? <circle key={i} cx={x} cy={y} r={12 + rnd(i + 7) * 18} fill="#eef8fc" opacity={1 - u} />
+                : <rect key={i} x={x} y={y} width={52} height={15} fill="#8a6a3a" {...O(4)} transform={`rotate(${i * 47 + after * 9} ${x} ${y})`} opacity={1 - u * 0.5} />;
             })}
-            <rect x={0} y={960} width={W} height={120} fill="#245c80" opacity={0.85} />
+            {after > 0 && <circle cx={1100} cy={560} r={40 + Math.min(1, after / 16) * 220} fill="none" stroke="#eef8fc" strokeWidth={14} opacity={Math.max(0, 0.8 - after / 20)} />}
           </Push>
         </g>
         {after > 0 && after < 4 && <rect width={W} height={H} fill="#fff" opacity={(4 - after) / 6} />}
-        <Dust t={t} n={20} />
-        <Grade id="rm10" />
+        <Grade id="rm10" warm={0.04} />
       </Svg>
     </AbsoluteFill>
   );
@@ -493,8 +499,8 @@ const Horizon10: Tpl = ({ t, d, p }) => {
 const Peoples10: Tpl = ({ t, p }) => {
   const st = Number(p.stage ?? 0);
   const cast: { look: Look; outfit: "king" | "greek" | "rower"; tunic?: string }[] = [
-    { look: { beard: "full", beardC: "#1a1410", stache: "curled", hair: "long", hairC: "#1a1410", tunicC: "#6a4a8a" }, outfit: "greek" },
-    { look: { beard: "long", beardC: "#2a1a14", stache: "curled", hair: "curly", hairC: "#2a1a14", helmet: "cap", helmetC: "#b8432f", tunicC: "#7a2a4a", nose: "hook" }, outfit: "greek" },
+    { look: { beard: "full", beardC: "#1a1410", stache: "thick", hair: "long", hairC: "#1a1410", tunicC: "#6a4a8a" }, outfit: "greek" },
+    { look: { beard: "long", beardC: "#2a1a14", stache: "thick", hair: "curly", hairC: "#2a1a14", helmet: "cap", helmetC: "#b8432f", tunicC: "#7a2a4a", nose: "hook" }, outfit: "greek" },
     { look: { hair: "none", helmet: "headband", helmetC: "#e8e0cc", nose: "small", tunicC: "#efe6d2" }, outfit: "rower" },
     { look: { hair: "curly", hairC: "#5a3a22", beard: "short", beardC: "#5a3a22", helmet: "pilos", helmetC: "#c98a3a", tunicC: "#2f6fb0" }, outfit: "greek" },
   ];

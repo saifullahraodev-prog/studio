@@ -29,26 +29,27 @@ export const LookBack: React.FC<{ look?: Look; skin: string }> = ({ look, skin }
       {look.ears && [-1, 1].map((sd) => <ellipse key={sd} cx={sd * 104} cy={2} rx={20} ry={28} fill={skin} {...S(7)} />)}
       {b === "stubble" && <g opacity={0.55}>{Array.from({ length: 46 }).map((_, i) => { const a = Math.PI * (0.12 + (i / 46) * 0.76); const r = 70 + (i % 3) * 10; return <circle key={i} cx={Math.cos(a) * r} cy={Math.sin(a) * r + 6} r={2.6} fill={c} />; })}</g>}
       {(b === "short" || b === "full" || b === "long") && (() => {
-        // a natural beard: hugs the jaw from just below the ears, a soft wavy lower edge (not a smooth bib), hair strands, a little shading
-        const depth = b === "short" ? 88 : b === "full" ? 112 : 148;
-        // rounded lower edge made of soft scallops (curly ends), following a U-shaped jaw
-        const n = 6, ys = (u: number) => 44 + Math.pow(Math.sin(u * Math.PI), 0.7) * (depth - 44);
-        let edge = `-78 ${ys(0)}`;
+        // owner 2026-12-03: "the beard is not covering the whole face": a real full beard = sideburns from the ears, both cheeks
+        // below the eyes, the jaw and chin, with only a small open area around the mouth. Soft scalloped lower edge + strands.
+        const depth = b === "short" ? 128 : b === "full" ? 156 : 196;
+        const n = 7, ys = (u: number) => 70 + Math.pow(Math.sin(u * Math.PI), 0.6) * (depth - 70);
+        let edge = "";
         for (let i = 0; i < n; i++) {
-          const u0 = i / n, u1 = (i + 1) / n, um = (u0 + u1) / 2;
-          const x1 = -78 + u1 * 156, xm = -78 + um * 156;
-          edge += ` Q ${xm} ${ys(um) + 16} ${x1} ${ys(u1)}`;
+          const u1 = (i + 1) / n, um = (i + 0.5) / n;
+          edge += ` Q ${-92 + um * 184} ${ys(um) + 18} ${-92 + u1 * 184} ${ys(u1)}`;
         }
-        const d = `M-96 4 Q -102 34 -78 ${ys(0)} ${edge.replace(/^-78 [0-9.]+ /, "")} Q 102 34 96 4 Q 80 40 52 52 Q 26 46 0 52 Q -26 46 -52 52 Q -80 40 -96 4 Z`;
+        const d = `M-106 -14 Q -122 40 -92 ${ys(0)}${edge} Q 122 40 106 -14 Q 92 4 76 18 Q 56 30 34 26 Q 0 20 -34 26 Q -56 30 -76 18 Q -92 4 -106 -14 Z`;
         return (
           <g>
             <path d={d} fill={c} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-            <path d={d} fill="#000" opacity={0.12} transform="translate(0 6) scale(1 0.98)" clipPath="none" />
-            {Array.from({ length: 12 }).map((_, i) => { const x = -60 + i * 11; const y0 = 58 + (i % 3) * 8; return <path key={i} d={`M${x} ${y0} q ${i % 2 ? 4 : -4} ${depth * 0.25} 0 ${depth * 0.45}`} stroke="#000" strokeOpacity={0.22} strokeWidth={4} fill="none" strokeLinecap="round" />; })}
-            <ellipse cx={0} cy={47} rx={26} ry={13} fill={skin} />
+            <path d={`M-100 40 Q -60 ${depth - 10} 0 ${depth} Q 60 ${depth - 10} 100 40 Q 60 ${depth - 50} 0 ${depth - 40} Q -60 ${depth - 50} -100 40 Z`} fill="#000" opacity={0.1} />
+            {Array.from({ length: 16 }).map((_, i) => { const x = -84 + i * 11.2; const y0 = 30 + Math.abs(x) * 0.25 + (i % 3) * 8; return <path key={i} d={`M${x} ${y0} q ${i % 2 ? 4 : -4} ${(depth - y0) * 0.35} ${x * 0.06} ${(depth - y0) * 0.7}`} stroke="#000" strokeOpacity={0.2} strokeWidth={4} fill="none" strokeLinecap="round" />; })}
+            {/* lips area */}
+            <ellipse cx={0} cy={46} rx={26} ry={13} fill={skin} />
           </g>
         );
       })()}
+      {look.ears && (b === "short" || b === "full" || b === "long") && [-1, 1].map((sd) => <ellipse key={`e${sd}`} cx={sd * 106} cy={-6} rx={18} ry={26} fill={skin} {...S(7)} />)}
       {b === "goatee" && <g><path d="M-26 64 Q 0 120 26 64 Q 0 76 -26 64 Z" fill={c} {...S(5)} /></g>}
     </g>
   );
@@ -71,7 +72,6 @@ export const LookFront: React.FC<{ look?: Look; skin: string }> = ({ look, skin 
       </g>}
       {look.freckles && <g fill="#c9895a" opacity={0.7}>{[-1, 1].map((sd) => [0, 1, 2].map((i) => <circle key={`${sd}${i}`} cx={sd * (44 + i * 8)} cy={18 + (i % 2) * 6} r={3} />))}</g>}
       {look.scar && <path d="M40 -44 L 58 4 M44 -30 l 10 -4 M50 -16 l 10 -4" stroke="#b8505a" strokeWidth={4} fill="none" strokeLinecap="round" />}
-      {look.brows === "thick" && [-1, 1].map((sd) => <path key={sd} d={`M${sd * 18} -36 Q ${sd * 34} -46 ${sd * 52} -36`} stroke={hc} strokeWidth={12} fill="none" strokeLinecap="round" />)}
       {look.nose === "small" && <path d="M-4 6 Q 8 16 -2 22" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />}
       {look.nose === "big" && <path d="M-6 -2 Q 22 18 -4 26" stroke={INK} strokeWidth={6} fill="#f6f5f2" strokeLinecap="round" />}
       {look.nose === "hook" && <path d="M-6 -8 Q 26 4 10 22 L -4 22" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />}

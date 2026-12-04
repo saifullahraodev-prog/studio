@@ -282,7 +282,7 @@ const Held: React.FC<{ prop: PropName; x: number; y: number }> = ({ prop, x, y }
   return null;
 };
 
-const FaceArt: React.FC<{ face: Face; blink: boolean; talk: number }> = ({ face, blink, talk }) => {
+const FaceArt: React.FC<{ face: Face; blink: boolean; talk: number; browC?: string; browW?: number }> = ({ face, blink, talk, browC = INK, browW = 6 }) => {
   const lx = (face.lookX ?? 0) * 16, ly = (face.lookY ?? 0) * 10;
   const eyes = blink && face.eyes !== "happy" ? "closed" : face.eyes;
   const eye = (cx: number) => {
@@ -311,7 +311,7 @@ const FaceArt: React.FC<{ face: Face; blink: boolean; talk: number }> = ({ face,
     // heights of the inner end (towards the nose) and the outer end; negative = higher
     const [inner, outer] = b === "worried" ? [-8, 3] : b === "angry" ? [8, -8] : b === "up" ? [-4, -4] : side === 1 ? [-14, -14] : [0, 0];
     const xi = x - side * 15, xo = x + side * 15;
-    return <path d={`M${xi} ${y + inner} Q ${x} ${y + Math.min(inner, outer) - 9} ${xo} ${y + outer}`} stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />;
+    return <path d={`M${xi} ${y + inner} Q ${x} ${y + Math.min(inner, outer) - 9} ${xo} ${y + outer}`} stroke={browC} strokeWidth={browW} fill="none" strokeLinecap="round" />;
   };
 
   const mx = lx * 0.7, my = 44 + ly * 0.5;
@@ -583,7 +583,8 @@ export const Guy: React.FC<GuyProps> = ({
         <g transform={`translate(${hx} ${hy}) rotate(${headRot})`}>
           <circle r={HEAD_R} fill={boil ? `url(#${id}-head)` : SKIN} stroke={INK} strokeWidth={8} />
           <LookBack look={look} skin={SKIN} />
-          <FaceArt face={face} blink={blink ?? blinking(t)} talk={talk} />
+          {/* kit-v2 people: the expression brows themselves get the hair colour and weight (no second, static pair) */}
+          <FaceArt face={face} blink={blink ?? blinking(t)} talk={talk} browC={look?.brows === "thick" ? (look.hairC ?? INK) : INK} browW={look?.brows === "thick" ? 13 : look ? 8 : 6} />
           <LookFront look={look} skin={SKIN} />
           {shades && <g><path d="M-62 -24 h52 q4 0 4 4 q-2 26 -26 26 q-26 -2 -30 -26 Z M10 -24 h52 q4 0 4 4 q-2 26 -26 26 q-26 -2 -30 -26 Z" fill="#111" stroke={INK} strokeWidth={4} /><line x1={-6} y1={-18} x2={10} y2={-18} stroke={INK} strokeWidth={6} /><path d="M-50 -16 l 14 0" stroke="#fff" strokeWidth={4} opacity={0.6} /></g>}
           {outfit === "captain" && (
