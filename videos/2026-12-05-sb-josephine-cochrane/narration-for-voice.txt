@@ -1,13 +1,13 @@
 Stickbelievable Short #6: Josephine Cochrane. Read a little faster than calm (~60 s), warm and a bit wry; punch the short lines ("Homes? Not yet." / "No scrubbing."). Start talking at the very first instant (no breath before line 1).
-One line = one beat. Say "eighteen eighties", "eighteen eighty-three", "eighteen eighty-six", "eighteen ninety-three", "nineteen thirteen", "nineteen fifties". The LAST line must end hanging, like the sentence goes on (it loops into line 1). Stop the audio right after "because".
+One line = one beat. Say "eighteen eighties", "eighteen eighty-three", "eighteen eighty-six", "eighteen ninety-three", "nineteen thirteen", "nineteen fifties". The LAST line must end hanging, like the sentence goes on (it loops into line 1). Stop the audio right after "because". (Recorded 2026-12-05: the voice ends "...because of her." and skips "a" in "on a wheel"; lines below match the recording.)
 
 Her servants kept chipping her china. So she invented the dishwasher.
 It's the 1880s. Josephine Cochrane hosts fancy dinner parties, on heirloom china.
 But after every wash, another plate comes back chipped.
-Then, in 1883, her husband dies, leaving her about fifteen hundred dollars, and a pile of debt.
+Then, in 1883, her husband dies, leaving her about $1,500, and a pile of debt.
 She could have sold the china. Instead, she walks out to the shed behind her house.
 She hires a young mechanic, George Butters, and measures every plate, cup and saucer.
-Each one gets its own wire slot. The slots sit on a wheel, inside a copper boiler.
+Each one gets its own wire slot. The slots sit on wheel, inside a copper boiler.
 A motor spins the wheel, while hot soapy water sprays up from below.
 No scrubbing. Just water pressure. The first dishwasher to work that way.
 In 1886, she gets the patent.
@@ -15,4 +15,4 @@ In 1886, she gets the patent.
 Hotels and restaurants start ordering. Homes? Not yet. Most don't have that much hot water.
 She dies in 1913. Her company ends up part of KitchenAid.
 By the 1950s, dishwashers move into homes. Today, millions of kitchens have one.
-And every single one exists because
+And every single one exists because of her.

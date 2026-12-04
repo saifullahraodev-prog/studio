@@ -1,6 +1,6 @@
 # Upload sheet: Stickbelievable Short #6 (Josephine Cochrane / the dishwasher)
 
-Video file (after the voice is recorded and rendered): `videos/2026-12-05-sb-josephine-cochrane/out/josephine-cochrane-short.mp4`
+Video file: `videos/2026-12-05-sb-josephine-cochrane/out/josephine-cochrane-short.mp4`
 
 ## Title (pick one)
 1. **Her Servants Kept Breaking Her China. So She Invented the Dishwasher.** (recommended)
@@ -39,10 +39,11 @@ dishwasher, josephine cochrane, who invented the dishwasher, dishwasher history,
 - **No end screen and no "subscribe" at the end:** the video loops back into its first line, and loops count as rewatches.
 
 ## Cover (thumbnail frame)
-Pick after the render. Candidates:
-- the **CHIP!** frame in beat 1 (the plate cracking);
-- the X-ray close-up of the water jets on the plates (beat 8);
-- the 1893 **PRIZE** rosette over the nine machines (beat 11).
+In the Shorts cover picker choose **0:01**: the plate cracking with the yellow **CHIP!** burst and the caption "CHIPPING HER CHINA" (`cover/cover-recommended.png`).
+Second choice: **0:58**, the blue 1893 **PRIZE** rosette over the nine copper machines with Josephine laughing (`cover/cover-alt.png`).
 
-## QC
-After the render: black and frozen frames, loudness (target about -14 to -16 LUFS), and a check that the last frame matches the first.
+## QC (2026-12-05)
+- Length 79.9 s (owner voice 79.6 s); 1080x1920, 30 fps.
+- No black frames and no frozen frames.
+- Loudness -15.5 LUFS integrated (LRA 2.5).
+- The last frame equals the first frame (same plate in the maid's hands); only the caption differs ("OF HER" on the last frame).

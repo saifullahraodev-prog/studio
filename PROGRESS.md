@@ -733,4 +733,7 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   jets), shed, 1880s dining room, night kitchen + wash tub, patent, 1893 fair (Ferris wheel, White City, crowds), hotel kitchen,
   1950s kitchen, lit-up town, modern dishwasher. `engine/stick/cochrane.tsx`: 15 shots with pull-back reveals, push-ins, a
   dolly zoom, a tilt up the debt tower, parallax tracking, rack focus; loop pushes into a plate in a modern dishwasher and lands
-  on shot 1 frame 0. Script (189 words) + fact check + 35-frame storyboard + upload sheet done. GATE: waiting for the owner's voice.
+  on shot 1 frame 0. Script (189 words) + fact check + 35-frame storyboard + upload sheet done. Owner voice 2026-12-05 (79.6 s;
+  ends "...because of her.", skips "a" in "on a wheel"; transcript fixes Cochran -> Cochrane, "$1" + ",500" merged): cuts and
+  camera keys synced to the words, 91 sound events, rendered `out/josephine-cochrane-short.mp4` (79.9 s, no black/frozen
+  frames, -15.5 LUFS, last frame = first frame). Cover 0:01 (CHIP!), alt 0:58 (PRIZE). Waiting for owner review.

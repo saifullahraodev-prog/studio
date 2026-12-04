@@ -1,7 +1,7 @@
 # Stickbelievable Short #6: "Her Servants Kept Chipping Her China"
 
 Channel: Stickbelievable · Short, 9:16, about 65 s (189 words)
-Status: script and storyboard ready (2026-12-05); waiting for the owner's voice
+Status: owner voice recorded 2026-12-05 (79.6 s); rendered
 
 **Title:** Her Servants Kept Breaking Her China. So She Invented the Dishwasher.
 
@@ -70,7 +70,7 @@ The owner said the legs were too thick and one leg stuck out of the character.
 | Rack focus | from the china to her face (2) |
 
 ### Loop
-- The last line, "And every single one exists because", flows into line 1: "her servants kept chipping her china."
+- The last line, "And every single one exists because of her." (as recorded), flows into line 1: "Her servants kept chipping her china."
 - The picture pushes into one plate in a modern dishwasher and lands on the first frame: the same plate in the maid's hands.
 
 ## Script
@@ -91,7 +91,7 @@ The owner said the legs were too thick and one leg stuck out of the character.
 | 12 | Hotels and restaurants start ordering. Homes? Not yet. Most don't have that much hot water. | Hotel kitchen: the chef laughs under a tower of plates while ORDER slips fly in → a home: the HOT WATER gauge drops to E, the machine sits unused, stamp "NOT YET" | HOTELS, NOT YET, HOT WATER |
 | 13 | She dies in 1913. Her company ends up part of KitchenAid. | Sepia oval portrait "1839 – 1913" with flowers → the factory sign "GARIS-COCHRAN MFG. CO." fades into "KITCHENAID" | 1913, KITCHENAID |
 | 14 | By the 1950s, dishwashers move into homes. Today, millions of kitchens have one. | 1950s kitchen: a mum loads a dishwasher, the kid cheers, "1950s" → drone pull-back over a town where the houses light up, "MILLIONS" | 1950s, MILLIONS |
-| 15 | And every single one exists because | Modern kitchen: an open dishwasher full of the same china → a slow push into one plate, then a blurred zoom that lands on frame 1 (loop) | BECAUSE |
+| 15 | And every single one exists because of her. | Modern kitchen: an open dishwasher full of the same china → a slow push into one plate, then a blurred zoom that lands on frame 1 (loop) | BECAUSE |
 
 ## Fact check
 

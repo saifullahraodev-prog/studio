@@ -57,10 +57,10 @@ const PlateECU: React.FC<{ t: number; chip: number; shake?: number; shard?: numb
   );
 };
 const S1: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.36, 0.6]);
-  if (c === 0) return <g><PlateECU t={t} chip={kk(u, 0.17, 0.2)} shake={u > 0.17 && u < 0.27 ? 1 - (u - 0.17) / 0.1 : 0} shard={u > 0.17 ? cl((u - 0.17) / 0.12) : 0} />
-    <Burst x={830} y={760} s={popS(t, 0.18 * d) * 0.55} text="CHIP!" size={130} /></g>;
-  if (c === 1) { const v = (u - 0.36) / 0.24, k = kk(v, 0, 0.3);
+  const u = t / d, c = cutOf(u, [0.33, 0.5]);
+  if (c === 0) return <g><PlateECU t={t} chip={kk(u, 0.19, 0.22)} shake={u > 0.19 && u < 0.29 ? 1 - (u - 0.19) / 0.1 : 0} shard={u > 0.19 ? cl((u - 0.19) / 0.12) : 0} />
+    <Burst x={830} y={760} s={popS(t, 0.2 * d) * 0.55} text="CHIP!" size={130} /></g>;
+  if (c === 1) { const v = (u - 0.33) / 0.17, k = kk(v, 0, 0.3);
     return <g>
       <Sky l="interior" id="s1s2" />
       <Lyr id="s1b2" z={2.2} haze={LIGHT.interior.haze}><Dining t={t} id="s1d" /></Lyr>
@@ -77,7 +77,7 @@ const S1: ShotFn = ({ t, d }) => {
 };
 // 2: dining room 1880s: crane down from the chandelier to Josephine toasting her guests -> china insert with a rack focus
 const S2: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.55]);
+  const u = t / d, c = cutOf(u, [0.72]);
   if (c === 0) return (
     <g>
       <Sky l="interior" id="s2s" />
@@ -89,11 +89,11 @@ const S2: ShotFn = ({ t, d }) => {
       <Table y={1440} t={t} id="s2t" />
       {ST({ t, x: 540, y: 1760, s: 1.5, id: "s2j", expr: "happy", look: 0, talk: Math.abs(Math.sin(t * 0.5)) * 0.5, pose: { tilt: -4, armR: [150, -10 + Math.sin(t * 0.2) * 6], armL: [-20, 30] },
         hold: <g><path d="M0 -10 L 6 -70 Q 30 -100 6 -120 H -6 Q -30 -100 -6 -70 Z" fill="#F7EFD8" opacity={0.85} {...O(3)} /><path d="M-14 -104 Q 0 -96 14 -104 Q 10 -84 0 -82 Q -10 -84 -14 -104 Z" fill="#B5172E" /></g> })}
-      <Tag x={60} y={300} k={kk(u, 0.22, 0.38)} text="SHELBYVILLE, ILLINOIS · 1880s" size={40} />
-      <Tag x={110} y={1060} k={kk(u, 0.3, 0.45)} text="JOSEPHINE COCHRANE" size={42} />
+      <Tag x={60} y={300} k={kk(u, 0.12, 0.28)} text="SHELBYVILLE, ILLINOIS · 1880s" size={40} />
+      <Tag x={110} y={1060} k={kk(u, 0.3, 0.42)} text="JOSEPHINE COCHRANE" size={42} />
     </g>
   );
-  const v = (u - 0.55) / 0.45;
+  const v = (u - 0.72) / 0.28;
   return (
     <g>
       <Sky l="interior" id="s2s2" />
@@ -112,7 +112,7 @@ const S2: ShotFn = ({ t, d }) => {
 // 3: night kitchen: the maid washes in the tub, CLINK, a chip flies -> Josephine holds the chipped plate up to her eye; tally of chips
 const S3: ShotFn = ({ t, d }) => {
   const u = t / d, c = cutOf(u, [0.42]);
-  if (c === 0) { const hit = u > 0.28; return (
+  if (c === 0) { const hit = u > 0.22; return (
     <g>
       <Sky l="lamp" id="s3s" />
       <Lyr id="s3b" z={1.4} haze={LIGHT.lamp.haze}><Kitchen t={t} id="s3k" /></Lyr>
@@ -121,8 +121,8 @@ const S3: ShotFn = ({ t, d }) => {
       <Tub x={500} y={1900} s={1.3} t={t} />
       {ST({ t, x: 800, y: 1960, s: 1.5, id: "s3m", kit: MAID, flip: true, expr: hit ? "scared" : "worried", fx: hit ? ["sweat"] : [], look: 6,
         pose: { lean: 14, armR: [70 + Math.sin(t * 0.8) * 12, 40], armL: [60, 50] }, hold: <g transform="rotate(-70)"><ellipse cx={30} cy={0} rx={70} ry={20} fill="#FBFAF5" {...O(3)} /><path d="M-36 0 Q 30 14 96 0" fill="none" stroke={COBALT} strokeWidth={5} strokeDasharray="10 4" /></g> })}
-      {hit && <Burst x={480} y={1180} s={popS(t, 0.28 * d) * 0.45} text="CLINK!" size={110} fill="#F6EEDB" color={INK} />}
-      {hit && <Shard x={560 - (u - 0.28) * 900} y={1300 - (u - 0.28) * 1200 + Math.pow((u - 0.28) * 8, 2) * 30} s={1} rot={(u - 0.28) * 900} />}
+      {hit && <Burst x={480} y={1180} s={popS(t, 0.22 * d) * 0.45} text="CLINK!" size={110} fill="#F6EEDB" color={INK} />}
+      {hit && <Shard x={560 - (u - 0.22) * 900} y={1300 - (u - 0.22) * 1200 + Math.pow((u - 0.22) * 8, 2) * 30} s={1} rot={(u - 0.22) * 900} />}
     </g>); }
   const v = (u - 0.42) / 0.58, n = Math.min(7, 1 + Math.floor(v * 8));
   return (
@@ -139,8 +139,8 @@ const S3: ShotFn = ({ t, d }) => {
 };
 // 4: 1883: mourning portrait (dolly zoom: the room stretches away while she stays the same size) -> $1,535 vs a tower of debt (tilt up)
 const S4: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.4]);
-  if (c === 0) { const v = u / 0.4, dz = lerp(1, 1.55, ez(v));
+  const u = t / d, c = cutOf(u, [0.42]);
+  if (c === 0) { const v = u / 0.42, dz = lerp(1, 1.55, ez(v));
     return (
       <g>
         <Sky l="night" id="s4s" />
@@ -155,7 +155,7 @@ const S4: ShotFn = ({ t, d }) => {
         {ST({ t, x: 600, y: 2300, s: 2.6, id: "s4j", kit: MOURN, expr: "sad", fx: ["tears"], look: -6, pose: { tilt: -10, armR: [160, 10], armL: [-30, 40] } })}
       </g>
     ); }
-  const v = (u - 0.4) / 0.6, h = Math.floor(lerp(3, 46, kk(v, 0.3, 0.9)));
+  const v = (u - 0.42) / 0.58, h = Math.floor(lerp(3, 46, kk(v, 0.33, 0.85)));
   return (
     <g>
       <Sky l="lamp" id="s4s2" />
@@ -171,8 +171,8 @@ const S4: ShotFn = ({ t, d }) => {
 };
 // 5: she could have sold the china (SELL? tag, red X) -> she walks across the yard at dusk to the shed (tracking, 3-layer parallax)
 const S5: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.45]);
-  if (c === 0) { const v = u / 0.45;
+  const u = t / d, c = cutOf(u, [0.35]);
+  if (c === 0) { const v = u / 0.35;
     return (
       <g>
         <Sky l="interior" id="s5s" />
@@ -180,12 +180,12 @@ const S5: ShotFn = ({ t, d }) => {
         <g transform="translate(300 1500)"><rect x={-200} y={-700} width={400} height={760} fill="#5A3E2A" {...O(7)} /><rect x={-170} y={-670} width={340} height={700} fill="#3A2A20" />
           {[0, 1, 2].map((r) => [0, 1, 2].map((k) => <Plate key={`${r}${k}`} x={-110 + k * 110} y={-560 + r * 210} r={52} id={`s5c${r}${k}`} />))}
           {[0, 1, 2].map((r) => <rect key={r} x={-170} y={-500 + r * 210} width={340} height={12} fill="#5A3E2A" />)}</g>
-        <g transform={`translate(420 ${900 + Math.sin(t * 0.2) * 8}) rotate(${-10 + Math.sin(t * 0.15) * 4}) scale(${popS(t, 0.1 * d)})`}><path d="M0 0 L 60 -50 H 260 V 50 H 60 Z" fill="#F6EEDB" {...O(5)} /><circle cx={70} cy={0} r={12} fill="none" stroke={INK} strokeWidth={4} /><T x={170} y={18} size={52} w={900} color={INK}>SELL?</T></g>
-        {v > 0.55 && <g transform={`translate(590 900) scale(${popS(t, 0.55 * 0.45 * d)})`}><path d="M-110 -110 L 110 110 M 110 -110 L -110 110" stroke={RED} strokeWidth={30} strokeLinecap="round" /></g>}
+        <g transform={`translate(420 ${900 + Math.sin(t * 0.2) * 8}) rotate(${-10 + Math.sin(t * 0.15) * 4}) scale(${popS(t, 0.13 * d)})`}><path d="M0 0 L 60 -50 H 260 V 50 H 60 Z" fill="#F6EEDB" {...O(5)} /><circle cx={70} cy={0} r={12} fill="none" stroke={INK} strokeWidth={4} /><T x={170} y={18} size={52} w={900} color={INK}>SELL?</T></g>
+        {v > 0.62 && <g transform={`translate(590 900) scale(${popS(t, 0.22 * d)})`}><path d="M-110 -110 L 110 110 M 110 -110 L -110 110" stroke={RED} strokeWidth={30} strokeLinecap="round" /></g>}
         {ST({ t, x: 800, y: 1880, s: 1.6, id: "s5j", kit: MOURN, flip: true, expr: v > 0.55 ? "determined" : "worried", look: 6, pose: { tilt: v > 0.55 ? 4 : -6, armR: v > 0.55 ? [-60, -40] : [12, -6] } })}
       </g>
     ); }
-  const v = (u - 0.45) / 0.55;
+  const v = (u - 0.35) / 0.65;
   return (
     <g>
       <Sky l="sunset" id="s5s2" />
@@ -214,8 +214,8 @@ const Diagram: React.FC<{ x: number; y: number; k: number }> = ({ x, y, k }) => 
   </g>
 );
 const S6: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.4]);
-  if (c === 0) { const v = u / 0.4;
+  const u = t / d, c = cutOf(u, [0.5]);
+  if (c === 0) { const v = u / 0.5;
     return (
       <g>
         <Sky l="lamp" id="s6s" />
@@ -223,11 +223,11 @@ const S6: ShotFn = ({ t, d }) => {
         {ST({ t, x: lerp(1200, 700, kk(v, 0, 0.5)), y: 1800, s: 1.6, id: "s6g", kit: BUTTERS, flip: true, expr: "happy", look: 6, pose: v < 0.5 ? walkP(t, 7) : { armR: [150, 70], armL: [-20, 40] },
           holdL: <g><rect x={-60} y={0} width={120} height={70} rx={8} fill={RED} {...O(5)} /><path d="M-30 0 Q 0 -40 30 0" fill="none" stroke={INK} strokeWidth={8} /></g> })}
         {ST({ t, x: 260, y: 1800, s: 1.6, id: "s6j", kit: MOURN, expr: "happy", look: 8, pose: { armR: [60, 60] } })}
-        <Tag x={480} y={1000} k={kk(v, 0.45, 0.75)} text="GEORGE BUTTERS" size={40} />
-        <Tag x={540} y={1070} k={kk(v, 0.6, 0.85)} text="MECHANIC" size={34} />
+        <Tag x={540} y={1070} k={kk(v, 0.38, 0.55)} text="MECHANIC" size={34} />
+        <Tag x={480} y={1000} k={kk(v, 0.7, 0.9)} text="GEORGE BUTTERS" size={40} />
       </g>
     ); }
-  const v = (u - 0.4) / 0.6;
+  const v = (u - 0.5) / 0.5;
   return (
     <g>
       <Sky l="lamp" id="s6s2" />
@@ -244,8 +244,8 @@ const S6: ShotFn = ({ t, d }) => {
 };
 // 7: macro of wire slots bending around a plate and a cup -> pull back: the loaded wheel drops into the copper boiler
 const S7: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.45]);
-  if (c === 0) { const v = u / 0.45, w = 1600 * (1 - kk(v, 0.05, 0.6));
+  const u = t / d, c = cutOf(u, [0.44]);
+  if (c === 0) { const v = u / 0.44, w = 1600 * (1 - kk(v, 0.05, 0.6));
     return (
       <g>
         <Sky l="lamp" id="s7s" />
@@ -261,7 +261,7 @@ const S7: ShotFn = ({ t, d }) => {
         <Tag x={120} y={700} k={kk(v, 0.6, 0.8)} text="WIRE SLOTS" size={54} />
       </g>
     ); }
-  const v = (u - 0.45) / 0.55, drop = kk(v, 0.35, 0.8);
+  const v = (u - 0.44) / 0.56, drop = kk(v, 0.3, 0.7);
   return (
     <g>
       <Sky l="lamp" id="s7s2" />
@@ -271,13 +271,13 @@ const S7: ShotFn = ({ t, d }) => {
         <path d={`M560 ${1760 - 300 * 1.05 - 60} V -200`} stroke={INK} strokeWidth={8} /></g>}
       {ST({ t, x: 150, y: 1880, s: 1.45, id: "s7j", kit: MOURN, expr: drop > 0.9 ? "happy" : "determined", look: 8, pose: { armR: [100, 40] } })}
       {ST({ t, x: 960, y: 1880, s: 1.45, id: "s7g", kit: BUTTERS, flip: true, expr: drop > 0.9 ? "laugh" : "determined", look: 8, pose: { armR: [132, 28], armL: [-132, -28] } })}
-      <g opacity={kk(v, 0.85, 0.95)}><Tag x={240} y={760} k={1} text="COPPER BOILER" size={50} /></g>
+      <g opacity={kk(v, 0.62, 0.72)}><Tag x={240} y={760} k={1} text="COPPER BOILER" size={50} /></g>
     </g>
   );
 };
 // 8: X-ray cutaway: the motor turns the wheel, hot soapy water sprays up -> close-up of the jets hitting the plates
 const S8: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.55]), on = kk(u, 0.1, 0.3);
+  const u = t / d, c = cutOf(u, [0.53]), on = kk(u, 0.06, 0.2);
   if (c === 0) return (
     <g>
       <Sky l="lamp" id="s8s" />
@@ -285,7 +285,7 @@ const S8: ShotFn = ({ t, d }) => {
       <Washer x={640} y={1760} s={1.1} t={t} spin={t * 5 * on} spray={kk(u, 0.3, 0.45)} xray={1} id="s8w" steam={kk(u, 0.35, 0.5)} />
       {ST({ t, x: 110, y: 1900, s: 1.35, id: "s8g", kit: BUTTERS, expr: "determined", look: 6, pose: { lean: 8, armR: [110, 40], armL: [90, 50] } })}
       {ST({ t, x: 990, y: 1900, s: 1.35, id: "s8j", kit: MOURN, flip: true, expr: u > 0.35 ? "starry" : "worried", look: 6, pose: { armR: [140, -40] } })}
-      <g opacity={kk(u, 0.12, 0.22)}><Tag x={60} y={700} k={1} text="MOTOR" size={44} /></g>
+      <g opacity={kk(u, 0.07, 0.15)}><Tag x={60} y={700} k={1} text="MOTOR" size={44} /></g>
     </g>
   );
   return (
@@ -299,16 +299,16 @@ const S8: ShotFn = ({ t, d }) => {
 };
 // 9: no scrubbing (brush + red slash) -> pressure gauge needle up -> a gleaming plate, not a chip: FIRST
 const S9: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.3, 0.58]);
+  const u = t / d, c = cutOf(u, [0.22, 0.53]);
   if (c === 0) return (
     <g>
       <Sky l="lamp" id="s9s" />
       <Lyr id="s9b" z={2.2} haze={LIGHT.lamp.haze}><Kitchen t={t} id="s9k" /></Lyr>
       <Plate x={540} y={1200} r={300} id="s9p" />
       <g transform={`translate(${540 + Math.sin(t * 1.2) * 120} ${1100 + Math.cos(t * 1.2) * 40}) rotate(-20)`}><rect x={-140} y={-50} width={280} height={70} rx={20} fill="#9A7048" {...O(6)} />{Array.from({ length: 12 }).map((_, i) => <line key={i} x1={-120 + i * 22} y1={20} x2={-124 + i * 22} y2={70} stroke="#D9C9A0" strokeWidth={8} />)}</g>
-      <g transform={`translate(540 1150) scale(${popS(t, 0.12 * d)})`}><circle r={330} fill="none" stroke={RED} strokeWidth={40} /><path d="M-233 233 L 233 -233" stroke={RED} strokeWidth={40} /></g>
+      <g transform={`translate(540 1150) scale(${popS(t, 0.08 * d)})`}><circle r={330} fill="none" stroke={RED} strokeWidth={40} /><path d="M-233 233 L 233 -233" stroke={RED} strokeWidth={40} /></g>
     </g>);
-  if (c === 1) { const v = (u - 0.3) / 0.28, a = lerp(-120, 100, kk(v, 0.1, 0.7)) + Math.sin(t * 2) * 3;
+  if (c === 1) { const v = (u - 0.22) / 0.31, a = lerp(-120, 100, kk(v, 0.1, 0.7)) + Math.sin(t * 2) * 3;
     return (
       <g>
         <Sky l="lamp" id="s9s2" />
@@ -318,7 +318,7 @@ const S9: ShotFn = ({ t, d }) => {
           <T x={0} y={150} size={50} w={900} color={INK}>PRESSURE</T>
           <g transform={`rotate(${a})`}><path d="M-14 0 L 0 -240 L 14 0 Z" fill={RED} {...O(4)} /></g><circle r={26} fill={INK} /></g>
       </g>); }
-  const v = (u - 0.58) / 0.42;
+  const v = (u - 0.53) / 0.47;
   return (
     <g>
       <Sky l="lamp" id="s9s3" />
@@ -326,13 +326,13 @@ const S9: ShotFn = ({ t, d }) => {
       <Rays id="s9r" x={540} y={760} angle={0} spread={360} len={900} color="#FFE6A8" op={0.35} n={14} />
       {ST({ t, x: 540, y: 2050, s: 2.0, id: "s9j", kit: MOURN, expr: "starry", fx: ["sparkle"], look: 4, pose: { armR: [132, 28], armL: [-132, -28] } })}
       <Plate x={540} y={720} r={180} id="s9p3" shine={(v * 2) % 1} />
-      <Stamp x={540} y={1030} s={popS(t, (0.58 + 0.42 * 0.55) * d) * 0.75} text="FIRST" w={500} />
+      <Stamp x={540} y={1030} s={popS(t, 0.59 * d) * 0.75} text="FIRST" w={500} />
     </g>
   );
 };
 // 10: top-down: the patent document slides in, the stamp slams PATENTED, push in on the seal
 const S10: ShotFn = ({ t, d }) => {
-  const u = t / d, slide = kk(u, 0, 0.25), st = u > 0.5;
+  const u = t / d, slide = kk(u, 0, 0.25), st = u > 0.62;
   const Stamper = ({ y }: { y: number }) => <g transform={`translate(760 ${y})`}><rect x={-60} y={-260} width={120} height={180} rx={20} fill="#7A5236" {...O(6)} /><rect x={-110} y={-80} width={220} height={80} rx={10} fill="#3A2A20" {...O(6)} /></g>;
   return (
     <g>
@@ -347,14 +347,14 @@ const S10: ShotFn = ({ t, d }) => {
           <g transform="translate(0 160) scale(0.62)" opacity={0.75}><Washer x={60} y={300} t={t} spin={20} xray={1} id="s10w" /></g>
         </Doc>
       </g>
-      {st && <g transform={`translate(760 1440) scale(${popS(t, 0.5 * d)}) rotate(-12)`}><circle r={150} fill="none" stroke={RED} strokeWidth={14} /><circle r={124} fill="none" stroke={RED} strokeWidth={5} /><T x={0} y={14} size={46} w={900} color={RED}>PATENTED</T><T x={0} y={70} size={34} w={900} color={RED}>1886</T></g>}
-      <Stamper y={st ? lerp(1440, 700, kk(u, 0.52, 0.7)) : lerp(600, 1440, kk(u, 0.3, 0.5))} />
+      {st && <g transform={`translate(760 1440) scale(${popS(t, 0.62 * d)}) rotate(-12)`}><circle r={150} fill="none" stroke={RED} strokeWidth={14} /><circle r={124} fill="none" stroke={RED} strokeWidth={5} /><T x={0} y={14} size={46} w={900} color={RED}>PATENTED</T><T x={0} y={70} size={34} w={900} color={RED}>1886</T></g>}
+      <Stamper y={st ? lerp(1440, 700, kk(u, 0.66, 0.85)) : lerp(600, 1440, kk(u, 0.45, 0.62))} />
     </g>
   );
 };
 // 11: 1893: crane pull-back from her face to the whole World's Fair (Ferris wheel, White City, crowds) -> 9 machines + PRIZE
 const S11: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.48]);
+  const u = t / d, c = cutOf(u, [0.34]);
   if (c === 0) return (
     <g>
       <Sky l="day" id="s11s" />
@@ -366,7 +366,7 @@ const S11: ShotFn = ({ t, d }) => {
       <Tag x={60} y={260} k={kk(u, 0.25, 0.45)} text="CHICAGO WORLD'S FAIR · 1893" size={40} />
     </g>
   );
-  const v = (u - 0.48) / 0.52, n = Math.min(9, Math.floor(kk(v, 0, 0.55) * 9.99));
+  const v = (u - 0.34) / 0.66, n = Math.min(9, Math.floor(kk(v, 0, 0.55) * 9.99));
   return (
     <g>
       <Sky l="day" id="s11s2" />
@@ -375,15 +375,15 @@ const S11: ShotFn = ({ t, d }) => {
       {Array.from({ length: 9 }).map((_, i) => { const row = Math.floor(i / 3), col = i % 3, s = 0.38 + row * 0.08, x = 200 + col * 340, y = 1150 + row * 260;
         return <g key={i} opacity={i < n ? 1 : 0.25}><Washer x={x} y={y} s={s} t={t} spin={i < n ? t * 5 : 0} id={`s11w${i}`} steam={i < n ? 1 : 0} motor={false} />
           {i < n && <T x={x + 240 * s} y={y - 560 * s} size={44} w={900} color={RED} outline>{`${i + 1}`}</T>}</g>; })}
-      {ST({ t, x: 540, y: 2060, s: 1.6, id: "s11j2", expr: v > 0.65 ? "laugh" : "happy", look: 0, pose: v > 0.65 ? { armR: [132, 28], armL: [-132, -28] } : {} })}
-      <Rosette x={540} y={1140 - 60 * ez(cl((v - 0.62) / 0.15))} s={popS(t, (0.48 + 0.52 * 0.62) * d) * 1.3} />
+      {ST({ t, x: 540, y: 2060, s: 1.6, id: "s11j2", expr: u > 0.8 ? "laugh" : "happy", look: 0, pose: u > 0.8 ? { armR: [132, 28], armL: [-132, -28] } : {} })}
+      <Rosette x={540} y={1140 - 60 * ez(cl((u - 0.84) / 0.1))} s={popS(t, 0.84 * d) * 1.3} />
     </g>
   );
 };
 // 12: hotel kitchen: chef with a tower of plates, ORDER telegrams fly in -> a home: the hot water gauge falls to EMPTY: NOT YET
 const S12: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.45]);
-  if (c === 0) { const v = u / 0.45; return (
+  const u = t / d, c = cutOf(u, [0.38]);
+  if (c === 0) { const v = u / 0.38; return (
     <g>
       <Sky l="interior" id="s12s" />
       <Lyr id="s12b" z={1.4} haze={LIGHT.interior.haze}><Kitchen t={t} id="s12k" /></Lyr>
@@ -394,7 +394,7 @@ const S12: ShotFn = ({ t, d }) => {
       {Array.from({ length: 5 }).map((_, i) => { const k = cl(v * 1.6 - i * 0.18); return k > 0 ? <g key={i} transform={`translate(${lerp(1300, 380 + i * 140, ez(k))} ${lerp(300, 640 + (i % 2) * 120, ez(k))}) rotate(${-10 + i * 6})`}>
         <rect x={-110} y={-70} width={220} height={140} fill="#F6EEDB" {...O(4)} /><T x={0} y={-10} size={36} w={900} color={RED}>ORDER</T><path d="M-80 30 H 80 M -80 50 H 40" stroke={INK} strokeWidth={4} opacity={0.4} /></g> : null; })}
     </g>); }
-  const v = (u - 0.45) / 0.55, empty = kk(v, 0.45, 0.75);
+  const v = (u - 0.38) / 0.62, empty = kk(v, 0.55, 0.75);
   return (
     <g>
       <Sky l="interior" id="s12s2" />
@@ -404,13 +404,13 @@ const S12: ShotFn = ({ t, d }) => {
         <g transform="translate(0 -320)"><circle r={80} fill="#F6EEDB" {...O(6)} /><g transform={`rotate(${lerp(60, -70, empty)})`}><path d="M-8 0 L 0 -64 L 8 0 Z" fill={RED} /></g><T x={-46} y={50} size={22} w={900} color={RED}>E</T><T x={46} y={50} size={22} w={900} color={INK}>F</T></g></g>
       <Washer x={760} y={1820} s={0.8} t={t} spin={0} id="s12w2" motor={false} />
       {ST({ t, x: 460, y: 1900, s: 1.5, id: "s12h", kit: HOUSEWIFE, expr: empty > 0.5 ? "sad" : "worried", look: 8, pose: { armR: [100, 50] }, hold: <Kettle x={30} y={60} s={0.7} /> })}
-      <Stamp x={700} y={1000} s={popS(t, (0.45 + 0.55 * 0.3) * d) * 0.7} text="NOT YET" w={560} />
+      <Stamp x={700} y={1000} s={popS(t, 0.49 * d) * 0.7} text="NOT YET" w={560} />
     </g>
   );
 };
 // 13: sepia portrait 1839-1913 with flowers -> the factory sign repaints itself into KITCHENAID
 const S13: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.45]);
+  const u = t / d, c = cutOf(u, [0.48]);
   if (c === 0) return (
     <g>
       <Sky l="sepia" id="s13s" />
@@ -424,7 +424,7 @@ const S13: ShotFn = ({ t, d }) => {
             {Array.from({ length: 6 }).map((_, k) => <ellipse key={k} cx={fx} cy={fy - 24} rx={16} ry={28} fill={col} transform={`rotate(${k * 60} ${fx} ${fy})`} {...O(3)} />)}<circle cx={fx} cy={fy} r={14} fill="#E2B33C" {...O(3)} /></g>; })}</g>
     </g>
   );
-  const v = (u - 0.45) / 0.55, w = kk(v, 0.3, 0.6);
+  const v = (u - 0.48) / 0.52, w = kk(v, 0.48, 0.62);
   return (
     <g>
       <Sky l="sepia" id="s13s2" />
@@ -438,8 +438,8 @@ const S13: ShotFn = ({ t, d }) => {
 };
 // 14: 1950s kitchen: mom loads the dishwasher while the kid cheers -> drone pull-back: the whole town lights up
 const S14: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.45]);
-  if (c === 0) { const v = u / 0.45; return (
+  const u = t / d, c = cutOf(u, [0.56]);
+  if (c === 0) { const v = u / 0.56; return (
     <g>
       <Sky l="day" id="s14s" />
       <Lyr id="s14b" z={1.2} haze={LIGHT.day.haze}><Kitchen50 t={t} id="s14k" /></Lyr>
@@ -448,14 +448,14 @@ const S14: ShotFn = ({ t, d }) => {
       {ST({ t, x: 920, y: 1900, s: 1.2, id: "s14k2", kit: KID50, flip: true, expr: "laugh", look: 6, pose: { armR: [132, 28], armL: [-132, -28] } })}
       <Tag x={60} y={260} k={kk(v, 0.05, 0.3)} text="1950s" size={56} />
     </g>); }
-  const v = (u - 0.45) / 0.55;
+  const v = (u - 0.56) / 0.44;
   return (
     <g>
       <Sky l="sunset" id="s14s2" />
       <rect x={-200} y={1000} width={1500} height={1300} fill="#5A6A4A" />
       {Array.from({ length: 48 }).map((_, i) => { const r = Math.floor(i / 8), col = i % 8, s = 0.45 + r * 0.14, x = -60 + col * 170 + (r % 2) * 85, y = 1080 + r * r * 28 + r * 90;
         return <House key={i} x={x} y={y} s={s} on={kk(v, 0.1 + rnd(i) * 0.5, 0.2 + rnd(i) * 0.5)} c={["#E9DCC6", "#C9D8E2", "#F2D7B8", "#D8E2C9"][i % 4]} />; })}
-      <g opacity={kk(v, 0.5, 0.65)}><T x={540} y={880} size={130} w={900} color="#F6EEDB" outline>MILLIONS</T></g>
+      <g opacity={kk(v, 0.25, 0.38)}><T x={540} y={880} size={130} w={900} color="#F6EEDB" outline>MILLIONS</T></g>
     </g>
   );
 };
@@ -509,29 +509,29 @@ export const COCHRANE_SHOTS: { fn: ShotFn; light?: Light }[] = [
 ];
 // camera per beat (fractions of the beat; re-synced to the voice after recording). Pull-backs (zoom > 1 -> 1) reveal; pushes land on faces.
 export const COCHRANE_CAMS: Cam[] = [
-  { f0: [540, 960], z0: 1, z1: 1, kf: [[0, 540, 960, 1], [0.17, 640, 960, 1.12], [0.36, 600, 1000, 1.2], [0.361, 560, 1150, 1.0], [0.6, 560, 1150, 1.18], [0.601, 520, 1300, 1.6], [1, 540, 1250, 1.0]],
-    punch: [0.18, 0.62], shakeU: [0.17, 0.24], foc: [[0, 0], [1, 0]] },
-  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 400, 1.7], [0.3, 540, 1200, 1.15], [0.55, 540, 1200, 1.0], [0.551, 400, 1400, 1.0], [1, 400, 1400, 1.15]], foc: [[0, 0], [0.55, 0], [0.7, 0], [0.85, 1.6]] },
-  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 640, 1500, 1.0], [0.28, 640, 1450, 1.12], [0.42, 640, 1450, 1.12], [0.421, 860, 1150, 1.0], [1, 860, 1150, 1.25]], punch: [0.29], shakeU: [0.28, 0.34] },
-  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 600, 1100, 1.0], [0.4, 600, 1100, 1.0], [0.401, 720, 1450, 1.25], [0.8, 720, 400, 1.0], [1, 720, 500, 1.0]] },
-  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 1200, 1.0], [0.45, 600, 1100, 1.1], [0.451, 300, 1500, 1.1], [1, 700, 1400, 1.0]], punch: [0.3] },
-  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 700, 1300, 1.0], [0.4, 600, 1250, 1.08], [0.401, 540, 1400, 1.0], [1, 300, 1250, 1.3]], foc: [[0, 0], [1, 0]] },
-  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 330, 1100, 1.35], [0.45, 330, 1100, 1.1], [0.451, 560, 1300, 1.9], [1, 560, 1300, 1.0]] },
-  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 1300, 1.0], [0.3, 600, 1350, 1.15], [0.55, 600, 1350, 1.2], [0.551, 540, 1160, 1.0], [1, 540, 1160, 1.15]] },
-  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 1200, 1.0], [0.3, 540, 1200, 1.08], [0.301, 540, 1150, 1.0], [0.58, 540, 1150, 1.12], [0.581, 540, 900, 1.0], [1, 540, 900, 1.12]], punch: [0.13, 0.4, 0.82] },
-  { f0: [540, 960], z0: 1, z1: 1, kf: [[0, 540, 1000, 1.0], [0.45, 540, 1100, 1.05], [1, 760, 1440, 1.6]], punch: [0.5], shakeU: [0.5, 0.55] },
-  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 1050, 3.0], [0.4, 540, 1500, 1.0], [0.48, 540, 1500, 1.0], [0.481, 540, 1300, 1.0], [0.6, 540, 1300, 1.0], [1, 540, 1250, 1.2]], punch: [0.8] },
-  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 400, 1300, 1.0], [0.45, 400, 1200, 1.1], [0.451, 540, 1300, 1.0], [1, 560, 1300, 1.12]], punch: [0.6] },
-  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 1050, 1.3], [0.45, 540, 1050, 1.0], [0.451, 540, 900, 1.25], [1, 540, 1000, 1.0]] },
-  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 500, 1500, 1.0], [0.45, 600, 1450, 1.15], [0.451, 540, 1300, 2.2], [1, 540, 1300, 1.0]] },
+  { f0: [540, 960], z0: 1, z1: 1, kf: [[0, 540, 960, 1], [0.2, 640, 960, 1.12], [0.33, 600, 1000, 1.2], [0.331, 560, 1150, 1.0], [0.5, 560, 1150, 1.18], [0.501, 520, 1300, 1.6], [1, 540, 1250, 1.0]],
+    punch: [0.2, 0.75], shakeU: [0.2, 0.27], foc: [[0, 0], [1, 0]] },
+  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 400, 1.7], [0.25, 540, 1200, 1.15], [0.72, 540, 1200, 1.0], [0.721, 400, 1400, 1.0], [1, 400, 1400, 1.15]], foc: [[0, 0], [0.72, 0], [0.8, 0], [0.92, 1.6]], punch: [0.31] },
+  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 640, 1500, 1.0], [0.22, 640, 1450, 1.12], [0.42, 640, 1450, 1.12], [0.421, 860, 1150, 1.0], [1, 860, 1150, 1.25]], punch: [0.22, 0.72], shakeU: [0.22, 0.28] },
+  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 600, 1100, 1.0], [0.42, 600, 1100, 1.0], [0.421, 720, 1450, 1.25], [0.62, 720, 1450, 1.25], [0.9, 720, 400, 1.0], [1, 720, 500, 1.0]], punch: [0.1, 0.35] },
+  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 1200, 1.0], [0.35, 600, 1100, 1.1], [0.351, 300, 1500, 1.1], [1, 700, 1400, 1.0]], punch: [0.22] },
+  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 700, 1300, 1.0], [0.5, 600, 1250, 1.08], [0.501, 540, 1400, 1.0], [1, 300, 1250, 1.3]], punch: [0.36], foc: [[0, 0], [1, 0]] },
+  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 330, 1100, 1.35], [0.44, 330, 1100, 1.1], [0.441, 560, 1300, 1.9], [1, 560, 1300, 1.0]], punch: [0.2] },
+  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 1300, 1.0], [0.3, 600, 1350, 1.15], [0.53, 600, 1350, 1.2], [0.531, 540, 1160, 1.0], [1, 540, 1160, 1.15]], punch: [0.07] },
+  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 1200, 1.0], [0.22, 540, 1200, 1.08], [0.221, 540, 1150, 1.0], [0.53, 540, 1150, 1.12], [0.531, 540, 900, 1.0], [1, 540, 900, 1.12]], punch: [0.08, 0.34, 0.6] },
+  { f0: [540, 960], z0: 1, z1: 1, kf: [[0, 540, 1000, 1.0], [0.6, 540, 1100, 1.05], [1, 760, 1440, 1.6]], punch: [0.14, 0.62], shakeU: [0.62, 0.68] },
+  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 1050, 3.0], [0.3, 540, 1500, 1.0], [0.34, 540, 1500, 1.0], [0.341, 540, 1300, 1.0], [0.5, 540, 1300, 1.0], [1, 540, 1250, 1.2]], punch: [0.02, 0.85] },
+  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 400, 1300, 1.0], [0.38, 400, 1200, 1.1], [0.381, 540, 1300, 1.0], [1, 560, 1300, 1.12]], punch: [0.49, 0.82] },
+  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 1050, 1.3], [0.48, 540, 1050, 1.0], [0.481, 540, 900, 1.25], [1, 540, 1000, 1.0]], punch: [0.18, 0.8] },
+  { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 500, 1500, 1.0], [0.56, 600, 1450, 1.15], [0.561, 540, 1300, 2.2], [1, 540, 1300, 1.0]], punch: [0.07, 0.68] },
   { f0: [540, 960], z0: 1, z1: 1, whip: true, kf: [[0, 540, 960, 1.0], [1, 540, 960, 1.0]], foc: [[0, 0], [1, 0]] },
   { f0: [540, 960], z0: 1, z1: 1 },
 ];
 export const COCHRANE_KEYS: string[][] = [
   ["servants", "chipping", "china", "invented", "dishwasher"], ["1880s", "josephine", "cochrane", "dinner", "parties", "heirloom"], ["every", "another", "plate", "chipped"],
-  ["1883", "husband", "dies", "fifteen", "hundred", "pile", "debt"], ["sold", "china", "instead", "shed"], ["young", "mechanic", "george", "butters", "plate", "cup", "saucer"],
+  ["1883", "husband", "dies", "pile", "debt"], ["sold", "china", "instead", "shed"], ["young", "mechanic", "george", "butters", "plate", "cup", "saucer"],
   ["wire", "slot", "wheel", "copper", "boiler"], ["motor", "spins", "hot", "soapy", "water"], ["no", "scrubbing", "water", "pressure", "first"], ["1886", "patent"],
   ["1893", "chicago", "world's", "fair", "nine", "prize"], ["hotels", "restaurants", "ordering", "homes", "not", "yet", "hot", "water"], ["1913", "kitchenaid"],
-  ["1950s", "homes", "millions"], ["every", "single", "one", "because"],
+  ["1950s", "homes", "millions"], ["every", "single", "one", "because", "her"],
 ];
 export { SH };
