@@ -90,7 +90,7 @@ const Throne10: Tpl = ({ t, p, w }) => {
       </AbsoluteFill>
     );
   }
-  const face = mode === "quote" ? { eyes: "dot", brows: "angry", mouth: "teeth" } : mode === "pleased" ? { eyes: "happy", brows: "up", mouth: "grin" } : { eyes: "half", brows: "one", mouth: "smirk", lookX: -0.7, lookY: 0.4 };
+  const face = mode === "worry" ? { eyes: "wide", brows: "worried", mouth: "wavy", lookX: 0.6, lookY: -0.3 } : mode === "quote" ? { eyes: "dot", brows: "angry", mouth: "teeth" } : mode === "pleased" ? { eyes: "happy", brows: "up", mouth: "grin" } : { eyes: "half", brows: "one", mouth: "smirk", lookX: -0.7, lookY: 0.4 };
   return (
     <AbsoluteFill>
       <Svg>

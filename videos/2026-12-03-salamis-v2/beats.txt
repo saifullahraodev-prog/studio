@@ -134,21 +134,27 @@ throne10 mode=quote || HERODOTUS 8.88 || According to Herodotus, he said: my men
 dusk10 || BY EVENING || By the evening, the battle was over.
 table10 of=losses9 || THE LOSSES || One later Greek historian, Diodorus, wrote that the Greeks lost forty ships, and the Persians more than two hundred, not counting the ones that were captured.
 table10 of=losses9 mode=est || WHO WON || Like every number from this war, it's an estimate. But everyone agrees on who won.
-# ================= PART 4 = what it changed + back to the silver (sections 8-9). Templates: engine/shipguy/templates9d.tsx.
+# ================= PART 4 = what it changed + back to the silver. Look v2, templates: engine/shipguy/templates10d.tsx.
 # --- 8. What it changed
-retreat9 || THE BRIDGE HOME || Xerxes still had a huge army in Greece. But according to Herodotus, he was now afraid the Greek fleet would sail north and destroy the bridge he needed to get home.
-retreat9 mode=home || BACK TO ASIA || So he went back to Asia, and left a general behind to finish the job.
-plataea9 || [479 BC] || He never did. A year later, the Greeks beat the remaining Persian army on land, at Plataea.
-plataea9 mode=over || THE INVASION WAS OVER || The invasion was over.
-play9 || [472 BC] || Eight years after the battle, an Athenian writer called Aeschylus put on a play about it, called The Persians.
-play9 mode=vet || A VETERAN || Aeschylus had fought against the Persians himself.
-play9 mode=nums || || And in his play, the Persian fleet is a thousand ships. The Greek fleet, about three hundred.
-league9 || THE STRONGEST NAVY || And Athens? Its navy became the most powerful in Greece. Dozens of cities joined an alliance with Athens at its head, and paid money into a shared treasury to keep the fleet at sea.
-parthenon9 || A NEW TEMPLE || And the Acropolis the Persians had burned? A few decades later, the Athenians built a new temple on top of it. The Parthenon.
-parthenon9 mode=paid || GOLDEN AGE || Paid for, in part, with money from that same alliance. The navy built Athens' golden age.
+road10 || STILL A HUGE ARMY || Xerxes still had a huge army in Greece.
+throne10 mode=worry || AFRAID || But according to Herodotus, he was now afraid
+table10 of=retreat9 || THE BRIDGE HOME || the Greek fleet would sail north and destroy the bridge he needed to get home.
+table10 of=retreat9 mode=home || BACK TO ASIA || So he went back to Asia, and left a general behind to finish the job.
+phalanx10 || [479 BC] PLATAEA || He never did. A year later, the Greeks beat the remaining Persian army on land, at Plataea.
+phalanx10 mode=over || THE INVASION WAS OVER || The invasion was over.
+theater10 || [472 BC] || Eight years after the battle, an Athenian writer called Aeschylus put on a play about it, called The Persians.
+theater10 mode=vet || A VETERAN || Aeschylus had fought against the Persians himself.
+table10 of=play9 mode=nums || 1,000 vs ~300 || And in his play, the Persian fleet is a thousand ships. The Greek fleet, about three hundred.
+piraeus10 || THE STRONGEST NAVY || And Athens? Its navy became the most powerful in Greece.
+table10 of=league9 || AN ALLIANCE || Dozens of cities joined an alliance with Athens at its head, and paid money into a shared treasury to keep the fleet at sea.
+acro10 mode=burn || THE BURNED ACROPOLIS? || And the Acropolis the Persians had burned?
+parth10 || A NEW TEMPLE || A few decades later, the Athenians built a new temple on top of it. The Parthenon.
+parth10 mode=gold || GOLDEN AGE || Paid for, in part, with money from that same alliance. The navy built Athens' golden age.
 # --- 9. Back to the silver
-coin9 || BACK TO THE SILVER || So let's go back to that silver.
-coins9 || A BIT OF MONEY || Ten drachmas each. That's what every Athenian could have had. A bit of money in their pocket.
-wall9 || THE WOODEN WALL || Instead, they voted to build ships. And three years later, those ships were the wooden wall that the oracle had talked about.
-end9 || ONE MAN || All because one man convinced a city to spend its lucky break on the future, instead of on itself.
+coin10 || BACK TO THE SILVER || So let's go back to that silver.
+coin10 mode=ten || 10 DRACHMAS || Ten drachmas each. That's what every Athenian could have had. A bit of money in their pocket.
+pnyx10 mode=vote || SHIPS INSTEAD || Instead, they voted to build ships.
+wall10 || THE WOODEN WALL || And three years later, those ships were the wooden wall that the oracle had talked about.
+them10 || ONE MAN || All because one man convinced a city
+end10 || THE FUTURE || to spend its lucky break on the future, instead of on itself.
 endcard9 || || And if you want to see what it was actually like to row one of those ships, with a hundred and seventy people pulling in perfect time, that video is right here.

@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "frames": 16532,
+ "frames": 16802,
  "beats": [
   {
    "tpl": "rail10",
@@ -6999,12 +6999,12 @@
    ]
   },
   {
-   "tpl": "retreat9",
+   "tpl": "road10",
    "p": {},
-   "cap": "THE BRIDGE HOME",
+   "cap": "STILL A HUGE ARMY",
    "from": 14112,
-   "dur": 278,
-   "say": "Xerxes still had a huge army in Greece. But according to Herodotus, he was now afraid the Greek fleet would sail north and destroy the bridge he needed to get home.",
+   "dur": 81,
+   "say": "Xerxes still had a huge army in Greece.",
    "words": [
     [
      5,
@@ -7037,104 +7037,129 @@
     [
      62,
      70
-    ],
-    [
-     86,
-     90
-    ],
-    [
-     90,
-     100
-    ],
-    [
-     100,
-     106
-    ],
-    [
-     106,
-     124
-    ],
-    [
-     131,
-     134
-    ],
-    [
-     134,
-     140
-    ],
-    [
-     140,
-     145
-    ],
-    [
-     145,
-     158
-    ],
-    [
-     158,
-     165
-    ],
-    [
-     165,
-     172
-    ],
-    [
-     172,
-     181
-    ],
-    [
-     181,
-     187
-    ],
-    [
-     187,
-     194
-    ],
-    [
-     194,
-     205
-    ],
-    [
-     205,
-     217
-    ],
-    [
-     217,
-     226
-    ],
-    [
-     226,
-     231
-    ],
-    [
-     231,
-     239
-    ],
-    [
-     239,
-     245
-    ],
-    [
-     245,
-     253
-    ],
-    [
-     253,
-     257
-    ],
-    [
-     257,
-     262
-    ],
-    [
-     262,
-     272
     ]
    ]
   },
   {
-   "tpl": "retreat9",
+   "tpl": "throne10",
    "p": {
+    "mode": "worry"
+   },
+   "cap": "AFRAID",
+   "from": 14193,
+   "dur": 72,
+   "say": "But according to Herodotus, he was now afraid",
+   "words": [
+    [
+     5,
+     9
+    ],
+    [
+     9,
+     19
+    ],
+    [
+     19,
+     25
+    ],
+    [
+     25,
+     43
+    ],
+    [
+     50,
+     53
+    ],
+    [
+     53,
+     59
+    ],
+    [
+     59,
+     64
+    ],
+    [
+     64,
+     77
+    ]
+   ]
+  },
+  {
+   "tpl": "table10",
+   "p": {
+    "of": "retreat9"
+   },
+   "cap": "THE BRIDGE HOME",
+   "from": 14265,
+   "dur": 125,
+   "say": "the Greek fleet would sail north and destroy the bridge he needed to get home.",
+   "words": [
+    [
+     5,
+     12
+    ],
+    [
+     12,
+     19
+    ],
+    [
+     19,
+     28
+    ],
+    [
+     28,
+     34
+    ],
+    [
+     34,
+     41
+    ],
+    [
+     41,
+     52
+    ],
+    [
+     52,
+     64
+    ],
+    [
+     64,
+     73
+    ],
+    [
+     73,
+     78
+    ],
+    [
+     78,
+     86
+    ],
+    [
+     86,
+     92
+    ],
+    [
+     92,
+     100
+    ],
+    [
+     100,
+     104
+    ],
+    [
+     104,
+     109
+    ],
+    [
+     109,
+     119
+    ]
+   ]
+  },
+  {
+   "tpl": "table10",
+   "p": {
+    "of": "retreat9",
     "mode": "home"
    },
    "cap": "BACK TO ASIA",
@@ -7205,9 +7230,9 @@
    ]
   },
   {
-   "tpl": "plataea9",
+   "tpl": "phalanx10",
    "p": {},
-   "cap": "[479 BC]",
+   "cap": "[479 BC] PLATAEA",
    "from": 14511,
    "dur": 173,
    "say": "He never did. A year later, the Greeks beat the remaining Persian army on land, at Plataea.",
@@ -7283,7 +7308,7 @@
    ]
   },
   {
-   "tpl": "plataea9",
+   "tpl": "phalanx10",
    "p": {
     "mode": "over"
    },
@@ -7311,7 +7336,7 @@
    ]
   },
   {
-   "tpl": "play9",
+   "tpl": "theater10",
    "p": {},
    "cap": "[472 BC]",
    "from": 14736,
@@ -7397,7 +7422,7 @@
    ]
   },
   {
-   "tpl": "play9",
+   "tpl": "theater10",
    "p": {
     "mode": "vet"
    },
@@ -7437,11 +7462,12 @@
    ]
   },
   {
-   "tpl": "play9",
+   "tpl": "table10",
    "p": {
+    "of": "play9",
     "mode": "nums"
    },
-   "cap": "",
+   "cap": "1,000 vs ~300",
    "from": 15011,
    "dur": 142,
    "say": "And in his play, the Persian fleet is a thousand ships. The Greek fleet, about three hundred.",
@@ -7517,12 +7543,12 @@
    ]
   },
   {
-   "tpl": "league9",
+   "tpl": "piraeus10",
    "p": {},
    "cap": "THE STRONGEST NAVY",
    "from": 15153,
-   "dur": 329,
-   "say": "And Athens? Its navy became the most powerful in Greece. Dozens of cities joined an alliance with Athens at its head, and paid money into a shared treasury to keep the fleet at sea.",
+   "dur": 117,
+   "say": "And Athens? Its navy became the most powerful in Greece.",
    "words": [
     [
      5,
@@ -7563,112 +7589,126 @@
     [
      98,
      105
-    ],
-    [
-     122,
-     130
-    ],
-    [
-     130,
-     136
-    ],
-    [
-     136,
-     144
-    ],
-    [
-     144,
-     158
-    ],
-    [
-     158,
-     164
-    ],
-    [
-     164,
-     174
-    ],
-    [
-     174,
-     182
-    ],
-    [
-     182,
-     191
-    ],
-    [
-     191,
-     199
-    ],
-    [
-     199,
-     203
-    ],
-    [
-     203,
-     212
-    ],
-    [
-     212,
-     225
-    ],
-    [
-     225,
-     234
-    ],
-    [
-     234,
-     244
-    ],
-    [
-     244,
-     250
-    ],
-    [
-     250,
-     256
-    ],
-    [
-     256,
-     263
-    ],
-    [
-     263,
-     278
-    ],
-    [
-     278,
-     284
-    ],
-    [
-     284,
-     290
-    ],
-    [
-     290,
-     296
-    ],
-    [
-     296,
-     303
-    ],
-    [
-     303,
-     310
-    ],
-    [
-     310,
-     319
     ]
    ]
   },
   {
-   "tpl": "parthenon9",
-   "p": {},
-   "cap": "A NEW TEMPLE",
+   "tpl": "table10",
+   "p": {
+    "of": "league9"
+   },
+   "cap": "AN ALLIANCE",
+   "from": 15270,
+   "dur": 212,
+   "say": "Dozens of cities joined an alliance with Athens at its head, and paid money into a shared treasury to keep the fleet at sea.",
+   "words": [
+    [
+     5,
+     13
+    ],
+    [
+     13,
+     19
+    ],
+    [
+     19,
+     27
+    ],
+    [
+     27,
+     41
+    ],
+    [
+     41,
+     47
+    ],
+    [
+     47,
+     57
+    ],
+    [
+     57,
+     65
+    ],
+    [
+     65,
+     74
+    ],
+    [
+     74,
+     82
+    ],
+    [
+     82,
+     86
+    ],
+    [
+     86,
+     95
+    ],
+    [
+     95,
+     108
+    ],
+    [
+     108,
+     117
+    ],
+    [
+     117,
+     127
+    ],
+    [
+     127,
+     133
+    ],
+    [
+     133,
+     139
+    ],
+    [
+     139,
+     146
+    ],
+    [
+     146,
+     161
+    ],
+    [
+     161,
+     167
+    ],
+    [
+     167,
+     173
+    ],
+    [
+     173,
+     179
+    ],
+    [
+     179,
+     186
+    ],
+    [
+     186,
+     193
+    ],
+    [
+     193,
+     202
+    ]
+   ]
+  },
+  {
+   "tpl": "acro10",
+   "p": {
+    "mode": "burn"
+   },
+   "cap": "THE BURNED ACROPOLIS?",
    "from": 15482,
-   "dur": 231,
-   "say": "And the Acropolis the Persians had burned? A few decades later, the Athenians built a new temple on top of it. The Parthenon.",
+   "dur": 74,
+   "say": "And the Acropolis the Persians had burned?",
    "words": [
     [
      4,
@@ -7697,77 +7737,87 @@
     [
      53,
      63
-    ],
-    [
-     78,
-     81
-    ],
-    [
-     81,
-     86
-    ],
-    [
-     86,
-     94
-    ],
-    [
-     94,
-     106
-    ],
-    [
-     119,
-     123
-    ],
-    [
-     123,
-     136
-    ],
-    [
-     136,
-     143
-    ],
-    [
-     143,
-     147
-    ],
-    [
-     147,
-     153
-    ],
-    [
-     153,
-     164
-    ],
-    [
-     164,
-     168
-    ],
-    [
-     168,
-     173
-    ],
-    [
-     173,
-     178
-    ],
-    [
-     178,
-     183
-    ],
-    [
-     200,
-     203
-    ],
-    [
-     203,
-     225
     ]
    ]
   },
   {
-   "tpl": "parthenon9",
+   "tpl": "parth10",
+   "p": {},
+   "cap": "A NEW TEMPLE",
+   "from": 15556,
+   "dur": 157,
+   "say": "A few decades later, the Athenians built a new temple on top of it. The Parthenon.",
+   "words": [
+    [
+     4,
+     7
+    ],
+    [
+     7,
+     12
+    ],
+    [
+     12,
+     20
+    ],
+    [
+     20,
+     32
+    ],
+    [
+     45,
+     49
+    ],
+    [
+     49,
+     62
+    ],
+    [
+     62,
+     69
+    ],
+    [
+     69,
+     73
+    ],
+    [
+     73,
+     79
+    ],
+    [
+     79,
+     90
+    ],
+    [
+     90,
+     94
+    ],
+    [
+     94,
+     99
+    ],
+    [
+     99,
+     104
+    ],
+    [
+     104,
+     109
+    ],
+    [
+     126,
+     129
+    ],
+    [
+     129,
+     151
+    ]
+   ]
+  },
+  {
+   "tpl": "parth10",
    "p": {
-    "mode": "paid"
+    "mode": "gold"
    },
    "cap": "GOLDEN AGE",
    "from": 15713,
@@ -7841,7 +7891,7 @@
    ]
   },
   {
-   "tpl": "coin9",
+   "tpl": "coin10",
    "p": {},
    "cap": "BACK TO THE SILVER",
    "from": 15870,
@@ -7879,9 +7929,11 @@
    ]
   },
   {
-   "tpl": "coins9",
-   "p": {},
-   "cap": "A BIT OF MONEY",
+   "tpl": "coin10",
+   "p": {
+    "mode": "ten"
+   },
+   "cap": "10 DRACHMAS",
    "from": 15913,
    "dur": 162,
    "say": "Ten drachmas each. That's what every Athenian could have had. A bit of money in their pocket.",
@@ -7957,12 +8009,14 @@
    ]
   },
   {
-   "tpl": "wall9",
-   "p": {},
-   "cap": "THE WOODEN WALL",
+   "tpl": "pnyx10",
+   "p": {
+    "mode": "vote"
+   },
+   "cap": "SHIPS INSTEAD",
    "from": 16075,
-   "dur": 225,
-   "say": "Instead, they voted to build ships. And three years later, those ships were the wooden wall that the oracle had talked about.",
+   "dur": 79,
+   "say": "Instead, they voted to build ships.",
    "words": [
     [
      4,
@@ -7987,80 +8041,90 @@
     [
      55,
      66
-    ],
-    [
-     83,
-     89
-    ],
-    [
-     89,
-     97
-    ],
-    [
-     97,
-     103
-    ],
-    [
-     103,
-     114
-    ],
-    [
-     114,
-     132
-    ],
-    [
-     132,
-     142
-    ],
-    [
-     142,
-     150
-    ],
-    [
-     150,
-     153
-    ],
-    [
-     153,
-     160
-    ],
-    [
-     160,
-     169
-    ],
-    [
-     169,
-     175
-    ],
-    [
-     175,
-     179
-    ],
-    [
-     179,
-     188
-    ],
-    [
-     188,
-     196
-    ],
-    [
-     196,
-     202
-    ],
-    [
-     202,
-     212
     ]
    ]
   },
   {
-   "tpl": "end9",
+   "tpl": "wall10",
+   "p": {},
+   "cap": "THE WOODEN WALL",
+   "from": 16154,
+   "dur": 146,
+   "say": "And three years later, those ships were the wooden wall that the oracle had talked about.",
+   "words": [
+    [
+     4,
+     10
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     18,
+     24
+    ],
+    [
+     24,
+     35
+    ],
+    [
+     35,
+     53
+    ],
+    [
+     53,
+     63
+    ],
+    [
+     63,
+     71
+    ],
+    [
+     71,
+     74
+    ],
+    [
+     74,
+     81
+    ],
+    [
+     81,
+     90
+    ],
+    [
+     90,
+     96
+    ],
+    [
+     96,
+     100
+    ],
+    [
+     100,
+     109
+    ],
+    [
+     109,
+     117
+    ],
+    [
+     117,
+     123
+    ],
+    [
+     123,
+     133
+    ]
+   ]
+  },
+  {
+   "tpl": "them10",
    "p": {},
    "cap": "ONE MAN",
    "from": 16300,
-   "dur": 162,
-   "say": "All because one man convinced a city to spend its lucky break on the future, instead of on itself.",
+   "dur": 59,
+   "say": "All because one man convinced a city",
    "words": [
     [
      4,
@@ -8089,54 +8153,64 @@
     [
      57,
      63
+    ]
+   ]
+  },
+  {
+   "tpl": "end10",
+   "p": {},
+   "cap": "THE FUTURE",
+   "from": 16359,
+   "dur": 103,
+   "say": "to spend its lucky break on the future, instead of on itself.",
+   "words": [
+    [
+     4,
+     10
     ],
     [
-     63,
-     69
+     10,
+     17
     ],
     [
-     69,
-     76
+     17,
+     25
     ],
     [
-     76,
-     84
+     25,
+     35
     ],
     [
-     84,
+     35,
+     46
+    ],
+    [
+     46,
+     50
+    ],
+    [
+     50,
+     53
+    ],
+    [
+     53,
+     64
+    ],
+    [
+     74,
+     88
+    ],
+    [
+     88,
      94
     ],
     [
      94,
-     105
+     98
     ],
     [
-     105,
-     109
-    ],
-    [
-     109,
-     112
-    ],
-    [
-     112,
-     123
-    ],
-    [
-     133,
-     147
-    ],
-    [
-     147,
-     153
-    ],
-    [
-     153,
-     157
-    ],
-    [
-     157,
-     167
+     98,
+     108
     ]
    ]
   },
@@ -8145,7 +8219,7 @@
    "p": {},
    "cap": "",
    "from": 16462,
-   "dur": 70,
+   "dur": 340,
    "say": "And if you want to see what it was actually like to row one of those ships, with a hundred and seventy people pulling in perfect time, that video is right here.",
    "words": [
     [

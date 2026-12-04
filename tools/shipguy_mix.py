@@ -38,7 +38,8 @@ AMB_KIND = {"rail10": "sea", "twin10": "sea", "grim10": "sea", "ram10": "sea", "
             "delphi10": "wind", "oracle10": "room", "argue10": "crowd", "them10b": "crowd", "road10": "wind", "art10": "sea", "leave10": "sea",
             "acro10": "fire", "bay10": "sea", "council10": "room", "narrows10": "sea", "trick10": "room", "night10": "sea", "aristides10": "room",
             "dawn10": "sea", "throne10": "wind", "crowd10": "sea", "wind10": "wind", "charge10": "sea", "chaos10": "sea", "crash10": "sea",
-            "wreck10": "sea", "artemisia10": "sea", "dusk10": "sea"}
+            "wreck10": "sea", "artemisia10": "sea", "dusk10": "sea",
+            "phalanx10": "wind", "theater10": "crowd", "piraeus10": "sea", "parth10": "wind", "wall10": "sea", "end10": "sea"}
 
 
 def _amb(kind: str, n: int, seed: int) -> np.ndarray:
@@ -588,6 +589,9 @@ def main(slug: str, tracks: str = ""):
         if tpl == "charge10": ev.append((t0 + 0.1, "riser", 0.45))
         if tpl == "crash10": hit_t = min(24, b["dur"] * 0.45) / fps; ev.append((t0 + hit_t, "crunch", 0.65)); ev.append((t0 + hit_t, "impact", 0.5))
         if tpl == "chaos10": ev.append((t0 + 0.5, "crunch", 0.35)); ev.append((t0 + 1.6, "hit", 0.3))
+        # Part 4 (templates10d)
+        if tpl == "phalanx10" and st != "over": ev.append((t0 + 0.4, "stamp", 0.4)); ev.append((t0 + 1.4, "stamp", 0.35))
+        if tpl == "wall10": ev.append((t0 + (b["dur"] / fps) * 0.5, "riser", 0.35))
         if tpl == "hull10":
             for k in range(int(dd / 1.0)): ev.append((t0 + 0.4 + k * 1.0, "tick", 0.5))
     fx = sfx.render_events(ev, dur)[:n]
