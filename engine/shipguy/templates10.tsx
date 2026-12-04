@@ -26,18 +26,18 @@ export const MINER: Look = { hair: "curly", hairC: "#3a2a20", beard: "stubble", 
 
 // ------------------------------------------------------------------ shared camera + grade
 /** slow push-in on every shot, so nothing is ever a still picture */
-const Push: React.FC<{ t: number; k?: number; cx?: number; cy?: number; children: React.ReactNode }> = ({ t, k = 0.0005, cx = 960, cy = 540, children }) => (
+export const Push: React.FC<{ t: number; k?: number; cx?: number; cy?: number; children: React.ReactNode }> = ({ t, k = 0.0005, cx = 960, cy = 540, children }) => (
   <g transform={`translate(${cx} ${cy}) scale(${1 + t * k}) translate(${-cx} ${-cy})`}>{children}</g>
 );
 /** the film grade every shot ends with: round vignette + optional warm wash */
-const Grade: React.FC<{ id: string; warm?: number; v?: number }> = ({ id, warm = 0.06, v = 0.5 }) => (
+export const Grade: React.FC<{ id: string; warm?: number; v?: number }> = ({ id, warm = 0.06, v = 0.5 }) => (
   <g>
     <defs><radialGradient id={`vg-${id}`} cx="0.5" cy="0.5" r="0.75"><stop offset="0.55" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity={v} /></radialGradient></defs>
     <rect width={W} height={H} fill="#ffb060" opacity={warm} />
     <rect width={W} height={H} fill={`url(#vg-${id})`} />
   </g>
 );
-const Sea: React.FC<{ hz: number; t: number }> = ({ hz, t }) => (
+export const Sea: React.FC<{ hz: number; t: number }> = ({ hz, t }) => (
   <g>
     <defs><linearGradient id={`sea${hz}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6aa0bf" /><stop offset="1" stopColor="#245c80" /></linearGradient></defs>
     <rect x={0} y={hz} width={W} height={H - hz} fill={`url(#sea${hz})`} />
@@ -46,7 +46,7 @@ const Sea: React.FC<{ hz: number; t: number }> = ({ hz, t }) => (
   </g>
 );
 /** the inside of a ship's side: rail on top, planks below (camera on deck) */
-const Bulwark: React.FC<{ y: number; t: number }> = ({ y, t }) => {
+export const Bulwark: React.FC<{ y: number; t: number }> = ({ y, t }) => {
   const sway = Math.sin(t * 0.05) * 4;
   return (
     <g transform={`translate(0 ${sway})`}>
@@ -59,8 +59,8 @@ const Bulwark: React.FC<{ y: number; t: number }> = ({ y, t }) => {
   );
 };
 /** a side-view trireme placed with its waterline at (x, y), bow to the right unless flip */
-const Ship: React.FC<{ x: number; y: number; s: number; t: number; side?: "gr" | "pe"; flip?: boolean; sail?: number; oars?: number; sea?: string }> = ({ x, y, s, t, side = "gr", flip, sail = 0, oars = 1, sea }) => (
-  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}><Trireme2 t={t} side={side} sail={sail} oars={oars} sea={sea ?? (y < 640 ? "#4f8cb0" : "#2f6f96")} seed={Math.round(y * 7 + s * 100) % 7} crew={s > 0.2} /></g>
+export const Ship: React.FC<{ x: number; y: number; s: number; t: number; side?: "gr" | "pe"; flip?: boolean; sail?: number; oars?: number; sea?: string; crew?: boolean }> = ({ x, y, s, t, side = "gr", flip, sail = 0, oars = 1, sea, crew }) => (
+  <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}><Trireme2 t={t} side={side} sail={sail} oars={oars} sea={sea ?? (y < 640 ? "#4f8cb0" : "#2f6f96")} seed={Math.round(y * 7 + s * 100) % 7} crew={crew ?? s > 0.2} /></g>
 );
 
 // ================================================================== HOOK

@@ -34,7 +34,9 @@ def write_wav(p: Path, x: np.ndarray):
 # chosen by place (sea, crowd, mine, below deck, fire, room). Procedural, no music.
 AMB_KIND = {"rail10": "sea", "twin10": "sea", "grim10": "sea", "ram10": "sea", "horizon10": "sea", "peoples10": "sea", "tri10": "sea",
             "pnyx10": "crowd", "them10": "crowd", "mine10": "cave", "hull10": "hull", "burn10": "fire", "xerxes10": "wind",
-            "table10": "room", "three10": "room", "coin10": "wind"}
+            "table10": "room", "three10": "room", "coin10": "wind",
+            "delphi10": "wind", "oracle10": "room", "argue10": "crowd", "them10b": "crowd", "road10": "wind", "art10": "sea", "leave10": "sea",
+            "acro10": "fire", "bay10": "sea", "council10": "room", "narrows10": "sea", "trick10": "room", "night10": "sea", "aristides10": "room"}
 
 
 def _amb(kind: str, n: int, seed: int) -> np.ndarray:
@@ -42,8 +44,8 @@ def _amb(kind: str, n: int, seed: int) -> np.ndarray:
     t = np.arange(n) / SR
     noise = rng.uniform(-1, 1, n)
     if kind == "sea":
-        swell = 0.55 + 0.45 * np.sin(2 * np.pi * 0.11 * t + seed) ** 2
-        x = sfx._lp(noise, 420) * swell + sfx._bp(rng.uniform(-1, 1, n), 1800, 5000) * 0.25 * swell ** 2
+        swell = 0.75 + 0.25 * np.sin(2 * np.pi * 0.06 * t + seed)
+        x = sfx._lp(sfx._lp(noise, 260), 260) * swell
     elif kind == "wind":
         x = sfx._bp(noise, 180, 900) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.07 * t + seed))
     elif kind == "crowd":
@@ -92,7 +94,7 @@ def ambience(tl: dict, n: int) -> np.ndarray:
         env = np.ones(e - a, dtype=np.float32)
         f = min(fade, (e - a) // 2)
         env[:f] = np.linspace(0, 1, f); env[-f:] = np.linspace(1, 0, f)
-        out[a:e] += seg * env * {"sea": 0.05, "wind": 0.04, "crowd": 0.035, "cave": 0.05, "hull": 0.05, "fire": 0.045, "room": 0.02}[kind]
+        out[a:e] += seg * env * {"sea": 0.022, "wind": 0.025, "crowd": 0.03, "cave": 0.04, "hull": 0.04, "fire": 0.04, "room": 0.015}[kind]
     return out
 
 
@@ -185,7 +187,8 @@ def main(slug: str, tracks: str = ""):
         if i > 0:
             # carrier video: the Forrestal part is quiet (a soft cut sound only, no comic sounds)
             quiet8 = tpl in ("drift8", "lifeboat8", "ladder8", "rescue8", "captain8", "dawn8", "diver8", "empty8") or (tpl == "night8" and p.get("mode") == "quiet") or (tpl == "list8" and p.get("mode") in ("deg", "high", "walls")) or tpl in ("wreck9", "dusk9") or (tpl == "athens9" and p.get("mode") in ("burn", "smoke")) or tpl == "burn10"
-            ev.append((t0, "whoosh", 0.15 if tpl in ("forrestal", "fremantle") or quiet8 else 0.45))
+            v2 = tpl.endswith("10") or b["tpl"] == "table10"
+            ev.append((t0, "whoosh", 0.15 if tpl in ("forrestal", "fremantle") or quiet8 else 0.06 if v2 else 0.45))
         if tpl == "attack":
             ev.append((t0 + 1.2, "impact", 0.9))
         if tpl == "sea" and p.get("state") == "fire":
@@ -573,6 +576,12 @@ def main(slug: str, tracks: str = ""):
         if tpl == "pnyx10" and st == "stand": ev.append((t0 + 0.3, "stamp", 0.45))
         if tpl == "horizon10": ev.append((t0 + 0.15, "riser", 0.35 if st == "count" else 0.2))
         if tpl == "tri10" and st == "ram": ev.append((t0 + 0.3, "hiss", 0.35))
+        # Part 2 (templates10b): only real sounds (storm thunder, the fist on the table, the stamp of "no choice")
+        if tpl == "art10" and st == "storm":
+            for k in range(int(dd / 1.6) + 1): ev.append((t0 + 0.1 + k * 1.6, "boom", 0.35))
+        if tpl == "council10" and st == "threat": ev.append((t0 + 20 / fps, "hit", 0.6))
+        if tpl == "council10" and st == "fight": ev.append((t0 + 0.3, "stamp", 0.5))
+        if tpl == "acro10" and st == "burn": ev.append((t0 + 0.2, "fire", 0.5))
         if tpl == "hull10":
             for k in range(int(dd / 1.0)): ev.append((t0 + 0.4 + k * 1.0, "tick", 0.5))
     fx = sfx.render_events(ev, dur)[:n]
