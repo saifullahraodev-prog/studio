@@ -11,8 +11,9 @@ import { ANDERSON_SHOTS } from "./anderson";
 import { GRAHAM_SHOTS } from "./graham";
 import { SPENCER_SHOTS, SPENCER_CAMS, SPENCER_KEYS } from "./spencer";
 import { COCHRANE_SHOTS, COCHRANE_CAMS, COCHRANE_KEYS } from "./cochrane";
+import { BENE_SHOTS, BENE_CAMS, BENE_KEYS } from "./benedictus";
 import { CamCtx, Grade, Light } from "./cine";
-const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS };
+const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS, "safety-glass": BENE_SHOTS };
 import { PaperBg } from "./Sheet";
 
 type Word = { w: string; s: number; e: number };
@@ -29,13 +30,23 @@ export const calcStickShort: CalculateMetadataFunction<StickShortProps> = async 
 // v5: kf = camera keyframes [u, x, y, zoom] (eased between keys: push to a face on the word, pull back, ...);
 //     foc = focus keyframes [u, focusDistance] (rack focus; Lyr layers in the shot blur by distance from it, more when zoomed)
 export type Cam = { f0: [number, number]; f1?: [number, number]; z0: number; z1: number; whip?: boolean; shake?: [number, number]; shakeU?: [number, number]; punch?: number[];
-  kf?: [number, number, number, number][]; foc?: [number, number][] };
+  kf?: [number, number, number, number][]; foc?: [number, number][];
+  // v7 (Short #7): the camera LOOKS AT (x, y) (real pans at any zoom), smoother easing, optional 5th key value = roll (degrees),
+  // hits = impact moments (fractions of the beat): zoom kick + decaying shake + roll jolt; motion blur from camera speed
+  v7?: boolean; kr?: [number, number, number, number, number][]; hits?: number[]; whips?: number[] };
+const ez5 = (x: number) => { const k = Math.max(0, Math.min(1, x)); return k * k * k * (k * (k * 6 - 15) + 10); };
+const keyAt5 = (ks: number[][], u: number): number[] => {
+  if (u <= ks[0][0]) return ks[0].slice(1);
+  for (let i = 1; i < ks.length; i++) if (u <= ks[i][0]) { const a = ks[i - 1], b = ks[i], k = ez5((u - a[0]) / Math.max(1e-6, b[0] - a[0])); return a.slice(1).map((v, j) => v + (b[j + 1] - v) * k); }
+  return ks[ks.length - 1].slice(1);
+};
 const keyAt = <T extends number[]>(ks: T[], u: number): number[] => {
   if (u <= ks[0][0]) return ks[0].slice(1);
   for (let i = 1; i < ks.length; i++) if (u <= ks[i][0]) { const a = ks[i - 1], b = ks[i], k = ez((u - a[0]) / Math.max(1e-6, b[0] - a[0])); return a.slice(1).map((v, j) => v + (b[j + 1] - v) * k); }
   return ks[ks.length - 1].slice(1);
 };
 const CAMS: Record<string, Cam[]> = {
+  "safety-glass": BENE_CAMS,
   "percy-spencer": SPENCER_CAMS,
   "josephine-cochrane": COCHRANE_CAMS,
   "garrett-morgan": [
@@ -104,6 +115,7 @@ const CAMS: Record<string, Cam[]> = {
 };
 // words to light up in the accent colour, per beat
 const KEYS: Record<string, string[][]> = {
+  "safety-glass": BENE_KEYS,
   "percy-spencer": SPENCER_KEYS,
   "josephine-cochrane": COCHRANE_KEYS,
   "garrett-morgan": [["exploded", "1916"], ["two", "rescue"], ["never"], ["gas", "head", "height"], ["nobody"], ["garrett", "morgan", "sixth"],
@@ -156,6 +168,7 @@ const Caption: React.FC<{ ch: Chunk; t: number; keys: string[]; dark?: boolean }
 // the camera for beat bi at local time t (frame f of the whole video, N = total frames for the periodic drift; N = 0: no drift)
 const camAt = (slug: string, bi: number, t: number, d: number, f: number, N: number) => {
   const cam = (CAMS[slug] ?? [])[bi] ?? { f0: [540, 1000], z0: 1, z1: 1.08 } as Cam;
+  if (cam.v7) return camV7(cam, t, d, f, N);
   const u = t / d, k = ez(u), f1 = cam.f1 ?? cam.f0;
   let fx = cam.f0[0] + (f1[0] - cam.f0[0]) * k, fy = cam.f0[1] + (f1[1] - cam.f0[1]) * k, z = cam.z0 + (cam.z1 - cam.z0) * k;
   if (cam.kf) [fx, fy, z] = keyAt(cam.kf, u);
@@ -168,19 +181,47 @@ const camAt = (slug: string, bi: number, t: number, d: number, f: number, N: num
   if (shk && t >= shk[0] && t <= shk[1]) { const a = 1 - (t - shk[0]) / (shk[1] - shk[0]); dx += Math.sin(t * 2.7) * 22 * a; dy += Math.cos(t * 3.1) * 16 * a; }
   const wk = cam.whip && t < 7 ? 1 - ez(t / 7) : 0;
   dx += wk * 320;
-  return { fx, fy, z, dx, dy, wk, focus };
+  return { fx, fy, z, dx, dy, wk, focus, roll: 0, v7: false };
+};
+const camV7 = (cam: Cam, t: number, d: number, f: number, N: number) => {
+  const u = t / d, ks = cam.kr ?? (cam.kf ?? [[0, cam.f0[0], cam.f0[1], cam.z0], [1, (cam.f1 ?? cam.f0)[0], (cam.f1 ?? cam.f0)[1], cam.z1]]).map((k) => [...k, 0]);
+  let [fx, fy, z, roll] = keyAt5(ks, u);
+  const focus = cam.foc ? keyAt5(cam.foc, u)[0] : 0;
+  let dx = 0, dy = 0;
+  if (N > 0) { const per = (w: number) => (2 * Math.PI * Math.max(1, Math.round((N * w) / (2 * Math.PI)))) / N;
+    dx = Math.sin(f * per(0.05)) * 6 + Math.sin(f * per(0.13)) * 2.5; dy = Math.cos(f * per(0.043)) * 5 - 5; roll += Math.sin(f * per(0.031)) * 0.35; }
+  (cam.hits ?? []).forEach((h) => { const q = (t - h * d) / 30; if (q >= 0 && q < 1) { const e = Math.exp(-q * 5);
+    z += 0.075 * e; dx += Math.sin(q * 46) * 30 * e; dy += Math.cos(q * 53) * 22 * e; roll += Math.sin(q * 38) * 1.6 * e; } });
+  (cam.punch ?? []).forEach((p) => { const q = (t - p * d) / 10; if (q >= 0 && q < 1) z += 0.06 * Math.sin(q * Math.PI) * (1 - q * 0.4); });
+  const shk = cam.shakeU ? [cam.shakeU[0] * d, cam.shakeU[1] * d] : undefined;
+  if (shk && t >= shk[0] && t <= shk[1]) { const a = 1 - (t - shk[0]) / (shk[1] - shk[0]); dx += Math.sin(t * 2.7) * 16 * a; dy += Math.cos(t * 3.1) * 12 * a; }
+  let wk = cam.whip && t < 6 ? 1 - ez5(t / 6) : 0;
+  (cam.whips ?? []).forEach((w) => { const q = t - w * d; if (q >= 0 && q < 6) wk = Math.max(wk, 1 - ez5(q / 6)); });
+  dx += wk * 360;
+  return { fx, fy, z, dx, dy, wk, focus, roll, v7: true };
+};
+// the scene transform of a camera state (v7: look-at camera with roll; older: zoom about an anchor point)
+type CamState = ReturnType<typeof camV7>;
+const camTf = (c: CamState) => c.v7
+  ? `translate(${c.dx} ${c.dy}) rotate(${c.roll} ${SW / 2} ${SH / 2}) translate(${SW / 2} ${SH / 2}) scale(${c.z}) translate(${-c.fx} ${-c.fy})`
+  : `translate(${c.dx} ${c.dy}) translate(${c.fx} ${c.fy}) scale(${c.z}) translate(${-c.fx} ${-c.fy})`;
+// screen position of the world point under the screen centre: its speed between frames drives the motion blur
+const blurOf = (a: CamState, b: CamState) => {
+  const pt = (c: CamState) => { const wx = 540, wy = 960; return [SW / 2 + c.z * (wx - c.fx) + c.dx, SH / 2 + c.z * (wy - c.fy) + c.dy]; };
+  const p = pt(a), q = pt(b), vz = Math.abs(a.z - b.z) * 900;
+  return [Math.min(22, Math.abs(p[0] - q[0]) * 0.32 + vz * 0.12), Math.min(22, Math.abs(p[1] - q[1]) * 0.32 + vz * 0.12)];
 };
 
 // storyboard still: one beat of a story at time t of an assumed beat length d (no timeline needed), through the camera
 export const StickBeat: React.FC<{ slug: string; i: number; t: number; d?: number }> = ({ slug, i, t, d = 150 }) => {
   const sh = (SHOTS[slug] ?? MORGAN_SHOTS)[i], Shot = sh.fn;
-  const c = CAMS[slug]?.[i]?.kf ? camAt(slug, i, t, d, t, 0) : { fx: 540, fy: 960, z: 1, dx: 0, dy: 0, wk: 0, focus: 0 };
+  const c: CamState = CAMS[slug]?.[i]?.kf || CAMS[slug]?.[i]?.v7 ? camAt(slug, i, t, d, t, 0) : { fx: 540, fy: 960, z: 1, dx: 0, dy: 0, wk: 0, focus: 0, roll: 0, v7: false };
   return (
     <AbsoluteFill style={{ background: PAPER }}>
       <svg width={SW} height={SH} viewBox={`0 0 ${SW} ${SH}`}>
         <PaperBg w={SW} h={SH} />
-        <g transform={`translate(${c.dx} ${c.dy}) translate(${c.fx} ${c.fy}) scale(${c.z}) translate(${-c.fx} ${-c.fy})`}>
-          <CamCtx.Provider value={{ focus: c.focus, zoom: c.z }}><Shot t={t} d={d} /></CamCtx.Provider>
+        <g transform={camTf(c)}>
+          <CamCtx.Provider value={{ focus: c.focus, zoom: c.z, par: c.v7, fx: c.fx, fy: c.fy }}><Shot t={t} d={d} /></CamCtx.Provider>
         </g>
         {sh.light ? <Grade l={sh.light} t={t} /> : <rect width={SW} height={SH} fill="url(#vign)" />}
       </svg>
@@ -198,9 +239,8 @@ export const StickShort: React.FC<StickShortProps> = ({ slug, beats = [], fps = 
   const cur = shots[Math.min(bi, shots.length - 1)], Shot = cur.fn;
   // handheld drift is periodic over the whole video so the last frame matches the first (seamless loop)
   const N = beats[beats.length - 1].from + beats[beats.length - 1].dur;
-  const { fx, fy, z, dx, dy, wk, focus } = camAt(slug, bi, t, d, f, N);
-  // keep the zoomed frame covering the screen: pull the focus so edges never show
-  const cx = fx, cy = fy; // zoom >= 1 about a point inside the frame always covers it
+  const cs = camAt(slug, bi, t, d, f, N), { fx, fy, z, wk, focus } = cs;
+  const mb = cs.v7 && t >= 1 ? blurOf(cs, camAt(slug, bi, t - 1, d, f - 1, N)) : [0, 0], mbOn = mb[0] + mb[1] > 1.2;
   const cap = chunks(beats).filter((c) => c.s <= f / fps + 0.02).pop();
   const capT = cap ? f - Math.round(cap.s * fps) : 0;
   const keys = (KEYS[slug] ?? [])[cap?.beat ?? 0] ?? [];
@@ -208,13 +248,13 @@ export const StickShort: React.FC<StickShortProps> = ({ slug, beats = [], fps = 
   return (
     <AbsoluteFill style={{ background: PAPER }}>
       <svg width={SW} height={SH} viewBox={`0 0 ${SW} ${SH}`}>
-        <defs><filter id="capGlow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation={22} /></filter><filter id="whip" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation={`${wk * 26} 0`} /></filter></defs>
+        <defs><filter id="capGlow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation={22} /></filter><filter id="whip" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation={`${wk * 26 + mb[0]} ${mb[1]}`} /></filter></defs>
         <PaperBg w={SW} h={SH} />
-        <g filter={wk > 0.02 ? "url(#whip)" : undefined}>
-          <g transform={`translate(${dx} ${dy}) translate(${cx} ${cy}) scale(${z}) translate(${-cx} ${-cy})`}>
+        <g filter={wk > 0.02 || mbOn ? "url(#whip)" : undefined}>
+          <g transform={camTf(cs)}>
             <rect x={-200} y={-200} width={SW + 400} height={SH + 400} fill={PAPER} />
             <PaperBg w={SW} h={SH} />
-            <CamCtx.Provider value={{ focus, zoom: z }}><Shot t={t} d={d} /></CamCtx.Provider>
+            <CamCtx.Provider value={{ focus, zoom: z, par: cs.v7, fx, fy }}><Shot t={t} d={d} /></CamCtx.Provider>
           </g>
         </g>
         {cur.light ? <Grade l={cur.light} t={f} /> : <rect width={SW} height={SH} fill="url(#vign)" />}

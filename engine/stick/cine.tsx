@@ -122,13 +122,18 @@ export const Bokeh: React.FC<{ t: number; n?: number; colors?: string[]; y0?: nu
 // ---------- v5 lens (Short #5) ----------
 // The camera publishes its focus distance and zoom; <Lyr z> layers read them. Blur grows with |z - focus| AND with zoom,
 // so a push-in on a face melts the background (shallow depth of field), and a rack focus is just a focus keyframe.
-export const CamCtx = React.createContext<{ focus: number; zoom: number }>({ focus: 0, zoom: 1 });
+// v7: par = true turns on parallax: a layer at distance z zooms and pans LESS than the focus plane (far) or MORE (z < 0, foreground)
+export const CamCtx = React.createContext<{ focus: number; zoom: number; par?: boolean; fx?: number; fy?: number }>({ focus: 0, zoom: 1 });
+export const parK = (z: number) => (z > 0 ? Math.min(0.7, z * 0.26) : Math.max(-0.45, z * 0.3));
 export const Lyr: React.FC<{ id: string; z: number; focus?: number; haze?: string; children: React.ReactNode; maxBlur?: number }> = ({ id, z, focus, haze = "#D5DDE4", children, maxBlur = 22 }) => {
   const cam = React.useContext(CamCtx), f = focus ?? cam.focus, dof = 1 + Math.max(0, cam.zoom - 1) * 2.6;
   const b = Math.min(maxBlur, Math.abs(z - f) * 5.5 * dof), h = z > 0 ? Math.min(0.6, z * 0.17) : 0;
-  if (b < 0.3 && h < 0.01) return <g>{children}</g>;
+  const pk = cam.par ? parK(z) : 0, ps = Math.pow(Math.max(0.2, cam.zoom), -pk), X = cam.fx ?? 540, Y = cam.fy ?? 960;
+  // v7 cameras LOOK AT (X, Y): a far layer follows the camera part of the way (pans less) and zooms less, about the look-at point
+  const pt = pk !== 0 ? `translate(${X} ${Y}) scale(${ps}) translate(${-X} ${-Y}) translate(${pk * (X - 540)} ${pk * (Y - 960)})` : undefined;
+  if (b < 0.3 && h < 0.01) return <g transform={pt}>{children}</g>;
   return (
-    <g>
+    <g transform={pt}>
       <defs>
         <filter id={`ly-${id}`} filterUnits="userSpaceOnUse" x={-600} y={-600} width={SW + 1200} height={SH + 1200}>
           <feGaussianBlur in="SourceGraphic" stdDeviation={b} result="b" />
@@ -140,6 +145,12 @@ export const Lyr: React.FC<{ id: string; z: number; focus?: number; haze?: strin
       <g filter={`url(#ly-${id})`}>{children}</g>
     </g>
   );
+};
+// v7: draw children in SCREEN coordinates (1080x1920) inside a shot: labels/stamps never get cropped by camera moves
+export const Screen: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const cam = React.useContext(CamCtx);
+  if (!cam.par) return <g>{children}</g>;
+  return <g transform={`translate(${cam.fx} ${cam.fy}) scale(${1 / cam.zoom}) translate(-540 -960)`}>{children}</g>;
 };
 // a local focus override for one sub-shot (cuts inside a beat can each have their own focus plane)
 export const Focus: React.FC<{ f: number; children: React.ReactNode }> = ({ f, children }) => {

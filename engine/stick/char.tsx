@@ -18,7 +18,9 @@ export type Kit = { hat?: Hat; stache?: boolean; shirt?: string; stripes?: boole
   // v6 (Short #6): slim tailored body. Both legs sit UNDER a shaped shirt (no leg cap poking out over the hem), joined by a
   // trouser seat; slimmer cloth limbs (1.25x, thin outline); shaped torso (rounded shoulders, waist, hem).
   // gown = floor-length Victorian skirt with bustle (legs hidden); puff = leg-of-mutton sleeves; lace = high lace collar
-  body?: "v6"; gown?: string; puff?: boolean; lace?: boolean; belt?: string };
+  body?: "v6" | "v7"; gown?: string; puff?: boolean; lace?: boolean; belt?: string;
+  // v7 (Short #7): smooth curved limbs (no elbow/knee hinge), idle breathing + sway; mask = WWI gas mask; still = no idle motion
+  mask?: boolean; still?: boolean };
 // face extras drawn on top of the head
 export type FaceFx = "sweat" | "blush" | "vein" | "tears" | "steam" | "sparkle" | "dizzy";
 // darken a #rrggbb colour (shadow side of cloth, skin)
@@ -68,6 +70,22 @@ export const Ribbon: React.FC<{ pts: P[]; w: (s: number) => number; fill: string
   const d = "M" + L.map((p) => p.join(" ")).join(" L") + " L" + Rr.reverse().map((p) => p.join(" ")).join(" L") + " Z";
   return <path d={d} fill={fill} stroke={INK} strokeWidth={sw} strokeLinejoin="round" />;
 };
+
+// v7: a smooth filled tube along a polyline (variable width, round ends, no outline seams)
+export const Tube: React.FC<{ pts: P[]; w: (s: number) => number; fill: string; op?: number }> = ({ pts, w, fill, op }) => {
+  const L: P[] = [], Rr: P[] = [], n = pts.length - 1;
+  pts.forEach((p, i) => {
+    const q = pts[Math.min(i + 1, n)], o = pts[Math.max(i - 1, 0)];
+    const dx = q[0] - o[0], dy = q[1] - o[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, ww = w(i / n) / 2;
+    L.push([p[0] + nx * ww, p[1] + ny * ww]); Rr.push([p[0] - nx * ww, p[1] - ny * ww]);
+  });
+  const d = "M" + L.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join(" L") + " L" + Rr.reverse().map((p) => p.map((v) => v.toFixed(1)).join(" ")).join(" L") + " Z";
+  return <g fill={fill} opacity={op}><path d={d} /><circle cx={pts[0][0]} cy={pts[0][1]} r={w(0) / 2} /><circle cx={pts[n][0]} cy={pts[n][1]} r={w(1) / 2} /></g>;
+};
+// a point on the quadratic curve a -> c bent through (near) b
+const bend = (a: P, b: P, c: P): ((s: number) => P) => { const q = add(mul(b, 1.5), mul(add(a, c), -0.25));
+  return (s) => [(1 - s) * (1 - s) * a[0] + 2 * (1 - s) * s * q[0] + s * s * c[0], (1 - s) * (1 - s) * a[1] + 2 * (1 - s) * s * q[1] + s * s * c[1]]; };
+const hashId = (id: string) => { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) % 997; return h; };
 
 // ---------- face ----------
 const EYES: P[] = [[-8, -2], [36, -2]];
@@ -249,6 +267,12 @@ export const Head: React.FC<{ trait: Trait; expr: Expr; id: string; look?: numbe
       {trait === "aviator" && EYES.map((c, i) => <Brow key={i} c={[c[0], c[1] + 2]} i={i} expr={expr} />)}
       <Mouth expr={expr} accent={acc} talk={talk} lips={kit.lips} />
       {kit.stache && <path d="M-8 24 Q 4 10 16 19 Q 28 10 40 24 Q 28 28 16 23 Q 4 28 -8 24 Z" fill={INK} />}
+      {kit.mask && <g>
+        <path d={`M-58 -34 Q -74 40 -24 70 Q 22 86 60 54 Q 82 12 72 -36 Q 10 -58 -58 -34 Z ${EYES.map(([x, y]) => `M${x + 25} ${y} a 25 25 0 1 0 -50 0 a 25 25 0 1 0 50 0 Z`).join(" ")}`} fill="#6E6C52" fillRule="evenodd" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        {EYES.map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r={25} fill="#BFE0EA" opacity={0.42} /><circle cx={x} cy={y} r={25} fill="none" stroke="#B08A3A" strokeWidth={8} /><circle cx={x} cy={y} r={29} fill="none" stroke={INK} strokeWidth={4} />
+          <path d={`M${x - 12} ${y - 12} Q ${x - 4} ${y - 19} ${x + 6} ${y - 17}`} fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" opacity={0.85} /></g>)}
+        <g transform="translate(22 66) rotate(18)"><rect x={-22} y={-8} width={44} height={56} rx={10} fill="#55543F" stroke={INK} strokeWidth={5} /><path d="M-22 8 H 22 M-22 24 H 22" stroke={INK} strokeWidth={3} opacity={0.5} /></g>
+        <path d="M-60 -10 Q -84 -30 -70 -60" fill="none" stroke="#55543F" strokeWidth={10} strokeLinecap="round" /></g>}
       {kit.hair === "side" && <path d="M-70 -20 Q -78 -66 -36 -70 Q -60 -60 -56 -34 Q -66 -30 -70 -20 Z M-30 -70 Q 10 -80 40 -62 Q 4 -64 -24 -58 Z" fill={HC} />}
       {kit.hair === "crew" && <path d="M-66 -34 Q -64 -78 0 -80 Q 60 -78 66 -40 L 56 -50 L 44 -46 L 30 -56 L 14 -50 L -4 -58 L -22 -50 L -40 -56 L -52 -44 Z" fill={HC} stroke={kit.hairC ? INK : "none"} strokeWidth={4} strokeLinejoin="round" />}
       {kit.hair === "curls" && <path d="M-68 -22 Q -84 -78 -22 -80 Q 32 -86 60 -48 Q 46 -50 40 -40 Q 30 -60 12 -52 Q 0 -68 -18 -56 Q -34 -66 -44 -48 Q -58 -50 -60 -26 Z" fill={HC} stroke={INK} strokeWidth={5} strokeLinejoin="round" />}
@@ -283,21 +307,34 @@ export type StickProps = {
 // eyes blink by themselves every ~3.5 s (each character on its own rhythm)
 const BLINKY: Expr[] = ["calm", "happy", "determined", "worried", "sad", "smug", "angry", "sly"];
 const blinkAt = (t: number, id: string) => { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) % 997; return (t + h) % 104 < 4; };
-export const Stick: React.FC<StickProps> = ({ trait, pose: p, expr, id, x, y, s, t = 0, flip, look, prop = "none", shadow = true, kit = {}, fx, talk, hold, holdL, blinks = true }) => {
+export const Stick: React.FC<StickProps> = ({ trait, pose: p0, expr, id, x, y, s, t = 0, flip, look, prop = "none", shadow = true, kit = {}, fx, talk, hold, holdL, blinks = true }) => {
   const acc = ACCENT[trait], blink = blinks && BLINKY.includes(expr) && blinkAt(t, id);
+  const v7 = kit.body === "v7", v6 = kit.body === "v6" || v7, hh = hashId(id);
+  // v7 idle life: breathing (tiny vertical squash), a slow head tilt and arms that drift, each character on its own phase
+  const p: Pose = v7 && !kit.still ? { ...p0, tilt: p0.tilt + Math.sin(t * 0.07 + hh) * 2.2, armL: [p0.armL[0] + Math.sin(t * 0.09 + hh) * 3, p0.armL[1] + Math.sin(t * 0.11 + hh) * 4],
+    armR: [p0.armR[0] + Math.sin(t * 0.085 + hh + 1.3) * 3, p0.armR[1] + Math.sin(t * 0.1 + hh + 2) * 4], sy: (p0.sy ?? 1) * (1 + Math.sin(t * 0.13 + hh) * 0.012) } : p0;
   const hip: P = [0, -HIP - p.hipY];
   const u: P = [Math.sin(p.lean * D), -Math.cos(p.lean * D)];
   const neck = add(hip, mul(u, TORSO)), shoulder = add(hip, mul(u, TORSO - 18));
   const uh: P = [Math.sin((p.lean + p.tilt) * D), -Math.cos((p.lean + p.tilt) * D)];
   const hc = add(neck, mul(uh, R - 2));
   const pr0: P = [-u[1], u[0]], at = (a: number, b: number): P => add(add(hip, mul(u, a)), mul(pr0, b));
-  const leg = (side: number, a: [number, number]) => { const h: P = [hip[0] + side * (kit.body === "v6" ? 14 : 5), hip[1]]; const k = add(h, dv(a[0], THIGH)); return { h, k, f: add(k, dv(a[0] + a[1], SHIN)), sa: a[0] + a[1] }; };
+  const leg = (side: number, a: [number, number]) => { const h: P = [hip[0] + side * (v6 ? 14 : 5), hip[1]]; const k = add(h, dv(a[0], THIGH)); return { h, k, f: add(k, dv(a[0] + a[1], SHIN)), sa: a[0] + a[1] }; };
   const arm = (a: [number, number]) => { const e = add(shoulder, dv(a[0], UPPER)); return { e, h: add(e, dv(a[0] + a[1], LOWER)) }; };
   const lL = leg(-1, p.legL), lR = leg(1, p.legR), aL = arm(p.armL), aR = arm(p.armR);
   const Boot = ({ f, sa, c }: { f: P; sa: number; c: string }) => <g transform={`translate(${f[0]} ${f[1]}) rotate(${-sa})`}>
     <path d="M-8 -9 Q 4 -12 14 -6 Q 26 -2 26 6 L -10 6 Q -14 0 -8 -9 Z" fill={c} /></g>;
-  const v6 = kit.body === "v6";
   const Limb = ({ a, b, c, w0, w1, wm, col, cloth, cuff = 1, arm }: { a: P; b: P; c: P; w0: number; wm: number; w1: number; col: string; cloth?: string; cuff?: number; arm?: boolean }) => {
+    if (v7) { // smooth curved limb: one bent tube instead of two hinged segments
+      const f = bend(a, b, c), N = 16, wAt = (s: number) => (s < 0.5 ? w0 + (wm - w0) * s * 2 : wm + (w1 - wm) * (s - 0.5) * 2);
+      const all = Array.from({ length: N + 1 }).map((_, i) => f(i / N));
+      if (!cloth) return <Tube pts={all} w={wAt} fill={col} />;
+      const W = arm ? 1.3 : 1.22, cp = Array.from({ length: N + 1 }).map((_, i) => f((i / N) * cuff)), half = cp.slice(1, Math.round(N * 0.55));
+      return <g><Tube pts={all} w={(s) => wAt(s) * 0.82} fill={INK} />
+        <Tube pts={cp} w={(s) => wAt(s * cuff) * W + 6} fill={INK} /><Tube pts={cp} w={(s) => wAt(s * cuff) * W} fill={cloth} />
+        {!arm && <path d={"M" + cp.slice(3).map((q) => q.map((v) => v.toFixed(1)).join(" ")).join(" L")} fill="none" stroke={shadeOf(cloth, 0.8)} strokeWidth={3} opacity={0.55} strokeLinecap="round" />}
+        <path d={"M" + half.map((q) => `${(q[0] + 3).toFixed(1)} ${(q[1] + 1).toFixed(1)}`).join(" L")} fill="none" stroke="#ffffff" strokeWidth={3} opacity={0.17} strokeLinecap="round" /></g>;
+    }
     if (!cloth) return <g><Seg a={a} b={b} w0={w0} w1={wm} fill={col} /><Seg a={b} b={c} w0={wm} w1={w1} fill={col} /></g>;
     // cloth limb: ink outline, cloth fill, then a bare ink wrist/ankle past the cuff
     const e = add(b, mul(sub(c, b), cuff)), W = v6 ? (arm ? 1.3 : 1.22) : 1.75, OW = v6 ? 6 : 9;

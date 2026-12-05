@@ -737,3 +737,18 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   ends "...because of her.", skips "a" in "on a wheel"; transcript fixes Cochran -> Cochrane, "$1" + ",500" merged): cuts and
   camera keys synced to the words, 91 sound events, rendered `out/josephine-cochrane-short.mp4` (79.9 s, no black/frozen
   frames, -15.5 LUFS, last frame = first frame). Cover 0:01 (CHIP!), alt 0:58 (PRIZE). Waiting for owner review.
+- Short #7 Edouard Benedictus / safety glass (`videos/2026-12-05-sb-safety-glass/`, slug `safety-glass`, 2026-12-05): owner
+  said the stickman looked a bit robotic, objects were a bit inconsistent, camera zooms were good but not perfect, and asked
+  for better effects (bursting, cracking, spilling). char.tsx v7 (opt-in `body: "v7"`; Shorts #1-6 unchanged, #6 frame check
+  37 dB vs its mp4): smooth curved limbs (`Tube` along a bent curve, no elbow/knee hinge), idle breathing/sway/arm drift per
+  character, gas `mask`. Camera v7 in ShortVideo (`v7: true`, `kr` keys [u, lookX, lookY, zoom, roll]): look-at camera (real
+  pans), quintic easing, roll, `hits` impact kicks (zoom punch + decaying shake + roll), `whips` at inner cuts, motion blur from
+  camera speed. cine.tsx: parallax in `Lyr` for v7 cameras (far layers pan/zoom less; keep the subject layer at z = 0) and
+  `<Screen>` for labels/stamps in screen space. `engine/stick/fx.tsx`: shared crack pattern (`crackGeo`), growing `CrackWeb`,
+  `Shatter` (same pieces fly with spin/gravity/glitter), `Spill` (stream, drops, puddle), `Splash`, `Splat`, `DustPuff`,
+  `ImpactFlash`, `Glints`, `ShineSweep`, `GasCloud`, `FallStreaks`. `engine/stick/benedictus-kit.tsx`: one design per object,
+  screen-constant 5 px outlines (`lw(s)`), flask always 0.7 of the man: flask, lab room (Paris window), shelves, ladder, easel,
+  piano, test panes, glass/plastic/glass stack, screw press, hammer, newspaper, 1905/1930/modern cars, driver's view, trench,
+  Westminster, gavel, aerial roads. `engine/stick/benedictus.tsx`: 15 shots; loop = shot 15 ends with the flask tipping off
+  the shelf (FallECU p -1..0), shot 1 lets it fall (p 0..1). Script (182 words) + fact check (EN Laminated glass + FR
+  Benedictus) + storyboard (38 frames + lineup). GATE: waiting for owner approval + voice.
