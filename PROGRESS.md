@@ -751,4 +751,8 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   piano, test panes, glass/plastic/glass stack, screw press, hammer, newspaper, 1905/1930/modern cars, driver's view, trench,
   Westminster, gavel, aerial roads. `engine/stick/benedictus.tsx`: 15 shots; loop = shot 15 ends with the flask tipping off
   the shelf (FallECU p -1..0), shot 1 lets it fall (p 0..1). Script (182 words) + fact check (EN Laminated glass + FR
-  Benedictus) + storyboard (38 frames + lineup). GATE: waiting for owner approval + voice.
+  Benedictus) + storyboard (38 frames + lineup). Owner voice 2026-12-05 (73.8 s, word-for-word; transcript fixes lap -> lab,
+  "Car rakers" -> Carmakers, War I -> One): cuts, impacts and camera keys synced to the words; new procedural sounds in
+  audio/sfx.py (shatter, crackle, tinkle, pour, hiss, putt, piano); 95 sound events, 7 music moods; rendered
+  `out/safety-glass-short.mp4` (74.2 s, no black/frozen frames, -14.9 LUFS, loop 34 dB below the caption). Cover 0:42 (split
+  hammer test), alt 0:02 (SMASH!). Waiting for owner review.

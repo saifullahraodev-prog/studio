@@ -1,7 +1,7 @@
 # Stickbelievable Short #7: "The Flask That Wouldn't Break"
 
 Channel: Stickbelievable · Short, 9:16, about 65 s (182 words), 15 beats
-Status: script + storyboard ready, waiting for the owner's voice (narration-for-voice.txt)
+Status: owner voice recorded 2026-12-05 (73.8 s, word-for-word); rendered
 
 **Title idea:** This Flask Shattered But Didn't Break. It's Why Your Windshield Saves Your Life.
 

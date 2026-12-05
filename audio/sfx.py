@@ -741,3 +741,81 @@ GAINS.update({"hum": 0.25, "popcorn": 0.5, "splat": 0.7, "rewind": 0.35, "wahwah
 
 SOUNDS["sea"] = lambda sec=3.0: sea_bed(sec)
 GAINS["sea"] = 0.6
+
+
+# ── Short #7 (safety glass): glass that breaks, glass that cracks, liquid, gas, an old car, piano ──────────────
+def _ping(f, sec, decay):
+    tt = _t(sec)
+    return (np.sin(2 * np.pi * f * tt) + 0.4 * np.sin(2 * np.pi * f * 2.76 * tt)) * np.exp(-tt * decay)
+
+
+def shatter(sec=1.6, seed=7):
+    """Glass bursting: a hard crack, a bright noise burst, then many tinkling shards falling."""
+    rng = np.random.default_rng(seed)
+    n = int(sec * SR); tt = _t(sec); out = np.zeros(n)
+    out += _bp(_noise(n), 2500, 9000) * np.exp(-tt * 18) * 1.2
+    out += np.sin(2 * np.pi * (180 + 120 * np.exp(-tt * 40)) * tt) * np.exp(-tt * 25) * 0.6
+    for _ in range(70):
+        t0 = 0.02 + rng.random() ** 1.6 * (sec - 0.3)
+        _add(out, _ping(rng.uniform(2800, 8000), 0.12, rng.uniform(30, 60)) * rng.uniform(0.15, 0.5) * (1 - t0 / sec), t0)
+    return norm(out, 0.85)
+
+
+def crackle(sec=1.1, seed=3):
+    """Glass/ice cracking that spreads: a snap, then a run of fast dry clicks getting quieter."""
+    rng = np.random.default_rng(seed)
+    n = int(sec * SR); out = np.zeros(n); tt = _t(sec)
+    out += _bp(_noise(n), 1500, 7000) * np.exp(-tt * 45) * 1.3
+    t = 0.0
+    while t < sec - 0.05:
+        k = _bp(_noise(int(0.012 * SR)), 2000, 8000) * np.hanning(int(0.012 * SR))
+        _add(out, k * (1 - t / sec) * rng.uniform(0.4, 1.0), t)
+        t += rng.uniform(0.008, 0.05) * (1 + t * 3)
+    return norm(out, 0.8)
+
+
+def tinkle(sec=0.8, seed=5):
+    """A few small glass chimes (a glint, a loose shard)."""
+    rng = np.random.default_rng(seed); out = np.zeros(int(sec * SR))
+    for i in range(5):
+        _add(out, _ping(rng.uniform(3000, 6500), 0.3, 18) * (0.9 - i * 0.12), i * 0.06 + rng.uniform(0, 0.03))
+    return norm(out, 0.6)
+
+
+def pour(sec=1.6, seed=2):
+    """Liquid pouring: bubbly band-passed noise with gurgles."""
+    rng = np.random.default_rng(seed); n = int(sec * SR); tt = _t(sec)
+    x = _bp(_noise(n), 300, 2200) * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * tt + 2 * np.sin(2 * np.pi * 1.3 * tt)))
+    for _ in range(int(sec * 14)):
+        f = rng.uniform(300, 900); g = _sine_sweep(f, f * 1.8, 0.05) * np.hanning(int(0.05 * SR)) * 0.5
+        _add(x, g, rng.uniform(0, sec - 0.06))
+    return norm(x * np.clip(tt / 0.08, 0, 1) * np.clip((sec - tt) / 0.2, 0, 1), 0.6)
+
+
+def hiss(sec=2.5):
+    """Gas hiss (soft, airy, swelling)."""
+    tt = _t(sec)
+    return norm(_bp(_noise(len(tt)), 1500, 6000) * np.clip(tt / 0.6, 0, 1) * np.clip((sec - tt) / 0.4, 0, 1), 0.5)
+
+
+def putt(sec=2.0, rate=9.0):
+    """An early motor car engine: putt-putt-putt."""
+    n = int(sec * SR); out = np.zeros(n); tt = _t(0.07)
+    for k in range(int(sec * rate)):
+        p = (np.sin(2 * np.pi * 70 * tt) + _lp(_noise(len(tt)), 900) * 0.8) * np.exp(-tt * 40)
+        _add(out, p * (0.8 + 0.2 * np.sin(k)), k / rate)
+    return norm(out, 0.6)
+
+
+def piano(sec=1.6):
+    """A happy little piano run (four notes)."""
+    out = np.zeros(int(sec * SR))
+    for i, f in enumerate((523, 659, 784, 1047)):
+        tt = _t(0.9)
+        x = sum(np.sin(2 * np.pi * f * k * tt) * a for k, a in ((1, 1), (2, 0.35), (3, 0.15))) * np.exp(-tt * 5)
+        _add(out, x * _env(len(tt), 0.004, 0.3), i * 0.14)
+    return norm(out, 0.6)
+
+
+SOUNDS.update({"shatter": shatter, "crackle": crackle, "tinkle": tinkle, "pour": pour, "hiss": hiss, "putt": putt, "piano": piano})
+GAINS.update({"shatter": 0.75, "crackle": 0.6, "tinkle": 0.35, "pour": 0.4, "hiss": 0.3, "putt": 0.4, "piano": 0.4})
