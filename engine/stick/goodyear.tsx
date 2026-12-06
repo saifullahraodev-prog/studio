@@ -11,7 +11,7 @@ import { cl, ez, O, P, lerpP, popS, rnd, T, walkP } from "./morgan";
 import { Burst, Stamp, Tag } from "./graham";
 import { Doc } from "./cochrane-kit";
 import { Calendar, Hand } from "./props";
-import { AerialRoads, Gavel } from "./benedictus-kit";
+import { AerialRoads, Gavel, RED } from "./benedictus-kit";
 import { DustPuff, Drips, FallStreaks, Glints, ImpactFlash, Shatter, Shimmer, Sizzle, Sparks, SteamRise, Strand, CrackWeb } from "./fx";
 import { Anvil, Ball, Bars, Blob, Books, Boot, BRICK, CellWall, Chair, Coat, Coin, CURED, GOO, Headstone, Hose, IOU, Jar, Kitchen, KIT_FLOOR, KTable,
   MailBag, mixC, PawnShop, Pot, RAW, ShopFront, Spoon, Stove, StoveGlow, STOVE_TOP, SULFUR, Teacup, Tire, Factory, WOOD, WOOD_D, Tx } from "./goodyear-kit";
@@ -42,6 +42,14 @@ const ST = (o: { kit?: Kit; t: number; x: number; y: number; s: number; id: stri
 // pose blends: PB eases, PS overshoots and settles (follow-through, no dead stops)
 const PB = (a: Partial<Pose>, b: Partial<Pose>, k: number) => lerpP(P(a), P(b), ez(k));
 const PS = (a: Partial<Pose>, b: Partial<Pose>, q: number) => lerpP(P(a), P(b), spr(q));
+const handAt = (x: number, y: number, s: number, a: [number, number]): [number, number] => {
+  const r = Math.PI / 180, sy = y - 246 * s;
+  return [x + (Math.sin(a[0] * r) * 64 + Math.sin((a[0] + a[1]) * r) * 60) * s, sy + (Math.cos(a[0] * r) * 64 + Math.cos((a[0] + a[1]) * r) * 60) * s];
+};
+// arm presets that read well side-on (the front arm never crosses the face)
+const AKIMBO = { armR: [62, -122] as [number, number], armL: [-58, 118] as [number, number] }; // hands on hips
+const HANDS_UP = { armR: [100, 60] as [number, number], armL: [-100, -60] as [number, number] }; // shock / panic, hands beside the head
+const CHEER = { armR: [110, 30] as [number, number], armL: [-110, -30] as [number, number] };
 // fixed size rules: stove and blob are always the same size against the man at scale s
 const SREL = 0.62, BREL = 0.5;
 
@@ -129,7 +137,7 @@ const S1: ShotFn = ({ t, d }) => {
   const sag = kk(u, 0.4, 0.62) * (1 - kk(u, 0.7, 0.82)), cure = kk(u, 0.7, 0.92), pk = u > 0.86 ? Math.sin(cl((u - 0.86) / 0.08) * Math.PI) : 0;
   return <g>
     <StoveECU t={t} id="s1" tau={tau} melt={sag * 0.42} cure={cure * 0.55} poke={pk * 0.8} drip={sag} steam={0.35} />
-    <Burst x={780} y={1000} s={popS(t, hit * d + 1) * 0.42 * (u < 0.45 ? 1 : 0)} text="SSSS!" size={120} fill="#FFE2B0" color={INK} rot={8} />
+    <Burst x={780} y={1000} s={popS(t, hit * d + 1) * 0.42 * (u < 0.45 ? 1 : 0)} text="SSSS!" size={120} fill="#FFD23F" color={RED} rot={8} />
     {u > 0.83 && <ArmHand x={700 - 34 * pk + 60 * (1 - kk(u, 0.83, 0.87))} y={1100 + 50 * pk - 90 * (1 - kk(u, 0.83, 0.87))} s={1.25} rot={125} grip="point" />}
     {u > 0.86 && <Glints t={t} pts={[[470, 1260], [600, 1240]]} s={1.1 * kk(u, 0.88, 0.95)} />}
   </g>;
@@ -169,14 +177,14 @@ const S2: ShotFn = ({ t, d }) => {
     <Sky l="snow" id="s2s3" />
     <Lyr id="s2fs" z={1.4} haze={LIGHT.snow.haze}><Snowfall t={t} layer="far" n={40} /></Lyr>
     <Lyr id="s2gr" z={0}><rect x={-400} y={1500} width={1900} height={900} fill="#EEF2F6" /><path d="M-400 1500 H 1500" stroke={INK} strokeWidth={5} /></Lyr>
-    {ST({ t, x: 300, y: 1560, s: 1.7, id: "s2w", kit: GENT, expr: br < 0 ? "determined" : "shocked", look: 6, pose: br < 0 ? { armR: [lerp(60, 100, bendK), 40], armL: [lerp(40, 80, bendK), 50] } : { armR: [130, 10], armL: [-110, -20] } })}
+    {ST({ t, x: 300, y: 1560, s: 1.7, id: "s2w", kit: GENT, expr: br < 0 ? "determined" : "shocked", look: 6, pose: br < 0 ? { armR: [lerp(60, 100, bendK), 40], armL: [lerp(40, 80, bendK), 50] } : HANDS_UP })}
     <Thermo x={900} y={1420} k={0.1} />
     {br < 0 ? <g transform={`translate(570 1220) rotate(${-bendK * 18})`}><Boot x={0} y={0} s={1.8} id="s2fb" frost={1} crack={kk(v, 0.3, 0.48)} /></g>
       : <g>{[0, 1].map((k) => <g key={k} transform={`translate(${570 + (k ? 1 : -1) * br * 6} ${1220 + br * br * 0.9}) rotate(${(k ? 1 : -1) * br * 3})`}>
         <clipPath id={`s2cl${k}`}><rect x={k ? -4 : -200} y={-400} width={200} height={600} /></clipPath><g clipPath={`url(#s2cl${k})`}><Boot x={0} y={0} s={1.8} id={`s2fh${k}`} frost={1} crack={1} /></g></g>)}
         <Shatter x={570} y={1080} r={70} tau={br} seed={5} fill="#3E3A36" power={0.8} />
         <ImpactFlash x={570} y={1080} k={br / 10} r={200} color="#DCEBF5" /></g>}
-    {br >= 0 && <Burst x={760} y={760} s={popS(t, (0.76 + 0.48 * 0.24) * d) * 0.45} text="CRACK!" size={120} fill="#DCEBF5" color={INK} rot={-6} />}
+    {br >= 0 && <Burst x={760} y={760} s={popS(t, (0.76 + 0.48 * 0.24) * d) * 0.45} text="CRACK!" size={120} fill="#FFD23F" color={RED} rot={-6} />}
     <Lyr id="s2fn" z={-0.5}><Snowfall t={t} layer="near" n={14} /></Lyr>
     <Screen><Tag x={60} y={1700} k={kk(v, 0.05, 0.35)} text="WINTER" size={56} /></Screen>
   </g>;
@@ -191,7 +199,7 @@ const S3: ShotFn = ({ t, d }) => {
         {[0, 1, 2].map((i) => <rect key={i} x={80 + i * 150} y={-260} width={110} height={120} rx={8} fill="#C9C2B4" stroke={INK} strokeWidth={4} opacity={0.5} />)}</ShopFront>
         <rect x={-400} y={1720} width={1900} height={600} fill="#8A8278" /><path d="M-400 1720 H 1500" stroke={INK} strokeWidth={5} /></Lyr>
       {ST({ t, x: 470, y: 1820, s: 1.9, id: "s3g", kit: GY_POOR, expr: pk > 0.5 ? (v > 0.8 ? "determined" : "sad") : "worried", look: v > 0.8 ? 6 : 0,
-        pose: v < 0.8 ? PB({ armR: [20, 10], armL: [-20, 10] }, { armR: [40, 30], armL: [-40, 30], hipY: 4 }, pk) : PS({ armR: [40, 30], armL: [-40, 30] }, { armR: [100, 40], armL: [-30, 20], tilt: 6 }, (v - 0.8) * 4),
+        pose: v < 0.8 ? PB({ armR: [12, -6], armL: [-12, 6] }, { armR: [34, -20], armL: [-34, 20], hipY: 4 }, pk) : PS({ armR: [40, 30], armL: [-40, 30] }, { armR: [100, 40], armL: [-30, 20], tilt: 6 }, (v - 0.8) * 4),
         hold: v > 0.8 ? <g transform="translate(14 -10) rotate(-8)"><Boot x={0} y={70} s={0.6} id="s3hb" melt={0.1} /></g> : undefined })}
       {pk > 0 && v < 0.8 && [[-1, 410], [1, 540]].map(([sd, px]) => <path key={px} d={`M${px} 1560 q ${sd * 30} 6 ${sd * 22} 60 q ${-sd * 26} 10 ${-sd * 40} -8 Z`} fill="#F4EEDF" stroke={INK} strokeWidth={5} strokeLinejoin="round" opacity={pk} />)}
       {pk > 0.3 && v < 0.85 && (() => { const q = cl((v - 0.5) / 0.35), mx = 560 + q * 220 + Math.sin(t * 1.3) * 30, my = 1640 - q * 520;
@@ -203,7 +211,7 @@ const S3: ShotFn = ({ t, d }) => {
     <Sky l="interior" id="s3s2" />
     <Lyr id="s3k" z={0}><Kitchen t={t} id="s3kit" /></Lyr>
     <Stove x={780} y={KIT_FLOOR} s={1.75 * SREL} t={t} heat={0.5} id="s3stv" />
-    {ST({ t, x: 210, y: 1860, s: 1.75, id: "s3w", kit: WIFE, expr: v < 0.6 ? "sly" : "angry", look: 6, pose: { armR: [22, -112], armL: [-14, 106], lean: -3 } })}
+    {ST({ t, x: 210, y: 1860, s: 1.75, id: "s3w", kit: WIFE, expr: v < 0.6 ? "sly" : "angry", look: 6, pose: { ...AKIMBO, lean: -3 } })}
     {ST({ t, x: 560, y: 1860, s: 1.75, id: "s3g2", expr: "happy", look: 6, pose: PB({ armR: [60, 40], armL: [40, 50] }, { armR: [80, 20], armL: [60, 30], lean: 8 }, put),
       hold: put < 1 ? <g transform="translate(20 0)"><Pot x={0} y={40} s={0.55} t={t} id="s3pot" boil={0} /></g> : undefined })}
     {put >= 1 && <Pot x={800} y={KIT_FLOOR - STOVE_TOP * 1.75 * SREL} s={0.62} t={t} id="s3pot2" boil={0.4} />}
@@ -235,10 +243,10 @@ const S4: ShotFn = ({ t, d }) => {
     <Pot x={820} y={KIT_FLOOR - STOVE_TOP * 1.75 * SREL} s={0.62} t={t} id="s4pot2" boil={0.8} />
     {/* failed batches pile up on the table (time-lapse) */}
     <KTable x={330} y={KIT_FLOOR} s={1}>{Array.from({ length: n }).map((_, i) => <Blob key={i} x={-110 + (i % 4) * 70} y={-Math.floor(i / 4) * 30} s={0.75} id={`s4fb${i}`} melt={0.6 + rnd(i) * 0.3} t={t} rot={(rnd(i + 4) - 0.5) * 10} />)}</KTable>
-    {ST({ t, x: 600, y: 1860, s: 1.75, id: "s4g", expr: lap > 0.5 ? "sad" : "worried", look: 6, pose: PB({ armR: [70, 30] }, { armR: [130, 10], lean: -4 }, lift),
-      hold: <g transform="rotate(-40)"><Spoon s={0.55} rot={0} goo={GOO} /></g> })}
+    {ST({ t, x: 600, y: 1860, s: 1.75, id: "s4g", expr: lap > 0.5 ? "sad" : "worried", look: 6, pose: PB({ armR: [70, 30] }, { armR: [112, -18], lean: -2 }, lift),
+      hold: <g transform="rotate(40)"><Spoon s={0.55} rot={0} goo={GOO} /></g> })}
     {lift > 0 && lap < 0.4 && (() => { const hx = 600 + 150, hy = 1600 - lift * 260; return <Strand a={[820, KIT_FLOOR - STOVE_TOP * 1.75 * SREL - 60]} b={[hx + 40, hy - 40]} w={16} sag={40 + lift * 60} color={GOO} snap={kk(v, 0.3, 0.42)} />; })()}
-    {ST({ t, x: 150, y: 1860, s: 1.75, id: "s4w", kit: WIFE, expr: lap > 0.2 ? "worried" : "calm", look: 6, pose: lap > 0.2 ? { armR: [160, -40], armL: [-30, 20] } : { armR: [20, 10] } })}
+    {ST({ t, x: 150, y: 1860, s: 1.75, id: "s4w", kit: WIFE, expr: lap > 0.2 ? "worried" : "calm", look: 6, pose: lap > 0.2 ? { armR: [92 + Math.sin(t * 0.5) * 14, 48], armL: [-58, 118], lean: -6 } : AKIMBO })}
     {lap > 0.1 && [0, 1, 2].map((i) => { const q = (t * 0.02 + i / 3) % 1; return <path key={i} d={`M${760 + i * 40} ${1200 - q * 300} q 20 -30 0 -60 q -20 -30 0 -60`} fill="none" stroke="#7BA05B" strokeWidth={8} strokeLinecap="round" opacity={Math.sin(q * Math.PI) * 0.9} />; })}
     <Screen><Tag x={60} y={1700} k={kk(v, 0.5, 0.7)} text={`BATCH No. ${12 + n * 9}`} size={50} /></Screen>
   </g>;
@@ -252,7 +260,7 @@ const S5: ShotFn = ({ t, d }) => {
       <Lyr id="s5k" z={0}><Kitchen t={t} id="s5kit" furn={0} /></Lyr>
       <g transform={`translate(${go * 1100} 0)`}><Chair x={160} y={KIT_FLOOR} s={1} rot={go * 8} /><KTable x={330} y={KIT_FLOOR} s={1} rot={go * 4} /></g>
       {go > 0.05 && go < 0.95 && [0, 1, 2].map((i) => <path key={i} d={`M${100 + go * 1100 - 120} ${1520 + i * 60} h -160`} stroke={INK} strokeWidth={6} strokeLinecap="round" opacity={0.5} />)}
-      {ST({ t, x: 760, y: 1860, s: 1.75, id: "s5g", kit: GY_POOR, flip: true, expr: "sad", look: -6, pose: { armR: [lerp(20, 150, kk(v, 0.6, 0.9)), 10 + Math.sin(t * 0.6) * 20] } })}
+      {ST({ t, x: 760, y: 1860, s: 1.75, id: "s5g", kit: GY_POOR, flip: true, expr: "sad", look: -6, pose: { armR: [lerp(20, 112, kk(v, 0.6, 0.9)), lerp(10, 42, kk(v, 0.6, 0.9)) + Math.sin(t * 0.6) * 18] } })}
       <Screen><Tag x={60} y={1700} k={kk(v, 0.1, 0.4)} text="SOLD" size={56} /></Screen>
     </g>; }
   if (c === 1) { const v = (u - 0.26) / 0.24, slam = 0.22, bk = kk(v, 0, slam);
@@ -280,7 +288,7 @@ const S5: ShotFn = ({ t, d }) => {
     <Lyr id="s5k4" z={1.4} haze={LIGHT.interior.haze}><g transform="translate(540 960) scale(1.4) translate(-540 -1100)"><Kitchen t={t} id="s5kit4" furn={0} /></g></Lyr>
     {ST({ t, x: 380, y: 2060, s: 2.1, id: "s5g4", kit: GY_POOR, expr: "determined", look: 6, pose: { armR: [100 + Math.sin(t * 0.7) * 12, 60], armL: [70, 70] },
       holdL: <Teacup x={30} y={40} s={1.3} id="s5cup" goo={1} />, hold: <g transform={`rotate(${-150 + Math.sin(t * 0.7) * 10})`}><Spoon s={0.9} /></g> })}
-    {ST({ t, x: 860, y: 2060, s: 2.1, id: "s5w4", kit: WIFE, flip: true, expr: "worried", look: -6, pose: { armR: [165, -50], armL: [-20, 10], tilt: -8 } })}
+    {ST({ t, x: 860, y: 2060, s: 2.1, id: "s5w4", kit: WIFE, flip: true, expr: "worried", look: -6, pose: { ...AKIMBO, tilt: -8 } })}
   </g>;
 };
 // 6: bars SLAM down -> in the cell he is still kneading a lump of rubber, determined
@@ -289,10 +297,10 @@ const S6: ShotFn = ({ t, d }) => {
   if (c === 0) return <g>
     <Sky l="interior" id="s6s" />
     <Lyr id="s6c" z={0.4} haze={LIGHT.interior.haze}><CellWall t={t} id="s6cw" /></Lyr>
-    {ST({ t, x: 540, y: 1780, s: 1.8, id: "s6g", kit: GY_POOR, expr: u > slam ? "shocked" : "worried", look: 0, pose: u > slam ? { armR: [130, 10], armL: [-130, -10], hipY: 10 } : {} })}
+    {ST({ t, x: 540, y: 1780, s: 1.8, id: "s6g", kit: GY_POOR, expr: u > slam ? "shocked" : "worried", look: 0, pose: u > slam ? { ...HANDS_UP, hipY: 10 } : {} })}
     <Bars drop={dr} id="s6b" />
     {tau >= 0 && <DustPuff x={540} y={1720} k={tau / 26} s={1.6} spread={2.4} />}
-    <Burst x={760} y={820} s={popS(t, slam * d + 1) * 0.42} text="CLANG!" size={120} fill="#D9D2C3" color={INK} rot={-6} />
+    <Burst x={760} y={820} s={popS(t, slam * d + 1) * 0.42} text="CLANG!" size={120} fill="#FFD23F" color={RED} rot={-6} />
     <Screen><Tag x={60} y={1700} k={kk(u, 0.25, 0.4)} text="DEBTORS' PRISON" size={50} /></Screen>
   </g>;
   const v = (u - 0.45) / 0.55, kn = Math.sin(t * 0.35);
@@ -331,14 +339,14 @@ const S7: ShotFn = ({ t, d }) => {
       <StoveGlow x={880} y={1500} r={420} t={t} amt={0.6} id="s7g" />
       <Stove x={880} y={KIT_FLOOR} s={1.7 * SREL} t={t} heat={0.7} id="s7stv" />
       {ST({ t, x: 460, y: 1860, s: 1.7, id: "s7g", expr: v < fling ? "happy" : "shocked", talk: v < fling ? Math.abs(Math.sin(t * 0.55)) : undefined, look: 6,
-        pose: v < fling ? { armR: [90 + Math.sin(t * 0.5) * 35, 30 + Math.sin(t * 0.5) * 20], armL: [30, 40], lean: 4 } : PS({ armR: [150, -10] }, { armR: [120, 10], armL: [-60, -30] }, (v - fling) * 4),
-        hold: <g transform={`rotate(${v < fling ? -40 + Math.sin(t * 0.5) * 30 : -10})`}><Spoon s={0.55} goo={v < fling ? RAW : undefined} /></g> })}
+        pose: v < fling ? { armR: [88 + Math.sin(t * 0.5) * 22, 24 + Math.sin(t * 0.5) * 16], armL: [-40, 50], lean: 4 } : PS({ armR: [132, -20] }, { armR: [96, 24], armL: [-60, -30] }, (v - fling) * 4),
+        hold: <g transform={`rotate(${v < fling ? 25 + Math.sin(t * 0.5) * 20 : 60})`}><Spoon s={0.55} goo={v < fling ? RAW : undefined} /></g> })}
       {v >= fling && fq < 1 && <g><Blob x={bx} y={by} s={1.7 * BREL} id="s7fly" rot={fq * 300} t={t} /><FallStreaks x={bx} y={by - 80} k={1} w={60} len={120} /></g>}
       <Jar x={200} y={1300} s={1} label="SULFUR" powder={SULFUR} id="s7sj" />
       <Screen><Tag x={60} y={1700} k={kk(v, 0.05, 0.3)} text="RUBBER + SULFUR" size={50} /></Screen>
     </g>; }
   const tau = t - 0.74 * d;
-  return <g><StoveECU t={t} id="s7e" tau={tau} steam={0.4} /><Burst x={760} y={1000} s={popS(t, 0.74 * d + 1) * 0.4} text="SSSS!" size={120} fill="#FFE2B0" color={INK} rot={8} /></g>;
+  return <g><StoveECU t={t} id="s7e" tau={tau} steam={0.4} /><Burst x={760} y={1000} s={popS(t, 0.74 * d + 1) * 0.4} text="SSSS!" size={120} fill="#FFD23F" color={RED} rot={8} /></g>;
 };
 // 8: it doesn't melt (he leans in, amazed) -> he opens the damper, the fire roars, it darkens and hardens -> HOT | COLD: it stays rubber
 const S8: ShotFn = ({ t, d }) => {
@@ -361,19 +369,20 @@ const S8: ShotFn = ({ t, d }) => {
       <Screen><Tag x={60} y={1700} k={kk(v, 0.4, 0.7)} text="IT HARDENS" size={56} /></Screen>
     </g>; }
   const v = (u - 0.64) / 0.36, pull = Math.abs(Math.sin(v * Math.PI * 2.2)), bend = Math.abs(Math.sin(v * Math.PI * 2));
-  const Strip = ({ x, y, k, ang }: { x: number; y: number; k: number; ang: number }) => <g transform={`translate(${x} ${y}) rotate(${ang})`}>
-    <path d={`M${-90 - k * 50} -14 Q 0 ${-14 + k * 10} ${90 + k * 50} -14 L ${90 + k * 50} 14 Q 0 ${14 - k * 16} ${-90 - k * 50} 14 Z`} fill={CURED} stroke={INK} strokeWidth={5} />
-    <path d={`M${-70 - k * 40} -6 H ${60 + k * 40}`} stroke="#fff" strokeWidth={3} opacity={0.3} /></g>;
   return <g>
     <Sky l="interior" id="s8s3" />
     <clipPath id="s8L"><rect x={-400} y={-400} width={940} height={2800} /></clipPath><clipPath id="s8R"><rect x={540} y={-400} width={940} height={2800} /></clipPath>
     <g clipPath="url(#s8L)"><rect x={-400} y={-400} width={940} height={2800} fill="#5A3324" /><StoveGlow x={270} y={1500} r={600} t={t} amt={1} id="s8hl" />
       <Shimmer x={270} y={1700} w={500} h={1200} t={t} amt={1} />
-      {ST({ t, x: 270, y: 1900, s: 1.7, id: "s8h", expr: "happy", look: 0, pose: { armR: [80, 10 + pull * 20], armL: [-80, -10 - pull * 20] } })}
-      <Strip x={270} y={1490} k={pull} ang={0} /></g>
+      {(() => { const aR: [number, number] = [70 + pull * 22, 20 - pull * 20], aL: [number, number] = [-6, 92], hR = handAt(190, 1900, 1.7, aR), hL = handAt(190, 1900, 1.7, aL);
+        return <g>{ST({ t, x: 190, y: 1900, s: 1.7, id: "s8h", kit: { ...GOODYEAR, still: true }, expr: "happy", look: 6, pose: { armR: aR, armL: aL } })}
+          <Strand a={hL} b={hR} w={34} sag={8} color={CURED} />
+          <circle cx={hR[0]} cy={hR[1]} r={13} fill="#FBF8F1" stroke={INK} strokeWidth={4.5} /></g>; })()}</g>
     <g clipPath="url(#s8R)"><rect x={540} y={-400} width={940} height={2800} fill="#B9C7D3" /><Snowfall t={t} layer="mid" n={30} />
-      {ST({ t, x: 810, y: 1900, s: 1.7, id: "s8c", kit: GOODYEAR, expr: "happy", look: 0, pose: { armR: [70 + bend * 30, 20], armL: [-70 - bend * 30, -20] } })}
-      <g transform={`translate(810 1480)`}><path d={`M-110 0 Q 0 ${-bend * 120} 110 0`} fill="none" stroke={INK} strokeWidth={34} strokeLinecap="round" /><path d={`M-110 0 Q 0 ${-bend * 120} 110 0`} fill="none" stroke={CURED} strokeWidth={24} strokeLinecap="round" /></g>
+      {(() => { const aR: [number, number] = [84 - bend * 12, 6 + bend * 30], aL: [number, number] = [-4 + bend * 10, 92 - bend * 12], hR = handAt(720, 1900, 1.7, aR), hL = handAt(720, 1900, 1.7, aL);
+        return <g>{ST({ t, x: 720, y: 1900, s: 1.7, id: "s8c", kit: { ...GOODYEAR, still: true }, expr: "happy", look: 6, pose: { armR: aR, armL: aL } })}
+          <Strand a={hL} b={hR} w={34} sag={-30 - bend * 90} color={CURED} />
+          <circle cx={hR[0]} cy={hR[1]} r={13} fill="#FBF8F1" stroke={INK} strokeWidth={4.5} /></g>; })()}
       <rect x={540} y={1700} width={940} height={700} fill="#EEF2F6" /></g>
     <path d="M540 -400 V 2400" stroke={INK} strokeWidth={10} />
     <Screen><Tag x={60} y={1700} k={kk(v, 0.05, 0.25)} text="HOT" size={56} /><Tag x={600} y={1700} k={kk(v, 0.2, 0.4)} text="COLD" size={56} /></Screen>
@@ -443,7 +452,7 @@ const S11: ShotFn = ({ t, d }) => {
     return <g>
       <Sky l="interior" id="s11s" />
       <Lyr id="s11k" z={1.4} haze={LIGHT.interior.haze}><Workroom t={t} id="s11w" /></Lyr>
-      {ST({ t, x: 540, y: 1900, s: 2.1, id: "s11g", expr: no ? "sad" : "starry", look: 0, pose: no ? { armR: [20, 10], armL: [-20, 10], hipY: 6 } : { armR: [150, 20], armL: [-150, -20] } })}
+      {ST({ t, x: 540, y: 1900, s: 2.1, id: "s11g", expr: no ? "sad" : "starry", look: 0, pose: no ? { armR: [20, 10], armL: [-20, 10], hipY: 6 } : CHEER })}
       {Array.from({ length: 16 }).map((_, i) => { const q = cl(v * 1.6 - rnd(i) * 0.6), x = 100 + rnd(i + 3) * 880, y = -100 + q * 1500;
         return no ? <DustPuff key={i} x={x} y={Math.min(y, 1300)} k={(v - 0.55) * 3} s={0.4} n={4} seed={i} /> : <Coin key={i} x={x} y={y} r={34} spin={(t * 0.05 + rnd(i)) % 1} />; })}
     </g>; }
@@ -451,8 +460,8 @@ const S11: ShotFn = ({ t, d }) => {
     return <g>
       <Sky l="interior" id="s11s2" />
       <Lyr id="s11k2" z={1.4} haze={LIGHT.interior.haze}><Workroom t={t} id="s11w2" /></Lyr>
-      {[["#2A2D33", "#6E2F45"], ["#3A3A44", "#2F5E8A"], ["#4A3A2A", "#7A6A2A"]].map(([cc, tie], i) => <g key={i}>{ST({ t, x: 480 + i * 220, y: 1860 - i * 30, s: 1.4, id: `s11c${i}`, kit: COPY(cc, tie), expr: "sly", look: -6, flip: true,
-        pose: { armR: [70 + Math.sin(t * 0.3 + i) * 10, 40] }, hold: <Blob x={10} y={0} s={0.7} id={`s11cb${i}`} cure={1} t={t} /> })}</g>)}
+      {[["#2A2D33", "#6E2F45"], ["#3A3A44", "#2F5E8A"], ["#4A3A2A", "#7A6A2A"]].map(([cc, tie], i) => <g key={i}>{ST({ t, x: 500 + i * 230, y: 1860 - i * 30, s: 1.4, id: `s11c${i}`, kit: COPY(cc, tie), expr: "sly", look: -6, flip: true,
+        pose: { armR: [38 + Math.sin(t * 0.3 + i) * 6, 82], armL: [-20, 40] }, hold: <Blob x={10} y={0} s={0.7} id={`s11cb${i}`} cure={1} t={t} /> })}</g>)}
       {ST({ t, x: 130, y: 1880, s: 1.5, id: "s11g2", expr: "furious", fx: ["vein"], look: 6, pose: PS({ armR: [40, 30] }, { armR: [90, 0], lean: 6 }, v * 3) })}
       <Screen><Tag x={60} y={1700} k={kk(v, 0.05, 0.3)} text="COPYCATS" size={56} /></Screen>
     </g>; }
@@ -471,7 +480,7 @@ const S11: ShotFn = ({ t, d }) => {
     return <g>
       <Sky l="interior" id="s11s4" />
       <Lyr id="s11k4" z={1.4} haze={LIGHT.interior.haze}><Workroom t={t} id="s11w4" /></Lyr>
-      {ST({ t, x: 540, y: 1900, s: 1.9, id: "s11g4", kit: GY_POOR, expr: "scared", fx: ["sweat"], look: 0, pose: { armR: [140, 30], armL: [-140, -30], hipY: 10 } })}
+      {ST({ t, x: 540, y: 1900, s: 1.9, id: "s11g4", kit: GY_POOR, expr: "scared", fx: ["sweat"], look: 0, pose: { ...HANDS_UP, hipY: 10 } })}
       {Array.from({ length: 22 }).map((_, i) => { const q = cl(v * 1.5 - rnd(i) * 0.5), x = 100 + rnd(i + 5) * 880, land = 1880 - Math.floor(i / 6) * 50;
         return <IOU key={i} x={x} y={lerp(-100, land, eo(q))} s={1} rot={(rnd(i + 8) - 0.5) * 60 + (1 - q) * 200} amt={`$${(1 + Math.floor(rnd(i) * 9)) * 100}`} />; })}
       <Screen><Tag x={60} y={1600} k={kk(v, 0.05, 0.3)} text="MORE DEBT" size={56} /></Screen>
@@ -552,7 +561,7 @@ const S14: ShotFn = ({ t, d }) => {
 const LINEUP: ShotFn = ({ t }) => (
   <g>
     <rect x={-300} y={-300} width={1700} height={2600} fill="#E9E2D2" />
-    {[GOODYEAR, GY_POOR, WIFE, GENT].map((k, i) => ST({ t, x: 150 + i * 260, y: 900, s: 0.95, id: `ln${i}`, kit: k, expr: ["happy", "determined", "sly", "smug"][i], pose: [{ armR: [100, 30] }, { armR: [120, 30] }, { armR: [22, -112], armL: [-14, 106] }, { armR: [60, 60], armL: [-40, 40] }][i] }))}
+    {[GOODYEAR, GY_POOR, WIFE, GENT].map((k, i) => ST({ t, x: 150 + i * 260, y: 900, s: 0.95, id: `ln${i}`, kit: k, expr: ["happy", "determined", "sly", "smug"][i], pose: [{ armR: [100, 30] }, { armR: [120, 30] }, { ...AKIMBO }, { armR: [60, 60], armL: [-40, 40] }][i] }))}
     {[LADY, WORKER, PAWN, VULCAN].map((k, i) => ST({ t, x: 150 + i * 260, y: 1600, s: 0.95, id: `lm${i}`, kit: k, expr: ["laugh", "happy", "smug", "determined"][i], pose: [{ armR: [100, 30] }, walkP(t, 8), { armR: [70, 50] }, { armR: [110, -20] }][i] }))}
     <Stove x={300} y={1880} s={0.95 * SREL} t={t} id="lns" /><Blob x={300} y={1880 - STOVE_TOP * 0.95 * SREL} s={0.95 * BREL} id="lnb" t={t} cure={0.6} /><Teacup x={700} y={1880} s={0.95} id="lnc" goo={1} /><Tire x={900} y={1800} r={80} id="lnt" />
   </g>
