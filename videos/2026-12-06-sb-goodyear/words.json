@@ -1,0 +1,997 @@
+[
+ {
+  "word": "This",
+  "start": 0.0,
+  "end": 0.26
+ },
+ {
+  "word": "blob",
+  "start": 0.26,
+  "end": 0.7
+ },
+ {
+  "word": "of",
+  "start": 0.7,
+  "end": 0.94
+ },
+ {
+  "word": "rubber",
+  "start": 0.94,
+  "end": 1.16
+ },
+ {
+  "word": "just",
+  "start": 1.16,
+  "end": 1.5
+ },
+ {
+  "word": "landed",
+  "start": 1.5,
+  "end": 1.86
+ },
+ {
+  "word": "on",
+  "start": 1.86,
+  "end": 2.16
+ },
+ {
+  "word": "a",
+  "start": 2.16,
+  "end": 2.32
+ },
+ {
+  "word": "red-hot",
+  "start": 2.32,
+  "end": 2.8
+ },
+ {
+  "word": "stove.",
+  "start": 2.8,
+  "end": 3.24
+ },
+ {
+  "word": "It",
+  "start": 3.7,
+  "end": 3.88
+ },
+ {
+  "word": "should",
+  "start": 3.88,
+  "end": 4.1
+ },
+ {
+  "word": "melt.",
+  "start": 4.1,
+  "end": 4.42
+ },
+ {
+  "word": "It",
+  "start": 4.86,
+  "end": 5.0
+ },
+ {
+  "word": "doesn't.",
+  "start": 5.0,
+  "end": 5.56
+ },
+ {
+  "word": "It's",
+  "start": 6.1,
+  "end": 6.32
+ },
+ {
+  "word": "the",
+  "start": 6.32,
+  "end": 6.44
+ },
+ {
+  "word": "1830s.",
+  "start": 6.44,
+  "end": 7.64
+ },
+ {
+  "word": "Rubber",
+  "start": 7.84,
+  "end": 8.12
+ },
+ {
+  "word": "is",
+  "start": 8.12,
+  "end": 8.4
+ },
+ {
+  "word": "everywhere.",
+  "start": 8.4,
+  "end": 8.82
+ },
+ {
+  "word": "Boots,",
+  "start": 9.3,
+  "end": 9.62
+ },
+ {
+  "word": "coats,",
+  "start": 9.92,
+  "end": 10.14
+ },
+ {
+  "word": "even",
+  "start": 10.58,
+  "end": 10.78
+ },
+ {
+  "word": "mailbags.",
+  "start": 10.78,
+  "end": 11.34
+ },
+ {
+  "word": "But",
+  "start": 11.66,
+  "end": 11.82
+ },
+ {
+  "word": "it",
+  "start": 11.82,
+  "end": 11.94
+ },
+ {
+  "word": "melts",
+  "start": 11.94,
+  "end": 12.24
+ },
+ {
+  "word": "in",
+  "start": 12.24,
+  "end": 12.52
+ },
+ {
+  "word": "summer",
+  "start": 12.52,
+  "end": 12.88
+ },
+ {
+  "word": "and",
+  "start": 12.88,
+  "end": 13.22
+ },
+ {
+  "word": "cracks",
+  "start": 13.22,
+  "end": 13.64
+ },
+ {
+  "word": "in",
+  "start": 13.64,
+  "end": 13.98
+ },
+ {
+  "word": "winter.",
+  "start": 13.98,
+  "end": 14.24
+ },
+ {
+  "word": "Charles",
+  "start": 14.92,
+  "end": 15.36
+ },
+ {
+  "word": "Goodyear,",
+  "start": 15.36,
+  "end": 16.0
+ },
+ {
+  "word": "a",
+  "start": 16.14,
+  "end": 16.26
+ },
+ {
+  "word": "broke",
+  "start": 16.26,
+  "end": 16.56
+ },
+ {
+  "word": "hardware",
+  "start": 16.56,
+  "end": 17.04
+ },
+ {
+  "word": "seller,",
+  "start": 17.04,
+  "end": 17.42
+ },
+ {
+  "word": "wants",
+  "start": 17.6,
+  "end": 17.72
+ },
+ {
+  "word": "to",
+  "start": 17.72,
+  "end": 17.92
+ },
+ {
+  "word": "fix",
+  "start": 17.92,
+  "end": 18.14
+ },
+ {
+  "word": "it.",
+  "start": 18.14,
+  "end": 18.38
+ },
+ {
+  "word": "His",
+  "start": 18.78,
+  "end": 18.9
+ },
+ {
+  "word": "lab?",
+  "start": 18.9,
+  "end": 19.22
+ },
+ {
+  "word": "his",
+  "start": 19.56,
+  "end": 19.7
+ },
+ {
+  "word": "wife's",
+  "start": 19.7,
+  "end": 20.14
+ },
+ {
+  "word": "kitchen.",
+  "start": 20.14,
+  "end": 20.44
+ },
+ {
+  "word": "He",
+  "start": 20.9,
+  "end": 21.12
+ },
+ {
+  "word": "mixes",
+  "start": 21.12,
+  "end": 21.4
+ },
+ {
+  "word": "rubber",
+  "start": 21.4,
+  "end": 21.74
+ },
+ {
+  "word": "with",
+  "start": 21.74,
+  "end": 22.08
+ },
+ {
+  "word": "everything.",
+  "start": 22.08,
+  "end": 22.62
+ },
+ {
+  "word": "Batch",
+  "start": 23.12,
+  "end": 23.4
+ },
+ {
+  "word": "after",
+  "start": 23.4,
+  "end": 23.68
+ },
+ {
+  "word": "batch",
+  "start": 23.68,
+  "end": 24.02
+ },
+ {
+  "word": "turns",
+  "start": 24.02,
+  "end": 24.38
+ },
+ {
+  "word": "to",
+  "start": 24.38,
+  "end": 24.64
+ },
+ {
+  "word": "stinking",
+  "start": 24.64,
+  "end": 25.06
+ },
+ {
+  "word": "goo.",
+  "start": 25.06,
+  "end": 25.4
+ },
+ {
+  "word": "He",
+  "start": 25.82,
+  "end": 26.02
+ },
+ {
+  "word": "sells",
+  "start": 26.02,
+  "end": 26.32
+ },
+ {
+  "word": "the",
+  "start": 26.32,
+  "end": 26.6
+ },
+ {
+  "word": "furniture.",
+  "start": 26.6,
+  "end": 27.04
+ },
+ {
+  "word": "He",
+  "start": 27.38,
+  "end": 27.52
+ },
+ {
+  "word": "pawns",
+  "start": 27.52,
+  "end": 28.02
+ },
+ {
+  "word": "his",
+  "start": 28.02,
+  "end": 28.16
+ },
+ {
+  "word": "kids'",
+  "start": 28.16,
+  "end": 28.5
+ },
+ {
+  "word": "schoolbooks.",
+  "start": 28.78,
+  "end": 29.28
+ },
+ {
+  "word": "He",
+  "start": 29.28,
+  "end": 29.84
+ },
+ {
+  "word": "keeps",
+  "start": 29.84,
+  "end": 30.12
+ },
+ {
+  "word": "only",
+  "start": 30.12,
+  "end": 30.54
+ },
+ {
+  "word": "the",
+  "start": 30.54,
+  "end": 30.76
+ },
+ {
+  "word": "china",
+  "start": 30.76,
+  "end": 31.16
+ },
+ {
+  "word": "teacups.",
+  "start": 31.16,
+  "end": 31.68
+ },
+ {
+  "word": "They",
+  "start": 31.96,
+  "end": 32.3
+ },
+ {
+  "word": "make",
+  "start": 32.3,
+  "end": 32.58
+ },
+ {
+  "word": "good",
+  "start": 32.58,
+  "end": 32.78
+ },
+ {
+  "word": "mixing",
+  "start": 32.78,
+  "end": 33.12
+ },
+ {
+  "word": "bowls.",
+  "start": 33.12,
+  "end": 33.44
+ },
+ {
+  "word": "His",
+  "start": 34.14,
+  "end": 34.3
+ },
+ {
+  "word": "creditors",
+  "start": 34.3,
+  "end": 34.88
+ },
+ {
+  "word": "throw",
+  "start": 34.88,
+  "end": 35.1
+ },
+ {
+  "word": "him",
+  "start": 35.1,
+  "end": 35.28
+ },
+ {
+  "word": "in",
+  "start": 35.28,
+  "end": 35.48
+ },
+ {
+  "word": "debtors'",
+  "start": 35.48,
+  "end": 35.92
+ },
+ {
+  "word": "prison.",
+  "start": 35.92,
+  "end": 36.18
+ },
+ {
+  "word": "He",
+  "start": 36.52,
+  "end": 36.7
+ },
+ {
+  "word": "still",
+  "start": 36.7,
+  "end": 37.18
+ },
+ {
+  "word": "doesn't",
+  "start": 37.18,
+  "end": 37.66
+ },
+ {
+  "word": "quit.",
+  "start": 37.66,
+  "end": 37.9
+ },
+ {
+  "word": "Then",
+  "start": 38.64,
+  "end": 38.84
+ },
+ {
+  "word": "1839,",
+  "start": 38.84,
+  "end": 40.24
+ },
+ {
+  "word": "Woburn,",
+  "start": 40.72,
+  "end": 41.06
+ },
+ {
+  "word": "Massachusetts.",
+  "start": 41.14,
+  "end": 41.64
+ },
+ {
+  "word": "Rubber",
+  "start": 42.32,
+  "end": 42.78
+ },
+ {
+  "word": "mixed",
+  "start": 42.78,
+  "end": 43.14
+ },
+ {
+  "word": "with",
+  "start": 43.14,
+  "end": 43.36
+ },
+ {
+  "word": "sulfur",
+  "start": 43.36,
+  "end": 43.78
+ },
+ {
+  "word": "lands",
+  "start": 43.78,
+  "end": 44.34
+ },
+ {
+  "word": "on",
+  "start": 44.34,
+  "end": 44.64
+ },
+ {
+  "word": "a",
+  "start": 44.64,
+  "end": 44.8
+ },
+ {
+  "word": "hot",
+  "start": 44.8,
+  "end": 45.06
+ },
+ {
+  "word": "stove.",
+  "start": 45.06,
+  "end": 45.42
+ },
+ {
+  "word": "It",
+  "start": 45.92,
+  "end": 46.06
+ },
+ {
+  "word": "doesn't",
+  "start": 46.06,
+  "end": 46.42
+ },
+ {
+  "word": "melt.",
+  "start": 46.42,
+  "end": 46.68
+ },
+ {
+  "word": "He",
+  "start": 47.1,
+  "end": 47.22
+ },
+ {
+  "word": "turns",
+  "start": 47.22,
+  "end": 47.46
+ },
+ {
+  "word": "up",
+  "start": 47.46,
+  "end": 47.72
+ },
+ {
+  "word": "the",
+  "start": 47.72,
+  "end": 47.9
+ },
+ {
+  "word": "heat",
+  "start": 47.9,
+  "end": 48.18
+ },
+ {
+  "word": "and",
+  "start": 48.18,
+  "end": 48.54
+ },
+ {
+  "word": "it",
+  "start": 48.54,
+  "end": 48.66
+ },
+ {
+  "word": "hardens.",
+  "start": 48.66,
+  "end": 49.34
+ },
+ {
+  "word": "Hot",
+  "start": 49.64,
+  "end": 49.96
+ },
+ {
+  "word": "or",
+  "start": 49.96,
+  "end": 50.22
+ },
+ {
+  "word": "cold,",
+  "start": 50.22,
+  "end": 50.66
+ },
+ {
+  "word": "it",
+  "start": 50.96,
+  "end": 51.04
+ },
+ {
+  "word": "stays",
+  "start": 51.04,
+  "end": 51.48
+ },
+ {
+  "word": "rubber.",
+  "start": 51.48,
+  "end": 51.92
+ },
+ {
+  "word": "It",
+  "start": 52.42,
+  "end": 52.6
+ },
+ {
+  "word": "gets",
+  "start": 52.6,
+  "end": 52.84
+ },
+ {
+  "word": "a",
+  "start": 52.84,
+  "end": 53.0
+ },
+ {
+  "word": "name.",
+  "start": 53.0,
+  "end": 53.34
+ },
+ {
+  "word": "Vulcanization",
+  "start": 54.12,
+  "end": 54.72
+ },
+ {
+  "word": "after",
+  "start": 54.72,
+  "end": 55.32
+ },
+ {
+  "word": "Vulcan,",
+  "start": 55.32,
+  "end": 55.82
+ },
+ {
+  "word": "the",
+  "start": 56.06,
+  "end": 56.16
+ },
+ {
+  "word": "god",
+  "start": 56.16,
+  "end": 56.38
+ },
+ {
+  "word": "of",
+  "start": 56.38,
+  "end": 56.54
+ },
+ {
+  "word": "fire.",
+  "start": 56.54,
+  "end": 56.84
+ },
+ {
+  "word": "In",
+  "start": 57.31,
+  "end": 57.68
+ },
+ {
+  "word": "1844,",
+  "start": 57.68,
+  "end": 58.46
+ },
+ {
+  "word": "he",
+  "start": 58.94,
+  "end": 58.98
+ },
+ {
+  "word": "patents",
+  "start": 58.98,
+  "end": 59.34
+ },
+ {
+  "word": "it.",
+  "start": 59.34,
+  "end": 59.58
+ },
+ {
+  "word": "Soon,",
+  "start": 59.9,
+  "end": 60.3
+ },
+ {
+  "word": "boots,",
+  "start": 60.62,
+  "end": 60.92
+ },
+ {
+  "word": "balls,",
+  "start": 61.32,
+  "end": 61.76
+ },
+ {
+  "word": "hoses,",
+  "start": 62.12,
+  "end": 62.54
+ },
+ {
+  "word": "and",
+  "start": 62.98,
+  "end": 63.24
+ },
+ {
+  "word": "one",
+  "start": 63.24,
+  "end": 63.48
+ },
+ {
+  "word": "day,",
+  "start": 63.48,
+  "end": 63.74
+ },
+ {
+  "word": "tires.",
+  "start": 63.94,
+  "end": 64.36
+ },
+ {
+  "word": "Rich?",
+  "start": 65.04,
+  "end": 65.36
+ },
+ {
+  "word": "no.",
+  "start": 65.78,
+  "end": 66.14
+ },
+ {
+  "word": "Copycats,",
+  "start": 66.62,
+  "end": 67.2
+ },
+ {
+  "word": "lawsuits,",
+  "start": 67.5,
+  "end": 67.88
+ },
+ {
+  "word": "more",
+  "start": 68.4,
+  "end": 68.58
+ },
+ {
+  "word": "debt,",
+  "start": 68.58,
+  "end": 68.84
+ },
+ {
+  "word": "more",
+  "start": 69.34,
+  "end": 69.5
+ },
+ {
+  "word": "prison.",
+  "start": 69.5,
+  "end": 69.92
+ },
+ {
+  "word": "In",
+  "start": 70.42,
+  "end": 70.68
+ },
+ {
+  "word": "1860,",
+  "start": 70.68,
+  "end": 71.38
+ },
+ {
+  "word": "Charles",
+  "start": 71.78,
+  "end": 72.02
+ },
+ {
+  "word": "Goodyear",
+  "start": 72.02,
+  "end": 72.5
+ },
+ {
+  "word": "dies",
+  "start": 72.5,
+  "end": 72.84
+ },
+ {
+  "word": "about",
+  "start": 72.84,
+  "end": 73.28
+ },
+ {
+  "word": "two",
+  "start": 73.28,
+  "end": 73.69
+ },
+ {
+  "word": "hundred",
+  "start": 73.69,
+  "end": 74.1
+ },
+ {
+  "word": "thousand",
+  "start": 74.1,
+  "end": 74.51
+ },
+ {
+  "word": "dollars",
+  "start": 74.51,
+  "end": 74.92
+ },
+ {
+  "word": "in",
+  "start": 74.92,
+  "end": 75.48
+ },
+ {
+  "word": "debt.",
+  "start": 75.48,
+  "end": 75.72
+ },
+ {
+  "word": "38",
+  "start": 76.4,
+  "end": 76.78
+ },
+ {
+  "word": "years",
+  "start": 76.78,
+  "end": 77.28
+ },
+ {
+  "word": "later,",
+  "start": 77.28,
+  "end": 77.7
+ },
+ {
+  "word": "a",
+  "start": 78.02,
+  "end": 78.16
+ },
+ {
+  "word": "tire",
+  "start": 78.16,
+  "end": 78.42
+ },
+ {
+  "word": "company",
+  "start": 78.42,
+  "end": 78.88
+ },
+ {
+  "word": "takes",
+  "start": 78.88,
+  "end": 79.18
+ },
+ {
+  "word": "his",
+  "start": 79.18,
+  "end": 79.42
+ },
+ {
+  "word": "name,",
+  "start": 79.42,
+  "end": 79.68
+ },
+ {
+  "word": "Goodyear.",
+  "start": 80.16,
+  "end": 80.68
+ },
+ {
+  "word": "He",
+  "start": 80.98,
+  "end": 81.14
+ },
+ {
+  "word": "never",
+  "start": 81.14,
+  "end": 81.36
+ },
+ {
+  "word": "saw",
+  "start": 81.36,
+  "end": 81.72
+ },
+ {
+  "word": "a",
+  "start": 81.72,
+  "end": 82.0
+ },
+ {
+  "word": "cent.",
+  "start": 82.0,
+  "end": 82.26
+ },
+ {
+  "word": "Today,",
+  "start": 82.86,
+  "end": 83.18
+ },
+ {
+  "word": "billions",
+  "start": 83.56,
+  "end": 84.12
+ },
+ {
+  "word": "of",
+  "start": 84.12,
+  "end": 84.42
+ },
+ {
+  "word": "tires",
+  "start": 84.42,
+  "end": 84.72
+ },
+ {
+  "word": "roll",
+  "start": 84.72,
+  "end": 85.16
+ },
+ {
+  "word": "on",
+  "start": 85.16,
+  "end": 85.46
+ },
+ {
+  "word": "his",
+  "start": 85.46,
+  "end": 85.7
+ },
+ {
+  "word": "idea.",
+  "start": 85.7,
+  "end": 86.14
+ },
+ {
+  "word": "All",
+  "start": 86.14,
+  "end": 86.9
+ },
+ {
+  "word": "from",
+  "start": 86.9,
+  "end": 87.26
+ },
+ {
+  "word": "one",
+  "start": 87.26,
+  "end": 87.64
+ },
+ {
+  "word": "blob",
+  "start": 87.64,
+  "end": 88.18
+ },
+ {
+  "word": "of",
+  "start": 88.18,
+  "end": 88.34
+ },
+ {
+  "word": "rubber",
+  "start": 88.34,
+  "end": 88.62
+ },
+ {
+  "word": "on",
+  "start": 88.62,
+  "end": 89.12
+ },
+ {
+  "word": "a",
+  "start": 89.12,
+  "end": 89.3
+ },
+ {
+  "word": "hot",
+  "start": 89.3,
+  "end": 89.54
+ },
+ {
+  "word": "stove.",
+  "start": 89.54,
+  "end": 89.96
+ }
+]

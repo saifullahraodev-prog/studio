@@ -134,26 +134,26 @@ const StoveECU: React.FC<{ t: number; id: string; p?: number; tau?: number; melt
 const S1: ShotFn = ({ t, d }) => {
   const u = t / d, hit = 0.26, tau = t - hit * d;
   if (u < hit) return <StoveECU t={t} id="s1" p={u / hit} />;
-  const sag = kk(u, 0.4, 0.62) * (1 - kk(u, 0.7, 0.82)), cure = kk(u, 0.7, 0.92), pk = u > 0.86 ? Math.sin(cl((u - 0.86) / 0.08) * Math.PI) : 0;
+  const sag = kk(u, 0.56, 0.74) * (1 - kk(u, 0.8, 0.88)), cure = kk(u, 0.8, 0.95), pk = u > 0.89 ? Math.sin(cl((u - 0.89) / 0.07) * Math.PI) : 0;
   return <g>
     <StoveECU t={t} id="s1" tau={tau} melt={sag * 0.42} cure={cure * 0.55} poke={pk * 0.8} drip={sag} steam={0.35} />
     <Burst x={780} y={1000} s={popS(t, hit * d + 1) * 0.42 * (u < 0.45 ? 1 : 0)} text="SSSS!" size={120} fill="#FFD23F" color={RED} rot={8} />
-    {u > 0.83 && <ArmHand x={700 - 34 * pk + 60 * (1 - kk(u, 0.83, 0.87))} y={1100 + 50 * pk - 90 * (1 - kk(u, 0.83, 0.87))} s={1.25} rot={125} grip="point" />}
-    {u > 0.86 && <Glints t={t} pts={[[470, 1260], [600, 1240]]} s={1.1 * kk(u, 0.88, 0.95)} />}
+    {u > 0.85 && <ArmHand x={700 - 34 * pk + 60 * (1 - kk(u, 0.85, 0.89))} y={1100 + 50 * pk - 90 * (1 - kk(u, 0.85, 0.89))} s={1.25} rot={125} grip="point" />}
+    {u > 0.89 && <Glints t={t} pts={[[470, 1260], [600, 1240]]} s={1.1 * kk(u, 0.9, 0.96)} />}
   </g>;
 };
 // 2: the 1830s rubber craze (shop window: boots, coat, mailbag pop in) -> SUMMER: a boot slumps into a puddle, a shoe sticks
 //    -> WINTER: a frozen boot is bent: CRACK, it breaks
 const S2: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.52, 0.76]);
+  const u = t / d, c = cutOf(u, [0.63, 0.8]);
   if (c === 0) return <g>
     <Sky l="day" id="s2s" />
     <Lyr id="s2far" z={1.6} haze={LIGHT.day.haze}>{Array.from({ length: 6 }).map((_, i) => <rect key={i} x={-300 + i * 300} y={500 + (i % 3) * 60} width={260} height={1400} fill={["#B59A82", "#A88A74", "#C2A890"][i % 3]} stroke={INK} strokeWidth={5} />)}</Lyr>
     <Lyr id="s2shop" z={0}>
       <ShopFront x={40} y={1720} w={1000} sign="INDIA RUBBER GOODS" id="s2f">
-        <g transform={`translate(140 -140) scale(${spr((u - 0.2) * 5)})`}><Boot x={0} y={0} s={1.5} id="s2b1" /></g>
-        <g transform={`translate(330 -140) scale(${spr((u - 0.27) * 5)})`}><Coat x={0} y={0} s={1.2} id="s2c1" /></g>
-        <g transform={`translate(510 -140) scale(${spr((u - 0.36) * 5)})`}><MailBag x={0} y={0} s={1.2} id="s2m1" /></g>
+        <g transform={`translate(140 -140) scale(${spr((u - 0.36) * 5)})`}><Boot x={0} y={0} s={1.5} id="s2b1" /></g>
+        <g transform={`translate(330 -140) scale(${spr((u - 0.43) * 5)})`}><Coat x={0} y={0} s={1.2} id="s2c1" /></g>
+        <g transform={`translate(510 -140) scale(${spr((u - 0.52) * 5)})`}><MailBag x={0} y={0} s={1.2} id="s2m1" /></g>
       </ShopFront>
       <rect x={-400} y={1720} width={1900} height={600} fill="#8A8278" /><path d="M-400 1720 H 1500" stroke={INK} strokeWidth={5} />
     </Lyr>
@@ -161,7 +161,7 @@ const S2: ShotFn = ({ t, d }) => {
     {ST({ t, x: 760, y: 1900, s: 1.3, id: "s2l", kit: LADY, expr: "starry", look: -6, flip: true, pose: { armR: [100, 20] } })}
     <Screen><Tag x={60} y={1700} k={kk(u, 0.03, 0.15)} text="AMERICA · 1830s" size={52} /></Screen>
   </g>;
-  if (c === 1) { const v = (u - 0.52) / 0.24, m = kk(v, 0.05, 0.85);
+  if (c === 1) { const v = (u - 0.63) / 0.17, m = kk(v, 0.05, 0.85);
     return <g>
       <Sky l="sunset" id="s2s2" />
       <Glow id="s2sun" x={820} y={420} r={260} color="#FFE08A" op={0.9} />
@@ -172,7 +172,7 @@ const S2: ShotFn = ({ t, d }) => {
       <Thermo x={860} y={1380} k={0.92} hot />
       <Screen><Tag x={60} y={1700} k={kk(v, 0.05, 0.35)} text="SUMMER" size={56} /></Screen>
     </g>; }
-  const v = (u - 0.76) / 0.24, bendK = kk(v, 0.1, 0.45), br = v > 0.48 ? (t - 0.48 * 0.24 * d - 0.76 * d) : -1;
+  const v = (u - 0.8) / 0.2, bendK = kk(v, 0.1, 0.45), br = v > 0.48 ? (t - (0.8 + 0.48 * 0.2) * d) : -1;
   return <g>
     <Sky l="snow" id="s2s3" />
     <Lyr id="s2fs" z={1.4} haze={LIGHT.snow.haze}><Snowfall t={t} layer="far" n={40} /></Lyr>
@@ -184,15 +184,15 @@ const S2: ShotFn = ({ t, d }) => {
         <clipPath id={`s2cl${k}`}><rect x={k ? -4 : -200} y={-400} width={200} height={600} /></clipPath><g clipPath={`url(#s2cl${k})`}><Boot x={0} y={0} s={1.8} id={`s2fh${k}`} frost={1} crack={1} /></g></g>)}
         <Shatter x={570} y={1080} r={70} tau={br} seed={5} fill="#3E3A36" power={0.8} />
         <ImpactFlash x={570} y={1080} k={br / 10} r={200} color="#DCEBF5" /></g>}
-    {br >= 0 && <Burst x={760} y={760} s={popS(t, (0.76 + 0.48 * 0.24) * d) * 0.45} text="CRACK!" size={120} fill="#FFD23F" color={RED} rot={-6} />}
+    {br >= 0 && <Burst x={780} y={1060} s={popS(t, (0.8 + 0.48 * 0.2) * d) * 0.45} text="CRACK!" size={120} fill="#FFD23F" color={RED} rot={-6} />}
     <Lyr id="s2fn" z={-0.5}><Snowfall t={t} layer="near" n={14} /></Lyr>
     <Screen><Tag x={60} y={1700} k={kk(v, 0.05, 0.35)} text="WINTER" size={56} /></Screen>
   </g>;
 };
 // 3: outside his closed hardware shop: empty pockets, a moth -> the kitchen: his wife watches him take over her stove
 const S3: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.55]);
-  if (c === 0) { const v = u / 0.55, pk = kk(v, 0.45, 0.62);
+  const u = t / d, c = cutOf(u, [0.64]);
+  if (c === 0) { const v = u / 0.64, pk = kk(v, 0.45, 0.62);
     return <g>
       <Sky l="day" id="s3s" />
       <Lyr id="s3shop" z={0.6} haze={LIGHT.day.haze}><ShopFront x={60} y={1720} w={960} sign="GOODYEAR & SON · HARDWARE" c="#4E5A6A" id="s3f" closed>
@@ -206,23 +206,23 @@ const S3: ShotFn = ({ t, d }) => {
         return <g transform={`translate(${mx} ${my})`}><ellipse cx={-14} cy={0} rx={18} ry={8 + 6 * Math.abs(Math.sin(t * 1.6))} fill="#BFB6A0" stroke={INK} strokeWidth={3} /><ellipse cx={14} cy={0} rx={18} ry={8 + 6 * Math.abs(Math.sin(t * 1.6 + 0.4))} fill="#BFB6A0" stroke={INK} strokeWidth={3} /><ellipse rx={5} ry={12} fill={INK} /></g>; })()}
       <Screen><Tag x={60} y={1700} k={kk(v, 0.08, 0.3)} text="CHARLES GOODYEAR" size={50} /></Screen>
     </g>; }
-  const v = (u - 0.55) / 0.45, put = kk(v, 0.25, 0.55);
+  const v = (u - 0.64) / 0.36, put = kk(v, 0.2, 0.5);
   return <g>
     <Sky l="interior" id="s3s2" />
     <Lyr id="s3k" z={0}><Kitchen t={t} id="s3kit" /></Lyr>
     <Stove x={780} y={KIT_FLOOR} s={1.75 * SREL} t={t} heat={0.5} id="s3stv" />
-    {ST({ t, x: 210, y: 1860, s: 1.75, id: "s3w", kit: WIFE, expr: v < 0.6 ? "sly" : "angry", look: 6, pose: { ...AKIMBO, lean: -3 } })}
+    {ST({ t, x: 210, y: 1860, s: 1.75, id: "s3w", kit: WIFE, expr: v < 0.45 ? "sly" : "angry", look: 6, pose: { ...AKIMBO, lean: -3 } })}
     {ST({ t, x: 560, y: 1860, s: 1.75, id: "s3g2", expr: "happy", look: 6, pose: PB({ armR: [60, 40], armL: [40, 50] }, { armR: [80, 20], armL: [60, 30], lean: 8 }, put),
       hold: put < 1 ? <g transform="translate(20 0)"><Pot x={0} y={40} s={0.55} t={t} id="s3pot" boil={0} /></g> : undefined })}
     {put >= 1 && <Pot x={800} y={KIT_FLOOR - STOVE_TOP * 1.75 * SREL} s={0.62} t={t} id="s3pot2" boil={0.4} />}
     <Screen><Tag x={60} y={1600} k={kk(v, 0.12, 0.35)} text="HIS LAB?" size={52} /></Screen>
-    <Screen><Tag x={60} y={1700} k={kk(v, 0.6, 0.85)} text="HIS WIFE'S KITCHEN" size={52} /></Screen>
+    <Screen><Tag x={60} y={1700} k={kk(v, 0.45, 0.65)} text="HIS WIFE'S KITCHEN" size={52} /></Screen>
   </g>;
 };
 // 4: powders tipped into the bubbling pot -> the spoon lifts a string of goo that sags and drips -> time-lapse: failed batches pile up, stink
 const S4: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.48]);
-  if (c === 0) { const v = u / 0.48, tip1 = kk(v, 0.05, 0.25) * (1 - kk(v, 0.45, 0.55)), tip2 = kk(v, 0.5, 0.7);
+  const u = t / d, c = cutOf(u, [0.45]);
+  if (c === 0) { const v = u / 0.45, tip1 = kk(v, 0.05, 0.25) * (1 - kk(v, 0.45, 0.55)), tip2 = kk(v, 0.5, 0.7);
     return <g>
       <Sky l="interior" id="s4s" />
       <Lyr id="s4k" z={1.8} haze={LIGHT.interior.haze}><g transform="translate(540 960) scale(1.6) translate(-640 -1200)"><Kitchen t={t} id="s4kit" /></g></Lyr>
@@ -235,7 +235,7 @@ const S4: ShotFn = ({ t, d }) => {
       <g transform={`translate(${820 - tip2 * 80} ${900 - tip2 * 40}) rotate(${-tip2 * 120})`}><ArmHand x={150} y={-60} rot={180} grip="fist" /><Jar x={0} y={0} s={2} label="LIME" powder="#E3E7D9" id="s4j2" /></g>
       {tip2 > 0.6 && Array.from({ length: 22 }).map((_, i) => { const q = ((t * 0.05 + i / 22) % 1); return <circle key={i} cx={650 - q * 40 + Math.sin(i) * 14} cy={860 + q * 380} r={6} fill="#E3E7D9" stroke={INK} strokeWidth={2} />; })}
     </g>; }
-  const v = (u - 0.48) / 0.52, lift = kk(v, 0.0, 0.3), lap = kk(v, 0.45, 1), n = Math.floor(lap * 7);
+  const v = (u - 0.45) / 0.55, lift = kk(v, 0.0, 0.3), lap = kk(v, 0.45, 1), n = Math.floor(lap * 7);
   return <g>
     <Sky l="interior" id="s4s2" />
     <Lyr id="s4k2" z={0}><Kitchen t={t} id="s4kit2" furn={0} /></Lyr>
@@ -253,8 +253,8 @@ const S4: ShotFn = ({ t, d }) => {
 };
 // 5: the chair and table slide out -> schoolbooks on the pawn counter -> the empty kitchen: only the teacups -> he mixes in a teacup
 const S5: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.26, 0.5, 0.75]);
-  if (c === 0) { const v = u / 0.26, go = kk(v, 0.25, 0.85);
+  const u = t / d, c = cutOf(u, [0.2, 0.47, 0.72]);
+  if (c === 0) { const v = u / 0.2, go = kk(v, 0.25, 0.85);
     return <g>
       <Sky l="interior" id="s5s" />
       <Lyr id="s5k" z={0}><Kitchen t={t} id="s5kit" furn={0} /></Lyr>
@@ -263,7 +263,7 @@ const S5: ShotFn = ({ t, d }) => {
       {ST({ t, x: 760, y: 1860, s: 1.75, id: "s5g", kit: GY_POOR, flip: true, expr: "sad", look: -6, pose: { armR: [lerp(20, 112, kk(v, 0.6, 0.9)), lerp(10, 42, kk(v, 0.6, 0.9)) + Math.sin(t * 0.6) * 18] } })}
       <Screen><Tag x={60} y={1700} k={kk(v, 0.1, 0.4)} text="SOLD" size={56} /></Screen>
     </g>; }
-  if (c === 1) { const v = (u - 0.26) / 0.24, slam = 0.22, bk = kk(v, 0, slam);
+  if (c === 1) { const v = (u - 0.2) / 0.27, slam = 0.55, bk = kk(v, 0.2, slam);
     return <g>
       <Sky l="interior" id="s5s2" />
       <Lyr id="s5p" z={0}><PawnShop t={t} id="s5pawn" /></Lyr>
@@ -271,18 +271,18 @@ const S5: ShotFn = ({ t, d }) => {
       <rect x={-400} y={1380} width={1900} height={60} fill={WOOD} stroke={INK} strokeWidth={5} />
       <Books x={lerp(-100, 420, bk)} y={1380 - (1 - bk) * 120} s={1.3} n={4} rot={(1 - bk) * -20} />
       {v > slam && <DustPuff x={420} y={1380} k={(v - slam) * 4} s={0.9} />}
-      {[0, 1, 2].map((i) => <Coin key={i} x={680 - kk(v, 0.5 + i * 0.1, 0.75 + i * 0.1) * 200} y={1360} r={26} flat={1} />)}
-      <Screen><Stamp x={540} y={1050} s={popS(t, (0.26 + 0.24 * 0.3) * d) * 0.85} text="PAWNED" rot={-8} /></Screen>
+      {[0, 1, 2].map((i) => <Coin key={i} x={680 - kk(v, 0.66 + i * 0.08, 0.8 + i * 0.07) * 200} y={1360} r={26} flat={1} />)}
+      <Screen><Stamp x={540} y={1050} s={popS(t, (0.2 + 0.27 * 0.6) * d) * 0.85} text="PAWNED" rot={-8} /></Screen>
     </g>; }
-  if (c === 2) { const v = (u - 0.5) / 0.25;
+  if (c === 2) { const v = (u - 0.47) / 0.25;
     return <g>
       <Sky l="interior" id="s5s3" />
       <Lyr id="s5k3" z={0}><Kitchen t={t} id="s5kit3" furn={0} /></Lyr>
       <Rays id="s5r" x={800} y={600} angle={30} spread={30} op={0.35} />
-      <Glints t={t} pts={[[100, 690], [276, 690], [452, 690]]} s={kk(v, 0.3, 0.6)} />
-      <Screen><Tag x={60} y={1700} k={kk(v, 0.1, 0.4)} text="KEPT: THE TEACUPS" size={50} /></Screen>
+      <Glints t={t} pts={[[100, 690], [276, 690], [452, 690]]} s={kk(v, 0.7, 0.9)} />
+      <Screen><Tag x={60} y={1700} k={kk(v, 0.15, 0.4)} text="KEPT: THE TEACUPS" size={50} /></Screen>
     </g>; }
-  const v = (u - 0.75) / 0.25;
+  const v = (u - 0.72) / 0.28;
   return <g>
     <Sky l="interior" id="s5s4" />
     <Lyr id="s5k4" z={1.4} haze={LIGHT.interior.haze}><g transform="translate(540 960) scale(1.4) translate(-540 -1100)"><Kitchen t={t} id="s5kit4" furn={0} /></g></Lyr>
@@ -293,17 +293,17 @@ const S5: ShotFn = ({ t, d }) => {
 };
 // 6: bars SLAM down -> in the cell he is still kneading a lump of rubber, determined
 const S6: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.45]), slam = 0.2, dr = eo(u / slam), tau = t - slam * d;
+  const u = t / d, c = cutOf(u, [0.53]), slam = 0.2, dr = eo(u / slam), tau = t - slam * d;
   if (c === 0) return <g>
     <Sky l="interior" id="s6s" />
     <Lyr id="s6c" z={0.4} haze={LIGHT.interior.haze}><CellWall t={t} id="s6cw" /></Lyr>
     {ST({ t, x: 540, y: 1780, s: 1.8, id: "s6g", kit: GY_POOR, expr: u > slam ? "shocked" : "worried", look: 0, pose: u > slam ? { ...HANDS_UP, hipY: 10 } : {} })}
     <Bars drop={dr} id="s6b" />
     {tau >= 0 && <DustPuff x={540} y={1720} k={tau / 26} s={1.6} spread={2.4} />}
-    <Burst x={760} y={820} s={popS(t, slam * d + 1) * 0.42} text="CLANG!" size={120} fill="#FFD23F" color={RED} rot={-6} />
+    <Burst x={800} y={1120} s={popS(t, slam * d + 1) * 0.42} text="CLANG!" size={120} fill="#FFD23F" color={RED} rot={-6} />
     <Screen><Tag x={60} y={1700} k={kk(u, 0.25, 0.4)} text="DEBTORS' PRISON" size={50} /></Screen>
   </g>;
-  const v = (u - 0.45) / 0.55, kn = Math.sin(t * 0.35);
+  const v = (u - 0.53) / 0.47, kn = Math.sin(t * 0.35);
   return <g>
     <Sky l="interior" id="s6s2" />
     <Lyr id="s6c2" z={1.2} haze={LIGHT.interior.haze}><g transform="translate(540 960) scale(1.3) translate(-500 -1100)"><CellWall t={t} id="s6cw2" /></g></Lyr>
@@ -315,8 +315,8 @@ const S6: ShotFn = ({ t, d }) => {
 };
 // 7: WOBURN 1839 (the workroom) -> he talks, waving a spoon of rubber + sulfur -> it flies off and lands on the stove
 const S7: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.34, 0.74]);
-  if (c === 0) { const v = u / 0.34;
+  const u = t / d, c = cutOf(u, [0.48, 0.84]);
+  if (c === 0) { const v = u / 0.48;
     return <g>
       <Sky l="snow" id="s7s" />
       <Lyr id="s7far" z={1.4} haze={LIGHT.snow.haze}>{Array.from({ length: 5 }).map((_, i) => <g key={i}><rect x={-300 + i * 340} y={1000 + (i % 2) * 80} width={300} height={900} fill={["#C9B79A", "#B9A688", "#D2C2A6"][i % 3]} stroke={INK} strokeWidth={5} />
@@ -329,9 +329,9 @@ const S7: ShotFn = ({ t, d }) => {
         <rect x={-400} y={1720} width={1900} height={600} fill="#EEF2F6" /><path d="M-400 1720 H 1500" stroke={INK} strokeWidth={5} /></Lyr>
       <SteamRise x={760} y={780} t={t} amt={0.6} h={500} w={120} color="#E9EEF2" id="s7ch" />
       <Lyr id="s7sn" z={-0.3}><Snowfall t={t} layer="mid" n={30} /></Lyr>
-      <Screen><Tag x={60} y={1600} k={kk(v, 0.05, 0.3)} text="WOBURN, MASSACHUSETTS" size={46} /><Tag x={60} y={1700} k={kk(v, 0.25, 0.5)} text="1839" size={56} /></Screen>
+      <Screen><Tag x={60} y={1600} k={kk(v, 0.6, 0.8)} text="WOBURN, MASSACHUSETTS" size={46} /><Tag x={60} y={1700} k={kk(v, 0.02, 0.15)} text="1839" size={56} /></Screen>
     </g>; }
-  if (c === 1) { const v = (u - 0.34) / 0.4, fling = 0.55, fq = cl((v - fling) / 0.4);
+  if (c === 1) { const v = (u - 0.48) / 0.36, fling = 0.55, fq = cl((v - fling) / 0.4);
     const sx = 690, sy = 1250, ex = 880, ey = KIT_FLOOR - STOVE_TOP * 1.7 * SREL, bx = lerp(sx, ex, fq), by = lerp(sy, ey, fq) - Math.sin(fq * Math.PI) * 340;
     return <g>
       <Sky l="interior" id="s7s2" />
@@ -343,20 +343,20 @@ const S7: ShotFn = ({ t, d }) => {
         hold: <g transform={`rotate(${v < fling ? 25 + Math.sin(t * 0.5) * 20 : 60})`}><Spoon s={0.55} goo={v < fling ? RAW : undefined} /></g> })}
       {v >= fling && fq < 1 && <g><Blob x={bx} y={by} s={1.7 * BREL} id="s7fly" rot={fq * 300} t={t} /><FallStreaks x={bx} y={by - 80} k={1} w={60} len={120} /></g>}
       <Jar x={200} y={1300} s={1} label="SULFUR" powder={SULFUR} id="s7sj" />
-      <Screen><Tag x={60} y={1700} k={kk(v, 0.05, 0.3)} text="RUBBER + SULFUR" size={50} /></Screen>
+      <Screen><Tag x={60} y={1700} k={kk(v, 0.12, 0.5)} text="RUBBER + SULFUR" size={50} /></Screen>
     </g>; }
-  const tau = t - 0.74 * d;
-  return <g><StoveECU t={t} id="s7e" tau={tau} steam={0.4} /><Burst x={760} y={1000} s={popS(t, 0.74 * d + 1) * 0.4} text="SSSS!" size={120} fill="#FFD23F" color={RED} rot={8} /></g>;
+  const tau = t - 0.84 * d;
+  return <g><StoveECU t={t} id="s7e" tau={tau} steam={0.4} /><Burst x={760} y={1000} s={popS(t, 0.84 * d + 1) * 0.4} text="SSSS!" size={120} fill="#FFD23F" color={RED} rot={8} /></g>;
 };
 // 8: it doesn't melt (he leans in, amazed) -> he opens the damper, the fire roars, it darkens and hardens -> HOT | COLD: it stays rubber
 const S8: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.3, 0.64]);
-  if (c === 0) { const v = u / 0.3;
+  const u = t / d, c = cutOf(u, [0.18, 0.56]);
+  if (c === 0) { const v = u / 0.18;
     return <g>
       <StoveECU t={t} id="s8a" tau={60 + t} heat={0.75} steam={0.3} behind={ST({ t, x: 260, y: 1720, s: 2.6, id: "s8g", expr: "shocked", look: 8, pose: { lean: 18 + 4 * kk(v, 0, 0.6), armR: [70, 40], armL: [50, 50] }, fx: ["sparkle"] })} />
       <Glints t={t} pts={[[500, 1270], [590, 1250]]} s={kk(v, 0.2, 0.5)} />
     </g>; }
-  if (c === 1) { const v = (u - 0.3) / 0.34, op = kk(v, 0.05, 0.25), roar = kk(v, 0.2, 0.4), cure = kk(v, 0.3, 0.9);
+  if (c === 1) { const v = (u - 0.18) / 0.38, op = kk(v, 0.05, 0.25), roar = kk(v, 0.2, 0.4), cure = kk(v, 0.3, 0.9);
     return <g>
       <Sky l="interior" id="s8s" />
       <Lyr id="s8w" z={1.2} haze={LIGHT.interior.haze}><g transform="translate(540 960) scale(1.3) translate(-540 -1100)"><Workroom t={t} id="s8wr" /></g></Lyr>
@@ -366,9 +366,9 @@ const S8: ShotFn = ({ t, d }) => {
       <SteamRise x={612} y={2080 - STOVE_TOP * 2.4 * SREL * 1.4 - 40} t={t} amt={0.3 + roar * 0.5} h={600} w={160} color={mixC("#F4F1EA", "#8A8278", cure * 0.6)} id="s8sm" />
       <Sparks x={600} y={1660} k={((t * 0.03) % 1) * roar} n={10} s={0.8} />
       {ST({ t, x: 210, y: 2000, s: 2.4, id: "s8g2", expr: cure > 0.5 ? "starry" : "determined", look: 6, pose: PB({ armR: [40, 40] }, { armR: [80, 30], lean: 10 }, op) })}
-      <Screen><Tag x={60} y={1700} k={kk(v, 0.4, 0.7)} text="IT HARDENS" size={56} /></Screen>
+      <Screen><Tag x={60} y={1700} k={kk(v, 0.62, 0.8)} text="IT HARDENS" size={56} /></Screen>
     </g>; }
-  const v = (u - 0.64) / 0.36, pull = Math.abs(Math.sin(v * Math.PI * 2.2)), bend = Math.abs(Math.sin(v * Math.PI * 2));
+  const v = (u - 0.56) / 0.44, pull = Math.abs(Math.sin(v * Math.PI * 2.2)), bend = Math.abs(Math.sin(v * Math.PI * 2));
   return <g>
     <Sky l="interior" id="s8s3" />
     <clipPath id="s8L"><rect x={-400} y={-400} width={940} height={2800} /></clipPath><clipPath id="s8R"><rect x={540} y={-400} width={940} height={2800} /></clipPath>
@@ -390,17 +390,17 @@ const S8: ShotFn = ({ t, d }) => {
 };
 // 9: VULCANIZATION slams in, letter by letter -> a bronze Vulcan hammers at his anvil, sparks
 const S9: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.5]);
-  if (c === 0) { const v = u / 0.5, W = "VULCANIZATION";
+  const u = t / d, c = cutOf(u, [0.58]);
+  if (c === 0) { const v = u / 0.58, W = "VULCANIZATION";
     return <g>
       <Sky l="lamp" id="s9s" />
       <StoveGlow x={540} y={1200} r={900} t={t} amt={0.9} id="s9g" />
       {Array.from({ length: 30 }).map((_, i) => { const q = ((t * 0.01 + rnd(i)) % 1); return <circle key={i} cx={rnd(i + 3) * 1080} cy={1900 - q * 1400} r={3 + rnd(i + 6) * 4} fill="#FFB347" opacity={Math.sin(q * Math.PI)} />; })}
-      {W.split("").map((ch, i) => { const at = 0.08 + i * 0.045, q = (v - at) / 0.06, k = spr(q);
+      {W.split("").map((ch, i) => { const at = 0.5 + i * 0.028, q = (v - at) / 0.06, k = spr(q);
         return q > 0 ? <g key={i} transform={`translate(${130 + i * 68} ${1100 - (1 - Math.min(1, k)) * 300}) scale(${0.5 + 0.5 * k})`}><Tx x={0} y={0} size={104} c="#FFE2B0" w={900}>{ch}</Tx></g> : null; })}
-      <Sparks x={540} y={1080} k={(v - 0.68) * 2} n={20} s={1.2} />
+      <Sparks x={540} y={1080} k={(v - 0.86) * 3} n={20} s={1.2} />
     </g>; }
-  const v = (u - 0.5) / 0.5, hm = Math.pow(Math.abs(Math.sin(t * 0.18)), 3), strike = Math.sin(t * 0.18) > 0.98;
+  const v = (u - 0.58) / 0.42, hm = Math.pow(Math.abs(Math.sin(t * 0.18)), 3), strike = Math.sin(t * 0.18) > 0.98;
   const ph = ((t * 0.18) / Math.PI) % 1;
   return <g>
     <Sky l="lamp" id="s9s2" />
@@ -416,8 +416,8 @@ const S9: ShotFn = ({ t, d }) => {
 };
 // 10: the patent (No. 3,633, 1844) + PATENTED stamp -> boots, balls, hoses pop in on the words -> a big tire rolls in
 const S10: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.36]);
-  if (c === 0) { const v = u / 0.36;
+  const u = t / d, c = cutOf(u, [0.38]);
+  if (c === 0) { const v = u / 0.38;
     return <g>
       <rect x={-400} y={-400} width={1900} height={2800} fill={WOOD} />
       {Array.from({ length: 14 }).map((_, i) => <path key={i} d={`M-400 ${-300 + i * 180} H 1500`} stroke={WOOD_D} strokeWidth={4} opacity={0.6} />)}
@@ -429,26 +429,26 @@ const S10: ShotFn = ({ t, d }) => {
         <T x={0} y={-100} size={30} w={700}>June 15, 1844</T>
         {Array.from({ length: 7 }).map((_, i) => <rect key={i} x={-270} y={-40 + i * 56} width={540 - (i % 3) * 60} height={12} rx={6} fill={INK} opacity={0.18} />)}
       </Doc>
-      <Screen><Stamp x={560} y={1380} s={popS(t, 0.36 * 0.55 * d) * 0.72} text="PATENTED" rot={-10} /></Screen>
+      <Screen><Stamp x={560} y={1380} s={popS(t, 0.25 * d) * 0.72} text="PATENTED" rot={-10} /></Screen>
     </g>; }
-  const v = (u - 0.36) / 0.64, ats = [0.08, 0.26, 0.44], tr = cl((v - 0.62) / 0.22), tx = lerp(1600, 540, eo(tr));
+  const v = (u - 0.38) / 0.62, ats = [0.08, 0.23, 0.4], tr = cl((v - 0.66) / 0.2), tx = lerp(1600, 540, eo(tr));
   const bounce = Math.abs(Math.sin(cl((v - ats[1]) / 0.3) * Math.PI * 3)) * Math.exp(-cl((v - ats[1]) / 0.3) * 2);
   return <g>
     <Sky l="day" id="s10s" />
     <Lyr id="s10fl" z={0}><rect x={-400} y={1500} width={1900} height={900} fill="#C9BBA0" /><path d="M-400 1500 H 1500" stroke={INK} strokeWidth={5} /></Lyr>
-    <g transform={`translate(220 1500) scale(${spr((v - ats[0]) * 5) * (1 - kk(v, 0.62, 0.75))})`}><Boot x={0} y={0} s={2.0} id="s10b" /></g>
+    <g transform={`translate(220 1500) scale(${spr((v - ats[0]) * 5) * (1 - kk(v, 0.66, 0.76))})`}><Boot x={0} y={0} s={2.0} id="s10b" /></g>
     <Ball x={540} y={1500 - 90 - bounce * 380} r={90} id="s10ba" squash={bounce < 0.05 && v > ats[1] ? 0.5 : 0} rot={t * 6} />
-    <g opacity={v > ats[1] ? 1 - kk(v, 0.62, 0.75) : 0} />
-    <g transform={`translate(840 1500) scale(${spr((v - ats[2]) * 5) * (1 - kk(v, 0.62, 0.75))})`}><Hose x={0} y={0} s={1.3} spray={kk(v, ats[2] + 0.05, ats[2] + 0.12)} t={t} /></g>
+    <g opacity={v > ats[1] ? 1 - kk(v, 0.66, 0.76) : 0} />
+    <g transform={`translate(840 1500) scale(${spr((v - ats[2]) * 5) * (1 - kk(v, 0.66, 0.76))})`}><Hose x={0} y={0} s={1.3} spray={kk(v, ats[2] + 0.05, ats[2] + 0.12)} t={t} /></g>
     {tr > 0 && <g><Tire x={tx} y={1500 - 380} r={380} id="s10t" rot={(tx - 540) * -0.15} brand="TIRE" />
       {tr > 0.05 && tr < 1 && [0, 1, 2].map((i) => <path key={i} d={`M${tx + 400} ${1200 + i * 90} h 260`} stroke={INK} strokeWidth={8} strokeLinecap="round" opacity={0.5} />)}
-      {tr >= 1 && <DustPuff x={540} y={1500} k={(v - 0.84) * 4} s={0.9} spread={2.2} rise={0.5} />}</g>}
+      {tr >= 1 && <DustPuff x={540} y={1500} k={(v - 0.86) * 4} s={0.9} spread={2.2} rise={0.5} />}</g>}
   </g>;
 };
 // 11: Rich? (coins rain) No. (they vanish) -> copycats -> lawsuits (gavel) -> more debt (IOUs pile up) -> more prison (bars again)
 const S11: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.26, 0.46, 0.64, 0.82]);
-  if (c === 0) { const v = u / 0.26, no = v > 0.55;
+  const u = t / d, c = cutOf(u, [0.29, 0.45, 0.62, 0.79]);
+  if (c === 0) { const v = u / 0.29, no = v > 0.55;
     return <g>
       <Sky l="interior" id="s11s" />
       <Lyr id="s11k" z={1.4} haze={LIGHT.interior.haze}><Workroom t={t} id="s11w" /></Lyr>
@@ -456,7 +456,7 @@ const S11: ShotFn = ({ t, d }) => {
       {Array.from({ length: 16 }).map((_, i) => { const q = cl(v * 1.6 - rnd(i) * 0.6), x = 100 + rnd(i + 3) * 880, y = -100 + q * 1500;
         return no ? <DustPuff key={i} x={x} y={Math.min(y, 1300)} k={(v - 0.55) * 3} s={0.4} n={4} seed={i} /> : <Coin key={i} x={x} y={y} r={34} spin={(t * 0.05 + rnd(i)) % 1} />; })}
     </g>; }
-  if (c === 1) { const v = (u - 0.26) / 0.2;
+  if (c === 1) { const v = (u - 0.29) / 0.16;
     return <g>
       <Sky l="interior" id="s11s2" />
       <Lyr id="s11k2" z={1.4} haze={LIGHT.interior.haze}><Workroom t={t} id="s11w2" /></Lyr>
@@ -465,7 +465,7 @@ const S11: ShotFn = ({ t, d }) => {
       {ST({ t, x: 130, y: 1880, s: 1.5, id: "s11g2", expr: "furious", fx: ["vein"], look: 6, pose: PS({ armR: [40, 30] }, { armR: [90, 0], lean: 6 }, v * 3) })}
       <Screen><Tag x={60} y={1700} k={kk(v, 0.05, 0.3)} text="COPYCATS" size={56} /></Screen>
     </g>; }
-  if (c === 2) { const v = (u - 0.46) / 0.18, sl = 0.3, gv = v < sl ? lerp(125, 180, Math.pow(cl(v / sl), 2)) : 180 - Math.sin(cl((v - sl) * 6) * Math.PI) * 6;
+  if (c === 2) { const v = (u - 0.45) / 0.17, sl = 0.3, gv = v < sl ? lerp(125, 180, Math.pow(cl(v / sl), 2)) : 180 - Math.sin(cl((v - sl) * 6) * Math.PI) * 6;
     return <g>
       <rect x={-400} y={-400} width={1900} height={2800} fill="#4A3A2E" />
       <rect x={-400} y={1300} width={1900} height={1200} fill={WOOD} stroke={INK} strokeWidth={5} />
@@ -476,7 +476,7 @@ const S11: ShotFn = ({ t, d }) => {
         return <g key={i} transform={`translate(${560 + Math.cos(a) * 520 * q} ${1240 + Math.sin(a) * 520 * q + 500 * q * q}) rotate(${q * 300 * (rnd(i + 2) - 0.5)})`}><rect x={-50} y={-66} width={100} height={132} fill="#F4EEDF" stroke={INK} strokeWidth={4} /></g>; })}
       <Screen><Tag x={60} y={1700} k={kk(v, 0.05, 0.3)} text="LAWSUITS" size={56} /></Screen>
     </g>; }
-  if (c === 3) { const v = (u - 0.64) / 0.18;
+  if (c === 3) { const v = (u - 0.62) / 0.17;
     return <g>
       <Sky l="interior" id="s11s4" />
       <Lyr id="s11k4" z={1.4} haze={LIGHT.interior.haze}><Workroom t={t} id="s11w4" /></Lyr>
@@ -485,7 +485,7 @@ const S11: ShotFn = ({ t, d }) => {
         return <IOU key={i} x={x} y={lerp(-100, land, eo(q))} s={1} rot={(rnd(i + 8) - 0.5) * 60 + (1 - q) * 200} amt={`$${(1 + Math.floor(rnd(i) * 9)) * 100}`} />; })}
       <Screen><Tag x={60} y={1600} k={kk(v, 0.05, 0.3)} text="MORE DEBT" size={56} /></Screen>
     </g>; }
-  const v = (u - 0.82) / 0.18, dr = eo(v / 0.3), tau = t - (0.82 + 0.3 * 0.18) * d;
+  const v = (u - 0.79) / 0.21, dr = eo(v / 0.3), tau = t - (0.79 + 0.3 * 0.21) * d;
   return <g>
     <Sky l="interior" id="s11s5" />
     <Lyr id="s11c5" z={0.4} haze={LIGHT.interior.haze}><CellWall t={t} id="s11cw" /></Lyr>
@@ -497,7 +497,7 @@ const S11: ShotFn = ({ t, d }) => {
 };
 // 12: rain on the headstone (1800-1860) -> a ledger counting up to $200,000
 const S12: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.52]);
+  const u = t / d, c = cutOf(u, [0.45]);
   if (c === 0) return <g>
     <Sky l="night" id="s12s" />
     <Lyr id="s12far" z={1.6} haze={LIGHT.night.haze}>{Array.from({ length: 7 }).map((_, i) => <path key={i} d={`M${-200 + i * 220} 1500 V ${1300 - (i % 3) * 40} Q ${-140 + i * 220} ${1240 - (i % 3) * 40} ${-80 + i * 220} ${1300 - (i % 3) * 40} V 1500 Z`} fill="#4A556A" />)}
@@ -506,7 +506,7 @@ const S12: ShotFn = ({ t, d }) => {
     <Rain t={t} n={90} op={0.5} />
     <Screen><Tag x={60} y={1700} k={kk(u, 0.05, 0.2)} text="1860" size={56} /></Screen>
   </g>;
-  const v = (u - 0.52) / 0.48, n = Math.round(200000 * eo(kk(v, 0.05, 0.75))), str = "$" + n.toLocaleString("en-US");
+  const v = (u - 0.45) / 0.55, n = Math.round(200000 * eo(kk(v, 0.05, 0.75))), str = "$" + n.toLocaleString("en-US");
   return <g>
     <rect x={-400} y={-400} width={1900} height={2800} fill="#3A2E26" />
     <Doc x={540} y={1050} w={760} h={1000} rot={2}>
@@ -520,33 +520,33 @@ const S12: ShotFn = ({ t, d }) => {
 };
 // 13: calendar 1860 -> 1898; the Akron factory, the sign drops in -> a single coin rolls past his headstone and falls flat
 const S13: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.24, 0.66]);
+  const u = t / d, c = cutOf(u, [0.24, 0.7]);
   if (c === 0) { const v = u / 0.24;
     return <g><rect x={-400} y={-400} width={1900} height={2800} fill="#E9E2D2" /><Calendar x={540} y={800} s={2.2} year={1860} next={1898} flip={kk(v, 0.25, 0.75)} />
-      <Screen><Tag x={60} y={1700} k={kk(v, 0.6, 0.9)} text="38 YEARS LATER" size={52} /></Screen></g>; }
-  if (c === 1) { const v = (u - 0.24) / 0.42, sg = spr((v - 0.35) * 2.2);
+      <Screen><Tag x={60} y={1700} k={kk(v, 0.05, 0.3)} text="38 YEARS LATER" size={52} /></Screen></g>; }
+  if (c === 1) { const v = (u - 0.24) / 0.46, sg = spr((v - 0.7) * 3.5);
     return <g>
       <Sky l="sunset" id="s13s" />
       <Lyr id="s13fac" z={0}><Factory x={540} y={1700} s={1.0} sign={Math.min(1, sg)} id="s13f" text="GOODYEAR TIRE & RUBBER CO." sub="AKRON, OHIO · 1898" />
         <rect x={-400} y={1700} width={1900} height={700} fill="#8A8278" /><path d="M-400 1700 H 1500" stroke={INK} strokeWidth={5} /></Lyr>
       <SteamRise x={200} y={760} t={t} amt={0.8} h={700} w={140} color="#8A8278" id="s13sm1" />
       <SteamRise x={880} y={660} t={t} amt={0.8} h={700} w={140} color="#8A8278" id="s13sm2" seed={4} />
-      {v > 0.35 && v < 0.6 && <DustPuff x={540} y={890} k={(v - 0.4) * 4} s={1.2} spread={2} />}
+      {v > 0.72 && v < 0.98 && <DustPuff x={540} y={890} k={(v - 0.74) * 4} s={1.2} spread={2} />}
       {[0, 1].map((i) => ST({ t, x: 240 + i * 600, y: 1880, s: 1.2, id: `s13w${i}`, kit: WORKER, flip: i === 1, expr: "happy", pose: walkP(t + i * 9, 9) }))}
     </g>; }
-  const v = (u - 0.66) / 0.34, rl = cl(v / 0.6), cx = lerp(1200, 700, eo(rl)), fall = cl((v - 0.6) / 0.25);
+  const v = (u - 0.7) / 0.3, rl = cl(v / 0.6), cx = lerp(1200, 700, eo(rl)), fall = cl((v - 0.6) / 0.25);
   return <g>
     <Sky l="day" id="s13s3" />
     <Lyr id="s13g" z={0}><rect x={-400} y={1720} width={1900} height={700} fill="#5E7A4A" /><Headstone x={400} y={1760} s={1.5} id="s13hs" wet={0} /></Lyr>
     <Coin x={cx} y={1712 - 55 * (1 - fall * 0.6)} r={55} rot={-(cx - 700) * 1.4 + fall * 70} flat={0} spin={fall * 0.42 + Math.sin(fall * 18) * 0.04 * (1 - fall)} />
-    <Screen><Tag x={60} y={1600} k={kk(v, 0.55, 0.8)} text="HE NEVER SAW A CENT" size={46} /></Screen>
+    <Screen><Tag x={60} y={1600} k={kk(v, 0.12, 0.4)} text="HE NEVER SAW A CENT" size={46} /></Screen>
   </g>;
 };
 // 14: TODAY: drone pull-back over roads -> a tire rolls past, close -> 1839 again: the blob slides off the spoon (= shot 1's first frame)
 const S14: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.3, 0.5]);
+  const u = t / d, c = cutOf(u, [0.2, 0.45]);
   if (c === 0) return <g><AerialRoads t={t} /><Glints t={t} pts={[[300, 380], [700, 980], [880, 1560], [330, 1590]]} s={0.9} /><Screen><Tag x={60} y={1700} k={kk(u, 0.04, 0.2)} text="TODAY" size={56} /></Screen></g>;
-  if (c === 1) { const v = (u - 0.3) / 0.2;
+  if (c === 1) { const v = (u - 0.2) / 0.25;
     return <g>
       <Sky l="day" id="s14s" />
       <Lyr id="s14bg" z={1.8} haze={LIGHT.day.haze}>{Array.from({ length: 8 }).map((_, i) => <rect key={i} x={((i * 260 - t * 30) % 2100 + 2100) % 2100 - 500} y={900 + (i % 3) * 80} width={220} height={900} fill={["#B59A82", "#9CB0C2", "#C2A890"][i % 3]} />)}</Lyr>
@@ -555,7 +555,7 @@ const S14: ShotFn = ({ t, d }) => {
       <Shimmer x={540} y={1500} w={600} h={300} t={t} amt={0.4} />
       <Screen><Tag x={60} y={1700} k={kk(v, 0.05, 0.3)} text="BILLIONS OF TIRES" size={52} /></Screen>
     </g>; }
-  return <StoveECU t={t} id="s14e" p={lerp(-1, 0, (u - 0.5) / 0.5)} />;
+  return <StoveECU t={t} id="s14e" p={lerp(-1, 0, (u - 0.45) / 0.55)} />;
 };
 
 const LINEUP: ShotFn = ({ t }) => (
@@ -576,20 +576,20 @@ export const GOODYEAR_SHOTS: { fn: ShotFn; light?: Light }[] = [
 // cameras (v8: glides through [u, lookX, lookY, zoom, roll]; keys < 0.004 apart = a cut). Shot 1 starts and shot 14 ends on K0.
 const K0: [number, number, number, number, number] = [0, 600, 900, 1.0, 0];
 export const GOODYEAR_CAMS: Cam[] = [
-  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, hits: [0.26], kr: [K0, [0.18, 580, 1080, 1.05, 2], [0.26, 560, 1240, 1.2, 0], [0.5, 545, 1260, 1.42, -2], [0.72, 545, 1250, 1.6, 0], [0.86, 560, 1240, 1.48, 2], [1, 555, 1250, 1.62, -1]] },
-  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, whips: [0.52, 0.76], hits: [0.875], kr: [[0, 540, 560, 1.3, 0], [0.16, 540, 1100, 1.0, 0], [0.5, 380, 1450, 1.25, -2], [0.52, 480, 1300, 1.0, 0], [0.75, 440, 1380, 1.35, 2], [0.76, 560, 1250, 1.1, 0], [1, 620, 1100, 1.45, -3]] },
-  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, whips: [0.55], kr: [[0, 540, 1200, 1.05, 0], [0.3, 500, 1300, 1.25, 0], [0.54, 470, 1250, 1.5, 2], [0.55, 540, 1350, 1.0, 0], [0.8, 600, 1350, 1.12, 0], [1, 450, 1400, 1.25, -2]] },
-  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, whips: [0.48], kr: [[0, 540, 1000, 1.0, 0], [0.25, 500, 1050, 1.12, 2], [0.47, 560, 1150, 1.35, -2], [0.48, 600, 1350, 1.2, 0], [0.75, 560, 1450, 1.05, 0], [1, 420, 1500, 1.3, 2]] },
-  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, whips: [0.26, 0.5, 0.75], hits: [0.33], kr: [[0, 600, 1350, 1.2, 0], [0.25, 760, 1350, 1.05, 0], [0.26, 420, 1250, 1.15, 0], [0.49, 460, 1300, 1.3, 2], [0.5, 540, 1100, 1.0, 0], [0.74, 300, 760, 1.5, 0], [0.75, 560, 1350, 1.05, 0], [1, 600, 1300, 1.18, -2]] },
-  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, hits: [0.2], kr: [[0, 540, 1150, 1.1, 0], [0.2, 540, 1250, 1.2, 0], [0.44, 540, 1300, 1.3, 2], [0.45, 560, 1350, 1.15, 0], [1, 600, 1400, 1.45, -2]] },
-  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, whips: [0.34], hits: [0.74], kr: [[0, 540, 760, 1.25, 0], [0.33, 540, 1150, 1.0, 0], [0.34, 520, 1350, 1.15, 0], [0.55, 560, 1300, 1.25, 0], [0.73, 760, 1300, 1.3, 3], [0.74, 560, 1260, 1.25, 0], [1, 545, 1250, 1.45, -2]] },
-  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, whips: [0.64], kr: [[0, 500, 1250, 1.2, 0], [0.29, 520, 1250, 1.45, 2], [0.3, 500, 1400, 1.0, 0], [0.63, 560, 1300, 1.25, -2], [0.64, 540, 1450, 1.05, 0], [1, 540, 1420, 1.15, 0]] },
-  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, hits: [0.68], kr: [[0, 540, 1050, 1.15, 0], [0.49, 540, 1050, 1.0, -2], [0.5, 520, 1000, 1.0, 0], [1, 560, 1400, 1.3, 2]] },
-  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, hits: [0.2, 0.84], whips: [0.36], kr: [[0, 540, 900, 1.1, -3], [0.2, 560, 1100, 1.2, 0], [0.35, 560, 1200, 1.3, 2], [0.36, 540, 1250, 1.0, 0], [0.7, 540, 1300, 1.0, 0], [1, 540, 1200, 1.12, 0]] },
-  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, whips: [0.26, 0.46, 0.64, 0.82], hits: [0.52, 0.87], kr: [[0, 540, 1100, 1.0, 0], [0.25, 540, 1300, 1.2, 0], [0.26, 540, 1420, 1.0, 0], [0.45, 520, 1440, 1.1, 0], [0.46, 560, 1200, 1.1, 0], [0.63, 560, 1250, 1.3, 2], [0.64, 540, 1300, 1.0, 0], [0.81, 540, 1350, 1.2, 0], [0.82, 540, 1300, 1.05, 0], [1, 540, 1300, 1.25, -2]] },
-  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, kr: [[0, 540, 1100, 1.0, 0], [0.51, 540, 1350, 1.3, 0], [0.52, 540, 1300, 1.25, 0], [1, 540, 1300, 1.0, 0]] },
-  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, whips: [0.24, 0.66], kr: [[0, 540, 960, 1.1, 0], [0.23, 540, 960, 1.0, 0], [0.24, 540, 1500, 1.15, 0], [0.65, 540, 950, 1.0, 0], [0.66, 900, 1600, 1.4, 0], [0.86, 640, 1620, 1.3, 0], [1, 520, 1580, 1.25, -2]] },
-  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, kr: [[0, 540, 960, 2.0, 0], [0.29, 540, 960, 1.0, 8], [0.3, 540, 1250, 1.2, 0], [0.49, 540, 1200, 1.05, 0], [0.5, 580, 1100, 1.25, 0], [0.85, 600, 920, 1.06, 0], [1, 600, 900, 1.0, 0]] },
+  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, hits: [0.26, 0.89], kr: [K0, [0.18, 580, 1080, 1.05, 2], [0.26, 560, 1240, 1.2, 0], [0.56, 545, 1260, 1.42, -2], [0.76, 545, 1250, 1.6, 0], [0.88, 560, 1240, 1.48, 2], [1, 555, 1250, 1.62, -1]] },
+  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, whips: [0.63, 0.8], hits: [0.896], kr: [[0, 540, 560, 1.3, 0], [0.24, 540, 1100, 1.0, 0], [0.62, 380, 1450, 1.25, -2], [0.63, 480, 1300, 1.0, 0], [0.79, 440, 1380, 1.35, 2], [0.8, 560, 1250, 1.1, 0], [1, 620, 1100, 1.45, -3]] },
+  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, whips: [0.64], kr: [[0, 540, 1200, 1.05, 0], [0.34, 500, 1300, 1.25, 0], [0.63, 470, 1250, 1.5, 2], [0.64, 540, 1350, 1.0, 0], [0.84, 600, 1350, 1.12, 0], [1, 450, 1400, 1.25, -2]] },
+  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, whips: [0.45], kr: [[0, 540, 1000, 1.0, 0], [0.24, 500, 1050, 1.12, 2], [0.44, 560, 1150, 1.35, -2], [0.45, 600, 1350, 1.2, 0], [0.73, 560, 1450, 1.05, 0], [1, 420, 1500, 1.3, 2]] },
+  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, whips: [0.2, 0.47, 0.72], hits: [0.35], kr: [[0, 600, 1350, 1.2, 0], [0.19, 760, 1350, 1.05, 0], [0.2, 420, 1250, 1.15, 0], [0.46, 460, 1300, 1.3, 2], [0.47, 540, 1100, 1.0, 0], [0.71, 300, 760, 1.5, 0], [0.72, 560, 1350, 1.05, 0], [1, 600, 1300, 1.18, -2]] },
+  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, hits: [0.2], kr: [[0, 540, 1150, 1.1, 0], [0.2, 540, 1250, 1.2, 0], [0.52, 540, 1300, 1.3, 2], [0.53, 560, 1350, 1.15, 0], [1, 600, 1400, 1.45, -2]] },
+  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, whips: [0.48], hits: [0.84], kr: [[0, 540, 760, 1.25, 0], [0.47, 540, 1150, 1.0, 0], [0.48, 520, 1350, 1.15, 0], [0.68, 560, 1300, 1.25, 0], [0.83, 760, 1300, 1.3, 3], [0.84, 560, 1260, 1.25, 0], [1, 545, 1250, 1.45, -2]] },
+  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, whips: [0.56], kr: [[0, 500, 1250, 1.2, 0], [0.17, 520, 1250, 1.45, 2], [0.18, 500, 1400, 1.0, 0], [0.55, 560, 1300, 1.25, -2], [0.56, 540, 1450, 1.05, 0], [1, 540, 1420, 1.15, 0]] },
+  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, hits: [0.37, 0.75], kr: [[0, 540, 1050, 1.15, 0], [0.57, 540, 1050, 1.0, -2], [0.58, 520, 1000, 1.0, 0], [1, 560, 1400, 1.3, 2]] },
+  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, hits: [0.25, 0.92], whips: [0.38], kr: [[0, 540, 900, 1.1, -3], [0.25, 560, 1100, 1.2, 0], [0.37, 560, 1200, 1.3, 2], [0.38, 540, 1250, 1.0, 0], [0.75, 540, 1300, 1.0, 0], [1, 540, 1200, 1.12, 0]] },
+  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, whips: [0.29, 0.45, 0.62, 0.79], hits: [0.5, 0.853], kr: [[0, 540, 1100, 1.0, 0], [0.28, 540, 1300, 1.2, 0], [0.29, 540, 1420, 1.0, 0], [0.44, 520, 1440, 1.1, 0], [0.45, 560, 1200, 1.1, 0], [0.61, 560, 1250, 1.3, 2], [0.62, 540, 1300, 1.0, 0], [0.78, 540, 1350, 1.2, 0], [0.79, 540, 1300, 1.05, 0], [1, 540, 1300, 1.25, -2]] },
+  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, kr: [[0, 540, 1100, 1.0, 0], [0.44, 540, 1350, 1.3, 0], [0.45, 540, 1300, 1.25, 0], [1, 540, 1300, 1.0, 0]] },
+  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, whips: [0.24, 0.7], hits: [0.6], kr: [[0, 540, 960, 1.1, 0], [0.23, 540, 960, 1.0, 0], [0.24, 540, 1500, 1.15, 0], [0.69, 540, 950, 1.0, 0], [0.7, 900, 1600, 1.4, 0], [0.88, 640, 1620, 1.3, 0], [1, 520, 1580, 1.25, -2]] },
+  { f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, kr: [[0, 540, 960, 2.0, 0], [0.19, 540, 960, 1.0, 8], [0.2, 540, 1250, 1.2, 0], [0.44, 540, 1200, 1.05, 0], [0.45, 580, 1100, 1.25, 0], [0.85, 600, 920, 1.06, 0], [1, 600, 900, 1.0, 0]] },
 ];
 
 // words lit in the caption colour (lower case, letters/digits only)

@@ -767,3 +767,4 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   factory, headstone, anvil, coin, IOU. `engine/stick/goodyear.tsx`: 14 shots; loop = shot 14 ends with the blob sliding off
   the spoon (StoveECU p -1..0), shot 1 lets it fall. Script (199 words, about 78 s) + fact check (W Charles Goodyear,
   Vulcanization, Goodyear Tire; ConnecticutHistory.org) + storyboard (54 frames + lineup, JPG). GATE: owner records the voice.
+- 2026-12-06 Short #8 voice done: words fixed (schoolbooks, teacups, $200,000 spoken), all cuts/whips/impacts synced to the words, 6 new procedural sounds (sizzle, clang, bubble, squeak, coinroll, anvil), 138 sound events; render 90.3 s, QC clean (-15.8 LUFS, no black/freeze), covers + upload.md. Bursts moved below the captions after the frame check.

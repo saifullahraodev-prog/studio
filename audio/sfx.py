@@ -819,3 +819,61 @@ def piano(sec=1.6):
 
 SOUNDS.update({"shatter": shatter, "crackle": crackle, "tinkle": tinkle, "pour": pour, "hiss": hiss, "putt": putt, "piano": piano})
 GAINS.update({"shatter": 0.75, "crackle": 0.6, "tinkle": 0.35, "pour": 0.4, "hiss": 0.3, "putt": 0.4, "piano": 0.4})
+
+
+# ── Short #8 (Goodyear / rubber): hot stove, goo, metal ──────────────────────
+def sizzle(sec=1.8, seed=4):
+    """Something wet hitting a hot plate: a bright hiss that swells then fades, full of tiny fat pops."""
+    rng = np.random.default_rng(seed); n = int(sec * SR); tt = _t(sec)
+    out = _bp(_noise(n), 2500, 9000) * (np.clip(tt / 0.03, 0, 1) * np.exp(-tt * 1.6)) * 0.7
+    for _ in range(int(sec * 70)):
+        t0 = rng.random() ** 1.4 * (sec - 0.02); L = int(0.006 * SR)
+        _add(out, _bp(_noise(L), 1500, 7000) * np.hanning(L) * rng.uniform(0.3, 1.0) * np.exp(-t0 * 1.2), t0)
+    return norm(out, 0.7)
+
+
+def clang(sec=1.6):
+    """Iron bars slamming shut: a low metallic hit that rings and beats."""
+    tt = _t(sec)
+    x = sum(a * np.sin(2 * np.pi * f * tt) * np.exp(-tt * dd) for f, a, dd in ((196, 1, 3), (203, 0.8, 3.2), (523, 0.5, 5), (811, 0.35, 7), (1290, 0.25, 9)))
+    x += _bp(_noise(len(tt)), 800, 5000) * np.exp(-tt * 40) * 1.2
+    return norm(x, 0.8)
+
+
+def bubble(sec=1.6, seed=6):
+    """Thick goo bubbling: low 'blup' pops at random."""
+    rng = np.random.default_rng(seed); out = np.zeros(int(sec * SR)); t = 0.0
+    while t < sec - 0.12:
+        f = rng.uniform(140, 320); L = 0.09
+        _add(out, _sine_sweep(f, f * 2.2, L, 0.6) * np.hanning(int(L * SR)) * rng.uniform(0.5, 1.0), t)
+        t += rng.uniform(0.07, 0.22)
+    return norm(out, 0.6)
+
+
+def squeak(sec=0.5):
+    """Rubber stretching / springing back: a short rising squeak."""
+    tt = _t(sec); f = 520 + 600 * (tt / sec) ** 0.7
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * (1 + 0.5 * np.sin(2 * np.pi * 38 * tt))
+    return norm(x * np.clip(tt / 0.03, 0, 1) * np.clip((sec - tt) / 0.12, 0, 1), 0.45)
+
+
+def coinroll(sec=2.0):
+    """A coin rolling on stone, then spinning flat (the rattle speeds up and stops)."""
+    out = np.zeros(int(sec * SR)); roll = sec * 0.55; t = 0.0
+    while t < roll:
+        _add(out, _ping(2400 + 300 * np.sin(t * 9), 0.05, 80) * 0.35, t); t += 0.045
+    t, gap = roll, 0.09
+    while gap > 0.008 and t < sec - 0.05:
+        _add(out, _ping(3100, 0.04, 90) * 0.6, t); t += gap; gap *= 0.86
+    return norm(out, 0.55)
+
+
+def anvil(sec=1.4):
+    """A hammer on an anvil: a bright ringing 'ting'."""
+    tt = _t(sec)
+    x = sum(a * np.sin(2 * np.pi * f * tt) * np.exp(-tt * dd) for f, a, dd in ((1180, 1, 4), (2950, 0.6, 6), (4400, 0.35, 9)))
+    return norm(x + _bp(_noise(len(tt)), 2000, 8000) * np.exp(-tt * 60), 0.7)
+
+
+SOUNDS.update({"sizzle": sizzle, "clang": clang, "bubble": bubble, "squeak": squeak, "coinroll": coinroll, "anvil": anvil})
+GAINS.update({"sizzle": 0.45, "clang": 0.7, "bubble": 0.4, "squeak": 0.35, "coinroll": 0.45, "anvil": 0.45})
