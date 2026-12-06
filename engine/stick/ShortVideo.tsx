@@ -12,8 +12,9 @@ import { GRAHAM_SHOTS } from "./graham";
 import { SPENCER_SHOTS, SPENCER_CAMS, SPENCER_KEYS } from "./spencer";
 import { COCHRANE_SHOTS, COCHRANE_CAMS, COCHRANE_KEYS } from "./cochrane";
 import { BENE_SHOTS, BENE_CAMS, BENE_KEYS } from "./benedictus";
+import { GOODYEAR_SHOTS, GOODYEAR_CAMS, GOODYEAR_KEYS } from "./goodyear";
 import { CamCtx, Grade, Light } from "./cine";
-const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS, "safety-glass": BENE_SHOTS };
+const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS, "safety-glass": BENE_SHOTS, goodyear: GOODYEAR_SHOTS };
 import { PaperBg } from "./Sheet";
 
 type Word = { w: string; s: number; e: number };
@@ -33,7 +34,30 @@ export type Cam = { f0: [number, number]; f1?: [number, number]; z0: number; z1:
   kf?: [number, number, number, number][]; foc?: [number, number][];
   // v7 (Short #7): the camera LOOKS AT (x, y) (real pans at any zoom), smoother easing, optional 5th key value = roll (degrees),
   // hits = impact moments (fractions of the beat): zoom kick + decaying shake + roll jolt; motion blur from camera speed
-  v7?: boolean; kr?: [number, number, number, number, number][]; hits?: number[]; whips?: number[] };
+  v7?: boolean; kr?: [number, number, number, number, number][]; hits?: number[]; whips?: number[];
+  // v8 (Short #8): the camera glides THROUGH its keys on one smooth curve (monotone cubic, no overshoot) and only eases at the
+  // start/end of a shot and at cuts (two keys < 0.004 apart); whip-pans overshoot a little and settle
+  v8?: boolean };
+// monotone cubic (PCHIP) through the keys of one cut segment; slopes 0 at the segment ends (ease in/out there only)
+const pchip = (ks: number[][], u: number): number[] => {
+  const n = ks.length, xs = ks.map((k) => k[0]);
+  if (n === 1 || u <= xs[0]) return ks[0].slice(1);
+  if (u >= xs[n - 1]) return ks[n - 1].slice(1);
+  let i = 0; while (i < n - 2 && u > xs[i + 1]) i++;
+  const h = xs[i + 1] - xs[i], s = (u - xs[i]) / h, h00 = 2 * s ** 3 - 3 * s ** 2 + 1, h10 = s ** 3 - 2 * s ** 2 + s, h01 = -2 * s ** 3 + 3 * s ** 2, h11 = s ** 3 - s ** 2;
+  return ks[0].slice(1).map((_, j) => {
+    const y = (k: number) => ks[k][j + 1], dl = (k: number) => (y(k + 1) - y(k)) / (xs[k + 1] - xs[k]);
+    const m = (k: number) => { if (k === 0 || k === n - 1) return 0; const a = dl(k - 1), b = dl(k); if (a * b <= 0) return 0;
+      const h0 = xs[k] - xs[k - 1], h1 = xs[k + 1] - xs[k], w1 = 2 * h1 + h0, w2 = h1 + 2 * h0; return (w1 + w2) / (w1 / a + w2 / b); };
+    return h00 * y(i) + h10 * h * m(i) + h01 * y(i + 1) + h11 * h * m(i + 1);
+  });
+};
+const keyAtS = (ks: number[][], u: number): number[] => {
+  const segs: number[][][] = [[ks[0]]];
+  for (let i = 1; i < ks.length; i++) { if (ks[i][0] - ks[i - 1][0] < 0.004) segs.push([ks[i]]); else segs[segs.length - 1].push(ks[i]); }
+  let sg = segs[0]; for (const g of segs) if (u >= g[0][0]) sg = g;
+  return pchip(sg, u);
+};
 const ez5 = (x: number) => { const k = Math.max(0, Math.min(1, x)); return k * k * k * (k * (k * 6 - 15) + 10); };
 const keyAt5 = (ks: number[][], u: number): number[] => {
   if (u <= ks[0][0]) return ks[0].slice(1);
@@ -47,6 +71,7 @@ const keyAt = <T extends number[]>(ks: T[], u: number): number[] => {
 };
 const CAMS: Record<string, Cam[]> = {
   "safety-glass": BENE_CAMS,
+  goodyear: GOODYEAR_CAMS,
   "percy-spencer": SPENCER_CAMS,
   "josephine-cochrane": COCHRANE_CAMS,
   "garrett-morgan": [
@@ -116,6 +141,7 @@ const CAMS: Record<string, Cam[]> = {
 // words to light up in the accent colour, per beat
 const KEYS: Record<string, string[][]> = {
   "safety-glass": BENE_KEYS,
+  goodyear: GOODYEAR_KEYS,
   "percy-spencer": SPENCER_KEYS,
   "josephine-cochrane": COCHRANE_KEYS,
   "garrett-morgan": [["exploded", "1916"], ["two", "rescue"], ["never"], ["gas", "head", "height"], ["nobody"], ["garrett", "morgan", "sixth"],
@@ -185,7 +211,7 @@ const camAt = (slug: string, bi: number, t: number, d: number, f: number, N: num
 };
 const camV7 = (cam: Cam, t: number, d: number, f: number, N: number) => {
   const u = t / d, ks = cam.kr ?? (cam.kf ?? [[0, cam.f0[0], cam.f0[1], cam.z0], [1, (cam.f1 ?? cam.f0)[0], (cam.f1 ?? cam.f0)[1], cam.z1]]).map((k) => [...k, 0]);
-  let [fx, fy, z, roll] = keyAt5(ks, u);
+  let [fx, fy, z, roll] = cam.v8 ? keyAtS(ks, u) : keyAt5(ks, u);
   const focus = cam.foc ? keyAt5(cam.foc, u)[0] : 0;
   let dx = 0, dy = 0;
   if (N > 0) { const per = (w: number) => (2 * Math.PI * Math.max(1, Math.round((N * w) / (2 * Math.PI)))) / N;
@@ -198,6 +224,7 @@ const camV7 = (cam: Cam, t: number, d: number, f: number, N: number) => {
   let wk = cam.whip && t < 6 ? 1 - ez5(t / 6) : 0;
   (cam.whips ?? []).forEach((w) => { const q = t - w * d; if (q >= 0 && q < 6) wk = Math.max(wk, 1 - ez5(q / 6)); });
   dx += wk * 360;
+  if (cam.v8) [...(cam.whip ? [0] : []), ...(cam.whips ?? [])].forEach((w) => { const q = t - w * d - 6; if (q >= 0 && q < 10) dx -= Math.sin((q / 10) * Math.PI) * 18 * (1 - q / 10); });
   return { fx, fy, z, dx, dy, wk, focus, roll, v7: true };
 };
 // the scene transform of a camera state (v7: look-at camera with roll; older: zoom about an anchor point)

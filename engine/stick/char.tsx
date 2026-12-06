@@ -18,7 +18,7 @@ export type Kit = { hat?: Hat; stache?: boolean; shirt?: string; stripes?: boole
   // v6 (Short #6): slim tailored body. Both legs sit UNDER a shaped shirt (no leg cap poking out over the hem), joined by a
   // trouser seat; slimmer cloth limbs (1.25x, thin outline); shaped torso (rounded shoulders, waist, hem).
   // gown = floor-length Victorian skirt with bustle (legs hidden); puff = leg-of-mutton sleeves; lace = high lace collar
-  body?: "v6" | "v7"; gown?: string; puff?: boolean; lace?: boolean; belt?: string;
+  body?: "v6" | "v7" | "v8"; gown?: string; puff?: boolean; lace?: boolean; belt?: string;
   // v7 (Short #7): smooth curved limbs (no elbow/knee hinge), idle breathing + sway; mask = WWI gas mask; still = no idle motion
   mask?: boolean; still?: boolean };
 // face extras drawn on top of the head
@@ -309,7 +309,7 @@ const BLINKY: Expr[] = ["calm", "happy", "determined", "worried", "sad", "smug",
 const blinkAt = (t: number, id: string) => { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) % 997; return (t + h) % 104 < 4; };
 export const Stick: React.FC<StickProps> = ({ trait, pose: p0, expr, id, x, y, s, t = 0, flip, look, prop = "none", shadow = true, kit = {}, fx, talk, hold, holdL, blinks = true }) => {
   const acc = ACCENT[trait], blink = blinks && BLINKY.includes(expr) && blinkAt(t, id);
-  const v7 = kit.body === "v7", v6 = kit.body === "v6" || v7, hh = hashId(id);
+  const v8 = kit.body === "v8", v7 = kit.body === "v7" || v8, v6 = kit.body === "v6" || v7, hh = hashId(id);
   // v7 idle life: breathing (tiny vertical squash), a slow head tilt and arms that drift, each character on its own phase
   const p: Pose = v7 && !kit.still ? { ...p0, tilt: p0.tilt + Math.sin(t * 0.07 + hh) * 2.2, armL: [p0.armL[0] + Math.sin(t * 0.09 + hh) * 3, p0.armL[1] + Math.sin(t * 0.11 + hh) * 4],
     armR: [p0.armR[0] + Math.sin(t * 0.085 + hh + 1.3) * 3, p0.armR[1] + Math.sin(t * 0.1 + hh + 2) * 4], sy: (p0.sy ?? 1) * (1 + Math.sin(t * 0.13 + hh) * 0.012) } : p0;
@@ -349,7 +349,15 @@ export const Stick: React.FC<StickProps> = ({ trait, pose: p0, expr, id, x, y, s
       <path d={`M${a[0] + 4} ${a[1] + 2} L ${b[0] + 4} ${b[1]}`} stroke="#ffffff" strokeWidth={4} opacity={0.18} strokeLinecap="round" /></g>;
   };
   const backC = (c?: string) => (c ? shadeOf(c, 0.74) : undefined);
-  const HandBall = ({ h, back }: { h: P; back?: boolean }) => kit.soft
+  // v8 (Short #8): mitten hands (palm + thumb) that turn with the forearm instead of round balls
+  const handDir = (a: P, b: P, c: P) => { const q = v7 ? add(mul(b, 1.5), mul(add(a, c), -0.25)) : b; return Math.atan2(c[1] - q[1], c[0] - q[0]) * 180 / Math.PI; };
+  const Mitt = ({ h, ang, back }: { h: P; ang: number; back?: boolean }) => { const sk = kit.skin ?? HEAD, f = back ? shadeOf(sk, 0.85) : sk, th = back ? 1 : -1;
+    return <g transform={`translate(${h[0]} ${h[1]}) rotate(${ang})`}>
+      <ellipse cx={4} cy={th * 10} rx={8} ry={5.5} transform={`rotate(${th * -38} 4 ${th * 10})`} fill={f} stroke={INK} strokeWidth={4.5} />
+      <path d="M-6 -11 Q 10 -15 20 -7 Q 26 0 20 7 Q 10 15 -6 11 Q -11 0 -6 -11 Z" fill={f} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
+      <path d="M17 -4 Q 21 0 17 4" fill="none" stroke={INK} strokeWidth={2.5} opacity={0.45} strokeLinecap="round" />
+      <path d="M0 -7 Q 8 -10 14 -6" fill="none" stroke="#fff" strokeWidth={3} opacity={0.45} strokeLinecap="round" /></g>; };
+  const HandBall = ({ h, back }: { h: P; back?: boolean }) => v8 ? <Mitt h={h} back={back} ang={back ? handDir(shoulder, aL.e, aL.h) : handDir(shoulder, aR.e, aR.h)} /> : kit.soft
     ? <g><circle cx={h[0]} cy={h[1]} r={v6 ? 13 : 15} fill={back ? shadeOf(kit.skin ?? HEAD, 0.85) : kit.skin ?? HEAD} stroke={INK} strokeWidth={5} /><circle cx={h[0] - 4} cy={h[1] - 5} r={4} fill="#fff" opacity={0.5} /></g>
     : <circle cx={h[0]} cy={h[1]} r={back ? 11 : 12} fill={back ? INK_BACK : INK} />;
   const Shoe = ({ f, sa, c }: { f: P; sa: number; c: string }) => <g transform={`translate(${f[0]} ${f[1]}) rotate(${-sa})`}>

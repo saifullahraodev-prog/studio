@@ -186,3 +186,87 @@ export const GasCloud: React.FC<{ t: number; cover: number; y: number; h?: numbe
 export const FallStreaks: React.FC<{ x: number; y: number; k: number; w?: number; len?: number }> = ({ x, y, k, w = 120, len = 260 }) =>
   k <= 0 ? null : <g opacity={0.6 * k}>{Array.from({ length: 6 }).map((_, i) => { const xx = x - w / 2 + (i / 5) * w + Math.sin(i * 2.4) * 10, l = len * (0.5 + rnd(i) * 0.5);
     return <line key={i} x1={xx} y1={y - 40 - l} x2={xx} y2={y - 40 - l * 0.2} stroke="#fff" strokeWidth={6} strokeLinecap="round" />; })}</g>;
+
+// ================= Short #8 (heat + goo): steam, sizzle, drips, shimmer, bubbles, stretchy strands, sparks =================
+// rising steam / smoke: puffs loop up from (x, y), grow and fade; amt = 0..1 strength (0 = none). Continuous in t.
+export const SteamRise: React.FC<{ x: number; y: number; t: number; amt: number; h?: number; w?: number; n?: number; color?: string; seed?: number; speed?: number; id: string }> =
+  ({ x, y, t, amt, h = 520, w = 90, n = 9, color = "#F4F1EA", seed = 1, speed = 0.012, id }) => {
+  if (amt <= 0.01) return null;
+  return (
+    <g>
+      <defs><radialGradient id={`stm-${id}`}><stop offset="0" stopColor={color} stopOpacity={0.9} /><stop offset="0.6" stopColor={color} stopOpacity={0.45} /><stop offset="1" stopColor={color} stopOpacity={0} /></radialGradient></defs>
+      {Array.from({ length: n }).map((_, i) => {
+        const q = (t * speed * (0.8 + rnd(seed + i) * 0.5) + i / n) % 1, sway = Math.sin(q * 5 + i * 1.7 + t * 0.03) * w * 0.5 * q;
+        const r = (30 + rnd(seed + i * 3) * 30) * (0.6 + q * 2.2);
+        return <circle key={i} cx={x + (rnd(seed + i * 7) - 0.5) * w + sway} cy={y - q * h} r={r} fill={`url(#stm-${id})`} opacity={amt * Math.sin(Math.min(1, q * 1.25) * Math.PI) * 0.85} />;
+      })}
+    </g>
+  );
+};
+// hot-pan sizzle: tiny bubbles pop and spit droplets around a contact line (x0..x1 at y); amt = 0..1
+export const Sizzle: React.FC<{ x0: number; x1: number; y: number; t: number; amt: number; n?: number; seed?: number; color?: string }> = ({ x0, x1, y, t, amt, n = 16, seed = 2, color = "#FFF6E0" }) => {
+  if (amt <= 0.01) return null;
+  return (
+    <g>{Array.from({ length: n }).map((_, i) => {
+      const per = 7 + rnd(seed + i) * 9, q = ((t + rnd(seed + i * 5) * per) % per) / per, bx = x0 + (x1 - x0) * rnd(seed + i * 3 + Math.floor((t + rnd(seed + i * 5) * per) / per));
+      if (q < 0.55) { const r = (3 + 7 * q) * amt; return <circle key={i} cx={bx} cy={y - r} r={r} fill={color} stroke={INK} strokeWidth={2.5} opacity={0.9} />; }
+      const k = (q - 0.55) / 0.45, a = -Math.PI / 2 + (rnd(seed + i * 9) - 0.5) * 2.2, d = 18 + 60 * k;
+      return <circle key={i} cx={bx + Math.cos(a) * d} cy={y + Math.sin(a) * d + 90 * k * k} r={3.5 * (1 - k) * amt} fill={color} opacity={1 - k} />;
+    })}</g>
+  );
+};
+// heat shimmer: wavy transparent lines rising above a hot surface
+export const Shimmer: React.FC<{ x: number; y: number; w: number; h: number; t: number; amt: number }> = ({ x, y, w, h, t, amt }) => {
+  if (amt <= 0.01) return null;
+  return <g opacity={amt * 0.16}>{Array.from({ length: 7 }).map((_, i) => { const xx = x - w / 2 + (w * (i + 0.5)) / 7, ph = t * 0.25 + i * 1.3;
+    const d = Array.from({ length: 13 }).map((_, k) => { const yy = y - (h * k) / 12; return `${k ? "L" : "M"}${(xx + Math.sin(ph + k * 0.9) * 10 * (k / 12)).toFixed(1)} ${yy.toFixed(1)}`; }).join(" ");
+    return <path key={i} d={d} fill="none" stroke="#FFFFFF" strokeWidth={4} strokeLinecap="round" opacity={0.6 * (1 - Math.abs(((t * 0.02 + i / 7) % 1) - 0.5))} />; })}</g>;
+};
+// melting drips hanging from an edge: each drip stretches down to len*grow, its bulb swells, then (fall=true) the bulb drops away and a new one forms
+export const Drips: React.FC<{ pts: [number, number][]; t: number; grow: number; len?: number; color: string; w?: number; fall?: boolean; seed?: number }> =
+  ({ pts, t, grow, len = 110, color, w = 18, fall = true, seed = 4 }) => {
+  if (grow <= 0.01) return null;
+  return (
+    <g>{pts.map(([x, y], i) => {
+      const L = len * grow * (0.6 + rnd(seed + i) * 0.7), per = 40 + rnd(seed + i * 3) * 30, q = fall ? ((t + rnd(seed + i * 7) * per) % per) / per : 1;
+      const tip = y + L * (0.55 + 0.45 * Math.min(1, q * 1.4)), bw = w * (0.7 + 0.5 * Math.min(1, q * 1.3)) * Math.min(1, grow * 1.5);
+      const drop = fall && q > 0.8 ? (q - 0.8) / 0.2 : -1;
+      const strand = `M${x - w * 0.55} ${y} Q ${x - w * 0.25} ${(y + tip) / 2} ${x - bw * 0.5} ${tip} A ${bw * 0.5} ${bw * 0.55} 0 1 0 ${x + bw * 0.5} ${tip} Q ${x + w * 0.25} ${(y + tip) / 2} ${x + w * 0.55} ${y} Z`;
+      return <g key={i}>
+        <path d={strand} fill={color} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+        <path d={`M${x - w * 0.15} ${y + 6} Q ${x - w * 0.12} ${(y + tip) / 2} ${x - bw * 0.2} ${tip - 2}`} fill="none" stroke="#fff" strokeWidth={3} opacity={0.4} strokeLinecap="round" />
+        {drop >= 0 && <circle cx={x} cy={tip + 20 + drop * drop * 260} r={bw * 0.42} fill={color} stroke={INK} strokeWidth={3.5} opacity={1 - drop * 0.3} />}
+      </g>; })}</g>
+  );
+};
+// bubbles rising in a liquid surface and popping (pot of goo): within an ellipse (cx, cy, rx); amt = boil strength
+export const Boil: React.FC<{ cx: number; cy: number; rx: number; t: number; amt: number; color: string; n?: number; seed?: number }> = ({ cx, cy, rx, t, amt, color, n = 9, seed = 6 }) => {
+  if (amt <= 0.01) return null;
+  return (
+    <g>{Array.from({ length: n }).map((_, i) => {
+      const per = 14 + rnd(seed + i) * 14, ph = (t + rnd(seed + i * 4) * per) / per, q = ph % 1, cyc = Math.floor(ph);
+      const bx = cx + (rnd(seed + i * 11 + cyc) - 0.5) * rx * 1.6, r = (8 + rnd(seed + i * 2) * 16) * amt;
+      if (q < 0.75) { const k = q / 0.75; return <g key={i}><ellipse cx={bx} cy={cy - r * k * 0.8} rx={r * (0.4 + 0.6 * k)} ry={r * (0.35 + 0.6 * k)} fill={color} stroke={INK} strokeWidth={3.5} />
+        <circle cx={bx - r * 0.3 * k} cy={cy - r * k * 0.8 - r * 0.3 * k} r={r * 0.22 * k} fill="#fff" opacity={0.6} /></g>; }
+      const k = (q - 0.75) / 0.25;
+      return <g key={i} opacity={1 - k}>{[0, 1, 2, 3, 4].map((j) => { const a = -Math.PI / 2 + (j - 2) * 0.55; return <circle key={j} cx={bx + Math.cos(a) * r * (0.6 + k * 1.6)} cy={cy - r * 0.6 + Math.sin(a) * r * (0.6 + k * 1.6) + k * k * 30} r={4 * (1 - k * 0.5)} fill={color} stroke={INK} strokeWidth={2} />; })}</g>;
+    })}</g>
+  );
+};
+// a stretchy strand between two points that sags (sag px) and thins as it stretches; snap 0..1 = it breaks and the halves recoil
+export const Strand: React.FC<{ a: [number, number]; b: [number, number]; w: number; sag: number; color: string; snap?: number }> = ({ a, b, w, sag, color, snap = 0 }) => {
+  const N = 18, len = Math.hypot(b[0] - a[0], b[1] - a[1]), thin = Math.max(0.25, Math.min(1, 160 / Math.max(1, len)));
+  const at = (s: number): [number, number] => [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s + Math.sin(s * Math.PI) * sag];
+  const wid = (s: number) => w * (0.45 + 0.55 * thin) * (1 - 0.55 * Math.sin(s * Math.PI) * (1 - thin * 0.5));
+  if (snap <= 0) return <g><Tube pts={Array.from({ length: N + 1 }).map((_, i) => at(i / N))} w={(s) => wid(s) + 8} fill={INK} /><Tube pts={Array.from({ length: N + 1 }).map((_, i) => at(i / N))} w={wid} fill={color} /></g>;
+  const r = eo(snap), half = (s0: number, s1: number) => Array.from({ length: 10 }).map((_, i) => at(s0 + (s1 - s0) * (i / 9)));
+  const L = half(0, 0.5 - 0.48 * r), R = half(0.5 + 0.48 * r, 1);
+  return <g>{[L, R].map((p, k) => <g key={k}><Tube pts={p} w={(s) => wid(s) * (1 + r * 0.4) + 8} fill={INK} /><Tube pts={p} w={(s) => wid(s) * (1 + r * 0.4)} fill={color} /></g>)}</g>;
+};
+// sparks: hot specks fly out of (x, y) and arc down (k = life 0..1)
+export const Sparks: React.FC<{ x: number; y: number; k: number; n?: number; s?: number; seed?: number; color?: string; up?: number }> = ({ x, y, k, n = 14, s = 1, seed = 8, color = "#FFC94A", up = 1 }) => {
+  if (k <= 0 || k >= 1) return null;
+  return <g>{Array.from({ length: n }).map((_, i) => { const a = -Math.PI / 2 + (rnd(seed + i) - 0.5) * 2.6, v = (180 + rnd(seed + i * 3) * 260) * s;
+    const px = x + Math.cos(a) * v * k, py = y + Math.sin(a) * v * k * up + 420 * s * k * k, tx = px - Math.cos(a) * 30 * s, ty = py - (Math.sin(a) * v * up + 840 * s * k) * 0.06;
+    return <line key={i} x1={px} y1={py} x2={tx} y2={ty} stroke={color} strokeWidth={6 * s * (1 - k)} strokeLinecap="round" />; })}</g>;
+};

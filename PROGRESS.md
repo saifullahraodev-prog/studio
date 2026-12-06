@@ -756,3 +756,14 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   audio/sfx.py (shatter, crackle, tinkle, pour, hiss, putt, piano); 95 sound events, 7 music moods; rendered
   `out/safety-glass-short.mp4` (74.2 s, no black/frozen frames, -14.9 LUFS, loop 34 dB below the caption). Cover 0:42 (split
   hammer test), alt 0:02 (SMASH!). Waiting for owner review.
+- Short #8 Charles Goodyear / vulcanized rubber (`videos/2026-12-06-sb-goodyear/`, slug `goodyear`, 2026-12-06): Short #7
+  got more viewers than the others; owner asked for more smoothness (camera, character design, more professional objects) and
+  a story that keeps viewers in the loop. Camera v8 in ShortVideo (`v8: true` with `kr`): monotone cubic (PCHIP) through the
+  keys, eases only at shot ends and cuts (keys < 0.004 apart), whip-pans overshoot and settle. char.tsx v8 (`body: "v8"`, implies
+  v7): mitten hands with a thumb, turned along the forearm. fx.tsx heat/goo FX: `SteamRise`, `Sizzle`, `Shimmer`, `Drips`,
+  `Boil`, `Strand` (stretch + snap), `Sparks`. `engine/stick/goodyear-kit.tsx` (material gradient + one shadow side + one
+  highlight + contact shadow + 5 px outline): stove, rubber blob (melt/cure/poke/stretch), teacup, pot, spoon, jars, boot
+  (melt/frost/crack), coat, mailbag, ball, hose, tire, kitchen, chair, table, books, cell + bars, pawn shop, shop front,
+  factory, headstone, anvil, coin, IOU. `engine/stick/goodyear.tsx`: 14 shots; loop = shot 14 ends with the blob sliding off
+  the spoon (StoveECU p -1..0), shot 1 lets it fall. Script (199 words, about 78 s) + fact check (W Charles Goodyear,
+  Vulcanization, Goodyear Tire; ConnecticutHistory.org) + storyboard (54 frames + lineup, JPG). GATE: owner records the voice.
