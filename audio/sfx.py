@@ -877,3 +877,25 @@ def anvil(sec=1.4):
 
 SOUNDS.update({"sizzle": sizzle, "clang": clang, "bubble": bubble, "squeak": squeak, "coinroll": coinroll, "anvil": anvil})
 GAINS.update({"sizzle": 0.45, "clang": 0.7, "bubble": 0.4, "squeak": 0.35, "coinroll": 0.45, "anvil": 0.45})
+
+
+# ── Short #9 (Greatbatch / pacemaker): scope blip, heartbeat ─────────────────
+def blip(sec=0.18):
+    """An oscilloscope / monitor blip: a short clean beep with a soft click."""
+    tt = _t(sec)
+    x = np.sin(2 * np.pi * 1320 * tt) * np.exp(-tt * 22) + 0.3 * np.sin(2 * np.pi * 2640 * tt) * np.exp(-tt * 40)
+    return norm(x * np.clip(tt / 0.003, 0, 1), 0.5)
+
+
+def heartbeat(sec=0.7):
+    """A soft 'lub-dub': two low thumps."""
+    out = np.zeros(int(sec * SR))
+    for p, f, a in ((0.0, 62, 1.0), (0.2, 74, 0.75)):
+        tt = _t(0.22)
+        x = np.sin(2 * np.pi * (f + 30 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 18) + _lp(_noise(len(tt)), 200) * np.exp(-tt * 30) * 0.4
+        _add(out, x * a, p)
+    return norm(out, 0.8)
+
+
+SOUNDS.update({"blip": blip, "heartbeat": heartbeat})
+GAINS.update({"blip": 0.35, "heartbeat": 0.7})

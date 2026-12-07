@@ -1,0 +1,1067 @@
+[
+ {
+  "word": "He",
+  "start": 0.0,
+  "end": 0.14
+ },
+ {
+  "word": "reached",
+  "start": 0.14,
+  "end": 0.54
+ },
+ {
+  "word": "into",
+  "start": 0.54,
+  "end": 0.86
+ },
+ {
+  "word": "a",
+  "start": 0.86,
+  "end": 1.02
+ },
+ {
+  "word": "box",
+  "start": 1.02,
+  "end": 1.34
+ },
+ {
+  "word": "for",
+  "start": 1.34,
+  "end": 1.6
+ },
+ {
+  "word": "one",
+  "start": 1.6,
+  "end": 2.02
+ },
+ {
+  "word": "tiny",
+  "start": 2.02,
+  "end": 2.48
+ },
+ {
+  "word": "part",
+  "start": 2.48,
+  "end": 2.88
+ },
+ {
+  "word": "and",
+  "start": 2.88,
+  "end": 3.42
+ },
+ {
+  "word": "grabbed",
+  "start": 3.42,
+  "end": 3.8
+ },
+ {
+  "word": "the",
+  "start": 3.8,
+  "end": 4.02
+ },
+ {
+  "word": "wrong",
+  "start": 4.02,
+  "end": 4.4
+ },
+ {
+  "word": "one.",
+  "start": 4.4,
+  "end": 4.86
+ },
+ {
+  "word": "Then",
+  "start": 5.4,
+  "end": 5.74
+ },
+ {
+  "word": "his",
+  "start": 5.74,
+  "end": 6.02
+ },
+ {
+  "word": "machine",
+  "start": 6.02,
+  "end": 6.52
+ },
+ {
+  "word": "started",
+  "start": 6.52,
+  "end": 7.0
+ },
+ {
+  "word": "to",
+  "start": 7.0,
+  "end": 7.26
+ },
+ {
+  "word": "beat",
+  "start": 7.26,
+  "end": 7.66
+ },
+ {
+  "word": "like",
+  "start": 7.66,
+  "end": 8.32
+ },
+ {
+  "word": "a",
+  "start": 8.32,
+  "end": 8.46
+ },
+ {
+  "word": "heart.",
+  "start": 8.46,
+  "end": 8.76
+ },
+ {
+  "word": "It's",
+  "start": 9.52,
+  "end": 9.9
+ },
+ {
+  "word": "1956,",
+  "start": 9.9,
+  "end": 10.58
+ },
+ {
+  "word": "Buffalo,",
+  "start": 11.32,
+  "end": 11.6
+ },
+ {
+  "word": "New",
+  "start": 12.0,
+  "end": 12.12
+ },
+ {
+  "word": "York.",
+  "start": 12.12,
+  "end": 12.5
+ },
+ {
+  "word": "Engineer",
+  "start": 13.02,
+  "end": 13.36
+ },
+ {
+  "word": "Wilson",
+  "start": 13.36,
+  "end": 13.94
+ },
+ {
+  "word": "Greatbatch",
+  "start": 13.94,
+  "end": 14.62
+ },
+ {
+  "word": "is",
+  "start": 14.62,
+  "end": 14.84
+ },
+ {
+  "word": "building",
+  "start": 14.84,
+  "end": 15.16
+ },
+ {
+  "word": "a",
+  "start": 15.16,
+  "end": 15.44
+ },
+ {
+  "word": "machine",
+  "start": 15.44,
+  "end": 15.96
+ },
+ {
+  "word": "to",
+  "start": 15.96,
+  "end": 16.22
+ },
+ {
+  "word": "record",
+  "start": 16.22,
+  "end": 16.66
+ },
+ {
+  "word": "heart",
+  "start": 16.66,
+  "end": 16.98
+ },
+ {
+  "word": "sounds.",
+  "start": 16.98,
+  "end": 17.4
+ },
+ {
+  "word": "He",
+  "start": 17.9,
+  "end": 18.2
+ },
+ {
+  "word": "needs",
+  "start": 18.2,
+  "end": 18.52
+ },
+ {
+  "word": "a",
+  "start": 18.52,
+  "end": 18.7
+ },
+ {
+  "word": "ten-thousand-ohm",
+  "start": 18.7,
+  "end": 20.12
+ },
+ {
+  "word": "resistor.",
+  "start": 20.12,
+  "end": 20.46
+ },
+ {
+  "word": "He",
+  "start": 20.94,
+  "end": 21.22
+ },
+ {
+  "word": "grabs",
+  "start": 21.22,
+  "end": 21.64
+ },
+ {
+  "word": "one",
+  "start": 21.64,
+  "end": 22.02
+ },
+ {
+  "word": "a",
+  "start": 22.02,
+  "end": 22.29
+ },
+ {
+  "word": "hundred",
+  "start": 22.29,
+  "end": 22.56
+ },
+ {
+  "word": "times",
+  "start": 22.56,
+  "end": 22.92
+ },
+ {
+  "word": "too",
+  "start": 22.92,
+  "end": 23.26
+ },
+ {
+  "word": "big,",
+  "start": 23.26,
+  "end": 23.6
+ },
+ {
+  "word": "one",
+  "start": 23.96,
+  "end": 24.5
+ },
+ {
+  "word": "wrong",
+  "start": 24.5,
+  "end": 25.0
+ },
+ {
+  "word": "color",
+  "start": 25.0,
+  "end": 25.4
+ },
+ {
+  "word": "stripe.",
+  "start": 25.4,
+  "end": 25.86
+ },
+ {
+  "word": "The",
+  "start": 26.38,
+  "end": 26.72
+ },
+ {
+  "word": "circuit",
+  "start": 26.72,
+  "end": 27.1
+ },
+ {
+  "word": "blips,",
+  "start": 27.1,
+  "end": 27.7
+ },
+ {
+  "word": "a",
+  "start": 28.02,
+  "end": 28.18
+ },
+ {
+  "word": "tiny",
+  "start": 28.18,
+  "end": 28.6
+ },
+ {
+  "word": "pulse,",
+  "start": 28.6,
+  "end": 28.98
+ },
+ {
+  "word": "a",
+  "start": 29.46,
+  "end": 29.56
+ },
+ {
+  "word": "second",
+  "start": 29.56,
+  "end": 30.0
+ },
+ {
+  "word": "of",
+  "start": 30.0,
+  "end": 30.18
+ },
+ {
+  "word": "silence.",
+  "start": 30.18,
+  "end": 30.6
+ },
+ {
+  "word": "Another",
+  "start": 31.18,
+  "end": 31.4
+ },
+ {
+  "word": "pulse,",
+  "start": 31.4,
+  "end": 31.88
+ },
+ {
+  "word": "over",
+  "start": 32.26,
+  "end": 32.66
+ },
+ {
+  "word": "and",
+  "start": 32.66,
+  "end": 33.02
+ },
+ {
+  "word": "over.",
+  "start": 33.02,
+  "end": 33.44
+ },
+ {
+  "word": "He",
+  "start": 34.06,
+  "end": 34.24
+ },
+ {
+  "word": "stares",
+  "start": 34.24,
+  "end": 34.62
+ },
+ {
+  "word": "at",
+  "start": 34.62,
+  "end": 34.86
+ },
+ {
+  "word": "it",
+  "start": 34.86,
+  "end": 35.02
+ },
+ {
+  "word": "and",
+  "start": 35.02,
+  "end": 35.2
+ },
+ {
+  "word": "realizes",
+  "start": 35.2,
+  "end": 35.66
+ },
+ {
+  "word": "this",
+  "start": 35.66,
+  "end": 36.62
+ },
+ {
+  "word": "could",
+  "start": 36.62,
+  "end": 36.96
+ },
+ {
+  "word": "drive",
+  "start": 36.96,
+  "end": 37.42
+ },
+ {
+  "word": "a",
+  "start": 37.42,
+  "end": 37.74
+ },
+ {
+  "word": "heart.",
+  "start": 37.74,
+  "end": 38.08
+ },
+ {
+  "word": "Back",
+  "start": 38.8,
+  "end": 39.08
+ },
+ {
+  "word": "then,",
+  "start": 39.08,
+  "end": 39.42
+ },
+ {
+  "word": "pacemakers",
+  "start": 39.86,
+  "end": 40.3
+ },
+ {
+  "word": "sat",
+  "start": 40.3,
+  "end": 40.64
+ },
+ {
+  "word": "outside",
+  "start": 40.64,
+  "end": 41.22
+ },
+ {
+  "word": "the",
+  "start": 41.22,
+  "end": 41.52
+ },
+ {
+  "word": "body,",
+  "start": 41.52,
+  "end": 41.78
+ },
+ {
+  "word": "as",
+  "start": 42.06,
+  "end": 42.22
+ },
+ {
+  "word": "big",
+  "start": 42.22,
+  "end": 42.5
+ },
+ {
+  "word": "as",
+  "start": 42.5,
+  "end": 42.76
+ },
+ {
+  "word": "a",
+  "start": 42.76,
+  "end": 42.86
+ },
+ {
+  "word": "radio.",
+  "start": 42.86,
+  "end": 43.36
+ },
+ {
+  "word": "For",
+  "start": 43.9,
+  "end": 44.1
+ },
+ {
+  "word": "almost",
+  "start": 44.1,
+  "end": 44.44
+ },
+ {
+  "word": "two",
+  "start": 44.44,
+  "end": 44.82
+ },
+ {
+  "word": "years,",
+  "start": 44.82,
+  "end": 45.32
+ },
+ {
+  "word": "nobody",
+  "start": 45.52,
+  "end": 45.86
+ },
+ {
+  "word": "wants",
+  "start": 45.86,
+  "end": 46.26
+ },
+ {
+  "word": "his",
+  "start": 46.26,
+  "end": 46.46
+ },
+ {
+  "word": "idea.",
+  "start": 46.46,
+  "end": 46.8
+ },
+ {
+  "word": "Then",
+  "start": 47.28,
+  "end": 47.64
+ },
+ {
+  "word": "a",
+  "start": 47.64,
+  "end": 47.9
+ },
+ {
+  "word": "surgeon,",
+  "start": 47.9,
+  "end": 48.24
+ },
+ {
+  "word": "William",
+  "start": 48.68,
+  "end": 48.86
+ },
+ {
+  "word": "Chardack,",
+  "start": 48.86,
+  "end": 49.44
+ },
+ {
+  "word": "says",
+  "start": 49.66,
+  "end": 49.84
+ },
+ {
+  "word": "yes.",
+  "start": 49.84,
+  "end": 50.3
+ },
+ {
+  "word": "He",
+  "start": 50.94,
+  "end": 51.14
+ },
+ {
+  "word": "quits",
+  "start": 51.14,
+  "end": 51.5
+ },
+ {
+  "word": "his",
+  "start": 51.5,
+  "end": 51.72
+ },
+ {
+  "word": "job,",
+  "start": 51.72,
+  "end": 52.06
+ },
+ {
+  "word": "takes",
+  "start": 52.4,
+  "end": 52.66
+ },
+ {
+  "word": "his",
+  "start": 52.66,
+  "end": 52.98
+ },
+ {
+  "word": "savings,",
+  "start": 52.98,
+  "end": 53.44
+ },
+ {
+  "word": "two",
+  "start": 53.9,
+  "end": 54.16
+ },
+ {
+  "word": "thousand",
+  "start": 54.16,
+  "end": 54.42
+ },
+ {
+  "word": "dollars,",
+  "start": 54.42,
+  "end": 54.68
+ },
+ {
+  "word": "and",
+  "start": 54.68,
+  "end": 54.96
+ },
+ {
+  "word": "builds",
+  "start": 54.96,
+  "end": 55.76
+ },
+ {
+  "word": "pacemakers",
+  "start": 55.76,
+  "end": 56.62
+ },
+ {
+  "word": "by",
+  "start": 56.62,
+  "end": 56.9
+ },
+ {
+  "word": "hand",
+  "start": 56.9,
+  "end": 57.38
+ },
+ {
+  "word": "in",
+  "start": 57.38,
+  "end": 57.56
+ },
+ {
+  "word": "his",
+  "start": 57.56,
+  "end": 57.72
+ },
+ {
+  "word": "barn.",
+  "start": 57.72,
+  "end": 58.02
+ },
+ {
+  "word": "His",
+  "start": 58.56,
+  "end": 58.74
+ },
+ {
+  "word": "wife",
+  "start": 58.74,
+  "end": 59.04
+ },
+ {
+  "word": "tests",
+  "start": 59.04,
+  "end": 59.54
+ },
+ {
+  "word": "them",
+  "start": 59.54,
+  "end": 59.94
+ },
+ {
+  "word": "by",
+  "start": 59.94,
+  "end": 60.18
+ },
+ {
+  "word": "tapping",
+  "start": 60.18,
+  "end": 60.6
+ },
+ {
+  "word": "them",
+  "start": 60.6,
+  "end": 60.78
+ },
+ {
+  "word": "with",
+  "start": 60.78,
+  "end": 60.92
+ },
+ {
+  "word": "a",
+  "start": 60.92,
+  "end": 61.0
+ },
+ {
+  "word": "pencil.",
+  "start": 61.0,
+  "end": 61.5
+ },
+ {
+  "word": "First,",
+  "start": 62.18,
+  "end": 62.44
+ },
+ {
+  "word": "a",
+  "start": 62.9,
+  "end": 62.98
+ },
+ {
+  "word": "dog.",
+  "start": 62.98,
+  "end": 63.3
+ },
+ {
+  "word": "The",
+  "start": 63.88,
+  "end": 63.98
+ },
+ {
+  "word": "little",
+  "start": 63.98,
+  "end": 64.22
+ },
+ {
+  "word": "box",
+  "start": 64.22,
+  "end": 64.6
+ },
+ {
+  "word": "keeps",
+  "start": 64.6,
+  "end": 65.04
+ },
+ {
+  "word": "its",
+  "start": 65.04,
+  "end": 65.34
+ },
+ {
+  "word": "heart",
+  "start": 65.34,
+  "end": 65.64
+ },
+ {
+  "word": "in",
+  "start": 65.64,
+  "end": 65.9
+ },
+ {
+  "word": "rhythm.",
+  "start": 65.9,
+  "end": 66.28
+ },
+ {
+  "word": "1960,",
+  "start": 66.9,
+  "end": 67.56
+ },
+ {
+  "word": "Frank",
+  "start": 68.28,
+  "end": 68.48
+ },
+ {
+  "word": "Henefelt,",
+  "start": 68.48,
+  "end": 69.34
+ },
+ {
+  "word": "77,",
+  "start": 69.52,
+  "end": 70.22
+ },
+ {
+  "word": "keeps",
+  "start": 70.56,
+  "end": 70.84
+ },
+ {
+  "word": "blacking",
+  "start": 70.84,
+  "end": 71.28
+ },
+ {
+  "word": "out.",
+  "start": 71.28,
+  "end": 71.66
+ },
+ {
+  "word": "His",
+  "start": 72.2,
+  "end": 72.36
+ },
+ {
+  "word": "heart",
+  "start": 72.36,
+  "end": 72.66
+ },
+ {
+  "word": "can't",
+  "start": 72.66,
+  "end": 73.06
+ },
+ {
+  "word": "keep",
+  "start": 73.06,
+  "end": 73.2
+ },
+ {
+  "word": "the",
+  "start": 73.2,
+  "end": 73.38
+ },
+ {
+  "word": "beat.",
+  "start": 73.38,
+  "end": 73.62
+ },
+ {
+  "word": "Surgeons",
+  "start": 74.16,
+  "end": 74.54
+ },
+ {
+  "word": "put",
+  "start": 74.54,
+  "end": 74.84
+ },
+ {
+  "word": "the",
+  "start": 74.84,
+  "end": 74.98
+ },
+ {
+  "word": "box",
+  "start": 74.98,
+  "end": 75.26
+ },
+ {
+  "word": "inside",
+  "start": 75.26,
+  "end": 75.92
+ },
+ {
+  "word": "his",
+  "start": 75.92,
+  "end": 76.2
+ },
+ {
+  "word": "body.",
+  "start": 76.2,
+  "end": 76.54
+ },
+ {
+  "word": "His",
+  "start": 76.94,
+  "end": 77.18
+ },
+ {
+  "word": "pulse",
+  "start": 77.18,
+  "end": 77.46
+ },
+ {
+  "word": "comes",
+  "start": 77.46,
+  "end": 77.78
+ },
+ {
+  "word": "back",
+  "start": 77.78,
+  "end": 78.14
+ },
+ {
+  "word": "strong",
+  "start": 78.14,
+  "end": 78.96
+ },
+ {
+  "word": "and",
+  "start": 78.96,
+  "end": 79.32
+ },
+ {
+  "word": "steady.",
+  "start": 79.32,
+  "end": 79.72
+ },
+ {
+  "word": "He",
+  "start": 80.3,
+  "end": 80.48
+ },
+ {
+  "word": "goes",
+  "start": 80.48,
+  "end": 80.7
+ },
+ {
+  "word": "home.",
+  "start": 80.7,
+  "end": 81.08
+ },
+ {
+  "word": "Another",
+  "start": 81.6,
+  "end": 81.98
+ },
+ {
+  "word": "patient,",
+  "start": 81.98,
+  "end": 82.5
+ },
+ {
+  "word": "a",
+  "start": 82.8,
+  "end": 82.92
+ },
+ {
+  "word": "young",
+  "start": 82.92,
+  "end": 83.22
+ },
+ {
+  "word": "factory",
+  "start": 83.22,
+  "end": 83.76
+ },
+ {
+  "word": "worker,",
+  "start": 83.76,
+  "end": 84.26
+ },
+ {
+  "word": "joins",
+  "start": 84.4,
+  "end": 84.7
+ },
+ {
+  "word": "a",
+  "start": 84.7,
+  "end": 85.1
+ },
+ {
+  "word": "bowling",
+  "start": 85.1,
+  "end": 85.54
+ },
+ {
+  "word": "team.",
+  "start": 85.54,
+  "end": 86.0
+ },
+ {
+  "word": "30",
+  "start": 86.52,
+  "end": 86.78
+ },
+ {
+  "word": "years",
+  "start": 86.78,
+  "end": 87.06
+ },
+ {
+  "word": "later,",
+  "start": 87.06,
+  "end": 87.44
+ },
+ {
+  "word": "he's",
+  "start": 87.84,
+  "end": 88.08
+ },
+ {
+  "word": "still",
+  "start": 88.08,
+  "end": 88.32
+ },
+ {
+  "word": "going",
+  "start": 88.32,
+  "end": 88.6
+ },
+ {
+  "word": "strong.",
+  "start": 88.6,
+  "end": 89.0
+ },
+ {
+  "word": "Today,",
+  "start": 89.74,
+  "end": 90.02
+ },
+ {
+  "word": "hundreds",
+  "start": 90.46,
+  "end": 90.86
+ },
+ {
+  "word": "of",
+  "start": 90.86,
+  "end": 91.14
+ },
+ {
+  "word": "thousands",
+  "start": 91.14,
+  "end": 91.64
+ },
+ {
+  "word": "of",
+  "start": 91.64,
+  "end": 91.88
+ },
+ {
+  "word": "people",
+  "start": 91.88,
+  "end": 92.14
+ },
+ {
+  "word": "get",
+  "start": 92.14,
+  "end": 92.42
+ },
+ {
+  "word": "a",
+  "start": 92.42,
+  "end": 92.52
+ },
+ {
+  "word": "pacemaker",
+  "start": 92.52,
+  "end": 93.08
+ },
+ {
+  "word": "every",
+  "start": 93.08,
+  "end": 93.64
+ },
+ {
+  "word": "year,",
+  "start": 93.64,
+  "end": 94.18
+ },
+ {
+  "word": "all",
+  "start": 94.56,
+  "end": 94.8
+ },
+ {
+  "word": "because",
+  "start": 94.8,
+  "end": 95.12
+ },
+ {
+  "word": "he",
+  "start": 95.12,
+  "end": 95.64
+ },
+ {
+  "word": "grabbed",
+  "start": 95.64,
+  "end": 96.12
+ },
+ {
+  "word": "the",
+  "start": 96.12,
+  "end": 96.46
+ },
+ {
+  "word": "wrong",
+  "start": 96.46,
+  "end": 96.88
+ },
+ {
+  "word": "part.",
+  "start": 96.88,
+  "end": 97.36
+ }
+]
