@@ -105,8 +105,9 @@ const Fleet11: Tpl = ({ t, d, p }) => {
 };
 
 /** the History of Ming: an old bound book opening on a desk in lamplight, the 44 zhang line glowing */
-const Book11: Tpl = ({ t }) => {
-  const open = ease(t / 18);
+const Book11: Tpl = ({ t, p }) => {
+  const dusty = p.mode === "dust";
+  const open = dusty ? 1 : ease(t / 18);
   return (
     <AbsoluteFill>
       <Svg>
@@ -125,8 +126,9 @@ const Book11: Tpl = ({ t }) => {
           </g>
           <circle cx={1700} cy={200} r={160} fill="#ffcf6a" opacity={0.12} />
         </Push>
-        <Dust t={t} n={30} />
-        <Grade id="bk11" warm={0.04} v={0.6} />
+        {dusty && <g><rect width={W} height={H} fill="#2a2018" opacity={0.35} /><g transform={`translate(1480 300) rotate(-8) scale(${0.6 + 0.4 * ease((t - 6) / 6)})`} opacity={ease((t - 6) / 6)}><rect x={-200} y={-80} width={400} height={160} rx={18} fill="none" stroke="#c8302a" strokeWidth={12} /><Txt x={0} y={30} s={100} c="#c8302a">1739</Txt></g><Txt x={1480} y={470} s={44} c="#f2e6c8" o={ease((t - 12) / 8)}>300+ years later</Txt></g>}
+        <Dust t={t} n={dusty ? 70 : 30} />
+        <Grade id={`bk11${dusty ? 1 : 0}`} warm={0.04} v={0.6} />
       </Svg>
     </AbsoluteFill>
   );
@@ -149,7 +151,7 @@ const Compare11: Tpl = ({ t, d, p }) => {
             <line x1={120} y1={990} x2={120 + 19 * px} y2={990} stroke="#ffd23f" strokeWidth={8} />
             <Txt x={120 + (19 * px) / 2} y={690} s={52} c="#ffd23f">19 m</Txt>
             <line x1={200 + 19 * px} y1={990} x2={200 + 19 * px + L * px * grow} y2={990} stroke={real ? "#9fd3ee" : "#ff8a5a"} strokeWidth={8} />
-            <Txt x={200 + 19 * px + (L * px * grow) / 2} y={200} s={70} c={real ? "#9fd3ee" : "#ff8a5a"} o={grow}>{real ? "60–75 m" : "130+ m ?"}</Txt>
+            <Txt x={200 + 19 * px + (L * px * grow) / 2} y={300} s={70} c={real ? "#9fd3ee" : "#ff8a5a"} o={grow}>{real ? "60–75 m" : "130+ m ?"}</Txt>
           </g>
         </Push>
         <Grade id={`cp11${real ? 1 : 0}`} warm={0.04} />

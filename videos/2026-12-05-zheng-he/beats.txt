@@ -38,3 +38,42 @@ xray11 mode=bulk || WATERTIGHT COMPARTMENTS || The hulls were divided inside int
 xray11 mode=rudder || STERN RUDDER || A large rudder at the stern steered them.
 xray11 mode=sail || BAMBOO-STIFFENED SAILS || Several masts carried sails stiffened with bamboo, which could be raised and lowered quickly.
 xray11 mode=compass || COMPASS + STAR CHARTS || And the navigators used magnetic compasses and star charts.
+# ================= PART 2 = seven voyages, the pirate, the king, the giraffe, how big were the ships. Templates: engine/shipguy/templates11b.tsx.
+# --- 4. Seven voyages
+route11 || [1405–1433] SEVEN VOYAGES || Between 1405 and 1433, Zheng He led seven of these voyages.
+route11 mode=near || || The fleets sailed to what are now Vietnam, Indonesia, Sri Lanka and India.
+route11 mode=far || ALL THE WAY TO AFRICA || Then further, to Hormuz in the Persian Gulf, to Arabia, and down the east coast of Africa, to places in what is now Somalia and Kenya.
+gifts11 || SILK · PORCELAIN || At each stop, Zheng He handed out silk, porcelain and other gifts,
+gifts11 mode=envoys || ENVOYS TO CHINA || and invited the local rulers to send envoys back to China. Many did.
+harbour11 || || Imagine being in one of those harbours when the fleet arrived. First a few sails on the horizon.
+harbour11 mode=many || DOZENS · HUNDREDS || Then dozens. Then hundreds.
+harbour11 mode=full || || Ships taller than any building in town, dropping anchor one after another, until the bay was full.
+harbour11 mode=crowd || THAT WAS THE POINT || That was the point. Nobody who saw it would forget who had sent it.
+# --- 4b. Not just gifts
+marines11 || AND AN ARMY || But the fleet wasn't only there to impress. It carried thousands of soldiers, and Zheng He used them.
+pirate11 || [1407] PALEMBANG || On the way home from the first voyage, in 1407, the fleet reached Palembang, on the island of Sumatra.
+pirate11 mode=chen || CHEN ZUYI || A Chinese pirate called Chen Zuyi controlled the port and the sea lanes around it.
+pirate11 mode=trap || A FAKE SURRENDER || According to the Ming records, Chen pretended to surrender, and planned to attack the fleet by surprise.
+pirate11 mode=strike || STRUCK FIRST || Zheng He was warned. His ships struck first, the pirate fleet was destroyed,
+pirate11 mode=chains || || and Chen Zuyi was taken back to China in chains and executed.
+lanka11 || SRI LANKA || A few years later, in Sri Lanka, a local king called Alakeshvara refused to cooperate and, by Chinese accounts, tried to seize the fleet's treasure.
+lanka11 mode=march || CAPTURED || Zheng He's troops marched on his capital, captured him, and brought him and his family back to China.
+lanka11 mode=home || GIFTS AND AN ARMY || The emperor later let him go home. But the message was clear: this fleet came with gifts, and with an army.
+giraffe11 || [1414] A GIRAFFE || And sometimes, the gifts came back in strange forms. In 1414, envoys from the East African kingdom of Malindi gave the Chinese a giraffe.
+giraffe11 mode=court || A "QILIN" || At the emperor's court, it was presented as a qilin, a lucky mythical creature, and painted by court artists.
+giraffe11 mode=pr || GOOD PUBLICITY || The emperor may not have believed it was magic. But a qilin arriving during his reign was very good publicity.
+# --- 5. How big were the ships?
+compare11 || QUESTION 1 || So, back to the first question. Were the treasure ships really more than a hundred and thirty metres long?
+book11 || 44 × 18 ZHANG || The number comes from the History of Ming, which says the biggest ships were forty-four zhang long and eighteen zhang wide.
+zhang11 || || Depending on how long you think a zhang was, that's somewhere around a hundred and twenty-five to a hundred and thirty-eight metres.
+book11 mode=dust || || But there are problems. That history was finished in 1739, more than three hundred years after the voyages.
+strain11 || TOO BIG FOR WOOD? || And many historians point out that a wooden ship that size would be almost impossible to build.
+wyoming11 || WYOMING (1909) || Here's why. The biggest wooden ship ever built that we know for certain is an American schooner called the Wyoming, launched in 1909. Its hull was about a hundred metres long.
+wyoming11 mode=storm || PUMPS, THEN A STORM || Even with modern tools and iron bracing, its hull bent so much in rough seas that it needed pumps to keep the water out. In 1924, it sank in a storm.
+wyoming11 mode=vs || EVEN LONGER? || So could fifteenth-century shipbuilders have built something even longer, out of wood alone?
+rudder11 || ONE REAL CLUE || There is one real clue. At the site of the old treasure shipyard in Nanjing, workers in the twentieth century dug up a huge wooden rudder post, about eleven metres long.
+rudder11 mode=argue || ENORMOUS? || Some researchers have used it to argue that the ships really were enormous.
+rudder11 mode=guess || A GUESS || But that calculation depends on guessing how big a rudder had to be for a ship.
+compare11 mode=real || OTHER HISTORIANS || And other historians think the treasure ships were more like sixty to seventy-five metres long.
+compare11 mode=real || STILL GIGANTIC || Which is still gigantic. Three to four times the length of the Santa María. Among the biggest wooden ships of their time, anywhere in the world.
+verdict11 || || So the honest answer is: they were huge. Probably not the hundred-and-thirty-metre monsters of the legend. But huge.
