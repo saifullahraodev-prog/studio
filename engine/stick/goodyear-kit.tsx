@@ -20,7 +20,7 @@ export const mixC = (a: string, b: string, k: number) => { const A = [1, 3, 5].m
 const Tx: React.FC<{ x: number; y: number; size: number; c?: string; w?: number; a?: "start" | "middle" | "end"; children: React.ReactNode; ls?: number; rot?: number }> = ({ x, y, size, c = INK, w = 800, a = "middle", children, ls = 0, rot = 0 }) =>
   <text x={x} y={y} fontFamily={fontFamily} fontWeight={w} fontSize={size} fill={c} textAnchor={a} letterSpacing={ls} transform={rot ? `rotate(${rot} ${x} ${y})` : undefined}>{children}</text>;
 // a horizontal material gradient (light upper-left -> base -> shadow right)
-const Mat: React.FC<{ id: string; c: string; hi?: number; lo?: number; v?: boolean }> = ({ id, c, hi = 1.22, lo = 0.7, v }) => (
+export const Mat: React.FC<{ id: string; c: string; hi?: number; lo?: number; v?: boolean }> = ({ id, c, hi = 1.22, lo = 0.7, v }) => (
   <defs><linearGradient id={id} x1="0" y1="0" x2={v ? 0 : 1} y2={v ? 1 : 0.25}>
     <stop offset="0" stopColor={mixC(c, "#FFFFFF", hi - 1)} /><stop offset="0.45" stopColor={c} /><stop offset="1" stopColor={shadeOf(c, lo)} /></linearGradient></defs>
 );
