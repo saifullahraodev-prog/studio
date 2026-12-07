@@ -38,7 +38,7 @@ export const BeatView: React.FC<{ b: Beat; t: number }> = ({ b, t }) => {
 };
 
 const QUIET_V2 = ["burn10", "wreck10", "dusk10"];
-const isV2 = (tpl: string) => /^[a-z]+10[a-d]?$/.test(tpl);
+const isV2 = (tpl: string) => /^[a-z]+1[01][a-d]?$/.test(tpl);
 /** look-v2 cut type, deterministic per cut: same scene continuing = plain cut; otherwise a mix of zoom-in, zoom-out, sideways
  * slide and plain cuts so no two transitions in a row feel the same. Mirrored in tools/shipguy_mix.py (v2_trans). */
 export const v2Trans = (i: number, tpl: string, prev?: string): "none" | "cut" | "zin" | "zout" | "slide" => {

@@ -131,7 +131,7 @@ def trans_track(tl, n):
     fps = tl["fps"]; beats = tl["beats"]
     out = np.zeros(n, dtype=np.float32)
     for i, b in enumerate(beats):
-        if not re.match(r"^[a-z]+10[a-d]?$", b["tpl"]):
+        if not re.match(r"^[a-z]+1[01][a-d]?$", b["tpl"]):
             continue
         kind = v2_trans(i, b["tpl"], beats[i - 1]["tpl"] if i else None)
         if kind in ("none", "cut"):
@@ -239,7 +239,7 @@ def main(slug: str, tracks: str = ""):
         if i > 0:
             # carrier video: the Forrestal part is quiet (a soft cut sound only, no comic sounds)
             quiet8 = tpl in ("drift8", "lifeboat8", "ladder8", "rescue8", "captain8", "dawn8", "diver8", "empty8") or (tpl == "night8" and p.get("mode") == "quiet") or (tpl == "list8" and p.get("mode") in ("deg", "high", "walls")) or tpl in ("wreck9", "dusk9") or (tpl == "athens9" and p.get("mode") in ("burn", "smoke")) or tpl in ("burn10", "wreck10", "dusk10")
-            v2 = bool(re.match(r"^[a-z]+10[a-d]?$", b["tpl"]))
+            v2 = bool(re.match(r"^[a-z]+1[01][a-d]?$", b["tpl"]))
             if not v2:
                 ev.append((t0, "whoosh", 0.15 if tpl in ("forrestal", "fremantle") or quiet8 else 0.45))
             # look v2: the transition sound comes from trans_track() (varied, not on every cut)

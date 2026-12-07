@@ -8,7 +8,7 @@ import { INK } from "./art";
 export type Hair = "none" | "short" | "curly" | "bowl" | "long" | "topknot" | "spiky" | "receding" | "wavy";
 export type Beard = "none" | "stubble" | "short" | "full" | "long" | "goatee";
 export type Stache = "none" | "thin" | "thick" | "droopy" | "curled";
-export type Helmet = "none" | "attic" | "pilos" | "corinthian" | "tiara" | "cap" | "headband";
+export type Helmet = "none" | "attic" | "pilos" | "corinthian" | "tiara" | "cap" | "headband" | "futou" | "eunuch" | "minghelm" | "straw";
 export type Look = {
   hair?: Hair; hairC?: string; beard?: Beard; beardC?: string; stache?: Stache;
   helmet?: Helmet; helmetC?: string; crest?: string; age?: number; ears?: boolean; scar?: boolean; freckles?: boolean; brows?: "thick" | "normal";
@@ -130,6 +130,36 @@ const HelmetArt: React.FC<{ look: Look; skin: string }> = ({ look }) => {
       <path d="M-20 -142 Q 40 -170 70 -132" fill={c} {...S(6)} />
       {[-1, 1].map((sd) => <path key={sd} d={`M${sd * 104} -32 Q ${sd * 118} 40 ${sd * 96} 92 L ${sd * 80} 80 Q ${sd * 92} 20 ${sd * 86} -26 Z`} fill={c} {...S(6)} />)}
     </g>
+  );
+  // ---- Ming China (Zheng He video)
+  if (h === "futou") return (
+    // official's black gauze cap with two flat wings sticking out sideways (the emperor's version gets gold trim via helmetC)
+    <g>
+      <path d="M-96 -40 Q -100 -118 0 -122 Q 100 -118 96 -40 Q 0 -66 -96 -40 Z" fill="#1e1c22" {...S(7)} />
+      <path d="M-50 -110 Q 0 -150 50 -110 Z" fill="#1e1c22" {...S(6)} />
+      {[-1, 1].map((sd) => <rect key={sd} x={sd > 0 ? 92 : -172} y={-92} width={80} height={16} rx={6} fill="#1e1c22" {...S(5)} />)}
+      {c !== "#d9a441" && <path d="M-94 -46 Q 0 -72 94 -46" stroke={c} strokeWidth={8} fill="none" />}
+    </g>
+  );
+  if (h === "eunuch") return (
+    // palace eunuch's tall black hat with a flat crown
+    <g>
+      <path d="M-92 -40 L -84 -150 Q 0 -166 84 -150 L 92 -40 Q 0 -64 -92 -40 Z" fill="#26242c" {...S(7)} />
+      <path d="M-90 -50 Q 0 -74 90 -50" stroke={c === "#d9a441" ? "#a8432f" : c} strokeWidth={10} fill="none" />
+    </g>
+  );
+  if (h === "minghelm") return (
+    // Ming soldier: round iron helmet with a spike and a red tassel, cloth neck guard at the sides
+    <g>
+      {[-1, 1].map((sd) => <path key={sd} d={`M${sd * 100} -30 Q ${sd * 118} 30 ${sd * 96} 70 L ${sd * 80} 60 Q ${sd * 92} 20 ${sd * 86} -26 Z`} fill="#8a2a24" {...S(5)} />)}
+      <path d="M-104 -30 Q -106 -128 0 -132 Q 106 -128 104 -30 Q 0 -58 -104 -30 Z" fill="#7a7f86" {...S(7)} />
+      <line x1={0} y1={-132} x2={0} y2={-176} stroke={INK} strokeWidth={8} />
+      <path d="M0 -170 q -26 10 -18 40 q 18 -14 18 -40 q 26 10 18 40 q -18 -14 -18 -40 Z" fill="#c8302a" {...S(3)} />
+    </g>
+  );
+  if (h === "straw") return (
+    // conical straw hat (sailors, farmers)
+    <g><path d="M-170 -50 Q 0 -190 170 -50 Q 0 -30 -170 -50 Z" fill="#d8b870" {...S(6)} /><path d="M-120 -66 Q 0 -150 120 -66" stroke="#b8984a" strokeWidth={4} fill="none" /></g>
   );
   if (h === "cap") return (
     <g><path d="M-102 -34 Q -104 -118 0 -120 Q 104 -118 102 -34 Q 0 -64 -102 -34 Z" fill={c} {...S(7)} /><circle cx={0} cy={-122} r={12} fill={c} {...S(5)} /></g>

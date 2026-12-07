@@ -1,0 +1,40 @@
+# The Ship Guy #10: "China Built Ships 7x Bigger Than Columbus's. Then It Stopped." (Zheng He). Look v2. Templates: engine/shipguy/templates11.tsx.
+# PART 1 = hook + the boy who became an admiral + why build a fleet + the fleet. Timing: stand-in voice until the owner's recording arrives.
+# --- 0. Hook
+col11 || 1492 || In 1492, Christopher Columbus crossed the Atlantic with three small ships.
+col11 mode=ruler || SANTA MARÍA || His flagship, the Santa María, was about nineteen metres long.
+fleet11 || 87 YEARS EARLIER || Eighty-seven years earlier, a Chinese admiral had sailed for India
+fleet11 mode=count || 250+ SHIPS · ~28,000 MEN || with more than two hundred and fifty ships and around twenty-eight thousand men.
+book11 || THE OFFICIAL HISTORY || And according to the official history of the Ming dynasty,
+compare11 || 7× LONGER? || the biggest of those ships were more than a hundred and thirty metres long. Seven times longer than Columbus's flagship.
+cards11 || || So, two questions. Could a wooden ship really be that big?
+cards11 mode=two || || And if China had a fleet like that, why did it suddenly stop sailing?
+cards11 mode=go || HERE'S WHAT WE KNOW || Here's what we actually know.
+# --- 1. The boy who became an admiral
+zheng11 || ZHENG HE || The admiral's name was Zheng He. But he wasn't born with that name.
+yunnan11 || [c. 1371] YUNNAN || He was born around 1371 in Yunnan, in the far south-west of China, into a Muslim family called Ma.
+yunnan11 mode=army || THE MING ARMY || When he was about ten, Ming armies conquered the region.
+yunnan11 mode=taken || || His father died in the fighting, and the boy was captured.
+palace11 || A EUNUCH || Like many captured boys at the time, he was made a eunuch and sent to serve in the household of a prince.
+palace11 mode=prince || ZHU DI || That prince was Zhu Di.
+palace11 mode=grow || MOST TRUSTED || The boy grew up as one of the prince's most trusted men.
+coup11 || [1402] || When Zhu Di rebelled against his own nephew, the emperor, and seized the throne in 1402, the young eunuch fought on his side.
+throne11 || THE YONGLE EMPEROR || Zhu Di became the Yongle emperor.
+throne11 mode=name || A NEW NAME || And he gave his loyal servant a new name: Zheng He.
+# --- 2. Why build a fleet?
+court11 || A USURPER? || The new emperor had a problem. He had taken the throne by force, and many people saw him as a usurper.
+throne11 mode=proud || THE RICHEST EMPIRE || So he wanted the world to see that China, under him, was the most powerful and the richest empire on earth.
+map11 || CHINA AT THE CENTRE || Foreign rulers should send gifts and envoys to his court and accept China's place at the centre.
+dock11 || THE PLAN || The plan was to send a fleet so large and so rich that nobody who saw it could doubt it.
+dock11 mode=admiral || THE ADMIRAL || And Zheng He would command it.
+# --- 3. The fleet
+fleet11 mode=sail || [1405] || In 1405, the first fleet sailed.
+numbers11 || HOW MANY SHIPS? || Sources disagree on the exact numbers: Britannica gives three hundred and seventeen ships, others around two hundred and fifty.
+numbers11 mode=crew || || About sixty of them were the giant treasure ships. On board, around twenty-eight thousand men.
+types11 || NOT JUST WARSHIPS || It wasn't just warships. There were ships carrying horses, ships carrying troops, supply ships, and ships whose main job was to carry fresh water.
+deck11 || A FLOATING CITY || It was a floating city. Doctors, interpreters, astrologers, sailors, soldiers, and officials.
+xray11 || AHEAD OF EUROPE || And the ships were built with ideas Europe would only copy much later.
+xray11 mode=bulk || WATERTIGHT COMPARTMENTS || The hulls were divided inside into watertight compartments, so one hole wouldn't sink the whole ship.
+xray11 mode=rudder || STERN RUDDER || A large rudder at the stern steered them.
+xray11 mode=sail || BAMBOO-STIFFENED SAILS || Several masts carried sails stiffened with bamboo, which could be raised and lowered quickly.
+xray11 mode=compass || COMPASS + STAR CHARTS || And the navigators used magnetic compasses and star charts.
