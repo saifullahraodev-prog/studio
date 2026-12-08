@@ -1,0 +1,1112 @@
+[
+ {
+  "word": "Before",
+  "start": 0.0,
+  "end": 0.26
+ },
+ {
+  "word": "sunrise,",
+  "start": 0.26,
+  "end": 1.0
+ },
+ {
+  "word": "a",
+  "start": 1.36,
+  "end": 1.46
+ },
+ {
+  "word": "mother",
+  "start": 1.46,
+  "end": 1.78
+ },
+ {
+  "word": "rolls",
+  "start": 1.78,
+  "end": 2.24
+ },
+ {
+  "word": "her",
+  "start": 2.24,
+  "end": 2.44
+ },
+ {
+  "word": "husband's",
+  "start": 2.44,
+  "end": 3.08
+ },
+ {
+  "word": "car",
+  "start": 3.08,
+  "end": 3.38
+ },
+ {
+  "word": "out",
+  "start": 3.38,
+  "end": 3.82
+ },
+ {
+  "word": "of",
+  "start": 3.82,
+  "end": 3.96
+ },
+ {
+  "word": "the",
+  "start": 3.96,
+  "end": 4.06
+ },
+ {
+  "word": "workshop.",
+  "start": 4.06,
+  "end": 4.62
+ },
+ {
+  "word": "Nobody",
+  "start": 5.16,
+  "end": 5.54
+ },
+ {
+  "word": "has",
+  "start": 5.54,
+  "end": 6.02
+ },
+ {
+  "word": "ever",
+  "start": 6.02,
+  "end": 6.3
+ },
+ {
+  "word": "driven",
+  "start": 6.3,
+  "end": 6.66
+ },
+ {
+  "word": "a",
+  "start": 6.66,
+  "end": 6.84
+ },
+ {
+  "word": "car",
+  "start": 6.84,
+  "end": 7.12
+ },
+ {
+  "word": "like",
+  "start": 7.12,
+  "end": 7.44
+ },
+ {
+  "word": "this",
+  "start": 7.44,
+  "end": 7.74
+ },
+ {
+  "word": "so",
+  "start": 7.74,
+  "end": 8.3
+ },
+ {
+  "word": "far.",
+  "start": 8.3,
+  "end": 8.74
+ },
+ {
+  "word": "It's",
+  "start": 9.32,
+  "end": 9.6
+ },
+ {
+  "word": "August",
+  "start": 9.6,
+  "end": 9.88
+ },
+ {
+  "word": "1888,",
+  "start": 9.88,
+  "end": 10.94
+ },
+ {
+  "word": "Mannheim,",
+  "start": 11.46,
+  "end": 11.86
+ },
+ {
+  "word": "Germany.",
+  "start": 11.92,
+  "end": 12.28
+ },
+ {
+  "word": "Her",
+  "start": 12.86,
+  "end": 13.06
+ },
+ {
+  "word": "name",
+  "start": 13.06,
+  "end": 13.38
+ },
+ {
+  "word": "is",
+  "start": 13.38,
+  "end": 13.64
+ },
+ {
+  "word": "Bertha",
+  "start": 13.64,
+  "end": 14.08
+ },
+ {
+  "word": "Benz.",
+  "start": 14.08,
+  "end": 14.86
+ },
+ {
+  "word": "Her",
+  "start": 15.18,
+  "end": 15.32
+ },
+ {
+  "word": "husband,",
+  "start": 15.32,
+  "end": 15.66
+ },
+ {
+  "word": "Karl,",
+  "start": 15.92,
+  "end": 16.22
+ },
+ {
+  "word": "built",
+  "start": 16.5,
+  "end": 16.68
+ },
+ {
+  "word": "the",
+  "start": 16.68,
+  "end": 16.9
+ },
+ {
+  "word": "first",
+  "start": 16.9,
+  "end": 17.18
+ },
+ {
+  "word": "real",
+  "start": 17.18,
+  "end": 17.58
+ },
+ {
+  "word": "car.",
+  "start": 17.58,
+  "end": 18.02
+ },
+ {
+  "word": "Her",
+  "start": 18.62,
+  "end": 18.78
+ },
+ {
+  "word": "dowry",
+  "start": 18.78,
+  "end": 19.38
+ },
+ {
+  "word": "helped",
+  "start": 19.38,
+  "end": 19.7
+ },
+ {
+  "word": "pay",
+  "start": 19.7,
+  "end": 20.04
+ },
+ {
+  "word": "for",
+  "start": 20.04,
+  "end": 20.24
+ },
+ {
+  "word": "it,",
+  "start": 20.24,
+  "end": 20.44
+ },
+ {
+  "word": "but",
+  "start": 20.68,
+  "end": 20.88
+ },
+ {
+  "word": "by",
+  "start": 20.88,
+  "end": 21.06
+ },
+ {
+  "word": "law,",
+  "start": 21.06,
+  "end": 21.42
+ },
+ {
+  "word": "she",
+  "start": 21.6,
+  "end": 21.82
+ },
+ {
+  "word": "couldn't",
+  "start": 21.82,
+  "end": 22.14
+ },
+ {
+  "word": "put",
+  "start": 22.14,
+  "end": 22.28
+ },
+ {
+  "word": "her",
+  "start": 22.28,
+  "end": 22.5
+ },
+ {
+  "word": "name",
+  "start": 22.5,
+  "end": 22.86
+ },
+ {
+  "word": "on",
+  "start": 22.86,
+  "end": 23.04
+ },
+ {
+  "word": "the",
+  "start": 23.04,
+  "end": 23.16
+ },
+ {
+  "word": "patent.",
+  "start": 23.16,
+  "end": 23.54
+ },
+ {
+  "word": "Karl",
+  "start": 24.0,
+  "end": 24.4
+ },
+ {
+  "word": "is",
+  "start": 24.4,
+  "end": 24.72
+ },
+ {
+  "word": "a",
+  "start": 24.72,
+  "end": 24.86
+ },
+ {
+  "word": "poor",
+  "start": 24.86,
+  "end": 25.12
+ },
+ {
+  "word": "salesman,",
+  "start": 25.12,
+  "end": 25.74
+ },
+ {
+  "word": "and",
+  "start": 25.84,
+  "end": 25.96
+ },
+ {
+  "word": "nobody",
+  "start": 25.96,
+  "end": 26.28
+ },
+ {
+  "word": "is",
+  "start": 26.28,
+  "end": 26.54
+ },
+ {
+  "word": "buying,",
+  "start": 26.54,
+  "end": 26.96
+ },
+ {
+  "word": "so",
+  "start": 27.32,
+  "end": 27.42
+ },
+ {
+  "word": "Bertha",
+  "start": 27.42,
+  "end": 27.86
+ },
+ {
+  "word": "decides",
+  "start": 27.86,
+  "end": 28.46
+ },
+ {
+  "word": "to",
+  "start": 28.46,
+  "end": 28.72
+ },
+ {
+  "word": "prove",
+  "start": 28.72,
+  "end": 29.06
+ },
+ {
+  "word": "the",
+  "start": 29.06,
+  "end": 29.28
+ },
+ {
+  "word": "car",
+  "start": 29.28,
+  "end": 29.5
+ },
+ {
+  "word": "works",
+  "start": 29.5,
+  "end": 29.98
+ },
+ {
+  "word": "She",
+  "start": 29.98,
+  "end": 30.66
+ },
+ {
+  "word": "takes",
+  "start": 30.66,
+  "end": 31.02
+ },
+ {
+  "word": "their",
+  "start": 31.02,
+  "end": 31.24
+ },
+ {
+  "word": "two",
+  "start": 31.24,
+  "end": 31.5
+ },
+ {
+  "word": "teenage",
+  "start": 31.5,
+  "end": 31.88
+ },
+ {
+  "word": "sons,",
+  "start": 31.88,
+  "end": 32.36
+ },
+ {
+  "word": "Eugen",
+  "start": 32.74,
+  "end": 32.96
+ },
+ {
+  "word": "and",
+  "start": 32.96,
+  "end": 33.26
+ },
+ {
+  "word": "Richard,",
+  "start": 33.26,
+  "end": 33.52
+ },
+ {
+  "word": "and",
+  "start": 33.94,
+  "end": 34.08
+ },
+ {
+  "word": "heads",
+  "start": 34.08,
+  "end": 34.4
+ },
+ {
+  "word": "for",
+  "start": 34.4,
+  "end": 34.64
+ },
+ {
+  "word": "her",
+  "start": 34.64,
+  "end": 34.82
+ },
+ {
+  "word": "mother's",
+  "start": 34.82,
+  "end": 35.2
+ },
+ {
+  "word": "house,",
+  "start": 35.2,
+  "end": 35.46
+ },
+ {
+  "word": "sixty-six",
+  "start": 35.7,
+  "end": 36.26
+ },
+ {
+  "word": "miles",
+  "start": 36.26,
+  "end": 36.8
+ },
+ {
+  "word": "away.",
+  "start": 36.8,
+  "end": 37.22
+ },
+ {
+  "word": "There",
+  "start": 37.78,
+  "end": 37.98
+ },
+ {
+  "word": "are",
+  "start": 37.98,
+  "end": 38.14
+ },
+ {
+  "word": "no",
+  "start": 38.14,
+  "end": 38.42
+ },
+ {
+  "word": "gas",
+  "start": 38.42,
+  "end": 38.86
+ },
+ {
+  "word": "stations,",
+  "start": 38.86,
+  "end": 39.3
+ },
+ {
+  "word": "so",
+  "start": 39.7,
+  "end": 39.86
+ },
+ {
+  "word": "in",
+  "start": 39.86,
+  "end": 40.02
+ },
+ {
+  "word": "Wiesloch",
+  "start": 40.02,
+  "end": 40.58
+ },
+ {
+  "word": "she",
+  "start": 40.76,
+  "end": 40.86
+ },
+ {
+  "word": "buys",
+  "start": 40.86,
+  "end": 41.08
+ },
+ {
+  "word": "fuel",
+  "start": 41.08,
+  "end": 41.48
+ },
+ {
+  "word": "at",
+  "start": 41.48,
+  "end": 41.8
+ },
+ {
+  "word": "a",
+  "start": 41.8,
+  "end": 41.9
+ },
+ {
+  "word": "pharmacy.",
+  "start": 41.9,
+  "end": 42.42
+ },
+ {
+  "word": "That",
+  "start": 42.98,
+  "end": 43.22
+ },
+ {
+  "word": "pharmacy",
+  "start": 43.22,
+  "end": 43.68
+ },
+ {
+  "word": "became",
+  "start": 43.68,
+  "end": 44.16
+ },
+ {
+  "word": "the",
+  "start": 44.16,
+  "end": 44.4
+ },
+ {
+  "word": "world's",
+  "start": 44.4,
+  "end": 45.02
+ },
+ {
+  "word": "first",
+  "start": 45.02,
+  "end": 45.36
+ },
+ {
+  "word": "filling",
+  "start": 45.36,
+  "end": 45.86
+ },
+ {
+  "word": "station.",
+  "start": 45.86,
+  "end": 46.32
+ },
+ {
+  "word": "The",
+  "start": 46.9,
+  "end": 47.08
+ },
+ {
+  "word": "fuel",
+  "start": 47.08,
+  "end": 47.4
+ },
+ {
+  "word": "line",
+  "start": 47.4,
+  "end": 47.72
+ },
+ {
+  "word": "clogs.",
+  "start": 47.72,
+  "end": 48.52
+ },
+ {
+  "word": "She",
+  "start": 48.64,
+  "end": 48.86
+ },
+ {
+  "word": "clears",
+  "start": 48.86,
+  "end": 49.2
+ },
+ {
+  "word": "it",
+  "start": 49.2,
+  "end": 49.44
+ },
+ {
+  "word": "with",
+  "start": 49.44,
+  "end": 49.62
+ },
+ {
+  "word": "her",
+  "start": 49.62,
+  "end": 49.82
+ },
+ {
+  "word": "hatpin.",
+  "start": 49.82,
+  "end": 50.3
+ },
+ {
+  "word": "A",
+  "start": 50.84,
+  "end": 50.98
+ },
+ {
+  "word": "bare",
+  "start": 50.98,
+  "end": 51.28
+ },
+ {
+  "word": "wire",
+  "start": 51.28,
+  "end": 51.64
+ },
+ {
+  "word": "needs",
+  "start": 51.64,
+  "end": 52.12
+ },
+ {
+  "word": "insulation.",
+  "start": 52.12,
+  "end": 52.74
+ },
+ {
+  "word": "She",
+  "start": 53.16,
+  "end": 53.38
+ },
+ {
+  "word": "wraps",
+  "start": 53.38,
+  "end": 53.68
+ },
+ {
+  "word": "it",
+  "start": 53.68,
+  "end": 53.96
+ },
+ {
+  "word": "with",
+  "start": 53.96,
+  "end": 54.14
+ },
+ {
+  "word": "her",
+  "start": 54.14,
+  "end": 54.34
+ },
+ {
+  "word": "garter.",
+  "start": 54.34,
+  "end": 54.9
+ },
+ {
+  "word": "The",
+  "start": 54.9,
+  "end": 55.52
+ },
+ {
+  "word": "engine",
+  "start": 55.52,
+  "end": 55.94
+ },
+ {
+  "word": "keeps",
+  "start": 55.94,
+  "end": 56.38
+ },
+ {
+  "word": "boiling",
+  "start": 56.38,
+  "end": 56.74
+ },
+ {
+  "word": "off",
+  "start": 56.74,
+  "end": 57.08
+ },
+ {
+  "word": "its",
+  "start": 57.08,
+  "end": 57.24
+ },
+ {
+  "word": "water,",
+  "start": 57.24,
+  "end": 57.62
+ },
+ {
+  "word": "so",
+  "start": 58.0,
+  "end": 58.26
+ },
+ {
+  "word": "they",
+  "start": 58.26,
+  "end": 58.4
+ },
+ {
+  "word": "refill",
+  "start": 58.4,
+  "end": 58.9
+ },
+ {
+  "word": "it",
+  "start": 58.9,
+  "end": 59.18
+ },
+ {
+  "word": "at",
+  "start": 59.18,
+  "end": 59.38
+ },
+ {
+  "word": "every",
+  "start": 59.38,
+  "end": 59.74
+ },
+ {
+  "word": "stop.",
+  "start": 59.74,
+  "end": 60.2
+ },
+ {
+  "word": "On",
+  "start": 60.78,
+  "end": 60.92
+ },
+ {
+  "word": "the",
+  "start": 60.92,
+  "end": 61.08
+ },
+ {
+  "word": "hills,",
+  "start": 61.08,
+  "end": 61.4
+ },
+ {
+  "word": "the",
+  "start": 61.7,
+  "end": 61.8
+ },
+ {
+  "word": "little",
+  "start": 61.8,
+  "end": 62.0
+ },
+ {
+  "word": "engine",
+  "start": 62.0,
+  "end": 62.38
+ },
+ {
+  "word": "is",
+  "start": 62.38,
+  "end": 62.68
+ },
+ {
+  "word": "too",
+  "start": 62.68,
+  "end": 62.92
+ },
+ {
+  "word": "weak.",
+  "start": 62.92,
+  "end": 63.26
+ },
+ {
+  "word": "The",
+  "start": 63.66,
+  "end": 63.78
+ },
+ {
+  "word": "boys",
+  "start": 63.78,
+  "end": 64.1
+ },
+ {
+  "word": "jump",
+  "start": 64.1,
+  "end": 64.52
+ },
+ {
+  "word": "out",
+  "start": 64.52,
+  "end": 64.8
+ },
+ {
+  "word": "and",
+  "start": 64.8,
+  "end": 65.04
+ },
+ {
+  "word": "push.",
+  "start": 65.04,
+  "end": 65.36
+ },
+ {
+  "word": "The",
+  "start": 65.96,
+  "end": 66.06
+ },
+ {
+  "word": "wooden",
+  "start": 66.06,
+  "end": 66.38
+ },
+ {
+  "word": "brakes",
+  "start": 66.38,
+  "end": 66.94
+ },
+ {
+  "word": "wear",
+  "start": 66.94,
+  "end": 67.36
+ },
+ {
+  "word": "out.",
+  "start": 67.36,
+  "end": 67.76
+ },
+ {
+  "word": "A",
+  "start": 68.14,
+  "end": 68.24
+ },
+ {
+  "word": "shoemaker",
+  "start": 68.24,
+  "end": 68.78
+ },
+ {
+  "word": "adds",
+  "start": 68.78,
+  "end": 69.28
+ },
+ {
+  "word": "leather,",
+  "start": 69.28,
+  "end": 69.66
+ },
+ {
+  "word": "the",
+  "start": 70.1,
+  "end": 70.22
+ },
+ {
+  "word": "world's",
+  "start": 70.22,
+  "end": 70.92
+ },
+ {
+  "word": "first",
+  "start": 70.92,
+  "end": 71.32
+ },
+ {
+  "word": "brake",
+  "start": 71.32,
+  "end": 71.78
+ },
+ {
+  "word": "linings.",
+  "start": 71.78,
+  "end": 72.44
+ },
+ {
+  "word": "After",
+  "start": 72.9,
+  "end": 73.28
+ },
+ {
+  "word": "dark,",
+  "start": 73.28,
+  "end": 73.72
+ },
+ {
+  "word": "they",
+  "start": 73.94,
+  "end": 74.06
+ },
+ {
+  "word": "roll",
+  "start": 74.06,
+  "end": 74.42
+ },
+ {
+  "word": "into",
+  "start": 74.42,
+  "end": 74.78
+ },
+ {
+  "word": "Pforzheim.",
+  "start": 74.78,
+  "end": 75.46
+ },
+ {
+  "word": "She",
+  "start": 75.88,
+  "end": 76.1
+ },
+ {
+  "word": "sends",
+  "start": 76.1,
+  "end": 76.5
+ },
+ {
+  "word": "Karl",
+  "start": 76.5,
+  "end": 76.98
+ },
+ {
+  "word": "a",
+  "start": 76.98,
+  "end": 77.3
+ },
+ {
+  "word": "telegram.",
+  "start": 77.3,
+  "end": 77.84
+ },
+ {
+  "word": "Her",
+  "start": 78.38,
+  "end": 78.6
+ },
+ {
+  "word": "trip",
+  "start": 78.6,
+  "end": 78.92
+ },
+ {
+  "word": "makes",
+  "start": 78.92,
+  "end": 79.38
+ },
+ {
+  "word": "the",
+  "start": 79.38,
+  "end": 79.6
+ },
+ {
+  "word": "news,",
+  "start": 79.6,
+  "end": 79.98
+ },
+ {
+  "word": "and",
+  "start": 80.18,
+  "end": 80.34
+ },
+ {
+  "word": "Karl",
+  "start": 80.34,
+  "end": 80.72
+ },
+ {
+  "word": "adds",
+  "start": 80.72,
+  "end": 81.24
+ },
+ {
+  "word": "a",
+  "start": 81.24,
+  "end": 81.4
+ },
+ {
+  "word": "lower",
+  "start": 81.4,
+  "end": 81.64
+ },
+ {
+  "word": "gear",
+  "start": 81.64,
+  "end": 82.1
+ },
+ {
+  "word": "for",
+  "start": 82.1,
+  "end": 82.44
+ },
+ {
+  "word": "hills.",
+  "start": 82.44,
+  "end": 82.82
+ },
+ {
+  "word": "Today,",
+  "start": 82.82,
+  "end": 83.62
+ },
+ {
+  "word": "her",
+  "start": 84.22,
+  "end": 84.4
+ },
+ {
+  "word": "road",
+  "start": 84.4,
+  "end": 84.78
+ },
+ {
+  "word": "is",
+  "start": 84.78,
+  "end": 85.08
+ },
+ {
+  "word": "the",
+  "start": 85.08,
+  "end": 85.24
+ },
+ {
+  "word": "Bertha",
+  "start": 85.24,
+  "end": 85.64
+ },
+ {
+  "word": "Benz",
+  "start": 85.64,
+  "end": 86.04
+ },
+ {
+  "word": "Memorial",
+  "start": 86.04,
+  "end": 86.48
+ },
+ {
+  "word": "Route.",
+  "start": 86.48,
+  "end": 87.02
+ },
+ {
+  "word": "It",
+  "start": 87.5,
+  "end": 87.66
+ },
+ {
+  "word": "all",
+  "start": 87.66,
+  "end": 87.84
+ },
+ {
+  "word": "started",
+  "start": 87.84,
+  "end": 88.22
+ },
+ {
+  "word": "because",
+  "start": 88.22,
+  "end": 88.66
+ },
+ {
+  "word": "a",
+  "start": 88.66,
+  "end": 88.86
+ },
+ {
+  "word": "mother",
+  "start": 88.86,
+  "end": 89.16
+ },
+ {
+  "word": "took",
+  "start": 89.16,
+  "end": 89.62
+ },
+ {
+  "word": "the",
+  "start": 89.62,
+  "end": 89.82
+ },
+ {
+  "word": "car",
+  "start": 89.82,
+  "end": 90.22
+ },
+ {
+  "word": "without",
+  "start": 90.22,
+  "end": 90.74
+ },
+ {
+  "word": "asking.",
+  "start": 90.74,
+  "end": 91.32
+ }
+]

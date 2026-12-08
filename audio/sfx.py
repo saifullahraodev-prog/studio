@@ -899,3 +899,31 @@ def heartbeat(sec=0.7):
 
 SOUNDS.update({"blip": blip, "heartbeat": heartbeat})
 GAINS.update({"blip": 0.35, "heartbeat": 0.7})
+
+
+# ── Short #10 (Bertha Benz / first long car trip): dying engine, telegraph ──
+def sputter(sec=1.4):
+    """An early engine coughing and dying: putts that slow down, miss, and stop."""
+    n = int(sec * SR); out = np.zeros(n); tt = _t(0.08); p0, k = 0.0, 0
+    while p0 < sec - 0.1:
+        if k not in (3, 5, 8):  # misfires
+            x = (np.sin(2 * np.pi * (70 - k * 2) * tt) + _lp(_noise(len(tt)), 900) * 0.9) * np.exp(-tt * 35)
+            _add(out, x * max(0.2, 1 - p0 / sec), p0)
+        p0 += 0.09 + k * 0.025; k += 1
+    return norm(out, 0.6)
+
+
+def morse(sec=1.2):
+    """A telegraph key: short and long clicky beeps."""
+    out = np.zeros(int(sec * SR)); p = 0.0
+    for L in (0.05, 0.05, 0.14, 0.05, 0.14, 0.14, 0.05, 0.05):
+        if p + L > sec:
+            break
+        tt = _t(L)
+        _add(out, np.sin(2 * np.pi * 760 * tt) * np.clip(tt / 0.004, 0, 1) * np.clip((L - tt) / 0.004, 0, 1), p)
+        p += L + 0.06
+    return norm(out, 0.45)
+
+
+SOUNDS.update({"sputter": sputter, "morse": morse})
+GAINS.update({"sputter": 0.5, "morse": 0.25})
