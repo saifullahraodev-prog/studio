@@ -643,6 +643,17 @@ def main(slug: str, tracks: str = ""):
         # Part 4 (templates10d)
         if tpl == "phalanx10" and st != "over": ev.append((t0 + 0.4, "stamp", 0.4)); ev.append((t0 + 1.4, "stamp", 0.35))
         if tpl == "wall10": ev.append((t0 + (b["dur"] / fps) * 0.5, "riser", 0.35))
+        # Zheng He (#10, templates11/11b/11c): real sounds only; the capture, the death and the decline stay quiet
+        if tpl == "coup11": ev.append((t0 + 0.3, "fire", 0.4))
+        if tpl == "pirate11" and st == "strike": ev.append((t0 + 0.4, "boom", 0.3)); ev.append((t0 + 1.0, "crunch", 0.35))
+        if tpl == "wave11": ev.append((t0 + 0.2, "boom", 0.35)); ev.append((t0 + 1.5, "boom", 0.25))
+        if tpl == "wyoming11" and st == "storm": ev.append((t0 + 0.3, "boom", 0.3))
+        if tpl == "strain11": ev.append((t0 + 0.6, "crunch", 0.25))
+        if tpl == "xray11" and st == "bulk": ev.append((t0 + 0.5, "hiss", 0.3))
+        if tpl == "compare11" or tpl == "verdict11": ev.append((t0 + 0.3, "riser", 0.25))
+        if tpl == "verdict11": ev.append((t0 + 20 / fps, "stamp", 0.5))
+        if tpl == "book11" and st == "dust": ev.append((t0 + 6 / fps, "stamp", 0.45))
+        if tpl == "numbers11": ev.append((t0 + 0.3, "ding", 0.3))
         if tpl == "hull10":
             for k in range(int(dd / 1.0)): ev.append((t0 + 0.4 + k * 1.0, "tick", 0.5))
     fx = sfx.render_events(ev, dur)[:n]
