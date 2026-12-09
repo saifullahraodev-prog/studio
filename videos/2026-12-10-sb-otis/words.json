@@ -1,0 +1,607 @@
+[
+ {
+  "word": "You've",
+  "start": 0.0,
+  "end": 0.38
+ },
+ {
+  "word": "just",
+  "start": 0.38,
+  "end": 0.54
+ },
+ {
+  "word": "asked",
+  "start": 0.54,
+  "end": 0.84
+ },
+ {
+  "word": "a",
+  "start": 0.84,
+  "end": 1.04
+ },
+ {
+  "word": "man",
+  "start": 1.04,
+  "end": 1.28
+ },
+ {
+  "word": "to",
+  "start": 1.28,
+  "end": 1.58
+ },
+ {
+  "word": "cut",
+  "start": 1.58,
+  "end": 1.82
+ },
+ {
+  "word": "the",
+  "start": 1.82,
+  "end": 2.02
+ },
+ {
+  "word": "only",
+  "start": 2.02,
+  "end": 2.38
+ },
+ {
+  "word": "rope",
+  "start": 2.38,
+  "end": 2.72
+ },
+ {
+  "word": "holding",
+  "start": 2.72,
+  "end": 3.24
+ },
+ {
+  "word": "you",
+  "start": 3.24,
+  "end": 3.52
+ },
+ {
+  "word": "up.",
+  "start": 3.52,
+  "end": 3.74
+ },
+ {
+  "word": "It's",
+  "start": 4.26,
+  "end": 4.52
+ },
+ {
+  "word": "1854,",
+  "start": 4.52,
+  "end": 5.18
+ },
+ {
+  "word": "New",
+  "start": 5.64,
+  "end": 5.74
+ },
+ {
+  "word": "York,",
+  "start": 5.74,
+  "end": 6.0
+ },
+ {
+  "word": "a",
+  "start": 6.28,
+  "end": 6.44
+ },
+ {
+  "word": "huge",
+  "start": 6.44,
+  "end": 6.84
+ },
+ {
+  "word": "crowd",
+  "start": 6.84,
+  "end": 7.22
+ },
+ {
+  "word": "is",
+  "start": 7.22,
+  "end": 7.36
+ },
+ {
+  "word": "watching.",
+  "start": 7.36,
+  "end": 7.7
+ },
+ {
+  "word": "Back",
+  "start": 8.28,
+  "end": 8.44
+ },
+ {
+  "word": "then,",
+  "start": 8.44,
+  "end": 8.78
+ },
+ {
+  "word": "if",
+  "start": 8.92,
+  "end": 9.04
+ },
+ {
+  "word": "an",
+  "start": 9.04,
+  "end": 9.14
+ },
+ {
+  "word": "elevator",
+  "start": 9.14,
+  "end": 9.4
+ },
+ {
+  "word": "rope",
+  "start": 9.4,
+  "end": 9.78
+ },
+ {
+  "word": "snapped,",
+  "start": 9.78,
+  "end": 10.02
+ },
+ {
+  "word": "you",
+  "start": 10.58,
+  "end": 10.66
+ },
+ {
+  "word": "fell.",
+  "start": 10.66,
+  "end": 11.0
+ },
+ {
+  "word": "Your",
+  "start": 11.72,
+  "end": 11.86
+ },
+ {
+  "word": "name",
+  "start": 11.86,
+  "end": 12.2
+ },
+ {
+  "word": "is",
+  "start": 12.2,
+  "end": 12.52
+ },
+ {
+  "word": "Elisha",
+  "start": 12.52,
+  "end": 13.02
+ },
+ {
+  "word": "Otis,",
+  "start": 13.02,
+  "end": 13.44
+ },
+ {
+  "word": "and",
+  "start": 13.6,
+  "end": 13.84
+ },
+ {
+  "word": "you",
+  "start": 13.84,
+  "end": 13.96
+ },
+ {
+  "word": "built",
+  "start": 13.96,
+  "end": 14.14
+ },
+ {
+  "word": "a",
+  "start": 14.14,
+  "end": 14.3
+ },
+ {
+  "word": "brake",
+  "start": 14.3,
+  "end": 14.62
+ },
+ {
+  "word": "to",
+  "start": 14.62,
+  "end": 14.9
+ },
+ {
+  "word": "stop",
+  "start": 14.9,
+  "end": 15.3
+ },
+ {
+  "word": "that.",
+  "start": 15.3,
+  "end": 15.64
+ },
+ {
+  "word": "But",
+  "start": 16.02,
+  "end": 16.22
+ },
+ {
+  "word": "orders",
+  "start": 16.22,
+  "end": 16.58
+ },
+ {
+  "word": "are",
+  "start": 16.58,
+  "end": 16.9
+ },
+ {
+  "word": "few,",
+  "start": 16.9,
+  "end": 17.22
+ },
+ {
+  "word": "so",
+  "start": 17.58,
+  "end": 17.92
+ },
+ {
+  "word": "you",
+  "start": 17.92,
+  "end": 18.12
+ },
+ {
+  "word": "prove",
+  "start": 18.12,
+  "end": 18.34
+ },
+ {
+  "word": "it",
+  "start": 18.34,
+  "end": 18.56
+ },
+ {
+  "word": "the",
+  "start": 18.56,
+  "end": 18.98
+ },
+ {
+  "word": "scary",
+  "start": 18.98,
+  "end": 19.5
+ },
+ {
+  "word": "way.",
+  "start": 19.5,
+  "end": 19.78
+ },
+ {
+  "word": "You",
+  "start": 20.22,
+  "end": 20.52
+ },
+ {
+  "word": "give",
+  "start": 20.52,
+  "end": 20.68
+ },
+ {
+  "word": "the",
+  "start": 20.68,
+  "end": 20.82
+ },
+ {
+  "word": "signal.",
+  "start": 20.82,
+  "end": 21.1
+ },
+ {
+  "word": "The",
+  "start": 21.4,
+  "end": 21.48
+ },
+ {
+  "word": "rope",
+  "start": 21.48,
+  "end": 21.66
+ },
+ {
+  "word": "is",
+  "start": 21.66,
+  "end": 21.84
+ },
+ {
+  "word": "cut.",
+  "start": 21.84,
+  "end": 22.04
+ },
+ {
+  "word": "The",
+  "start": 22.4,
+  "end": 22.52
+ },
+ {
+  "word": "platform",
+  "start": 22.52,
+  "end": 22.86
+ },
+ {
+  "word": "drops",
+  "start": 22.86,
+  "end": 23.28
+ },
+ {
+  "word": "and",
+  "start": 23.28,
+  "end": 24.16
+ },
+ {
+  "word": "stops.",
+  "start": 24.16,
+  "end": 24.74
+ },
+ {
+  "word": "Your",
+  "start": 25.2,
+  "end": 25.34
+ },
+ {
+  "word": "brake",
+  "start": 25.34,
+  "end": 25.64
+ },
+ {
+  "word": "grabbed",
+  "start": 25.64,
+  "end": 26.12
+ },
+ {
+  "word": "the",
+  "start": 26.12,
+  "end": 26.42
+ },
+ {
+  "word": "rails.",
+  "start": 26.42,
+  "end": 26.7
+ },
+ {
+  "word": "You",
+  "start": 27.22,
+  "end": 27.42
+ },
+ {
+  "word": "lift",
+  "start": 27.42,
+  "end": 27.62
+ },
+ {
+  "word": "your",
+  "start": 27.62,
+  "end": 27.78
+ },
+ {
+  "word": "hat.",
+  "start": 27.78,
+  "end": 28.1
+ },
+ {
+  "word": "All",
+  "start": 28.46,
+  "end": 28.7
+ },
+ {
+  "word": "safe,",
+  "start": 28.7,
+  "end": 28.98
+ },
+ {
+  "word": "gentlemen.",
+  "start": 29.12,
+  "end": 29.4
+ },
+ {
+  "word": "All",
+  "start": 29.4,
+  "end": 30.06
+ },
+ {
+  "word": "safe.",
+  "start": 30.06,
+  "end": 30.44
+ },
+ {
+  "word": "Three",
+  "start": 31.14,
+  "end": 31.3
+ },
+ {
+  "word": "years",
+  "start": 31.3,
+  "end": 31.48
+ },
+ {
+  "word": "later,",
+  "start": 31.48,
+  "end": 31.78
+ },
+ {
+  "word": "the",
+  "start": 32.1,
+  "end": 32.14
+ },
+ {
+  "word": "first",
+  "start": 32.14,
+  "end": 32.36
+ },
+ {
+  "word": "passenger",
+  "start": 32.36,
+  "end": 32.82
+ },
+ {
+  "word": "elevator",
+  "start": 32.82,
+  "end": 33.2
+ },
+ {
+  "word": "opened",
+  "start": 33.2,
+  "end": 33.64
+ },
+ {
+  "word": "in",
+  "start": 33.64,
+  "end": 33.84
+ },
+ {
+  "word": "a",
+  "start": 33.84,
+  "end": 33.96
+ },
+ {
+  "word": "New",
+  "start": 33.96,
+  "end": 34.08
+ },
+ {
+  "word": "York",
+  "start": 34.08,
+  "end": 34.26
+ },
+ {
+  "word": "store.",
+  "start": 34.26,
+  "end": 34.62
+ },
+ {
+  "word": "And",
+  "start": 35.08,
+  "end": 35.26
+ },
+ {
+  "word": "that's",
+  "start": 35.26,
+  "end": 35.58
+ },
+ {
+  "word": "why,",
+  "start": 35.58,
+  "end": 35.82
+ },
+ {
+  "word": "today,",
+  "start": 36.08,
+  "end": 36.34
+ },
+ {
+  "word": "every",
+  "start": 36.86,
+  "end": 37.12
+ },
+ {
+  "word": "elevator",
+  "start": 37.12,
+  "end": 37.54
+ },
+ {
+  "word": "has",
+  "start": 37.54,
+  "end": 37.84
+ },
+ {
+  "word": "a",
+  "start": 37.84,
+  "end": 37.98
+ },
+ {
+  "word": "brake",
+  "start": 37.98,
+  "end": 38.16
+ },
+ {
+  "word": "that",
+  "start": 38.16,
+  "end": 38.38
+ },
+ {
+  "word": "grabs",
+  "start": 38.38,
+  "end": 38.66
+ },
+ {
+  "word": "the",
+  "start": 38.66,
+  "end": 38.88
+ },
+ {
+  "word": "rails",
+  "start": 38.88,
+  "end": 39.16
+ },
+ {
+  "word": "if",
+  "start": 39.16,
+  "end": 39.4
+ },
+ {
+  "word": "it",
+  "start": 39.4,
+  "end": 39.5
+ },
+ {
+  "word": "falls",
+  "start": 39.5,
+  "end": 39.76
+ },
+ {
+  "word": "too",
+  "start": 39.76,
+  "end": 39.98
+ },
+ {
+  "word": "fast.",
+  "start": 39.98,
+  "end": 40.32
+ },
+ {
+  "word": "So,",
+  "start": 40.92,
+  "end": 41.26
+ },
+ {
+  "word": "would",
+  "start": 41.7,
+  "end": 41.96
+ },
+ {
+  "word": "you",
+  "start": 41.96,
+  "end": 42.28
+ },
+ {
+  "word": "have",
+  "start": 42.28,
+  "end": 42.44
+ },
+ {
+  "word": "stood",
+  "start": 42.44,
+  "end": 42.68
+ },
+ {
+  "word": "on",
+  "start": 42.68,
+  "end": 42.86
+ },
+ {
+  "word": "that",
+  "start": 42.86,
+  "end": 43.0
+ },
+ {
+  "word": "platform?",
+  "start": 43.0,
+  "end": 43.44
+ }
+]
