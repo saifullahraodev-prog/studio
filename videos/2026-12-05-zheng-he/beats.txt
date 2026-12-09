@@ -77,3 +77,27 @@ rudder11 mode=guess || A GUESS || But that calculation depends on guessing how b
 compare11 mode=real || OTHER HISTORIANS || And other historians think the treasure ships were more like sixty to seventy-five metres long.
 compare11 mode=real || STILL GIGANTIC || Which is still gigantic. Three to four times the length of the Santa María. Among the biggest wooden ships of their time, anywhere in the world.
 verdict11 || || So the honest answer is: they were huge. Probably not the hundred-and-thirty-metre monsters of the legend. But huge.
+# ================= PART 3 = why it stopped + back to Columbus + end card. Templates: engine/shipguy/templates11c.tsx.
+# --- 6. Why did it stop? (the death and the decline are quiet)
+cards11 mode=two || QUESTION 2 || Now the second question. If China had this fleet, why did it stop?
+mourn11 || [1424] || The voyages depended on one man: the Yongle emperor. He died in 1424.
+halt11 || HALTED || The next emperor halted the expeditions.
+halt11 mode=ledger || TOO EXPENSIVE || They were enormously expensive, and many court officials were against them. They saw them as a waste of money, run by eunuchs they didn't trust.
+north11 || THE MONGOLS || China also had a more urgent problem: the Mongols in the north.
+north11 mode=wall || ARMIES · WALLS || Money that had gone into ships now went into armies and border defences.
+xuande11 || [1431] ONE LAST VOYAGE || But Zheng He got one more chance. In 1431, a new emperor, Xuande, ordered one last voyage.
+tablet11 || CHANGLE || Before it sailed, Zheng He and his officers set up a stone tablet at the port of Changle, describing what they had done.
+wave11 || WAVES LIKE MOUNTAINS || They wrote that they had crossed more than a hundred thousand li of open sea, and seen waves rising like mountains into the sky.
+oldz11 || || It reads like a man who knew this might be the last time.
+lastsea11 || [1433] || That last voyage lasted from 1431 to 1433. And on the way home, Zheng He died, probably near Calicut in India.
+decline11 || NEVER AGAIN || After that, the great fleets never sailed again.
+decline11 mode=rot || || Private overseas trade was already restricted, and over the following decades, building big ocean-going ships fell out of use.
+decline11 mode=archive || RECORDS LOST || Many of the official records of the voyages were lost.
+# --- 7. Back to Columbus
+col11 || BACK TO 1492 || So let's go back to 1492.
+empty11 || GONE FOR ~60 YEARS || When Columbus set out, China's treasure fleets had been gone for almost sixty years.
+gama11 || [1498] CALICUT || And in 1498, the Portuguese explorer Vasco da Gama arrived in Calicut with four small ships.
+gama11 mode=ghost || THE SAME PORT || The same port where Zheng He's giant fleets had anchored, again and again, almost a century earlier.
+gama11 mode=fade || || The biggest fleet the world had ever seen had already come and gone.
+forgot11 || FORGOTTEN || And within a few decades, almost nobody outside China remembered it had ever existed.
+endcard11 || || And if you want to see how another ancient fleet, with far smaller ships, beat the biggest navy of its day, that video is right here.
