@@ -401,6 +401,7 @@ const Wyoming11: Tpl = ({ t, d, p }) => {
           {storm && Array.from({ length: 8 }).map((_, i) => { const u = ((t * 1.4 + i * 9) % 40) / 40; return <circle key={i} cx={760 + i * 60} cy={760 - Math.sin(u * Math.PI) * 120} r={8 + u * 10} fill="#cfe4f0" opacity={0.8 * (1 - u)} />; })}
           {storm && [0, 1].map((i) => { const u = ((t * 0.9 + i * 20) % 40) / 40; return <path key={`p${i}`} d={`M${700 + i * 500} 720 q -40 ${40 * u} -60 ${120 * u}`} stroke="#9fd3ee" strokeWidth={10} fill="none" opacity={0.9 - u} />; })}
           {!storm && <path d="M0 760 L 300 640 L 380 760 Z" fill="#6a7a5a" />}
+          {p.mode === "ruler" && <g opacity={ease(t / 10)}><line x1={960 - 520 * 0.78} y1={860} x2={960 - 520 * 0.78 + 1120 * 0.78 * ease((t - 4) / 14)} y2={860} stroke="#ffd23f" strokeWidth={10} /><Txt x={960} y={330} s={80} c="#ffd23f">~100 m</Txt></g>}
         </Push>
         <Grade id={`wy11${storm ? 1 : 0}`} warm={storm ? 0 : 0.05} v={0.6} />
       </Svg>

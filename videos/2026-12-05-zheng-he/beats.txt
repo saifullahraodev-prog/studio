@@ -42,7 +42,8 @@ xray11 mode=compass || COMPASS + STAR CHARTS || And the navigators used magnetic
 # --- 4. Seven voyages
 route11 || [1405–1433] SEVEN VOYAGES || Between 1405 and 1433, Zheng He led seven of these voyages.
 route11 mode=near || || The fleets sailed to what are now Vietnam, Indonesia, Sri Lanka and India.
-route11 mode=far || ALL THE WAY TO AFRICA || Then further, to Hormuz in the Persian Gulf, to Arabia, and down the east coast of Africa, to places in what is now Somalia and Kenya.
+route11 mode=far || ALL THE WAY TO AFRICA || Then further, to Hormuz in the Persian Gulf, to Arabia,
+fleet11 mode=sail || SOMALIA · KENYA || and down the east coast of Africa, to places in what is now Somalia and Kenya.
 gifts11 || SILK · PORCELAIN || At each stop, Zheng He handed out silk, porcelain and other gifts,
 gifts11 mode=envoys || ENVOYS TO CHINA || and invited the local rulers to send envoys back to China. Many did.
 harbour11 || || Imagine being in one of those harbours when the fleet arrived. First a few sails on the horizon.
@@ -59,7 +60,8 @@ pirate11 mode=chains || || and Chen Zuyi was taken back to China in chains and e
 lanka11 || SRI LANKA || A few years later, in Sri Lanka, a local king called Alakeshvara refused to cooperate and, by Chinese accounts, tried to seize the fleet's treasure.
 lanka11 mode=march || CAPTURED || Zheng He's troops marched on his capital, captured him, and brought him and his family back to China.
 lanka11 mode=home || GIFTS AND AN ARMY || The emperor later let him go home. But the message was clear: this fleet came with gifts, and with an army.
-giraffe11 || [1414] A GIRAFFE || And sometimes, the gifts came back in strange forms. In 1414, envoys from the East African kingdom of Malindi gave the Chinese a giraffe.
+route11 mode=far || STRANGE GIFTS || And sometimes, the gifts came back in strange forms.
+giraffe11 || [1414] A GIRAFFE || In 1414, envoys from the East African kingdom of Malindi gave the Chinese a giraffe.
 giraffe11 mode=court || A "QILIN" || At the emperor's court, it was presented as a qilin, a lucky mythical creature, and painted by court artists.
 giraffe11 mode=pr || GOOD PUBLICITY || The emperor may not have believed it was magic. But a qilin arriving during his reign was very good publicity.
 # --- 5. How big were the ships?
@@ -68,28 +70,34 @@ book11 || 44 × 18 ZHANG || The number comes from the History of Ming, which say
 zhang11 || || Depending on how long you think a zhang was, that's somewhere around a hundred and twenty-five to a hundred and thirty-eight metres.
 book11 mode=dust || || But there are problems. That history was finished in 1739, more than three hundred years after the voyages.
 strain11 || TOO BIG FOR WOOD? || And many historians point out that a wooden ship that size would be almost impossible to build.
-wyoming11 || WYOMING (1909) || Here's why. The biggest wooden ship ever built that we know for certain is an American schooner called the Wyoming, launched in 1909. Its hull was about a hundred metres long.
+wyoming11 || WYOMING (1909) || Here's why. The biggest wooden ship ever built that we know for certain is an American schooner called the Wyoming, launched in 1909.
+wyoming11 mode=ruler || THE BIGGEST WOODEN SHIP || Its hull was about a hundred metres long.
 wyoming11 mode=storm || PUMPS, THEN A STORM || Even with modern tools and iron bracing, its hull bent so much in rough seas that it needed pumps to keep the water out. In 1924, it sank in a storm.
 wyoming11 mode=vs || EVEN LONGER? || So could fifteenth-century shipbuilders have built something even longer, out of wood alone?
-rudder11 || ONE REAL CLUE || There is one real clue. At the site of the old treasure shipyard in Nanjing, workers in the twentieth century dug up a huge wooden rudder post, about eleven metres long.
+dock11 || ONE REAL CLUE || There is one real clue. At the site of the old treasure shipyard in Nanjing,
+rudder11 || DUG UP || workers in the twentieth century dug up a huge wooden rudder post, about eleven metres long.
 rudder11 mode=argue || ENORMOUS? || Some researchers have used it to argue that the ships really were enormous.
 rudder11 mode=guess || A GUESS || But that calculation depends on guessing how big a rudder had to be for a ship.
 compare11 mode=real || OTHER HISTORIANS || And other historians think the treasure ships were more like sixty to seventy-five metres long.
-compare11 mode=real || STILL GIGANTIC || Which is still gigantic. Three to four times the length of the Santa María. Among the biggest wooden ships of their time, anywhere in the world.
+compare11 mode=real || STILL GIGANTIC || Which is still gigantic. Three to four times the length of the Santa María.
+fleet11 mode=count || AMONG THE BIGGEST || Among the biggest wooden ships of their time, anywhere in the world.
 verdict11 || || So the honest answer is: they were huge. Probably not the hundred-and-thirty-metre monsters of the legend. But huge.
 # ================= PART 3 = why it stopped + back to Columbus + end card. Templates: engine/shipguy/templates11c.tsx.
 # --- 6. Why did it stop? (the death and the decline are quiet)
 cards11 mode=two || QUESTION 2 || Now the second question. If China had this fleet, why did it stop?
 mourn11 || [1424] || The voyages depended on one man: the Yongle emperor. He died in 1424.
 halt11 || HALTED || The next emperor halted the expeditions.
-halt11 mode=ledger || TOO EXPENSIVE || They were enormously expensive, and many court officials were against them. They saw them as a waste of money, run by eunuchs they didn't trust.
+halt11 mode=ledger || TOO EXPENSIVE || They were enormously expensive, and many court officials were against them.
+court11 || DISTRUST || They saw them as a waste of money, run by eunuchs they didn't trust.
 north11 || THE MONGOLS || China also had a more urgent problem: the Mongols in the north.
 north11 mode=wall || ARMIES · WALLS || Money that had gone into ships now went into armies and border defences.
 xuande11 || [1431] ONE LAST VOYAGE || But Zheng He got one more chance. In 1431, a new emperor, Xuande, ordered one last voyage.
 tablet11 || CHANGLE || Before it sailed, Zheng He and his officers set up a stone tablet at the port of Changle, describing what they had done.
-wave11 || WAVES LIKE MOUNTAINS || They wrote that they had crossed more than a hundred thousand li of open sea, and seen waves rising like mountains into the sky.
+route11 || 100,000+ LI || They wrote that they had crossed more than a hundred thousand li of open sea,
+wave11 || WAVES LIKE MOUNTAINS || and seen waves rising like mountains into the sky.
 oldz11 || || It reads like a man who knew this might be the last time.
-lastsea11 || [1433] || That last voyage lasted from 1431 to 1433. And on the way home, Zheng He died, probably near Calicut in India.
+fleet11 mode=sail || [1431–1433] || That last voyage lasted from 1431 to 1433.
+lastsea11 || || And on the way home, Zheng He died, probably near Calicut in India.
 decline11 || NEVER AGAIN || After that, the great fleets never sailed again.
 decline11 mode=rot || || Private overseas trade was already restricted, and over the following decades, building big ocean-going ships fell out of use.
 decline11 mode=archive || RECORDS LOST || Many of the official records of the voyages were lost.
