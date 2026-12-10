@@ -150,3 +150,5 @@ New rules (replace rule 1 and rule 3):
 2. **Sentence 1 names the object and the twist within ~1.5 s** ("This rubber hit a red-hot stove"). The big caption word in frame 1 must be that object.
 3. **Titles: "one person + one mistake / one risk"**, third person, like the two best ones ("He Grabbed the Wrong Part…", "This Rubber Hit a Red-Hot Stove…").
 4. Length: 50-70 s is fine; story quality decides it, not a timer.
+
+**Otis result (2026-12-10):** the pinned "would you have stood on that platform?" got **0 answers**. A "would you" question asks for imagination; from now on the ending and the pinned comment ask viewers to **pick a side** in one word (Team A / Team B), which is easier to answer.

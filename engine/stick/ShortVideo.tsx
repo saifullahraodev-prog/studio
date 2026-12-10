@@ -16,8 +16,9 @@ import { GOODYEAR_SHOTS, GOODYEAR_CAMS, GOODYEAR_KEYS } from "./goodyear";
 import { GREATBATCH_SHOTS, GREATBATCH_CAMS, GREATBATCH_KEYS } from "./greatbatch";
 import { BENZ_SHOTS, BENZ_CAMS, BENZ_KEYS } from "./benz-shots";
 import { OTIS_SHOTS, OTIS_CAMS, OTIS_KEYS } from "./otis";
+import { SACC_SHOTS, SACC_CAMS, SACC_KEYS } from "./saccharin";
 import { CamCtx, Grade, Light } from "./cine";
-const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS, "safety-glass": BENE_SHOTS, goodyear: GOODYEAR_SHOTS, greatbatch: GREATBATCH_SHOTS, "bertha-benz": BENZ_SHOTS, otis: OTIS_SHOTS };
+const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS, "safety-glass": BENE_SHOTS, goodyear: GOODYEAR_SHOTS, greatbatch: GREATBATCH_SHOTS, "bertha-benz": BENZ_SHOTS, otis: OTIS_SHOTS, saccharin: SACC_SHOTS };
 import { PaperBg } from "./Sheet";
 
 type Word = { w: string; s: number; e: number };
@@ -78,6 +79,7 @@ const CAMS: Record<string, Cam[]> = {
   greatbatch: GREATBATCH_CAMS,
   "bertha-benz": BENZ_CAMS,
   otis: OTIS_CAMS,
+  saccharin: SACC_CAMS,
   "percy-spencer": SPENCER_CAMS,
   "josephine-cochrane": COCHRANE_CAMS,
   "garrett-morgan": [
@@ -151,6 +153,7 @@ const KEYS: Record<string, string[][]> = {
   greatbatch: GREATBATCH_KEYS,
   "bertha-benz": BENZ_KEYS,
   otis: OTIS_KEYS,
+  saccharin: SACC_KEYS,
   "percy-spencer": SPENCER_KEYS,
   "josephine-cochrane": COCHRANE_KEYS,
   "garrett-morgan": [["exploded", "1916"], ["two", "rescue"], ["never"], ["gas", "head", "height"], ["nobody"], ["garrett", "morgan", "sixth"],
