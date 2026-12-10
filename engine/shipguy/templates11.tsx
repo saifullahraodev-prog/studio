@@ -70,7 +70,7 @@ const Col11: Tpl = ({ t, p }) => {
           {ruler && <g opacity={ease((t - 2) / 6)}>
             <line x1={760 + t * 0.6 - 210} y1={940} x2={760 + t * 0.6 - 210 + 430 * k} y2={940} stroke="#ffd23f" strokeWidth={10} />
             {[0, 1].map((e) => <line key={e} x1={760 + t * 0.6 - 210 + e * 430 * k} y1={915} x2={760 + t * 0.6 - 210 + e * 430 * k} y2={965} stroke="#ffd23f" strokeWidth={8} />)}
-            {k > 0.95 && <Txt x={760 + t * 0.6} y={1020} s={64} c="#fff">~19 m</Txt>}
+            {k > 0.95 && <Txt x={760 + t * 0.6} y={330} s={72} c="#ffd23f">~19 m</Txt>}
           </g>}
         </Push>
         <Dust t={t} n={10} />
