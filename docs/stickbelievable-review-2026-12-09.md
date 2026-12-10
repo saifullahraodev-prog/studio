@@ -130,3 +130,23 @@ I first picked the Titanic baker (Charles Joughin), then dropped him when the to
 - **About 45 s, about 120 words.** The faces are big and the caption is on screen at once.
 - **Ending:** "…and that's why, today, every elevator has a brake that grabs the rails." Then the question: "Would you have stood on that platform?" The question leads straight back into frame 1, so the loop still works.
 - **Facts:** Britannica, Wikipedia (*Elisha Otis*, *Elevator*); the script lists the sources.
+
+## 6. Update 2026-12-10: real numbers from YouTube Studio
+| Short | Length | Views | Stayed to watch | Swiped away | Avg. watched (watch time / views) | Likes | Subs |
+|---|---|---|---|---|---|---|---|
+| Goodyear (#8) | 91 s | 2.2K | **83.8%** | 16.2% | ~44 s (~48%) | 49 | +3 |
+| Pacemaker (#9) | 98 s | 2.4K | **82.2%** | 17.8% | ~49 s (~50%) | 109 | +2 |
+| Bertha Benz (#10) | 92 s | 1.2K | 70.0% | 30.0% | ~35 s (~38%) | 50 | 0 |
+| Otis (#11) | 44 s | 1.4K | 67.9% | 32.1% | ~18 s (~40%) | 46 | +2 |
+
+What the data says (and where section 2 was wrong):
+- **The opening is the problem, but "calm" was the wrong diagnosis.** The pacemaker Short opens on a still box of parts and still kept 82%. What #10 and #11 share is a first frame you can't read in one glance: closed brown doors (Bertha), a wide grey hall with tiny figures (Otis). The two good ones show one clear object close up (a resistor, rubber on a stove), and the title is a one-line "mistake" anyone gets at once.
+- **Length was not the problem.** The 90-second Shorts held about half of the video; the 44-second Otis held about 40%. One sample only, but making Shorts shorter is not a fix on its own.
+- **The retention curves drop in the first few seconds and then stay flat.** Viewers who get past the first ~5 s mostly stay. The whole fight is the first frame and the first sentence.
+- After about a day each Short stops getting new viewers (Otis: 3 views in the last hour), so a Short gets one test batch. 96% of viewers are new; most are men 25-34, US first (29-36%), then India, UK, Canada.
+
+New rules (replace rule 1 and rule 3):
+1. **Frame 1 is a close-up you can read in half a second:** one big object or one big face, bright warm colours, high contrast. No wide shots, no doors, no small figures in frame 1.
+2. **Sentence 1 names the object and the twist within ~1.5 s** ("This rubber hit a red-hot stove"). The big caption word in frame 1 must be that object.
+3. **Titles: "one person + one mistake / one risk"**, third person, like the two best ones ("He Grabbed the Wrong Part…", "This Rubber Hit a Red-Hot Stove…").
+4. Length: 50-70 s is fine; story quality decides it, not a timer.
