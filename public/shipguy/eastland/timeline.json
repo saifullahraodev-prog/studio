@@ -1,0 +1,7690 @@
+{
+ "fps": 30,
+ "frames": 16737,
+ "beats": [
+  {
+   "tpl": "east",
+   "p": {
+    "s": "deck"
+   },
+   "cap": "[7:20 A.M.]",
+   "from": 0,
+   "dur": 70,
+   "say": "It's seven twenty in the morning.",
+   "words": [
+    [
+     0,
+     16
+    ],
+    [
+     16,
+     27
+    ],
+    [
+     27,
+     38
+    ],
+    [
+     38,
+     44
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     48,
+     57
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "deck",
+    "v": "clothes"
+   },
+   "cap": "",
+   "from": 70,
+   "dur": 58,
+   "say": "You're wearing your best summer clothes,",
+   "words": [
+    [
+     4,
+     9
+    ],
+    [
+     9,
+     17
+    ],
+    [
+     17,
+     23
+    ],
+    [
+     23,
+     33
+    ],
+    [
+     33,
+     45
+    ],
+    [
+     45,
+     63
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "reveal",
+    "v": "packed"
+   },
+   "cap": "[2,500] PEOPLE",
+   "from": 128,
+   "dur": 127,
+   "say": "and you're on a ship packed with two and a half thousand people.",
+   "words": [
+    [
+     5,
+     21
+    ],
+    [
+     21,
+     26
+    ],
+    [
+     26,
+     29
+    ],
+    [
+     29,
+     32
+    ],
+    [
+     32,
+     44
+    ],
+    [
+     44,
+     58
+    ],
+    [
+     58,
+     65
+    ],
+    [
+     65,
+     72
+    ],
+    [
+     72,
+     77
+    ],
+    [
+     77,
+     80
+    ],
+    [
+     80,
+     89
+    ],
+    [
+     89,
+     104
+    ],
+    [
+     104,
+     119
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "picnic"
+   },
+   "cap": "PICNIC DAY",
+   "from": 255,
+   "dur": 113,
+   "say": "Today is the company picnic. The band is playing.",
+   "words": [
+    [
+     4,
+     14
+    ],
+    [
+     14,
+     29
+    ],
+    [
+     29,
+     33
+    ],
+    [
+     33,
+     46
+    ],
+    [
+     46,
+     58
+    ],
+    [
+     70,
+     73
+    ],
+    [
+     73,
+     85
+    ],
+    [
+     85,
+     91
+    ],
+    [
+     91,
+     102
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "deck",
+    "v": "kids"
+   },
+   "cap": "",
+   "from": 368,
+   "dur": 85,
+   "say": "Your kids are pressed against the rail, waving.",
+   "words": [
+    [
+     5,
+     8
+    ],
+    [
+     8,
+     18
+    ],
+    [
+     18,
+     25
+    ],
+    [
+     25,
+     33
+    ],
+    [
+     33,
+     43
+    ],
+    [
+     43,
+     53
+    ],
+    [
+     53,
+     61
+    ],
+    [
+     70,
+     78
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "tilt"
+   },
+   "cap": "[TILT]",
+   "from": 453,
+   "dur": 87,
+   "say": "Then the floor starts to lean.",
+   "words": [
+    [
+     5,
+     18
+    ],
+    [
+     18,
+     32
+    ],
+    [
+     32,
+     45
+    ],
+    [
+     45,
+     62
+    ],
+    [
+     62,
+     71
+    ],
+    [
+     71,
+     79
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "cutaway"
+   },
+   "cap": "HOLD ON",
+   "from": 540,
+   "dur": 147,
+   "say": "A piano rolls across the room. Plates slide off the tables.",
+   "words": [
+    [
+     4,
+     8
+    ],
+    [
+     8,
+     20
+    ],
+    [
+     20,
+     38
+    ],
+    [
+     38,
+     50
+    ],
+    [
+     50,
+     59
+    ],
+    [
+     59,
+     68
+    ],
+    [
+     84,
+     94
+    ],
+    [
+     94,
+     109
+    ],
+    [
+     109,
+     119
+    ],
+    [
+     119,
+     125
+    ],
+    [
+     125,
+     137
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "cutaway",
+    "v": "grab"
+   },
+   "cap": "",
+   "from": 687,
+   "dur": 59,
+   "say": "People grab whatever they can.",
+   "words": [
+    [
+     5,
+     12
+    ],
+    [
+     12,
+     24
+    ],
+    [
+     24,
+     35
+    ],
+    [
+     35,
+     42
+    ],
+    [
+     42,
+     52
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "storm"
+   },
+   "cap": "AT SEA?",
+   "from": 746,
+   "dur": 132,
+   "say": "Now, you'd think this happens far out at sea, in a storm.",
+   "words": [
+    [
+     5,
+     21
+    ],
+    [
+     21,
+     27
+    ],
+    [
+     27,
+     37
+    ],
+    [
+     37,
+     45
+    ],
+    [
+     45,
+     55
+    ],
+    [
+     55,
+     68
+    ],
+    [
+     68,
+     75
+    ],
+    [
+     75,
+     80
+    ],
+    [
+     80,
+     92
+    ],
+    [
+     92,
+     107
+    ],
+    [
+     107,
+     111
+    ],
+    [
+     111,
+     124
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "storm",
+    "v": "no"
+   },
+   "cap": "",
+   "from": 878,
+   "dur": 37,
+   "say": "It doesn't.",
+   "words": [
+    [
+     4,
+     12
+    ],
+    [
+     12,
+     27
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "reveal"
+   },
+   "cap": "[TIED TO THE DOCK]",
+   "from": 915,
+   "dur": 124,
+   "say": "This ship is still tied to the dock, in the middle of a city,",
+   "words": [
+    [
+     4,
+     12
+    ],
+    [
+     12,
+     22
+    ],
+    [
+     22,
+     31
+    ],
+    [
+     31,
+     43
+    ],
+    [
+     43,
+     59
+    ],
+    [
+     59,
+     68
+    ],
+    [
+     68,
+     71
+    ],
+    [
+     71,
+     82
+    ],
+    [
+     82,
+     98
+    ],
+    [
+     98,
+     102
+    ],
+    [
+     102,
+     110
+    ],
+    [
+     110,
+     115
+    ],
+    [
+     115,
+     119
+    ],
+    [
+     119,
+     128
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "depth"
+   },
+   "cap": "~[20] FT",
+   "from": 1039,
+   "dur": 114,
+   "say": "in water barely deeper than a house is tall.",
+   "words": [
+    [
+     4,
+     23
+    ],
+    [
+     23,
+     34
+    ],
+    [
+     34,
+     48
+    ],
+    [
+     48,
+     66
+    ],
+    [
+     66,
+     73
+    ],
+    [
+     73,
+     78
+    ],
+    [
+     78,
+     90
+    ],
+    [
+     90,
+     94
+    ],
+    [
+     94,
+     106
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "split"
+   },
+   "cap": "MORE THAN [TITANIC]",
+   "from": 1153,
+   "dur": 101,
+   "say": "More passengers died here than on the Titanic.",
+   "words": [
+    [
+     4,
+     16
+    ],
+    [
+     16,
+     33
+    ],
+    [
+     33,
+     49
+    ],
+    [
+     49,
+     66
+    ],
+    [
+     66,
+     82
+    ],
+    [
+     82,
+     87
+    ],
+    [
+     87,
+     91
+    ],
+    [
+     91,
+     105
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "slam"
+   },
+   "cap": "WHY?",
+   "from": 1254,
+   "dur": 159,
+   "say": "And part of the reason... was a rule written because of the Titanic.",
+   "words": [
+    [
+     4,
+     37
+    ],
+    [
+     37,
+     45
+    ],
+    [
+     45,
+     49
+    ],
+    [
+     49,
+     52
+    ],
+    [
+     52,
+     64
+    ],
+    [
+     64,
+     81
+    ],
+    [
+     81,
+     86
+    ],
+    [
+     86,
+     95
+    ],
+    [
+     95,
+     109
+    ],
+    [
+     109,
+     127
+    ],
+    [
+     127,
+     137
+    ],
+    [
+     137,
+     140
+    ],
+    [
+     140,
+     151
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "office",
+    "v": "intro"
+   },
+   "cap": "THE INSPECTOR",
+   "from": 1413,
+   "dur": 49,
+   "say": "I check ships for a living.",
+   "words": [
+    [
+     4,
+     14
+    ],
+    [
+     14,
+     23
+    ],
+    [
+     23,
+     35
+    ],
+    [
+     35,
+     44
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     48,
+     54
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "office",
+    "v": "book"
+   },
+   "cap": "",
+   "from": 1462,
+   "dur": 137,
+   "say": "And every rule in my book was written after something went wrong.",
+   "words": [
+    [
+     5,
+     22
+    ],
+    [
+     22,
+     34
+    ],
+    [
+     34,
+     46
+    ],
+    [
+     46,
+     51
+    ],
+    [
+     51,
+     57
+    ],
+    [
+     57,
+     66
+    ],
+    [
+     66,
+     73
+    ],
+    [
+     73,
+     84
+    ],
+    [
+     84,
+     96
+    ],
+    [
+     96,
+     108
+    ],
+    [
+     108,
+     118
+    ],
+    [
+     118,
+     130
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "calendar"
+   },
+   "cap": "[APRIL 1912]",
+   "from": 1599,
+   "dur": 94,
+   "say": "This one starts in April, nineteen twelve.",
+   "words": [
+    [
+     5,
+     13
+    ],
+    [
+     13,
+     20
+    ],
+    [
+     20,
+     29
+    ],
+    [
+     29,
+     38
+    ],
+    [
+     38,
+     51
+    ],
+    [
+     51,
+     69
+    ],
+    [
+     69,
+     86
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "boats20"
+   },
+   "cap": "[20] LIFEBOATS",
+   "from": 1693,
+   "dur": 76,
+   "say": "The Titanic carried twenty lifeboats.",
+   "words": [
+    [
+     4,
+     12
+    ],
+    [
+     12,
+     26
+    ],
+    [
+     26,
+     45
+    ],
+    [
+     45,
+     59
+    ],
+    [
+     59,
+     81
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "boats20",
+    "v": "seats"
+   },
+   "cap": "~[1,178] SEATS",
+   "from": 1769,
+   "dur": 99,
+   "say": "Room for about eleven hundred and seventy people.",
+   "words": [
+    [
+     5,
+     24
+    ],
+    [
+     24,
+     32
+    ],
+    [
+     32,
+     39
+    ],
+    [
+     39,
+     46
+    ],
+    [
+     46,
+     53
+    ],
+    [
+     53,
+     59
+    ],
+    [
+     59,
+     66
+    ],
+    [
+     66,
+     91
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "boats20",
+    "v": "crowd"
+   },
+   "cap": "[2,200+] PEOPLE",
+   "from": 1868,
+   "dur": 100,
+   "say": "There were more than twenty-two hundred people on board.",
+   "words": [
+    [
+     4,
+     9
+    ],
+    [
+     9,
+     15
+    ],
+    [
+     15,
+     27
+    ],
+    [
+     27,
+     37
+    ],
+    [
+     37,
+     49
+    ],
+    [
+     49,
+     61
+    ],
+    [
+     61,
+     83
+    ],
+    [
+     83,
+     94
+    ],
+    [
+     94,
+     105
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "office",
+    "v": "legal"
+   },
+   "cap": "LEGAL?!",
+   "from": 1968,
+   "dur": 132,
+   "say": "And here's the strange part: that was perfectly legal.",
+   "words": [
+    [
+     5,
+     29
+    ],
+    [
+     29,
+     40
+    ],
+    [
+     40,
+     44
+    ],
+    [
+     44,
+     56
+    ],
+    [
+     56,
+     67
+    ],
+    [
+     84,
+     88
+    ],
+    [
+     88,
+     93
+    ],
+    [
+     93,
+     110
+    ],
+    [
+     110,
+     125
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "rulebook"
+   },
+   "cap": "[1894] RULES",
+   "from": 2100,
+   "dur": 105,
+   "say": "The British lifeboat rules dated from eighteen ninety-four,",
+   "words": [
+    [
+     5,
+     12
+    ],
+    [
+     12,
+     20
+    ],
+    [
+     20,
+     40
+    ],
+    [
+     40,
+     50
+    ],
+    [
+     50,
+     63
+    ],
+    [
+     63,
+     73
+    ],
+    [
+     73,
+     92
+    ],
+    [
+     92,
+     110
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "tons"
+   },
+   "cap": "OVER 10,000 TONS",
+   "from": 2205,
+   "dur": 159,
+   "say": "and their biggest category was simply, ships over ten thousand tons.",
+   "words": [
+    [
+     5,
+     27
+    ],
+    [
+     27,
+     31
+    ],
+    [
+     31,
+     40
+    ],
+    [
+     40,
+     56
+    ],
+    [
+     56,
+     68
+    ],
+    [
+     68,
+     80
+    ],
+    [
+     80,
+     97
+    ],
+    [
+     97,
+     111
+    ],
+    [
+     111,
+     126
+    ],
+    [
+     126,
+     142
+    ],
+    [
+     142,
+     151
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "tons",
+    "v": "grow"
+   },
+   "cap": "[4\u00d7] BIGGER",
+   "from": 2364,
+   "dur": 120,
+   "say": "No one had imagined a ship more than four times that size.",
+   "words": [
+    [
+     4,
+     11
+    ],
+    [
+     11,
+     16
+    ],
+    [
+     16,
+     21
+    ],
+    [
+     21,
+     35
+    ],
+    [
+     35,
+     43
+    ],
+    [
+     43,
+     49
+    ],
+    [
+     49,
+     57
+    ],
+    [
+     57,
+     62
+    ],
+    [
+     62,
+     74
+    ],
+    [
+     74,
+     91
+    ],
+    [
+     91,
+     99
+    ],
+    [
+     99,
+     113
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "davits"
+   },
+   "cap": "[48] \u2192 20",
+   "from": 2484,
+   "dur": 133,
+   "say": "The ship's designers had even proposed up to forty-eight lifeboats.",
+   "words": [
+    [
+     5,
+     16
+    ],
+    [
+     16,
+     27
+    ],
+    [
+     27,
+     40
+    ],
+    [
+     40,
+     49
+    ],
+    [
+     49,
+     55
+    ],
+    [
+     55,
+     71
+    ],
+    [
+     71,
+     77
+    ],
+    [
+     77,
+     82
+    ],
+    [
+     82,
+     100
+    ],
+    [
+     100,
+     123
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "davits",
+    "v": "clear"
+   },
+   "cap": "20",
+   "from": 2617,
+   "dur": 116,
+   "say": "The owners chose twenty, to keep the decks clear.",
+   "words": [
+    [
+     4,
+     9
+    ],
+    [
+     9,
+     21
+    ],
+    [
+     21,
+     35
+    ],
+    [
+     35,
+     52
+    ],
+    [
+     52,
+     69
+    ],
+    [
+     69,
+     77
+    ],
+    [
+     77,
+     83
+    ],
+    [
+     83,
+     94
+    ],
+    [
+     94,
+     109
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "sinking"
+   },
+   "cap": "~[1,500] LOST",
+   "from": 2733,
+   "dur": 141,
+   "say": "When the Titanic went down, about fifteen hundred people died,",
+   "words": [
+    [
+     5,
+     13
+    ],
+    [
+     13,
+     17
+    ],
+    [
+     17,
+     27
+    ],
+    [
+     27,
+     40
+    ],
+    [
+     40,
+     53
+    ],
+    [
+     53,
+     67
+    ],
+    [
+     67,
+     79
+    ],
+    [
+     79,
+     91
+    ],
+    [
+     91,
+     115
+    ],
+    [
+     115,
+     132
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "boats20",
+    "v": "noseat"
+   },
+   "cap": "NO SEAT",
+   "from": 2874,
+   "dur": 99,
+   "say": "many of them because there was simply no seat for them.",
+   "words": [
+    [
+     5,
+     11
+    ],
+    [
+     11,
+     16
+    ],
+    [
+     16,
+     21
+    ],
+    [
+     21,
+     31
+    ],
+    [
+     31,
+     37
+    ],
+    [
+     37,
+     41
+    ],
+    [
+     41,
+     52
+    ],
+    [
+     52,
+     62
+    ],
+    [
+     62,
+     74
+    ],
+    [
+     74,
+     82
+    ],
+    [
+     82,
+     88
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "never"
+   },
+   "cap": "[NEVER AGAIN]",
+   "from": 2973,
+   "dur": 145,
+   "say": "The world swore: never again. Lifeboats for everyone.",
+   "words": [
+    [
+     5,
+     10
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     20,
+     42
+    ],
+    [
+     42,
+     62
+    ],
+    [
+     62,
+     76
+    ],
+    [
+     76,
+     112
+    ],
+    [
+     112,
+     120
+    ],
+    [
+     120,
+     138
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "photo"
+   },
+   "cap": "THE PERFECT FIX?",
+   "from": 3118,
+   "dur": 71,
+   "say": "It sounded like the perfect fix.",
+   "words": [
+    [
+     5,
+     13
+    ],
+    [
+     13,
+     25
+    ],
+    [
+     25,
+     33
+    ],
+    [
+     33,
+     37
+    ],
+    [
+     37,
+     51
+    ],
+    [
+     51,
+     63
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "picnic",
+    "v": "dark"
+   },
+   "cap": "",
+   "from": 3189,
+   "dur": 153,
+   "say": "Three years later, it would help turn a sunny picnic into a nightmare.",
+   "words": [
+    [
+     4,
+     16
+    ],
+    [
+     16,
+     24
+    ],
+    [
+     24,
+     36
+    ],
+    [
+     36,
+     53
+    ],
+    [
+     53,
+     57
+    ],
+    [
+     57,
+     64
+    ],
+    [
+     64,
+     74
+    ],
+    [
+     74,
+     80
+    ],
+    [
+     80,
+     89
+    ],
+    [
+     89,
+     103
+    ],
+    [
+     103,
+     125
+    ],
+    [
+     125,
+     131
+    ],
+    [
+     131,
+     145
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "meet"
+   },
+   "cap": "SS EASTLAND",
+   "from": 3342,
+   "dur": 72,
+   "say": "Meet the S.S. Eastland.",
+   "words": [
+    [
+     4,
+     16
+    ],
+    [
+     16,
+     25
+    ],
+    [
+     25,
+     32
+    ],
+    [
+     32,
+     39
+    ],
+    [
+     39,
+     65
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "meet",
+    "v": "sail"
+   },
+   "cap": "",
+   "from": 3414,
+   "dur": 90,
+   "say": "A long, narrow, gleaming white steamer,",
+   "words": [
+    [
+     5,
+     8
+    ],
+    [
+     8,
+     20
+    ],
+    [
+     20,
+     42
+    ],
+    [
+     42,
+     61
+    ],
+    [
+     61,
+     74
+    ],
+    [
+     74,
+     94
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "lakemap"
+   },
+   "cap": "[1903]",
+   "from": 3504,
+   "dur": 162,
+   "say": "built in nineteen oh three to rush holiday crowds across Lake Michigan.",
+   "words": [
+    [
+     4,
+     14
+    ],
+    [
+     14,
+     22
+    ],
+    [
+     22,
+     32
+    ],
+    [
+     32,
+     43
+    ],
+    [
+     43,
+     53
+    ],
+    [
+     53,
+     72
+    ],
+    [
+     72,
+     82
+    ],
+    [
+     82,
+     96
+    ],
+    [
+     96,
+     113
+    ],
+    [
+     113,
+     122
+    ],
+    [
+     122,
+     136
+    ],
+    [
+     136,
+     150
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "meet",
+    "v": "decks"
+   },
+   "cap": "TALL + NARROW",
+   "from": 3666,
+   "dur": 143,
+   "say": "She was long and slim, with several decks stacked high above the water",
+   "words": [
+    [
+     4,
+     14
+    ],
+    [
+     14,
+     19
+    ],
+    [
+     19,
+     33
+    ],
+    [
+     33,
+     39
+    ],
+    [
+     39,
+     50
+    ],
+    [
+     50,
+     68
+    ],
+    [
+     68,
+     80
+    ],
+    [
+     80,
+     92
+    ],
+    [
+     92,
+     107
+    ],
+    [
+     107,
+     119
+    ],
+    [
+     119,
+     131
+    ],
+    [
+     131,
+     137
+    ],
+    [
+     137,
+     148
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "meet",
+    "v": "crowd"
+   },
+   "cap": "",
+   "from": 3809,
+   "dur": 110,
+   "say": "so she could carry as many day-trippers as possible.",
+   "words": [
+    [
+     5,
+     20
+    ],
+    [
+     20,
+     25
+    ],
+    [
+     25,
+     30
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     41,
+     46
+    ],
+    [
+     46,
+     53
+    ],
+    [
+     53,
+     75
+    ],
+    [
+     75,
+     82
+    ],
+    [
+     82,
+     96
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "meet",
+    "v": "sunny"
+   },
+   "cap": "",
+   "from": 3919,
+   "dur": 104,
+   "say": "On a sunny weekend, she was the place to be.",
+   "words": [
+    [
+     4,
+     10
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     14,
+     22
+    ],
+    [
+     22,
+     37
+    ],
+    [
+     47,
+     56
+    ],
+    [
+     56,
+     64
+    ],
+    [
+     64,
+     69
+    ],
+    [
+     69,
+     81
+    ],
+    [
+     81,
+     87
+    ],
+    [
+     87,
+     96
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "greyhound"
+   },
+   "cap": "GREYHOUND OF THE LAKES",
+   "from": 4023,
+   "dur": 81,
+   "say": "People called her the Greyhound of the Lakes.",
+   "words": [
+    [
+     4,
+     14
+    ],
+    [
+     14,
+     22
+    ],
+    [
+     22,
+     28
+    ],
+    [
+     28,
+     32
+    ],
+    [
+     32,
+     55
+    ],
+    [
+     55,
+     61
+    ],
+    [
+     61,
+     64
+    ],
+    [
+     64,
+     73
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "greyhound",
+    "v": "scale"
+   },
+   "cap": "SPEED \u2260 BALANCE",
+   "from": 4104,
+   "dur": 96,
+   "say": "She was built for speed. Not for balance.",
+   "words": [
+    [
+     5,
+     11
+    ],
+    [
+     11,
+     16
+    ],
+    [
+     16,
+     23
+    ],
+    [
+     23,
+     30
+    ],
+    [
+     30,
+     45
+    ],
+    [
+     58,
+     67
+    ],
+    [
+     67,
+     74
+    ],
+    [
+     74,
+     86
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "office",
+    "v": "habit"
+   },
+   "cap": "A HABIT",
+   "from": 4200,
+   "dur": 107,
+   "say": "And from her very first summers, she had a habit.",
+   "words": [
+    [
+     5,
+     13
+    ],
+    [
+     13,
+     19
+    ],
+    [
+     19,
+     25
+    ],
+    [
+     25,
+     34
+    ],
+    [
+     34,
+     45
+    ],
+    [
+     45,
+     59
+    ],
+    [
+     73,
+     79
+    ],
+    [
+     79,
+     86
+    ],
+    [
+     86,
+     89
+    ],
+    [
+     89,
+     100
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "y1904"
+   },
+   "cap": "[1904]",
+   "from": 4307,
+   "dur": 128,
+   "say": "In nineteen oh four, with about three thousand people aboard,",
+   "words": [
+    [
+     5,
+     11
+    ],
+    [
+     11,
+     20
+    ],
+    [
+     20,
+     29
+    ],
+    [
+     29,
+     39
+    ],
+    [
+     51,
+     59
+    ],
+    [
+     59,
+     65
+    ],
+    [
+     65,
+     80
+    ],
+    [
+     80,
+     95
+    ],
+    [
+     95,
+     107
+    ],
+    [
+     107,
+     116
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "y1904",
+    "v": "hoses"
+   },
+   "cap": "FIRE HOSES",
+   "from": 4435,
+   "dur": 152,
+   "say": "she leaned so far that the crew had to use fire hoses to keep order.",
+   "words": [
+    [
+     4,
+     10
+    ],
+    [
+     10,
+     23
+    ],
+    [
+     23,
+     35
+    ],
+    [
+     35,
+     49
+    ],
+    [
+     49,
+     58
+    ],
+    [
+     58,
+     63
+    ],
+    [
+     63,
+     72
+    ],
+    [
+     72,
+     79
+    ],
+    [
+     79,
+     84
+    ],
+    [
+     84,
+     91
+    ],
+    [
+     91,
+     103
+    ],
+    [
+     103,
+     117
+    ],
+    [
+     117,
+     124
+    ],
+    [
+     124,
+     131
+    ],
+    [
+     131,
+     140
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "y1912",
+    "v": "1906"
+   },
+   "cap": "[1906]",
+   "from": 4587,
+   "dur": 86,
+   "say": "In nineteen oh six, it happened again.",
+   "words": [
+    [
+     5,
+     14
+    ],
+    [
+     14,
+     23
+    ],
+    [
+     23,
+     32
+    ],
+    [
+     32,
+     41
+    ],
+    [
+     51,
+     55
+    ],
+    [
+     55,
+     63
+    ],
+    [
+     63,
+     73
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "y1912"
+   },
+   "cap": "[1912] \u00b7 25\u00b0",
+   "from": 4673,
+   "dur": 107,
+   "say": "In nineteen twelve, she leaned about twenty-five degrees...",
+   "words": [
+    [
+     5,
+     11
+    ],
+    [
+     11,
+     25
+    ],
+    [
+     25,
+     39
+    ],
+    [
+     53,
+     58
+    ],
+    [
+     58,
+     69
+    ],
+    [
+     69,
+     77
+    ],
+    [
+     77,
+     97
+    ],
+    [
+     97,
+     111
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "y1912",
+    "v": "loading"
+   },
+   "cap": "STILL LOADING",
+   "from": 4780,
+   "dur": 88,
+   "say": "while she was still loading passengers.",
+   "words": [
+    [
+     4,
+     27
+    ],
+    [
+     27,
+     34
+    ],
+    [
+     34,
+     39
+    ],
+    [
+     39,
+     47
+    ],
+    [
+     47,
+     61
+    ],
+    [
+     61,
+     80
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "concrete",
+    "v": "tear"
+   },
+   "cap": "[1914]",
+   "from": 4868,
+   "dur": 187,
+   "say": "Then, in nineteen fourteen, new owners renovated her. They tore up the old wooden floors",
+   "words": [
+    [
+     4,
+     15
+    ],
+    [
+     15,
+     28
+    ],
+    [
+     28,
+     41
+    ],
+    [
+     41,
+     54
+    ],
+    [
+     66,
+     75
+    ],
+    [
+     75,
+     88
+    ],
+    [
+     88,
+     109
+    ],
+    [
+     109,
+     117
+    ],
+    [
+     131,
+     135
+    ],
+    [
+     135,
+     144
+    ],
+    [
+     144,
+     153
+    ],
+    [
+     153,
+     159
+    ],
+    [
+     159,
+     166
+    ],
+    [
+     166,
+     175
+    ],
+    [
+     175,
+     191
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "concrete"
+   },
+   "cap": "+[20] TONS",
+   "from": 5055,
+   "dur": 122,
+   "say": "and poured concrete. Fifteen to twenty tons of it.",
+   "words": [
+    [
+     4,
+     18
+    ],
+    [
+     18,
+     27
+    ],
+    [
+     27,
+     45
+    ],
+    [
+     57,
+     70
+    ],
+    [
+     70,
+     79
+    ],
+    [
+     79,
+     92
+    ],
+    [
+     92,
+     101
+    ],
+    [
+     101,
+     110
+    ],
+    [
+     110,
+     115
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "margin",
+    "v": "point"
+   },
+   "cap": "BALANCE POINT",
+   "from": 5177,
+   "dur": 44,
+   "say": "Ships have a balance point,",
+   "words": [
+    [
+     5,
+     15
+    ],
+    [
+     15,
+     22
+    ],
+    [
+     22,
+     25
+    ],
+    [
+     25,
+     36
+    ],
+    [
+     36,
+     48
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "margin",
+    "v": "architect"
+   },
+   "cap": "",
+   "from": 5221,
+   "dur": 177,
+   "say": "and naval architects measure how much margin a ship has before it wants to roll.",
+   "words": [
+    [
+     4,
+     20
+    ],
+    [
+     20,
+     29
+    ],
+    [
+     29,
+     41
+    ],
+    [
+     41,
+     61
+    ],
+    [
+     61,
+     69
+    ],
+    [
+     69,
+     77
+    ],
+    [
+     77,
+     93
+    ],
+    [
+     93,
+     99
+    ],
+    [
+     99,
+     105
+    ],
+    [
+     105,
+     118
+    ],
+    [
+     118,
+     135
+    ],
+    [
+     135,
+     142
+    ],
+    [
+     142,
+     149
+    ],
+    [
+     149,
+     157
+    ],
+    [
+     157,
+     166
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "margin",
+    "v": "normal"
+   },
+   "cap": "[2\u20134] FEET",
+   "from": 5398,
+   "dur": 132,
+   "say": "For a ship like this, the normal margin was two to four feet.",
+   "words": [
+    [
+     4,
+     12
+    ],
+    [
+     12,
+     16
+    ],
+    [
+     16,
+     22
+    ],
+    [
+     22,
+     28
+    ],
+    [
+     28,
+     37
+    ],
+    [
+     48,
+     54
+    ],
+    [
+     54,
+     63
+    ],
+    [
+     63,
+     78
+    ],
+    [
+     78,
+     88
+    ],
+    [
+     88,
+     98
+    ],
+    [
+     98,
+     105
+    ],
+    [
+     105,
+     115
+    ],
+    [
+     115,
+     124
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "margin",
+    "v": "hilton"
+   },
+   "cap": "HISTORIAN GEORGE HILTON",
+   "from": 5530,
+   "dur": 77,
+   "say": "According to historian George Hilton,",
+   "words": [
+    [
+     4,
+     15
+    ],
+    [
+     15,
+     22
+    ],
+    [
+     22,
+     42
+    ],
+    [
+     42,
+     52
+    ],
+    [
+     52,
+     66
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "margin"
+   },
+   "cap": "[4] INCHES",
+   "from": 5607,
+   "dur": 129,
+   "say": "by nineteen fifteen the Eastland's was about four inches.",
+   "words": [
+    [
+     5,
+     7
+    ],
+    [
+     7,
+     23
+    ],
+    [
+     23,
+     38
+    ],
+    [
+     56,
+     58
+    ],
+    [
+     58,
+     74
+    ],
+    [
+     74,
+     86
+    ],
+    [
+     86,
+     95
+    ],
+    [
+     95,
+     109
+    ],
+    [
+     109,
+     121
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "crew"
+   },
+   "cap": "EVERYONE KNEW",
+   "from": 5736,
+   "dur": 102,
+   "say": "Everyone who worked on her knew she leaned.",
+   "words": [
+    [
+     4,
+     17
+    ],
+    [
+     17,
+     30
+    ],
+    [
+     30,
+     40
+    ],
+    [
+     40,
+     46
+    ],
+    [
+     46,
+     53
+    ],
+    [
+     53,
+     66
+    ],
+    [
+     66,
+     75
+    ],
+    [
+     75,
+     88
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "law",
+    "v": "arrive"
+   },
+   "cap": "NEW LAW",
+   "from": 5838,
+   "dur": 155,
+   "say": "And then, in nineteen fifteen, a brand-new safety law arrived.",
+   "words": [
+    [
+     4,
+     10
+    ],
+    [
+     10,
+     17
+    ],
+    [
+     17,
+     29
+    ],
+    [
+     29,
+     45
+    ],
+    [
+     45,
+     61
+    ],
+    [
+     78,
+     82
+    ],
+    [
+     82,
+     104
+    ],
+    [
+     104,
+     118
+    ],
+    [
+     118,
+     130
+    ],
+    [
+     130,
+     148
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "law"
+   },
+   "cap": "[SEAMEN'S ACT] \u00b7 1915",
+   "from": 5993,
+   "dur": 145,
+   "say": "In March, nineteen fifteen, America passed the Seamen's Act,",
+   "words": [
+    [
+     5,
+     14
+    ],
+    [
+     14,
+     23
+    ],
+    [
+     23,
+     41
+    ],
+    [
+     41,
+     59
+    ],
+    [
+     74,
+     89
+    ],
+    [
+     89,
+     105
+    ],
+    [
+     105,
+     113
+    ],
+    [
+     113,
+     126
+    ],
+    [
+     126,
+     137
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "law",
+    "v": "boats"
+   },
+   "cap": "MORE LIFEBOATS",
+   "from": 6138,
+   "dur": 95,
+   "say": "part of the push for more lifeboats after the Titanic.",
+   "words": [
+    [
+     5,
+     11
+    ],
+    [
+     11,
+     16
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     18,
+     27
+    ],
+    [
+     27,
+     34
+    ],
+    [
+     34,
+     40
+    ],
+    [
+     40,
+     61
+    ],
+    [
+     61,
+     71
+    ],
+    [
+     71,
+     77
+    ],
+    [
+     77,
+     88
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "crane"
+   },
+   "cap": "+ BOATS",
+   "from": 6233,
+   "dur": 85,
+   "say": "So the Eastland's owners added more lifeboats,",
+   "words": [
+    [
+     5,
+     12
+    ],
+    [
+     12,
+     17
+    ],
+    [
+     17,
+     30
+    ],
+    [
+     30,
+     43
+    ],
+    [
+     43,
+     59
+    ],
+    [
+     59,
+     69
+    ],
+    [
+     69,
+     89
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "crane",
+    "v": "rafts"
+   },
+   "cap": "+ RAFTS",
+   "from": 6318,
+   "dur": 70,
+   "say": "and dozens of heavy life rafts,",
+   "words": [
+    [
+     4,
+     11
+    ],
+    [
+     11,
+     22
+    ],
+    [
+     22,
+     31
+    ],
+    [
+     31,
+     40
+    ],
+    [
+     40,
+     49
+    ],
+    [
+     49,
+     75
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "crane",
+    "v": "license"
+   },
+   "cap": "LICENSED: [2,500]",
+   "from": 6388,
+   "dur": 127,
+   "say": "so she could be licensed to carry about two and a half thousand people.",
+   "words": [
+    [
+     5,
+     12
+    ],
+    [
+     12,
+     17
+    ],
+    [
+     17,
+     21
+    ],
+    [
+     21,
+     26
+    ],
+    [
+     26,
+     38
+    ],
+    [
+     38,
+     47
+    ],
+    [
+     47,
+     57
+    ],
+    [
+     57,
+     65
+    ],
+    [
+     65,
+     74
+    ],
+    [
+     74,
+     78
+    ],
+    [
+     78,
+     81
+    ],
+    [
+     81,
+     90
+    ],
+    [
+     90,
+     101
+    ],
+    [
+     101,
+     114
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "crane",
+    "v": "top"
+   },
+   "cap": "ON TOP",
+   "from": 6515,
+   "dur": 119,
+   "say": "And where do lifeboats go? Right at the top of the ship.",
+   "words": [
+    [
+     5,
+     12
+    ],
+    [
+     12,
+     19
+    ],
+    [
+     19,
+     24
+    ],
+    [
+     24,
+     42
+    ],
+    [
+     42,
+     50
+    ],
+    [
+     65,
+     75
+    ],
+    [
+     75,
+     80
+    ],
+    [
+     80,
+     83
+    ],
+    [
+     83,
+     92
+    ],
+    [
+     92,
+     98
+    ],
+    [
+     98,
+     101
+    ],
+    [
+     101,
+     109
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "office",
+    "v": "toy"
+   },
+   "cap": "WHY IT MATTERS",
+   "from": 6634,
+   "dur": 92,
+   "say": "Here's why that matters. Take a toy boat.",
+   "words": [
+    [
+     5,
+     16
+    ],
+    [
+     16,
+     21
+    ],
+    [
+     21,
+     26
+    ],
+    [
+     26,
+     37
+    ],
+    [
+     55,
+     61
+    ],
+    [
+     61,
+     66
+    ],
+    [
+     66,
+     76
+    ],
+    [
+     76,
+     84
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "toylow"
+   },
+   "cap": "[LOW] = STABLE",
+   "from": 6726,
+   "dur": 123,
+   "say": "Put a weight low down, and it bobs back up when you push it.",
+   "words": [
+    [
+     5,
+     11
+    ],
+    [
+     11,
+     16
+    ],
+    [
+     16,
+     23
+    ],
+    [
+     23,
+     34
+    ],
+    [
+     34,
+     46
+    ],
+    [
+     56,
+     59
+    ],
+    [
+     59,
+     62
+    ],
+    [
+     62,
+     75
+    ],
+    [
+     75,
+     83
+    ],
+    [
+     83,
+     91
+    ],
+    [
+     91,
+     98
+    ],
+    [
+     98,
+     102
+    ],
+    [
+     102,
+     110
+    ],
+    [
+     110,
+     114
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "toyhigh"
+   },
+   "cap": "[HIGH] = WOBBLY",
+   "from": 6849,
+   "dur": 162,
+   "say": "Now move the same weight up high. Push it gently... and it keeps going.",
+   "words": [
+    [
+     5,
+     15
+    ],
+    [
+     15,
+     23
+    ],
+    [
+     23,
+     31
+    ],
+    [
+     31,
+     41
+    ],
+    [
+     41,
+     51
+    ],
+    [
+     51,
+     60
+    ],
+    [
+     60,
+     73
+    ],
+    [
+     85,
+     93
+    ],
+    [
+     93,
+     97
+    ],
+    [
+     97,
+     108
+    ],
+    [
+     122,
+     125
+    ],
+    [
+     125,
+     130
+    ],
+    [
+     130,
+     139
+    ],
+    [
+     139,
+     150
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "margin",
+    "v": "eat"
+   },
+   "cap": "STABILITY MARGIN",
+   "from": 7011,
+   "dur": 172,
+   "say": "That's the stability margin. Every ton you add high up eats into it.",
+   "words": [
+    [
+     5,
+     21
+    ],
+    [
+     21,
+     25
+    ],
+    [
+     25,
+     40
+    ],
+    [
+     40,
+     55
+    ],
+    [
+     70,
+     80
+    ],
+    [
+     80,
+     92
+    ],
+    [
+     92,
+     101
+    ],
+    [
+     101,
+     111
+    ],
+    [
+     116,
+     127
+    ],
+    [
+     127,
+     127
+    ],
+    [
+     127,
+     142
+    ],
+    [
+     142,
+     152
+    ],
+    [
+     152,
+     158
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "straw",
+    "v": "notalone"
+   },
+   "cap": "NOT ALONE",
+   "from": 7183,
+   "dur": 86,
+   "say": "The lifeboats didn't sink the Eastland on their own.",
+   "words": [
+    [
+     4,
+     9
+    ],
+    [
+     9,
+     25
+    ],
+    [
+     25,
+     33
+    ],
+    [
+     33,
+     42
+    ],
+    [
+     42,
+     48
+    ],
+    [
+     48,
+     61
+    ],
+    [
+     61,
+     67
+    ],
+    [
+     67,
+     73
+    ],
+    [
+     73,
+     84
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "straw"
+   },
+   "cap": "THE LAST STRAW",
+   "from": 7269,
+   "dur": 117,
+   "say": "But on a ship this wobbly, they were the last straw.",
+   "words": [
+    [
+     4,
+     13
+    ],
+    [
+     13,
+     17
+    ],
+    [
+     17,
+     20
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     41,
+     58
+    ],
+    [
+     69,
+     74
+    ],
+    [
+     74,
+     78
+    ],
+    [
+     78,
+     82
+    ],
+    [
+     82,
+     95
+    ],
+    [
+     95,
+     109
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "board"
+   },
+   "cap": "[JULY 24, 1915]",
+   "from": 7386,
+   "dur": 111,
+   "say": "On the morning of July twenty-fourth, nineteen fifteen,",
+   "words": [
+    [
+     4,
+     16
+    ],
+    [
+     16,
+     20
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     30,
+     37
+    ],
+    [
+     37,
+     45
+    ],
+    [
+     45,
+     64
+    ],
+    [
+     64,
+     84
+    ],
+    [
+     84,
+     103
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "board",
+    "v": "gangway"
+   },
+   "cap": "[2,500]",
+   "from": 7497,
+   "dur": 105,
+   "say": "two and a half thousand people walked up the gangway.",
+   "words": [
+    [
+     4,
+     8
+    ],
+    [
+     8,
+     12
+    ],
+    [
+     12,
+     16
+    ],
+    [
+     16,
+     24
+    ],
+    [
+     24,
+     40
+    ],
+    [
+     40,
+     54
+    ],
+    [
+     54,
+     66
+    ],
+    [
+     66,
+     73
+    ],
+    [
+     73,
+     78
+    ],
+    [
+     78,
+     94
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "hawthorne"
+   },
+   "cap": "WESTERN ELECTRIC",
+   "from": 7602,
+   "dur": 130,
+   "say": "They were workers from Western Electric's Hawthorne Works, and their families.",
+   "words": [
+    [
+     4,
+     10
+    ],
+    [
+     10,
+     15
+    ],
+    [
+     15,
+     28
+    ],
+    [
+     28,
+     38
+    ],
+    [
+     38,
+     50
+    ],
+    [
+     50,
+     73
+    ],
+    [
+     73,
+     89
+    ],
+    [
+     89,
+     98
+    ],
+    [
+     98,
+     107
+    ],
+    [
+     107,
+     111
+    ],
+    [
+     111,
+     123
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "hawthorne",
+    "v": "families"
+   },
+   "cap": "",
+   "from": 7732,
+   "dur": 160,
+   "say": "Many were young immigrants, from Czech, Polish and other neighbourhoods across Chicago.",
+   "words": [
+    [
+     5,
+     12
+    ],
+    [
+     12,
+     19
+    ],
+    [
+     19,
+     30
+    ],
+    [
+     30,
+     45
+    ],
+    [
+     45,
+     62
+    ],
+    [
+     62,
+     73
+    ],
+    [
+     73,
+     90
+    ],
+    [
+     97,
+     100
+    ],
+    [
+     100,
+     108
+    ],
+    [
+     108,
+     124
+    ],
+    [
+     124,
+     135
+    ],
+    [
+     135,
+     153
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "hawthorne",
+    "v": "best"
+   },
+   "cap": "BEST DAY OF THE YEAR",
+   "from": 7892,
+   "dur": 120,
+   "say": "For a lot of them, this was the best day of the whole year.",
+   "words": [
+    [
+     5,
+     11
+    ],
+    [
+     11,
+     16
+    ],
+    [
+     16,
+     20
+    ],
+    [
+     20,
+     24
+    ],
+    [
+     24,
+     30
+    ],
+    [
+     39,
+     45
+    ],
+    [
+     45,
+     51
+    ],
+    [
+     51,
+     55
+    ],
+    [
+     55,
+     68
+    ],
+    [
+     68,
+     80
+    ],
+    [
+     80,
+     85
+    ],
+    [
+     85,
+     89
+    ],
+    [
+     89,
+     98
+    ],
+    [
+     98,
+     111
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "lakemap",
+    "v": "michigancity"
+   },
+   "cap": "MICHIGAN CITY",
+   "from": 8012,
+   "dur": 163,
+   "say": "A boat trip across the lake to Michigan City, Indiana, and a picnic in the park.",
+   "words": [
+    [
+     4,
+     11
+    ],
+    [
+     11,
+     17
+    ],
+    [
+     17,
+     26
+    ],
+    [
+     26,
+     35
+    ],
+    [
+     35,
+     45
+    ],
+    [
+     45,
+     54
+    ],
+    [
+     54,
+     59
+    ],
+    [
+     59,
+     70
+    ],
+    [
+     70,
+     83
+    ],
+    [
+     89,
+     100
+    ],
+    [
+     114,
+     119
+    ],
+    [
+     119,
+     123
+    ],
+    [
+     123,
+     130
+    ],
+    [
+     130,
+     139
+    ],
+    [
+     139,
+     142
+    ],
+    [
+     142,
+     152
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "picnic",
+    "v": "basket"
+   },
+   "cap": "",
+   "from": 8175,
+   "dur": 83,
+   "say": "Families had packed food for the whole day.",
+   "words": [
+    [
+     4,
+     17
+    ],
+    [
+     17,
+     25
+    ],
+    [
+     25,
+     32
+    ],
+    [
+     32,
+     45
+    ],
+    [
+     45,
+     52
+    ],
+    [
+     52,
+     56
+    ],
+    [
+     56,
+     64
+    ],
+    [
+     64,
+     75
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "fiveships"
+   },
+   "cap": "[5] SHIPS",
+   "from": 8258,
+   "dur": 97,
+   "say": "The company had chartered five ships for the day.",
+   "words": [
+    [
+     4,
+     11
+    ],
+    [
+     11,
+     21
+    ],
+    [
+     21,
+     29
+    ],
+    [
+     29,
+     47
+    ],
+    [
+     47,
+     53
+    ],
+    [
+     53,
+     67
+    ],
+    [
+     67,
+     76
+    ],
+    [
+     76,
+     78
+    ],
+    [
+     78,
+     87
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "fiveships",
+    "v": "first"
+   },
+   "cap": "FIRST TO LOAD",
+   "from": 8355,
+   "dur": 70,
+   "say": "The Eastland was the first to load.",
+   "words": [
+    [
+     5,
+     10
+    ],
+    [
+     10,
+     26
+    ],
+    [
+     26,
+     34
+    ],
+    [
+     34,
+     38
+    ],
+    [
+     38,
+     47
+    ],
+    [
+     47,
+     54
+    ],
+    [
+     54,
+     62
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "clock"
+   },
+   "cap": "[6:30]",
+   "from": 8425,
+   "dur": 66,
+   "say": "Boarding started at six thirty.",
+   "words": [
+    [
+     4,
+     21
+    ],
+    [
+     21,
+     33
+    ],
+    [
+     33,
+     40
+    ],
+    [
+     40,
+     51
+    ],
+    [
+     51,
+     61
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "clock",
+    "v": "710"
+   },
+   "cap": "[7:10] FULL",
+   "from": 8491,
+   "dur": 163,
+   "say": "By ten past seven, the ship had reached her limit, and they closed the gangway.",
+   "words": [
+    [
+     4,
+     13
+    ],
+    [
+     13,
+     24
+    ],
+    [
+     24,
+     34
+    ],
+    [
+     34,
+     48
+    ],
+    [
+     57,
+     64
+    ],
+    [
+     64,
+     73
+    ],
+    [
+     73,
+     79
+    ],
+    [
+     79,
+     89
+    ],
+    [
+     89,
+     95
+    ],
+    [
+     95,
+     103
+    ],
+    [
+     113,
+     119
+    ],
+    [
+     119,
+     122
+    ],
+    [
+     122,
+     132
+    ],
+    [
+     132,
+     141
+    ],
+    [
+     141,
+     156
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "roll",
+    "v": "dock"
+   },
+   "cap": "LEANING",
+   "from": 8654,
+   "dur": 108,
+   "say": "But she was already leaning. First toward the dock.",
+   "words": [
+    [
+     5,
+     12
+    ],
+    [
+     12,
+     17
+    ],
+    [
+     17,
+     22
+    ],
+    [
+     22,
+     38
+    ],
+    [
+     38,
+     51
+    ],
+    [
+     65,
+     75
+    ],
+    [
+     75,
+     85
+    ],
+    [
+     85,
+     91
+    ],
+    [
+     91,
+     99
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "roll",
+    "v": "river"
+   },
+   "cap": "",
+   "from": 8762,
+   "dur": 70,
+   "say": "Then away from it, toward the river.",
+   "words": [
+    [
+     4,
+     13
+    ],
+    [
+     13,
+     26
+    ],
+    [
+     26,
+     34
+    ],
+    [
+     34,
+     40
+    ],
+    [
+     45,
+     50
+    ],
+    [
+     50,
+     56
+    ],
+    [
+     56,
+     62
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "ballast"
+   },
+   "cap": "BALLAST TANKS",
+   "from": 8832,
+   "dur": 177,
+   "say": "Down below, the crew opened the ballast tanks to pump water into the low side and balance her.",
+   "words": [
+    [
+     4,
+     11
+    ],
+    [
+     11,
+     22
+    ],
+    [
+     32,
+     34
+    ],
+    [
+     34,
+     42
+    ],
+    [
+     42,
+     56
+    ],
+    [
+     56,
+     62
+    ],
+    [
+     62,
+     74
+    ],
+    [
+     74,
+     84
+    ],
+    [
+     84,
+     92
+    ],
+    [
+     92,
+     100
+    ],
+    [
+     100,
+     112
+    ],
+    [
+     112,
+     119
+    ],
+    [
+     119,
+     125
+    ],
+    [
+     125,
+     131
+    ],
+    [
+     131,
+     141
+    ],
+    [
+     141,
+     148
+    ],
+    [
+     148,
+     157
+    ],
+    [
+     157,
+     166
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "ballast",
+    "v": "wait"
+   },
+   "cap": "",
+   "from": 9009,
+   "dur": 78,
+   "say": "For minutes, nothing seemed to happen.",
+   "words": [
+    [
+     4,
+     10
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     30,
+     35
+    ],
+    [
+     35,
+     49
+    ],
+    [
+     49,
+     55
+    ],
+    [
+     55,
+     64
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "roll",
+    "v": "crowdside"
+   },
+   "cap": "",
+   "from": 9087,
+   "dur": 132,
+   "say": "Up top, people moved to the river side to watch the boats go by.",
+   "words": [
+    [
+     4,
+     11
+    ],
+    [
+     11,
+     20
+    ],
+    [
+     32,
+     39
+    ],
+    [
+     39,
+     50
+    ],
+    [
+     50,
+     58
+    ],
+    [
+     58,
+     62
+    ],
+    [
+     62,
+     67
+    ],
+    [
+     67,
+     79
+    ],
+    [
+     79,
+     86
+    ],
+    [
+     86,
+     94
+    ],
+    [
+     94,
+     100
+    ],
+    [
+     100,
+     109
+    ],
+    [
+     109,
+     115
+    ],
+    [
+     115,
+     125
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "roll",
+    "v": "list"
+   },
+   "cap": "[10\u00b0] \u00b7 [15\u00b0]",
+   "from": 9219,
+   "dur": 99,
+   "say": "The list grew. Ten degrees. Fifteen.",
+   "words": [
+    [
+     5,
+     9
+    ],
+    [
+     9,
+     19
+    ],
+    [
+     19,
+     30
+    ],
+    [
+     30,
+     53
+    ],
+    [
+     53,
+     64
+    ],
+    [
+     80,
+     92
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "roll",
+    "v": "water"
+   },
+   "cap": "",
+   "from": 9318,
+   "dur": 106,
+   "say": "Water started coming in through the openings on the low side.",
+   "words": [
+    [
+     5,
+     15
+    ],
+    [
+     15,
+     31
+    ],
+    [
+     31,
+     39
+    ],
+    [
+     39,
+     49
+    ],
+    [
+     49,
+     55
+    ],
+    [
+     55,
+     60
+    ],
+    [
+     60,
+     70
+    ],
+    [
+     70,
+     79
+    ],
+    [
+     79,
+     83
+    ],
+    [
+     83,
+     88
+    ],
+    [
+     88,
+     98
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "engine"
+   },
+   "cap": "",
+   "from": 9424,
+   "dur": 124,
+   "say": "The engines were already turning. The gangway had been pulled in.",
+   "words": [
+    [
+     4,
+     9
+    ],
+    [
+     9,
+     20
+    ],
+    [
+     20,
+     29
+    ],
+    [
+     29,
+     42
+    ],
+    [
+     42,
+     53
+    ],
+    [
+     66,
+     70
+    ],
+    [
+     70,
+     85
+    ],
+    [
+     85,
+     91
+    ],
+    [
+     91,
+     96
+    ],
+    [
+     96,
+     105
+    ],
+    [
+     105,
+     114
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "engine",
+    "v": "stop"
+   },
+   "cap": "ENGINES STOP",
+   "from": 9548,
+   "dur": 71,
+   "say": "The engineer ordered the engines stopped.",
+   "words": [
+    [
+     5,
+     8
+    ],
+    [
+     8,
+     21
+    ],
+    [
+     21,
+     35
+    ],
+    [
+     35,
+     42
+    ],
+    [
+     42,
+     51
+    ],
+    [
+     51,
+     63
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "roll",
+    "v": "asked"
+   },
+   "cap": "MOVE TO THE DOCK SIDE",
+   "from": 9619,
+   "dur": 148,
+   "say": "Then the crew asked passengers to move to the other side, toward the dock.",
+   "words": [
+    [
+     4,
+     14
+    ],
+    [
+     14,
+     20
+    ],
+    [
+     20,
+     27
+    ],
+    [
+     27,
+     42
+    ],
+    [
+     42,
+     58
+    ],
+    [
+     58,
+     68
+    ],
+    [
+     68,
+     75
+    ],
+    [
+     75,
+     82
+    ],
+    [
+     82,
+     86
+    ],
+    [
+     86,
+     93
+    ],
+    [
+     93,
+     107
+    ],
+    [
+     107,
+     122
+    ],
+    [
+     122,
+     128
+    ],
+    [
+     128,
+     136
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "roll",
+    "v": "few"
+   },
+   "cap": "NOT ENOUGH",
+   "from": 9767,
+   "dur": 74,
+   "say": "A few did. It wasn't enough.",
+   "words": [
+    [
+     5,
+     10
+    ],
+    [
+     10,
+     17
+    ],
+    [
+     17,
+     27
+    ],
+    [
+     41,
+     46
+    ],
+    [
+     46,
+     56
+    ],
+    [
+     56,
+     66
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "roll"
+   },
+   "cap": "[7:28 A.M.]",
+   "from": 9841,
+   "dur": 105,
+   "say": "At seven twenty-eight, she leaned to forty-five degrees...",
+   "words": [
+    [
+     4,
+     10
+    ],
+    [
+     10,
+     23
+    ],
+    [
+     23,
+     36
+    ],
+    [
+     51,
+     57
+    ],
+    [
+     57,
+     68
+    ],
+    [
+     68,
+     76
+    ],
+    [
+     76,
+     96
+    ],
+    [
+     96,
+     110
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "roll",
+    "v": "over"
+   },
+   "cap": "",
+   "from": 9946,
+   "dur": 113,
+   "say": "and slowly rolled over onto her side.",
+   "words": [
+    [
+     5,
+     28
+    ],
+    [
+     28,
+     46
+    ],
+    [
+     46,
+     60
+    ],
+    [
+     60,
+     73
+    ],
+    [
+     73,
+     86
+    ],
+    [
+     86,
+     93
+    ],
+    [
+     93,
+     106
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "capsized",
+    "v": "depth"
+   },
+   "cap": "[20] FEET",
+   "from": 10059,
+   "dur": 80,
+   "say": "The river was only about twenty feet deep.",
+   "words": [
+    [
+     5,
+     10
+    ],
+    [
+     10,
+     18
+    ],
+    [
+     18,
+     26
+    ],
+    [
+     26,
+     34
+    ],
+    [
+     34,
+     41
+    ],
+    [
+     41,
+     55
+    ],
+    [
+     55,
+     62
+    ],
+    [
+     62,
+     73
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "capsized",
+    "v": "wide"
+   },
+   "cap": "",
+   "from": 10139,
+   "dur": 143,
+   "say": "She came to rest on the bottom, half out of the water, still beside the dock.",
+   "words": [
+    [
+     5,
+     11
+    ],
+    [
+     11,
+     20
+    ],
+    [
+     20,
+     26
+    ],
+    [
+     26,
+     35
+    ],
+    [
+     35,
+     42
+    ],
+    [
+     42,
+     45
+    ],
+    [
+     45,
+     56
+    ],
+    [
+     68,
+     75
+    ],
+    [
+     75,
+     82
+    ],
+    [
+     82,
+     86
+    ],
+    [
+     86,
+     89
+    ],
+    [
+     89,
+     98
+    ],
+    [
+     108,
+     119
+    ],
+    [
+     119,
+     132
+    ],
+    [
+     132,
+     139
+    ],
+    [
+     139,
+     148
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "capsized"
+   },
+   "cap": "",
+   "from": 10282,
+   "dur": 108,
+   "say": "People on the top side climbed out onto the hull.",
+   "words": [
+    [
+     5,
+     11
+    ],
+    [
+     17,
+     24
+    ],
+    [
+     24,
+     27
+    ],
+    [
+     27,
+     34
+    ],
+    [
+     34,
+     46
+    ],
+    [
+     57,
+     68
+    ],
+    [
+     68,
+     78
+    ],
+    [
+     78,
+     87
+    ],
+    [
+     87,
+     92
+    ],
+    [
+     92,
+     100
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "capsized",
+    "v": "inside"
+   },
+   "cap": "",
+   "from": 10390,
+   "dur": 139,
+   "say": "But hundreds were trapped inside, on the side now under the water.",
+   "words": [
+    [
+     5,
+     10
+    ],
+    [
+     10,
+     22
+    ],
+    [
+     22,
+     31
+    ],
+    [
+     31,
+     42
+    ],
+    [
+     42,
+     60
+    ],
+    [
+     76,
+     81
+    ],
+    [
+     81,
+     84
+    ],
+    [
+     84,
+     96
+    ],
+    [
+     96,
+     104
+    ],
+    [
+     104,
+     117
+    ],
+    [
+     117,
+     122
+    ],
+    [
+     122,
+     131
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "kenosha"
+   },
+   "cap": "KENOSHA",
+   "from": 10529,
+   "dur": 114,
+   "say": "The crew of a nearby boat, the Kenosha, pulled right up alongside",
+   "words": [
+    [
+     4,
+     8
+    ],
+    [
+     8,
+     18
+    ],
+    [
+     18,
+     23
+    ],
+    [
+     23,
+     27
+    ],
+    [
+     27,
+     34
+    ],
+    [
+     34,
+     50
+    ],
+    [
+     56,
+     57
+    ],
+    [
+     57,
+     70
+    ],
+    [
+     82,
+     89
+    ],
+    [
+     89,
+     99
+    ],
+    [
+     99,
+     105
+    ],
+    [
+     105,
+     119
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "kenosha",
+    "v": "step"
+   },
+   "cap": "",
+   "from": 10643,
+   "dur": 86,
+   "say": "so people could step across to safety.",
+   "words": [
+    [
+     5,
+     23
+    ],
+    [
+     23,
+     31
+    ],
+    [
+     31,
+     38
+    ],
+    [
+     38,
+     46
+    ],
+    [
+     46,
+     56
+    ],
+    [
+     56,
+     66
+    ],
+    [
+     66,
+     78
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "repa"
+   },
+   "cap": "[HELEN REPA]",
+   "from": 10729,
+   "dur": 136,
+   "say": "On the bank, a Western Electric nurse, Helen Repa, took charge,",
+   "words": [
+    [
+     4,
+     12
+    ],
+    [
+     12,
+     15
+    ],
+    [
+     15,
+     25
+    ],
+    [
+     35,
+     39
+    ],
+    [
+     39,
+     47
+    ],
+    [
+     47,
+     61
+    ],
+    [
+     61,
+     72
+    ],
+    [
+     78,
+     85
+    ],
+    [
+     85,
+     100
+    ],
+    [
+     108,
+     112
+    ],
+    [
+     112,
+     127
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "repa",
+    "v": "ambulance"
+   },
+   "cap": "",
+   "from": 10865,
+   "dur": 100,
+   "say": "organising first aid and getting the injured to hospitals.",
+   "words": [
+    [
+     4,
+     19
+    ],
+    [
+     19,
+     30
+    ],
+    [
+     30,
+     42
+    ],
+    [
+     42,
+     50
+    ],
+    [
+     50,
+     56
+    ],
+    [
+     56,
+     63
+    ],
+    [
+     63,
+     72
+    ],
+    [
+     72,
+     78
+    ],
+    [
+     78,
+     92
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "boyle"
+   },
+   "cap": "[PETER BOYLE]",
+   "from": 10965,
+   "dur": 168,
+   "say": "Peter Boyle, a deckhand from another picnic ship, dived in again and again to pull people out.",
+   "words": [
+    [
+     4,
+     14
+    ],
+    [
+     14,
+     31
+    ],
+    [
+     43,
+     43
+    ],
+    [
+     43,
+     43
+    ],
+    [
+     43,
+     43
+    ],
+    [
+     43,
+     43
+    ],
+    [
+     43,
+     43
+    ],
+    [
+     43,
+     52
+    ],
+    [
+     62,
+     74
+    ],
+    [
+     74,
+     82
+    ],
+    [
+     82,
+     97
+    ],
+    [
+     97,
+     107
+    ],
+    [
+     107,
+     119
+    ],
+    [
+     119,
+     127
+    ],
+    [
+     127,
+     136
+    ],
+    [
+     136,
+     146
+    ],
+    [
+     146,
+     155
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "boyle",
+    "v": "memorial"
+   },
+   "cap": "",
+   "from": 11133,
+   "dur": 59,
+   "say": "He drowned saving others.",
+   "words": [
+    [
+     4,
+     8
+    ],
+    [
+     8,
+     24
+    ],
+    [
+     32,
+     41
+    ],
+    [
+     41,
+     52
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "empty"
+   },
+   "cap": "[844]",
+   "from": 11192,
+   "dur": 154,
+   "say": "Eight hundred and forty-four people died that morning, within a few feet of the dock.",
+   "words": [
+    [
+     5,
+     9
+    ],
+    [
+     9,
+     14
+    ],
+    [
+     14,
+     18
+    ],
+    [
+     18,
+     23
+    ],
+    [
+     23,
+     45
+    ],
+    [
+     45,
+     58
+    ],
+    [
+     58,
+     68
+    ],
+    [
+     68,
+     80
+    ],
+    [
+     89,
+     96
+    ],
+    [
+     96,
+     102
+    ],
+    [
+     102,
+     110
+    ],
+    [
+     110,
+     120
+    ],
+    [
+     120,
+     129
+    ],
+    [
+     129,
+     132
+    ],
+    [
+     132,
+     142
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "empty",
+    "v": "families"
+   },
+   "cap": "",
+   "from": 11346,
+   "dur": 49,
+   "say": "Many whole families.",
+   "words": [
+    [
+     5,
+     12
+    ],
+    [
+     12,
+     25
+    ],
+    [
+     25,
+     41
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "office",
+    "v": "ask"
+   },
+   "cap": "YOUR TURN",
+   "from": 11395,
+   "dur": 137,
+   "say": "What would you have done when the deck started to tilt? Tell me in the comments.",
+   "words": [
+    [
+     4,
+     18
+    ],
+    [
+     18,
+     23
+    ],
+    [
+     23,
+     30
+    ],
+    [
+     30,
+     35
+    ],
+    [
+     35,
+     43
+    ],
+    [
+     43,
+     49
+    ],
+    [
+     49,
+     54
+    ],
+    [
+     54,
+     61
+    ],
+    [
+     61,
+     73
+    ],
+    [
+     73,
+     80
+    ],
+    [
+     80,
+     89
+    ],
+    [
+     104,
+     111
+    ],
+    [
+     111,
+     115
+    ],
+    [
+     115,
+     119
+    ],
+    [
+     119,
+     121
+    ],
+    [
+     121,
+     130
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "suspects"
+   },
+   "cap": "THE SUSPECTS",
+   "from": 11532,
+   "dur": 117,
+   "say": "So who sank the Eastland? Let's look at the suspects.",
+   "words": [
+    [
+     5,
+     23
+    ],
+    [
+     23,
+     31
+    ],
+    [
+     31,
+     45
+    ],
+    [
+     45,
+     51
+    ],
+    [
+     51,
+     65
+    ],
+    [
+     82,
+     89
+    ],
+    [
+     89,
+     93
+    ],
+    [
+     93,
+     97
+    ],
+    [
+     97,
+     100
+    ],
+    [
+     100,
+     110
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "suspects",
+    "v": "1"
+   },
+   "cap": "[1] CROWDING",
+   "from": 11649,
+   "dur": 79,
+   "say": "Too many people, crowding the river side.",
+   "words": [
+    [
+     5,
+     10
+    ],
+    [
+     10,
+     16
+    ],
+    [
+     16,
+     28
+    ],
+    [
+     37,
+     49
+    ],
+    [
+     49,
+     53
+    ],
+    [
+     53,
+     68
+    ],
+    [
+     68,
+     83
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "suspects",
+    "v": "2"
+   },
+   "cap": "[2] CONCRETE",
+   "from": 11728,
+   "dur": 82,
+   "say": "Twenty tons of concrete, high up.",
+   "words": [
+    [
+     4,
+     19
+    ],
+    [
+     19,
+     27
+    ],
+    [
+     27,
+     35
+    ],
+    [
+     35,
+     50
+    ],
+    [
+     58,
+     66
+    ],
+    [
+     66,
+     73
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "suspects",
+    "v": "3"
+   },
+   "cap": "[3] BALLAST",
+   "from": 11810,
+   "dur": 110,
+   "say": "Ballast tanks that were emptied and filled at the wrong moments.",
+   "words": [
+    [
+     4,
+     18
+    ],
+    [
+     18,
+     30
+    ],
+    [
+     30,
+     36
+    ],
+    [
+     36,
+     41
+    ],
+    [
+     41,
+     55
+    ],
+    [
+     55,
+     60
+    ],
+    [
+     60,
+     71
+    ],
+    [
+     71,
+     78
+    ],
+    [
+     78,
+     81
+    ],
+    [
+     81,
+     89
+    ],
+    [
+     89,
+     102
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "suspects",
+    "v": "4"
+   },
+   "cap": "[4] TOP-HEAVY",
+   "from": 11920,
+   "dur": 88,
+   "say": "A design that was top-heavy from the start.",
+   "words": [
+    [
+     4,
+     12
+    ],
+    [
+     12,
+     25
+    ],
+    [
+     25,
+     33
+    ],
+    [
+     33,
+     37
+    ],
+    [
+     37,
+     55
+    ],
+    [
+     55,
+     63
+    ],
+    [
+     63,
+     67
+    ],
+    [
+     67,
+     77
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "suspects",
+    "v": "5"
+   },
+   "cap": "[5] LIFEBOATS",
+   "from": 12008,
+   "dur": 103,
+   "say": "And the new lifeboats and rafts, stacked on top.",
+   "words": [
+    [
+     5,
+     12
+    ],
+    [
+     12,
+     15
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     21,
+     42
+    ],
+    [
+     42,
+     47
+    ],
+    [
+     47,
+     65
+    ],
+    [
+     65,
+     75
+    ],
+    [
+     75,
+     86
+    ],
+    [
+     86,
+     95
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "suspects",
+    "v": "all"
+   },
+   "cap": "ALL OF THEM",
+   "from": 12111,
+   "dur": 83,
+   "say": "Here's the real answer: all of them.",
+   "words": [
+    [
+     4,
+     18
+    ],
+    [
+     18,
+     22
+    ],
+    [
+     22,
+     30
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     58,
+     65
+    ],
+    [
+     65,
+     69
+    ],
+    [
+     69,
+     76
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "suspects",
+    "v": "missing"
+   },
+   "cap": "ONE MISSING STEP",
+   "from": 12194,
+   "dur": 88,
+   "say": "And behind all of them, one missing step.",
+   "words": [
+    [
+     4,
+     9
+    ],
+    [
+     9,
+     20
+    ],
+    [
+     20,
+     29
+    ],
+    [
+     29,
+     33
+    ],
+    [
+     33,
+     40
+    ],
+    [
+     48,
+     55
+    ],
+    [
+     55,
+     69
+    ],
+    [
+     69,
+     81
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "court",
+    "v": "hearing"
+   },
+   "cap": "THE HEARINGS",
+   "from": 12282,
+   "dur": 93,
+   "say": "At the hearings, the president of the company that built her",
+   "words": [
+    [
+     5,
+     11
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     14,
+     28
+    ],
+    [
+     38,
+     41
+    ],
+    [
+     41,
+     52
+    ],
+    [
+     52,
+     62
+    ],
+    [
+     62,
+     64
+    ],
+    [
+     64,
+     75
+    ],
+    [
+     75,
+     82
+    ],
+    [
+     82,
+     91
+    ],
+    [
+     91,
+     97
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "court"
+   },
+   "cap": "NO STABILITY TEST",
+   "from": 12375,
+   "dur": 115,
+   "say": "said that a stability test of the ship was never performed.",
+   "words": [
+    [
+     4,
+     13
+    ],
+    [
+     13,
+     19
+    ],
+    [
+     19,
+     22
+    ],
+    [
+     22,
+     36
+    ],
+    [
+     36,
+     49
+    ],
+    [
+     49,
+     55
+    ],
+    [
+     55,
+     58
+    ],
+    [
+     58,
+     66
+    ],
+    [
+     66,
+     74
+    ],
+    [
+     74,
+     84
+    ],
+    [
+     84,
+     102
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "office",
+    "v": "measure"
+   },
+   "cap": "NEVER MEASURED",
+   "from": 12490,
+   "dur": 96,
+   "say": "Nobody had ever measured how this ship balanced.",
+   "words": [
+    [
+     4,
+     18
+    ],
+    [
+     18,
+     25
+    ],
+    [
+     25,
+     33
+    ],
+    [
+     33,
+     46
+    ],
+    [
+     46,
+     57
+    ],
+    [
+     57,
+     66
+    ],
+    [
+     66,
+     75
+    ],
+    [
+     75,
+     89
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "office",
+    "v": "guess"
+   },
+   "cap": "A GUESS",
+   "from": 12586,
+   "dur": 95,
+   "say": "Every change was added on top of a guess.",
+   "words": [
+    [
+     5,
+     16
+    ],
+    [
+     16,
+     30
+    ],
+    [
+     30,
+     39
+    ],
+    [
+     39,
+     51
+    ],
+    [
+     51,
+     62
+    ],
+    [
+     62,
+     71
+    ],
+    [
+     71,
+     76
+    ],
+    [
+     76,
+     81
+    ],
+    [
+     81,
+     87
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "court",
+    "v": "jury"
+   },
+   "cap": "GRAND JURY",
+   "from": 12681,
+   "dur": 120,
+   "say": "A grand jury charged the ship's officers and the company's managers.",
+   "words": [
+    [
+     4,
+     9
+    ],
+    [
+     9,
+     19
+    ],
+    [
+     19,
+     29
+    ],
+    [
+     29,
+     46
+    ],
+    [
+     46,
+     53
+    ],
+    [
+     53,
+     64
+    ],
+    [
+     64,
+     74
+    ],
+    [
+     74,
+     83
+    ],
+    [
+     83,
+     88
+    ],
+    [
+     88,
+     103
+    ],
+    [
+     103,
+     115
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "court",
+    "v": "judge"
+   },
+   "cap": "FEDERAL JUDGE",
+   "from": 12801,
+   "dur": 138,
+   "say": "But a federal judge refused to send them to Chicago to stand trial,",
+   "words": [
+    [
+     5,
+     13
+    ],
+    [
+     13,
+     17
+    ],
+    [
+     17,
+     25
+    ],
+    [
+     25,
+     40
+    ],
+    [
+     40,
+     52
+    ],
+    [
+     52,
+     67
+    ],
+    [
+     67,
+     76
+    ],
+    [
+     76,
+     80
+    ],
+    [
+     80,
+     86
+    ],
+    [
+     86,
+     98
+    ],
+    [
+     98,
+     107
+    ],
+    [
+     107,
+     116
+    ],
+    [
+     116,
+     131
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "court",
+    "v": "scintilla"
+   },
+   "cap": "\"BARELY A SCINTILLA\"",
+   "from": 12939,
+   "dur": 96,
+   "say": "saying there was barely a scintilla of proof.",
+   "words": [
+    [
+     5,
+     14
+    ],
+    [
+     14,
+     22
+    ],
+    [
+     22,
+     27
+    ],
+    [
+     27,
+     40
+    ],
+    [
+     40,
+     47
+    ],
+    [
+     47,
+     65
+    ],
+    [
+     65,
+     73
+    ],
+    [
+     73,
+     83
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "court",
+    "v": "nobody"
+   },
+   "cap": "NOBODY RESPONSIBLE",
+   "from": 13035,
+   "dur": 80,
+   "say": "Nobody was ever found responsible.",
+   "words": [
+    [
+     4,
+     19
+    ],
+    [
+     19,
+     32
+    ],
+    [
+     32,
+     41
+    ],
+    [
+     41,
+     53
+    ],
+    [
+     53,
+     72
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "money"
+   },
+   "cap": "~[20] YEARS",
+   "from": 13115,
+   "dur": 134,
+   "say": "And the money? The court cases dragged on for about twenty years.",
+   "words": [
+    [
+     4,
+     12
+    ],
+    [
+     12,
+     15
+    ],
+    [
+     15,
+     22
+    ],
+    [
+     39,
+     44
+    ],
+    [
+     44,
+     50
+    ],
+    [
+     50,
+     62
+    ],
+    [
+     62,
+     74
+    ],
+    [
+     74,
+     86
+    ],
+    [
+     86,
+     93
+    ],
+    [
+     93,
+     99
+    ],
+    [
+     99,
+     111
+    ],
+    [
+     111,
+     123
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "money",
+    "v": "ruling"
+   },
+   "cap": "\"SEAWORTHY\"",
+   "from": 13249,
+   "dur": 88,
+   "say": "In the end, a court ruled the ship was seaworthy,",
+   "words": [
+    [
+     4,
+     10
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     14,
+     24
+    ],
+    [
+     29,
+     33
+    ],
+    [
+     33,
+     39
+    ],
+    [
+     39,
+     49
+    ],
+    [
+     49,
+     57
+    ],
+    [
+     57,
+     64
+    ],
+    [
+     64,
+     70
+    ],
+    [
+     70,
+     93
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "money",
+    "v": "wreck"
+   },
+   "cap": "",
+   "from": 13337,
+   "dur": 111,
+   "say": "and the owners only had to pay what the wreck was worth.",
+   "words": [
+    [
+     5,
+     16
+    ],
+    [
+     16,
+     20
+    ],
+    [
+     20,
+     31
+    ],
+    [
+     31,
+     45
+    ],
+    [
+     45,
+     51
+    ],
+    [
+     51,
+     56
+    ],
+    [
+     56,
+     63
+    ],
+    [
+     63,
+     71
+    ],
+    [
+     71,
+     76
+    ],
+    [
+     76,
+     82
+    ],
+    [
+     82,
+     89
+    ],
+    [
+     89,
+     98
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "money",
+    "v": "families"
+   },
+   "cap": "ALMOST NOTHING",
+   "from": 13448,
+   "dur": 70,
+   "say": "The families got almost nothing.",
+   "words": [
+    [
+     4,
+     8
+    ],
+    [
+     8,
+     21
+    ],
+    [
+     21,
+     33
+    ],
+    [
+     33,
+     49
+    ],
+    [
+     49,
+     62
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "incline",
+    "v": "intro"
+   },
+   "cap": "TODAY",
+   "from": 13518,
+   "dur": 134,
+   "say": "Today, before a new passenger ship is allowed to carry anyone,",
+   "words": [
+    [
+     4,
+     16
+    ],
+    [
+     31,
+     41
+    ],
+    [
+     41,
+     48
+    ],
+    [
+     48,
+     53
+    ],
+    [
+     53,
+     67
+    ],
+    [
+     67,
+     80
+    ],
+    [
+     80,
+     84
+    ],
+    [
+     84,
+     92
+    ],
+    [
+     92,
+     100
+    ],
+    [
+     100,
+     109
+    ],
+    [
+     109,
+     125
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "incline"
+   },
+   "cap": "INCLINING EXPERIMENT",
+   "from": 13652,
+   "dur": 102,
+   "say": "engineers do something called an inclining experiment.",
+   "words": [
+    [
+     5,
+     14
+    ],
+    [
+     14,
+     30
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     41,
+     52
+    ],
+    [
+     52,
+     62
+    ],
+    [
+     62,
+     78
+    ],
+    [
+     78,
+     94
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "incline",
+    "v": "weights"
+   },
+   "cap": "TEST WEIGHTS",
+   "from": 13754,
+   "dur": 78,
+   "say": "They place heavy test weights on the deck,",
+   "words": [
+    [
+     4,
+     9
+    ],
+    [
+     9,
+     20
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     30,
+     41
+    ],
+    [
+     41,
+     50
+    ],
+    [
+     50,
+     58
+    ],
+    [
+     58,
+     62
+    ],
+    [
+     62,
+     71
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "incline",
+    "v": "move"
+   },
+   "cap": "",
+   "from": 13832,
+   "dur": 178,
+   "say": "then move them from one side to the other, and measure exactly how far the ship tilts.",
+   "words": [
+    [
+     4,
+     9
+    ],
+    [
+     9,
+     18
+    ],
+    [
+     18,
+     26
+    ],
+    [
+     26,
+     33
+    ],
+    [
+     33,
+     41
+    ],
+    [
+     41,
+     54
+    ],
+    [
+     54,
+     59
+    ],
+    [
+     59,
+     63
+    ],
+    [
+     63,
+     70
+    ],
+    [
+     70,
+     84
+    ],
+    [
+     84,
+     96
+    ],
+    [
+     96,
+     119
+    ],
+    [
+     119,
+     129
+    ],
+    [
+     129,
+     140
+    ],
+    [
+     140,
+     144
+    ],
+    [
+     144,
+     153
+    ],
+    [
+     153,
+     168
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "incline",
+    "v": "calc"
+   },
+   "cap": "BALANCE POINT",
+   "from": 14010,
+   "dur": 111,
+   "say": "From that tiny tilt, they can work out the ship's balance point,",
+   "words": [
+    [
+     5,
+     11
+    ],
+    [
+     11,
+     19
+    ],
+    [
+     19,
+     32
+    ],
+    [
+     32,
+     45
+    ],
+    [
+     54,
+     59
+    ],
+    [
+     59,
+     63
+    ],
+    [
+     63,
+     70
+    ],
+    [
+     70,
+     77
+    ],
+    [
+     77,
+     83
+    ],
+    [
+     83,
+     94
+    ],
+    [
+     94,
+     104
+    ],
+    [
+     104,
+     116
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "incline",
+    "v": "load"
+   },
+   "cap": "SAFE LOAD",
+   "from": 14121,
+   "dur": 113,
+   "say": "and how much weight it can safely carry, and where.",
+   "words": [
+    [
+     5,
+     20
+    ],
+    [
+     20,
+     27
+    ],
+    [
+     27,
+     34
+    ],
+    [
+     34,
+     43
+    ],
+    [
+     43,
+     50
+    ],
+    [
+     50,
+     55
+    ],
+    [
+     55,
+     68
+    ],
+    [
+     68,
+     82
+    ],
+    [
+     82,
+     97
+    ],
+    [
+     97,
+     106
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "incline",
+    "v": "simple"
+   },
+   "cap": "TOO SIMPLE?",
+   "from": 14234,
+   "dur": 59,
+   "say": "It sounds almost too simple.",
+   "words": [
+    [
+     5,
+     10
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     30,
+     38
+    ],
+    [
+     38,
+     50
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "incline",
+    "v": "tools"
+   },
+   "cap": "",
+   "from": 14293,
+   "dur": 147,
+   "say": "A few blocks, a weight on a string, and a careful engineer with a notebook.",
+   "words": [
+    [
+     4,
+     9
+    ],
+    [
+     9,
+     14
+    ],
+    [
+     14,
+     24
+    ],
+    [
+     39,
+     42
+    ],
+    [
+     42,
+     49
+    ],
+    [
+     49,
+     57
+    ],
+    [
+     57,
+     60
+    ],
+    [
+     60,
+     69
+    ],
+    [
+     79,
+     85
+    ],
+    [
+     85,
+     88
+    ],
+    [
+     88,
+     97
+    ],
+    [
+     97,
+     116
+    ],
+    [
+     116,
+     124
+    ],
+    [
+     124,
+     127
+    ],
+    [
+     127,
+     137
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "incline",
+    "v": "question"
+   },
+   "cap": "",
+   "from": 14440,
+   "dur": 139,
+   "say": "But it answers the exact question nobody asked about the Eastland:",
+   "words": [
+    [
+     5,
+     12
+    ],
+    [
+     12,
+     16
+    ],
+    [
+     16,
+     29
+    ],
+    [
+     29,
+     36
+    ],
+    [
+     36,
+     51
+    ],
+    [
+     51,
+     67
+    ],
+    [
+     67,
+     81
+    ],
+    [
+     81,
+     99
+    ],
+    [
+     99,
+     109
+    ],
+    [
+     109,
+     115
+    ],
+    [
+     115,
+     129
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "incline",
+    "v": "where"
+   },
+   "cap": "WHERE DOES SHE ROLL?",
+   "from": 14579,
+   "dur": 191,
+   "say": "if we put all these people, and all this equipment, on board... where does she want to roll?",
+   "words": [
+    [
+     5,
+     10
+    ],
+    [
+     10,
+     17
+    ],
+    [
+     17,
+     25
+    ],
+    [
+     25,
+     36
+    ],
+    [
+     36,
+     42
+    ],
+    [
+     42,
+     55
+    ],
+    [
+     55,
+     65
+    ],
+    [
+     65,
+     75
+    ],
+    [
+     75,
+     82
+    ],
+    [
+     82,
+     94
+    ],
+    [
+     94,
+     104
+    ],
+    [
+     104,
+     114
+    ],
+    [
+     126,
+     136
+    ],
+    [
+     136,
+     144
+    ],
+    [
+     144,
+     150
+    ],
+    [
+     150,
+     161
+    ],
+    [
+     161,
+     170
+    ],
+    [
+     170,
+     178
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "incline",
+    "v": "5yr"
+   },
+   "cap": "EVERY [5] YEARS",
+   "from": 14770,
+   "dur": 185,
+   "say": "And it doesn't stop there. Passenger ships get their weight checked again at least every five years.",
+   "words": [
+    [
+     5,
+     12
+    ],
+    [
+     12,
+     16
+    ],
+    [
+     16,
+     25
+    ],
+    [
+     25,
+     33
+    ],
+    [
+     33,
+     45
+    ],
+    [
+     57,
+     66
+    ],
+    [
+     66,
+     76
+    ],
+    [
+     76,
+     82
+    ],
+    [
+     82,
+     88
+    ],
+    [
+     88,
+     97
+    ],
+    [
+     97,
+     105
+    ],
+    [
+     105,
+     118
+    ],
+    [
+     118,
+     130
+    ],
+    [
+     130,
+     138
+    ],
+    [
+     138,
+     150
+    ],
+    [
+     150,
+     160
+    ],
+    [
+     160,
+     174
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "incline",
+    "v": "add"
+   },
+   "cap": "RE-CHECK",
+   "from": 14955,
+   "dur": 108,
+   "say": "Add something heavy, and the balance is checked again.",
+   "words": [
+    [
+     5,
+     15
+    ],
+    [
+     15,
+     25
+    ],
+    [
+     25,
+     36
+    ],
+    [
+     44,
+     52
+    ],
+    [
+     52,
+     56
+    ],
+    [
+     56,
+     66
+    ],
+    [
+     66,
+     79
+    ],
+    [
+     79,
+     88
+    ],
+    [
+     88,
+     100
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "pass"
+   },
+   "cap": "AND THAT'S WHY",
+   "from": 15063,
+   "dur": 125,
+   "say": "And that's why, today, no passenger ship is allowed to sail",
+   "words": [
+    [
+     4,
+     11
+    ],
+    [
+     11,
+     22
+    ],
+    [
+     22,
+     30
+    ],
+    [
+     30,
+     44
+    ],
+    [
+     44,
+     65
+    ],
+    [
+     65,
+     81
+    ],
+    [
+     81,
+     94
+    ],
+    [
+     94,
+     100
+    ],
+    [
+     100,
+     109
+    ],
+    [
+     109,
+     117
+    ],
+    [
+     117,
+     129
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "pass",
+    "v": "stamp"
+   },
+   "cap": "[PASS]",
+   "from": 15188,
+   "dur": 104,
+   "say": "until someone has measured how it balances.",
+   "words": [
+    [
+     4,
+     22
+    ],
+    [
+     22,
+     38
+    ],
+    [
+     38,
+     48
+    ],
+    [
+     48,
+     62
+    ],
+    [
+     62,
+     73
+    ],
+    [
+     73,
+     81
+    ],
+    [
+     81,
+     97
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "raise"
+   },
+   "cap": "",
+   "from": 15292,
+   "dur": 113,
+   "say": "But the Eastland's story doesn't end at the bottom of the river.",
+   "words": [
+    [
+     5,
+     13
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     16,
+     31
+    ],
+    [
+     31,
+     45
+    ],
+    [
+     45,
+     61
+    ],
+    [
+     61,
+     70
+    ],
+    [
+     70,
+     75
+    ],
+    [
+     75,
+     79
+    ],
+    [
+     79,
+     87
+    ],
+    [
+     87,
+     92
+    ],
+    [
+     92,
+     95
+    ],
+    [
+     95,
+     103
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "raise",
+    "v": "up"
+   },
+   "cap": "RAISED",
+   "from": 15405,
+   "dur": 90,
+   "say": "She was pulled back upright, sold,",
+   "words": [
+    [
+     5,
+     13
+    ],
+    [
+     13,
+     19
+    ],
+    [
+     19,
+     29
+    ],
+    [
+     29,
+     39
+    ],
+    [
+     39,
+     55
+    ],
+    [
+     68,
+     80
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "wilmette"
+   },
+   "cap": "USS WILMETTE",
+   "from": 15495,
+   "dur": 132,
+   "say": "and rebuilt as a navy training ship: the U.S.S. Wilmette.",
+   "words": [
+    [
+     4,
+     7
+    ],
+    [
+     7,
+     21
+    ],
+    [
+     21,
+     34
+    ],
+    [
+     34,
+     37
+    ],
+    [
+     37,
+     48
+    ],
+    [
+     48,
+     61
+    ],
+    [
+     61,
+     76
+    ],
+    [
+     76,
+     88
+    ],
+    [
+     88,
+     97
+    ],
+    [
+     97,
+     106
+    ],
+    [
+     106,
+     115
+    ],
+    [
+     115,
+     124
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "wilmette",
+    "v": "train"
+   },
+   "cap": "TRAINING SHIP",
+   "from": 15627,
+   "dur": 91,
+   "say": "For years, she trained sailors on the Great Lakes.",
+   "words": [
+    [
+     4,
+     10
+    ],
+    [
+     10,
+     23
+    ],
+    [
+     23,
+     32
+    ],
+    [
+     32,
+     47
+    ],
+    [
+     47,
+     59
+    ],
+    [
+     59,
+     68
+    ],
+    [
+     68,
+     72
+    ],
+    [
+     72,
+     79
+    ],
+    [
+     79,
+     88
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "fdr"
+   },
+   "cap": "PRESIDENT ROOSEVELT",
+   "from": 15718,
+   "dur": 176,
+   "say": "And in August, nineteen forty-three, she carried President Franklin Roosevelt and his advisers",
+   "words": [
+    [
+     4,
+     15
+    ],
+    [
+     15,
+     19
+    ],
+    [
+     19,
+     31
+    ],
+    [
+     31,
+     46
+    ],
+    [
+     46,
+     62
+    ],
+    [
+     62,
+     90
+    ],
+    [
+     90,
+     104
+    ],
+    [
+     104,
+     118
+    ],
+    [
+     118,
+     133
+    ],
+    [
+     133,
+     151
+    ],
+    [
+     151,
+     160
+    ],
+    [
+     160,
+     166
+    ],
+    [
+     166,
+     180
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "fdr",
+    "v": "paper"
+   },
+   "cap": "\"FISHING HOLIDAY\"",
+   "from": 15894,
+   "dur": 159,
+   "say": "on a secret wartime trip that the newspapers called a fishing holiday.",
+   "words": [
+    [
+     4,
+     21
+    ],
+    [
+     21,
+     26
+    ],
+    [
+     26,
+     35
+    ],
+    [
+     35,
+     57
+    ],
+    [
+     57,
+     67
+    ],
+    [
+     67,
+     82
+    ],
+    [
+     82,
+     86
+    ],
+    [
+     86,
+     98
+    ],
+    [
+     98,
+     116
+    ],
+    [
+     116,
+     125
+    ],
+    [
+     125,
+     135
+    ],
+    [
+     135,
+     152
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "wilmette",
+    "v": "contrast"
+   },
+   "cap": "[844] \u2192 A PRESIDENT",
+   "from": 16053,
+   "dur": 188,
+   "say": "The ship that killed eight hundred and forty-four people at a dock... ended up carrying a president.",
+   "words": [
+    [
+     5,
+     8
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     17,
+     25
+    ],
+    [
+     25,
+     37
+    ],
+    [
+     37,
+     46
+    ],
+    [
+     46,
+     55
+    ],
+    [
+     55,
+     64
+    ],
+    [
+     64,
+     73
+    ],
+    [
+     73,
+     95
+    ],
+    [
+     95,
+     102
+    ],
+    [
+     102,
+     106
+    ],
+    [
+     106,
+     115
+    ],
+    [
+     115,
+     137
+    ],
+    [
+     137,
+     145
+    ],
+    [
+     145,
+     160
+    ],
+    [
+     160,
+     170
+    ],
+    [
+     170,
+     181
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "outro",
+    "v": "lesson"
+   },
+   "cap": "NOT \"LESS SAFETY\"",
+   "from": 16241,
+   "dur": 83,
+   "say": "The lesson isn't, add less safety.",
+   "words": [
+    [
+     5,
+     11
+    ],
+    [
+     11,
+     21
+    ],
+    [
+     21,
+     37
+    ],
+    [
+     37,
+     49
+    ],
+    [
+     49,
+     57
+    ],
+    [
+     57,
+     75
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "outro"
+   },
+   "cap": "CHECK WHAT IT CHANGES",
+   "from": 16324,
+   "dur": 153,
+   "say": "It's this: a safety fix only works if you check what it changes.",
+   "words": [
+    [
+     5,
+     12
+    ],
+    [
+     12,
+     18
+    ],
+    [
+     36,
+     40
+    ],
+    [
+     40,
+     52
+    ],
+    [
+     52,
+     64
+    ],
+    [
+     64,
+     78
+    ],
+    [
+     78,
+     91
+    ],
+    [
+     91,
+     100
+    ],
+    [
+     100,
+     105
+    ],
+    [
+     105,
+     117
+    ],
+    [
+     117,
+     127
+    ],
+    [
+     127,
+     132
+    ],
+    [
+     132,
+     145
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "next"
+   },
+   "cap": "NEXT TIME",
+   "from": 16477,
+   "dur": 135,
+   "say": "Next time: the Titanic's sister was rebuilt to be unsinkable...",
+   "words": [
+    [
+     4,
+     15
+    ],
+    [
+     15,
+     27
+    ],
+    [
+     38,
+     40
+    ],
+    [
+     40,
+     64
+    ],
+    [
+     64,
+     75
+    ],
+    [
+     75,
+     84
+    ],
+    [
+     84,
+     97
+    ],
+    [
+     97,
+     111
+    ],
+    [
+     111,
+     115
+    ],
+    [
+     115,
+     140
+    ]
+   ]
+  },
+  {
+   "tpl": "east",
+   "p": {
+    "s": "next",
+    "v": "hour"
+   },
+   "cap": "UNDER AN HOUR",
+   "from": 16612,
+   "dur": 125,
+   "say": "and she sank in under an hour.",
+   "words": [
+    [
+     5,
+     21
+    ],
+    [
+     21,
+     25
+    ],
+    [
+     25,
+     36
+    ],
+    [
+     36,
+     48
+    ],
+    [
+     48,
+     60
+    ],
+    [
+     60,
+     66
+    ],
+    [
+     66,
+     74
+    ]
+   ]
+  }
+ ]
+}
