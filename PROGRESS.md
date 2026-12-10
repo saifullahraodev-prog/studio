@@ -1,5 +1,17 @@
 # PROGRESS
 
+## New test: "Quiet" emotional 2D Shorts (2026-12-10), inspired by a reference Short's FORMAT (not its story/characters)
+- Script: `videos/2026-12-10-quiet-dad/script.md` ("Dad, You Never Worked This Hard", 10 shots, ~34 s, speech bubbles, no narration/music).
+- Flat 2D SVG kit: `engine/quiet/kit.tsx` (Person, Cap, Bubble, Past grade, Finish), shots `engine/quiet/shots.tsx`;
+  compositions `QuietShot` (shot=1..10, 1080x1920) and `QuietBoard`. Stills v0.1: `videos/2026-12-10-quiet-dad/stills/` (board + shot-01..10).
+- Device: flashbacks grey-blue, only young Dad's red cap keeps colour; the faded cap hangs by the door today.
+- v0.1 GATE: owner to review stills. No motion, sound or render yet.
+- 2026-12-10 owner feedback on v0.1: "make it relatable (study, job, the steps a person faces), remove the face, basic but natural
+  and smooth". v0.2 BUILT: new script `videos/2026-12-10-quiet-steps/script.md` ("Nobody Tells You How Long Each Step Takes"),
+  faceless natural-proportion figures without outlines `engine/quiet/people.tsx` (Fig, LOOKS, Caption, Bubble2, Clock),
+  shots `engine/quiet/steps.tsx`, compositions `StepsShot` (shot=1..10) + `StepsBoard`. Stills: `videos/2026-12-10-quiet-steps/stills/`.
+  GATE: owner to review v0.2 stills. No motion/sound yet.
+
 ## New: "How We Ended Up" channel (2026-11-15): look APPROVED, "The Gallery"
 - Plan: `../How-We-Ended-Up-Channel-Plan.md`. Style bible draft: `docs/howwe-style-bible.md`.
 - Stills: `docs/howwe/board.png` (all three side by side + feed-size check), `docs/howwe/look-{A,B,C}-{frame,thumb}.png`.
@@ -722,3 +734,4 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
 - APPROVED 2026-12-03: style test v3. Kit-v2 people get outlined skin arms/legs, flesh hands (FleshHand) and sandals; natural scalloped beards with strands; no blond spiky hair. st3 redone as a deck scene (veteran points out the Persian fleet over the scared young rower's head); st2 redone (your fists on the oar, line of rowers on benches, oars to sunlit ports, deck beams). Owner: "looks good". Use this look (looks.tsx + styletest scene language: depth blur, haze, first-person, story moments with shared eye-lines) for the next video.
 - DONE 2026-12-04: Salamis REMAKE in look v2 (`videos/2026-12-03-salamis-v2/`, slug salamis2): owner's CapCut "Dan Dan" voice (4 pauses >1.1 s trimmed, +9 s silence for the end card), 143 shots (avg 3.9 s) from templates10/10b/10c/10d + ships10 (natural trireme, clipped at the waterline, calm 2 s stroke) + old maps/diagrams on a candle-lit table (table10). Owner fixes along the way: full beards, expression brows in hair colour, overhead ram shot, dramatic burning-Athens silhouettes, quiet ambience beds (soft sea, no hiss) and near-silent cut whooshes. Final `out/salamis-remake-final.mp4` (1080p30, 9:20, -16.1 LUFS, peak -2.1; 0 black, 0 frozen; render ~35 min in 4 parts). Kit: `salamis.en.srt` (219 cues), `youtube-upload.txt` (new chapter times; thumbnails from video #9).
 - DONE 2026-12-04 (v2 of the remake final): owner fixes: no noses on any character; procedural ambience beds removed (sounded "electric"); varied look-v2 transitions (Video.tsx v2Trans: plain cut / zoom-in / zoom-out / slide, ~40% of cuts, same scene = plain cut, quiet war shots = soft cut) with matching randomised sounds (shipguy_mix.py trans_track). `out/salamis-remake-final.mp4` 9:20, -16.1 LUFS, peak -2.2, 0 black, 0 frozen.
+- DONE 2026-12-10: Ship Guy #10 "China Built Ships 7× Bigger Than Columbus's. Then It Stopped." (Zheng He), look v2. Owner's CapCut "Dan Dan" voice 8:11 (+5 s for the end card), 98 shots (templates11/11b/11c + ships11: Ming treasure ship, Santa María caravel, Wyoming; Ming robes/hats in guy/looks). Final `videos/2026-12-05-zheng-he/out/zheng-he-final.mp4` (1080p30, 8:17, -16.1 LUFS, peak -2.3, 0 black, 0 frozen; render ~42 min in 4 parts). Kit: thumbnails ZA "7×?" (recommended) / ZB "THEN IT VANISHED" / ZC "A GIRAFFE?!", `zheng-he.en.srt` (169 cues, checked), `youtube-upload.txt` (10 chapters; end screen -> Salamis).

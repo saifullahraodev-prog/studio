@@ -1,0 +1,67 @@
+TITLE (use this one)
+China Built Ships 7× Bigger Than Columbus's. Then It Stopped.
+
+Other title options (for later A/B tests):
+- Were Zheng He's Treasure Ships Really 130 Metres Long?
+- The Giant Fleet China Chose to Forget
+- 87 Years Before Columbus, China Sailed to Africa
+
+THUMBNAIL (in the thumbnails folder)
+- thumb-ZA.jpg  "7×?": the tiny Santa María next to a towering treasure ship at the same scale (recommended)
+- thumb-ZB.jpg  "THEN IT VANISHED": Zheng He's worried face, the giant fleet fading behind him (good second for YouTube's thumbnail test)
+- thumb-ZC.jpg  "A GIRAFFE?!": a giraffe on the deck of a treasure ship, a sailor staring
+
+=====================================================================
+
+DESCRIPTION (paste everything between the lines)
+---------------------------------------------------------------------
+In 1492, Columbus crossed the Atlantic with three small ships. Eighty-seven years earlier, a Chinese admiral sailed for India with more than 250 ships and around 28,000 men. According to the official history of the Ming dynasty, his biggest ships were more than 130 metres long.
+
+Could a wooden ship really be that big? And if China had a fleet like that, why did it suddenly stop sailing? This is the story of Zheng He's treasure fleet, and what historians actually know.
+
+⏱ CHAPTERS
+0:00 Columbus vs a giant fleet
+0:36 The boy who became an admiral
+1:19 Why build a fleet?
+1:45 The fleet
+2:37 Seven voyages
+3:22 Not just gifts
+4:17 The giraffe
+4:39 How big were the ships?
+6:16 Why did it stop?
+7:33 Back to Columbus
+
+📊 KEY FACTS
+• Seven voyages, 1405–1433, to Southeast Asia, India, the Persian Gulf, Arabia and East Africa
+• First voyage: 317 ships (Britannica; other sources ~250), about 60 treasure ships, ~27,800 men
+• History of Ming (finished 1739): treasure ships 44 zhang × 18 zhang ≈ 125–138 m long; many historians estimate 60–75 m
+• Largest known wooden ship: the schooner Wyoming (1909), hull ~100 m; it needed pumps and sank in 1924
+• 1407: the pirate Chen Zuyi defeated at Palembang; 1411: King Alakeshvara of Sri Lanka captured and later freed
+• 1414: envoys from Malindi gave a giraffe, presented at court as a "qilin"
+• Zheng He died around 1433, probably near Calicut; Vasco da Gama reached Calicut in 1498
+• All numbers are estimates; the sources disagree on several of them
+
+🚢 Watch next: How 370 Greek Ships Beat an Empire's Navy (Battle of Salamis)
+
+📚 SOURCES
+• Britannica, Zheng He (summary, timeline): https://www.britannica.com/summary/Zheng-He-Timeline
+• National Geographic, China's greatest naval explorer: https://www.nationalgeographic.com/history/history-magazine/article/china-zheng-he-naval-explorer-sailed-treasure-fleet-east-africa
+• PBS NOVA, The legendary Chinese seafarer the West overlooks: https://www.pbs.org/wgbh/nova/article/zheng-he-china-explorer-ships/
+• JSTOR Daily, Zheng He, the Great Eunuch Admiral: https://daily.jstor.org/zheng-he-the-great-eunuch-admiral
+• Smithsonian Magazine, The Peculiar Story of Giraffes in 1400s China: https://www.smithsonianmag.com/smart-news/peculiar-story-giraffes-medieval-china-180963737/
+• Ming Veritable Records (NUS translation), 6 July 1411: https://epress.nus.edu.sg/msl/reign/yong-le/year-9-month-6-day-16
+• Inscriptions of Zheng He, 1431 (translation): https://open.oregonstate.education/middleearlymodernages/chapter/inscriptions-of-zheng-he/
+
+Subscribe to The Ship Guy for more stories about the biggest, strangest and most surprising ships in history.
+
+#ZhengHe #MingDynasty #TreasureFleet
+---------------------------------------------------------------------
+
+TAGS (YouTube Studio → Show more → Tags; paste as one line)
+zheng he, treasure fleet, ming treasure ships, chinese treasure ship, zheng he voyages, ming dynasty navy, columbus ships, santa maria, biggest wooden ship, wyoming schooner, ancient chinese ships, yongle emperor, the ship guy
+
+CATEGORY: Education
+SUBTITLES: the video already has subtitles burned in. Also upload zheng-he.en.srt under Subtitles (English, "With timing")
+so YouTube's own captions, search and auto-translate work.
+END SCREEN: the last ~14 seconds point to the Salamis video. In YouTube Studio → End screen, place the video element over the
+blue "370 vs 1,000+" card (left side) and a Subscribe element over the red button.
