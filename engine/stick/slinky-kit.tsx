@@ -182,11 +182,11 @@ export const StoreWall: React.FC<{ id: string }> = ({ id }) => (
   <g>
     <rect x={-300} y={-300} width={1700} height={2600} fill="#E9D9B8" />
     {Array.from({ length: 9 }).map((_, i) => <rect key={i} x={-280 + i * 200} y={-300} width={34} height={2600} fill="#D9C7A0" />)}
-    <rect x={-300} y={600} width={1700} height={120} fill={GIMBEL} stroke={INK} strokeWidth={6} />
-    <Tx x={540} y={690} size={84} w={900} c="#F4E4C0" ls={14}>GIMBELS</Tx>
-    {Array.from({ length: 7 }).map((_, i) => <g key={i} transform={`translate(${-200 + i * 220} 760)`}><path d="M0 0 V 40" stroke={BRASS} strokeWidth={5} /><circle cx={0} cy={60} r={26} fill="#FFF2C8" stroke={INK} strokeWidth={4} />
+    <rect x={-300} y={880} width={1700} height={120} fill={GIMBEL} stroke={INK} strokeWidth={6} />
+    <Tx x={540} y={970} size={84} w={900} c="#F4E4C0" ls={14}>GIMBELS</Tx>
+    {Array.from({ length: 7 }).map((_, i) => <g key={i} transform={`translate(${-200 + i * 220} 1030)`}><path d="M0 0 V 40" stroke={BRASS} strokeWidth={5} /><circle cx={0} cy={60} r={26} fill="#FFF2C8" stroke={INK} strokeWidth={4} />
       <circle cx={0} cy={60} r={70} fill="#FFE9A8" opacity={0.25} /></g>)}
-    {[[-120, 960, "#C8402E"], [120, 1000, "#3E6B8A"], [980, 960, "#5A8A3E"], [1180, 1000, "#C9A24A"]].map(([bx, by, c], i) => <g key={i} transform={`translate(${bx} ${by})`}>
+    {[[-120, 1180, "#C8402E"], [120, 1220, "#3E6B8A"], [980, 1180, "#5A8A3E"], [1180, 1220, "#C9A24A"]].map(([bx, by, c], i) => <g key={i} transform={`translate(${bx} ${by})`}>
       <rect x={-70} y={0} width={140} height={110} rx={6} fill={c as string} stroke={INK} strokeWidth={5} /><path d="M-70 40 H 70 M0 0 V 110" stroke="#F4E4C0" strokeWidth={10} /></g>)}
   </g>
 );

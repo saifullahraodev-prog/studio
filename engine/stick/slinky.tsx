@@ -42,8 +42,8 @@ const S1: ShotFn = ({ t, d }) => {
     <SlinkyTumble x={560} y={1730} k={0.7 + t / 30 * 1.0} step={230} r={58} id="s1s" s={1.6} /></Lit>;
   const v = (u - 0.45) / 0.55;
   return <Lit l="morning"><rect x={-300} y={-300} width={1700} height={2600} fill="#B9B3A3" /><Floor y={1680} id="s1bf" />
-    <SlinkyTumble x={120} y={1700} k={v * 2.6} step={420} r={120} id="s1bs" s={2.6} />
-    <Speed x={120 + Math.floor(v * 2.6 / 2) * 420 + 40} y={1500} k={0.8} /></Lit>;
+    <SlinkyTumble x={330} y={1700} k={v * 2.2} step={380} r={120} id="s1bs" s={2.6} />
+    <Speed x={330 + Math.floor(v * 2.2 / 2) * 380 + 40} y={1500} k={0.8} /></Lit>;
 };
 // 2. Philadelphia, 1943. | Navy engineer Richard James is making springs to steady ship instruments.
 const S2: ShotFn = ({ t, d }) => {
@@ -57,39 +57,39 @@ const S2: ShotFn = ({ t, d }) => {
       hold: <g transform="translate(30 0) rotate(80)"><Coil a={[0, 0]} b={[0, -90]} r={16} n={16} id="s2hc" s={0.5} /></g> })}
     <Bench2 top={1640} id="s2bb" />
     <Instrument x={760} y={1640} s={1.05} id="s2in" t={t} rock={1 - kk(v, 0.5, 0.9) * 0.8} />
-    <Screen><Tag x={60} y={1760} k={kk(v, 0.05, 0.2)} text="NAVY ENGINEER" size={60} /><Tag x={60} y={1870} k={kk(v, 0.55, 0.7)} text="SPRINGS FOR SHIP INSTRUMENTS" size={48} /></Screen></Lit>;
+    <Screen><Tag x={60} y={1760} k={kk(v, 0.05, 0.2)} text="NAVY ENGINEER" size={60} /><Tag x={60} y={1870} k={kk(v, 0.5, 0.65)} text="SPRINGS FOR SHIP INSTRUMENTS" size={48} /></Screen></Lit>;
 };
 // 3. One falls... | and walks across the floor.
 const S3: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.4]);
-  if (c === 0) { const f = kk(u, 0.1, 0.38);
+  const u = t / d, c = cutOf(u, [0.34]);
+  if (c === 0) { const f = kk(u, 0.05, 0.32);
     return <Lit l="morning"><Workroom id="s3" t={t} />
       <rect x={480} y={1300} width={800} height={30} fill="#7A5A3A" stroke={INK} strokeWidth={6} />
       {ST({ t, x: 260, y: 2150, s: 1.9, id: "s3r", kit: RICH, expr: f > 0.2 ? "shocked" : "calm", look: 7, pose: { armL: [-16, -6], armR: [90, 0] }, gr: "open" })}
       <g transform={`translate(${lerp(620, 760, f)} ${lerp(1300, 1980, f * f)}) rotate(${f * 200})`}><SlinkyStack x={0} y={0} h={80} r={56} id="s3s" s={1.2} /></g>
       <Floor y={1980} id="s3f" /></Lit>; }
-  const v = (u - 0.4) / 0.6;
+  const v = (u - 0.34) / 0.66;
   return <Lit l="morning"><Workroom id="s3b" t={t} /><Floor y={1780} id="s3bf" />
     {ST({ t, x: 770, y: 2150, s: 1.9, id: "s3r2", kit: RICH, flip: true, expr: v > 0.3 ? "starry" : "shocked", look: 4, pose: { armL: [-16, -6], armR: [120, 30] }, gr: "open", fx: v > 0.3 ? ["sparkle"] : undefined })}
     <SlinkyTumble x={0} y={1790} k={v * 3.2} step={170} r={56} id="s3bs" s={1.5} /></Lit>;
 };
 // 4. His wife Betty finds a name in the dictionary: | Slinky.
 const S4: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.62]);
+  const u = t / d, c = cutOf(u, [0.72]);
   if (c === 0) return <Lit l="dusk"><rect x={-300} y={-300} width={1700} height={2600} fill="#D9C7A8" />
     {Array.from({ length: 8 }).map((_, i) => <path key={i} d={`M${-300 + i * 220} -300 V 2300`} stroke="#CDB894" strokeWidth={40} />)}
     <Glow id="s4g" x={540} y={1300} r={700} color="#FFE0A0" op={0.4} />
-    {ST({ t, x: 540, y: 2250, s: 2.4, id: "s4b", kit: BETTY, expr: u > 0.4 ? "happy" : "calm", look: 3, pose: { armL: [60, 70], armR: [-60, -70] }, both: true })}
+    {ST({ t, x: 540, y: 2250, s: 2.4, id: "s4b", kit: BETTY, expr: u > 0.5 ? "happy" : "calm", look: 3, pose: { armL: [60, 70], armR: [-60, -70] }, both: true })}
     <Bench2 top={2080} id="s4t" />
-    <Dictionary x={540} y={2060} s={1.0} id="s4d" k={kk(u, 0.35, 0.5)} /></Lit>;
+    <Dictionary x={540} y={2060} s={1.0} id="s4d" k={kk(u, 0.45, 0.6)} /></Lit>;
   return <Lit l="dusk"><rect x={-300} y={-300} width={1700} height={2600} fill="#D9C7A8" /><Glow id="s4g2" x={540} y={1250} r={700} color="#FFE0A0" op={0.45} />
     {ST({ t, x: 420, y: 2200, s: 2.6, id: "s4b2", kit: BETTY, expr: "laugh", look: 6, pose: SHOWS, gr: "hold",
       hold: <g transform="translate(60 60)"><SlinkyStack x={0} y={0} h={60} r={30} id="s4hs" /></g> })}
-    <Screen><Stamp x={430} y={1700} s={popS(t, 0.66 * d) * 0.9} text="SLINKY" w={640} size={140} rot={-6} color="#2E5A8A" /></Screen></Lit>;
+    <Screen><Stamp x={430} y={1700} s={popS(t, 0.76 * d) * 0.9} text="SLINKY" w={640} size={140} rot={-6} color="#2E5A8A" /></Screen></Lit>;
 };
 // 5. Christmas 1945, a Philadelphia store. | Nobody buys it.
 const S5: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.55]);
+  const u = t / d, c = cutOf(u, [0.72]);
   const body = (id: string) => <>
     <StoreWall id={id} />
     {ST({ t, x: 380, y: 1800, s: 1.3, id: `${id}r`, kit: RICH, expr: c ? "sad" : "happy", look: 5, pose: REST })}
@@ -97,8 +97,8 @@ const S5: ShotFn = ({ t, d }) => {
     <Counter top={1560} id={`${id}c`} />
     {[300, 430, 560, 690].map((sx, i) => <SlinkyStack key={i} x={sx} y={1560} h={46} r={30} id={`${id}s${i}`} />)}
     <PriceCard x={860} y={1480} s={0.9} text="$1" id={`${id}p`} /></>;
-  if (c === 0) return <Lit l="morning">{body("s5")}<Screen><Tag x={60} y={1760} k={kk(u, 0.04, 0.2)} text="CHRISTMAS 1945" size={64} /><Tag x={60} y={1870} k={kk(u, 0.25, 0.4)} text="GIMBELS · PHILADELPHIA" size={50} /></Screen></Lit>;
-  const v = (u - 0.55) / 0.45;
+  if (c === 0) return <Lit l="morning">{body("s5")}<Screen><Tag x={60} y={1760} k={kk(u, 0.04, 0.2)} text="CHRISTMAS 1945" size={64} /><Tag x={60} y={1870} k={kk(u, 0.4, 0.55)} text="GIMBELS · PHILADELPHIA" size={50} /></Screen></Lit>;
+  const v = (u - 0.72) / 0.28;
   return <Lit l="morning">{body("s5b")}
     {ST({ t, x: lerp(-200, 1300, v), y: 2350, s: 1.6, id: "s5w1", kit: SHOP[0], expr: "calm", look: 6, pose: { lean: 4, armL: [-22, 18], armR: [26, 30], legL: [-20, -10], legR: [22, -6] } })}
     {ST({ t, x: lerp(1400, -200, v), y: 2400, s: 1.65, id: "s5w2", kit: SHOP[1], flip: true, expr: "calm", look: 4, pose: { lean: 4, armL: [-22, 18], armR: [26, 30], legL: [-20, -10], legR: [22, -6] } })}
@@ -106,20 +106,20 @@ const S5: ShotFn = ({ t, d }) => {
 };
 // 6. So they let it walk down a ramp. | Four hundred sell in ninety minutes.
 const S6: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.5]);
-  if (c === 0) { const k = u / 0.5 * 4; const i = Math.min(3, Math.floor(k / 2)), f = k - i * 2;
+  const u = t / d, c = cutOf(u, [0.42]);
+  if (c === 0) { const k = u / 0.42 * 4; const i = Math.min(3, Math.floor(k / 2)), f = k - i * 2;
     const st = (j: number): [number, number] => [300 + j * 120 + 60, 1360 + j * 85];
     return <Lit l="morning"><StoreWall id="s6" />
       <Counter top={1800} id="s6ct" />
       <Ramp x0={300} y0={1360} x1={780} y1={1700} steps={4} id="s6rp" />
       {[0, 3].map((j, q) => <g key={j}>{ST({ t, x: q ? 900 : 180, y: 2450, s: 1.6, id: `s6c${j}`, kit: SHOP[j], flip: !!q, expr: k > 1.2 ? (q ? "starry" : "shocked") : "calm", look: 3, pose: REST })}</g>)}
       <SlinkyWalk a={st(i)} b={st(i + 1)} k={f} id="s6w" stack={60} r={36} s={1.3} /></Lit>; }
-  const v = (u - 0.5) / 0.5;
+  const v = (u - 0.42) / 0.58;
   return <Lit l="morning"><StoreWall id="s6b" /><Glow id="s6bg" x={540} y={1200} r={700} color="#FFE6A0" op={0.4} />
     {ST({ t, x: 280, y: 2180, s: 2.0, id: "s6bb", kit: BETTY, expr: "laugh", look: 5, pose: { armL: [-16, -6], armR: [-150, -30] }, gr: "open", fx: ["sparkle"] })}
     <Counter top={1750} id="s6bc" />
     <Till x={700} y={1750} s={1.0} id="s6t" open={kk(v, 0.05, 0.15)} />
-    <Screen><Tag x={60} y={1520} k={kk(v, 0.1, 0.25)} text={`${Math.round(lerp(0, 400, kk(v, 0.1, 0.6)))} SOLD`} size={80} /><Tag x={60} y={1650} k={kk(v, 0.6, 0.75)} text="IN 90 MINUTES" size={60} /></Screen></Lit>;
+    <Screen><Tag x={60} y={1520} k={kk(v, 0.1, 0.25)} text={`${Math.round(lerp(0, 400, kk(v, 0.1, 0.5)))} SOLD`} size={80} /><Tag x={60} y={1650} k={kk(v, 0.52, 0.65)} text="IN 90 MINUTES" size={60} /></Screen></Lit>;
 };
 // 7. Then in 1960, Richard leaves for Bolivia with a religious group, | leaving Betty with six kids and a nearly broke company.
 const S7: ShotFn = ({ t, d }) => {
@@ -129,38 +129,38 @@ const S7: ShotFn = ({ t, d }) => {
     <rect x={-300} y={1900} width={1700} height={700} fill="#8A6A4A" />
     {ST({ t, x: lerp(380, 900, kk(u / 0.52, 0.2, 1)), y: 1980, s: 1.7, id: "s7r", kit: RICH_OUT, expr: "determined", look: 7,
       pose: { lean: 6, armL: [-24, 20], armR: [-6, 4], legL: [-22, -12], legR: [24, -8] }, gr: "hold", hold: <Suitcase x={0} y={170} s={0.55} id="s7sc" /> })}
-    <Screen><Tag x={60} y={1640} k={kk(u, 0.04, 0.12)} text="1960" size={72} /><Tag x={60} y={1760} k={kk(u, 0.18, 0.3)} text="OFF TO BOLIVIA" size={60} /></Screen></Lit>;
+    <Screen><Tag x={60} y={1640} k={kk(u, 0.04, 0.12)} text="1960" size={72} /><Tag x={60} y={1760} k={kk(u, 0.28, 0.38)} text="OFF TO BOLIVIA" size={60} /></Screen></Lit>;
   const v = (u - 0.52) / 0.48;
   return <Lit l="dusk"><rect x={-300} y={-300} width={1700} height={2600} fill="#B9A88A" />
     {ST({ t, x: 540, y: 1950, s: 2.0, id: "s7b", kit: BETTY, expr: "worried", look: 5, pose: REST, fx: ["sweat"] })}
-    {Array.from({ length: 6 }).map((_, i) => i < Math.round(lerp(0, 6, kk(v, 0.05, 0.4))) ? <g key={i}>{ST({ t, x: [120, 260, 400, 680, 820, 960][i], y: 2180, s: [0.8, 0.7, 0.62, 0.66, 0.74, 0.82][i], id: `s7k${i}`, kit: KID, flip: i >= 3, expr: "worried", look: 5, pose: REST })}</g> : null)}
-    <Bills x={540} y={2260} s={0.7} id="s7bi" n={Math.max(1, Math.round(lerp(1, 7, kk(v, 0.45, 0.8))))} />
-    <Screen><Tag x={60} y={1520} k={kk(v, 0.1, 0.25)} text="6 KIDS" size={64} /><Tag x={60} y={1640} k={kk(v, 0.55, 0.7)} text="NEARLY BANKRUPT" size={60} /></Screen></Lit>;
+    {Array.from({ length: 6 }).map((_, i) => i < Math.round(lerp(0, 6, kk(v, 0.2, 0.38))) ? <g key={i}>{ST({ t, x: [120, 260, 400, 680, 820, 960][i], y: 2180, s: [0.8, 0.7, 0.62, 0.66, 0.74, 0.82][i], id: `s7k${i}`, kit: KID, flip: i >= 3, expr: "worried", look: 5, pose: REST })}</g> : null)}
+    <Bills x={540} y={2260} s={0.7} id="s7bi" n={Math.max(1, Math.round(lerp(1, 7, kk(v, 0.55, 0.8))))} />
+    <Screen><Tag x={60} y={1520} k={kk(v, 0.25, 0.4)} text="6 KIDS" size={64} /><Tag x={60} y={1640} k={kk(v, 0.6, 0.75)} text="NEARLY BANKRUPT" size={60} /></Screen></Lit>;
 };
 // 8. Betty runs it for almost forty years. | Over three hundred million sold.
 const S8: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.5]);
+  const u = t / d, c = cutOf(u, [0.46]);
   if (c === 0) return <Lit l="morning"><rect x={-300} y={-300} width={1700} height={2600} fill="#E9B98A" /><Glow id="s8g" x={300} y={600} r={800} color="#FFD08A" op={0.5} />
     <rect x={-300} y={1700} width={1700} height={800} fill="#8A7A66" />
     <JamesFactory x={420} y={1700} s={0.9} id="s8fa" t={t} />
-    <Ledger x={760} y={1000} s={0.75} id="s8l" k={kk(u / 0.5, 0.2, 0.9)} />
+    <Ledger x={760} y={1000} s={0.75} id="s8l" k={kk(u / 0.46, 0.2, 0.9)} />
     {ST({ t, x: 330, y: 2180, s: 2.0, id: "s8b", kit: BETTY_BOSS, expr: "determined", look: 6, pose: { armL: [-16, -6], armR: [80, 10] }, gr: "point" })}
     <Screen><Tag x={60} y={1640} k={kk(u, 0.04, 0.2)} text="1960 – 1998" size={64} /></Screen></Lit>;
-  const v = (u - 0.5) / 0.5;
+  const v = (u - 0.46) / 0.54;
   return <Lit l="morning"><rect x={-300} y={-300} width={1700} height={2600} fill="#F0E2C8" />
-    {Array.from({ length: 4 }).map((_, row) => Array.from({ length: 5 }).map((_, col) => { const n = row * 5 + col; if (n > kk(v, 0, 0.7) * 20) return null;
+    {Array.from({ length: 4 }).map((_, row) => Array.from({ length: 5 }).map((_, col) => { const n = row * 5 + col; if (n > 3 + kk(v, 0, 0.6) * 17) return null;
       const x = 120 + col * 210 + (row % 2) * 60, y = 1100 + row * 280; return <SlinkyStack key={n} x={x} y={y} h={50} r={36} id={`s8s${n}`} tilt={(rnd(n) - 0.5) * 20} />; }))}
-    <Screen><Tag x={60} y={1760} k={kk(v, 0.2, 0.4)} text="300,000,000+" size={84} /></Screen></Lit>;
+    <Screen><Tag x={60} y={1760} k={kk(v, 0.1, 0.3)} text="300,000,000+" size={84} /></Screen></Lit>;
 };
 // 9. So who made the Slinky: | the man who dropped it, | or the woman who saved it?
 const S9: ShotFn = ({ t, d }) => {
   const u = t / d;
   return <Lit l="morning"><rect x={-300} y={-300} width={1700} height={2600} fill="#E6E2D6" />
     <rect x={540} y={-300} width={900} height={2600} fill="#EAD9D2" /><path d="M540 -300 V 2300" stroke={INK} strokeWidth={8} />
-    {ST({ t, x: 290, y: 2050, s: 1.75, id: "s9r", kit: RICH, expr: u > 0.4 ? "sly" : "calm", look: 4, pose: SHOWS, gr: "hold",
+    {ST({ t, x: 290, y: 2050, s: 1.75, id: "s9r", kit: RICH, expr: u > 0.5 ? "sly" : "calm", look: 4, pose: SHOWS, gr: "hold",
       hold: <g transform="translate(50 50)"><SlinkyStack x={0} y={0} h={50} r={26} id="s9rs" /></g> })}
-    {ST({ t, x: 800, y: 2050, s: 1.75, id: "s9b", kit: BETTY_BOSS, flip: true, expr: u > 0.7 ? "smug" : "calm", look: 4, pose: { armL: [30, -100], armR: [-40, 100] } })}
-    <Screen><Tag x={60} y={1520} k={kk(u, 0.38, 0.48)} text="HE DROPPED IT" size={52} /><Tag x={600} y={1520} k={kk(u, 0.66, 0.74)} text="SHE SAVED IT" size={52} />
+    {ST({ t, x: 800, y: 2050, s: 1.75, id: "s9b", kit: BETTY_BOSS, flip: true, expr: u > 0.86 ? "smug" : "calm", look: 4, pose: { armL: [30, -100], armR: [-40, 100] } })}
+    <Screen><Tag x={60} y={1520} k={kk(u, 0.48, 0.58)} text="HE DROPPED IT" size={52} /><Tag x={600} y={1520} k={kk(u, 0.84, 0.92)} text="SHE SAVED IT" size={52} />
       <Burst x={540} y={790} s={popS(t, 0.06 * d) * 0.5} text="WHO MADE IT?" size={90} /></Screen></Lit>;
 };
 
@@ -188,15 +188,15 @@ export const SLINKY_SHOTS: { fn: ShotFn; light?: Light }[] = [
 type K5 = [number, number, number, number, number];
 const C = (kr: K5[], whips?: number[], hits?: number[]): Cam => ({ f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, kr, whips, hits });
 export const SLINKY_CAMS: Cam[] = [
-  C([[0, 560, 1250, 1.0, 0], [0.44, 580, 1250, 1.08, 0], [0.45, 540, 1450, 1.0, 0], [1, 640, 1450, 1.05, 0]], [0.45], [0.7]),
-  C([[0, 480, 850, 1.35, 0], [0.29, 620, 850, 1.42, 0], [0.3, 560, 1300, 1.0, 0], [1, 620, 1300, 1.1, 0]], [0.3], [0.5]),
-  C([[0, 520, 1350, 1.0, 0], [0.39, 560, 1450, 1.05, 0], [0.4, 540, 1500, 1.0, 0], [1, 600, 1500, 1.08, 0]], [0.4], [0.2, 0.55]),
-  C([[0, 540, 1350, 1.0, 0], [0.61, 540, 1300, 1.12, 0], [0.62, 540, 1300, 1.0, 0], [1, 540, 1300, 1.1, 0]], [0.62], [0.66]),
-  C([[0, 540, 1250, 1.0, 0], [0.54, 540, 1250, 1.06, 0], [0.55, 540, 1350, 1.0, 0], [1, 540, 1350, 1.08, 0]], [0.55], [0.7]),
-  C([[0, 520, 1450, 1.0, 0], [0.49, 560, 1450, 1.06, 0], [0.5, 540, 1350, 1.0, 0], [1, 560, 1350, 1.1, 0]], [0.5], [0.55, 0.85]),
-  C([[0, 600, 1350, 1.0, 0], [0.51, 700, 1350, 1.06, 0], [0.52, 540, 1450, 1.0, 0], [1, 540, 1450, 1.1, 0]], [0.52], [0.08, 0.6, 0.85]),
-  C([[0, 540, 1300, 1.0, 0], [0.49, 560, 1300, 1.06, 0], [0.5, 540, 1350, 1.0, 0], [1, 540, 1350, 1.12, 0]], [0.5], [0.6]),
-  C([[0, 540, 1250, 1.0, 0], [1, 540, 1250, 1.08, 0]], [0], [0.4, 0.72]),
+  C([[0, 560, 1250, 1.0, 0], [0.44, 580, 1250, 1.08, 0], [0.45, 540, 1450, 1.0, 0], [1, 640, 1450, 1.05, 0]], [0.45]),
+  C([[0, 480, 850, 1.35, 0], [0.29, 620, 850, 1.42, 0], [0.3, 560, 1300, 1.0, 0], [1, 620, 1300, 1.1, 0]], [0.3], [0.66]),
+  C([[0, 520, 1350, 1.0, 0], [0.33, 560, 1450, 1.05, 0], [0.34, 540, 1500, 1.0, 0], [1, 600, 1500, 1.08, 0]], [0.34], [0.14, 0.4]),
+  C([[0, 540, 1350, 1.0, 0], [0.71, 540, 1300, 1.12, 0], [0.72, 540, 1300, 1.0, 0], [1, 540, 1300, 1.1, 0]], [0.72], [0.76]),
+  C([[0, 540, 1250, 1.0, 0], [0.71, 540, 1250, 1.06, 0], [0.72, 540, 1350, 1.0, 0], [1, 540, 1350, 1.08, 0]], [0.72], [0.82]),
+  C([[0, 520, 1450, 1.0, 0], [0.41, 560, 1450, 1.06, 0], [0.42, 540, 1350, 1.0, 0], [1, 560, 1350, 1.1, 0]], [0.42], [0.45, 0.74]),
+  C([[0, 600, 1350, 1.0, 0], [0.51, 700, 1350, 1.06, 0], [0.52, 540, 1450, 1.0, 0], [1, 540, 1450, 1.1, 0]], [0.52], [0.07, 0.65, 0.81]),
+  C([[0, 540, 1300, 1.0, 0], [0.45, 560, 1300, 1.06, 0], [0.46, 540, 1350, 1.0, 0], [1, 540, 1350, 1.12, 0]], [0.46], [0.64]),
+  C([[0, 540, 1250, 1.0, 0], [1, 540, 1250, 1.08, 0]], [0], [0.51, 0.88]),
 ];
 export const SLINKY_KEYS: string[][] = [
   ["spring", "shelf", "stop"], ["1943", "navy", "steady"], ["falls", "walks"], ["betty", "dictionary", "slinky"], ["christmas", "nobody"],
