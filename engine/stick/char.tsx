@@ -36,6 +36,31 @@ export const Hand4: React.FC<{ grip?: Grip; c?: string; th?: number; s?: number;
     </g>
   );
 };
+// v11 (Short #13): clean cartoon glove. One merged silhouette (ink pass, then fill pass), even finger widths and lengths,
+// fingers fanned symmetrically, a round palm, a thumb on the th side. Origin = wrist, +x = along the forearm.
+type Cap = [number, number, number, number, number]; // x, y, angle (deg), length, width
+export const Glove: React.FC<{ grip?: Grip; c?: string; th?: number; s?: number; sw?: number }> = ({ grip = "rest", c = "#FBF8F1", th = -1, s = 1, sw = 4 }) => {
+  const fist = grip === "fist" || grip === "hold" || grip === "point";
+  const palm = "M2 -11 C 8 -15 21 -15 25 -7 C 28 -1 27 7 22 11 C 15 15 7 15 2 11 C -1 5 -1 -5 2 -11 Z";
+  const caps: Cap[] = [];
+  if (grip === "open") [-24, -8, 8, 24].forEach((a, i) => caps.push([19, -8.4 + i * 5.6, a, [13, 15, 15, 13][i], 8]));
+  if (grip === "rest") [-6.5, 0, 6.5].forEach((y) => caps.push([21, y, -th * 30, 8, 8.4]));
+  if (fist) [-8, -2.7, 2.7, 8].forEach((y) => caps.push([23, y, 0, 0.6, 7.6]));
+  if (grip === "point") caps.push([22, th * 6, 0, 17, 7.6]);
+  caps.push(grip === "open" ? [10, th * 9, th * 58, 11, 8.4] : fist ? [11, th * 9, th * -18, 11, 8.4] : [10, th * 9, th * 32, 10, 8.4]);
+  const seg = ([x, y, a, l]: Cap) => `M${x} ${y} L ${(x + Math.cos(a * D) * l).toFixed(2)} ${(y + Math.sin(a * D) * l).toFixed(2)}`;
+  return (
+    <g transform={`scale(${s})`}>
+      <path d={palm} fill={INK} stroke={INK} strokeWidth={sw * 2} strokeLinejoin="round" />
+      {caps.map((k, i) => <path key={`o${i}`} d={seg(k)} stroke={INK} strokeWidth={k[4] + sw * 2} strokeLinecap="round" />)}
+      <path d={palm} fill={c} />
+      {caps.map((k, i) => <path key={`f${i}`} d={seg(k)} stroke={c} strokeWidth={k[4]} strokeLinecap="round" />)}
+      {fist && <path d="M21 -5.3 Q 25 -5.3 26 -5.3 M21 0 H 26.5 M21 5.3 H 26" stroke={INK} strokeWidth={sw * 0.45} strokeLinecap="round" opacity={0.45} />}
+      {grip === "rest" && <path d={`M20 -3.2 L 25 ${-3.2 - th * 2.5} M20 3.2 L 25 ${3.2 - th * 2.5}`} stroke={INK} strokeWidth={sw * 0.45} strokeLinecap="round" opacity={0.45} />}
+      <path d="M6 -9 Q 13 -12 19 -9" fill="none" stroke="#fff" strokeWidth={2.4} opacity={0.65} strokeLinecap="round" />
+    </g>
+  );
+};
 export type Kit = { hat?: Hat; stache?: boolean; shirt?: string; stripes?: boolean; bow?: boolean; lamp?: number; medal?: boolean; skin?: string;
   coat?: "lab" | "suit"; tie?: string; glasses?: boolean; hair?: "side" | "crew" | "bald" | "bun" | "curls"; dress?: string;
   hairC?: string; lips?: boolean; lashes?: boolean; pearls?: boolean; apron?: string;
@@ -44,7 +69,7 @@ export type Kit = { hat?: Hat; stache?: boolean; shirt?: string; stripes?: boole
   // v6 (Short #6): slim tailored body. Both legs sit UNDER a shaped shirt (no leg cap poking out over the hem), joined by a
   // trouser seat; slimmer cloth limbs (1.25x, thin outline); shaped torso (rounded shoulders, waist, hem).
   // gown = floor-length Victorian skirt with bustle (legs hidden); puff = leg-of-mutton sleeves; lace = high lace collar
-  body?: "v6" | "v7" | "v8" | "v9" | "v10"; gown?: string; puff?: boolean; lace?: boolean; belt?: string;
+  body?: "v6" | "v7" | "v8" | "v9" | "v10" | "v11"; gown?: string; puff?: boolean; lace?: boolean; belt?: string;
   // v7 (Short #7): smooth curved limbs (no elbow/knee hinge), idle breathing + sway; mask = WWI gas mask; still = no idle motion
   mask?: boolean; still?: boolean;
   // v9 (Short #10): front + back shoulder (one arm each side of the body), 4-finger hands with grips, rim light + cast shadow from
@@ -293,7 +318,7 @@ export const Head: React.FC<{ trait: Trait; expr: Expr; id: string; look?: numbe
       <g clipPath={`url(#${hid})`}>
         <rect x={-R} y={-R} width={2 * R} height={2 * R} fill={SKD} />
         <circle cx={10 * lx} cy={-10} r={R} fill={SK} />
-        {kit.body === "v10" && <><defs><radialGradient id={`${hid}-v`} cx={lx > 0 ? "0.68" : "0.32"} cy="0.3" r="0.9"><stop offset="0.5" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#6A4A2A" stopOpacity={0.2} /></radialGradient></defs>
+        {(kit.body === "v10" || kit.body === "v11") && <><defs><radialGradient id={`${hid}-v`} cx={lx > 0 ? "0.68" : "0.32"} cy="0.3" r="0.9"><stop offset="0.5" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#6A4A2A" stopOpacity={0.2} /></radialGradient></defs>
           <circle r={R} fill={`url(#${hid}-v)`} />
           {kit.hat && kit.hat !== "none" && <ellipse cx={0} cy={-R + 6} rx={R * 1.05} ry={30} fill="#3A2A1A" opacity={0.17} />}</>}
         {kit.soft && <circle r={R} fill={`url(#${hid}-g)`} />}
@@ -308,13 +333,14 @@ export const Head: React.FC<{ trait: Trait; expr: Expr; id: string; look?: numbe
       {trait === "scarf" && <g fill="none" stroke={INK} strokeWidth={7} strokeLinecap="round">
         <path d="M-18 -66 Q -34 -92 -6 -86" /><path d="M2 -68 Q 2 -98 24 -82" />
       </g>}
-      {lc && (kit.body === "v9" || kit.body === "v10") && <path d={`M${lx * R * Math.sin(-25 * D)} ${-R * Math.cos(-25 * D) + 0} A ${R - 6} ${R - 6} 0 0 ${lx > 0 ? 1 : 0} ${lx * R * Math.sin(110 * D)} ${-R * Math.cos(110 * D)}`}
+      {lc && (kit.body === "v9" || kit.body === "v10" || kit.body === "v11") && <path d={`M${lx * R * Math.sin(-25 * D)} ${-R * Math.cos(-25 * D) + 0} A ${R - 6} ${R - 6} 0 0 ${lx > 0 ? 1 : 0} ${lx * R * Math.sin(110 * D)} ${-R * Math.cos(110 * D)}`}
         transform={`scale(0.9)`} fill="none" stroke={lc.rim} strokeWidth={8} opacity={lc.op} strokeLinecap="round" />}
-      {kit.beard && kit.body !== "v10" && <path d="M-60 6 Q -66 60 -20 86 Q 14 104 48 86 Q 82 62 70 6 Q 62 40 40 46 Q 14 56 -10 46 Q -40 40 -60 6 Z" fill={kit.beard} stroke={INK} strokeWidth={5} strokeLinejoin="round" />}
-      {kit.beard && kit.body === "v10" && <g><path d="M-38 44 Q -36 80 -8 96 Q 16 106 40 94 Q 62 78 58 44 Q 52 66 36 76 Q 14 86 -6 80 Q -28 70 -38 44 Z" fill={kit.beard} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-        {[[-20, 80], [0, 90], [20, 94], [40, 86]].map(([x, y], i) => <path key={i} d={`M${x} ${y - 10} q 3 7 0 13`} fill="none" stroke={shadeOf(kit.beard!, 0.7)} strokeWidth={3} strokeLinecap="round" />)}
-        <path d="M-30 62 Q -22 80 -6 88" fill="none" stroke="#fff" strokeWidth={3} opacity={0.25} strokeLinecap="round" /></g>}
+      {kit.beard && kit.body !== "v10" && kit.body !== "v11" && <path d="M-60 6 Q -66 60 -20 86 Q 14 104 48 86 Q 82 62 70 6 Q 62 40 40 46 Q 14 56 -10 46 Q -40 40 -60 6 Z" fill={kit.beard} stroke={INK} strokeWidth={5} strokeLinejoin="round" />}
       <circle r={R} fill="none" stroke={INK} strokeWidth={7} />
+      {kit.beard && (kit.body === "v10" || kit.body === "v11") && (() => { const bd = "M-36 16 C -42 58 -16 92 16 94 C 48 94 68 68 64 24 C 56 48 40 62 16 62 C -6 62 -24 46 -36 16 Z";
+        return <g><path d={bd} fill={kit.beard} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+          <path d="M-28 34 C -24 64 -6 80 16 82 C 38 82 54 66 58 38" fill="none" stroke={shadeOf(kit.beard!, 0.72)} strokeWidth={5} strokeLinecap="round" opacity={0.7} />
+          <path d="M-26 44 C -20 64 -6 76 8 80" fill="none" stroke="#fff" strokeWidth={4} opacity={0.22} strokeLinecap="round" /></g>; })()}
       {EYES.map((c, i) => <Eye key={i} c={c} i={i} expr={expr} id={id} look={look} skin={SK} blink={blink} lash={kit.lashes} jit={jit} />)}
       {trait !== "aviator" && EYES.map((c, i) => <Brow key={i} c={c} i={i} expr={expr} />)}
       {trait === "aviator" && EYES.map((c, i) => <Brow key={i} c={[c[0], c[1] + 2]} i={i} expr={expr} />)}
@@ -366,7 +392,7 @@ const blinkAt = (t: number, id: string) => { let h = 0; for (const ch of id) h =
 export const Stick: React.FC<StickProps> = ({ trait, pose: p0, expr, id, x, y, s, t = 0, flip, look, prop = "none", shadow = true, kit = {}, fx, talk, hold, holdL, blinks = true, gripR, gripL, both }) => {
   const acc = ACCENT[trait], blink = blinks && BLINKY.includes(expr) && blinkAt(t, id);
   const lc = React.useContext(LightCtx), check = React.useContext(CheckCtx);
-  const v10 = kit.body === "v10", v9 = kit.body === "v9" || v10, v8 = kit.body === "v8" || v9, v7 = kit.body === "v7" || v8, v6 = kit.body === "v6" || v7, hh = hashId(id);
+  const v11 = kit.body === "v11", v10 = kit.body === "v10" || v11, v9 = kit.body === "v9" || v10, v8 = kit.body === "v8" || v9, v7 = kit.body === "v7" || v8, v6 = kit.body === "v6" || v7, hh = hashId(id);
   // v7 idle life: breathing (tiny vertical squash), a slow head tilt and arms that drift, each character on its own phase
   const p: Pose = v7 && !kit.still ? { ...p0, tilt: p0.tilt + Math.sin(t * 0.07 + hh) * 2.2, armL: [p0.armL[0] + Math.sin(t * 0.09 + hh) * 3, p0.armL[1] + Math.sin(t * 0.11 + hh) * 4],
     armR: [p0.armR[0] + Math.sin(t * 0.085 + hh + 1.3) * 3, p0.armR[1] + Math.sin(t * 0.1 + hh + 2) * 4], sy: (p0.sy ?? 1) * (1 + Math.sin(t * 0.13 + hh) * 0.012) } : p0;
@@ -378,7 +404,7 @@ export const Stick: React.FC<StickProps> = ({ trait, pose: p0, expr, id, x, y, s
   const pr0: P = [-u[1], u[0]], at = (a: number, b: number): P => add(add(hip, mul(u, a)), mul(pr0, b));
   const leg = (side: number, a: [number, number]) => { const h: P = [hip[0] + side * (v6 ? 14 : 5), hip[1]]; const k = add(h, dv(a[0], THIGH)); return { h, k, f: add(k, dv(a[0] + a[1], SHIN)), sa: a[0] + a[1] }; };
   // v9: the far arm (L, drawn behind) hangs from the front edge of the chest, the near arm (R) from the back edge
-  const shB: P = v9 ? add(add(shoulder, mul(pr0, 15)), mul(u, -3)) : shoulder, shF: P = v9 ? add(shoulder, mul(pr0, -21)) : shoulder;
+  const shB: P = v11 ? add(add(shoulder, mul(pr0, 10)), mul(u, -2)) : v9 ? add(add(shoulder, mul(pr0, 15)), mul(u, -3)) : shoulder, shF: P = v11 ? add(add(shoulder, mul(pr0, -6)), mul(u, -2)) : v9 ? add(shoulder, mul(pr0, -21)) : shoulder;
   const arm = (a: [number, number], s0: P) => { const e = add(s0, dv(a[0], UPPER)); return { e, h: add(e, dv(a[0] + a[1], LOWER)) }; };
   const lL = leg(-1, p.legL), lR = leg(1, p.legR), aL = arm(p.armL, shB), aR = arm(p.armR, shF);
   const Boot = ({ f, sa, c }: { f: P; sa: number; c: string }) => <g transform={`translate(${f[0]} ${f[1]}) rotate(${-sa})`}>
@@ -417,7 +443,7 @@ export const Stick: React.FC<StickProps> = ({ trait, pose: p0, expr, id, x, y, s
       <path d="M17 -4 Q 21 0 17 4" fill="none" stroke={INK} strokeWidth={2.5} opacity={0.45} strokeLinecap="round" />
       <path d="M0 -7 Q 8 -10 14 -6" fill="none" stroke="#fff" strokeWidth={3} opacity={0.45} strokeLinecap="round" /></g>; };
   const HandBall = ({ h, back }: { h: P; back?: boolean }) => v9 ? (() => { const sk = kit.skin ?? HEAD, a = back ? handDir(shB, aL.e, aL.h) : handDir(shF, aR.e, aR.h);
-    return <g transform={`translate(${h[0]} ${h[1]}) rotate(${a})`}>{v10 && kit.cuffs && <rect x={-12} y={-11} width={11} height={22} rx={4} fill={back ? shadeOf(kit.cuffs, 0.86) : kit.cuffs} stroke={INK} strokeWidth={3.5} />}<Hand4 grip={(back ? gripL : gripR) ?? "rest"} c={back ? shadeOf(sk, 0.86) : sk} th={back ? 1 : -1} s={1.28} sw={3.6} /></g>; })() : v8 ? <Mitt h={h} back={back} ang={back ? handDir(shoulder, aL.e, aL.h) : handDir(shoulder, aR.e, aR.h)} /> : kit.soft
+    return <g transform={`translate(${h[0]} ${h[1]}) rotate(${a})`}>{v10 && kit.cuffs && <rect x={-12} y={-11} width={11} height={22} rx={4} fill={back ? shadeOf(kit.cuffs, 0.86) : kit.cuffs} stroke={INK} strokeWidth={3.5} />}{v11 ? <Glove grip={(back ? gripL : gripR) ?? "rest"} c={back ? shadeOf(sk, 0.88) : sk} th={back ? 1 : -1} s={1.12} sw={3.8} /> : <Hand4 grip={(back ? gripL : gripR) ?? "rest"} c={back ? shadeOf(sk, 0.86) : sk} th={back ? 1 : -1} s={1.28} sw={3.6} />}</g>; })() : v8 ? <Mitt h={h} back={back} ang={back ? handDir(shoulder, aL.e, aL.h) : handDir(shoulder, aR.e, aR.h)} /> : kit.soft
     ? <g><circle cx={h[0]} cy={h[1]} r={v6 ? 13 : 15} fill={back ? shadeOf(kit.skin ?? HEAD, 0.85) : kit.skin ?? HEAD} stroke={INK} strokeWidth={5} /><circle cx={h[0] - 4} cy={h[1] - 5} r={4} fill="#fff" opacity={0.5} /></g>
     : <circle cx={h[0]} cy={h[1]} r={back ? 11 : 12} fill={back ? INK_BACK : INK} />;
   const Shoe = ({ f, sa, c }: { f: P; sa: number; c: string }) => <g transform={`translate(${f[0]} ${f[1]}) rotate(${-sa})`}>
