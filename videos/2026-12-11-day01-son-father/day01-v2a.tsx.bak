@@ -1,0 +1,480 @@
+// Emotional Shorts · Day 1 (Son -> Father) · script v2: videos/2026-12-11-day01-son-father/script.md
+// Look: bright white hero, slate-gray son/others, charcoal world, flashbacks slightly cooler. Text bubbles only (no voice).
+import React from "react";
+import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
+import { BOLD, MONO, rng, W, H } from "./kit";
+import { Arm, Bubble2, ClipCtx, Fig, Glow, la, lerp, Look, Soft, useClip, walk, win, clamp01, ease } from "./people";
+
+/* ---------- palette + cast ---------- */
+const BG = "#262a2e", ENV = "#3A3F45", MID = "#50565D", SLATE = "#6B7178";
+const HERO: Look = { skin: "#ffffff", hair: "#eef0f2", style: "short", top: "#ffffff", bottom: "#e4e7ea", shoe: "#c4c9ce" };
+const SON: Look = { skin: "#8d939a", hair: "#3e4349", style: "messy", top: SLATE, bottom: "#4a4f55", shoe: "#5f656b" };
+const GW1: Look = { skin: "#7a8087", hair: "#3a3e43", style: "short", top: "#5c6168", bottom: "#454a50", shoe: "#33373b" };
+const GW2: Look = { skin: "#80868d", hair: "#2f3338", style: "side", top: "#646a71", bottom: "#41464c", shoe: "#33373b" };
+const breathe = (f: number, k = 1) => Math.sin(f * 0.07) * 1.2 * k;
+
+/* ---------- props ---------- */
+/** Metal thermos. Origin = bottom centre. dent 0..1 = how worn. */
+const Thermos: React.FC<{ x: number; y: number; s?: number; r?: number; dent?: number }> = ({ x, y, s = 1, r = 0, dent = 1 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
+    <rect x={-20} y={-118} width={40} height={118} rx={9} fill="#a3a9af" />
+    <rect x={-12} y={-110} width={7} height={100} rx={3} fill="#e4e7ea" opacity={0.7} />
+    <rect x={-20} y={-84} width={40} height={8} fill="#7d848c" />
+    <rect x={-22} y={-140} width={44} height={26} rx={7} fill="#50565d" />
+    <rect x={-14} y={-146} width={28} height={8} rx={3} fill="#3a3f45" />
+    {dent > 0 && <g opacity={dent}><ellipse cx={9} cy={-50} rx={7} ry={12} fill="#6b7178" /><path d="M2,-60 q6,10 0,20" fill="none" stroke="#5c6268" strokeWidth={2} /><line x1={-16} y1={-30} x2={-4} y2={-24} stroke="#7d848c" strokeWidth={2} /></g>}
+  </g>
+);
+const Cup: React.FC<{ x: number; y: number; steam?: number; fill?: number }> = ({ x, y, steam, fill = 1 }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <path d="M22,-40 C46,-40 46,-12 22,-12" fill="none" stroke="#d9dde1" strokeWidth={9} />
+    <rect x={-24} y={-52} width={48} height={52} rx={7} fill="#d9dde1" />
+    {fill > 0 && <rect x={-20} y={-50} width={40} height={6} rx={3} fill="#7d848c" opacity={fill} />}
+    {steam !== undefined && fill > 0.5 && [0, 1].map((i) => { const k = ((steam + i * 30) % 60) / 60; return <path key={i} d={`M${i ? 8 : -8},${-62 - k * 40} c-10,-16 10,-30 0,-46`} fill="none" stroke="#fff" strokeWidth={4} opacity={0.4 * (1 - k)} />; })}
+  </g>
+);
+const Boot: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M-40,-2 L-40,-84 C-40,-96 -26,-100 -12,-98 L12,-98 L14,-50 C34,-48 58,-40 68,-24 C74,-12 72,-2 64,-2 Z" fill="#4b5157" />
+    <rect x={-46} y={-8} width={118} height={10} rx={4} fill="#1d2023" />
+    <rect x={-42} y={-70} width={56} height={16} fill="#b8bdc2" />
+    <path d="M22,-48 L38,-44 L40,-8 L22,-8 Z" fill="#b8bdc2" />
+  </g>
+);
+const Digital: React.FC<{ x: number; y: number; s?: number; t?: string }> = ({ x, y, s = 1, t = "3:15" }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x={-90} y={-60} width={180} height={80} rx={14} fill="#2c3035" />
+    <rect x={-78} y={-50} width={156} height={60} rx={8} fill="#121416" />
+    <text x={-6} y={-6} textAnchor="middle" fontFamily={MONO} fontWeight={600} fontSize={42} fill="#e8ebee">{t}</text>
+    <text x={58} y={-8} textAnchor="middle" fontFamily={MONO} fontWeight={600} fontSize={16} fill="#e8ebee">AM</text>
+  </g>
+);
+const AgeTag: React.FC<{ t: string }> = ({ t }) => {
+  const { f } = useClip();
+  const k = win(f, 6, 20);
+  return (
+    <g opacity={k} transform={`translate(${-40 * (1 - k)} 0)`}>
+      <rect x={70} y={250} width={300} height={84} rx={10} fill="#000" opacity={0.45} />
+      <text x={220} y={310} textAnchor="middle" fontFamily={MONO} fontWeight={600} fontSize={52} fill="#eef0f2" letterSpacing={6}>{t}</text>
+    </g>
+  );
+};
+const Pop: React.FC<{ t: number; cx: number; cy: number; children: React.ReactNode }> = ({ t, cx, cy, children }) => {
+  const e = ease(t);
+  return <g opacity={clamp01(t * 1.4)} transform={`translate(${cx} ${cy}) scale(${0.85 + 0.15 * e}) translate(${-cx} ${-cy})`}>{children}</g>;
+};
+const Lamp: React.FC<{ x: number; y: number; id: string; o?: number }> = ({ x, y, id, o = 0.28 }) => (
+  <g>
+    <line x1={x} y1={0} x2={x} y2={y - 60} stroke="#15171a" strokeWidth={4} />
+    <path d={`M${x - 70},${y} L${x + 70},${y} L${x + 36},${y - 60} L${x - 36},${y - 60} Z`} fill={MID} />
+    <ellipse cx={x} cy={y} rx={70} ry={10} fill="#e8ebee" opacity={0.85} />
+    <Glow id={id} x={x} y={y + 420} r={700} rx={600} c="#eef1f4" o={o} />
+  </g>
+);
+/** Soft light behind the hero so the white figure pops off the background. */
+const Halo: React.FC<{ id: string; x: number; y: number; r?: number; o?: number }> = ({ id, x, y, r = 520, o = 0.16 }) => <Glow id={id} x={x} y={y} r={r} rx={r * 0.7} c="#e8ecf0" o={o} />;
+/** Flashback grade: slightly cooler. */
+const Cool: React.FC = () => <rect width={W} height={H} fill="#7d97b3" opacity={0.09} />;
+const Breath: React.FC<{ f: number; x: number; y: number }> = ({ f, x, y }) => (
+  <g>{[0, 1].map((i) => { const k = ((f + i * 35) % 70) / 70; return <ellipse key={i} cx={x + k * 90} cy={y - k * 40} rx={18 + k * 40} ry={12 + k * 22} fill="#e8ebee" opacity={0.3 * (1 - k) * Math.min(1, k * 6)} />; })}</g>
+);
+
+/* ---------- NOW: the son's room ---------- */
+const F0 = 1760, S0 = 2.0, TOP0 = F0 + (-300 + 105) * S0; // desk top = 1370
+const Room: React.FC<{ id: string; f: number }> = ({ id, f }) => (
+  <g>
+    <rect width={W} height={H} fill={BG} />
+    <rect y={F0 - 260} width={W} height={260} fill="#222629" />
+    <rect y={F0} width={W} height={H - F0} fill="#2c3034" />
+    {Array.from({ length: 4 }).map((_, i) => <line key={i} x1={0} y1={F0 + 30 + i * i * 9} x2={W} y2={F0 + 30 + i * i * 9} stroke="#25282c" strokeWidth={3} />)}
+    {/* doorway */}
+    <rect x={70} y={700} width={340} height={F0 - 700} fill="#32373c" />
+    <rect x={70} y={700} width={340} height={F0 - 700} fill="#e8ebee" opacity={0.05} />
+    <rect x={56} y={686} width={368} height={16} fill={MID} /><rect x={56} y={686} width={16} height={F0 - 686} fill={MID} /><rect x={408} y={686} width={16} height={F0 - 686} fill={MID} />
+    {/* window */}
+    <rect x={700} y={560} width={300} height={360} rx={6} fill="#15181b" /><rect x={700} y={560} width={300} height={360} rx={6} fill="none" stroke={MID} strokeWidth={14} />
+    <line x1={850} y1={560} x2={850} y2={920} stroke={MID} strokeWidth={8} /><circle cx={930} cy={640} r={24} fill="#cfd3d7" opacity={0.55} />
+    <Lamp x={600} y={760} id={`${id}lamp`} />
+    {/* desk */}
+    <rect x={430} y={TOP0} width={360} height={24} rx={4} fill={MID} />
+    <rect x={450} y={TOP0 + 24} width={18} height={F0 - TOP0 - 24} fill={ENV} /><rect x={752} y={TOP0 + 24} width={18} height={F0 - TOP0 - 24} fill={ENV} />
+    {/* papers */}
+    <path d={`M600,${TOP0} L700,${TOP0} L708,${TOP0 - 8} L606,${TOP0 - 10} Z`} fill="#c9cdd1" /><path d={`M604,${TOP0 - 10} L704,${TOP0 - 10} L700,${TOP0 - 18} L612,${TOP0 - 20} Z`} fill="#dfe3e6" />
+    {/* laptop: screen faces the son (right) */}
+    <rect x={460} y={TOP0 - 10} width={140} height={10} rx={3} fill="#5c6268" />
+    <path d={`M592,${TOP0 - 10} L560,${TOP0 - 130} L572,${TOP0 - 134} L604,${TOP0 - 12} Z`} fill="#3a3f45" />
+    <path d={`M600,${TOP0 - 14} L570,${TOP0 - 128}`} stroke="#dfe7ef" strokeWidth={5} opacity={0.6 + Math.sin(f * 0.05) * 0.05} />
+    <Glow id={`${id}scr`} x={690} y={TOP0 - 120} r={260} c="#dfe7ef" o={0.16} />
+    {/* son's chair */}
+    <g fill={ENV}><rect x={830} y={F0 - 105 * S0} width={200} height={18} rx={6} /><rect x={842} y={F0 - 105 * S0} width={14} height={105 * S0} /><rect x={1006} y={F0 - 105 * S0} width={14} height={105 * S0} /><rect x={1018} y={F0 - 105 * S0 - 330} width={18} height={348} rx={6} /></g>
+  </g>
+);
+/** Son at the desk: 0 = head in hands, 1 = looking up. */
+const Son: React.FC<{ f: number; up?: number; turn?: number }> = ({ f, up = 0, turn = 0 }) => (
+  <Fig x={900} y={F0} s={S0} flip look={SON} legs="sit" lean={lerp(22, 6, up) + breathe(f)} tilt={lerp(24, 0, up) + turn * 10}
+    armF={la([[86, -316], [40, -404]], [[70, -300], [124, -306]], up)} armB={la([[78, -320], [30, -412]], [[62, -302], [112, -312]], up)} />
+);
+const DOOR_X = 240;
+const DadDoor: React.FC<{ f: number; grip?: number; look?: number }> = ({ f, grip = 0, look = 0 }) => (
+  <g>
+    <Halo id="dadhalo" x={DOOR_X} y={1220} />
+    <Fig x={DOOR_X} y={F0} s={S0} look={HERO} tilt={look * 12 + breathe(f, 0.6)} lean={breathe(f, 0.4)}
+      armF={[[34, -292], [lerp(52, 60, grip), lerp(-222, -240, grip)]]} armB={[[-4, -288], [-4, -206]]}
+      holdF={<g transform={`translate(${lerp(52, 60, grip)} ${lerp(-222, -240, grip)})`}><Thermos x={0} y={54} s={0.7} /></g>} />
+  </g>
+);
+
+/* ---------- shots ---------- */
+const S1: React.FC = () => {
+  const { f } = useClip();
+  return (
+    <g>
+      <Room id="s1" f={f} />
+      <Son f={f} up={win(f, 10, 24) * 0.35} />
+      <DadDoor f={f} look={win(f, 90, 125)} />
+      <Pop t={win(f, 8, 20)} cx={840} cy={600}>
+        <Bubble2 x={80} y={280} w={920} lines={["YOU DON'T KNOW WHAT", "REAL PRESSURE", "FEELS LIKE."]} tail={[860, 1070]} fs={64} />
+      </Pop>
+      <Soft id="s1" v={0.55} />
+    </g>
+  );
+};
+const S2: React.FC = () => {
+  const { f, d, still } = useClip();
+  return (
+    <g>
+      <Room id="s2" f={f + 135} />
+      <Son f={f + 135} up={0.35 * (1 - win(f, 0, 30))} />
+      <DadDoor f={f + 135} look={1} grip={win(f, 14, 40)} />
+      {!still && <g opacity={1 - win(f, 0, 10)}><Bubble2 x={80} y={280} w={920} lines={["YOU DON'T KNOW WHAT", "REAL PRESSURE", "FEELS LIKE."]} tail={[860, 1070]} fs={64} /></g>}
+      {!still && <rect width={W} height={H} fill="#8a96a3" opacity={win(f, d - 30, d - 8) * 0.35} />}
+      {!still && <rect width={W} height={H} fill="#fff" opacity={win(f, d - 10, d)} />}
+      <Soft id="s2" v={0.6} />
+    </g>
+  );
+};
+
+/** AGE 17: bus stop at 4 AM. */
+const S3: React.FC = () => {
+  const { f } = useClip();
+  const F = 1700, s = 2.1;
+  const shift = Math.sin(f * 0.06) * 3;
+  return (
+    <g>
+      <rect width={W} height={H} fill="#1b1f24" />
+      {Array.from({ length: 26 }).map((_, i) => { const r = rng(i + 40); return <circle key={i} cx={r() * W} cy={r() * 700} r={1.5 + r() * 2} fill="#dfe5ec" opacity={0.25 + 0.2 * Math.sin(f * 0.1 + i)} />; })}
+      <rect y={1180} width={W} height={F - 1180} fill="#20252a" />
+      {[[40, 900, 180], [260, 980, 140], [880, 940, 200]].map(([x, y, w], i) => <rect key={i} x={x} y={y} width={w} height={1180 - y} fill="#252a30" />)}
+      <rect y={F} width={W} height={H - F} fill="#2a2f34" /><rect y={F} width={W} height={14} fill="#3a4047" />
+      {/* street light */}
+      <rect x={820} y={520} width={16} height={F - 520} fill={ENV} /><path d="M828,520 Q828,470 760,470 L700,470" fill="none" stroke={ENV} strokeWidth={14} />
+      <path d="M660,462 L740,462 L730,490 L670,490 Z" fill={MID} />
+      <path d={`M670,490 L730,490 L940,${F} L460,${F} Z`} fill="#e8ecf0" opacity={0.08} />
+      <Glow id="s3l" x={700} y={560} r={220} c="#eef2f6" o={0.35} />
+      {/* bus stop shelter */}
+      <rect x={120} y={1080} width={14} height={F - 1080} fill={MID} /><rect x={110} y={1066} width={330} height={20} rx={4} fill={MID} />
+      <rect x={140} y={1086} width={180} height={300} fill="#3a4047" opacity={0.35} />
+      <rect x={150} y={1110} width={120} height={70} rx={6} fill="#c9cdd1" opacity={0.7} /><text x={210} y={1158} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={34} fill="#2c3035">BUS</text>
+      <Halo id="s3h" x={600} y={1200} o={0.12} />
+      <Fig x={590} y={F} s={s} look={HERO} tilt={8 + breathe(f)} lean={2 + shift * 0.3}
+        armF={[[50, -300], [60, -300]]} armB={[[44, -300], [52, -304]]}
+        holdF={<g transform="translate(58 -300)"><Thermos x={0} y={60} s={0.62} dent={0} /></g>} />
+      <Breath f={f} x={590 + 44 * s} y={F - 418 * s} />
+      <Cool />
+      <AgeTag t="AGE 17" />
+      <Soft id="s3" v={0.7} />
+    </g>
+  );
+};
+
+/** AGE 19: warehouse after hours; the others leave, he keeps carrying. */
+const S4: React.FC = () => {
+  const { f, d } = useClip();
+  const F = 1720, s = 2.0;
+  const p = clamp01(f / d);
+  const w = walk(f * 0.22, 0.6), w1 = walk(f * 0.24 + 1, 0.8), w2 = walk(f * 0.24 + 2.5, 0.8);
+  const carry: Arm = [[60, -330], [118, -350]];
+  return (
+    <g>
+      <rect width={W} height={H} fill="#24282c" />
+      {[0, 1, 2].map((row) => <g key={row}><rect x={0} y={760 + row * 220} width={W} height={14} fill={ENV} />
+        {Array.from({ length: 9 }).map((_, i) => <rect key={i} x={i * 124 + (row % 2) * 30} y={760 + row * 220 - 110} width={100} height={110} rx={4} fill={["#3a3f45", "#41464c", "#474c53"][(i + row) % 3]} />)}</g>)}
+      <rect y={F} width={W} height={H - F} fill="#1f2225" />
+      {[200, 540, 880].map((x, i) => <g key={i}><line x1={x} y1={0} x2={x} y2={420} stroke="#15171a" strokeWidth={4} /><path d={`M${x - 60},420 L${x + 60},420 L${x + 30},380 L${x - 30},380 Z`} fill={MID} /></g>)}
+      <Glow id="s4l" x={540} y={1300} r={700} rx={600} c="#e8ecf0" o={0.12} />
+      {/* exit door with light, right */}
+      <rect x={930} y={1200} width={150} height={F - 1200} fill="#e8ecf0" opacity={0.18} />
+      <Fig x={lerp(520, 1150, p)} y={F + 10} s={1.6} look={GW1} legsCustom={w1.legs} armF={w1.armF} armB={w1.armB} dim={0.7} />
+      <Fig x={lerp(360, 1000, p)} y={F + 20} s={1.6} look={GW2} legsCustom={w2.legs} armF={w2.armF} armB={w2.armB} dim={0.7} />
+      {/* stack of boxes he is building */}
+      <rect x={60} y={F - 120} width={150} height={120} rx={4} fill="#7d848c" /><rect x={70} y={F - 240} width={140} height={120} rx={4} fill="#868c93" />
+      <Halo id="s4h" x={lerp(520, 380, p)} y={1260} o={0.14} />
+      <Fig x={lerp(520, 380, p)} y={F} s={s} flip look={HERO} legsCustom={w.legs} lean={10 + breathe(f)} tilt={12} armF={carry} armB={[[50, -326], [108, -356]]}
+        holdF={<rect x={100} y={-420} width={120} height={100} rx={4} fill="#8c939a" />} />
+      <Thermos x={260} y={F} s={1.1} dent={0.2} />
+      <Cool />
+      <AgeTag t="AGE 19" />
+      <Soft id="s4" v={0.65} />
+    </g>
+  );
+};
+
+/** AGE 24: rain; passes a warm restaurant window; keeps walking. */
+const S5: React.FC = () => {
+  const { f, d } = useClip();
+  const F = 1700, s = 2.0;
+  const p = clamp01(f / d);
+  const w = walk(f * 0.24, 0.65);
+  const lookIn = win(f, 25, 45) * (1 - win(f, 65, 85));
+  const r = rng(77);
+  const drops = Array.from({ length: 90 }, () => ({ x: r() * (W + 200), y: r() * H, l: 40 + r() * 50 }));
+  const diners: [number, Look, boolean][] = [[640, GW1, false], [760, GW2, true], [870, GW2, false], [990, GW1, true]];
+  return (
+    <g>
+      <rect width={W} height={H} fill="#1d2126" />
+      <rect x={0} y={520} width={W} height={F - 520} fill="#262b30" />
+      {/* restaurant window (right) */}
+      <rect x={560} y={780} width={480} height={560} rx={6} fill="#c9ced4" opacity={0.85} />
+      <Glow id="s5w" x={800} y={1060} r={520} c="#eef1f4" o={0.25} />
+      <rect x={600} y={1150} width={180} height={14} fill="#7d848c" /><rect x={830} y={1150} width={180} height={14} fill="#7d848c" />
+      {diners.map(([x, lk, fl], i) =>
+        <g key={i} transform={`translate(${x} 1240) scale(0.55) translate(${-x} -1240)`}><Fig x={x} y={1400} s={1} flip={fl} look={lk} legs="sit" dim={0.6} shadow={false} armF={[[60, -300], [100, -330 + Math.sin(f * 0.15 + i) * 20]]} /></g>)}
+      <rect x={560} y={780} width={480} height={560} rx={6} fill="none" stroke={ENV} strokeWidth={18} />
+      <line x1={800} y1={780} x2={800} y2={1340} stroke={ENV} strokeWidth={10} />
+      <rect x={540} y={740} width={520} height={50} fill="#3a3f45" />
+      <rect y={F} width={W} height={H - F} fill="#24292e" />
+      {[[200, F + 60], [700, F + 120], [420, F + 160]].map(([x, y], i) => <ellipse key={i} cx={x} cy={y} rx={160} ry={10} fill="#c9ced4" opacity={0.18} />)}
+      <Halo id="s5h" x={lerp(120, 480, p)} y={1250} o={0.12} />
+      <Fig x={lerp(120, 480, p)} y={F} s={s} look={HERO} legsCustom={w.legs} lean={8} tilt={lerp(14, -6, lookIn)}
+        armF={[[40, -330], [60, -320]]} armB={w.armB}
+        holdF={<g transform="translate(58 -318) rotate(8)"><Thermos x={0} y={60} s={0.62} dent={0.4} /></g>} />
+      <g stroke="#dfe5ec" strokeWidth={3} opacity={0.35}>{drops.map((q, i) => { const y = (q.y + f * 38) % H; const x = q.x - (y / H) * 200; return <line key={i} x1={x} y1={y} x2={x - 10} y2={y + q.l} />; })}</g>
+      <Cool />
+      <AgeTag t="AGE 24" />
+      <Soft id="s5" v={0.65} />
+    </g>
+  );
+};
+
+/** AGE 30: 2 AM kitchen, baby in one arm, counting bills with the other hand. */
+const S6: React.FC = () => {
+  const { f } = useClip();
+  const F = 1740, s = 2.0, top = F + (-300 + 105) * s, seat = F - 105 * s;
+  const cnt = Math.floor(f / 22) % 4, k = (f % 22) / 22;
+  const handX = lerp(150, 210, Math.sin(k * Math.PI));
+  return (
+    <g>
+      <rect width={W} height={H} fill="#22262a" />
+      <rect y={F} width={W} height={H - F} fill="#2a2e32" />
+      <Lamp x={560} y={820} id="s6l" o={0.3} />
+      <g transform="translate(860 700)"><circle r={70} fill="#d4d8dc" /><circle r={70} fill="none" stroke={ENV} strokeWidth={12} /><line x1={0} y1={0} x2={0} y2={-40} stroke="#2c3035" strokeWidth={8} strokeLinecap="round" /><line x1={0} y1={0} x2={28} y2={-38} stroke="#2c3035" strokeWidth={6} strokeLinecap="round" /></g>
+      <text x={860} y={820} textAnchor="middle" fontFamily={MONO} fontWeight={600} fontSize={30} fill="#9aa0a6">2:00 AM</text>
+      <rect x={430} y={top} width={560} height={24} rx={4} fill={MID} />
+      <rect x={460} y={top + 24} width={18} height={F - top - 24} fill={ENV} /><rect x={950} y={top + 24} width={18} height={F - top - 24} fill={ENV} />
+      <g fill={ENV}><rect x={130} y={seat} width={200} height={18} rx={6} /><rect x={140} y={seat} width={14} height={F - seat} /><rect x={300} y={seat} width={14} height={F - seat} /><rect x={120} y={seat - 330} width={18} height={348} rx={6} /></g>
+      {/* bill piles */}
+      {Array.from({ length: 4 - cnt }).map((_, i) => <rect key={`a${i}`} x={600} y={top - 8 - i * 6} width={90} height={8} rx={2} fill="#b8bdc2" />)}
+      {Array.from({ length: cnt }).map((_, i) => <rect key={`b${i}`} x={720} y={top - 8 - i * 6} width={90} height={8} rx={2} fill="#9aa0a6" />)}
+      <Thermos x={880} y={top} s={1.1} dent={0.6} />
+      <Halo id="s6h" x={260} y={1300} o={0.14} />
+      <Fig x={250} y={F} s={s} look={HERO} legs="sit" lean={10 + breathe(f)} tilt={14}
+        armB={[[34, -300], [76, -312]]}
+        holdB={<g><ellipse cx={58} cy={-322} rx={66} ry={38} fill="#6b7178" /><path d="M0,-330 q58,-30 116,0" fill="none" stroke="#868c93" strokeWidth={6} /><circle cx={112} cy={-340} r={26} fill="#8d939a" /></g>}
+        armF={[[100, -300], [handX, -306]]}
+        holdF={<rect x={handX - 30} y={-318} width={70} height={10} rx={2} fill="#b8bdc2" transform={`rotate(-8 ${handX} -312)`} />} />
+      <Cool />
+      <AgeTag t="AGE 30" />
+      <Soft id="s6" v={0.65} />
+    </g>
+  );
+};
+
+/** AGE 41: 3:15 AM; rubs his back; taped boots; reaches for the dented thermos. */
+const S7: React.FC = () => {
+  const { f } = useClip();
+  const F = 1740, s = 2.0, seat = F - 105 * s;
+  const rub = Math.sin(f * 0.3) * 8 * (1 - win(f, 55, 65));
+  const reach = win(f, 62, 90);
+  return (
+    <g>
+      <rect width={W} height={H} fill="#16191c" />
+      <rect y={F} width={W} height={H - F} fill="#1c1f22" />
+      <rect x={-40} y={seat} width={560} height={F - seat} rx={10} fill="#262a2e" />
+      <rect x={-40} y={seat - 24} width={560} height={30} rx={14} fill="#2e3237" />
+      <rect x={20} y={seat - 74} width={170} height={52} rx={20} fill="#33383d" />
+      <rect x={720} y={seat - 40} width={300} height={F - seat + 40} fill="#22262a" />
+      <Digital x={930} y={seat - 40} s={1.2} />
+      <Glow id="s7c" x={930} y={seat - 90} r={300} c="#e8ebee" o={0.18} />
+      <Thermos x={780} y={seat - 40} s={1.1} dent={1} />
+      <Boot x={620} y={F} s={1.4} /><Boot x={720} y={F} s={1.4} />
+      <Halo id="s7h" x={400} y={1300} o={0.12} />
+      <Fig x={400} y={F} s={s} look={HERO} legs="sit" lean={lerp(16, 26, reach) + breathe(f)} tilt={lerp(18, 6, reach)}
+        armB={[[-20, -290], [-40 + rub * 0.2, -236 + rub]]}
+        armF={la([[60, -290], [100, -240]], [[110, -330], [200, -320]], reach)} />
+      <Cool />
+      <AgeTag t="AGE 41" />
+      <Soft id="s7" v={0.7} />
+    </g>
+  );
+};
+
+/** Back to NOW: quiet. Same framing as the opening. */
+const S8: React.FC = () => {
+  const { f, still } = useClip();
+  return (
+    <g>
+      <Room id="s8" f={f} />
+      <Son f={f} up={0} />
+      <DadDoor f={f} look={0.6} grip={1} />
+      {!still && <rect width={W} height={H} fill="#fff" opacity={1 - win(f, 0, 16)} />}
+      <Soft id="s8" v={0.55} />
+    </g>
+  );
+};
+
+/** Payoff: walks in, pours tea from the thermos, hand on the son's shoulder, the line. */
+const CUP_X = 712;
+const S9: React.FC = () => {
+  const { f } = useClip();
+  const t0 = 10, t1 = 60;
+  const wk = win(f, t0, t1), step2 = win(f, 132, 150);
+  const walking = f > t0 && f < t1;
+  const x = lerp(DOOR_X, 420, wk) + step2 * 70;
+  const w = walk((f - t0) * 0.26, 0.6);
+  const pour = win(f, 68, 86) * (1 - win(f, 116, 130));
+  const fillCup = win(f, 84, 118);
+  const touch = win(f, 146, 166);
+  const up = win(f, 170, 200);
+  const hold: Arm = [[34, -292], [52, -222]];
+  const over: Arm = [[70, -330], [100, -300]];
+  const armF = walking ? hold : la(hold, over, pour);
+  const shoulder: Arm = [[80, -330], [140, -272]];
+  const hx = x + armF[1][0] * S0, hy = F0 + armF[1][1] * S0;
+  const ang = pour * 110, sp = 48 * 0.7 * S0;
+  const spx = hx + Math.sin((ang * Math.PI) / 180) * sp + 20, spy = hy + 54 * S0 * 0.1 - Math.cos((ang * Math.PI) / 180) * sp;
+  return (
+    <g>
+      <Room id="s9" f={f} />
+      <Son f={f} up={up * 0.8} />
+      <Cup x={CUP_X} y={TOP0} steam={f} fill={fillCup} />
+      {pour > 0.7 && fillCup > 0 && fillCup < 1 && <path d={`M${spx},${spy} Q${CUP_X + 6},${spy + 20} ${CUP_X},${TOP0 - 46}`} fill="none" stroke="#b8bdc2" strokeWidth={7} strokeLinecap="round" opacity={(pour - 0.7) * 3.3} />}
+      <Halo id="s9h" x={x} y={1220} />
+      <Fig x={x} y={F0} s={S0} look={HERO} legsCustom={walking ? w.legs : undefined} lean={lerp(2, 6, pour + touch) + breathe(f, 0.5)} tilt={lerp(8, 16, pour) + touch * 2}
+        armF={armF} armB={la(walking ? w.armB : [[-4, -288], [-4, -206]], shoulder, touch)}
+        holdF={<g transform={`translate(${armF[1][0]} ${armF[1][1]}) rotate(${ang})`}><Thermos x={0} y={54} s={0.7} /></g>} />
+      <Pop t={win(f, 150, 166)} cx={560} cy={620}>
+        <Bubble2 x={60} y={260} w={960} lines={["YOU'RE RIGHT, SON—", "I JUST WANT YOUR", "MORNINGS EASIER", "THAN MINE."]} tail={[x + 20, 900]} fs={62} />
+      </Pop>
+      <Soft id="s9" v={0.55} />
+    </g>
+  );
+};
+
+/** End: closer on the son; Dad walks out with the old thermos; fade. */
+const S10: React.FC = () => {
+  const { f, d, still } = useClip();
+  const wk = win(f, 10, 80);
+  const w = walk(f * 0.24, 0.6);
+  const turn = win(f, 30, 70);
+  return (
+    <g>
+      <Room id="s10" f={f} />
+      <Son f={f} up={0.8 - turn * 0.2} turn={turn} />
+      <Cup x={CUP_X} y={TOP0} steam={f + 240} fill={1} />
+      <Fig x={lerp(490, 100, wk)} y={F0} s={S0} flip look={HERO} legsCustom={wk > 0 && wk < 1 ? w.legs : undefined} tilt={6} dim={lerp(1, 0.75, wk)}
+        armF={[[34, -292], [52, -222]]} armB={w.armB}
+        holdF={<g transform="translate(52 -222)"><Thermos x={0} y={54} s={0.7} /></g>} />
+      {!still && <rect width={W} height={H} fill="#000" opacity={win(f, d - 28, d)} />}
+      <Soft id="s10" v={0.6} />
+    </g>
+  );
+};
+
+/* ---------- timeline ---------- */
+type Tr = "cut" | "dissolve" | "flash";
+type Shot = { el: React.FC; dur: number; z: [number, number, number, number]; tr: Tr; label: string };
+// z = [centreX, centreY, startZoom, endZoom]
+export const DAY01: Shot[] = [
+  { el: S1, dur: 135, z: [540, 1100, 1.0, 1.04], tr: "cut", label: "NOW · the line" },
+  { el: S2, dur: 75, z: [DOOR_X, 900, 1.04, 1.5], tr: "cut", label: "push-in on Dad" },
+  { el: S3, dur: 105, z: [600, 1150, 1.0, 1.05], tr: "flash", label: "AGE 17 · bus stop, 4 AM" },
+  { el: S4, dur: 105, z: [460, 1200, 1.0, 1.05], tr: "dissolve", label: "AGE 19 · warehouse" },
+  { el: S5, dur: 105, z: [400, 1200, 1.0, 1.05], tr: "dissolve", label: "AGE 24 · rain, the window" },
+  { el: S6, dur: 105, z: [320, 1250, 1.0, 1.05], tr: "dissolve", label: "AGE 30 · 2 AM, the baby" },
+  { el: S7, dur: 105, z: [500, 1250, 1.0, 1.05], tr: "dissolve", label: "AGE 41 · 3:15 AM" },
+  { el: S8, dur: 45, z: [540, 1100, 1.0, 1.01], tr: "cut", label: "back to NOW (quiet)" },
+  { el: S9, dur: 240, z: [600, 1150, 1.01, 1.07], tr: "cut", label: "the reply" },
+  { el: S10, dur: 120, z: [760, 1250, 1.2, 1.28], tr: "dissolve", label: "the thermos leaves" },
+];
+export const D1_TOTAL = DAY01.reduce((a, b) => a + b.dur, 0);
+const XF = 12;
+
+const Framed: React.FC<{ i: number; f: number }> = ({ i, f }) => {
+  const S = DAY01[i];
+  const p = clamp01(f / S.dur);
+  const k = i === 1 ? ease(p) : p;
+  const z = lerp(S.z[2], S.z[3], k);
+  return (
+    <ClipCtx.Provider value={{ f, d: S.dur, still: false }}>
+      <g transform={`translate(${S.z[0]} ${S.z[1]}) scale(${z}) translate(${-S.z[0]} ${-S.z[1]})`}><S.el /></g>
+    </ClipCtx.Provider>
+  );
+};
+
+export type Day01VideoProps = { audio?: string };
+export const Day01Video: React.FC<Day01VideoProps> = ({ audio }) => {
+  const frame = useCurrentFrame();
+  let i = 0, start = 0;
+  while (i < DAY01.length - 1 && frame >= start + DAY01[i].dur) { start += DAY01[i].dur; i++; }
+  const f = frame - start, S = DAY01[i];
+  const dissolving = S.tr === "dissolve" && i > 0 && f < XF;
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
+        {dissolving && <Framed i={i - 1} f={DAY01[i - 1].dur + f} />}
+        <g opacity={dissolving ? ease(f / XF) : 1}><Framed i={i} f={f} /></g>
+        {S.tr === "flash" && <rect width={W} height={H} fill="#fff" opacity={1 - win(f, 0, 14)} />}
+      </svg>
+      {audio && <Audio src={staticFile(audio)} />}
+    </AbsoluteFill>
+  );
+};
+
+export type Day01ShotProps = { shot: number; frame?: number };
+export const Day01Shot: React.FC<Day01ShotProps> = ({ shot, frame }) => {
+  const S = DAY01[Math.max(0, Math.min(DAY01.length - 1, shot - 1))];
+  return (
+    <AbsoluteFill>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
+        {frame === undefined ? <S.el /> : <ClipCtx.Provider value={{ f: frame, d: S.dur, still: false }}><S.el /></ClipCtx.Provider>}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+export const D1BW = 2000, D1BH = 1520;
+/** Board: a representative frame of each shot. */
+const BOARD_F = [100, 60, 70, 70, 50, 70, 80, 40, 230, 60];
+export const Day01Board: React.FC = () => {
+  const cw = 350, ch = 622, g = 40;
+  return (
+    <AbsoluteFill style={{ background: "#141418" }}>
+      <svg viewBox={`0 0 ${D1BW} ${D1BH}`} width="100%" height="100%">
+        <text x={g} y={52} fontFamily={BOLD} fontWeight={800} fontSize={34} fill="#eee">Day 1 · script v2 · stills</text>
+        {DAY01.map((S, i) => {
+          const x = g + (i % 5) * (cw + g * 0.6), y = 80 + Math.floor(i / 5) * (ch + 90);
+          return (
+            <g key={i}>
+              <svg x={x} y={y} width={cw} height={ch} viewBox={`0 0 ${W} ${H}`}>
+                <g transform={`translate(${S.z[0]} ${S.z[1]}) scale(${lerp(S.z[2], S.z[3], (i === 1 ? ease : (v: number) => v)(clamp01(BOARD_F[i] / S.dur)))}) translate(${-S.z[0]} ${-S.z[1]})`}>
+                  <ClipCtx.Provider value={{ f: BOARD_F[i], d: S.dur, still: true }}><S.el /></ClipCtx.Provider>
+                </g>
+              </svg>
+              <rect x={x} y={y} width={cw} height={ch} fill="none" stroke="#444" strokeWidth={2} />
+              <text x={x} y={y + ch + 34} fontFamily={BOLD} fontWeight={800} fontSize={22} fill="#ccc">{i + 1} · {S.label}</text>
+            </g>
+          );
+        })}
+      </svg>
+    </AbsoluteFill>
+  );
+};

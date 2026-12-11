@@ -27,6 +27,12 @@ import { HowLab, HowLabProps } from "../engine/howwe/lab";
 import { EATING_PLACEHOLDER, HowFrames, HowFramesProps } from "../engine/howwe/frames";
 import { calcHowVideo, HowVideo, howVideoLength, HowVideoProps, Scene as HowScene } from "../engine/howwe/video";
 import howDemo from "../engine/howwe/demo-scenes.json";
+import { BH as QBH, BW as QBW, QuietBoard, QuietShot, QuietShotProps } from "../engine/quiet/shots";
+import { SBH, SBW, StepsBoard, StepsShot, StepsShotProps } from "../engine/quiet/steps";
+import { G_TOTAL, GBH, GBW, GrandpaBoard, GrandpaShot, GrandpaShotProps, GrandpaVideo, GrandpaVideoProps } from "../engine/quiet/grandpa";
+import { D1_TOTAL, D1BH, D1BW, Day01Board, Day01Shot, Day01ShotProps, Day01Video, Day01VideoProps } from "../engine/quiet/day01";
+import { CS_H, CS_W, Day01CastSheet } from "../engine/quiet/day01-cast";
+import { Day01ItemsBoard, Day01SetsBoard, IB_H, IB_W, SB_H, SB_W } from "../engine/quiet/day01-sets";
 
 // Vertical compositions take a `res` prop: 720 for previews (default), 1080 for finals.
 // Final render: --props=engine/presets/res-1080.json
@@ -197,6 +203,19 @@ export const RemotionRoot: React.FC = () => {
         calculateMetadata={async ({ props }) => ({ durationInFrames: props.sheet || props.demo === "model" ? 1 : guyLabLength(props.demo) })} />
       <Composition id="ShipLook" component={ShipLook} durationInFrames={1} fps={30} width={1920} height={1080} />
       <Composition id="BackLab" component={BackLab} durationInFrames={90} fps={30} width={1920} height={1080} defaultProps={{ view: "sheet" } as BackLabProps} />
+      <Composition id="QuietShot" component={QuietShot} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ shot: 1 } as QuietShotProps} />
+      <Composition id="QuietBoard" component={QuietBoard} durationInFrames={1} fps={30} width={QBW} height={QBH} />
+      <Composition id="StepsShot" component={StepsShot} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ shot: 1 } as StepsShotProps} />
+      <Composition id="StepsBoard" component={StepsBoard} durationInFrames={1} fps={30} width={SBW} height={SBH} />
+      <Composition id="GrandpaShot" component={GrandpaShot} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ shot: 1 } as GrandpaShotProps} />
+      <Composition id="GrandpaVideo" component={GrandpaVideo} durationInFrames={G_TOTAL} fps={30} width={1080} height={1920} defaultProps={{ audio: "" } as GrandpaVideoProps} />
+      <Composition id="GrandpaBoard" component={GrandpaBoard} durationInFrames={1} fps={30} width={GBW} height={GBH} />
+      <Composition id="Day01Shot" component={Day01Shot} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ shot: 1 } as Day01ShotProps} />
+      <Composition id="Day01Video" component={Day01Video} durationInFrames={D1_TOTAL} fps={30} width={1080} height={1920} defaultProps={{ audio: "" } as Day01VideoProps} />
+      <Composition id="Day01Board" component={Day01Board} durationInFrames={1} fps={30} width={D1BW} height={D1BH} />
+      <Composition id="Day01Sets" component={Day01SetsBoard} durationInFrames={1} fps={30} width={SB_W} height={SB_H} />
+      <Composition id="Day01Cast" component={Day01CastSheet} durationInFrames={1} fps={30} width={CS_W} height={CS_H} />
+      <Composition id="Day01Items" component={Day01ItemsBoard} durationInFrames={1} fps={30} width={IB_W} height={IB_H} />
       <Composition id="HowLab" component={HowLab} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{ look: "A", view: "board" } as HowLabProps} />
       <Composition id="HowFrames" component={HowFrames} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{ view: "board" } as HowFramesProps} />
       <Composition id="HowVideo" component={HowVideo} durationInFrames={30} fps={30} width={1920} height={1080}
