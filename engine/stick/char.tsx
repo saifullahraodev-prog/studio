@@ -404,9 +404,12 @@ export const Stick: React.FC<StickProps> = ({ trait, pose: p0, expr, id, x, y, s
   const pr0: P = [-u[1], u[0]], at = (a: number, b: number): P => add(add(hip, mul(u, a)), mul(pr0, b));
   const leg = (side: number, a: [number, number]) => { const h: P = [hip[0] + side * (v6 ? 14 : 5), hip[1]]; const k = add(h, dv(a[0], THIGH)); return { h, k, f: add(k, dv(a[0] + a[1], SHIN)), sa: a[0] + a[1] }; };
   // v9: the far arm (L, drawn behind) hangs from the front edge of the chest, the near arm (R) from the back edge
-  const shB: P = v11 ? add(add(shoulder, mul(pr0, 10)), mul(u, -2)) : v9 ? add(add(shoulder, mul(pr0, 15)), mul(u, -3)) : shoulder, shF: P = v11 ? add(add(shoulder, mul(pr0, -6)), mul(u, -2)) : v9 ? add(shoulder, mul(pr0, -21)) : shoulder;
+  const swL = p.armL[0] >= p.armR[0] ? 1 : -1; // v11: the arm reaching further to +x hangs from the +x shoulder (arms never cross the chest by accident)
+  const shB: P = v11 ? add(add(shoulder, mul(pr0, 36 * swL)), mul(u, -8)) : v9 ? add(add(shoulder, mul(pr0, 15)), mul(u, -3)) : shoulder, shF: P = v11 ? add(add(shoulder, mul(pr0, -36 * swL)), mul(u, -8)) : v9 ? add(shoulder, mul(pr0, -21)) : shoulder;
   const arm = (a: [number, number], s0: P) => { const e = add(s0, dv(a[0], UPPER)); return { e, h: add(e, dv(a[0] + a[1], LOWER)) }; };
-  const lL = leg(-1, p.legL), lR = leg(1, p.legR), aL = arm(p.armL, shB), aR = arm(p.armR, shF);
+  // v11: an arm hanging outward from its own shoulder falls close to the body (old poses splayed to clear a centre shoulder)
+  const hang = (a: [number, number], side: number): [number, number] => v11 && side * a[0] > 0 && Math.abs(a[0]) < 50 ? [a[0] * 0.4, a[1] * 0.5] : a;
+  const lL = leg(-1, p.legL), lR = leg(1, p.legR), aL = arm(hang(p.armL, swL), shB), aR = arm(hang(p.armR, -swL), shF);
   const Boot = ({ f, sa, c }: { f: P; sa: number; c: string }) => <g transform={`translate(${f[0]} ${f[1]}) rotate(${-sa})`}>
     <path d="M-8 -9 Q 4 -12 14 -6 Q 26 -2 26 6 L -10 6 Q -14 0 -8 -9 Z" fill={c} /></g>;
   const Limb = ({ a, b, c, w0, w1, wm, col, cloth, cuff = 1, arm }: { a: P; b: P; c: P; w0: number; wm: number; w1: number; col: string; cloth?: string; cuff?: number; arm?: boolean }) => {
