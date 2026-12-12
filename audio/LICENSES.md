@@ -33,3 +33,16 @@ with the owner's OK. Licence for all 8: **YouTube Audio Library licence** (API: 
 | soft-Fascination - Gregory Allison.mp3 | Fascination | Gregory Allison | Classical / Calm | 3:39 | 6zMpj4XX3Ik |
 | sparse-Laniakea - The Grey Room, Density & Time.mp3 | Laniakea | The Grey Room / Density & Time | Ambient / Calm | 4:00 | 6ANELTMqvfI |
 | sparse-inner_outer - Lish Grooves.mp3 | inner_outer | Lish Grooves | Cinematic / Calm | 4:00 | ipKjAnqkBy8 |
+
+## Day 2 (brothers): Pixabay music + sound effects (2026-12-12)
+
+All under the **Pixabay Content License**: free for commercial use, no attribution required.
+Every sound effect with its source URL is listed in `D:/shorts/_SoundLibrary/library.csv`.
+
+Music used in `audio/quiet_day02_mix.py`:
+- "Bittersweet Situation - Piano Guitar Instrumental" by UniqueCreativeAudio,
+  https://pixabay.com/music/acoustic-group-bittersweet-situation-piano-guitar-instrumental-173641/
+
+Backups kept in `D:/shorts/_SoundLibrary/music/`: "Your Smile Haunts Me" (HarumachiMusic, .../233861/)
+and "Piano Emotional" (AlexGrohl, .../603713/).
+Note: some Pixabay music is registered in YouTube Content ID. If a claim appears, dispute it with the Pixabay licence link.
