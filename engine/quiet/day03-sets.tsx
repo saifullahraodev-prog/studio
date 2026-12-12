@@ -54,7 +54,7 @@ const Loaves: React.FC<{ x: number; y: number; n: number; gap?: number; s?: numb
 
 /* ---------- 1) Street + the bakery front. mode: now (busy, open) / empty (for rent) / night ---------- */
 export const F_BAK = 1600;
-export const SetBakeryStreet: React.FC<{ f?: number; id?: string; mode?: "now" | "empty" | "night"; painted?: number }> = ({ f = 0, id = "bk", mode = "now", painted }) => {
+export const SetBakeryStreet: React.FC<{ f?: number; id?: string; mode?: "now" | "empty" | "night"; painted?: number; card?: boolean }> = ({ f = 0, id = "bk", mode = "now", painted, card = true }) => {
   const F = F_BAK, empty = mode === "empty", night = mode === "night";
   const pnt = painted ?? (empty ? 0 : 1);
   return (
@@ -87,7 +87,7 @@ export const SetBakeryStreet: React.FC<{ f?: number; id?: string; mode?: "now" |
       {empty && <g>
         <rect x={376} y={976} width={408} height={438} fill="#cfc6b4" opacity={0.55} />
         <path d="M400,1000 L760,1380 M520,990 L780,1260" stroke="#fff" strokeWidth={6} opacity={0.25} />
-        <g transform="translate(580 1190) rotate(-3)"><rect x={-120} y={-60} width={240} height={120} fill="#e8ecf0" {...ink(4)} /><text x={0} y={-8} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={40} fill={INKC}>FOR</text><text x={0} y={36} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={40} fill={INKC}>RENT</text></g>
+        {card && <g transform="translate(580 1190) rotate(-3)"><rect x={-120} y={-60} width={240} height={120} fill="#e8ecf0" {...ink(4)} /><text x={0} y={-8} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={40} fill={INKC}>FOR</text><text x={0} y={36} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={40} fill={INKC}>RENT</text></g>}
       </g>}
       <line x1={580} y1={960} x2={580} y2={1430} stroke="#2a2f34" strokeWidth={10} />
       <rect x={344} y={1430} width={472} height={F - 1430} fill="#353a40" {...ink(4)} />

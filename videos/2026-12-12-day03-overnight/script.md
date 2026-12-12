@@ -15,7 +15,7 @@ Commercial track: expect a YouTube Content ID claim.
 A passer-by calls a busy little bakery an "overnight success". A day counter proves otherwise: DAY 1 → DAY 1,460.
 No reply line: the ending is the proof.
 
-- Hook bubbles: "LOOK AT THAT LINE." / "OVERNIGHT SUCCESS, HUH?"
+- Hook bubbles: "LOOK AT THAT LINE." / "SHE JUST GOT LUCKY!"
 - Running caption: OVERNIGHT (top) + day counter (corner).
 - Accent colour: ORANGE only (awning, the MY SHOP sticky note). Everything else gray.
 - Cast: the baker (white hero: apron, hair tied back), two gray passers-by, the old man (gray), queue extras (gray).
@@ -29,7 +29,7 @@ No reply line: the ending is the proof.
 ## Shot timing (video seconds, cut on the beat)
 | start | length | counter | shot |
 |---|---|---|---|
-|  0.00 | 9.17 | — | OPEN (one long scene, song 0:30 soft part): street, bakery with ORANGE awning, line of people. Two passers-by stop. Bubble 1 "LOOK AT THAT LINE." Bubble 2 "OVERNIGHT SUCCESS, HUH?" Camera drifts past them, through the window to the baker (flour on hands). Caption OVERNIGHT fades in. 8.6–9.1 s: the song's silence, everything holds. |
+|  0.00 | 9.17 | — | OPEN (one long scene, song 0:30 soft part): street, bakery with ORANGE awning, line of people. Two passers-by stop. Bubble 1 "LOOK AT THAT LINE." Bubble 2 "SHE JUST GOT LUCKY!" Camera drifts past them, through the window to the baker (flour on hands). Caption OVERNIGHT fades in. 8.6–9.1 s: the song's silence, everything holds. |
 |  9.17 | 1.99 | DAY 1 | Studio flat, dark. Alarm 4:00. She sits up. |
 | 11.16 | 1.99 | DAY 1 | Kneading under one bulb. Orange sticky note MY SHOP on the fridge. |
 | 13.14 | 1.99 | DAY 9 | First loaves out of the oven. Proud. |
