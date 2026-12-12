@@ -27,7 +27,7 @@ TOTAL = sum(REAL) / 30.0
 N = int(round(TOTAL * SR))
 
 FLASH = S[2]         # white flash into the past (7.53 s)
-SONG_DROP = 8.00     # where the song lifts (piano + guitar come in)
+SONG_DROP = 15.40    # owner 2026-12-12: same song as Day 1 (.cache/music/song.wav); its beat drops at 15.4 s
 
 
 def T(i, f):
@@ -225,15 +225,15 @@ def design():
 
 # story curve for the music (video seconds, dB vs the song's body level)
 CURVE = [
-    (0.00, -60), (0.60, +2),                  # the line: soft intro
-    (S[1], +2), (FLASH - 0.15, +5),           # push-in: leaning in
+    (0.00, -60), (0.80, +9),                  # the line: song's soft intro (itself ~20 dB under the drop)
+    (S[1], +10), (FLASH - 0.15, +13),         # push-in: leaning in
     (FLASH, 0),                               # the flash = the lift
     (S[9], 0), (S[9] + 0.5, -3),              # not enough: a step down
     (S[11], -3), (T(11, 22), 0),              # PAID: back up
     (S[12] - 0.2, 0), (S[12] + 0.3, -26),     # back to now: near silence
-    (S[13] + 0.6, -26), (S[13] + 2.4, -6),    # he carries it: music returns softly
-    (S[14] - 0.4, -6), (T(14, 60), 0),        # the memory + tear: swell
-    (TOTAL - 1.6, 0), (TOTAL, -60),            # fade with the picture
+    (S[13] + 0.6, -26), (S[13] + 2.4, -8),    # he carries it: music returns softly
+    (S[14] - 0.4, -8), (T(14, 60), -3),       # the memory + tear: swell
+    (TOTAL - 1.6, -3), (TOTAL, -60),           # fade with the picture
 ]
 
 
@@ -242,7 +242,7 @@ def music(song_path):
     off = SONG_DROP - FLASH
     m = song[int(off * SR): int(off * SR) + N]
     m = np.pad(m, ((0, N - len(m)), (0, 0)))
-    body = song[int(8.0 * SR): int(60 * SR)]
+    body = song[int(15.5 * SR): int(55 * SR)]
     m = m * (10 ** (-21 / 20) / np.sqrt(np.mean(body ** 2)))
     t = np.arange(N) / SR
     db = np.interp(t, [p[0] for p in CURVE], [p[1] for p in CURVE])
