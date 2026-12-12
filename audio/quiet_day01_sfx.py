@@ -24,7 +24,12 @@ def main():
     out = np.zeros(int((TOTAL + 0.3) * SR))
     cues = []
 
+    # Continuous noise beds (hiss / hum) were removed on owner request 2026-12-11: only clean one-off sounds remain.
+    BEDS = {"room tone", "night wind", "breath", "warehouse hum", "bus rumble", "rain", "restaurant murmur", "fridge hum", "street air", "engine steam"}
+
     def add(name, x, t, g):
+        if name in BEDS:
+            return
         _add(out, x * g, t); cues.append(f"{t:6.2f}s  {name}  ({g:.2f})")
 
     # 1-2 NOW: son's room at night, the line, push-in
@@ -33,7 +38,7 @@ def main():
         add("clock tick", tock(k), S[0] + 0.4 + k * 1.0, 0.09)
     add("bubble pop", tock(9), S[0] + 0.30, 0.22)
     add("grip tightens", scrape(0.3), S[1] + 0.6, 0.12)
-    add("whoosh to past", swell(1.2), S[1] + 1.3, 0.16)
+    add("whoosh to past", swell(1.2), S[1] + 1.3, 0.05)
     # 3 AGE 17 bus stop: cold wind
     add("night wind", bed(3.2, 400, 3), S[2], 0.10)
     add("breath", bed(0.6, 1500, 4) * fade(np.ones(int(0.6 * SR)), 0.2, 0.3), S[2] + 0.9, 0.05)
@@ -80,7 +85,7 @@ def main():
     add("bed creak", thump(0.25), S[12] + 0.9, 0.16)
     add("button click", tock(20), S[12] + 1.6, 0.30)
     # 14-16 back to NOW: quiet, pour, the line, thermos set down, leaves
-    add("soft air", swell(0.8), S[13] - 0.2, 0.12)
+    add("soft air", swell(0.8), S[13] - 0.2, 0.04)
     add("room tone", roomtone(14.0) * fade(np.ones(int(14.0 * SR)), 0.02, 1.0), S[13], 0.08)
     for k in range(13):
         add("clock tick", tock(30 + k), S[13] + 0.5 + k * 1.0, 0.08)
@@ -91,9 +96,9 @@ def main():
     add("bubble pop", tock(12), S[14] + 4.3, 0.22)
     for k in range(5):
         add("footstep away", step(80 + k), S[15] + 0.4 + k * 0.45, 0.16 - k * 0.02)
-    add("soft air", swell(0.9), S[15] + 3.0, 0.10)
+    add("soft air", swell(0.9), S[15] + 3.0, 0.03)
 
-    mix = _room(out, 0.9, 0.12)[: len(out)]
+    mix = out
     mix = fade(mix, 0.01, 0.6)
     d = os.path.join(ROOT, "public", "quiet", "day01")
     os.makedirs(d, exist_ok=True)
@@ -102,7 +107,7 @@ def main():
     pcm = (norm(mix, 0.7) * 32767).astype(np.int16)
     with wave.open(raw, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-af", "loudnorm=I=-20:TP=-2:LRA=11", "-ar", "48000", dst], check=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-af", "highpass=f=60", "-ar", "48000", dst], check=True)
     with open(os.path.join(d, "cues.txt"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(cues))
     print(f"ok {dst} ({TOTAL:.2f}s, {len(cues)} cues)")

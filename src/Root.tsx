@@ -32,6 +32,7 @@ import { SBH, SBW, StepsBoard, StepsShot, StepsShotProps } from "../engine/quiet
 import { G_TOTAL, GBH, GBW, GrandpaBoard, GrandpaShot, GrandpaShotProps, GrandpaVideo, GrandpaVideoProps } from "../engine/quiet/grandpa";
 import { D1_TOTAL, D1BH, D1BW, Day01Board, Day01Shot, Day01ShotProps, Day01Video, Day01VideoProps } from "../engine/quiet/day01";
 import { CS_H, CS_W, Day01CastSheet } from "../engine/quiet/day01-cast";
+import { BH as BrandBH, BW as BrandBW, ChannelBanner, ChannelLogo, ChannelWatermark, LOGO, WM } from "../engine/quiet/brand";
 import { Day01ItemsBoard, Day01SetsBoard, IB_H, IB_W, SB_H, SB_W } from "../engine/quiet/day01-sets";
 
 // Vertical compositions take a `res` prop: 720 for previews (default), 1080 for finals.
@@ -215,6 +216,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Day01Board" component={Day01Board} durationInFrames={1} fps={30} width={D1BW} height={D1BH} />
       <Composition id="Day01Sets" component={Day01SetsBoard} durationInFrames={1} fps={30} width={SB_W} height={SB_H} />
       <Composition id="Day01Cast" component={Day01CastSheet} durationInFrames={1} fps={30} width={CS_W} height={CS_H} />
+      <Composition id="ChannelLogo" component={ChannelLogo} durationInFrames={1} fps={30} width={LOGO} height={LOGO} />
+      <Composition id="ChannelBanner" component={ChannelBanner} durationInFrames={1} fps={30} width={BrandBW} height={BrandBH} defaultProps={{ guides: false }} />
+      <Composition id="ChannelWatermark" component={ChannelWatermark} durationInFrames={1} fps={30} width={WM} height={WM} />
       <Composition id="Day01Items" component={Day01ItemsBoard} durationInFrames={1} fps={30} width={IB_W} height={IB_H} />
       <Composition id="HowLab" component={HowLab} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{ look: "A", view: "board" } as HowLabProps} />
       <Composition id="HowFrames" component={HowFrames} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{ view: "board" } as HowFramesProps} />
