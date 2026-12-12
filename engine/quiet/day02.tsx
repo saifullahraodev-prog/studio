@@ -7,10 +7,10 @@ import { BOLD, W, H } from "./kit";
 import { Bed, Bills, DueNotice, ink, SetKitchen, SetRainStreet, Table as KTable, Chair as KChair, INKC } from "./day01-sets";
 import { Rain } from "./day01-sets2";
 import { Stick } from "./day01-cast";
-import { ClipCtx, Look, Soft, useClip, walk, win, clamp01, ease, la, lerp } from "./people";
+import { ClipCtx, Glow, Look, Soft, useClip, walk, win, clamp01, ease, la, lerp } from "./people";
 import { AgeTag, Bubble, Cool, Defs, Halo, Inked, Motes, Plate, Pop, breathe } from "./day01";
 import { BRO, DAD2, HAIR_BRO, HAIR_DAD, KID, KID_S } from "./day02-cast";
-import { BankSlip, CashPile, CityLetter, CollegeJar, CarLifted, Creeper, DeliveryBike, GradCap, MathBook, PawnTicket, RubberStamp, Suitcase, TuitionNotice, Watch } from "./day02-props";
+import { JackStands, BankSlip, CashPile, CityLetter, CollegeJar, CarLifted, Creeper, DeliveryBike, GradCap, MathBook, PawnTicket, RubberStamp, Suitcase, TuitionNotice, Watch } from "./day02-props";
 import { BankCounter, F_TEEN, PawnCounter, SetBank, SetGarage, SetHallway, SetHomeDay, SetPawnShop, SetTeenRoom } from "./day02-sets";
 
 const WARM = "#ffcf8a";
@@ -247,28 +247,42 @@ const S10Count: React.FC = () => {
 /* =========================================================================================
    AGE 19 · garage: on his back on the creeper, arm up into the car, the watch catches the light
    ========================================================================================= */
-const G5 = 1740, S5 = 1.5, PX5 = 1120, PY5 = G5 - 46;
-const arm5 = (f: number): Arm => armTo([(PY5 - 1590) / S5, (600 - PX5) / S5 + Math.sin(f * 0.35) * 6], 0.8);
+const G5 = 1740, S5 = 1.3, PX5 = 900, PY5 = G5 - 70, CAR5 = 560, CS5 = 2, LIFT5 = 60;
+const UNDER5 = G5 - (LIFT5 + 50) * CS5; // underside of the car body
 /** lying figure: world = (px + s*ly, py - s*lx) */
 const lie = (p: Pt): Pt => [PX5 + S5 * p[1], PY5 - S5 * p[0]];
+const arm5 = (f: number): Arm => armTo([(PY5 - UNDER5 - 52) / S5, (480 - PX5) / S5 + Math.sin(f * 0.35) * 5], 0.9);
+/** Caged work light hanging from the underside. */
+const WorkLight: React.FC<{ x: number; y: number; f: number }> = ({ x, y, f }) => (
+  <g>
+    <Glow id="a5wl" x={x} y={y + 80} r={300} rx={260} c={WARM} o={0.22 + Math.sin(f * 0.3) * 0.01} />
+    <line x1={x} y1={UNDER5} x2={x} y2={y - 26} stroke="#0e1012" strokeWidth={4} />
+    <rect x={x - 14} y={y - 30} width={28} height={50} rx={10} fill="#fff3d6" {...ink(3)} />
+    {[-8, 0, 8].map((k) => <line key={k} x1={x + k} y1={y - 28} x2={x + k} y2={y + 18} stroke="#3a3f45" strokeWidth={2.5} />)}
+    <rect x={x - 12} y={y - 40} width={24} height={12} rx={3} fill="#3a3f45" {...ink(2)} />
+  </g>
+);
 const S5Garage: React.FC = () => {
   const { f } = useClip();
   const a = arm5(f), wr = lie(wristOf(a)), hd = lie(a[1]);
-  const glint = Math.max(0, Math.sin((f - 40) * 0.12)) * win(f, 40, 50);
+  const glint = Math.max(0, Math.sin((f - 36) * 0.12)) * win(f, 36, 46);
   return (
     <g>
       <Defs /><Plate><SetGarage f={f} id="a5" /></Plate><Motes seed={25} o={0.14} />
-      <CarLifted x={560} y={G5} s={1.25} lift={80} />
-      <ellipse cx={560} cy={G5 - 10} rx={430} ry={46} fill="#000" opacity={0.35} />
-      <Creeper x={PX5 - 330} y={G5} s={1.05} />
+      <ellipse cx={CAR5} cy={G5 - 6} rx={560} ry={40} fill="#000" opacity={0.4} />
+      <ellipse cx={500} cy={G5 + 6} rx={60} ry={12} fill="#0e1012" opacity={0.6} />
+      <JackStands x={CAR5} y={G5 - 8} s={CS5} lift={LIFT5 - 4} />
+      <Creeper x={PX5 - 330} y={G5} s={0.9} />
       <g transform={`translate(${PX5} ${PY5}) rotate(-90)`}>
-        <Bro x={0} y={0} s={S5} watch={1} eye="open" tilt={-6} armF={a} armB={[[30, -300], [70, -250]]} />
+        <Bro x={0} y={0} s={S5} watch={1} eye="open" brow={0.3} tilt={-8} armF={a} armB={[[24, -300], [50, -240]]} />
       </g>
-      {[[-300, 8], [-250, -14], [-120, 4]].map(([lx, ly], i) => <ellipse key={i} cx={PX5 + lx * S5} cy={PY5 + ly} rx={10} ry={6} fill="#3a3f45" opacity={0.7} />)}
-      <circle cx={hd[0] - 4} cy={hd[1] + 4} r={6} fill="#3a3f45" opacity={0.8} />
-      <line x1={hd[0]} y1={hd[1]} x2={hd[0] + 10} y2={hd[1] - 60} stroke={INKC} strokeWidth={17} strokeLinecap="round" /><line x1={hd[0]} y1={hd[1]} x2={hd[0] + 10} y2={hd[1] - 60} stroke="#9aa0a6" strokeWidth={10} strokeLinecap="round" />
-      {glint > 0 && <g opacity={glint}><path d={`M${wr[0] - 2},${wr[1] - 34} L${wr[0] + 4},${wr[1] - 8} L${wr[0] + 30},${wr[1] - 2} L${wr[0] + 4},${wr[1] + 4} L${wr[0] - 2},${wr[1] + 30} L${wr[0] - 8},${wr[1] + 4} L${wr[0] - 34},${wr[1] - 2} L${wr[0] - 8},${wr[1] - 8} Z`} fill="#fff" />
-        <circle cx={wr[0]} cy={wr[1]} r={26} fill="#fff" opacity={0.3} /></g>}
+      {[[-300, 6], [-250, -10], [-130, 4]].map(([lx, ly], i) => <ellipse key={i} cx={PX5 + lx * S5} cy={PY5 + ly} rx={9} ry={5} fill="#3a3f45" opacity={0.7} />)}
+      <circle cx={hd[0] - 3} cy={hd[1] + 3} r={5} fill="#3a3f45" opacity={0.8} />
+      <line x1={hd[0]} y1={hd[1]} x2={hd[0] + 8} y2={hd[1] - 54} stroke={INKC} strokeWidth={15} strokeLinecap="round" /><line x1={hd[0]} y1={hd[1]} x2={hd[0] + 8} y2={hd[1] - 54} stroke="#9aa0a6" strokeWidth={9} strokeLinecap="round" />
+      <CarLifted x={CAR5} y={G5} s={CS5} lift={LIFT5} stands={false} />
+      <WorkLight x={640} y={UNDER5 + 70} f={f} />
+      {glint > 0 && <g opacity={glint}><path d={`M${wr[0] - 2},${wr[1] - 30} L${wr[0] + 4},${wr[1] - 7} L${wr[0] + 26},${wr[1] - 2} L${wr[0] + 4},${wr[1] + 4} L${wr[0] - 2},${wr[1] + 26} L${wr[0] - 8},${wr[1] + 4} L${wr[0] - 30},${wr[1] - 2} L${wr[0] - 8},${wr[1] - 7} Z`} fill="#fff" />
+        <circle cx={wr[0]} cy={wr[1]} r={22} fill="#fff" opacity={0.3} /></g>}
       <Cool /><Soft id="a5" v={0.6} />
     </g>
   );
@@ -480,7 +494,7 @@ export const DAY02: Shot[] = [
   { el: S2Wrist, dur: 75, cam: [[0, 420, 1160, 1.25], [30, W2[0], W2[1], 2.2], [75, W2[0], W2[1], 2.9]], tr: "cut", label: "push-in: the bare wrist" },
   { el: S3Watch, dur: 96, cam: [[0, W3[0], W3[1], 2.3], [30, W3[0], W3[1], 2.2], [72, 540, 1130, 1.22], [96, 540, 1120, 1.25]], tr: "flash", label: "AGE 18 · Dad's watch" },
   { el: S4Letter, dur: 90, cam: [[0, 500, 1470, 2.1], [14, 500, 1470, 2.1], [40, 400, 1360, 1.55], [62, 560, 1440, 1.7], [90, 540, 1340, 1.3]], tr: "dissolve", label: "AGE 18 · the letter" },
-  { el: S5Garage, dur: 78, cam: [[0, 640, 1540, 1.35], [78, W5[0], W5[1], 2.3]], tr: "dissolve", label: "AGE 19 · under the car" },
+  { el: S5Garage, dur: 78, cam: [[0, 560, 1420, 1.12], [22, 560, 1440, 1.15], [78, W5[0], W5[1] - 20, 2.3]], tr: "dissolve", label: "AGE 19 · under the car" },
   { el: S6Bike, dur: 78, cam: [[0, bikeX(0), 1300, 1.3], [78, bikeX(78), 1300, 1.35]], tr: "dissolve", label: "AGE 20 · rain" },
   { el: S7Asleep, dur: 84, cam: [[0, 500, 1480, 2.2], [30, 500, 1470, 2.15], [84, 480, 1360, 1.45]], tr: "dissolve", label: "AGE 21 · asleep" },
   { el: S8Jar, dur: 72, cam: [[0, 860, 1170, 2.1], [30, 840, 1150, 1.9], [72, 720, 960, 1.5]], tr: "dissolve", label: "AGE 22 · HIS COLLEGE" },

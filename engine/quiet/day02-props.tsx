@@ -217,9 +217,8 @@ export const DrawerCabinet: React.FC<{ x?: number; y?: number; s?: number; open?
 );
 
 /** Car on jack stands for the garage (calm: no steam, no hazards). Origin = floor under the middle; lift raises the body. */
-export const CarLifted: React.FC<{ x?: number; y?: number; s?: number; lift?: number }> = ({ x = 0, y = 0, s = 1, lift = 70 }) => (
+export const CarLifted: React.FC<{ x?: number; y?: number; s?: number; lift?: number; stands?: boolean }> = ({ x = 0, y = 0, s = 1, lift = 70, stands = true }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
-    {[-200, 200].map((k) => <path key={k} d={`M${k - 30},0 L${k - 14},${-lift - 10} L${k + 14},${-lift - 10} L${k + 30},0 Z`} fill="#8c2f2f" {...ink(3)} />)}
     <g transform={`translate(0 ${-lift})`}>
       <path d="M-310,-70 L-300,-150 Q-296,-170 -270,-172 L-150,-176 L-90,-250 Q-80,-262 -60,-262 L130,-262 Q150,-262 162,-248 L220,-176 L290,-170 Q312,-168 314,-146 L316,-70 Z" fill="#5b6470" {...ink(6)} />
       <path d="M-78,-244 L-20,-244 L-20,-184 L-130,-182 Z" fill="#1c232b" {...ink(4)} />
@@ -230,6 +229,14 @@ export const CarLifted: React.FC<{ x?: number; y?: number; s?: number; lift?: nu
       <path d="M-120,-50 L80,-50 L60,-34 L-100,-34 Z" fill="#3a3f45" {...ink(3)} />
       {[-190, 190].map((wx, i) => <g key={i} transform={`translate(${wx} -54)`}><circle r={56} fill="#1c1f22" {...ink(5)} /><circle r={24} fill="#7d848c" /><circle r={7} fill="#3a3f45" /></g>)}
     </g>
+    {/* jack stands under the sills, just inside the wheels */}
+    {stands && [-118, 118].map((k) => <g key={k}><path d={`M${k - 26},0 L${k - 8},${-lift - 50} L${k + 8},${-lift - 50} L${k + 26},0 Z`} fill="#a83a3a" {...ink(3)} /><rect x={k - 14} y={-lift - 56} width={28} height={10} rx={2} fill="#6b2a2a" {...ink(2)} /></g>)}
+  </g>
+);
+/** Jack stands alone (drawn behind a figure lying under the car). Same placement as CarLifted's. */
+export const JackStands: React.FC<{ x?: number; y?: number; s?: number; lift?: number }> = ({ x = 0, y = 0, s = 1, lift = 70 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    {[-118, 118].map((k) => <g key={k}><path d={`M${k - 22},0 L${k - 7},${-lift - 50} L${k + 7},${-lift - 50} L${k + 22},0 Z`} fill="#8c3232" {...ink(3)} /><rect x={k - 12} y={-lift - 56} width={24} height={10} rx={2} fill="#5a2424" {...ink(2)} /></g>)}
   </g>
 );
 /** Mechanic's creeper board (he lies on it under the car). Origin = floor centre. */
