@@ -46,3 +46,11 @@ Music used in `audio/quiet_day02_mix.py`:
 Backups kept in `D:/shorts/_SoundLibrary/music/`: "Your Smile Haunts Me" (HarumachiMusic, .../233861/)
 and "Piano Emotional" (AlexGrohl, .../603713/).
 Note: some Pixabay music is registered in YouTube Content ID. If a claim appears, dispute it with the Pixabay licence link.
+
+## Day 3 (OVERNIGHT / LUCKY): song + Pixabay sound effects (2026-12-13)
+
+Music: "ELECTROSOULS" by HARDX, NX!ZE, HRXSTAL, file supplied by the owner (used from 0:30.00).
+Not a free-licence track: a YouTube Content ID claim is possible.
+
+New sound effects, all **Pixabay Content License** (free, no attribution required); URLs in `D:/shorts/_SoundLibrary/library.csv`:
+bread_bite ("bite in crunchy bread"), oven_open ("Oven Opening"), dough_thud ("Teig ausrollen"), crowd_murmur ("Crowd Murmuring").
