@@ -153,8 +153,21 @@ export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "s
             </g>;
           })()}
           {hand(armF[1], front(look.skin))}
-          {wrap && <g><circle cx={armF[1][0]} cy={armF[1][1]} r={12} fill="#fff" stroke={INKC} strokeWidth={2.5} />
-            <path d={`M${armF[1][0] - 8},${armF[1][1] - 6} L${armF[1][0] + 6},${armF[1][1] + 8} M${armF[1][0] - 2},${armF[1][1] - 11} L${armF[1][0] + 10},${armF[1][1] + 2}`} stroke="#c9cdd1" strokeWidth={3} strokeLinecap="round" /></g>}
+          {wrap && (() => {
+            const [e, h] = armF, ang = Math.atan2(h[1] - e[1], h[0] - e[0]) * 180 / Math.PI;
+            return <g transform={`translate(${h[0]} ${h[1]}) rotate(${ang})`}>
+              <defs><clipPath id="wrapc"><rect x={-40} y={-14} width={42} height={28} rx={4} /><circle cx={2} cy={0} r={17} /></clipPath></defs>
+              <path d="M-30,10 q-4,16 6,26 q4,4 -2,10" fill="none" stroke={INKC} strokeWidth={7} strokeLinecap="round" />
+              <path d="M-30,10 q-4,16 6,26 q4,4 -2,10" fill="none" stroke="#f4f4f4" strokeWidth={4} strokeLinecap="round" />
+              <rect x={-40} y={-14} width={42} height={28} rx={4} fill="#f4f4f4" stroke={INKC} strokeWidth={3} />
+              <circle cx={2} cy={0} r={17} fill="#f4f4f4" stroke={INKC} strokeWidth={3} />
+              <g clipPath="url(#wrapc)" stroke="#7a8086" strokeWidth={2.6} strokeLinecap="round">
+                {[-34, -24, -14, -4, 6, 16].map((k) => <line key={k} x1={k - 8} y1={-20} x2={k + 8} y2={20} />)}
+              </g>
+              <rect x={-40} y={-14} width={42} height={28} rx={4} fill="none" stroke={INKC} strokeWidth={3} />
+              <circle cx={2} cy={0} r={17} fill="none" stroke={INKC} strokeWidth={3} />
+            </g>;
+          })()}
           {holdF}
         </g>
       </g>
