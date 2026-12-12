@@ -101,10 +101,10 @@ const Open: React.FC = () => {
         <P x={ax} y={GS} s={SP} look={PASS_A} tilt={-4} armF={la(REST_F, reach(ax, GS, SP, false, 0, [ax + 240, 1300], 0.9), pointA)} />}
       {walkingB ? <Walker x={bx} G={GS} s={SP} f={f + 7} look={PASS_B} /> :
         <P x={bx} y={GS} s={SP} look={PASS_B} eye="soft" tilt={win(f, 120, 140) * -6} />}
-      <Pop t={win(f, 62, 74) * (1 - win(f, 168, 180))} cx={300} cy={760}>
+      <Pop t={win(f, 50, 62) * (1 - win(f, 108, 118))} cx={300} cy={760}>
         <Bubble x={40} y={640} w={440} lines={LINE_A} tail={mouthW(ax, GS, SP)} fs={48} />
       </Pop>
-      <Pop t={win(f, 112, 124) * (1 - win(f, 214, 226))} cx={560} cy={700}>
+      <Pop t={win(f, 120, 132) * (1 - win(f, 214, 226))} cx={560} cy={700}>
         <Bubble x={300} y={560} w={560} lines={LINE_B} tail={mouthW(bx, GS, SP)} fs={48} />
       </Pop>
     </g>
