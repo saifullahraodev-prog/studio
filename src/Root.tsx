@@ -35,6 +35,7 @@ import { CS_H, CS_W, Day01CastSheet } from "../engine/quiet/day01-cast";
 import { D2SB_H, D2SB_W, Day02SetFull, Day02SetsBoard } from "../engine/quiet/day02-sets";
 import { D3SB_H, D3SB_W, Day03SetFull, Day03SetsBoard } from "../engine/quiet/day03-sets";
 import { D3IB_H, D3IB_W, Day03ItemsBoard } from "../engine/quiet/day03-props";
+import { D3CF_H, D3CF_W, D3CS_H, D3CS_W, Day03CastFaces, Day03CastSheet } from "../engine/quiet/day03-cast";
 import { D2_TOTAL, D2BH, D2BW, Day02Board, Day02Shot, Day02ShotProps, Day02Video, Day02VideoProps } from "../engine/quiet/day02";
 import { D2CS_H, D2CS_W, Day02CastSheet } from "../engine/quiet/day02-cast";
 import { D2IB_H, D2IB_W, Day02ItemsBoard } from "../engine/quiet/day02-props";
@@ -227,6 +228,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Day03Sets" component={Day03SetsBoard} durationInFrames={1} fps={30} width={D3SB_W} height={D3SB_H} />
       <Composition id="Day03SetFull" component={Day03SetFull} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ i: 0 }} />
       <Composition id="Day03Items" component={Day03ItemsBoard} durationInFrames={1} fps={30} width={D3IB_W} height={D3IB_H} />
+      <Composition id="Day03Cast" component={Day03CastSheet} durationInFrames={1} fps={30} width={D3CS_W} height={D3CS_H} />
+      <Composition id="Day03CastFaces" component={Day03CastFaces} durationInFrames={1} fps={30} width={D3CF_W} height={D3CF_H} />
       <Composition id="Day02Video" component={Day02Video} durationInFrames={D2_TOTAL} fps={30} width={1080} height={1920} defaultProps={{ audio: "" } as Day02VideoProps} />
       <Composition id="Day02Shot" component={Day02Shot} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ shot: 1 } as Day02ShotProps} />
       <Composition id="Day02Board" component={Day02Board} durationInFrames={1} fps={30} width={D2BW} height={D2BH} />

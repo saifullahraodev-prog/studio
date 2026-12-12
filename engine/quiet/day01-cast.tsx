@@ -43,6 +43,10 @@ export type StickProps = {
   /** Day 2: hoodie hood behind the neck + drawstrings. */ hood?: boolean;
   /** Day 2: open cardigan over a light shirt (Dad). */ cardigan?: boolean;
   /** Custom hair path (overrides look.style). */ hairD?: string;
+  /** Day 3: work apron over the front of the body. */ apron?: boolean;
+  /** Day 3: hair bun at the back of the head (drawn behind the head). */ bun?: boolean;
+  /** Day 3: flat cap (old man). */ cap?: boolean;
+  /** Day 3: bandage wrapped round the front hand. */ wrap?: boolean;
 };
 
 const HAIR: Record<string, string> = {
@@ -68,7 +72,7 @@ export const Shoe: React.FC<{ x: number; y: number; c: string; worn?: boolean; i
 );
 
 export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "stand", lean = 0, tilt = 0,
-  armB = [[-6, -290], [-4, -212]], armF = [[6, -290], [8, -212]], holdF, holdB, dim = 1, shadow = false, legsCustom, eye = "open", ink = 3.2, worn, brow, tear, watch = 0, hood, cardigan, hairD }) => {
+  armB = [[-6, -290], [-4, -212]], armF = [[6, -290], [8, -212]], holdF, holdB, dim = 1, shadow = false, legsCustom, eye = "open", ink = 3.2, worn, brow, tear, watch = 0, hood, cardigan, hairD, apron, bun, cap, wrap }) => {
   const L = legsCustom ?? LEGS[legs];
   const back = (c: string) => tone(c, 0.82 * dim), front = (c: string) => tone(c, dim);
   const st = { stroke: INKC, strokeWidth: ink * 2, strokeLinejoin: "round" as const, paintOrder: "stroke" as const };
@@ -117,6 +121,13 @@ export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "s
           {cardigan && <g><path d="M8,-390 Q18,-386 26,-386 L24,-238 Q18,-236 12,-236 Z" fill={front("#c9cdd1")} stroke={INKC} strokeWidth={ink * 1.4} strokeLinejoin="round" />
             {[-360, -320, -280].map((k) => <circle key={k} cx={6} cy={k} r={3.5} fill={INKC} />)}</g>}
           {hood && <g stroke={INKC} strokeWidth={3} strokeLinecap="round"><line x1={8} y1={-382} x2={6} y2={-344} /><line x1={18} y1={-382} x2={18} y2={-348} /></g>}
+          {apron && <g>
+            <path d="M-22,-294 C-38,-306 -42,-284 -24,-290 C-40,-280 -36,-262 -22,-288" fill="none" stroke={INKC} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M4,-394 L10,-352 M20,-390 L22,-352" stroke={INKC} strokeWidth={3} strokeLinecap="round" />
+            <path d="M0,-354 L26,-354 L30,-190 Q12,-184 -4,-190 Z" fill={front("#d5d9dd")} stroke={INKC} strokeWidth={ink * 1.4} strokeLinejoin="round" />
+            <rect x={6} y={-262} width={18} height={20} rx={3} fill="none" stroke={INKC} strokeWidth={2.5} />
+            <circle cx={18} cy={-318} r={5} fill="#fff" opacity={0.85} /><circle cx={10} cy={-214} r={4} fill="#fff" opacity={0.8} />
+          </g>}
         </g>
         {/* front leg + shoe */}
         <Limb foot a={HIP} b={L.F[0]} c={L.F[1]} w={18} col={front(look.bottom)} ink={ink} />
@@ -124,8 +135,10 @@ export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "s
         <g transform={R}>
           {/* head */}
           <g transform={`rotate(${tilt} 4 -400)`}>
+            {bun && <circle cx={-44} cy={hy - 24} r={21} fill={front(look.hair)} stroke={INKC} strokeWidth={ink * 1.6} />}
             <circle cx={4} cy={hy} r={46} fill={front(look.skin)} {...st} />
             {(hairD ?? HAIR[look.style]) && <path d={hairD ?? HAIR[look.style]} fill={front(look.hair)} stroke={INKC} strokeWidth={ink * 1.6} strokeLinejoin="round" />}
+            {cap && <path d="M-44,-452 C-46,-494 20,-506 44,-474 L72,-468 Q66,-456 44,-460 C14,-470 -20,-468 -44,-452 Z" fill={front("#5c6268")} stroke={INKC} strokeWidth={ink * 1.6} strokeLinejoin="round" />}
             {eyes()}
           </g>
           {/* front arm */}
@@ -140,6 +153,8 @@ export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "s
             </g>;
           })()}
           {hand(armF[1], front(look.skin))}
+          {wrap && <g><circle cx={armF[1][0]} cy={armF[1][1]} r={12} fill="#fff" stroke={INKC} strokeWidth={2.5} />
+            <path d={`M${armF[1][0] - 8},${armF[1][1] - 6} L${armF[1][0] + 6},${armF[1][1] + 8} M${armF[1][0] - 2},${armF[1][1] - 11} L${armF[1][0] + 10},${armF[1][1] + 2}`} stroke="#c9cdd1" strokeWidth={3} strokeLinecap="round" /></g>}
           {holdF}
         </g>
       </g>
