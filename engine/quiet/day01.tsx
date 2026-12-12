@@ -15,11 +15,11 @@ const HERO: Look = { skin: "#ffffff", hair: "#e9ecef", style: "bald", top: "#fff
 const SON: Look = { skin: "#a3a9af", hair: "#3e4349", style: "messy", top: SLATE, bottom: "#4a4f55", shoe: "#8d939a" };
 const GW1: Look = { skin: "#8d939a", hair: "#3a3e43", style: "short", top: "#5c6168", bottom: "#454a50", shoe: "#33373b" };
 const GW2: Look = { skin: "#959ba1", hair: "#2f3338", style: "side", top: "#646a71", bottom: "#41464c", shoe: "#33373b" };
-const breathe = (f: number, k = 1) => Math.sin(f * 0.07) * 1.2 * k;
+export const breathe = (f: number, k = 1) => Math.sin(f * 0.07) * 1.2 * k;
 const P: React.FC<FigProps & { worn?: boolean; brow?: number; tear?: number }> = (p) => <Stick eye="open" {...(p as any)} />;
 
 /* ---------- look helpers ---------- */
-const Defs: React.FC = () => (
+export const Defs: React.FC = () => (
   <defs>
     <filter id="d1ink" filterUnits="userSpaceOnUse" x={-200} y={-200} width={W + 400} height={H + 400}>
       <feMorphology in="SourceAlpha" operator="dilate" radius={4} result="d" />
@@ -41,14 +41,14 @@ const Back: React.FC<{ dark?: number; sharp?: boolean; children: React.ReactNode
   </g>
 );
 /** Outlined props / furniture. */
-const Inked: React.FC<{ children: React.ReactNode }> = ({ children }) => <g filter="url(#d1ink)">{children}</g>;
-const Motes: React.FC<{ seed: number; n?: number; c?: string; o?: number }> = ({ seed, n = 26, c = "#e8ebee", o = 0.22 }) => {
+export const Inked: React.FC<{ children: React.ReactNode }> = ({ children }) => <g filter="url(#d1ink)">{children}</g>;
+export const Motes: React.FC<{ seed: number; n?: number; c?: string; o?: number }> = ({ seed, n = 26, c = "#e8ebee", o = 0.22 }) => {
   const { f } = useClip();
   const r = rng(seed);
   return <g>{Array.from({ length: n }).map((_, i) => { const x0 = r() * W, y0 = 700 + r() * 1100, sp = 0.3 + r() * 0.6, rr = 2 + r() * 3.5;
     return <circle key={i} cx={x0 + Math.sin(f * 0.02 + i) * 30} cy={((y0 - f * sp) % 1300 + 1300) % 1300 + 600} r={rr} fill={c} opacity={o * (0.5 + 0.5 * Math.sin(f * 0.05 + i * 1.7))} />; })}</g>;
 };
-const Bubble: React.FC<{ x: number; y: number; w: number; lines: string[]; tail: [number, number]; fs?: number }> = ({ x, y, w, lines, tail, fs = 50 }) => {
+export const Bubble: React.FC<{ x: number; y: number; w: number; lines: string[]; tail: [number, number]; fs?: number }> = ({ x, y, w, lines, tail, fs = 50 }) => {
   const h = lines.length * fs * 1.25 + 56;
   const bx = Math.min(Math.max(tail[0], x + 60), x + w - 60);
   return (
@@ -60,11 +60,11 @@ const Bubble: React.FC<{ x: number; y: number; w: number; lines: string[]; tail:
     </g>
   );
 };
-const Pop: React.FC<{ t: number; cx: number; cy: number; children: React.ReactNode }> = ({ t, cx, cy, children }) => {
+export const Pop: React.FC<{ t: number; cx: number; cy: number; children: React.ReactNode }> = ({ t, cx, cy, children }) => {
   const e = ease(t);
   return <g opacity={clamp01(t * 1.4)} transform={`translate(${cx} ${cy}) scale(${0.88 + 0.12 * e}) translate(${-cx} ${-cy})`}>{children}</g>;
 };
-const AgeTag: React.FC<{ t: string }> = ({ t }) => {
+export const AgeTag: React.FC<{ t: string }> = ({ t }) => {
   const { f } = useClip();
   const k = win(f, 6, 20);
   return (
@@ -74,8 +74,8 @@ const AgeTag: React.FC<{ t: string }> = ({ t }) => {
     </g>
   );
 };
-const Halo: React.FC<{ id: string; x: number; y: number; r?: number; o?: number; c?: string }> = ({ id, x, y, r = 520, o = 0.14, c = "#e8ecf0" }) => <Glow id={id} x={x} y={y} r={r} rx={r * 0.7} c={c} o={o} />;
-const Cool: React.FC = () => <rect width={W} height={H} fill="#7d97b3" opacity={0.08} />;
+export const Halo: React.FC<{ id: string; x: number; y: number; r?: number; o?: number; c?: string }> = ({ id, x, y, r = 520, o = 0.14, c = "#e8ecf0" }) => <Glow id={id} x={x} y={y} r={r} rx={r * 0.7} c={c} o={o} />;
+export const Cool: React.FC = () => <rect width={W} height={H} fill="#7d97b3" opacity={0.08} />;
 const Lamp: React.FC<{ x: number; y: number; id: string; o?: number }> = ({ x, y, id, o = 0.3 }) => (
   <g>
     <line x1={x} y1={0} x2={x} y2={y - 60} stroke="#0e1012" strokeWidth={5} />
@@ -121,14 +121,14 @@ const Breath: React.FC<{ f: number; x: number; y: number }> = ({ f, x, y }) => (
 
 /* ---------- set plates (built first, then items, then people) ---------- */
 /** A finished background set, softened a touch so the outlined people and props read first. */
-const Plate: React.FC<{ children: React.ReactNode; dark?: number }> = ({ children, dark = 0.08 }) => (
+export const Plate: React.FC<{ children: React.ReactNode; dark?: number }> = ({ children, dark = 0.08 }) => (
   <g>
     <g filter="url(#d1soft2)">{children}</g>
     <rect width={W} height={H} fill="#000" opacity={dark} />
     <rect width={W} height={900} fill="url(#d1top)" />
   </g>
 );
-const Mouth = (x: number, G: number, s: number, flip = false): [number, number] => [x + (flip ? -1 : 1) * 50 * s, G - 425 * s];
+export const Mouth = (x: number, G: number, s: number, flip = false): [number, number] => [x + (flip ? -1 : 1) * 50 * s, G - 425 * s];
 
 /* ---------- NOW: the son's room ---------- */
 const F0 = 1760, S0 = 2.0, TOP0 = F0 + (-300 + 105) * S0; // desk top = 1370

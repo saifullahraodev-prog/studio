@@ -39,6 +39,10 @@ export type StickProps = {
   eye?: Eye; ink?: number; worn?: boolean;
   /** Eyebrows, only drawn when set: 1 = sad/hurt (inner ends up), -1 = frustrated (inner ends down). */ brow?: number;
   /** One tear sliding down the cheek, 0..1 = its progress. */ tear?: number;
+  /** Day 2: 1 = watch on the front wrist, -1 = bare wrist with the strap mark. */ watch?: number;
+  /** Day 2: hoodie hood behind the neck + drawstrings. */ hood?: boolean;
+  /** Day 2: open cardigan over a light shirt (Dad). */ cardigan?: boolean;
+  /** Custom hair path (overrides look.style). */ hairD?: string;
 };
 
 const HAIR: Record<string, string> = {
@@ -64,7 +68,7 @@ export const Shoe: React.FC<{ x: number; y: number; c: string; worn?: boolean; i
 );
 
 export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "stand", lean = 0, tilt = 0,
-  armB = [[-6, -290], [-4, -212]], armF = [[6, -290], [8, -212]], holdF, holdB, dim = 1, shadow = false, legsCustom, eye = "open", ink = 3.2, worn, brow, tear }) => {
+  armB = [[-6, -290], [-4, -212]], armF = [[6, -290], [8, -212]], holdF, holdB, dim = 1, shadow = false, legsCustom, eye = "open", ink = 3.2, worn, brow, tear, watch = 0, hood, cardigan, hairD }) => {
   const L = legsCustom ?? LEGS[legs];
   const back = (c: string) => tone(c, 0.82 * dim), front = (c: string) => tone(c, dim);
   const st = { stroke: INKC, strokeWidth: ink * 2, strokeLinejoin: "round" as const, paintOrder: "stroke" as const };
@@ -104,11 +108,15 @@ export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "s
           <Limb a={SH} b={armB[0]} c={armB[1]} w={15} col={back(look.top)} ink={ink} />
           {hand(armB[1], back(look.skin))}
           {holdB}
+          {hood && <path d="M-34,-394 C-52,-372 -42,-338 -12,-346 L-2,-390 Z" fill={back(look.top)} {...st} />}
           {/* neck + body */}
           <line x1={2} y1={-372} x2={4} y2={-404} stroke={INKC} strokeWidth={14 + ink * 2} strokeLinecap="round" />
           <line x1={2} y1={-372} x2={4} y2={-404} stroke={front(look.skin)} strokeWidth={14} strokeLinecap="round" />
           <path d="M-24,-386 Q0,-396 26,-386 L24,-236 Q0,-226 -22,-236 Z" fill={front(look.top)} {...st} />
           <path d="M-22,-246 L24,-246 L24,-208 Q0,-200 -22,-208 Z" fill={front(look.bottom)} {...st} />
+          {cardigan && <g><path d="M8,-390 Q18,-386 26,-386 L24,-238 Q18,-236 12,-236 Z" fill={front("#c9cdd1")} stroke={INKC} strokeWidth={ink * 1.4} strokeLinejoin="round" />
+            {[-360, -320, -280].map((k) => <circle key={k} cx={6} cy={k} r={3.5} fill={INKC} />)}</g>}
+          {hood && <g stroke={INKC} strokeWidth={3} strokeLinecap="round"><line x1={8} y1={-382} x2={6} y2={-344} /><line x1={18} y1={-382} x2={18} y2={-348} /></g>}
         </g>
         {/* front leg + shoe */}
         <Limb foot a={HIP} b={L.F[0]} c={L.F[1]} w={18} col={front(look.bottom)} ink={ink} />
@@ -117,11 +125,20 @@ export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "s
           {/* head */}
           <g transform={`rotate(${tilt} 4 -400)`}>
             <circle cx={4} cy={hy} r={46} fill={front(look.skin)} {...st} />
-            {HAIR[look.style] && <path d={HAIR[look.style]} fill={front(look.hair)} stroke={INKC} strokeWidth={ink * 1.6} strokeLinejoin="round" />}
+            {(hairD ?? HAIR[look.style]) && <path d={hairD ?? HAIR[look.style]} fill={front(look.hair)} stroke={INKC} strokeWidth={ink * 1.6} strokeLinejoin="round" />}
             {eyes()}
           </g>
           {/* front arm */}
           <Limb a={SH} b={armF[0]} c={armF[1]} w={15} col={front(look.top)} ink={ink} />
+          {watch !== 0 && (() => {
+            const [e, h] = armF, t = 0.74, wx = e[0] + (h[0] - e[0]) * t, wy = e[1] + (h[1] - e[1]) * t;
+            const ang = Math.atan2(h[1] - e[1], h[0] - e[0]) * 180 / Math.PI;
+            return <g transform={`translate(${wx} ${wy}) rotate(${ang})`}>
+              {watch > 0
+                ? <g><rect x={-6} y={-12} width={12} height={24} rx={3} fill="#6b4a3a" stroke={INKC} strokeWidth={2.5} /><circle cx={0} cy={-11} r={8} fill="#f6f7f8" stroke="#8c939a" strokeWidth={3.5} /><circle cx={0} cy={-11} r={8} fill="none" stroke={INKC} strokeWidth={1.5} /></g>
+                : <rect x={-6} y={-9.5} width={12} height={19} rx={3} fill="#9aa0a6" opacity={0.55} />}
+            </g>;
+          })()}
           {hand(armF[1], front(look.skin))}
           {holdF}
         </g>
