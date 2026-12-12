@@ -1,0 +1,71 @@
+# Stickbelievable Shorts playbook (v1, 2026-12-13)
+
+This is everything the first 13 Shorts taught us, in one place. Every new Short is checked against it before the owner records the voice. After every upload, the Studio numbers go into the results table at the bottom, and any rule they prove wrong gets changed here.
+
+**Machine check:** `python -I tools/stick_lint.py videos/<dir> <slug>` checks the narration and caption keys (rules marked ⚙).
+
+## 1. Topic and angle
+- **A real person + a turn nobody expects + something at stake.** It must be true and checked against at least 2 sources, which are listed in `script.md`.
+- **Pick-a-side ending, built into the story** (Team A / Team B, "Adidas or Puma?"), so the comment takes one word.
+  - Otis's "would you have stood there?" got 0 comments.
+  - A forced side is weak; the best stories already have two sides (two brothers, a husband vs a wife, a maker vs a seller).
+- **Prefer a famous *thing* with an unknown *story*.** Viewers know the object (a brand, a toy, a sweetener), but not the people behind it. That gives a "wait, what?" without needing a big build-up.
+- Avoid the crowded "invented by accident" topics (microwave, super glue, sticky notes…). If a topic is crowded, the angle has to be new.
+- Leave out claims only one weak source has, and legends that aren't in our sources (for example the Dassler air-raid line). Say in the description what is dramatised.
+
+## 2. The first 2 seconds (this is where the battle is won)
+- ⚙ **Line 1 names the object and the twist**, in 16 words or fewer.
+- ⚙ **The first big caption word is that object** (SHOE, SPRING, RUBBER): `KEYS[0][0]` must appear in the first 8 words.
+- **Frame 1 is one readable close-up:** one big object or one or two big faces, warm and bright, high contrast.
+  - No wide shots, doors, empty rooms or tiny figures.
+  - Owner's data: the resistor and stove openings kept 82-84% of viewers; the wide hall and closed doors kept 68-70%.
+- **Something moves in frame 1** (a pull, a flip, a fall). No impact blur or camera hit in the first 3 s, so the hook frame stays sharp.
+- Faces sit in the middle third of the screen. Keep the top quarter clear, because the captions live at about y 300-560 on screen.
+
+## 3. Length and pacing
+- ⚙ **9 beats (8-10), 100-135 words, about 45 s.** One idea per beat; cut any line that only explains.
+- ⚙ **No line over 20 words.**
+- **A second hook around 40-50%**: a crack, a stamp, a number reveal, a twist. The saccharin Short lost viewers in the middle (~44% watched).
+- **A cut or a big move every 2-3 s.** Every shot has motion: walking, pulling, typing tags, a camera push.
+- ⚙ **Numbers are written as the voice should say them** ("Four hundred", "1948" is OK as a year). Whisper splits "400" oddly.
+- ⚙ **The last line is the pick-a-side question:** it ends with "?" and contains " or ".
+
+## 4. Look and characters (char v11)
+- Use char v11 (`body: "v11"`): clean glove hands, shoulders at the chest corners, arms hang close to the body. Check every new pose on the storyboard; the owner rejects "not humanly proper" arms.
+- **Big faces:** in most shots the characters fill at least a third of the frame height.
+- **A colour code per side**, used in every shot (clothes, signs, backgrounds), so the story reads with the sound off.
+- Faces must never be covered by props, hands, stamps or tags. The storyboard check rings (red dashes) flag overlaps.
+- Props follow kit rules v2: a material gradient, a shadow side, a hard highlight, a contact shadow, 5 px outlines.
+- No real logos, no hate symbols; names as plain text only.
+
+## 5. Storyboard self-review (before handing over the voice text)
+Render with `bash out/<slug>-board.sh` (StickBoard, 2-3 samples per shot), then check every frame:
+1. Is every face fully in frame, nothing cut off at the edges, and clear of the caption band?
+2. Is every face clear of other heads, props and stamps?
+3. Does every hand actually hold or touch what it should? No floating props, no high-fives by accident.
+4. Can the hook frame be read in half a second?
+5. Are the tags (typed labels) not on top of faces or each other?
+6. Does each cut show something new?
+
+## 6. After the voice arrives
+- Trim the silences → transcribe the words → fix the word list until its count matches the narration (whisper slips: "study"/"steady", split numbers).
+- Move the cuts, the camera keys and the sounds onto the words they belong to.
+- Render, then QC: blackdetect/freezedetect, -14 to -15 LUFS, a contact sheet. Then the covers.
+- **Watch the whole render once for text under the captions** (the Gimbels sign was hidden there).
+
+## 7. Upload
+- **Title:** one person (or two) + one mistake or risk, a cliffhanger with "…", no hashtags in the title.
+- **Description:** the story in 3 short paragraphs, the question, the sources, a dramatised note, then `#shorts #history` + one topic tag.
+- **Pinned comment:** the pick-a-side question with 👇, posted and pinned right after publishing.
+- **Cover:** the hook frame (0:00).
+
+## 8. Results (fill in from YouTube Studio after ~48 h)
+| # | Short | Length | Views | Stayed | Avg viewed | Comments | Lesson |
+|---|---|---|---|---|---|---|---|
+| 8 | Goodyear | 91 s | 2.2K | 83.8% | ~48% | 0 | a readable object close-up hooks |
+| 9 | Pacemaker | 98 s | 2.4K | 82.2% | ~50% | 0 | same |
+| 10 | Bertha Benz | 92 s | 1.2K | 70.0% | ~38% | 0 | closed doors in frame 1 lose people |
+| 11 | Otis | 44 s | 1.4K | 67.9% | ~40% | 0 | a wide hall with tiny figures fails; "would you" gets no comments |
+| 12 | Saccharin | 61 s | 1.3K | 76% | ~44% | ? | the close-up hook works; the middle sags → shorter, second hook |
+| 13 | Slinky | 46 s | | | | | first char v11 + 45 s rules |
+| 14 | Dassler | ~45 s | | | | | first playbook v1 Short: built-in pick-a-side |
