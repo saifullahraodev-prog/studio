@@ -171,7 +171,7 @@ def design():
     place("dough_thud", S[6] + 0.05, -5, dur=0.9, fo=0.2)
     place("whoosh_soft", T(6, 2), -10)
     # 7  DAY 112: rain, packing up
-    amb("rain_heavy", S[7], S[8], -4, fade=0.15)
+    amb("rain_heavy", S[7], S[8], -7, fade=0.15)   # owner 2026-12-13: ~30% quieter
     # 8  DAY 180: walking home, unsold
     amb("wind_night", S[8], S[9], -10, fade=0.2)
     steps("footsteps_wet", S[8] + 0.1, 4, 0.48, -8)
@@ -203,7 +203,7 @@ def design():
     # 22 NOW: she hands the loaf over, he bites
     amb("crowd_murmur", S[22], TOTAL, -12, fade=0.4, start=12.0)
     place("paper", T(22, 8), -8, start=0.4, dur=0.5, fi=0.05, fo=0.2)
-    place("bread_bite", T(22, 44), +5, key=0.6)
+    place("bread_bite", T(22, 44), +2, key=0.6)   # owner 2026-12-13: ~30% quieter
 
 
 # music level vs its own body (dB); the song's own dynamics do the story
