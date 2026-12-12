@@ -488,7 +488,7 @@ export const Day03Board: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#141418" }}>
       <svg viewBox={`0 0 ${D3BW} ${D3BH}`} width="100%" height="100%">
-        <text x={g} y={52} fontFamily={BOLD} fontWeight={800} fontSize={34} fill="#eee">Day 3 · OVERNIGHT · 23 shots on the beat · stills as framed in the video</text>
+        <text x={g} y={52} fontFamily={BOLD} fontWeight={800} fontSize={34} fill="#eee">Day 3 · LUCKY · 23 shots on the beat · stills as framed in the video</text>
         {DAY03.map((S, i) => {
           const x = g + (i % 6) * (cw + 30), y = 80 + Math.floor(i / 6) * (ch + 80);
           const t0 = startF(S) / 30;

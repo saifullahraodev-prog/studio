@@ -185,10 +185,10 @@ export const Brush: React.FC<{ x?: number; y?: number; s?: number; r?: number }>
     <path d="M112,-16 L150,-14 L156,0 L150,14 L112,16 Z" fill={ORANGE} {...ink(3)} />
   </g>
 );
-/** On-screen caption: OVERNIGHT (top centre) + the day counter tag. Screen-fixed, 1080 wide. */
+/** On-screen caption: LUCKY (top centre) + the day counter tag. Screen-fixed, 1080 wide. */
 export const OvernightCaption: React.FC<{ day?: string; o?: number; big?: boolean }> = ({ day, o = 1, big = false }) => (
   <g opacity={o}>
-    <text x={540} y={210} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={big ? 92 : 64} letterSpacing={big ? 18 : 14} fill="#f2f2f2" stroke="#000" strokeOpacity={0.35} strokeWidth={6} {...{ paintOrder: "stroke" }}>OVERNIGHT</text>
+    <text x={540} y={210} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={big ? 92 : 64} letterSpacing={big ? 18 : 14} fill="#f2f2f2" stroke="#000" strokeOpacity={0.35} strokeWidth={6} {...{ paintOrder: "stroke" }}>LUCKY</text>
     {day && <g><rect x={540 - 120} y={240} width={240} height={64} rx={32} fill="#111418" opacity={0.82} stroke="#f2f2f2" strokeWidth={3} /><text x={540} y={284} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={36} fill="#f2f2f2">{day}</text></g>}
   </g>
 );
