@@ -487,7 +487,8 @@ const Memory15: React.FC = () => {
 /* ---------- timeline ---------- */
 type Tr = "cut" | "dissolve" | "flash";
 type Key = [number, number, number, number];
-type Shot = { el: React.FC; dur: number; cam: Key[]; tr: Tr; label: string; ov?: React.FC };
+/** dur = the shot's own timing (all keys/actions use it); k = slow-down factor, so it plays for round(dur * k) frames. */
+type Shot = { el: React.FC; dur: number; cam: Key[]; tr: Tr; label: string; ov?: React.FC; k?: number };
 const KH = headW(KX, G1, S1, true);
 export const DAY02: Shot[] = [
   { el: S1Hook, dur: 135, cam: [[0, 540, 1160, 1.1], [135, 640, 1100, 1.22]], tr: "cut", label: "NOW · the line" },
@@ -506,8 +507,12 @@ export const DAY02: Shot[] = [
   { el: S14Carry, dur: 240, cam: [[0, 540, 1180, 1.12], [44, 580, 1180, 1.2], [80, 620, 1160, 1.25], [124, 460, 1150, 1.2], [240, 520, 1120, 1.16]], tr: "cut", label: "he carries it, the reply" },
   { el: S15Wrist, dur: 135, cam: [[0, KH[0], KH[1] + 60, 1.9], [12, KH[0], KH[1] + 60, 1.9], [36, W15[0], W15[1], 2.7], [48, W15[0], W15[1], 2.75], [92, KH[0], KH[1] + 60, 2.1], [135, KH[0] - 40, KH[1] + 90, 1.95]], tr: "cut", label: "he sees the wrist", ov: Memory15 },
 ];
-export const D2_TOTAL = DAY02.reduce((a, b) => a + b.dur, 0);
-const XF = 12;
+/** Owner note 2026-12-12: "scenes are a little too fast": flashbacks x1.3, hook + ending a bit longer. */
+const SLOW = [1.12, 1, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1, 1, 1.12];
+DAY02.forEach((S, i) => { S.k = SLOW[i]; });
+export const realDur = (i: number) => Math.round(DAY02[i].dur * (DAY02[i].k ?? 1));
+export const D2_TOTAL = DAY02.reduce((a, _, i) => a + realDur(i), 0);
+const XF = 16;
 const camAt = (i: number, f: number): [number, number, number] => {
   const K = DAY02[i].cam;
   let k = 0;
@@ -524,6 +529,7 @@ const camT = (i: number, f: number) => { const [x, y, z] = camAt(i, f); return `
 const ageOf = (i: number) => (DAY02[i].label.match(/^AGE \d+/) || [""])[0];
 const Overlay: React.FC<{ i: number }> = ({ i }) => { const O = DAY02[i].ov; return <>{O && <O />}{ageOf(i) && <AgeTag t={ageOf(i)} />}</>; };
 
+/** f is in the shot's own timing (real frames / k). */
 const Framed: React.FC<{ i: number; f: number; still?: boolean }> = ({ i, f, still = false }) => {
   const S = DAY02[i];
   return (
@@ -536,15 +542,15 @@ export type Day02VideoProps = { audio?: string };
 export const Day02Video: React.FC<Day02VideoProps> = ({ audio }) => {
   const frame = useCurrentFrame();
   let i = 0, start = 0;
-  while (i < DAY02.length - 1 && frame >= start + DAY02[i].dur) { start += DAY02[i].dur; i++; }
-  const f = frame - start, S = DAY02[i];
-  const dissolving = S.tr === "dissolve" && i > 0 && f < XF;
+  while (i < DAY02.length - 1 && frame >= start + realDur(i)) { start += realDur(i); i++; }
+  const rf = frame - start, S = DAY02[i], f = rf / (S.k ?? 1);
+  const dissolving = S.tr === "dissolve" && i > 0 && rf < XF;
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
-        {dissolving && <Framed i={i - 1} f={DAY02[i - 1].dur + f} />}
-        <g opacity={dissolving ? ease(f / XF) : 1}><Framed i={i} f={f} /></g>
-        {S.tr === "flash" && <rect width={W} height={H} fill="#fff" opacity={1 - win(f, 0, 14)} />}
+        {dissolving && <Framed i={i - 1} f={DAY02[i - 1].dur + rf / (DAY02[i - 1].k ?? 1)} />}
+        <g opacity={dissolving ? ease(rf / XF) : 1}><Framed i={i} f={f} /></g>
+        {S.tr === "flash" && <rect width={W} height={H} fill="#fff" opacity={1 - win(rf, 0, 14)} />}
       </svg>
       {audio && <Audio src={staticFile(audio)} />}
     </AbsoluteFill>
