@@ -32,6 +32,7 @@ This is everything the first 13 Shorts taught us, in one place. Every new Short 
 
 ## 4. Look and characters (char v11)
 - Use char v11 (`body: "v11"`): clean glove hands, shoulders at the chest corners, arms hang close to the body. Check every new pose on the storyboard; the owner rejects "not humanly proper" arms.
+- **Nobody stands still** (owner 2026-12-13): walkers use a real walk cycle (legs swing, knees bend, arms swing against the legs), runners a sprint cycle, people standing shift their weight and move their hands while talking, crossed arms tap a foot. Use the motion helpers in `engine/stick/dassler.tsx` (`walk`, `run`, `pull`, `idle`, `talk`, `crossTap`); never a fixed pose for a whole shot.
 - **Big faces:** in most shots the characters fill at least a third of the frame height.
 - **A colour code per side**, used in every shot (clothes, signs, backgrounds), so the story reads with the sound off.
 - Faces must never be covered by props, hands, stamps or tags. The storyboard check rings (red dashes) flag overlaps.

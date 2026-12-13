@@ -39,11 +39,31 @@ const TOWN_R: Kit[] = [
 ];
 
 const REST: Partial<Pose> = { armL: [14, 8], armR: [-16, -6] };
-const PULL: Partial<Pose> = { lean: -10, tilt: -6, armL: [55, 70], armR: [48, 78], legL: [-26, -6], legR: [20, -4] };
 const CROSS: Partial<Pose> = { armL: [30, -100], armR: [-40, 100] };
-const WALK: Partial<Pose> = { lean: 6, armL: [-24, 20], armR: [28, 34], legL: [-22, -12], legR: [24, -8] };
 const RUN: Partial<Pose> = { lean: 18, tilt: -4, hipY: -14, armL: [-60, 80], armR: [70, 72], legL: [-40, -80], legR: [62, -70] };
-const RUN2: Partial<Pose> = { lean: 18, tilt: -4, hipY: -10, armL: [60, 72], armR: [-60, 80], legL: [62, -70], legR: [-40, -80] };
+// ---------- moving limbs (owner 2026-12-13: "proper moving arms and legs, not a static character") ----------
+// all motion comes from the frame number t (30 fps), so every render is identical
+const sn = Math.sin, pos = (x: number) => Math.max(0, x);
+// a walk cycle: legs swing in opposite phase, knees bend on the back swing, arms swing against the legs, the hip bobs
+const walk = (t: number, ph = 0, sp = 0.21): Partial<Pose> => { const a = sn(t * sp + ph), c = Math.cos(t * sp + ph);
+  return { lean: 5, hipY: -Math.abs(c) * 7, legL: [28 * a, -8 - 22 * pos(-a)], legR: [-28 * a, -8 - 22 * pos(a)], armL: [-30 * a, 18 + 6 * pos(a)], armR: [30 * a, 22 + 6 * pos(-a)] }; };
+// a sprint: bigger strides, knees high, fists pumping
+const run = (t: number, sp = 0.42): Partial<Pose> => { const a = sn(t * sp), c = Math.cos(t * sp);
+  return { lean: 18, tilt: -4, hipY: -12 - Math.abs(c) * 10, legL: [58 * a, -30 - 55 * pos(-a)], legR: [-58 * a, -30 - 55 * pos(a)], armL: [-70 * a, 80], armR: [70 * a, 78] }; };
+// tug of war: s = sin of the shared tug; dir +1 / -1 = which brother is winning this moment
+const pull = (t: number, dir: number): Partial<Pose> => { const a = sn(t * 0.45) * dir;
+  return { lean: -10 - 5 * a, tilt: -6 - 3 * a, hipY: 4 + 4 * Math.abs(a), armL: [55 - 8 * a, 70 + 8 * a], armR: [48 - 8 * a, 78 + 8 * a], legL: [-28 - 6 * a, -6 - 6 * pos(a)], legR: [22 + 4 * a, -4] }; };
+// standing but alive: weight shifts from foot to foot, the free arms drift (base pose kept)
+const idle = (t: number, ph = 0, base: Partial<Pose> = REST, amp = 1): Partial<Pose> => { const a = sn(t * 0.06 + ph), b = sn(t * 0.09 + ph * 2);
+  const L = base.armL ?? [14, 8], R = base.armR ?? [-16, -6];
+  return { ...base, lean: (base.lean ?? 0) + 2 * a * amp, legL: [-6 + 4 * a * amp, 2 - 3 * pos(a) * amp], legR: [6 + 4 * a * amp, -2 - 3 * pos(-a) * amp],
+    armL: [L[0] + 6 * b * amp, L[1] + 8 * a * amp], armR: [R[0] - 6 * a * amp, R[1] + 8 * b * amp] }; };
+// talking hands: the given arm moves in small beats while the person speaks
+const talk = (t: number, ph = 0, base: [number, number] = [40, 60], amp = 1): [number, number] =>
+  [base[0] + 14 * sn(t * 0.17 + ph) * amp + 8 * pos(sn(t * 0.41 + ph)) * amp, base[1] + 20 * sn(t * 0.23 + ph) * amp];
+// arms crossed, with an impatient foot tap and the chest heaving
+const crossTap = (t: number, ph = 0, tap = true): Partial<Pose> => ({ ...CROSS, lean: 2 * sn(t * 0.08 + ph), hipY: 2 * sn(t * 0.12 + ph),
+  legL: [-6, 2], legR: [6 + (tap ? 6 * pos(sn(t * 0.5 + ph)) : 0), -2 - (tap ? 12 * pos(sn(t * 0.5 + ph)) : 0)] });
 const Speed: React.FC<{ x: number; y: number; k: number; dir?: number }> = ({ x, y, k, dir = 1 }) => k <= 0 ? null : (
   <g opacity={k} stroke={INK} strokeWidth={7} strokeLinecap="round">{[0, 1, 2].map((i) => <path key={i} d={`M${x - dir * (60 + i * 20)} ${y - 60 + i * 60} H ${x - dir * (200 + i * 40)}`} />)}</g>
 );
@@ -59,9 +79,9 @@ const S1: ShotFn = ({ t, d }) => {
   const u = t / d, c = cutOf(u, [0.56]);
   if (c === 0) { const tear = kk(u, 0.38, 0.5);
     return <Lit l="morning"><Split k={tear} /><Glow id="s1g" x={540} y={1450} r={520} color="#FFF2C8" op={0.45} />
-      {ST({ t, x: 290, y: 2330, s: 2.05, id: "s1a", kit: ADI, expr: "furious", look: 8, pose: PULL, gr: "fist", gl: "fist", fx: tear > 0.2 ? ["vein"] : undefined })}
-      {ST({ t, x: 790, y: 2330, s: 2.05, id: "s1r", kit: RUDI, flip: true, expr: "furious", look: 8, pose: PULL, gr: "fist", gl: "fist", fx: tear > 0.2 ? ["steam"] : undefined })}
-      <Shoe x={540} y={1870} s={0.82} id="s1s" tear={tear} rot={Math.sin(t * 0.9) * 2 * (1 - tear)} /></Lit>; }
+      {ST({ t, x: 290, y: 2330, s: 2.05, id: "s1a", kit: ADI, expr: "furious", look: 8, pose: pull(t, 1), gr: "fist", gl: "fist", fx: tear > 0.2 ? ["vein"] : undefined })}
+      {ST({ t, x: 790, y: 2330, s: 2.05, id: "s1r", kit: RUDI, flip: true, expr: "furious", look: 8, pose: pull(t, -1), gr: "fist", gl: "fist", fx: tear > 0.2 ? ["steam"] : undefined })}
+      <Shoe x={540 - 14 * sn(t * 0.45) * (1 - tear)} y={1870} s={0.82} id="s1s" tear={tear} rot={Math.sin(t * 0.9) * 2 * (1 - tear)} /></Lit>; }
   const v = (u - 0.56) / 0.44;
   return <Lit l="morning"><RiverValley id="s1v" t={t} horizon={1150} />
     <HalfTimber x={-260} y={1250} w={420} id="s1h1" c="#DCE4EE" /><HalfTimber x={830} y={1250} w={420} id="s1h2" c="#F0D9D2" />
@@ -69,7 +89,7 @@ const S1: ShotFn = ({ t, d }) => {
     {[0, 1, 2, 3].map((i) => { const blue = i % 2 === 0, k = kk(v, 0.05 + i * 0.1, 0.5 + i * 0.1);
       const x0 = 540 + (i - 1.5) * 60, x1 = blue ? 140 + i * 40 : 940 - (i - 1) * 50;
       return <g key={i}>{ST({ t, x: lerp(x0, x1, k), y: 2000 + (i % 2) * 120, s: 1.15, id: `s1t${i}`, kit: blue ? TOWN_B[Math.floor(i / 2)] : TOWN_R[Math.floor(i / 2)], flip: !blue,
-        expr: k > 0.9 ? "angry" : "worried", look: blue ? -6 : 6, pose: k < 0.95 ? WALK : CROSS })}</g>; })}
+        expr: k > 0.9 ? "angry" : "worried", look: blue ? -6 : 6, pose: k < 0.95 ? walk(t, i * 1.3) : crossTap(t, i) })}</g>; })}
     <Screen><Tag x={60} y={1780} k={kk(v, 0.05, 0.25)} text="HERZOGENAURACH, GERMANY" size={44} /></Screen></Lit>;
 };
 // 2. Germany, 1924. | Brothers Adi and Rudolf Dassler run a shoe workshop in their mother's house.
@@ -77,14 +97,14 @@ const S2: ShotFn = ({ t, d }) => {
   const u = t / d, c = cutOf(u, [0.27]);
   if (c === 0) return <Lit l="morning"><RiverValley id="s2v" t={t} horizon={1500} />
     <HalfTimber x={180} y={1820} w={720} id="s2h" lit={0.4} />
-    {ST({ t, x: lerp(120, 420, u / 0.27), y: 2150, s: 1.0, id: "s2r", kit: RUDI, expr: "happy", look: 6, pose: WALK, gr: "hold",
+    {ST({ t, x: lerp(120, 420, u / 0.27), y: 2150, s: 1.0, id: "s2r", kit: RUDI, expr: "happy", look: 6, pose: walk(t), gr: "hold",
       hold: <g transform="translate(10 40) scale(0.18)"><Shoe x={0} y={0} s={1} id="s2hs" shadow={false} /></g> })}
     <Screen><Tag x={40} y={1640} k={kk(u, 0.04, 0.2)} text="GERMANY · 1924" size={50} /></Screen></Lit>;
   const v = (u - 0.27) / 0.73, hit = Math.abs(Math.sin(t * 0.55));
   return <Lit l="morning"><Washroom id="s2w" t={t} />
-    {ST({ t, x: 280, y: 2060, s: 1.75, id: "s2a", kit: ADI, expr: "determined", look: 7, pose: { armL: [60, 40], armR: [lerp(50, 100, hit), lerp(70, 30, hit)] }, gr: "hold",
+    {ST({ t, x: 280, y: 2060, s: 1.75, id: "s2a", kit: ADI, expr: "determined", look: 7, pose: { ...idle(t, 0.5, REST, 0.6), armL: [60 + 4 * sn(t * 0.55), 40], armR: [lerp(50, 100, hit), lerp(70, 30, hit)] }, gr: "hold",
       hold: <g transform="translate(0 -20) rotate(-90)"><Hammer s={0.9} /></g> })}
-    {ST({ t, x: 830, y: 2060, s: 1.75, id: "s2b", kit: RUDI, flip: true, expr: "happy", look: 6, pose: { armL: [14, 8], armR: [80, 40] }, gr: "hold",
+    {ST({ t, x: 830, y: 2060, s: 1.75, id: "s2b", kit: RUDI, flip: true, expr: "happy", look: 6, pose: { ...idle(t, 2), armL: talk(t, 1, [20, 30], 0.8), armR: [80 + 8 * sn(t * 0.2), 40 + 10 * sn(t * 0.27)] }, gr: "hold",
       hold: <g transform="translate(20 20) scale(0.3)"><Shoe x={0} y={0} s={1} id="s2bs" shadow={false} /></g> })}
     <Workbench top={1900} id="s2wb" />
     <Last x={520} y={1900} s={0.6} id="s2l" />
@@ -95,21 +115,21 @@ const S3: ShotFn = ({ t, d }) => {
   const u = t / d, c = cutOf(u, [0.2, 0.4]);
   if (c === 0) { const hit = Math.abs(Math.sin(t * 0.6));
     return <Lit l="morning"><Washroom id="s3w" t={t} />
-      {ST({ t, x: 300, y: 2250, s: 2.4, id: "s3a", kit: ADI, expr: "determined", look: 8, pose: { armL: [70, 30], armR: [lerp(50, 100, hit), lerp(70, 30, hit)] }, gr: "hold",
+      {ST({ t, x: 300, y: 2250, s: 2.4, id: "s3a", kit: ADI, expr: "determined", look: 8, pose: { ...idle(t, 0.3, REST, 0.6), armL: [70 + 4 * sn(t * 0.6), 30], armR: [lerp(50, 100, hit), lerp(70, 30, hit)] }, gr: "hold",
         hold: <g transform="translate(0 -20) rotate(-90)"><Hammer s={0.9} /></g> })}
       <Workbench top={2040} id="s3wb" /><Last x={680} y={2040} s={0.85} id="s3l" />
       <Screen><Tag x={60} y={1520} k={kk(u, 0.02, 0.12)} text="ADI: MAKES THEM" size={58} /></Screen></Lit>; }
   if (c === 1) { const v = (u - 0.2) / 0.2;
     return <Lit l="morning"><Bg c="#D8C8A8" /><HalfTimber x={-200} y={1500} w={600} id="s3h" /><HalfTimber x={560} y={1500} w={600} id="s3h2" c="#E9D2B8" />
       <rect x={-300} y={1500} width={1700} height={900} fill="#A89C88" />
-      {ST({ t, x: 330, y: 2250, s: 1.9, id: "s3r", kit: RUDI, expr: "laugh", look: 6, pose: { armL: [14, 8], armR: [lerp(40, 90, kk(v, 0, 0.5)), 40] }, gr: "hold",
+      {ST({ t, x: 330, y: 2250, s: 1.9, id: "s3r", kit: RUDI, expr: "laugh", look: 6, pose: { ...idle(t, 1.2), armL: talk(t, 0, [30, 50], 1.2), armR: [lerp(40, 90, kk(v, 0, 0.5)) + 6 * sn(t * 0.3), 40 + 10 * sn(t * 0.3)] }, gr: "hold",
         hold: <g transform="translate(30 10) scale(0.36)"><Shoe x={0} y={0} s={1} id="s3rs" shadow={false} /></g> })}
-      {ST({ t, x: 860, y: 2250, s: 1.75, id: "s3c", kit: BUYER, flip: true, expr: v > 0.5 ? "starry" : "calm", look: 5, pose: REST, fx: v > 0.5 ? ["sparkle"] : undefined })}
+      {ST({ t, x: 860, y: 2250, s: 1.75, id: "s3c", kit: BUYER, flip: true, expr: v > 0.5 ? "starry" : "calm", look: 5, pose: v > 0.5 ? { ...idle(t, 3), armL: [-120 + 10 * sn(t * 0.4), -30], armR: [120 - 10 * sn(t * 0.4), 30] } : idle(t, 3), fx: v > 0.5 ? ["sparkle"] : undefined })}
       <Screen><Tag x={60} y={1520} k={kk(v, 0.05, 0.3)} text="RUDOLF: SELLS THEM" size={58} /></Screen></Lit>; }
-  const v = (u - 0.4) / 0.6, run = v < 0.62;
-  if (run) { const q = v / 0.62;
+  const v = (u - 0.4) / 0.6, running = v < 0.62;
+  if (running) { const q = v / 0.62;
     return <Lit l="noon"><Stadium id="s3s" t={t} pan={q * 300} />
-      {ST({ t, x: lerp(120, 800, q), y: 2050, s: 1.7, id: "s3o", kit: OWENS, expr: "determined", look: 8, pose: Math.floor(t / 4) % 2 ? RUN : RUN2, gr: "fist", gl: "fist" })}
+      {ST({ t, x: lerp(120, 800, q), y: 2050, s: 1.7, id: "s3o", kit: OWENS, expr: "determined", look: 8, pose: run(t), gr: "fist", gl: "fist" })}
       <Speed x={lerp(120, 800, q) - 120} y={1650} k={0.9} />
       <Screen><Tag x={60} y={1520} k={kk(v, 0.02, 0.15)} text="BERLIN · 1936" size={58} /><Tag x={60} y={1640} k={kk(v, 0.32, 0.45)} text="JESSE OWENS" size={50} /></Screen></Lit>; }
   const q = (v - 0.62) / 0.38;
@@ -123,14 +143,14 @@ const S4: ShotFn = ({ t, d }) => {
   const u = t / d, c = cutOf(u, [0.45]);
   if (c === 0) { const v = u / 0.45, lean = kk(v, 0.3, 0.7);
     return <Lit l="night"><DarkRoom id="s4r" /><Glow id="s4g" x={540} y={900} r={600} color="#FFC870" op={0.35} />
-      {ST({ t, x: lerp(200, 300, lean), y: 2250, s: 2.0, id: "s4k", kit: KATHE, expr: "furious", look: 8, pose: { lean: lean * 8, armL: [20, 10], armR: [90, 20] }, gr: "point" })}
-      {ST({ t, x: lerp(880, 780, lean), y: 2250, s: 2.0, id: "s4f", kit: FRIEDL, flip: true, expr: "furious", look: 8, pose: { lean: lean * 8, armL: [30, -100], armR: [-40, 100] }, fx: ["steam"] })}
+      {ST({ t, x: lerp(200, 280, lean), y: 2250, s: 2.0, id: "s4k", kit: KATHE, expr: "furious", look: 8, pose: { ...idle(t, 0.7), lean: lean * 8 + 3 * sn(t * 0.6), armL: talk(t, 0.4, [30, 40], 1.4), armR: [90 + 10 * sn(t * 0.6), 20 - 18 * sn(t * 0.6)] }, gr: "point" })}
+      {ST({ t, x: lerp(880, 800, lean), y: 2250, s: 2.0, id: "s4f", kit: FRIEDL, flip: true, expr: "furious", look: 8, pose: { ...idle(t, 2.1), lean: lean * 8 + 3 * sn(t * 0.5 + 1), armL: [30 + 6 * sn(t * 0.5), -100], armR: [-40 - 6 * sn(t * 0.5 + 1), 100] }, fx: ["steam"] })}
       <Screen><Tag x={60} y={1640} k={kk(v, 0.02, 0.15)} text="THE WAR" size={64} /></Screen></Lit>; }
   const v = (u - 0.45) / 0.55;
   return <Lit l="night"><DarkRoom id="s4b" />
-    {ST({ t, x: 300, y: 2280, s: 2.1, id: "s4ra", kit: RUDI_ARMY, expr: v > 0.35 ? "furious" : "shocked", look: 8, pose: { armL: [14, 8], armR: [80, 50] }, gr: "hold",
+    {ST({ t, x: 300, y: 2280, s: 2.1, id: "s4ra", kit: RUDI_ARMY, expr: v > 0.35 ? "furious" : "shocked", look: 8, pose: { ...idle(t, 0.2), armL: talk(t, 0.6, [40, 70], 1.3), armR: [80 + 6 * sn(t * 0.7), 50 + 8 * sn(t * 0.7)] }, gl: "fist", gr: "hold",
       hold: <g transform="translate(30 -30) rotate(-8)"><CallUp x={0} y={0} s={0.55} id="s4cu" /></g>, fx: v > 0.35 ? ["vein"] : undefined })}
-    {ST({ t, x: 880, y: 2280, s: 1.7, id: "s4a", kit: ADI, flip: true, expr: "worried", look: 6, pose: REST, fx: ["sweat"] })}
+    {ST({ t, x: 880, y: 2280, s: 1.7, id: "s4a", kit: ADI, flip: true, expr: "worried", look: 6, pose: idle(t, 1.7, { armL: [30, 80], armR: [-10, 60] }, 1.6), fx: ["sweat"] })}
     <Screen><Tag x={60} y={1520} k={kk(v, 0.2, 0.35)} text="DRAFTED · 1943" size={56} /><Tag x={60} y={1640} k={kk(v, 0.55, 0.7)} text={'"ADI DID THIS"'} size={52} /></Screen></Lit>;
 };
 // 5. In 1948, they split everything. | Rudolf starts Puma. | A year later, Adi starts Adidas.
@@ -139,16 +159,16 @@ const S5: ShotFn = ({ t, d }) => {
   if (c === 0) { const v = u / 0.46, k = kk(v, 0.48, 0.68);
     return <Lit l="morning"><Split k={k} />
       <SplitSign x={540} y={1250} s={1.05} id="s5s" k={k} />
-      {ST({ t, x: lerp(300, 180, k), y: 2300, s: 1.9, id: "s5a", kit: ADI_OLD, expr: "angry", look: -6, pose: CROSS })}
-      {ST({ t, x: lerp(780, 900, k), y: 2300, s: 1.9, id: "s5r", kit: RUDI_OLD, flip: true, expr: "angry", look: -6, pose: CROSS })}
+      {ST({ t, x: lerp(300, 180, k), y: 2300, s: 1.9, id: "s5a", kit: ADI_OLD, expr: "angry", look: -6, pose: k > 0.02 && k < 0.98 ? walk(t, 0, 0.3) : crossTap(t, 0) })}
+      {ST({ t, x: lerp(780, 900, k), y: 2300, s: 1.9, id: "s5r", kit: RUDI_OLD, flip: true, expr: "angry", look: -6, pose: k > 0.02 && k < 0.98 ? walk(t, 2, 0.3) : crossTap(t, 1.5) })}
       <Screen><Tag x={60} y={1520} k={kk(v, 0.02, 0.15)} text="1948" size={72} /></Screen></Lit>; }
   if (c === 1) { const v = (u - 0.46) / 0.25;
     return <Lit l="morning"><Bg c="#EAC9C2" /><Glow id="s5rg" x={540} y={1200} r={700} color="#FFD0B0" op={0.5} />
-      {ST({ t, x: 330, y: 2300, s: 2.2, id: "s5r2", kit: RUDI_OLD, expr: "smug", look: 8, pose: { armL: [14, 8], armR: [110, 30] }, gr: "point" })}
+      {ST({ t, x: 330, y: 2300, s: 2.2, id: "s5r2", kit: RUDI_OLD, expr: "smug", look: 8, pose: { ...idle(t, 0.4), armR: [110 + 8 * sn(t * 0.5), 30 - 12 * sn(t * 0.5)] }, gr: "point" })}
       <Screen><Stamp x={700} y={1560} s={popS(t, 0.62 * d)} text="PUMA" w={520} size={150} rot={-8} color={RUDI_C} /></Screen></Lit>; }
   const v = (u - 0.71) / 0.29;
   return <Lit l="morning"><Bg c="#C9D6E6" /><Glow id="s5ag" x={540} y={1200} r={700} color="#D8E8FF" op={0.5} />
-    {ST({ t, x: 750, y: 2300, s: 2.2, id: "s5a2", kit: ADI_OLD, flip: true, expr: "determined", look: 8, pose: { armL: [14, 8], armR: [110, 30] }, gr: "point" })}
+    {ST({ t, x: 750, y: 2300, s: 2.2, id: "s5a2", kit: ADI_OLD, flip: true, expr: "determined", look: 8, pose: { ...idle(t, 1.1), armR: [110 + 8 * sn(t * 0.5), 30 - 12 * sn(t * 0.5)] }, gr: "point" })}
     <Screen><Tag x={60} y={1520} k={kk(v, 0.05, 0.2)} text="1949" size={64} />
       <Stamp x={380} y={1800} s={popS(t, 0.89 * d)} text="ADIDAS" w={620} size={140} rot={6} color={ADI_C} /></Screen></Lit>;
 };
@@ -160,8 +180,8 @@ const S6: ShotFn = ({ t, d }) => {
     <Factory2 x={830} y={1330} s={0.5} id="s6fa" name="ADIDAS" c={ADI_C} t={t} flip />
     <Bridge x={540} y={1250} s={0.35} id="s6br" /></Lit>;
   return <Lit l="morning"><RiverValley id="s6v2" t={t} horizon={900} />
-    {ST({ t, x: 250, y: 2300, s: 2.0, id: "s6r", kit: RUDI_OLD, expr: "angry", look: 8, pose: CROSS })}
-    {ST({ t, x: 830, y: 2300, s: 2.0, id: "s6a", kit: ADI_OLD, flip: true, expr: "angry", look: 8, pose: CROSS })}
+    {ST({ t, x: 250, y: 2300, s: 2.0, id: "s6r", kit: RUDI_OLD, expr: "angry", look: 8, pose: crossTap(t, 0) })}
+    {ST({ t, x: 830, y: 2300, s: 2.0, id: "s6a", kit: ADI_OLD, flip: true, expr: "angry", look: 8, pose: crossTap(t, 2) })}
     <Screen><Tag x={60} y={1520} k={kk((u - 0.7) / 0.3, 0.1, 0.4)} text="THE RIVER AURACH" size={52} /></Screen></Lit>;
 };
 // 7. The whole town splits: separate bars, bakeries, football clubs. | People check your shoes | before they talk to you.
@@ -172,13 +192,13 @@ const S7: ShotFn = ({ t, d }) => {
       <ShopFront x={-60} y={1700} w={540} id="s7a" name="BÄCKER" side={ADI_C} kind="bakery" />
       <ShopFront x={600} y={1700} w={540} id="s7b" name="BIERSTUBE" side={RUDI_C} kind="bar" />
       <Pennant x={60} y={2300} s={kk(v, 0.74, 0.86) * 0.9} text="ASV" c={ADI_C} t={t} /><Pennant x={1000} y={2300} s={kk(v, 0.78, 0.9) * 0.9} text="FC" c={RUDI_C} t={t} />
-      {ST({ t, x: lerp(560, 260, kk(v, 0, 0.6)), y: 2280, s: 1.3, id: "s7t1", kit: TOWN_B[0], flip: true, expr: "calm", look: -6, pose: WALK })}
-      {ST({ t, x: lerp(520, 820, kk(v, 0, 0.6)), y: 2320, s: 1.3, id: "s7t2", kit: TOWN_R[1], expr: "calm", look: 6, pose: WALK })}
+      {ST({ t, x: lerp(560, 260, kk(v, 0, 0.6)), y: 2280, s: 1.3, id: "s7t1", kit: TOWN_B[0], flip: true, expr: "calm", look: -6, pose: kk(v, 0, 0.6) < 0.98 ? walk(t, 0) : idle(t, 0) })}
+      {ST({ t, x: lerp(520, 820, kk(v, 0, 0.6)), y: 2320, s: 1.3, id: "s7t2", kit: TOWN_R[1], expr: "calm", look: 6, pose: kk(v, 0, 0.6) < 0.98 ? walk(t, 1.6) : idle(t, 1.6) })}
       <Screen><Tag x={60} y={1520} k={kk(v, 0.02, 0.15)} text="A TOWN SPLIT IN TWO" size={50} /></Screen></Lit>; }
   if (c === 1) { const v = (u - 0.63) / 0.13, bend = kk(v, 0.1, 0.4);
     return <Lit l="morning"><Split />
-      {ST({ t, x: 210, y: 2250, s: 2.1, id: "s7m1", kit: TOWN_B[0], expr: "sly", look: 4, pose: { tilt: 14 * bend, lean: 6 * bend, ...REST } })}
-      {ST({ t, x: 870, y: 2250, s: 2.1, id: "s7m2", kit: TOWN_R[0], flip: true, expr: "sly", look: 4, pose: { tilt: 14 * bend, lean: 6 * bend, ...REST } })}
+      {ST({ t, x: 210, y: 2250, s: 2.1, id: "s7m1", kit: TOWN_B[0], expr: "sly", look: 4, pose: { ...idle(t, 0.4, REST, 0.7), tilt: 14 * bend, lean: 6 * bend } })}
+      {ST({ t, x: 870, y: 2250, s: 2.1, id: "s7m2", kit: TOWN_R[0], flip: true, expr: "sly", look: 4, pose: { ...idle(t, 2.4, REST, 0.7), tilt: 14 * bend, lean: 6 * bend } })}
       <Screen><Tag x={60} y={1520} k={kk(v, 0.3, 0.55)} text="THE TOWN OF BENT NECKS" size={48} /></Screen></Lit>; }
   const v = (u - 0.76) / 0.24;
   return <Lit l="morning"><Split /><rect x={-300} y={1700} width={1700} height={700} fill="#A89C88" />
@@ -189,8 +209,8 @@ const S7: ShotFn = ({ t, d }) => {
 const S8: ShotFn = ({ t, d }) => {
   const u = t / d, c = cutOf(u, [0.37]);
   if (c === 0) return <Lit l="dusk"><Split />
-    {ST({ t, x: 320, y: 2300, s: 2.1, id: "s8a", kit: ADI_OLD, flip: true, expr: "sad", look: -4, pose: CROSS })}
-    {ST({ t, x: 760, y: 2300, s: 2.1, id: "s8r", kit: RUDI_OLD, expr: "sad", look: -4, pose: CROSS })}
+    {ST({ t, x: 320, y: 2300, s: 2.1, id: "s8a", kit: ADI_OLD, flip: true, expr: "sad", look: -4, pose: crossTap(t, 0, false) })}
+    {ST({ t, x: 760, y: 2300, s: 2.1, id: "s8r", kit: RUDI_OLD, expr: "sad", look: -4, pose: crossTap(t, 1.9, false) })}
     <Screen><Tag x={60} y={1520} k={kk(u / 0.36, 0.1, 0.3)} text="NEVER MADE UP" size={60} /></Screen></Lit>;
   const v = (u - 0.37) / 0.63;
   return <Lit l="dusk"><Cemetery id="s8c" t={t} pan={v * 200} />
@@ -203,8 +223,8 @@ const S8: ShotFn = ({ t, d }) => {
 const S9: ShotFn = ({ t, d }) => {
   const u = t / d;
   return <Lit l="morning"><Split />
-    {ST({ t, x: 270, y: 2150, s: 1.8, id: "s9a", kit: ADI, expr: u > 0.45 ? "happy" : "calm", look: 4, pose: u > 0.45 ? { armL: [16, 6], armR: [-150, -30] } : REST, gr: u > 0.45 ? "point" : undefined })}
-    {ST({ t, x: 810, y: 2150, s: 1.8, id: "s9r", kit: RUDI, flip: true, expr: u > 0.63 ? "sly" : "calm", look: 4, pose: u > 0.63 ? { armL: [16, 6], armR: [-150, -30] } : REST, gr: u > 0.63 ? "point" : undefined })}
+    {ST({ t, x: 270, y: 2150, s: 1.8, id: "s9a", kit: ADI, expr: u > 0.45 ? "happy" : "calm", look: 4, pose: u > 0.45 ? { ...idle(t, 0.3), armR: [-150 + 12 * sn(t * 0.4), -30 + 16 * sn(t * 0.4)] } : idle(t, 0.3), gr: u > 0.45 ? "point" : undefined })}
+    {ST({ t, x: 810, y: 2150, s: 1.8, id: "s9r", kit: RUDI, flip: true, expr: u > 0.63 ? "sly" : "calm", look: 4, pose: u > 0.63 ? { ...idle(t, 2.2), armR: [-150 + 12 * sn(t * 0.4 + 1), -30 + 16 * sn(t * 0.4 + 1)] } : idle(t, 2.2), gr: u > 0.63 ? "point" : undefined })}
     <Screen><Tag x={60} y={1860} k={kk(u, 0.45, 0.53)} text="ADIDAS" size={60} /><Tag x={700} y={1860} k={kk(u, 0.63, 0.71)} text="PUMA" size={60} />
       <Burst x={540} y={790} s={popS(t, 0.06 * d) * 0.8} text="WHICH SIDE?" size={90} /></Screen></Lit>;
 };
