@@ -78,7 +78,10 @@ export type Kit = { hat?: Hat; stache?: boolean; shirt?: string; stripes?: boole
   // v10 (Short #12): soft volume shading on torso + head, shadow under the hat brim, chin beard that leaves the mouth clear,
   // brighter sleeve highlight on dark cloth (arms read against a dark coat), white shirt cuffs, heeled shoes with a sole,
   // frock = knee-length coat skirt with a waist seam; cuffs = shirt-cuff colour at the wrists
-  frock?: boolean; cuffs?: string };
+  frock?: boolean; cuffs?: string;
+  // v12 face (Short #15, owner 2026-12-13: "mouths too big and messy"): small clean mouths (no tongues, no giant open shapes),
+  // finer brows; everything else as the body version says
+  face?: "v12" };
 // face extras drawn on top of the head
 export type FaceFx = "sweat" | "blush" | "vein" | "tears" | "steam" | "sparkle" | "dizzy";
 // darken a #rrggbb colour (shadow side of cloth, skin)
@@ -187,7 +190,7 @@ const Eye: React.FC<{ c: P; i: number; expr: Expr; id: string; look: number; ski
     </g>
   );
 };
-const Brow: React.FC<{ c: P; i: number; expr: Expr }> = ({ c, i, expr }) => {
+const Brow: React.FC<{ c: P; i: number; expr: Expr; fine?: boolean }> = ({ c, i, expr, fine }) => {
   const inner = i === 0 ? 1 : -1, y = c[1] - 32;
   const o: P = [c[0] - inner * 14, y], n: P = [c[0] + inner * 12, y];
   let d: string, w = 8;
@@ -202,7 +205,7 @@ const Brow: React.FC<{ c: P; i: number; expr: Expr }> = ({ c, i, expr }) => {
     case "sly": case "smug": d = i === 1 ? `M${o[0]} ${y - 8} Q ${c[0]} ${y - 20} ${n[0]} ${y - 8}` : `M${o[0]} ${y + 2} L ${n[0]} ${y + 2}`; break;
     default: d = `M${o[0]} ${y} Q ${c[0]} ${y - 7} ${n[0]} ${y}`;
   }
-  return <path d={d} fill="none" stroke={INK} strokeWidth={w} strokeLinecap="round" />;
+  return <path d={d} fill="none" stroke={INK} strokeWidth={fine ? w * 0.72 : w} strokeLinecap="round" />;
 };
 const Mouth: React.FC<{ expr: Expr; accent: string; talk?: number; lips?: boolean }> = ({ expr, talk = 0, lips }) => {
   const x = 14, y = 34, lc = lips ? LIP : INK;
@@ -228,6 +231,31 @@ const Mouth: React.FC<{ expr: Expr; accent: string; talk?: number; lips?: boolea
     case "wink": return <path d={`M${x - 17} ${y} Q ${x} ${y + 18} ${x + 19} ${y - 3}`} fill="none" stroke={lc} strokeWidth={6.5} strokeLinecap="round" />;
     case "determined": return <path d={`M${x - 14} ${y + 6} Q ${x} ${y + 2} ${x + 16} ${y + 6}`} fill="none" stroke={lc} strokeWidth={6} strokeLinecap="round" />;
     default: return <path d={`M${x - 15} ${y} Q ${x} ${y + 12} ${x + 16} ${y}`} fill="none" stroke={lc} strokeWidth={6} strokeLinecap="round" />;
+  }
+};
+// v12: a small, clean mouth for every expression: one line or one small shape, ink only, a thin white tooth band at most
+const Mouth12: React.FC<{ expr: Expr; talk?: number; lips?: boolean }> = ({ expr, talk = 0, lips }) => {
+  const x = 14, y = 36, lc = lips ? LIP : INK, sw = 5;
+  const line = (d: string) => <path d={d} fill="none" stroke={lc} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" />;
+  if (talk > 0.05 && !["shocked", "scared", "laugh", "furious"].includes(expr)) {
+    const h = 2.5 + 6.5 * talk, w = 9 + 2 * talk;
+    return <path d={`M${x - w} ${y} Q ${x} ${y - h * 0.5} ${x + w} ${y} Q ${x} ${y + h * 1.6} ${x - w} ${y} Z`} fill={INK} stroke={lc} strokeWidth={lips ? 3 : 0} strokeLinejoin="round" />;
+  }
+  switch (expr) {
+    case "happy": case "starry": return <path d={`M${x - 13} ${y - 3} Q ${x} ${y - 1} ${x + 13} ${y - 3} Q ${x + 1} ${y + 13} ${x - 13} ${y - 3} Z`} fill={INK} stroke={lc} strokeWidth={lips ? 3 : 0} strokeLinejoin="round" />;
+    case "laugh": return <g><path d={`M${x - 16} ${y - 5} Q ${x} ${y - 3} ${x + 16} ${y - 5} Q ${x + 1} ${y + 17} ${x - 16} ${y - 5} Z`} fill={INK} stroke={lc} strokeWidth={lips ? 3 : 0} strokeLinejoin="round" />
+      <path d={`M${x - 12} ${y - 3} Q ${x} ${y - 1.5} ${x + 12} ${y - 3} L ${x + 10} ${y + 1} Q ${x} ${y + 2.5} ${x - 10} ${y + 1} Z`} fill="#ffffff" /></g>;
+    case "shocked": return <ellipse cx={x} cy={y + 3} rx={6.5} ry={8.5} fill={INK} stroke={lc} strokeWidth={lips ? 3 : 0} />;
+    case "scared": return line(`M${x - 11} ${y + 4} q 3.7 -4 7.3 0 q 3.7 4 7.3 0 q 3.7 -4 7.3 0`);
+    case "furious": return <g><path d={`M${x - 13} ${y} Q ${x} ${y - 6} ${x + 13} ${y} L ${x + 10} ${y + 9} Q ${x} ${y + 6} ${x - 10} ${y + 9} Z`} fill={INK} strokeLinejoin="round" />
+      <path d={`M${x - 10} ${y + 0.5} Q ${x} ${y - 4} ${x + 10} ${y + 0.5} L ${x + 9} ${y + 3.5} Q ${x} ${y} ${x - 9} ${y + 3.5} Z`} fill="#ffffff" /></g>;
+    case "angry": return line(`M${x - 12} ${y + 6} Q ${x} ${y - 2} ${x + 12} ${y + 6}`);
+    case "worried": return line(`M${x - 11} ${y + 4} q 5.5 -4 11 0 q 5.5 4 11 0`);
+    case "sad": return line(`M${x - 10} ${y + 7} Q ${x} ${y - 1} ${x + 10} ${y + 7}`);
+    case "sly": case "smug": return line(`M${x - 10} ${y + 3} Q ${x + 2} ${y + 7} ${x + 13} ${y - 3}`);
+    case "wink": return line(`M${x - 11} ${y} Q ${x} ${y + 9} ${x + 12} ${y - 2}`);
+    case "determined": return line(`M${x - 10} ${y + 3} H ${x + 11}`);
+    default: return line(`M${x - 10} ${y} Q ${x} ${y + 7} ${x + 11} ${y}`);
   }
 };
 // face extras (sweat drop, blush, anger vein, tears, steam, sparkles, dizzy stars)
@@ -342,9 +370,9 @@ export const Head: React.FC<{ trait: Trait; expr: Expr; id: string; look?: numbe
           <path d="M-28 34 C -24 64 -6 80 16 82 C 38 82 54 66 58 38" fill="none" stroke={shadeOf(kit.beard!, 0.72)} strokeWidth={5} strokeLinecap="round" opacity={0.7} />
           <path d="M-26 44 C -20 64 -6 76 8 80" fill="none" stroke="#fff" strokeWidth={4} opacity={0.22} strokeLinecap="round" /></g>; })()}
       {EYES.map((c, i) => <Eye key={i} c={c} i={i} expr={expr} id={id} look={look} skin={SK} blink={blink} lash={kit.lashes} jit={jit} />)}
-      {trait !== "aviator" && EYES.map((c, i) => <Brow key={i} c={c} i={i} expr={expr} />)}
+      {trait !== "aviator" && EYES.map((c, i) => <Brow key={i} c={c} i={i} expr={expr} fine={kit.face === "v12"} />)}
       {trait === "aviator" && EYES.map((c, i) => <Brow key={i} c={[c[0], c[1] + 2]} i={i} expr={expr} />)}
-      <Mouth expr={expr} accent={acc} talk={talk} lips={kit.lips} />
+      {kit.face === "v12" ? <Mouth12 expr={expr} talk={talk} lips={kit.lips} /> : <Mouth expr={expr} accent={acc} talk={talk} lips={kit.lips} />}
       {kit.stache && <path d="M-8 24 Q 4 10 16 19 Q 28 10 40 24 Q 28 28 16 23 Q 4 28 -8 24 Z" fill={INK} />}
       {kit.mask && <g>
         <path d={`M-58 -34 Q -74 40 -24 70 Q 22 86 60 54 Q 82 12 72 -36 Q 10 -58 -58 -34 Z ${EYES.map(([x, y]) => `M${x + 25} ${y} a 25 25 0 1 0 -50 0 a 25 25 0 1 0 50 0 Z`).join(" ")}`} fill="#6E6C52" fillRule="evenodd" stroke={INK} strokeWidth={6} strokeLinejoin="round" />

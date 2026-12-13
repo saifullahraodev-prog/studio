@@ -20,8 +20,9 @@ import { SACC_SHOTS, SACC_CAMS, SACC_KEYS } from "./saccharin";
 import { SHEET_SHOTS, SHEET_CAMS, SHEET_KEYS } from "./char-sheet";
 import { SLINKY_SHOTS, SLINKY_CAMS, SLINKY_KEYS } from "./slinky";
 import { DASSLER_SHOTS, DASSLER_CAMS, DASSLER_KEYS } from "./dassler";
+import { COFFEE_SHOTS, COFFEE_CAMS, COFFEE_KEYS } from "./coffee";
 import { CamCtx, Grade, Light } from "./cine";
-const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS, "safety-glass": BENE_SHOTS, goodyear: GOODYEAR_SHOTS, greatbatch: GREATBATCH_SHOTS, "bertha-benz": BENZ_SHOTS, otis: OTIS_SHOTS, saccharin: SACC_SHOTS, sheet: SHEET_SHOTS, slinky: SLINKY_SHOTS, dassler: DASSLER_SHOTS };
+const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS, "safety-glass": BENE_SHOTS, goodyear: GOODYEAR_SHOTS, greatbatch: GREATBATCH_SHOTS, "bertha-benz": BENZ_SHOTS, otis: OTIS_SHOTS, saccharin: SACC_SHOTS, sheet: SHEET_SHOTS, slinky: SLINKY_SHOTS, dassler: DASSLER_SHOTS, coffee: COFFEE_SHOTS };
 import { PaperBg } from "./Sheet";
 
 type Word = { w: string; s: number; e: number };
@@ -44,7 +45,10 @@ export type Cam = { f0: [number, number]; f1?: [number, number]; z0: number; z1:
   v7?: boolean; kr?: [number, number, number, number, number][]; hits?: number[]; whips?: number[];
   // v8 (Short #8): the camera glides THROUGH its keys on one smooth curve (monotone cubic, no overshoot) and only eases at the
   // start/end of a shot and at cuts (two keys < 0.004 apart); whip-pans overshoot a little and settle
-  v8?: boolean };
+  v8?: boolean;
+  // smooth (Short #15, owner: "camera movements more smoother"): calmer handheld, hits become a soft eased push-in (no shake,
+  // no roll jolt), whips are a short eased slide with motion blur instead of a 360 px snap
+  smooth?: boolean };
 // monotone cubic (PCHIP) through the keys of one cut segment; slopes 0 at the segment ends (ease in/out there only)
 const pchip = (ks: number[][], u: number): number[] => {
   const n = ks.length, xs = ks.map((k) => k[0]);
@@ -85,6 +89,7 @@ const CAMS: Record<string, Cam[]> = {
   saccharin: SACC_CAMS,
   slinky: SLINKY_CAMS,
   dassler: DASSLER_CAMS,
+  coffee: COFFEE_CAMS,
   sheet: SHEET_CAMS,
   "percy-spencer": SPENCER_CAMS,
   "josephine-cochrane": COCHRANE_CAMS,
@@ -162,6 +167,7 @@ const KEYS: Record<string, string[][]> = {
   saccharin: SACC_KEYS,
   slinky: SLINKY_KEYS,
   dassler: DASSLER_KEYS,
+  coffee: COFFEE_KEYS,
   sheet: SHEET_KEYS,
   "percy-spencer": SPENCER_KEYS,
   "josephine-cochrane": COCHRANE_KEYS,
@@ -236,16 +242,18 @@ const camV7 = (cam: Cam, t: number, d: number, f: number, N: number) => {
   const focus = cam.foc ? keyAt5(cam.foc, u)[0] : 0;
   let dx = 0, dy = 0;
   if (N > 0) { const per = (w: number) => (2 * Math.PI * Math.max(1, Math.round((N * w) / (2 * Math.PI)))) / N;
-    dx = Math.sin(f * per(0.05)) * 6 + Math.sin(f * per(0.13)) * 2.5; dy = Math.cos(f * per(0.043)) * 5 - 5; roll += Math.sin(f * per(0.031)) * 0.35; }
-  (cam.hits ?? []).forEach((h) => { const q = (t - h * d) / 30; if (q >= 0 && q < 1) { const e = Math.exp(-q * 5);
+    const hh = cam.smooth ? 0.55 : 1;
+    dx = (Math.sin(f * per(0.05)) * 6 + Math.sin(f * per(0.13)) * 2.5) * hh; dy = (Math.cos(f * per(0.043)) * 5 - 5) * hh; roll += Math.sin(f * per(0.031)) * 0.35 * hh; }
+  if (cam.smooth) (cam.hits ?? []).forEach((h) => { const q = (t - h * d + 4) / 36; if (q >= 0 && q < 1) z += 0.045 * Math.sin(Math.PI * Math.pow(q, 0.6)); });
+  else (cam.hits ?? []).forEach((h) => { const q = (t - h * d) / 30; if (q >= 0 && q < 1) { const e = Math.exp(-q * 5);
     z += 0.075 * e; dx += Math.sin(q * 46) * 30 * e; dy += Math.cos(q * 53) * 22 * e; roll += Math.sin(q * 38) * 1.6 * e; } });
   (cam.punch ?? []).forEach((p) => { const q = (t - p * d) / 10; if (q >= 0 && q < 1) z += 0.06 * Math.sin(q * Math.PI) * (1 - q * 0.4); });
   const shk = cam.shakeU ? [cam.shakeU[0] * d, cam.shakeU[1] * d] : undefined;
   if (shk && t >= shk[0] && t <= shk[1]) { const a = 1 - (t - shk[0]) / (shk[1] - shk[0]); dx += Math.sin(t * 2.7) * 16 * a; dy += Math.cos(t * 3.1) * 12 * a; }
   let wk = cam.whip && t < 6 ? 1 - ez5(t / 6) : 0;
   (cam.whips ?? []).forEach((w) => { const q = t - w * d; if (q >= 0 && q < 6) wk = Math.max(wk, 1 - ez5(q / 6)); });
-  dx += wk * 360;
-  if (cam.v8) [...(cam.whip ? [0] : []), ...(cam.whips ?? [])].forEach((w) => { const q = t - w * d - 6; if (q >= 0 && q < 10) dx -= Math.sin((q / 10) * Math.PI) * 18 * (1 - q / 10); });
+  dx += wk * (cam.smooth ? 150 : 360);
+  if (cam.v8 && !cam.smooth) [...(cam.whip ? [0] : []), ...(cam.whips ?? [])].forEach((w) => { const q = t - w * d - 6; if (q >= 0 && q < 10) dx -= Math.sin((q / 10) * Math.PI) * 18 * (1 - q / 10); });
   return { fx, fy, z, dx, dy, wk, focus, roll, v7: true };
 };
 // the scene transform of a camera state (v7: look-at camera with roll; older: zoom about an anchor point)

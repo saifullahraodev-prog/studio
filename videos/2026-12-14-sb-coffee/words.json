@@ -1,0 +1,607 @@
+[
+ {
+  "word": " This",
+  "start": 0.0,
+  "end": 0.26
+ },
+ {
+  "word": " cup",
+  "start": 0.26,
+  "end": 0.56
+ },
+ {
+  "word": " of",
+  "start": 0.56,
+  "end": 0.7
+ },
+ {
+  "word": " coffee",
+  "start": 0.7,
+  "end": 1.06
+ },
+ {
+  "word": " became",
+  "start": 1.06,
+  "end": 1.58
+ },
+ {
+  "word": " America's",
+  "start": 1.58,
+  "end": 2.32
+ },
+ {
+  "word": " most",
+  "start": 2.32,
+  "end": 2.54
+ },
+ {
+  "word": " famous",
+  "start": 2.54,
+  "end": 3.0
+ },
+ {
+  "word": " lawsuit,",
+  "start": 3.0,
+  "end": 3.5
+ },
+ {
+  "word": " and",
+  "start": 3.8,
+  "end": 4.08
+ },
+ {
+  "word": " almost",
+  "start": 4.08,
+  "end": 4.38
+ },
+ {
+  "word": " everyone",
+  "start": 4.38,
+  "end": 4.94
+ },
+ {
+  "word": " got",
+  "start": 4.94,
+  "end": 5.4
+ },
+ {
+  "word": " the",
+  "start": 5.4,
+  "end": 5.58
+ },
+ {
+  "word": " story",
+  "start": 5.58,
+  "end": 5.86
+ },
+ {
+  "word": " wrong.",
+  "start": 5.86,
+  "end": 6.22
+ },
+ {
+  "word": " New",
+  "start": 7.18,
+  "end": 7.42
+ },
+ {
+  "word": " Mexico,",
+  "start": 7.42,
+  "end": 7.88
+ },
+ {
+  "word": " 1992.",
+  "start": 8.2,
+  "end": 8.96
+ },
+ {
+  "word": " Seventy-nine-year-old",
+  "start": 9.94,
+  "end": 10.76
+ },
+ {
+  "word": " Stella",
+  "start": 10.96,
+  "end": 11.3
+ },
+ {
+  "word": " Liebeck",
+  "start": 11.3,
+  "end": 11.86
+ },
+ {
+  "word": " buys",
+  "start": 11.86,
+  "end": 12.12
+ },
+ {
+  "word": " coffee",
+  "start": 12.12,
+  "end": 12.58
+ },
+ {
+  "word": " at",
+  "start": 12.58,
+  "end": 12.78
+ },
+ {
+  "word": " a",
+  "start": 12.78,
+  "end": 12.9
+ },
+ {
+  "word": " drive-through.",
+  "start": 12.9,
+  "end": 13.854
+ },
+ {
+  "word": " Her",
+  "start": 13.96,
+  "end": 14.16
+ },
+ {
+  "word": " grandson",
+  "start": 14.16,
+  "end": 14.52
+ },
+ {
+  "word": " parks",
+  "start": 14.52,
+  "end": 15.0
+ },
+ {
+  "word": " so",
+  "start": 15.0,
+  "end": 15.22
+ },
+ {
+  "word": " she",
+  "start": 15.22,
+  "end": 15.36
+ },
+ {
+  "word": " can",
+  "start": 15.36,
+  "end": 15.486
+ },
+ {
+  "word": " add",
+  "start": 15.5,
+  "end": 15.74
+ },
+ {
+  "word": " cream.",
+  "start": 15.74,
+  "end": 16.04
+ },
+ {
+  "word": " She",
+  "start": 16.66,
+  "end": 16.88
+ },
+ {
+  "word": " holds",
+  "start": 16.88,
+  "end": 17.18
+ },
+ {
+  "word": " the",
+  "start": 17.18,
+  "end": 17.36
+ },
+ {
+  "word": " cup",
+  "start": 17.36,
+  "end": 17.58
+ },
+ {
+  "word": " between",
+  "start": 17.58,
+  "end": 17.88
+ },
+ {
+  "word": " her",
+  "start": 17.88,
+  "end": 18.12
+ },
+ {
+  "word": " knees,",
+  "start": 18.12,
+  "end": 18.36
+ },
+ {
+  "word": " and",
+  "start": 18.64,
+  "end": 18.86
+ },
+ {
+  "word": " it",
+  "start": 18.86,
+  "end": 19.02
+ },
+ {
+  "word": " spills.",
+  "start": 19.02,
+  "end": 19.671
+ },
+ {
+  "word": " Third-degree",
+  "start": 20.22,
+  "end": 20.802
+ },
+ {
+  "word": " burns.",
+  "start": 20.92,
+  "end": 21.4
+ },
+ {
+  "word": " Eight",
+  "start": 22.0,
+  "end": 22.24
+ },
+ {
+  "word": " days",
+  "start": 22.24,
+  "end": 22.68
+ },
+ {
+  "word": " in",
+  "start": 22.68,
+  "end": 22.96
+ },
+ {
+  "word": " hospital.",
+  "start": 22.96,
+  "end": 23.38
+ },
+ {
+  "word": " Skin",
+  "start": 24.04,
+  "end": 24.18
+ },
+ {
+  "word": " grafts.",
+  "start": 24.18,
+  "end": 24.8
+ },
+ {
+  "word": " She",
+  "start": 25.38,
+  "end": 25.58
+ },
+ {
+  "word": " asks",
+  "start": 25.58,
+  "end": 25.96
+ },
+ {
+  "word": " McDonald's",
+  "start": 25.96,
+  "end": 26.66
+ },
+ {
+  "word": " for",
+  "start": 26.66,
+  "end": 26.78
+ },
+ {
+  "word": " twenty",
+  "start": 26.78,
+  "end": 27.063
+ },
+ {
+  "word": " thousand",
+  "start": 27.094,
+  "end": 27.447
+ },
+ {
+  "word": " dollars",
+  "start": 27.487,
+  "end": 27.805
+ },
+ {
+  "word": " to",
+  "start": 27.84,
+  "end": 28.38
+ },
+ {
+  "word": " cover",
+  "start": 28.38,
+  "end": 28.6
+ },
+ {
+  "word": " her",
+  "start": 28.6,
+  "end": 28.78
+ },
+ {
+  "word": " costs.",
+  "start": 28.78,
+  "end": 29.24
+ },
+ {
+  "word": " They",
+  "start": 29.6,
+  "end": 29.96
+ },
+ {
+  "word": " offer",
+  "start": 29.96,
+  "end": 30.32
+ },
+ {
+  "word": " eight",
+  "start": 30.32,
+  "end": 30.848
+ },
+ {
+  "word": " hundred.",
+  "start": 30.906,
+  "end": 31.585
+ },
+ {
+  "word": " In",
+  "start": 31.66,
+  "end": 32.0
+ },
+ {
+  "word": " court,",
+  "start": 32.0,
+  "end": 32.36
+ },
+ {
+  "word": " the",
+  "start": 32.74,
+  "end": 32.8
+ },
+ {
+  "word": " jury",
+  "start": 32.8,
+  "end": 33.08
+ },
+ {
+  "word": " learns",
+  "start": 33.08,
+  "end": 33.48
+ },
+ {
+  "word": " of",
+  "start": 33.48,
+  "end": 33.64
+ },
+ {
+  "word": " over",
+  "start": 33.64,
+  "end": 33.92
+ },
+ {
+  "word": " seven",
+  "start": 33.92,
+  "end": 34.314
+ },
+ {
+  "word": " hundred",
+  "start": 34.358,
+  "end": 34.864
+ },
+ {
+  "word": " earlier",
+  "start": 34.92,
+  "end": 35.44
+ },
+ {
+  "word": " coffee",
+  "start": 35.44,
+  "end": 35.9
+ },
+ {
+  "word": " burn",
+  "start": 35.9,
+  "end": 36.2
+ },
+ {
+  "word": " claims.",
+  "start": 36.2,
+  "end": 36.54
+ },
+ {
+  "word": " They",
+  "start": 37.24,
+  "end": 37.42
+ },
+ {
+  "word": " add",
+  "start": 37.42,
+  "end": 37.68
+ },
+ {
+  "word": " two",
+  "start": 37.68,
+  "end": 37.931
+ },
+ {
+  "word": " point",
+  "start": 37.959,
+  "end": 38.31
+ },
+ {
+  "word": " seven",
+  "start": 38.349,
+  "end": 38.701
+ },
+ {
+  "word": " million",
+  "start": 38.74,
+  "end": 39.14
+ },
+ {
+  "word": " dollars",
+  "start": 38.98,
+  "end": 39.12
+ },
+ {
+  "word": " in",
+  "start": 39.14,
+  "end": 39.86
+ },
+ {
+  "word": " punishment:",
+  "start": 39.86,
+  "end": 40.26
+ },
+ {
+  "word": " two",
+  "start": 40.9,
+  "end": 41.12
+ },
+ {
+  "word": " days",
+  "start": 41.12,
+  "end": 41.6
+ },
+ {
+  "word": " of",
+  "start": 41.6,
+  "end": 41.96
+ },
+ {
+  "word": " McDonald's",
+  "start": 41.96,
+  "end": 42.52
+ },
+ {
+  "word": " coffee",
+  "start": 42.52,
+  "end": 42.74
+ },
+ {
+  "word": " sales.",
+  "start": 42.74,
+  "end": 43.14
+ },
+ {
+  "word": " The",
+  "start": 43.86,
+  "end": 43.98
+ },
+ {
+  "word": " judge",
+  "start": 43.98,
+  "end": 44.3
+ },
+ {
+  "word": " cuts",
+  "start": 44.3,
+  "end": 44.66
+ },
+ {
+  "word": " it",
+  "start": 44.66,
+  "end": 44.84
+ },
+ {
+  "word": " to",
+  "start": 44.84,
+  "end": 44.94
+ },
+ {
+  "word": " six",
+  "start": 44.94,
+  "end": 45.187
+ },
+ {
+  "word": " hundred",
+  "start": 45.214,
+  "end": 45.658
+ },
+ {
+  "word": " forty",
+  "start": 45.708,
+  "end": 46.053
+ },
+ {
+  "word": " thousand,",
+  "start": 46.092,
+  "end": 46.585
+ },
+ {
+  "word": " but",
+  "start": 46.64,
+  "end": 46.84
+ },
+ {
+  "word": " the",
+  "start": 46.84,
+  "end": 46.96
+ },
+ {
+  "word": " news",
+  "start": 46.96,
+  "end": 47.3
+ },
+ {
+  "word": " still",
+  "start": 47.3,
+  "end": 47.74
+ },
+ {
+  "word": " makes",
+  "start": 47.74,
+  "end": 48.04
+ },
+ {
+  "word": " her",
+  "start": 48.04,
+  "end": 48.24
+ },
+ {
+  "word": " a",
+  "start": 48.24,
+  "end": 48.42
+ },
+ {
+  "word": " joke.",
+  "start": 48.42,
+  "end": 48.78
+ },
+ {
+  "word": " So",
+  "start": 49.56,
+  "end": 49.7
+ },
+ {
+  "word": " was",
+  "start": 49.7,
+  "end": 49.9
+ },
+ {
+  "word": " Stella",
+  "start": 49.9,
+  "end": 50.18
+ },
+ {
+  "word": " greedy,",
+  "start": 50.18,
+  "end": 50.7
+ },
+ {
+  "word": " or",
+  "start": 51.1,
+  "end": 51.34
+ },
+ {
+  "word": " was",
+  "start": 51.34,
+  "end": 51.6
+ },
+ {
+  "word": " she",
+  "start": 51.6,
+  "end": 51.78
+ },
+ {
+  "word": " right?",
+  "start": 51.78,
+  "end": 52.0
+ }
+]

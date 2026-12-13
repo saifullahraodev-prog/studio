@@ -786,3 +786,12 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
 - Short #14 the Dassler brothers / Adidas vs Puma (`videos/2026-12-13-sb-dassler/`, slug `dassler`): script + fact check (Wikipedia x2 + HISTORY.com), kit `engine/stick/dassler-kit.tsx`, 9 shots `engine/stick/dassler.tsx` (blue = Adi/Adidas, red = Rudolf/Puma colour code), storyboard checked and fixed (3 rounds), lint passes. GATE: owner records `narration-for-voice.txt`.
 - Short #14 the Dassler brothers finished with the owner's voice (47.5 s): cuts, stamps, tags, camera hits and sounds synced to the words, render `videos/2026-12-13-sb-dassler/out/dassler-short.mp4` (48.3 s, -15.1 LUFS, no black/frozen frames), covers + upload sheet (pinned: Adidas or Puma). Whisper fixes: Dossler->Dassler, Golden->gold in.
 - 2026-12-13 owner: characters looked static. Dassler Short re-rendered with moving limbs (`walk`, `run`, `pull`, `idle`, `talk`, `crossTap` helpers in `engine/stick/dassler.tsx`: walk cycles with knee bend + arm swing, sprint cycle, tug of war, weight shifts, talking hands, foot taps). Timing, captions and sound unchanged; QC -15.1 LUFS, no black/frozen frames. Playbook rule added: nobody stands still.
+
+## 2026-12-13: Short #15 (Stella Liebeck / hot coffee case), look upgrade
+- Owner brief: cleaner faces (smaller mouths), smoother limbs + camera, professional depth blur, more realistic props, richer backgrounds, true story.
+- Face v12 (`kit.face: "v12"` in char.tsx): small clean mouths for every expression, finer brows. Old Shorts unchanged (opt-in).
+- `engine/stick/motion.tsx`: smooth walk/idle/talk/reach/seated/mix (no kinks, forearm follow-through, pose blending).
+- Camera `smooth: true` (ShortVideo.tsx): half handheld, soft eased push-ins instead of shake hits, short slide whips.
+- `coffee-kit.tsx` + `coffee.tsx`: 9 shots in far/mid/near depth layers (background blurred + hazy, subject sharp, foreground soft).
+- Script + fact check: `videos/2026-12-14-sb-coffee/` (lint OK, 126 words). Storyboard checked. Waiting for: owner OK on the new look, the voice, sound choices.
+- Voice in (52.5 s), cuts/camera/sounds synced, rendered + QC (53.3 s, -15.4 LUFS, no black/frozen frames), covers + upload sheet. Waiting: owner's view of the new look.
