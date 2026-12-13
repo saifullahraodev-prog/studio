@@ -32,6 +32,12 @@ const Limb: React.FC<{ a: Pt; b: Pt; c: Pt; w: number; col: string; ink: number;
   );
 };
 
+/** Sleeve / shorts leg: an outlined stub from a toward b (k = how far along). */
+const Trunk: React.FC<{ a: Pt; b: Pt; w: number; col: string; ink: number; k?: number }> = ({ a, b, w, col, ink, k = 0.78 }) => {
+  const e: Pt = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+  return <g strokeLinecap="butt"><line x1={a[0]} y1={a[1]} x2={e[0]} y2={e[1]} stroke={INKC} strokeWidth={w + ink * 2} /><line x1={a[0]} y1={a[1]} x2={e[0]} y2={e[1]} stroke={col} strokeWidth={w} /></g>;
+};
+
 export type Eye = "open" | "soft" | "down" | "shut" | "wide";
 export type StickProps = {
   x: number; y: number; s?: number; flip?: boolean; look: Look; legs?: "stand" | "walk" | "sit" | "lounge"; lean?: number; tilt?: number;
@@ -47,6 +53,9 @@ export type StickProps = {
   /** Day 3: hair bun at the back of the head (drawn behind the head). */ bun?: boolean;
   /** Day 3: flat cap (old man). */ cap?: boolean;
   /** Day 3: bandage wrapped round the front hand. */ wrap?: boolean;
+  /** Day 4: 0..1 round belly (heavier build: belly out front, thicker limbs). */ belly?: number;
+  /** Day 4: running shorts (bare lower legs) and a short-sleeved tee (bare forearms). */ shorts?: boolean; tee?: boolean;
+  /** Day 4: race bib on the chest; the number shown. */ bib?: string;
 };
 
 const HAIR: Record<string, string> = {
@@ -72,8 +81,9 @@ export const Shoe: React.FC<{ x: number; y: number; c: string; worn?: boolean; i
 );
 
 export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "stand", lean = 0, tilt = 0,
-  armB = [[-6, -290], [-4, -212]], armF = [[6, -290], [8, -212]], holdF, holdB, dim = 1, shadow = false, legsCustom, eye = "open", ink = 3.2, worn, brow, tear, watch = 0, hood, cardigan, hairD, apron, bun, cap, wrap }) => {
+  armB = [[-6, -290], [-4, -212]], armF = [[6, -290], [8, -212]], holdF, holdB, dim = 1, shadow = false, legsCustom, eye = "open", ink = 3.2, worn, brow, tear, watch = 0, hood, cardigan, hairD, apron, bun, cap, wrap, belly = 0, shorts, tee, bib }) => {
   const L = legsCustom ?? LEGS[legs];
+  const LW = 18 + 10 * belly, AW = 15 + 7 * belly;
   const back = (c: string) => tone(c, 0.82 * dim), front = (c: string) => tone(c, dim);
   const st = { stroke: INKC, strokeWidth: ink * 2, strokeLinejoin: "round" as const, paintOrder: "stroke" as const };
   const R = `rotate(${lean} 0 -214)`;
@@ -105,19 +115,22 @@ export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "s
       {shadow && legs !== "sit" && legs !== "lounge" && <ellipse cx={6} cy={2} rx={46} ry={6} fill="#000" opacity={0.25} />}
       <g transform={`translate(0 ${L.off})`}>
         {/* back leg + shoe */}
-        <Limb foot a={HIP} b={L.B[0]} c={L.B[1]} w={18} col={back(look.bottom)} ink={ink} />
+        <Limb foot a={HIP} b={L.B[0]} c={L.B[1]} w={LW} col={back(shorts ? look.skin : look.bottom)} ink={ink} />
+        {shorts && <Trunk a={HIP} b={L.B[0]} w={LW + 8} col={back(look.bottom)} ink={ink} />}
         <Shoe x={L.B[1][0]} y={L.B[1][1]} c={back(look.shoe)} worn={worn} ink={ink} />
         <g transform={R}>
           {/* back arm */}
-          <Limb a={SH} b={armB[0]} c={armB[1]} w={15} col={back(look.top)} ink={ink} />
+          <Limb a={SH} b={armB[0]} c={armB[1]} w={AW} col={back(tee ? look.skin : look.top)} ink={ink} />
+          {tee && <Trunk a={SH} b={armB[0]} w={AW + 8} col={back(look.top)} ink={ink} k={0.55} />}
           {hand(armB[1], back(look.skin))}
           {holdB}
           {hood && <path d="M-34,-394 C-52,-372 -42,-338 -12,-346 L-2,-390 Z" fill={back(look.top)} {...st} />}
           {/* neck + body */}
           <line x1={2} y1={-372} x2={4} y2={-404} stroke={INKC} strokeWidth={14 + ink * 2} strokeLinecap="round" />
           <line x1={2} y1={-372} x2={4} y2={-404} stroke={front(look.skin)} strokeWidth={14} strokeLinecap="round" />
-          <path d="M-24,-386 Q0,-396 26,-386 L24,-236 Q0,-226 -22,-236 Z" fill={front(look.top)} {...st} />
-          <path d="M-22,-246 L24,-246 L24,-208 Q0,-200 -22,-208 Z" fill={front(look.bottom)} {...st} />
+          <path d={belly > 0 ? `M${-24 - 6 * belly},-386 Q0,-396 ${26 + 4 * belly},-386 C${28 + 26 * belly},-356 ${30 + 66 * belly},-318 ${28 + 50 * belly},-268 Q${26 + 30 * belly},-236 24,-230 Q0,-224 ${-22 - 12 * belly},-236 Z` : "M-24,-386 Q0,-396 26,-386 L24,-236 Q0,-226 -22,-236 Z"} fill={front(look.top)} {...st} />
+          <path d={`M${-22 - 12 * belly},-246 L${24 + 10 * belly},-246 L${24 + 6 * belly},-208 Q0,-200 ${-22 - 12 * belly},-208 Z`} fill={front(look.bottom)} {...st} />
+          {bib && <g transform={`translate(${8 + 30 * belly} -318) rotate(${-4 - 20 * belly})`}><rect x={-22} y={-20} width={44} height={38} rx={3} fill="#f6f7f8" stroke={INKC} strokeWidth={2.5} /><rect x={-22} y={-20} width={44} height={8} fill="#2f8cff" /><text x={0} y={12} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={15} fill="#1c5fb8">{bib}</text></g>}
           {cardigan && <g><path d="M8,-390 Q18,-386 26,-386 L24,-238 Q18,-236 12,-236 Z" fill={front("#c9cdd1")} stroke={INKC} strokeWidth={ink * 1.4} strokeLinejoin="round" />
             {[-360, -320, -280].map((k) => <circle key={k} cx={6} cy={k} r={3.5} fill={INKC} />)}</g>}
           {hood && <g stroke={INKC} strokeWidth={3} strokeLinecap="round"><line x1={8} y1={-382} x2={6} y2={-344} /><line x1={18} y1={-382} x2={18} y2={-348} /></g>}
@@ -130,7 +143,8 @@ export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "s
           </g>}
         </g>
         {/* front leg + shoe */}
-        <Limb foot a={HIP} b={L.F[0]} c={L.F[1]} w={18} col={front(look.bottom)} ink={ink} />
+        <Limb foot a={HIP} b={L.F[0]} c={L.F[1]} w={LW} col={front(shorts ? look.skin : look.bottom)} ink={ink} />
+        {shorts && <Trunk a={HIP} b={L.F[0]} w={LW + 8} col={front(look.bottom)} ink={ink} />}
         <Shoe x={L.F[1][0]} y={L.F[1][1]} c={front(look.shoe)} worn={worn} ink={ink} />
         <g transform={R}>
           {/* head */}
@@ -142,7 +156,8 @@ export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "s
             {eyes()}
           </g>
           {/* front arm */}
-          <Limb a={SH} b={armF[0]} c={armF[1]} w={15} col={front(look.top)} ink={ink} />
+          <Limb a={SH} b={armF[0]} c={armF[1]} w={AW} col={front(tee ? look.skin : look.top)} ink={ink} />
+          {tee && <Trunk a={SH} b={armF[0]} w={AW + 8} col={front(look.top)} ink={ink} k={0.55} />}
           {watch !== 0 && (() => {
             const [e, h] = armF, t = 0.74, wx = e[0] + (h[0] - e[0]) * t, wy = e[1] + (h[1] - e[1]) * t;
             const ang = Math.atan2(h[1] - e[1], h[0] - e[0]) * 180 / Math.PI;
