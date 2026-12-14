@@ -256,7 +256,7 @@ const M3Bricks: React.FC = () => {
   return (
     <g>
       <Defs /><Plate dark={0.02}><SetHouseBuild f={f} id="m3" rows={3} /></Plate>
-      <Stick x={330} y={1640} s={1.1} look={GP_FATHER} legsCustom={KNEEL} lean={24} eye="down" scar={1} armF={[[60, -300], [lerp(120, 140, lay), lerp(-260, -230, lay)]]} holdF={<Brick x={lerp(130, 150, lay)} y={lerp(-240, -210, lay)} s={0.9} />}
+      <Stick x={330} y={1640} s={1.1} look={GP_FATHER} legsCustom={KNEEL} lean={8} tilt={14} eye="down" scar={1} armF={[[60, -300], [lerp(120, 140, lay), lerp(-260, -230, lay)]]} holdF={<Brick x={lerp(130, 150, lay)} y={lerp(-240, -210, lay)} s={0.9} />}
         armB={[[50, -300], [100, -220]]} holdB={<Trowel x={100} y={-220} s={0.8} r={20} mortar />} />
     </g>
   );
@@ -285,16 +285,19 @@ const InBed: React.FC<{ look: any; eye?: any }> = ({ look, eye = "shut" }) => (
     <path d={`M420,${BED_TOP - 46} Q600,${BED_TOP - 70} 820,${BED_TOP - 40} L820,${BED_TOP + 10} L420,${BED_TOP + 10} Z`} fill="#dfe4e8" stroke={INKC} strokeWidth={5} />
   </g>
 );
-const HSEAT = seat(250 / 1.3);
+const HCHAIR = 150;                                  // visitor chair seat height (real scale for these figures)
+const HSEAT = seat(HCHAIR / 1.15);
 const M6Hospital: React.FC = () => {
   const { f } = useClip();
-  const s = 1.3, G = F_HROOM;
+  const s = 1.15, G = F_HROOM + 20;
   return (
     <g>
-      <Defs /><Plate dark={0.04}><SetHospitalRoom f={f} id="m6" /></Plate>
+      <Defs /><Plate dark={0.04}><SetHospitalRoom f={f} id="m6" chair={false} /></Plate>
+      <g transform={`translate(985 ${F_HROOM + 20})`}>{[-74, 56].map((k) => <rect key={k} x={k} y={-HCHAIR} width={12} height={HCHAIR} fill="#2a2f34" />)}<rect x={56} y={-HCHAIR - 190} width={20} height={200} rx={8} fill="#7a8a94" stroke={INKC} strokeWidth={5} /></g>
       <InBed look={WIFE_OLD} />
-      <Stick x={960} y={G} s={s} flip look={{ ...GP_OLD, top: "#d4d8dc" }} legsCustom={HSEAT} lean={18} tilt={14} eye="down" brow={1} scar={1}
-        armF={reach(960, G, s, true, 18, [740, BED_TOP - 40], 0.6, HSEAT.off)} />
+      <Stick x={960} y={G} s={s} flip look={{ ...GP_OLD, top: "#d4d8dc" }} legsCustom={HSEAT} lean={6} tilt={16} eye="down" brow={1} scar={1}
+        armF={reach(960, G, s, true, 6, [800, BED_TOP - 34], 0.6, HSEAT.off)} armB={[[20, -300], [60, -250]]} />
+      <g transform={`translate(985 ${F_HROOM + 20})`}><rect x={-84} y={-HCHAIR - 16} width={170} height={22} rx={8} fill="#7a8a94" stroke={INKC} strokeWidth={5} /></g>
     </g>
   );
 };

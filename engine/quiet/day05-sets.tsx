@@ -274,7 +274,7 @@ export const SetChurch: React.FC<{ f?: number; id?: string }> = ({ f = 0, id = "
 /* ---------- 7) Hospital room: bed side-on, window, monitor. day = daylight (2010 newborn) ---------- */
 export const F_HROOM = 1660;
 export const BED_TOP = 1300;          // mattress top
-export const SetHospitalRoom: React.FC<{ f?: number; id?: string; day?: boolean }> = ({ f = 0, id = "hr", day = false }) => {
+export const SetHospitalRoom: React.FC<{ f?: number; id?: string; day?: boolean; chair?: boolean }> = ({ f = 0, id = "hr", day = false, chair = true }) => {
   const F = F_HROOM;
   return (
     <g>
@@ -297,7 +297,7 @@ export const SetHospitalRoom: React.FC<{ f?: number; id?: string; day?: boolean 
       <rect x={810} y={BED_TOP - 120} width={24} height={F - BED_TOP + 120} rx={8} fill="#9aa0a6" {...ink(4)} />
       <ellipse cx={340} cy={BED_TOP - 6} rx={70} ry={26} fill="#f2f4f6" {...ink(3)} />
       {/* visitor chair (right) */}
-      <g transform={`translate(940 ${F})`}><rect x={-70} y={-250} width={140} height={22} rx={8} fill="#7a8a94" {...ink(3)} /><rect x={50} y={-420} width={22} height={192} rx={8} fill="#7a8a94" {...ink(3)} />{[-60, 50].map((x) => <rect key={x} x={x} y={-228} width={10} height={228} fill="#2a2f34" />)}</g>
+      {chair && <g transform={`translate(940 ${F})`}><rect x={-70} y={-250} width={140} height={22} rx={8} fill="#7a8a94" {...ink(3)} /><rect x={50} y={-420} width={22} height={192} rx={8} fill="#7a8a94" {...ink(3)} />{[-60, 50].map((x) => <rect key={x} x={x} y={-228} width={10} height={228} fill="#2a2f34" />)}</g>}
       <Light id={`${id}c`} x={540} y={500} rx={600} ry={700} c="#eef6f2" o={day ? 0.12 : 0.2} />
       <Baseboard F={F} c="#3a4440" />
       <Floor id={id} F={F} vp={[540, 900]} c1={day ? "#8a9692" : "#6a7672"} c2={day ? "#7a8682" : "#5a6662"} seam="#4a5652" n={10} />
