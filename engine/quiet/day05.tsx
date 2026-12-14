@@ -4,7 +4,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import { BOLD, W, H } from "./kit";
-import { Baby, INKC } from "./day01-sets";
+import { INKC } from "./day01-sets";
 import { Stick } from "./day01-cast";
 import { ClipCtx, useClip, win, clamp01, ease, lerp, walk } from "./people";
 import type { LegSet } from "./people";
@@ -14,8 +14,8 @@ import { runCycle } from "./day04-cast";
 import { F_STR, SetRunStreet } from "./day04-sets";
 import { ARM_X, F_LIV, SOFA_X, SetFactoryStreet } from "./shelf-years-sets";
 import { BANK_Y, BED_TOP, F_CEM, F_CHURCH, F_FAC5, F_FROOM, F_HROOM, F_MUD, FAC_GATE5, FIRE, GRAVE_X, RIVER_Y, ROOF_Y, SetCemetery, SetChurch, SetFactoryFire, SetFloodRoof, SetFloodRoom, SetHospitalRoom, SetHouseBuild, SetLivingNow, SetMudDawn, SetRiver, Water, floodY } from "./day05-sets";
-import { Bouquet, Brick, EasyCaption, FamilyPhoto, HandSmoke, JobsSign, Phone, ScarHands, SleepCar, Trowel, Umbrella } from "./day05-props";
-import { DAUGHTER, FRIEND, FriendOnShoulder, GP_BOY, GP_FATHER, GP_OLD, GP_YOUNG, HAIR_LONG, MOTHER56, SITFLOOR, TEEN, WIFE, WIFE_OLD, WORKERS } from "./day05-cast";
+import { Newborn, Bouquet, Brick, EasyCaption, FamilyPhoto, HandSmoke, JobsSign, Phone, ScarHands, SleepCar, Trowel, Umbrella } from "./day05-props";
+import { DAUGHTER, FRIEND, CARRY_ARM, FriendCarry, GP_BOY, GP_FATHER, GP_OLD, GP_YOUNG, HAIR_LONG, MOTHER56, SITFLOOR, TEEN, WIFE, WIFE_OLD, WORKERS } from "./day05-cast";
 
 /* ---------- posing helpers (same maths as Day 4) ---------- */
 type Pt = [number, number];
@@ -162,8 +162,7 @@ const FireB: React.FC = () => {
     <g>
       <Defs /><Plate dark={0.02}><SetFactoryFire f={f + 110} id="fb" /></Plate>
       <g opacity={win(f, 10, 20)}>
-        <Stick x={lerp(FAC_GATE5, 600, out)} y={F_FAC5 + 40} s={S_FAC} flip look={GP_YOUNG} cap lean={16} eye="down" brow={1} legsCustom={w.legs} armF={[[50, -330], [86, -372]]} armB={[[-6, -330], [10, -280]]} />
-        <g transform={`translate(${lerp(FAC_GATE5, 600, out)} ${F_FAC5 + 40}) scale(${-S_FAC} ${S_FAC})`}><FriendOnShoulder x={-22} y={-352} s={0.92} /></g>
+        <Stick x={lerp(FAC_GATE5, 600, out)} y={F_FAC5 + 40} s={S_FAC} flip look={GP_YOUNG} cap lean={14} eye="down" brow={1} legsCustom={w.legs} armF={CARRY_ARM} armB={[[-6, -330], [10, -280]]} holdB={<FriendCarry />} />
       </g>
       <rect width={W} height={H} fill="#1a1a1a" opacity={0.35 * (1 - win(f, 0, 16))} />
     </g>
@@ -192,7 +191,7 @@ const FloodA: React.FC = () => {
       <Defs /><Plate dark={0.06}><SetFloodRoom f={f} id="fa1" water={water} /></Plate>
       <Stick x={480} y={F_FROOM} s={1.15} look={WIFE} hairD={HAIR_LONG} eye="wide" brow={1} armF={[[30, -320], [60, -380]]} />
       <Stick x={640} y={F_FROOM} s={1.2} look={GP_FATHER} eye="wide" brow={1} scar={1} armF={la(CRADLE.armF, HOLD_UP.armF, lift)} armB={la(CRADLE.armB, HOLD_UP.armB, lift)}
-        holdF={<Baby x={la(CRADLE.armF, HOLD_UP.armF, lift)[1][0] - 6} y={la(CRADLE.armF, HOLD_UP.armF, lift)[1][1] - 30} s={0.42} f={f} />} />
+        holdF={<Newborn x={la(CRADLE.armF, HOLD_UP.armF, lift)[1][0] - 6} y={la(CRADLE.armF, HOLD_UP.armF, lift)[1][1] - 34} s={0.5} f={f} />} />
       <Water f={f} y={wy} c="#3a4a58" c2="#26323c" o={0.86} />
       <path d={`M0,${wy} q40,-10 80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0`} transform={`translate(${-(f * 3) % 160} 0)`} stroke="#8fa3b3" strokeWidth={5} fill="none" opacity={0.7} />
     </g>
@@ -205,8 +204,8 @@ const FloodB: React.FC = () => {
   return (
     <g>
       <Defs /><Plate dark={0.04}><SetFloodRoof f={f} id="fo1" /></Plate>
-      <Stick x={640} y={G} s={s} flip look={WIFE} hairD={HAIR_LONG} legs="sit" lean={8} tilt={10} eye="shut" brow={1} {...CRADLE} holdF={<Baby x={70} y={-320} s={0.36} f={f} />} />
-      <Stick x={400} y={G} s={s * 1.05} look={GP_FATHER} legs="sit" lean={10} tilt={6} eye="open" brow={1} scar={1} armF={reach(400, G, s * 1.05, false, 10, [560, G - 330 * s], 0.5, 105)} armB={[[20, -300], [50, -240]]} />
+      <Stick x={640} y={G} s={s} flip look={WIFE} hairD={HAIR_LONG} legs="sit" lean={8} tilt={10} eye="shut" brow={1} {...CRADLE} holdF={<Newborn x={74} y={-322} s={0.46} f={f} />} />
+      <Stick x={400} y={G} s={s * 1.05} look={GP_FATHER} legs="sit" lean={10} tilt={6} eye="open" brow={1} scar={1} armF={reach(400, G, s * 1.05, false, 10, [636, G - 262 * s], 0.5, 105)} armB={[[20, -300], [50, -240]]} />
       <Flash o={bolt} c="#dfe8ff" />
     </g>
   );
@@ -292,7 +291,7 @@ const M7Grave: React.FC = () => {
 const M8Newborn: React.FC = () => {
   const { f } = useClip();
   return <g><Defs /><Plate dark={0.02}><SetHospitalRoom f={f} id="m8" day /></Plate>
-    <Stick x={560} y={F_HROOM + 60} s={1.15} look={{ ...GP_OLD, hair: "#b8bdc2" }} eye="soft" lean={4} tilt={14} scar={1} {...CRADLE} holdF={<Baby x={84} y={-330} s={0.4} f={f} />} /></g>;
+    <Stick x={560} y={F_HROOM + 60} s={1.15} look={{ ...GP_OLD, hair: "#b8bdc2" }} eye="soft" lean={4} tilt={14} scar={1} {...CRADLE} holdF={<Newborn x={88} y={-334} s={0.5} f={f} kind="hospital" />} /></g>;
 };
 const M9Now: React.FC = () => {
   const { f } = useClip();

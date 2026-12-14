@@ -4,7 +4,6 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import { BOLD, MONO, rng } from "./kit";
 import { INKC, ink } from "./day01-sets";
-import { Baby } from "./day01-sets";
 import { FIRE, FIRE2, FIRE_D } from "./day05-sets";
 
 const PAPER = "#f4f1ea", SKIN_W = "#f4f2ee", SCAR = "#d9b8ae", SCAR_D = "#b8968c";
@@ -69,6 +68,55 @@ export const SleepCar: React.FC<{ x?: number; y?: number; s?: number; f?: number
       <rect x={-322} y={-128} width={24} height={22} rx={6} fill="#4a4036" {...ink(3)} />
       <rect x={300} y={-136} width={20} height={28} rx={5} fill="#4a2a2a" {...ink(3)} />
       {[-190, 190].map((wx, i) => <g key={i} transform={`translate(${wx} -54)`}><circle r={56} fill="#1c1f22" {...ink(5)} /><circle r={24} fill="#6d747c" /><circle r={7} fill="#3a3f45" /></g>)}
+    </g>
+  );
+};
+
+/** A swaddled newborn, lying with the head to the LEFT. Origin = middle of the bundle, about 270 x 150 at s 1.
+ *  kind "knit" = 1979 home blanket (soft blue-gray knit), "hospital" = 2010 striped hospital blanket + knit cap.
+ *  Gray-world skin (only Grandpa is white). asleep = closed eyes; f = breathing. */
+export const Newborn: React.FC<{ x?: number; y?: number; s?: number; r?: number; f?: number; kind?: "knit" | "hospital"; asleep?: boolean }> = ({ x = 0, y = 0, s = 1, r = 0, f = 0, kind = "knit", asleep = true }) => {
+  const hosp = kind === "hospital";
+  const bl = hosp ? "#eef0f2" : "#a9b8c6", blD = hosp ? "#c9ced3" : "#8797a8", sk = "#c9cdd1", skD = "#aeb3b8";
+  const br = 1 + Math.sin(f * 0.12) * 0.018;
+  const st = { stroke: INKC, strokeWidth: 5, strokeLinejoin: "round" as const };
+  const HX = -86, HY = -14;      // head centre
+  const body = "M-96,-58 C-30,-74 70,-62 112,-24 C138,0 128,40 86,52 C20,66 -60,62 -112,40 C-140,26 -150,-38 -96,-58 Z";
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
+      <defs><clipPath id={`nb${kind}`}><path d={body} /></clipPath></defs>
+      {/* swaddle body (breathes) */}
+      <g transform={`translate(10 0) scale(${br} ${br}) translate(-10 0)`}>
+        <path d={body} fill={bl} {...st} />
+        <g clipPath={`url(#nb${kind})`}>
+          {hosp
+            ? <g>{[-40, 10, 60, 100].map((k, i) => <path key={k} d={`M${k},-80 Q${k + 18},0 ${k - 6},80`} fill="none" stroke={i % 2 ? "#c98a8a" : "#7fa0c0"} strokeWidth={7} opacity={0.75} />)}</g>
+            : <g fill={blD} opacity={0.55}>{Array.from({ length: 40 }).map((_, i) => <circle key={i} cx={-60 + (i % 10) * 20 + (Math.floor(i / 10) % 2) * 10} cy={-44 + Math.floor(i / 10) * 26} r={2.6} />)}</g>}
+          {/* the wrap: one flap folded across the chest from top-left to bottom-right */}
+          <path d="M-60,-70 C0,-40 50,-6 140,30 L140,80 L-60,80 Z" fill={hosp ? "#f6f7f8" : "#b6c3cf"} opacity={0.95} />
+          <path d="M-60,-70 C0,-40 50,-6 140,30" fill="none" stroke={INKC} strokeWidth={4} />
+          <path d="M-20,-30 C20,-14 60,4 100,18" fill="none" stroke={blD} strokeWidth={4} strokeLinecap="round" />
+          <path d="M-40,30 C10,36 60,40 100,34" fill="none" stroke={blD} strokeWidth={4} strokeLinecap="round" />
+        </g>
+        <path d={body} fill="none" {...st} />
+      </g>
+      {/* hood of the blanket framing the face */}
+      <path d={`M${HX - 58},${HY + 30} C${HX - 70},${HY - 50} ${HX + 10},${HY - 78} ${HX + 52},${HY - 36} C${HX + 64},${HY - 20} ${HX + 62},${HY + 10} ${HX + 50},${HY + 30} Z`} fill={hosp ? "#f6f7f8" : "#b6c3cf"} {...st} />
+      {/* face */}
+      <circle cx={HX + 4} cy={HY + 2} r={40} fill={sk} {...st} />
+      {hosp
+        ? <g><path d={`M${HX - 36},${HY - 8} C${HX - 34},${HY - 52} ${HX + 34},${HY - 58} ${HX + 44},${HY - 14} C${HX + 20},${HY - 28} ${HX - 10},${HY - 28} ${HX - 36},${HY - 8} Z`} fill="#dfe3e7" {...st} strokeWidth={4} />
+            <path d={`M${HX - 30},${HY - 18} C${HX - 6},${HY - 34} ${HX + 20},${HY - 34} ${HX + 40},${HY - 22}`} fill="none" stroke="#7fa0c0" strokeWidth={5} /><circle cx={HX + 4} cy={HY - 52} r={9} fill="#dfe3e7" stroke={INKC} strokeWidth={3.5} /></g>
+        : <path d={`M${HX - 6},${HY - 36} q8,-12 18,-6 q-10,2 -8,10`} fill="#4a4f55" stroke={INKC} strokeWidth={2.5} strokeLinejoin="round" />}
+      {/* cheeks, eyes, nose, mouth */}
+      <circle cx={HX - 16} cy={HY + 14} r={9} fill="#d8a49c" opacity={0.45} /><circle cx={HX + 26} cy={HY + 14} r={9} fill="#d8a49c" opacity={0.45} />
+      {asleep
+        ? <g fill="none" stroke={INKC} strokeWidth={3.4} strokeLinecap="round"><path d={`M${HX - 18},${HY} q7,6 14,0`} /><path d={`M${HX + 10},${HY} q7,6 14,0`} /><path d={`M${HX - 16},${HY + 4} l-2,4 M${HX + 22},${HY + 4} l2,4`} strokeWidth={2} /></g>
+        : <g fill={INKC}><ellipse cx={HX - 11} cy={HY} rx={4} ry={5} /><ellipse cx={HX + 17} cy={HY} rx={4} ry={5} /></g>}
+      <path d={`M${HX + 2},${HY + 10} q2,3 4,0`} fill="none" stroke={skD} strokeWidth={3} strokeLinecap="round" />
+      <ellipse cx={HX + 4} cy={HY + 22} rx={5} ry={3.6} fill="#8a6a6a" opacity={0.75} />
+      {/* tiny fist peeking out of the wrap under the chin */}
+      <g transform={`translate(${HX + 52} ${HY + 34})`}><circle r={15} fill={sk} stroke={INKC} strokeWidth={3.5} /><path d="M-6,-10 q4,6 0,12 M2,-12 q4,6 0,12" fill="none" stroke={skD} strokeWidth={2.4} strokeLinecap="round" /></g>
     </g>
   );
 };
@@ -188,7 +236,7 @@ export const Day05ItemsBoard: React.FC = () => {
         {cell(C(0), 90, "teen's phone · dark / lit", <g><Phone x={-60} y={-130} s={1.3} /><Phone x={60} y={-130} s={1.3} on={1} /></g>)}
         {cell(C(1), 90, "river bundle · dry / wet", <g><Bundle x={-70} y={0} s={0.95} /><Bundle x={75} y={0} s={0.95} wet={1} /></g>)}
         {cell(C(2), 90, "family photo · wall / mud", <g><FamilyPhoto x={-70} y={-130} s={0.72} /><FamilyPhoto x={72} y={-110} s={0.72} r={8} wet={1} /></g>)}
-        {cell(C(3), 90, "baby 1979 · newborn 2010", <g><Baby x={20} y={-170} s={0.8} /><Baby x={10} y={-50} s={0.6} f={4} /></g>)}
+        {cell(C(3), 90, "baby 1979 · newborn 2010", <g><Newborn x={10} y={-190} s={0.95} /><Newborn x={10} y={-50} s={0.8} kind="hospital" /></g>)}
         {cell(C(4), 90, "brick · trowel", <g><Brick x={-70} y={-60} s={1.2} /><Brick x={-70} y={-92} s={1.2} /><Trowel x={20} y={-160} s={1.1} r={-10} mortar /></g>)}
         {cell(C(5), 90, "bouquet · vase flowers", <g><Bouquet x={-60} y={-40} s={1.5} r={-8} /><VaseFlowers x={70} y={0} s={1.2} /></g>, 290)}
         {cell(C(0), 500, "black umbrella (grave)", <Umbrella x={0} y={-10} s={0.58} />)}

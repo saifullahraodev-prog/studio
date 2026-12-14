@@ -7,8 +7,7 @@ import { BOLD } from "./kit";
 import { Look, walk } from "./people";
 import { Stick } from "./day01-cast";
 import { runCycle } from "./day04-cast";
-import { Baby } from "./day01-sets";
-import { Bundle, Bouquet, FamilyPhoto, HandSmoke, Phone, Umbrella } from "./day05-props";
+import { Newborn, Bundle, Bouquet, FamilyPhoto, HandSmoke, Phone, Umbrella } from "./day05-props";
 
 type Pt = [number, number];
 type Arm = [Pt, Pt];
@@ -47,15 +46,18 @@ const LOOK_HAND: Arm = [[46, -320], [72, -380]];
 /** Sitting on the floor, knees up: hips on the ground, feet flat in front. */
 export const SITFLOOR = { B: [[70, -300], [136, -190]] as [Pt, Pt], F: [[82, -304], [150, -192]] as [Pt, Pt], off: 190 };
 
-/** The friend slung over a shoulder: hips on the shoulder at (x, y), body hanging down the carrier's back, legs in front.
- *  Draw AFTER the carrier. */
-export const FriendOnShoulder: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
-  <g transform={`translate(${x} ${y}) rotate(196) scale(${s})`}>
-    <g transform="translate(0 212)">
-      <Stick x={0} y={0} look={FRIEND} eye="shut" tilt={10} legsCustom={{ B: [[-96, -262], [-70, -160]], F: [[-104, -258], [-82, -150]], off: 0 }} armF={[[4, -296], [0, -216]]} armB={[[-6, -296], [-10, -216]]} />
-    </g>
+/** Fireman's carry: the friend lies across the carrier's shoulders, belly on the shoulder, head and arms hanging down
+ *  behind, legs hanging down in front. Draw it as the carrier's holdB (carrier local units): it sits behind his head
+ *  and his front arm, which hooks over the friend's legs (use CARRY_ARM). */
+export const FriendCarry: React.FC<{ droop?: number }> = ({ droop = 1 }) => (
+  <g transform="translate(-6 -404) rotate(-90)">
+    <Stick x={0} y={214} look={FRIEND} eye="shut" lean={-38 * droop} tilt={-30 * droop} footRoll
+      legsCustom={{ F: [[6, -104], [-92, -96]], B: [[-2, -110], [-100, -106]], off: 0 }}
+      armF={[[-70, -400], [-140, -436]]} armB={[[-74, -392], [-146, -420]]} />
   </g>
 );
+/** The carrier's front arm hooked over the friend's thighs, hand holding them on. */
+export const CARRY_ARM: [[number, number], [number, number]] = [[62, -352], [86, -414]];
 
 /* ---------- cast sheet ---------- */
 export const D5CS_W = 2780, D5CS_H = 1820;
@@ -82,10 +84,9 @@ export const Day05CastSheet: React.FC = () => {
         {cell(1, 0, "NOW · sits on the floor", <Grandpa x={-90} y={0} s={1.05} stoop={4} legsCustom={SITFLOOR} eye="soft" armF={[[50, -300], [96, -250]]} />, "the reply")}
         {cell(2, 0, "1956 · the boy (10)", <g><Stick x={-20} y={0} s={0.72} look={GP_BOY} eye="wide" brow={1} armF={[[50, -320], [100, -300]]} /></g>, "grabs his mother in the river")}
         {cell(3, 0, "1971 · young worker", <Stick x={-10} y={0} s={1.15} look={GP_YOUNG} cap legsCustom={r.legs} armF={r.armF} armB={r.armB} lean={r.lean} brow={-1} />, "runs back into the fire")}
-        {cell(4, 0, "1971 · carries his friend", <g><Stick x={10} y={0} s={1.05} look={GP_YOUNG} cap lean={16} eye="down" brow={1} legsCustom={w.legs} armF={[[50, -330], [86, -372]]} armB={[[-6, -330], [10, -280]]} />
-          <FriendOnShoulder x={-22} y={-352} s={0.92} /></g>, "over his shoulder")}
+        {cell(4, 0, "1971 · carries his friend", <Stick x={0} y={0} s={1.0} look={GP_YOUNG} cap lean={14} eye="down" brow={1} legsCustom={w.legs} armF={CARRY_ARM} armB={[[-6, -330], [10, -280]]} holdB={<FriendCarry />} />, "over his shoulder")}
         {cell(5, 0, "1971 · the burn", <g><Stick x={-20} y={0} s={1.1} look={GP_YOUNG} cap lean={20} eye="wide" brow={1} armF={LOOK_HAND} scar={2} holdF={<HandSmoke x={LOOK_HAND[1][0]} y={LOOK_HAND[1][1] - 12} s={0.45} f={12} />} /></g>, "looks at his smoking hand")}
-        {cell(6, 0, "1979 · father, flood", <Stick x={-20} y={0} s={1.15} look={GP_FATHER} eye="wide" brow={1} scar={1} {...HOLD_UP} holdF={<Baby x={50} y={-530} s={0.42} />} />, "lifts the baby above the water")}
+        {cell(6, 0, "1979 · father, flood", <Stick x={-20} y={0} s={1.15} look={GP_FATHER} eye="wide" brow={1} scar={1} {...HOLD_UP} holdF={<Newborn x={50} y={-530} s={0.42} />} />, "lifts the baby above the water")}
         {cell(7, 0, "1980 · bandaged hand", <Stick x={-10} y={0} s={1.15} look={GP_FATHER} eye="down" brow={0.6} wrap armF={[[20, -300], [30, -226]]} />, "work queue in the snow")}
         {/* row 2: the gray world */}
         {cell(0, 1, "the teen (now)", <Stick x={-80} y={0} s={1.15} look={TEEN} hood legsCustom={SITFLOOR} eye="down" brow={1} armF={[[50, -300], [90, -250]]} holdF={<Phone x={96} y={-262} s={0.5} r={-20} />} />, "\"YOUR LIFE WAS EASY.\"")}
