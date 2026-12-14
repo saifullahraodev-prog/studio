@@ -148,9 +148,10 @@ def design():
     # 0 HOOK (2026): living room, clock ticking, the teen's line pops up; white flash into 1956
     amb("clock_tick", 0.0, FLASH, -16, fade=0.4)
     place("pop_bubble", T(0, 36), +1, key=0.35)
+    place("teen_sob", T(0, 40), -3, fi=0.15, fo=0.6)                 # owner 2026-12-15: the teen's hurt while he says it
+    place("sigh", T(0, 96), -6, dur=0.8, fo=0.4)
     read_window(T(0, 36), T(0, 110), 0.25)
     place("chair_creak", T(0, 108), -10, dur=0.7, fo=0.3)
-    place("flash_shimmer", T(0, 138), -6, fo=0.6)
     # 1-2 RIVER (1956): the river runs, she slips in, he grabs her wrist and pulls her out
     amb("river_flow", S[1], S[3], -9, fade=0.3)
     amb("fire_crackle", S[1], S[3], -20, fade=0.4, start=10.0)      # the village burning far behind
@@ -196,12 +197,21 @@ def design():
 
 
 # music level vs its own body (dB), the owner's shape
-CURVE = [
-    (0.00, -60), (0.40, -9), (FLASH - 0.15, -9), (FLASH + 0.25, 0),   # soft under the hook, up to full on the flash
-    (MONT - 0.3, 0), (MONT + 0.2, +3),                                 # a little higher for the montage
-    (BACK - 0.2, +3), (BACK + 0.8, -7),                                # comes down when the flashback ends
-    (TOTAL - 1.0, -7), (TOTAL, -60),                                   # fade with the picture
+CURVE = [   # owner 2026-12-15: every change eases in and out, no jumps
+    (0.00, -40), (1.5, -9), (FLASH - 2.4, -9), (FLASH + 2.0, 0),      # soft under the hook, swells into the flashback
+    (MONT - 1.5, 0), (MONT + 1.5, +3),                                 # a little higher for the montage
+    (BACK - 1.2, +3), (BACK + 2.2, -7),                                # settles down as the flashback ends
+    (TOTAL - 1.8, -7), (TOTAL, -40),                                   # fade with the picture
 ]
+
+
+def eased(t):
+    """Curve with a smooth S-shaped ease between every pair of points (no corners)."""
+    xs, ys = np.array([p[0] for p in CURVE]), np.array([p[1] for p in CURVE])
+    k = np.clip(np.searchsorted(xs, t, side="right") - 1, 0, len(xs) - 2)
+    u = np.clip((t - xs[k]) / (xs[k + 1] - xs[k]), 0, 1)
+    u = u * u * (3 - 2 * u)
+    return ys[k] + (ys[k + 1] - ys[k]) * u
 
 
 def music(song_path):
@@ -211,7 +221,7 @@ def music(song_path):
     body = song[int((SONG_AT + FLASH) * SR): int((SONG_AT + BACK) * SR)]
     m = m * (10 ** (-21 / 20) / np.sqrt(np.mean(body ** 2)))
     t = np.arange(N) / SR
-    db = np.interp(t, [p[0] for p in CURVE], [p[1] for p in CURVE])
+    db = eased(t)
     d = duck.copy(); a_dn, a_up = np.exp(-1 / (0.04 * SR)), np.exp(-1 / (0.4 * SR))
     y = np.empty_like(d); v = 0.0
     for i in range(0, N, 48):
