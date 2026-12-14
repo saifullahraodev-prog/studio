@@ -168,8 +168,7 @@ def design():
     runs(T(0, 236), HOOK_FREEZE - 0.1, 0.6, -6, first=5)              # shot C: slow-motion strides into the freeze
     place("flash_shimmer", FLASH, -8, fo=0.6)                          # the drop + white flash
     # 1  DAY 1: 5:00 alarm, he slaps it off
-    place("alarm_beep", S[1] + 0.03, -3, dur=0.42, fo=0.05)
-    place("light_switch", T(1, 13), -2)
+    place("alarm_beep", S[1] + 0.03, -3, dur=0.42, fo=0.05)          # owner 2026-12-14: no slap click on top of the alarm
     place("cloth", T(1, 30), -10, dur=0.6, fo=0.3)
     # 2  DAY 1: heavy jog in, grabs the lamp post, panting
     runs(S[2] + 0.05, T(2, 28), 0.36, -7, fall=1.0)
