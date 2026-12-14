@@ -312,10 +312,10 @@ export const Set5K: React.FC<{ f?: number; id?: string; banner?: number }> = ({ 
     <g>
       <SetRunStreet f={f} id={`${id}s`} look="dawn" />
       {/* two poles + banner */}
-      {[150, 930].map((x, i) => <g key={i}><rect x={x - 12} y={760} width={24} height={F + 20 - 760} fill="#5c6268" {...ink(4)} /><Contact x={x} y={F + 20} w={70} /></g>)}
+      {[150, 930].map((x, i) => <g key={i}><rect x={x - 12} y={600} width={24} height={F + 20 - 600} fill="#5c6268" {...ink(4)} /><Contact x={x} y={F + 20} w={70} /></g>)}
       {banner > 0.02 && <g transform={`translate(0 ${sag * 300})`}>
-        <path d={`M150,780 L930,780 L930,${900 - sag * 80} Q540,${940 + sag * 160} 150,${900 - sag * 80} Z`} fill="#c9cdd1" {...ink(5)} />
-        <text x={540} y={872} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={74} letterSpacing={8} fill={INKC} opacity={banner}>5K FUN RUN</text>
+        <path d={`M150,620 L930,620 L930,${740 - sag * 80} Q540,${780 + sag * 160} 150,${740 - sag * 80} Z`} fill="#c9cdd1" {...ink(5)} />
+        <text x={540} y={712} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={74} letterSpacing={8} fill={INKC} opacity={banner}>5K FUN RUN</text>
       </g>}
       {/* cones, paper cups, a bin */}
       {[[260, 1720], [430, 1760], [690, 1750], [860, 1715]].map(([x, y], i) => <g key={i} transform={`translate(${x} ${y})`}><path d="M-26,0 L-8,-70 L8,-70 L26,0 Z" fill="#c9cdd1" {...ink(3)} /><rect x={-18} y={-44} width={36} height={12} fill="#f2f4f6" /><rect x={-34} y={-6} width={68} height={10} fill="#9aa0a6" {...ink(3)} /></g>)}

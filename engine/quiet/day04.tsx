@@ -288,29 +288,52 @@ const M7Snow: React.FC = () => {
   );
 };
 /** DAY 120 · his first 5K: last in, the banner is already coming down. */
+const STAND: LegSet = { B: [[-8, -106], [-14, 0]], F: [[8, -106], [14, 0]], off: 0 };
 const M8Last: React.FC = () => {
+  // two actions in one bar: a volunteer unties one end of the finish banner and it swings down to hang from the far pole,
+  // while he jogs in last (~1 s); he slows to a stop past it, head down (~1 s). Real scale: the banner is ~2 m up, above his head.
   const { f } = useClip();
-  const x = lerp(80, 470, f / 60);
-  const vx = 860, vG = 1730, vs = 1.8;
-  const ban = lerp(0.85, 0.3, win(f, 0, 60));
+  const G = GSTR, s = SSTR, E = 0.3, X0 = -120, X1 = 520;
+  const u = clamp01(f / 34), x = lerp(X0, X1, 1 - Math.pow(1 - u, 2));
+  const r = runCycle((x - X0) / (runStride(E) * s), E);
+  const stop = sp(f, 28, 42);
+  const vx = 960, vG = 1730, vs = 1.8;
+  const swing = f < 6 ? 0 : 84 * (1 - Math.exp(-(f - 6) / 7) * Math.cos((f - 6) / 4.2));   // falls, overshoots a little, settles
+  // after untying, the arm swings out to the side and down (never across his face)
+  const down = sp(f, 7, 20);
+  const hand: Pt = down < 0.5 ? lp([936, 700], [1090, 1020], down * 2) : lp([1090, 1020], [1010, 1330], down * 2 - 1);
   return (
     <g>
-      <Defs /><Plate dark={0.06}><Set5K f={f} id="m8" banner={ban} /></Plate>
-      <P x={vx} y={vG} s={vs} look={VOLUNTEER} flip eye="soft" armF={reach(vx, vG, vs, true, 0, [770, 1240 + Math.sin(f * 0.3) * 14], 0.9)} armB={reach(vx, vG, vs, true, 0, [790, 1270 - Math.sin(f * 0.3) * 14], 0.9)} />
-      <RunAt x={x} G={GSTR} s={SSTR} f={f} build={1} sp={0.24} effort={0.25} eye="down" brow={1} />
+      <Defs /><Plate dark={0.06}><Set5K f={f} id="m8" banner={0} /></Plate>
+      <g transform={`translate(150 620) rotate(${swing})`}>
+        <path d="M0,0 L780,0 L780,120 Q390,150 0,120 Z" fill="#c9cdd1" stroke={INKC} strokeWidth={5} strokeLinejoin="round" />
+        <text x={390} y={92} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={74} letterSpacing={8} fill={INKC}>5K FUN RUN</text>
+      </g>
+      <P x={vx} y={vG} s={vs} look={VOLUNTEER} flip eye="soft" armF={reach(vx, vG, vs, true, 0, hand, 0.9)} armB={REST_B} />
+      <Runner build={1} x={x} y={G} s={s} footRoll={stop < 0.5} legsCustom={blendLegs(r.legs, STAND, stop)} lean={lerp(r.lean, 6, stop)}
+        armF={la(r.armF, REST_F, stop)} armB={la(r.armB, REST_B, stop)} eye="down" brow={1} tilt={10 * stop} />
     </g>
   );
 };
 /** DAY 180 · ice pack on the knee (close). */
 const M9Ice: React.FC = () => {
+  // half a bar, one action: he lowers the ice pack onto the sore knee, flinches at the cold, then settles, eyes shut
   const { f } = useClip();
-  const knee = toW(BEDX, BEDG, BEDS, false, 4, [106, -214], 105);
+  const press = clamp01(antic(f, 3, 10, 0.15, 3));
+  const flinch = sp(f, 9, 13) * (1 - sp(f, 14, 28));
+  const lean = 4 - 6 * flinch, tilt = 10 - 12 * flinch;
+  const knee = toW(BEDX, BEDG, BEDS, false, lean, [106, -214], 105);
+  const pk: Pt = [knee[0] + 4, knee[1] - 34 - 90 * (1 - press) - 6 * flinch];
+  const cold = clamp01((f - 10) / 6) * (1 - clamp01((f - 26) / 6));
   return (
     <g>
       <Defs /><Flat f={f} id="m9" />
-      <Runner build={1} x={BEDX} y={BEDG} s={BEDS} legs="sit" eye="shut" brow={1} lean={4} tilt={10}
-        armF={reach(BEDX, BEDG, BEDS, false, 4, [knee[0] + 10, knee[1] - 40], 0.8, 105)} armB={reach(BEDX, BEDG, BEDS, false, 4, [knee[0] - 40, knee[1] - 30], 0.8, 105)} />
-      <IcePack x={knee[0] + 4} y={knee[1] - 34 + Math.sin(f * 0.3) * 2} s={0.75} r={-8} />
+      <Runner build={1} x={BEDX} y={BEDG} s={BEDS} legs="sit" eye={f < 9 ? "down" : "shut"} brow={1} lean={lean} tilt={tilt}
+        armF={reach(BEDX, BEDG, BEDS, false, lean, [pk[0] + 10, pk[1] - 6], 0.8, 105)} armB={reach(BEDX, BEDG, BEDS, false, lean, [pk[0] - 44, pk[1] + 4], 0.8, 105)} />
+      <IcePack x={pk[0]} y={pk[1]} s={0.75} r={-8} />
+      {cold > 0 && <g opacity={0.8 * cold} fill="none" stroke="#dfe9f1" strokeWidth={5} strokeLinecap="round">
+        {[-40, 0, 40].map((ox, i) => { const y0 = pk[1] - 60 - (f - 10) * 2 - i * 6; return <path key={i} d={`M${pk[0] + ox},${y0} q10,-14 0,-28 q-10,-14 0,-28`} />; })}
+      </g>}
     </g>
   );
 };
@@ -484,7 +507,7 @@ export const DAY04: Shot[] = [
   { el: M5Bikes, b0: 16, b1: 18, cam: [[0, 540, 1330, 1.3], [30, 540, 1330, 1.34]], day: "DAY 33", label: "kids overtake him" },
   { el: M6Faster, b0: 18, b1: 20, cam: [[0, 420, 1300, 1.45], [30, 640, 1300, 1.5]], day: "DAY 34", label: "he speeds up anyway" },
   { el: M7Snow, b0: 20, b1: 24, cam: [[0, 380, 1320, 1.4], [60, 600, 1320, 1.4]], day: "DAY 70", label: "snow at night" },
-  { el: M8Last, b0: 24, b1: 28, cam: [[0, 520, 1340, 1.25], [60, 540, 1340, 1.3]], day: "DAY 120", label: "first 5K · last in" },
+  { el: M8Last, b0: 24, b1: 28, cam: [[0, 560, 1190, 1.0], [60, 560, 1190, 1.04]], day: "DAY 120", label: "first 5K · last in" },
   { el: M9Ice, b0: 28, b1: 30, cam: [[0, 470, 1330, 1.7], [30, 470, 1330, 1.8]], day: "DAY 180", label: "ice pack" },
   { el: M10Laces, b0: 30, b1: 32, cam: [[0, 500, 1400, 1.6], [30, 500, 1400, 1.7]], day: "DAY 181", label: "laces up anyway" },
   { el: M11Hill, b0: 32, b1: 36, cam: [[0, 560, 1040, 1.35], [60, 640, 1040, 1.42]], day: "DAY 300", label: "top of the hill" },
