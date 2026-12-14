@@ -1,0 +1,572 @@
+[
+ {
+  "word": "This",
+  "start": 0.0,
+  "end": 0.24
+ },
+ {
+  "word": "bridge",
+  "start": 0.24,
+  "end": 0.64
+ },
+ {
+  "word": "is",
+  "start": 0.64,
+  "end": 0.94
+ },
+ {
+  "word": "twisting",
+  "start": 0.94,
+  "end": 1.46
+ },
+ {
+  "word": "itself",
+  "start": 1.46,
+  "end": 1.88
+ },
+ {
+  "word": "apart,",
+  "start": 1.88,
+  "end": 2.42
+ },
+ {
+  "word": "and",
+  "start": 2.64,
+  "end": 2.78
+ },
+ {
+  "word": "a",
+  "start": 2.78,
+  "end": 2.9
+ },
+ {
+  "word": "man",
+  "start": 2.9,
+  "end": 3.14
+ },
+ {
+  "word": "is",
+  "start": 3.14,
+  "end": 3.36
+ },
+ {
+  "word": "crawling",
+  "start": 3.36,
+  "end": 3.92
+ },
+ {
+  "word": "across",
+  "start": 3.92,
+  "end": 4.32
+ },
+ {
+  "word": "it.",
+  "start": 4.32,
+  "end": 4.68
+ },
+ {
+  "word": "Washington",
+  "start": 4.94,
+  "end": 5.38
+ },
+ {
+  "word": "State,",
+  "start": 5.38,
+  "end": 5.9
+ },
+ {
+  "word": "1940.",
+  "start": 6.08,
+  "end": 6.7
+ },
+ {
+  "word": "The",
+  "start": 7.54,
+  "end": 7.6
+ },
+ {
+  "word": "new",
+  "start": 7.6,
+  "end": 7.88
+ },
+ {
+  "word": "Tacoma",
+  "start": 7.88,
+  "end": 8.3
+ },
+ {
+  "word": "Narrows",
+  "start": 8.3,
+  "end": 8.68
+ },
+ {
+  "word": "Bridge",
+  "start": 8.68,
+  "end": 9.02
+ },
+ {
+  "word": "is",
+  "start": 9.02,
+  "end": 9.34
+ },
+ {
+  "word": "slim",
+  "start": 9.34,
+  "end": 9.76
+ },
+ {
+  "word": "and",
+  "start": 9.76,
+  "end": 10.14
+ },
+ {
+  "word": "cheap.",
+  "start": 10.14,
+  "end": 10.58
+ },
+ {
+  "word": "In",
+  "start": 11.08,
+  "end": 11.18
+ },
+ {
+  "word": "wind,",
+  "start": 11.18,
+  "end": 11.54
+ },
+ {
+  "word": "the",
+  "start": 11.8,
+  "end": 11.86
+ },
+ {
+  "word": "road",
+  "start": 11.86,
+  "end": 12.2
+ },
+ {
+  "word": "bounces",
+  "start": 12.2,
+  "end": 12.8
+ },
+ {
+  "word": "like",
+  "start": 12.8,
+  "end": 13.02
+ },
+ {
+  "word": "a",
+  "start": 13.02,
+  "end": 13.14
+ },
+ {
+  "word": "wave.",
+  "start": 13.14,
+  "end": 13.46
+ },
+ {
+  "word": "Workers",
+  "start": 14.26,
+  "end": 14.26
+ },
+ {
+  "word": "call",
+  "start": 14.26,
+  "end": 14.56
+ },
+ {
+  "word": "it",
+  "start": 14.56,
+  "end": 14.7
+ },
+ {
+  "word": "galloping",
+  "start": 14.7,
+  "end": 15.32
+ },
+ {
+  "word": "Gertie.",
+  "start": 15.32,
+  "end": 15.86
+ },
+ {
+  "word": "November",
+  "start": 16.2,
+  "end": 16.44
+ },
+ {
+  "word": "7th,",
+  "start": 16.44,
+  "end": 17.18
+ },
+ {
+  "word": "40",
+  "start": 17.18,
+  "end": 17.6
+ },
+ {
+  "word": "-mile",
+  "start": 17.6,
+  "end": 18.02
+ },
+ {
+  "word": "winds.",
+  "start": 18.02,
+  "end": 18.5
+ },
+ {
+  "word": "The",
+  "start": 18.9,
+  "end": 19.02
+ },
+ {
+  "word": "road",
+  "start": 19.02,
+  "end": 19.3
+ },
+ {
+  "word": "starts",
+  "start": 19.3,
+  "end": 19.68
+ },
+ {
+  "word": "twisting.",
+  "start": 19.68,
+  "end": 20.26
+ },
+ {
+  "word": "Newspaper",
+  "start": 20.84,
+  "end": 21.32
+ },
+ {
+  "word": "editor",
+  "start": 21.32,
+  "end": 21.66
+ },
+ {
+  "word": "Leonard",
+  "start": 21.66,
+  "end": 22.06
+ },
+ {
+  "word": "Coatsworth",
+  "start": 22.06,
+  "end": 22.74
+ },
+ {
+  "word": "is",
+  "start": 22.74,
+  "end": 22.98
+ },
+ {
+  "word": "driving",
+  "start": 22.98,
+  "end": 23.36
+ },
+ {
+  "word": "across.",
+  "start": 23.36,
+  "end": 23.74
+ },
+ {
+  "word": "His",
+  "start": 24.28,
+  "end": 24.42
+ },
+ {
+  "word": "car",
+  "start": 24.42,
+  "end": 24.7
+ },
+ {
+  "word": "slides.",
+  "start": 24.7,
+  "end": 25.22
+ },
+ {
+  "word": "He",
+  "start": 25.46,
+  "end": 25.56
+ },
+ {
+  "word": "jumps",
+  "start": 25.56,
+  "end": 26.0
+ },
+ {
+  "word": "out.",
+  "start": 26.0,
+  "end": 26.36
+ },
+ {
+  "word": "His",
+  "start": 26.8,
+  "end": 26.98
+ },
+ {
+  "word": "daughter's",
+  "start": 26.98,
+  "end": 27.42
+ },
+ {
+  "word": "dog,",
+  "start": 27.42,
+  "end": 27.68
+ },
+ {
+  "word": "Tubby,",
+  "start": 27.86,
+  "end": 28.04
+ },
+ {
+  "word": "is",
+  "start": 28.22,
+  "end": 28.36
+ },
+ {
+  "word": "still",
+  "start": 28.36,
+  "end": 28.54
+ },
+ {
+  "word": "inside,",
+  "start": 28.54,
+  "end": 29.04
+ },
+ {
+  "word": "but",
+  "start": 29.04,
+  "end": 29.48
+ },
+ {
+  "word": "he's",
+  "start": 29.48,
+  "end": 29.62
+ },
+ {
+  "word": "thrown",
+  "start": 29.62,
+  "end": 29.9
+ },
+ {
+  "word": "down",
+  "start": 29.9,
+  "end": 30.2
+ },
+ {
+  "word": "before",
+  "start": 30.2,
+  "end": 30.46
+ },
+ {
+  "word": "he",
+  "start": 30.46,
+  "end": 30.68
+ },
+ {
+  "word": "reaches",
+  "start": 30.68,
+  "end": 30.98
+ },
+ {
+  "word": "it.",
+  "start": 30.98,
+  "end": 31.22
+ },
+ {
+  "word": "So",
+  "start": 31.52,
+  "end": 31.68
+ },
+ {
+  "word": "he",
+  "start": 31.68,
+  "end": 31.82
+ },
+ {
+  "word": "crawls",
+  "start": 31.82,
+  "end": 32.42
+ },
+ {
+  "word": "500",
+  "start": 32.42,
+  "end": 32.84
+ },
+ {
+  "word": "yards",
+  "start": 32.84,
+  "end": 33.3
+ },
+ {
+  "word": "on",
+  "start": 33.3,
+  "end": 33.6
+ },
+ {
+  "word": "his",
+  "start": 33.6,
+  "end": 33.74
+ },
+ {
+  "word": "hands",
+  "start": 33.74,
+  "end": 34.16
+ },
+ {
+  "word": "and",
+  "start": 34.16,
+  "end": 34.42
+ },
+ {
+  "word": "knees.",
+  "start": 34.42,
+  "end": 34.8
+ },
+ {
+  "word": "Then",
+  "start": 35.28,
+  "end": 35.58
+ },
+ {
+  "word": "the",
+  "start": 35.58,
+  "end": 35.9
+ },
+ {
+  "word": "middle",
+  "start": 35.9,
+  "end": 36.3
+ },
+ {
+  "word": "crashes",
+  "start": 36.3,
+  "end": 36.82
+ },
+ {
+  "word": "into",
+  "start": 36.82,
+  "end": 37.12
+ },
+ {
+  "word": "the",
+  "start": 37.12,
+  "end": 37.26
+ },
+ {
+  "word": "water",
+  "start": 37.26,
+  "end": 37.6
+ },
+ {
+  "word": "with",
+  "start": 37.6,
+  "end": 37.94
+ },
+ {
+  "word": "his",
+  "start": 37.94,
+  "end": 38.06
+ },
+ {
+  "word": "car.",
+  "start": 38.06,
+  "end": 38.42
+ },
+ {
+  "word": "Now",
+  "start": 39.12,
+  "end": 39.36
+ },
+ {
+  "word": "big",
+  "start": 39.36,
+  "end": 39.7
+ },
+ {
+  "word": "bridges",
+  "start": 39.7,
+  "end": 39.94
+ },
+ {
+  "word": "are",
+  "start": 39.94,
+  "end": 40.16
+ },
+ {
+  "word": "tested",
+  "start": 40.16,
+  "end": 40.5
+ },
+ {
+  "word": "in",
+  "start": 40.5,
+  "end": 40.68
+ },
+ {
+  "word": "wind",
+  "start": 40.68,
+  "end": 40.9
+ },
+ {
+  "word": "tunnels",
+  "start": 40.9,
+  "end": 41.18
+ },
+ {
+  "word": "before",
+  "start": 41.18,
+  "end": 41.48
+ },
+ {
+  "word": "they're",
+  "start": 41.48,
+  "end": 41.76
+ },
+ {
+  "word": "built.",
+  "start": 41.76,
+  "end": 41.96
+ },
+ {
+  "word": "So",
+  "start": 42.44,
+  "end": 42.7
+ },
+ {
+  "word": "was",
+  "start": 42.7,
+  "end": 43.06
+ },
+ {
+  "word": "Gertie",
+  "start": 43.06,
+  "end": 43.52
+ },
+ {
+  "word": "bad",
+  "start": 43.52,
+  "end": 43.8
+ },
+ {
+  "word": "luck",
+  "start": 43.8,
+  "end": 44.08
+ },
+ {
+  "word": "or",
+  "start": 44.08,
+  "end": 44.62
+ },
+ {
+  "word": "bad",
+  "start": 44.62,
+  "end": 44.96
+ },
+ {
+  "word": "engineering?",
+  "start": 44.96,
+  "end": 45.36
+ }
+]

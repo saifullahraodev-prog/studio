@@ -803,3 +803,4 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
 - `engine/stick/world.tsx`: flowing Water (waves, glints, whitecaps), Splash, Clouds, Wind, Fire, a suspension Bridge that gallops,
   twists (torsion, node at mid-span) and breaks, a Spaniel. `motion.tsx`: crawl, fallen.
 - Short #16 script + fact check + storyboard in `videos/2026-12-15-sb-tacoma/`. Waiting for: the owner's voice.
+- Voice in (45.9 s), synced, rendered + QC (46.7 s, -14.9 LUFS, clean), covers + upload sheet.

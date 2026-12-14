@@ -64,7 +64,7 @@ const wideCar = (t: number, lx: number, bp: BridgeProps) => { const d = deckAt(b
 // ---------------------------------------------------------------- shots
 // 1. COLD OPEN: This bridge is twisting itself apart, | and a man is crawling across it.
 const S1: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.5]), tw = 40 + 5 * Math.sin(t * 0.05);
+  const u = t / d, c = cutOf(u, [0.53]), tw = 40 + 5 * Math.sin(t * 0.05);
   const C = cd(t + 40, 240 - t * 0.12, tw);
   const me = onDeck(C, C.ox + (c === 0 ? 40 : 0));
   return <Lit l="morning">
@@ -104,7 +104,7 @@ const S2: ShotFn = ({ t, d }) => {
 };
 // 3. In wind, the road bounces like a wave. | Workers call it Galloping Gertie.
 const S3: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.55]);
+  const u = t / d, c = cutOf(u, [0.6]);
   if (c === 0) { const C = cd(t, 300 + t * 0.6, 0, 16, 2.2, 1500), lx = 290 + t * 0.75, me = onDeck(C, lx, 0.5);
     return <Lit l="morning">
       <Backdrop id="s3b" t={t} hz={1560} calm />
@@ -112,18 +112,18 @@ const S3: ShotFn = ({ t, d }) => {
         <Car x={me.x} y={me.y} s={0.34} id="s3car" t={t} moving dist={t * 1.65 * 2.2} tilt={me.rot} /></Lyr>
       <Lyr id="s3w" z={NEAR}><Wind t={t} n={8} op={0.35} speed={0.8} /></Lyr>
       <Screen><Tag x={60} y={1700} k={kk(u, 0.12, 0.3)} text="THE ROAD BOUNCES" size={52} /></Screen></Lit>; }
-  const v = (u - 0.55) / 0.45, bp: BridgeProps = { id: "", t, y: WIDE.y, xa: WIDE.xa, xb: WIDE.xb, gallop: 22, far: 16 };
+  const v = (u - 0.6) / 0.4, bp: BridgeProps = { id: "", t, y: WIDE.y, xa: WIDE.xa, xb: WIDE.xb, gallop: 22, far: 16 };
   return <Lit l="morning">
     <Backdrop id="s3b2" t={t} hz={1470} calm />
     <Lyr id="s3m2" z={0}><WideBridge id="s3br" t={t} gallop={22} />
       {[0, 1].map((i) => { const car = wideCar(t, 200 + i * 380 + t * (i ? -3 : 3), bp); return <Car key={i} x={car.x} y={car.y} s={0.12} id={`s3c${i}`} t={t} moving dist={t * 3} tilt={car.rot} flip={!!i} c={i ? "#7A2E2A" : "#2F3A4A"} />; })}</Lyr>
     <Lyr id="s3wk" z={-0.3}>{[0, 1].map((i) => <g key={i}>{ST({ t, x: 180 + i * 700, y: 2240, s: 1.25, id: `s3k${i}`, kit: WORKER, flip: !!i, expr: "laugh", look: i ? -6 : 6,
       pose: { ...idle(t, i * 1.7), armR: talk(t, i, [100, 40], 1.2) } })}</g>)}</Lyr>
-    <Screen><Burst x={540} y={1040} s={popS(t, (0.55 + 0.45 * 0.35) * d)} text="GALLOPING GERTIE" size={78} /></Screen></Lit>;
+    <Screen><Burst x={540} y={1040} s={popS(t, 0.71 * d)} text="GALLOPING GERTIE" size={78} /></Screen></Lit>;
 };
 // 4. November seventh. Forty-mile winds. | The road starts twisting.
 const S4: ShotFn = ({ t, d }) => {
-  const u = t / d, tw = 26 * kk(u, 0.45, 0.85), bp: BridgeProps = { id: "", t, y: WIDE.y, xa: WIDE.xa, xb: WIDE.xb, twist: tw, far: 16 };
+  const u = t / d, tw = 26 * kk(u, 0.55, 0.85), bp: BridgeProps = { id: "", t, y: WIDE.y, xa: WIDE.xa, xb: WIDE.xb, twist: tw, far: 16 };
   return <Lit l="morning">
     <Backdrop id="s4b" t={t} hz={1470} />
     <Lyr id="s4m" z={0}><WideBridge id="s4br" t={t} twist={tw} w={1.3} />
@@ -133,16 +133,16 @@ const S4: ShotFn = ({ t, d }) => {
 };
 // 5. Newspaper editor Leonard Coatsworth is driving across. | His car slides. | He jumps out.
 const S5: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.7]), C = cd(t + 120, 420, 22);
-  const slide = 60 * kk(u, 0.45, 0.68), cx = 420 - 8 + slide * 0.3, me = onDeck(C, cx, 0.62), cs = 0.9;
-  const drv = carPt(0, 0, cs, 0, -142), dog = carPt(0, 0, cs, -150, -142), jump = kk(u, 0.7, 0.86);
+  const u = t / d, c = cutOf(u, [0.77]), C = cd(t + 120, 420, 22);
+  const slide = 60 * kk(u, 0.56, 0.72), cx = 420 - 8 + slide * 0.3, me = onDeck(C, cx, 0.62), cs = 0.9;
+  const drv = carPt(0, 0, cs, 0, -142), dog = carPt(0, 0, cs, -150, -142), jump = kk(u, 0.77, 0.9);
   return <Lit l="morning">
     <Backdrop id="s5b" t={t} hz={1600} />
     <Lyr id="s5m" z={0}><CloseDeck c={C} id="s5cd" />
-      <g transform={`translate(${me.x} ${me.y}) rotate(${me.rot + (c === 0 ? 3 * Math.sin(t * 0.3) * kk(u, 0.45, 0.6) : 0)})`}>
+      <g transform={`translate(${me.x} ${me.y}) rotate(${me.rot + (c === 0 ? 3 * Math.sin(t * 0.3) * kk(u, 0.56, 0.66) : 0)})`}>
         <Car x={0} y={0} s={cs} id="s5car" part="back" t={t} />
-        {c === 0 && ST({ t, x: drv[0], y: drv[1] + 151, s: 0.55, id: "s5ld", kit: LEN, expr: u > 0.45 ? "shocked" : "worried", look: 6, pose: { ...REST, hipY: -60, armL: [70, 40], armR: [76, 34] } })}
-        <Spaniel x={dog[0]} y={dog[1]} s={0.4} t={t} bark={u > 0.45 ? 1 : 0.3} />
+        {c === 0 && ST({ t, x: drv[0], y: drv[1] + 151, s: 0.55, id: "s5ld", kit: LEN, expr: u > 0.56 ? "shocked" : "worried", look: 6, pose: { ...REST, hipY: -60, armL: [70, 40], armR: [76, 34] } })}
+        <Spaniel x={dog[0]} y={dog[1]} s={0.4} t={t} bark={u > 0.56 ? 1 : 0.3} />
         <Car x={0} y={0} s={cs} id="s5car" part="front" t={t} />
       </g>
       {c === 1 && (() => { const p = onDeck(C, cx + 25 + 30 * jump, 1.0); return <Tilt x={p.x} y={p.y} r={p.rot}>{ST({ t, x: p.x, y: p.y, s: 0.62, id: "s5lo", kit: LEN, expr: "scared", look: 4,
@@ -153,7 +153,7 @@ const S5: ShotFn = ({ t, d }) => {
 };
 // 6. His daughter's dog Tubby is still inside, | but he's thrown down before he reaches it.
 const S6: ShotFn = ({ t, d }) => {
-  const u = t / d, c = cutOf(u, [0.5]);
+  const u = t / d, c = cutOf(u, [0.47]);
   if (c === 0) { const cs = 1.7, pos = carPt(780, 2350, cs, -150, -146);
     return <Lit l="morning">
       <Backdrop id="s6b" t={t} hz={1500} />
@@ -162,7 +162,7 @@ const S6: ShotFn = ({ t, d }) => {
         <Spaniel x={pos[0] + 10} y={pos[1]} s={0.95} t={t} bark={1} />
         <Car x={780} y={2350} s={cs} id="s6car" part="front" t={t} /></g></Lyr>
       <Screen><Tag x={60} y={1640} k={kk(u, 0.1, 0.25)} text="TUBBY" size={70} /></Screen></Lit>; }
-  const v = (u - 0.5) / 0.5, C = cd(t + 200, 400, 30), fall = kk(v, 0.35, 0.6), me = onDeck(C, 380 - 10 * kk(v, 0, 0.35), 0.85), car = onDeck(C, 525, 0.5);
+  const v = (u - 0.47) / 0.53, C = cd(t + 200, 400, 30), fall = kk(v, 0.2, 0.45), me = onDeck(C, 380 - 10 * kk(v, 0, 0.35), 0.85), car = onDeck(C, 525, 0.5);
   return <Lit l="morning">
     <Backdrop id="s6b2" t={t} hz={1600} />
     <Lyr id="s6m2" z={0}><CloseDeck c={C} id="s6cd" />
@@ -170,7 +170,7 @@ const S6: ShotFn = ({ t, d }) => {
       <Tilt x={me.x} y={me.y} r={me.rot}>{ST({ t, x: me.x, y: me.y, s: 0.7, id: "s6l", kit: LEN, flip: false, expr: fall > 0.5 ? "scared" : "determined", look: 6,
         pose: mix(reach(t, kk(v, 0, 0.3), walk(t, 0, 0.3), [100, 10]), fallen(1), fall), fx: fall > 0.5 ? ["sweat"] : undefined })}</Tilt></Lyr>
     <Lyr id="s6w" z={NEAR}><Wind t={t} n={24} op={0.7} speed={2.6} dir={-1} /></Lyr>
-    <Screen><Tag x={60} y={1720} k={kk(v, 0.45, 0.6)} text="THROWN DOWN" size={56} /></Screen></Lit>;
+    <Screen><Tag x={60} y={1720} k={kk(v, 0.25, 0.4)} text="THROWN DOWN" size={56} /></Screen></Lit>;
 };
 // 7. So he crawls five hundred yards on his hands and knees.
 const S7: ShotFn = ({ t, d }) => {
@@ -184,7 +184,7 @@ const S7: ShotFn = ({ t, d }) => {
 };
 // 8. Then the middle crashes into the water, with his car.
 const S8: ShotFn = ({ t, d }) => {
-  const u = t / d, br = kk(u, 0.12, 0.55), bp: BridgeProps = { id: "", t, y: WIDE.y, xa: WIDE.xa, xb: WIDE.xb, twist: 26 * (1 - br), far: 16 };
+  const u = t / d, br = kk(u, 0.18, 0.55), bp: BridgeProps = { id: "", t, y: WIDE.y, xa: WIDE.xa, xb: WIDE.xb, twist: 26 * (1 - br), far: 16 };
   const car = wideCar(t, 470, bp), cfall = br * br * 1400;
   return <Lit l="morning">
     <Backdrop id="s8b" t={t} hz={1470} />
@@ -215,17 +215,17 @@ const S9: ShotFn = ({ t, d }) => {
       {ST({ t, x: 260, y: 2250, s: 1.35, id: "s9e1", kit: ENG, expr: "determined", look: 6, pose: { ...idle(t, 0.4), armR: talk(t, 0.3, [90, 30], 0.8) }, gr: "point" })}
       {ST({ t, x: 820, y: 2260, s: 1.3, id: "s9e2", kit: ENG2, flip: true, expr: "happy", look: -6, pose: idle(t, 1.6, { armL: [30, 80], armR: [20, 90] }) })}
     </Lyr>
-    <Screen><Tag x={60} y={1720} k={kk(u, 0.15, 0.3)} text="WIND TUNNEL TEST" size={60} /></Screen></Lit>;
+    <Screen><Tag x={60} y={1720} k={kk(u, 0.35, 0.5)} text="WIND TUNNEL TEST" size={60} /></Screen></Lit>;
 };
 // 10. So was Gertie bad luck, | or bad engineering?
 const S10: ShotFn = ({ t, d }) => {
   const u = t / d;
   return <Lit l="morning">
     <Backdrop id="s10b" t={t} hz={1470} /><Lyr id="s10f" z={1.4}><WideBridge id="s10br" t={t} broken={1} /></Lyr>
-    <Lyr id="s10m" z={0}>{ST({ t, x: 540, y: 2250, s: 1.9, id: "s10l", kit: LEN, expr: u > 0.55 ? "determined" : "worried", look: u > 0.55 ? 7 : -7,
+    <Lyr id="s10m" z={0}>{ST({ t, x: 540, y: 2250, s: 1.9, id: "s10l", kit: LEN, expr: u > 0.6 ? "determined" : "worried", look: u > 0.6 ? 7 : -7,
       pose: { ...idle(t, 0.3), armR: talk(t, 0.2, [70, 40], 0.8) } })}</Lyr>
     <Lyr id="s10w" z={NEAR}><Wind t={t} n={10} op={0.35} speed={1.5} dir={-1} /></Lyr>
-    <Screen><Tag x={60} y={1860} k={kk(u, 0.12, 0.24)} text="BAD LUCK?" size={60} /><Tag x={560} y={1860} k={kk(u, 0.5, 0.62)} text="BAD ENGINEERING?" size={52} />
+    <Screen><Tag x={60} y={1860} k={kk(u, 0.3, 0.4)} text="BAD LUCK?" size={60} /><Tag x={560} y={1860} k={kk(u, 0.6, 0.7)} text="BAD ENGINEERING?" size={52} />
       <Burst x={540} y={1650} s={popS(t, 0.78 * d) * 0.75} text="YOU DECIDE" size={86} /></Screen></Lit>;
 };
 
@@ -253,16 +253,16 @@ type K5 = [number, number, number, number, number];
 const C = (kr: K5[], whips?: number[], hits?: number[]): Cam => ({ f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, smooth: true, kr, whips, hits } as Cam);
 // estimates until the voice arrives: keys < 0.006 apart = a cut
 export const TACOMA_CAMS: Cam[] = [
-  C([[0, 600, 1420, 1.18, -2], [0.495, 520, 1460, 1.28, 2], [0.5, 560, 1400, 1.0, 0], [1, 540, 1420, 1.12, -1]], [], [0.5]),
-  C([[0, 460, 1300, 1.0, 0], [0.415, 620, 1340, 1.06, 0], [0.42, 540, 1200, 1.0, 0], [1, 540, 1280, 1.05, 0]], [0, 0.42], [0.74, 0.88]),
-  C([[0, 520, 1360, 1.0, 0], [0.545, 600, 1380, 1.08, 0], [0.55, 540, 1350, 1.0, 0], [1, 540, 1400, 1.06, 0]], [0.55], [0.7]),
-  C([[0, 540, 1300, 1.06, 0], [1, 560, 1380, 1.0, 0]], [0], [0.02, 0.24, 0.6]),
-  C([[0, 600, 1420, 1.0, 0], [0.695, 640, 1440, 1.1, 1], [0.7, 640, 1420, 1.0, 0], [1, 660, 1420, 1.08, 0]], [0, 0.7], [0.5, 0.78]),
-  C([[0, 460, 1780, 1.15, 0], [0.495, 430, 1790, 1.25, 0], [0.5, 560, 1450, 1.0, 0], [1, 560, 1480, 1.08, 2]], [0.5], [0.1, 0.72]),
-  C([[0, 540, 1440, 1.08, -1], [1, 540, 1420, 1.18, 1]], [0], [0.9]),
-  C([[0, 540, 1350, 1.0, 0], [0.4, 540, 1380, 1.06, 0], [1, 540, 1480, 0.96, 0]], [0], [0.42, 0.5]),
-  C([[0, 480, 1500, 1.0, 0], [1, 560, 1520, 1.1, 0]], [0], [0.2]),
-  C([[0, 540, 1450, 1.0, 0], [1, 540, 1420, 1.08, 0]], [0], [0.12, 0.5]),
+  C([[0, 600, 1420, 1.18, -2], [0.525, 520, 1460, 1.28, 2], [0.53, 560, 1400, 1.0, 0], [1, 540, 1420, 1.12, -1]], [], [0.53]),
+  C([[0, 460, 1300, 1.0, 0], [0.415, 620, 1340, 1.06, 0], [0.42, 540, 1200, 1.0, 0], [1, 540, 1280, 1.05, 0]], [0, 0.42], [0.72, 0.85]),
+  C([[0, 520, 1360, 1.0, 0], [0.595, 600, 1380, 1.08, 0], [0.6, 540, 1350, 1.0, 0], [1, 540, 1400, 1.06, 0]], [0.6], [0.71]),
+  C([[0, 540, 1300, 1.06, 0], [1, 560, 1380, 1.0, 0]], [0], [0.2, 0.58]),
+  C([[0, 600, 1420, 1.0, 0], [0.765, 640, 1440, 1.1, 1], [0.77, 640, 1420, 1.0, 0], [1, 660, 1420, 1.08, 0]], [0, 0.77], [0.58, 0.8]),
+  C([[0, 460, 1780, 1.15, 0], [0.465, 430, 1790, 1.25, 0], [0.47, 560, 1450, 1.0, 0], [1, 560, 1480, 1.08, 2]], [0.47], [0.6]),
+  C([[0, 540, 1440, 1.08, -1], [1, 540, 1420, 1.18, 1]], [0], [0.3]),
+  C([[0, 540, 1350, 1.0, 0], [0.4, 540, 1380, 1.06, 0], [1, 540, 1480, 0.96, 0]], [0], [0.27, 0.45]),
+  C([[0, 480, 1500, 1.0, 0], [1, 560, 1520, 1.1, 0]], [0], [0.47]),
+  C([[0, 540, 1450, 1.0, 0], [1, 540, 1420, 1.08, 0]], [0], [0.33, 0.66]),
 ];
 export const TACOMA_KEYS: string[][] = [
   ["bridge", "twisting", "crawling"], ["1940", "tacoma", "slim", "cheap"], ["wind", "wave", "galloping", "gertie"], ["november", "forty", "twisting"],
