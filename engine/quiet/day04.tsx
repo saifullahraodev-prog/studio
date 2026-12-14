@@ -268,15 +268,22 @@ const M6Faster: React.FC = () => {
 };
 /** DAY 70 · snow at night, breath clouds, footprints. */
 const M7Snow: React.FC = () => {
+  // one bar: he runs through the snow at night, steady now; a breath cloud on every other step, footprints stay where he landed
   const { f } = useClip();
-  const x = lerp(220, 600, f / 60), lean = 11;
-  const m = mouthW(x, GSTR, SSTR, lean);
+  const G = GSTR, s = SSTR, E = 0.6, X0 = 220;
+  const x = lerp(X0, 600, f / 60);
+  const step = runStride(E) * s / 2;                          // ground covered per footfall
+  const ph = (x - X0) / (runStride(E) * s) + 0.05;
+  const r = runCycle(ph, E);
+  const m = mouthW(x, G, s, r.lean);
+  const prints: number[] = [];
+  for (let px = X0 - 8 * step; px < x - 70; px += step) prints.push(px);
   return (
     <g>
       <Defs /><Street f={f} id="m7" look="snow" />
-      <SnowPrints x={x - 70} y={GSTR + 8} s={1} n={7} />
-      <RunAt x={x} G={GSTR} s={SSTR} f={f} build={1} sp={0.32} effort={0.55} brow={-0.4} />
-      <Breath x={m[0]} y={m[1]} s={1.3} t={(f % 16) / 16} />
+      {prints.map((px, i) => <ellipse key={i} cx={px} cy={G + 10 + (i % 2) * 16} rx={36} ry={9} fill="#5d6873" opacity={0.85} />)}
+      <Runner build={1} x={x} y={G} s={s} footRoll legsCustom={r.legs} lean={r.lean} armF={r.armF} armB={r.armB} eye="open" brow={-0.4} />
+      <Breath x={m[0]} y={m[1]} s={1.3} t={(ph * 2 % 2) / 2} />
     </g>
   );
 };
