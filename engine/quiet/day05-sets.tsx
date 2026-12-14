@@ -356,21 +356,229 @@ export const SetHospital: React.FC<{ f?: number; id?: string }> = ({ f = 0, id =
   );
 };
 
+/* ---------- 10) His childhood home, 1961: bare kitchen-room, door with a nail for the school bag ---------- */
+export const F_CHILD = 1660;
+export const NAIL: Pt = [760, 1020];             // the nail by the door (the bag is a prop)
+export const SetChildHome: React.FC<{ f?: number; id?: string }> = ({ f = 0, id = "ch" }) => {
+  const F = F_CHILD;
+  return (
+    <g>
+      <defs><Grad id={`${id}w`} stops={[[0, "#4a4844"], [1, "#5a5752"]]} /></defs>
+      <rect width={W} height={F} fill={`url(#${id}w)`} />
+      {/* patched plaster */}
+      {[[120, 300, 160, 90], [600, 520, 120, 70], [260, 1100, 140, 80]].map(([x, y, w, h], i) => <rect key={i} x={x} y={y} width={w} height={h} rx={10} fill="#625f59" opacity={0.6} />)}
+      {/* small window with morning light */}
+      <rect x={110} y={560} width={230} height={280} fill="#c9cfd4" {...ink(5)} />
+      <line x1={225} y1={560} x2={225} y2={840} stroke={INKC} strokeWidth={8} /><line x1={110} y1={700} x2={340} y2={700} stroke={INKC} strokeWidth={8} />
+      <Light id={`${id}win`} x={225} y={900} rx={420} ry={600} c="#fff3dc" o={0.3} />
+      {/* stove + shelf with a pot */}
+      <rect x={60} y={F - 330} width={260} height={330} fill="#2e3236" {...ink(5)} /><rect x={50} y={F - 346} width={280} height={20} fill="#3a3f45" {...ink(4)} />
+      <rect x={110} y={F - 250} width={160} height={110} rx={6} fill="#1e2124" {...ink(3)} />
+      <rect x={380} y={880} width={260} height={16} fill="#5a4636" {...ink(3)} />
+      <path d="M420,880 L420,830 Q470,810 520,830 L520,880 Z" fill="#6b7076" {...ink(3)} />
+      {/* worn table */}
+      <rect x={380} y={F - 270} width={300} height={22} fill="#6b5644" {...ink(4)} />
+      {[400, 650].map((x) => <rect key={x} x={x} y={F - 248} width={16} height={248} fill="#4a3a2e" />)}
+      {/* front door (right) + the nail */}
+      <rect x={830} y={F - 640} width={240} height={640} fill="#4f4136" {...ink(6)} />
+      {[0, 1, 2, 3].map((k) => <line key={k} x1={830 + 60 * (k + 0.5)} y1={F - 630} x2={830 + 60 * (k + 0.5)} y2={F} stroke="#3e3229" strokeWidth={4} />)}
+      <circle cx={860} cy={F - 320} r={10} fill="#9aa0a6" {...ink(3)} />
+      <circle cx={NAIL[0]} cy={NAIL[1]} r={7} fill="#9aa0a6" {...ink(3)} />
+      <Baseboard F={F} c="#3a3834" />
+      <Floor id={id} F={F} vp={[540, 900]} c1="#5a4c40" c2="#4a3e34" seam="#3a3028" />
+      <Vignette id={id} v={0.55} />
+    </g>
+  );
+};
+
+/* ---------- 11) Inside the night train, 1970: seat + window, platform lights slide past (speed = px per frame) ---------- */
+export const F_TRAIN = 1700;
+export const TWIN = { x: 140, y: 520, w: 800, h: 520 };   // the window
+export const SetTrainInside: React.FC<{ f?: number; id?: string; speed?: number }> = ({ f = 0, id = "ti", speed = 14 }) => {
+  const F = F_TRAIN, { x, y, w, h } = TWIN;
+  const off = (f * speed) % 420;
+  return (
+    <g>
+      <defs><Grad id={`${id}w`} stops={[[0, "#3a3e42"], [1, "#4a4e52"]]} /><clipPath id={`${id}c`}><rect x={x} y={y} width={w} height={h} rx={40} /></clipPath></defs>
+      <rect width={W} height={F} fill={`url(#${id}w)`} />
+      {/* outside: night, platform lamps sliding right-to-left */}
+      <g clipPath={`url(#${id}c)`}>
+        <rect x={x} y={y} width={w} height={h} fill="#0c1015" />
+        <NightCity x={x - 200} y={y + 200} w={w + 400} h={260} seed={47} lit={0.1} />
+        {Array.from({ length: 5 }).map((_, i) => { const lx = x + w + 200 - ((i * 420 + off) % (w + 600)); return <g key={i}><rect x={lx - 6} y={y + 60} width={12} height={h} fill="#2a2f34" /><ellipse cx={lx} cy={y + 70} rx={22} ry={8} fill="#fff3dc" /><Light id={`${id}ol${i}`} x={lx} y={y + 120} rx={120} ry={200} c="#fff3dc" o={0.3} /></g>; })}
+        <rect x={x} y={y} width={w} height={h} fill="#8fa3b3" opacity={0.08} />
+        <path d={`M${x + 80},${y + 40} L${x + 240},${y + h - 40}`} stroke="#fff" strokeWidth={14} opacity={0.06} />
+      </g>
+      <rect x={x} y={y} width={w} height={h} rx={40} fill="none" stroke="#2a2e32" strokeWidth={22} />
+      <rect x={x - 20} y={y + h + 10} width={w + 40} height={22} rx={6} fill="#5a5550" {...ink(4)} />
+      {/* luggage rack */}
+      <rect x={60} y={360} width={960} height={14} fill="#6b7076" {...ink(3)} />
+      {Array.from({ length: 12 }).map((_, i) => <line key={i} x1={80 + i * 80} y1={374} x2={80 + i * 80} y2={420} stroke="#6b7076" strokeWidth={4} />)}
+      <rect x={60} y={420} width={960} height={10} fill="#6b7076" {...ink(3)} />
+      {/* bench seat (he sits facing the window, seen from behind-side) */}
+      <rect x={120} y={1300} width={840} height={60} rx={20} fill="#5c4a40" {...ink(5)} />
+      <rect x={120} y={1360} width={840} height={F - 1360} fill="#4a3c34" {...ink(5)} />
+      <rect x={80} y={1150} width={60} height={F - 1150} rx={20} fill="#55453b" {...ink(4)} />
+      <Light id={`${id}c`} x={540} y={300} rx={600} ry={500} c="#fff3dc" o={0.14} />
+      <rect y={F} width={W} height={H - F} fill="#2a2724" />
+      <Vignette id={id} v={0.62} />
+    </g>
+  );
+};
+
+/* ---------- 12) Second-hand shop front, 1966: window display, the bike stand ---------- */
+export const F_SHOP5 = 1640;
+export const SetSecondHand: React.FC<{ f?: number; id?: string }> = ({ f = 0, id = "sh" }) => {
+  const F = F_SHOP5;
+  return (
+    <g>
+      <defs><Grad id={`${id}sk`} stops={[[0, "#8a96a2"], [1, "#d6d6d2"]]} /></defs>
+      <rect width={W} height={H} fill={`url(#${id}sk)`} />
+      <rect x={-20} y={380} width={W + 40} height={F - 380} fill="#6f6862" {...ink(5)} />
+      {/* sign */}
+      <rect x={80} y={480} width={920} height={110} rx={8} fill="#3a3632" {...ink(5)} />
+      <text x={540} y={556} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={52} letterSpacing={8} fill="#e8e2d6">BUY · SELL</text>
+      {/* awning */}
+      <path d="M60,620 L1020,620 L1060,730 L20,730 Z" fill="#8a847c" {...ink(5)} />
+      {Array.from({ length: 8 }).map((_, i) => <path key={i} d={`M${60 + i * 120},620 L${20 + i * 130},730 L${150 + i * 130},730 L${180 + i * 120},620 Z`} fill={i % 2 ? "#a8a299" : "#8a847c"} />)}
+      {/* shop window with clutter (clock, radio, lamp) */}
+      <rect x={80} y={790} width={560} height={560} fill="#2a2e33" {...ink(6)} />
+      <rect x={100} y={810} width={520} height={520} fill="#3e444a" />
+      <g transform="translate(200 1000)"><circle r={50} fill="#c9c5bd" {...ink(4)} /><line x1={0} y1={0} x2={0} y2={-34} stroke={INKC} strokeWidth={5} /></g>
+      <rect x={330} y={1120} width={180} height={110} rx={12} fill="#6b5a44" {...ink(4)} /><circle cx={380} cy={1175} r={30} fill="#3a3632" {...ink(3)} />
+      <path d="M520,1230 L560,1080 L600,1230 Z" fill="#a8a299" {...ink(3)} />
+      <rect x={100} y={1230} width={520} height={14} fill="#55504a" />
+      <path d={`M120,830 L300,1310`} stroke="#fff" strokeWidth={18} opacity={0.08} />
+      {/* door */}
+      <rect x={720} y={800} width={260} height={F - 800} fill="#3a3632" {...ink(6)} />
+      <rect x={750} y={840} width={200} height={300} fill="#5a646e" {...ink(3)} />
+      <rect x={770} y={880} width={160} height={50} rx={6} fill="#e8e2d6" {...ink(2)} />
+      <text x={850} y={915} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={26} fill={INKC}>OPEN</text>
+      <circle cx={950} cy={1240} r={12} fill="#c9c5bd" {...ink(3)} />
+      <Floor id={id} F={F} vp={[540, 900]} c1="#8a8680" c2="#7a7670" seam="#66625c" n={12} />
+      <rect x={0} y={1800} width={W} height={20} fill="#a09a92" {...ink(4)} />
+      <rect x={0} y={1820} width={W} height={H - 1820} fill="#4a4744" />
+      <Light id={`${id}sun`} x={900} y={260} rx={900} ry={900} c="#fff3dc" o={0.24} />
+      <Vignette id={id} v={0.42} />
+    </g>
+  );
+};
+
+/* ---------- 13) SPARE 1968: night classes at the kitchen table (small rented room, desk lamp) ---------- */
+export const F_STUDY = 1660;
+export const SetNightStudy: React.FC<{ f?: number; id?: string }> = ({ f = 0, id = "ns" }) => {
+  const F = F_STUDY;
+  return (
+    <g>
+      <rect width={W} height={F} fill="#23262a" />
+      {Array.from({ length: 18 }).map((_, i) => <rect key={i} x={i * 60} y={0} width={24} height={F} fill="#fff" opacity={0.018} />)}
+      {/* dark window */}
+      <rect x={640} y={500} width={300} height={360} fill="#0d1116" />
+      <NightCity x={640} y={680} w={300} h={180} seed={29} lit={0.12} />
+      <rect x={640} y={500} width={300} height={360} fill="none" stroke="#4a5057" strokeWidth={14} /><line x1={790} y1={500} x2={790} y2={860} stroke="#4a5057" strokeWidth={8} />
+      {/* wall calendar */}
+      <rect x={160} y={620} width={170} height={210} fill="#d8d2c6" {...ink(4)} /><rect x={160} y={620} width={170} height={44} fill="#8a847c" />
+      {Array.from({ length: 12 }).map((_, i) => <rect key={i} x={176 + (i % 4) * 38} y={680 + Math.floor(i / 4) * 44} width={26} height={30} fill="#b8b2a6" />)}
+      {/* table + lamp */}
+      <rect x={160} y={F - 300} width={760} height={24} fill="#5a4636" {...ink(4)} />
+      {[180, 880].map((x) => <rect key={x} x={x} y={F - 276} width={18} height={276} fill="#3e3028" />)}
+      <g transform={`translate(760 ${F - 300})`}><rect x={-50} y={-14} width={100} height={14} rx={6} fill="#3a3f45" {...ink(3)} /><path d="M0,-14 L-30,-170 L40,-220" fill="none" stroke="#3a3f45" strokeWidth={10} strokeLinecap="round" /><path d="M10,-250 L90,-210 L60,-170 L0,-200 Z" fill="#4a5057" {...ink(3)} /></g>
+      <Light id={`${id}l`} x={760} y={F - 320} rx={420} ry={260} c={WARM} o={0.5} />
+      {/* stacked books on the table */}
+      {[0, 1, 2].map((k) => <rect key={k} x={260 - k * 6} y={F - 324 - k * 24} width={170 + k * 8} height={24} fill={["#6b6f73", "#55595d", "#7a7670"][k]} {...ink(3)} />)}
+      <Baseboard F={F} c="#2a2d30" />
+      <Floor id={id} F={F} vp={[540, 900]} c1="#3a3632" c2="#2e2b28" seam="#201e1c" />
+      <Vignette id={id} v={0.66} />
+    </g>
+  );
+};
+
+/* ---------- 14) SPARE 1990: factory canteen, long tables, serving hatch, steam ---------- */
+export const F_CANT = 1660;
+export const SetCanteen: React.FC<{ f?: number; id?: string }> = ({ f = 0, id = "cn" }) => {
+  const F = F_CANT;
+  return (
+    <g>
+      <defs><Grad id={`${id}w`} stops={[[0, "#6a7270"], [1, "#7c8482"]]} /></defs>
+      <rect width={W} height={F} fill={`url(#${id}w)`} />
+      {/* tiled lower wall */}
+      <rect y={F - 600} width={W} height={600} fill="#8f9896" />
+      {Array.from({ length: 20 }).map((_, i) => <line key={i} x1={i * 60} y1={F - 600} x2={i * 60} y2={F} stroke="#7a8280" strokeWidth={2} />)}
+      {Array.from({ length: 10 }).map((_, j) => <line key={j} x1={0} y1={F - 600 + j * 60} x2={W} y2={F - 600 + j * 60} stroke="#7a8280" strokeWidth={2} />)}
+      {/* serving hatch */}
+      <rect x={120} y={640} width={560} height={300} fill="#3a3f45" {...ink(5)} />
+      <rect x={140} y={660} width={520} height={260} fill="#55595d" />
+      {Array.from({ length: 4 }).map((_, i) => { const k = ((f * 0.8 + i * 30) % 120) / 120; return <circle key={i} cx={260 + i * 100} cy={880 - k * 200} r={20 + k * 40} fill="#e8ecf0" opacity={0.35 * (1 - k)} />; })}
+      <rect x={100} y={940} width={600} height={30} fill="#9aa0a6" {...ink(4)} />
+      {/* clock + notice board */}
+      <g transform="translate(880 600)"><circle r={54} fill="#dfe3e6" {...ink(5)} /><line x1={0} y1={0} x2={0} y2={-36} stroke={INKC} strokeWidth={6} strokeLinecap="round" /><line x1={0} y1={0} x2={30} y2={0} stroke={INKC} strokeWidth={5} strokeLinecap="round" /></g>
+      <rect x={780} y={760} width={220} height={170} fill="#8a7a62" {...ink(4)} />
+      {[[800, 780], [880, 790], [830, 850], [920, 840]].map(([x, y], i) => <rect key={i} x={x} y={y} width={60} height={50} fill="#e8e2d6" {...ink(2)} />)}
+      {/* long table + benches (seen side-on) */}
+      <rect x={60} y={F + 40} width={960} height={26} fill="#a8a49c" {...ink(4)} />
+      {[100, 960].map((x) => <rect key={x} x={x} y={F + 66} width={18} height={180} fill="#4a4f55" />)}
+      <rect x={80} y={F + 140} width={920} height={20} fill="#6b6f73" {...ink(3)} />
+      {/* ceiling lamps */}
+      {[300, 780].map((x, i) => <g key={x}><line x1={x} y1={0} x2={x} y2={300} stroke="#222" strokeWidth={4} /><path d={`M${x - 70},340 L${x + 70},340 L${x + 40},300 L${x - 40},300 Z`} fill="#4a5057" {...ink(3)} /><Light id={`${id}l${i}`} x={x} y={800} rx={500} ry={800} c="#f3efe6" o={0.18} /></g>)}
+      <Baseboard F={F} c="#55595d" />
+      <rect y={F} width={W} height={H - F} fill="#5a5f5c" />
+      <Floor id={id} F={F} vp={[540, 900]} c1="#6a6f6c" c2="#5a5f5c" seam="#4a4f4c" n={10} />
+      <rect x={60} y={F + 40} width={960} height={26} fill="#a8a49c" {...ink(4)} />
+      {[100, 960].map((x) => <rect key={`l${x}`} x={x} y={F + 66} width={18} height={180} fill="#4a4f55" />)}
+      <rect x={80} y={F + 150} width={920} height={20} fill="#6b6f73" {...ink(3)} />
+      <Vignette id={id} v={0.5} />
+    </g>
+  );
+};
+
+/* ---------- 15) SPARE 2005: last day at work, factory floor, THANK YOU banner ---------- */
+export const F_RET = 1640;
+export const SetRetirement: React.FC<{ f?: number; id?: string }> = ({ f = 0, id = "rt" }) => {
+  const F = F_RET;
+  return (
+    <g>
+      <defs><Grad id={`${id}w`} stops={[[0, "#4a5056"], [1, "#5e646a"]]} /></defs>
+      <rect width={W} height={F} fill={`url(#${id}w)`} />
+      {/* high windows */}
+      {[60, 400, 740].map((x) => <g key={x}><rect x={x} y={180} width={280} height={300} fill="#a8b4be" {...ink(5)} />{[1, 2].map((k) => <line key={k} x1={x + k * 93} y1={180} x2={x + k * 93} y2={480} stroke={INKC} strokeWidth={6} />)}<line x1={x} y1={330} x2={x + 280} y2={330} stroke={INKC} strokeWidth={6} /></g>)}
+      <Light id={`${id}w1`} x={540} y={700} rx={800} ry={700} c="#f3efe6" o={0.2} />
+      {/* banner */}
+      <path d="M80,600 Q540,680 1000,600 L1000,700 Q540,780 80,700 Z" fill="#dcd6ca" {...ink(5)} />
+      <text x={540} y={700} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={62} letterSpacing={10} fill={INKC}>THANK YOU</text>
+      {/* machines along the back */}
+      {[[60, 1000, 300, 640], [760, 1060, 300, 580]].map(([x, y, w, h], i) => <g key={i}><rect x={x} y={y} width={w} height={h} fill="#3a4047" {...ink(5)} /><rect x={x + 30} y={y + 40} width={w - 60} height={120} fill="#2a2f34" {...ink(3)} /><circle cx={x + w / 2} cy={y + 280} r={60} fill="#55595d" {...ink(4)} /><rect x={x + 30} y={y + 400} width={60} height={30} fill="#c9a640" {...ink(3)} /></g>)}
+      {/* small table with a cake stand spot (the cake/gift are props) */}
+      <rect x={420} y={F - 230} width={240} height={20} fill="#6b5644" {...ink(4)} />
+      {[440, 630].map((x) => <rect key={x} x={x} y={F - 210} width={12} height={210} fill="#4a3a2e" />)}
+      <Baseboard F={F} c="#3a3f45" />
+      <Floor id={id} F={F} vp={[540, 900]} c1="#5a5f62" c2="#4a4f52" seam="#3a3f42" n={12} />
+      <rect y={F + 60} width={W} height={10} fill="#c9a640" opacity={0.35} />
+      <Vignette id={id} v={0.5} />
+    </g>
+  );
+};
+
 /* ---------- board ---------- */
 const SETS: { el: React.FC<{ f?: number; id?: string }>; name: string }[] = [
   { el: (p) => <SetLivingNow {...p} />, name: "NOW · living room (hook, reply)" },
+  { el: (p) => <SetChildHome {...p} />, name: "1961 · his childhood home (NEW)" },
   { el: (p) => <SetFactoryStreet {...p} mode="open" />, name: "1961 · school + factory gate" },
   { el: (p) => <SetPlatform {...p} />, name: "1970 · night train platform" },
+  { el: (p) => <SetTrainInside {...p} />, name: "1970 · inside the train (NEW)" },
   { el: (p) => <SetFactoryStreet {...p} mode="closed" />, name: "1979 · gate shut, rain" },
   { el: (p) => <SetHouseDoor {...p} door={0.6} />, name: "1979 · his front door, rain" },
   { el: (p) => <SetDocks {...p} />, name: "1963 · docks" },
+  { el: (p) => <SetSecondHand {...p} />, name: "1966 · selling the bike (NEW)" },
   { el: (p) => <SetRegistry {...p} />, name: "1974 · registry steps" },
   { el: (p) => <SetWatchYard {...p} />, name: "1980 · night watch yard" },
   { el: (p) => <SetRunStreet {...p} look="snow" />, name: "1985 · snow street (Day 4 set)" },
   { el: (p) => <SetHouseBuild {...p} />, name: "1992 · building the house" },
   { el: (p) => <SetHospital {...p} />, name: "2011 · hospital corridor" },
+  { el: (p) => <SetNightStudy {...p} />, name: "SPARE 1968 · night classes" },
+  { el: (p) => <SetCanteen {...p} />, name: "SPARE 1990 · factory canteen" },
+  { el: (p) => <SetRetirement {...p} />, name: "SPARE 2005 · last day at work" },
 ];
-export const D5SB_W = 2700, D5SB_H = 1660;
+export const D5SB_W = 2700, D5SB_H = 2430;
 export const Day05SetsBoard: React.FC = () => {
   const cw = 380, ch = 676, gx = 40;
   return (
