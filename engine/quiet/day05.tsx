@@ -105,16 +105,20 @@ const G_RIV = 1560;
 const RiverA: React.FC = () => {
   const { f } = useClip();
   // they wade left -> right; at f 66 she slips under, he grabs her arm (both hands) and pulls her up by f 104
-  const x = lerp(260, 560, clamp01(f / 120)), slip = win(f, 62, 72) * (1 - win(f, 92, 112)), grab = win(f, 66, 74);
-  const mx = x + 150, my = G_RIV + 260 * slip, ml = -30 * slip;
+  const x = lerp(260, 560, clamp01(f / 120)), down = win(f, 62, 72), rise = win(f, 92, 112), slip = down * (1 - rise), grab = win(f, 66, 74);
+  const mx = x + 170, my = G_RIV + 260 * slip, ml = 34 * slip;
   const wk = walk(f * 0.12, 0.5);
-  const hand: Pt = toW(mx, my, 1.3, false, ml, [-10, -470]);
+  // her hand comes up out of the water; he grabs the wrist and, as she rises, pulls it in to his chest
+  const handLow: Pt = toW(x + 170, G_RIV + 260, 1.3, false, 34, [-60, -440]);
+  const grip: Pt = rise > 0 ? [lerp(handLow[0], x + 95, rise), lerp(handLow[1], G_RIV - 290, rise)] : toW(mx, my, 1.3, false, ml, [-60, -440]);
+  const hand = grip;
+  const herArm: Arm = down > 0.3 ? reach(mx, my, 1.3, false, ml, grip, -0.4) : [[30, -300], [50, -350]];
   return (
     <g>
       <Defs /><Plate dark={0.04}><SetRiver f={f} id="r1" /></Plate>
       <Wading id="r1w" y={RIVER_Y} f={f} x0={x - 120} >
         <Stick x={mx} y={my} s={1.3} look={MOTHER56} shawl="#5c6268" lean={ml} legsCustom={wk.legs} eye={slip > 0.3 ? "shut" : "wide"} brow={1}
-          armF={slip > 0.3 ? [[-10, -400], [-10, -470]] : [[30, -300], [50, -350]]} armB={[[20, -300], [60, -340]]} />
+          armF={herArm} armB={[[20, -300], [60, -340]]} />
         <Stick x={x} y={G_RIV} s={0.95} look={GP_BOY} lean={10 + 14 * grab} legsCustom={wk.legs} eye="wide" brow={1}
           armF={grab > 0 ? la([[30, -300], [40, -260]], reach(x, G_RIV, 0.95, false, 10 + 14 * grab, hand, 0.6), grab) : [[30, -300], [40, -260]]}
           armB={grab > 0 ? la([[20, -300], [30, -260]], reach(x, G_RIV, 0.95, false, 10 + 14 * grab, [hand[0] - 10, hand[1] + 10], 0.6), grab) : [[20, -300], [30, -260]]} />
