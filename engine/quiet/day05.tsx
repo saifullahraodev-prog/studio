@@ -192,13 +192,21 @@ const FireC: React.FC = () => {
 /* ================= 4 · 1979 the flood ================= */
 const FloodA: React.FC = () => {
   const { f, d } = useClip();
-  const water = lerp(0.12, 0.72, clamp01(f / d)), wy = floodY(water), lift = win(f, 10, 30);
+  const water = lerp(0.12, 0.72, clamp01(f / d)), wy = floodY(water), lift = win(f, 14, 36);
   return (
     <g>
       <Defs /><Plate dark={0.06}><SetFloodRoom f={f} id="fa1" water={water} /></Plate>
       <Stick x={480} y={F_FROOM} s={1.15} look={WIFE} hairD={HAIR_LONG} eye="wide" brow={1} armF={[[30, -320], [60, -380]]} />
-      <Stick x={640} y={F_FROOM} s={1.2} look={GP_FATHER} eye="wide" brow={1} scar={1} armF={la(CRADLE.armF, HOLD_UP.armF, lift)} armB={la(CRADLE.armB, HOLD_UP.armB, lift)}
-        holdF={<Newborn x={la(CRADLE.armF, HOLD_UP.armF, lift)[1][0] - 6} y={la(CRADLE.armF, HOLD_UP.armF, lift)[1][1] - 34} s={0.5} f={f} />} />
+      {(() => {
+        // cradled at the chest, then lifted overhead; the baby swings out in front of his face, never across it
+        const out = 80 * Math.sin(Math.PI * lift);
+        const hF: Pt = [lerp(CRADLE2.armF[1][0], 100, lift) + out, lerp(CRADLE2.armF[1][1], HOLD_UP.armF[1][1], lift)];
+        const hB: Pt = [lerp(CRADLE2.armB[1][0], 76, lift) + out, lerp(CRADLE2.armB[1][1], HOLD_UP.armB[1][1], lift)];
+        const aF = armTo(hF, 0.7), aB = armTo(hB, 0.7);
+        const bx = hF[0] + lerp(-34, -4, lift), by = hF[1] + lerp(-20, -40, lift), br = lerp(27, -4, lift);
+        const baby = <Newborn x={bx} y={by} s={0.52} r={br} f={f} />;
+        return <Stick x={640} y={F_FROOM} s={1.2} look={GP_FATHER} eye="wide" brow={1} scar={1} armF={aF} armB={aB} holdM={lift < 0.35 ? baby : undefined} holdF={lift >= 0.35 ? baby : undefined} />;
+      })()}
       <Water f={f} y={wy} c="#3a4a58" c2="#26323c" o={0.86} />
       <path d={`M0,${wy} q40,-10 80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0`} transform={`translate(${-(f * 3) % 160} 0)`} stroke="#8fa3b3" strokeWidth={5} fill="none" opacity={0.7} />
     </g>
