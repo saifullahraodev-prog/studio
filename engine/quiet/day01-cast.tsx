@@ -76,6 +76,11 @@ export type StickProps = {
   /** Day 4: running shorts (bare lower legs) and a short-sleeved tee (bare forearms). */ shorts?: boolean; tee?: boolean;
   /** Day 4: race bib on the chest; the number shown. */ bib?: string;
   /** Day 4 running: shoes tip with the lower leg (foot stays square to the shin). Off = flat shoes as before. */ footRoll?: boolean;
+  /** Day 5: round glasses (old grandpa). */ glasses?: boolean;
+  /** Day 5: head shawl in this colour (1956 mother). */ shawl?: string;
+  /** Day 5: bridal veil (translucent, behind the head). */ veil?: boolean;
+  /** Day 5: dress skirt in this colour, waist to mid-shin. */ skirt?: string;
+  /** Day 5: burn scar on the front hand; 0 = none, 1 = scar, >1 = fresh burn with an orange glow (flashback). */ scar?: number;
 };
 
 const HAIR: Record<string, string> = {
@@ -101,7 +106,7 @@ export const Shoe: React.FC<{ x: number; y: number; c: string; worn?: boolean; i
 );
 
 export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "stand", lean = 0, tilt = 0,
-  armB = [[-6, -290], [-4, -212]], armF = [[6, -290], [8, -212]], holdF, holdB, dim = 1, shadow = false, legsCustom, eye = "open", ink = 3.2, worn, brow, tear, watch = 0, hood, cardigan, hairD, apron, bun, cap, wrap, belly = 0, shorts, tee, bib, footRoll }) => {
+  armB = [[-6, -290], [-4, -212]], armF = [[6, -290], [8, -212]], holdF, holdB, dim = 1, shadow = false, legsCustom, eye = "open", ink = 3.2, worn, brow, tear, watch = 0, hood, cardigan, hairD, apron, bun, cap, wrap, belly = 0, shorts, tee, bib, footRoll, glasses, shawl, veil, skirt, scar = 0 }) => {
   const L = legsCustom ?? LEGS[legs];
   const life = React.useContext(LifeCtx);
   const seed = life.on ? seedOf(x, y) : 0;
@@ -171,14 +176,19 @@ export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "s
         <Limb foot a={HIP} b={L.F[0]} c={L.F[1]} w={LW} col={front(shorts ? look.skin : look.bottom)} ink={ink} />
         {shorts && <Trunk a={HIP} b={L.F[0]} w={LW} col={front(look.bottom)} ink={ink} />}
         <Shoe x={L.F[1][0]} y={L.F[1][1]} c={front(look.shoe)} worn={worn} ink={ink} r={footRoll ? roll(L.F, L.off) : 0} />
+        {skirt && (() => { const fx = Math.max(L.F[0][0], L.B[0][0]) + 10, bx = Math.min(L.F[0][0], L.B[0][0]) - 10, by = Math.max(L.F[0][1], L.B[0][1]) + 50;
+          return <g transform={R}><path d={`M-26,-246 L26,-246 Q${fx + 24},${by - 40} ${fx + 30},${by} Q${(fx + bx) / 2},${by + 14} ${bx - 30},${by} Q${bx - 24},${by - 40} -26,-246 Z`} fill={front(skirt)} {...st} /></g>; })()}
         <g transform={`${R} translate(0 ${-2.2 * br})`}>
           {/* head */}
           <g transform={`rotate(${tilt + 1.2 * (brH - 0.5) * (life.on ? 1 : 0)} 4 -400)`}>
+            {veil && <path d="M-20,-482 C-70,-470 -96,-380 -110,-250 L-40,-250 C-52,-340 -40,-420 -4,-478 Z" fill="#f2f4f6" opacity={0.72} stroke={INKC} strokeWidth={ink} strokeOpacity={0.5} />}
             {bun && <circle cx={-44} cy={hy - 24} r={21} fill={front(look.hair)} stroke={INKC} strokeWidth={ink * 1.6} />}
             <circle cx={4} cy={hy} r={46} fill={front(look.skin)} {...st} />
             {(hairD ?? HAIR[look.style]) && <path d={hairD ?? HAIR[look.style]} fill={front(look.hair)} stroke={INKC} strokeWidth={ink * 1.6} strokeLinejoin="round" />}
             {cap && <path d="M-44,-452 C-46,-494 20,-506 44,-474 L72,-468 Q66,-456 44,-460 C14,-470 -20,-468 -44,-452 Z" fill={front("#5c6268")} stroke={INKC} strokeWidth={ink * 1.6} strokeLinejoin="round" />}
+            {shawl && <path d="M-56,-420 C-62,-500 30,-516 52,-462 L40,-458 C24,-488 -30,-488 -40,-432 C-42,-404 -36,-386 -24,-372 L-46,-366 C-58,-380 -58,-400 -56,-420 Z" fill={front(shawl)} stroke={INKC} strokeWidth={ink * 1.6} strokeLinejoin="round" />}
             {eyes()}
+            {glasses && <g fill="none" stroke={INKC} strokeWidth={3.2}><circle cx={24} cy={hy - 4} r={12} /><circle cx={46} cy={hy - 2} r={11} /><path d="M36,-445 L35,-445 M12,-446 L-24,-452" strokeLinecap="round" /><circle cx={24} cy={hy - 4} r={12} fill="#fff" fillOpacity={0.12} stroke="none" /></g>}
           </g>
           {/* front arm */}
           <Limb a={SH} b={armF[0]} c={armF[1]} w={AW} col={front(tee ? look.skin : look.top)} ink={ink} />
@@ -208,6 +218,10 @@ export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "s
               <circle cx={2} cy={0} r={17} fill="none" stroke={INKC} strokeWidth={3} />
             </g>;
           })()}
+          {scar > 0 && <g>
+            {scar > 1 && <circle cx={armF[1][0]} cy={armF[1][1]} r={30} fill="#ff7a2e" opacity={0.35 * Math.min(1, scar - 1)} />}
+            <path d={`M${armF[1][0] - 9},${armF[1][1] - 5} q8,-8 17,0 q-3,9 -12,9 q-7,-2 -5,-9 Z`} fill={scar > 1 ? "#e8805a" : "#d9b8ae"} stroke={INKC} strokeWidth={1.6} />
+          </g>}
           {holdF}
         </g>
       </g>

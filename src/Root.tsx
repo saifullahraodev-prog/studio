@@ -38,6 +38,8 @@ import { D4SB_H, D4SB_W, Day04SetFull, Day04SetsBoard } from "../engine/quiet/da
 import { YSB_H, YSB_W, YearsSetFull, YearsSetsBoard } from "../engine/quiet/shelf-years-sets";
 import { D5SB_H, D5SB_W, Day05SetFull, Day05SetsBoard } from "../engine/quiet/day05-sets";
 import { D5IB_H, D5IB_W, Day05ItemsBoard } from "../engine/quiet/day05-props";
+import { D5BH, D5BW, D5_FRAMES, Day05Board, Day05Shot, Day05Video } from "../engine/quiet/day05";
+import { D5CF_H, D5CF_W, D5CS_H, D5CS_W, Day05CastFaces, Day05CastSheet } from "../engine/quiet/day05-cast";
 import { D4IB_H, D4IB_W, Day04ItemsBoard } from "../engine/quiet/day04-props";
 import { D4CF_H, D4CF_W, D4CS_H, D4CS_W, D4RT_H, D4RT_W, Day04CastFaces, Day04CastSheet, Day04RunTest } from "../engine/quiet/day04-cast";
 import { D4BH, D4BW, D4_FRAMES, Day04Board, Day04Shot, Day04Video } from "../engine/quiet/day04";
@@ -238,6 +240,11 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="ShelfYearsSets" component={YearsSetsBoard} durationInFrames={1} fps={30} width={YSB_W} height={YSB_H} />
       <Composition id="ShelfYearsSetFull" component={YearsSetFull} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ i: 0 }} />
       <Composition id="Day05Sets" component={Day05SetsBoard} durationInFrames={1} fps={30} width={D5SB_W} height={D5SB_H} />
+      <Composition id="Day05Board" component={Day05Board} durationInFrames={1} fps={30} width={D5BW} height={D5BH} />
+      <Composition id="Day05Shot" component={Day05Shot} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ shot: 1 }} />
+      <Composition id="Day05Video" component={Day05Video} durationInFrames={D5_FRAMES} fps={60} width={1080} height={1920} defaultProps={{}} />
+      <Composition id="Day05Cast" component={Day05CastSheet} durationInFrames={1} fps={30} width={D5CS_W} height={D5CS_H} />
+      <Composition id="Day05CastFaces" component={Day05CastFaces} durationInFrames={1} fps={30} width={D5CF_W} height={D5CF_H} />
       <Composition id="Day05Items" component={Day05ItemsBoard} durationInFrames={1} fps={30} width={D5IB_W} height={D5IB_H} />
       <Composition id="Day05SetFull" component={Day05SetFull} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ i: 0 }} />
       <Composition id="Day04Sets" component={Day04SetsBoard} durationInFrames={1} fps={30} width={D4SB_W} height={D4SB_H} />
