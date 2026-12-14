@@ -54,3 +54,13 @@ Not a free-licence track: a YouTube Content ID claim is possible.
 
 New sound effects, all **Pixabay Content License** (free, no attribution required); URLs in `D:/shorts/_SoundLibrary/library.csv`:
 bread_bite ("bite in crunchy bread"), oven_open ("Oven Opening"), dough_thud ("Teig ausrollen"), crowd_murmur ("Crowd Murmuring").
+
+## Day 4 (FAST / the runner): same song + Pixabay sound effects (2026-12-14)
+
+Music: "ELECTROSOULS" by HARDX, NX!ZE, HRXSTAL, file supplied by the owner (used from 0:30.00), same as Day 3.
+Not a free-licence track: a YouTube Content ID claim is possible.
+
+New sound effects, all **Pixabay Content License** (free, no attribution required); URLs in `D:/shorts/_SoundLibrary/library.csv`:
+crowd_cheer ("Crowd Cheer and Applause"), crowd_cheer_long ("Crowd cheer in school auditorium"), applause_cheer ("Applause, cheer"),
+run_steps ("running sounds"), snow_steps ("Footsteps in thin snow"), car_splash ("Vehicle drive-by splashing on wet road"),
+water_splash ("Water splash"), panting ("Panting"), tape_snap ("Snap Sound").
