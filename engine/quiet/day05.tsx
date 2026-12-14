@@ -318,18 +318,18 @@ const M9Now: React.FC = () => {
 };
 
 /* ================= 6 · reply ================= */
-const RX = 470, TX2 = 840;   // where Grandpa sits down, facing the teen
+const RX = 430, TX2 = 880;   // where Grandpa sits down, facing the teen
 const ReplyA: React.FC = () => {
   const { f } = useClip();
   const down = win(f, 4, 40), take = win(f, 44, 60);
-  const s = 1.42, lean = lerp(16, 8, down);
+  const s = 1.42, lean = lerp(16, 8, down) + 10 * take;
   const legs = lerpLegs(STAND, SITFLOOR, down);
-  const teenHand: Pt = [TX2 - 175, G_LIV - 240];
+  const teenHand: Pt = toW(TX2, G_LIV, s, true, 6, [lerp(92, 150, take), lerp(-248, -326, take)], SITFLOOR.off);
   const knee: Arm = [[50, -300], [100, -250]];
   return (
     <g>
       <Defs /><Living f={f + 160} id="ra" />
-      <Stick x={TX2} y={G_LIV} s={s} flip look={TEEN} hood legsCustom={SITFLOOR} lean={6} eye="down" brow={1} tear={0.7} armF={[[50, -300], [lerp(92, 120, take), lerp(-248, -258, take)]]} armB={[[40, -304], [80, -254]]} />
+      <Stick x={TX2} y={G_LIV} s={s} flip look={TEEN} hood legsCustom={SITFLOOR} lean={6} eye="down" brow={1} tear={0.7} armF={[[50, -300], [lerp(92, 150, take), lerp(-248, -326, take)]]} armB={[[40, -304], [80, -254]]} />
       <Stick x={RX - 40 * (1 - down)} y={G_LIV} s={s} look={GP_OLD} cardigan glasses legsCustom={legs} lean={lean} eye="soft" brow={0.4}
         armF={la(la([[30, -300], [60, -250]], knee, down), reach(RX, G_LIV, s, false, lean, teenHand, 0.6, SITFLOOR.off), take)} armB={[[20, -300], [lerp(10, 90, down), lerp(-226, -240, down)]]} />
     </g>
@@ -341,7 +341,7 @@ const ReplyB: React.FC = () => {
     <g>
       <rect width={W} height={H} fill="#2a2622" />
       <rect width={W} height={H} fill="#d8c08a" opacity={0.06} />
-      <ScarHands x={560} y={960} s={0.92} sleeve={win(f, 10, 34)} f={f} />
+      <ScarHands x={690} y={980} s={1.6} sleeve={win(f, 10, 34)} f={f} />
     </g>
   );
 };
@@ -353,10 +353,10 @@ const ReplyC: React.FC = () => {
   return (
     <g>
       <Defs /><Living f={f + 220} id="rc" />
-      <Stick x={RX} y={G_LIV} s={s} look={GP_OLD} cardigan glasses legsCustom={SITFLOOR} lean={8} eye={f > 30 && f < 70 ? "soft" : "shut"} brow={0.3}
-        armF={reach(RX, G_LIV, s, false, 8, [tx - 175, G_LIV - 240], 0.6, SITFLOOR.off)} scar={1} />
+      <Stick x={RX} y={G_LIV} s={s} look={GP_OLD} cardigan glasses legsCustom={SITFLOOR} lean={18} eye={f > 30 && f < 70 ? "soft" : "shut"} brow={0.3}
+        armF={reach(RX, G_LIV, s, false, 18, toW(tx, G_LIV, s, true, lerp(6, 22, lean), [150, -326], SITFLOOR.off), 0.6, SITFLOOR.off)} scar={1} />
       <Stick x={tx} y={G_LIV} s={s} flip look={TEEN} hood legsCustom={SITFLOOR} lean={lerp(6, 22, lean)} tilt={lerp(-10 * up, 16, lean)} eye={lean > 0.5 ? "shut" : up > 0.5 ? "wide" : "down"} brow={1}
-        armF={[[50, -300], [124, -250]]} armB={[[40, -304], [80, -254]]} />
+        armF={[[60, -310], [150, -326]]} armB={[[40, -304], [80, -254]]} />
       <g opacity={win(f, 16, 26)}><Bubble x={200} y={760} w={640} lines={["MAYBE I WOULDN'T.", "TELL ME ANYWAY.", "I'VE GOT TIME."]} tail={[m[0] + 10, m[1] - 40]} fs={52} /></g>
     </g>
   );
