@@ -16,17 +16,61 @@ type Pt = [number, number];
 const Grad: React.FC<{ id: string; stops: [number, string, number?][]; x2?: number; y2?: number }> = ({ id, stops, x2 = 0, y2 = 1 }) => (
   <linearGradient id={id} x1="0" y1="0" x2={x2} y2={y2}>{stops.map(([o, c, a], i) => <stop key={i} offset={o} stopColor={c} stopOpacity={a ?? 1} />)}</linearGradient>
 );
-/** Billowing smoke column rising from (x, y). */
-export const Smoke: React.FC<{ f: number; x: number; y: number; s?: number; n?: number; c?: string; o?: number; drift?: number }> = ({ f, x, y, s = 1, n = 9, c = "#3a3d40", o = 0.8, drift = 120 }) => (
-  <g>{Array.from({ length: n }).map((_, i) => { const k = ((f * 0.5 + i * (140 / n)) % 140) / 140; return <circle key={i} cx={x + k * drift * s + Math.sin(i * 1.7 + f * 0.04) * 24 * s} cy={y - k * 700 * s} r={(50 + k * 150) * s} fill={c} opacity={o * (1 - k * 0.8)} />; })}</g>
-);
-/** Flickering flame tongues, base at (x, y). */
-export const Flames: React.FC<{ f: number; x: number; y: number; w: number; h: number; seed?: number }> = ({ f, x, y, w, h, seed = 5 }) => {
-  const r = rng(seed); const n = Math.max(3, Math.round(w / 40));
+/** Turbulent smoke plume rising from (x, y): puffs warped by feTurbulence + displacement + blur, charcoal fading to clear, warm at the base. */
+export const Smoke: React.FC<{ f: number; x: number; y: number; id: string; s?: number; n?: number; o?: number; drift?: number; rise?: number; seed?: number }> = ({ f, x, y, id, s = 1, n = 12, o = 0.9, drift = 160, rise = 760, seed = 3 }) => {
+  const top = y - rise * s;
   return (
-    <g>{Array.from({ length: n }).map((_, i) => { const ph = r() * 6, hh = h * (0.55 + 0.45 * Math.abs(Math.sin(f * 0.35 + ph))); const cx = x - w / 2 + (i + 0.5) * (w / n); return (
-      <g key={i}><path d={`M${cx - 26},${y} Q${cx - 30},${y - hh * 0.5} ${cx + Math.sin(f * 0.3 + ph) * 12},${y - hh} Q${cx + 30},${y - hh * 0.5} ${cx + 26},${y} Z`} fill={FIRE} opacity={0.85} />
-        <path d={`M${cx - 12},${y} Q${cx - 14},${y - hh * 0.3} ${cx},${y - hh * 0.55} Q${cx + 14},${y - hh * 0.3} ${cx + 12},${y} Z`} fill={FIRE2} /></g>); })}</g>
+    <g>
+      <defs>
+        <filter id={`${id}sf`} x="-60%" y="-60%" width="220%" height="220%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.011 0.018" numOctaves={3} seed={seed} result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale={110 * s} xChannelSelector="R" yChannelSelector="G" />
+          <feGaussianBlur stdDeviation={9 * s} />
+        </filter>
+        <linearGradient id={`${id}sg`} gradientUnits="userSpaceOnUse" x1={0} y1={y} x2={0} y2={top}>
+          <stop offset="0" stopColor="#6a3416" stopOpacity={0.95} />
+          <stop offset="0.14" stopColor="#1a1a1a" stopOpacity={0.95} />
+          <stop offset="0.55" stopColor="#262626" stopOpacity={0.6} />
+          <stop offset="1" stopColor="#3a3a3a" stopOpacity={0} />
+        </linearGradient>
+      </defs>
+      <g filter={`url(#${id}sf)`} opacity={o}>
+        {Array.from({ length: n }).map((_, i) => { const k = ((f * 0.45 + i * (150 / n)) % 150) / 150; const w = (40 + k * 170) * s;
+          return <ellipse key={i} cx={x + k * drift * s + Math.sin(i * 1.9 + f * 0.035) * 30 * s} cy={y - k * rise * s} rx={w} ry={w * 0.8} fill={`url(#${id}sg)`} />; })}
+      </g>
+    </g>
+  );
+};
+/** Organic layered fire: curved bezier tongues of varied height/lean in 3 colour layers, a blurred bloom behind, and rising embers. Base at (x, y). */
+export const Flames: React.FC<{ f: number; x: number; y: number; w: number; h: number; id: string; seed?: number; embers?: number; lean?: number }> = ({ f, x, y, w, h, id, seed = 5, embers = 20, lean = 0 }) => {
+  const r = rng(seed); const n = Math.max(4, Math.round(w / 26));
+  const T = Array.from({ length: n }, (_, i) => { const ph = r() * 6.28, hk = 0.45 + r() * 0.55, wk = 0.8 + r() * 0.5, lk = (r() - 0.5) * 0.5;
+    const t = (i + 0.5) / n; const edge = Math.sin(t * Math.PI);          // taller in the middle
+    const hh = h * hk * (0.35 + 0.65 * edge) * (0.8 + 0.2 * Math.sin(f * 0.37 + ph) + 0.08 * Math.sin(f * 0.91 + ph * 2));
+    return { cx: x - w / 2 + t * w, hh, bw: (w / n) * 1.15 * wk, ln: (lk + lean) * hh + Math.sin(f * 0.29 + ph) * hh * 0.12 }; });
+  const tongue = (q: { cx: number; hh: number; bw: number; ln: number }, kh: number, kw: number) => {
+    const hh = q.hh * kh, bw = q.bw * kw, tx = q.cx + q.ln * kh, ty = y - hh;
+    return `M${q.cx - bw},${y} C${q.cx - bw * 1.15},${y - hh * 0.4} ${tx - bw * 0.7},${y - hh * 0.72} ${tx},${ty} C${tx + bw * 0.45},${y - hh * 0.66} ${q.cx + bw * 1.1},${y - hh * 0.35} ${q.cx + bw},${y} Z`;
+  };
+  const er = rng(seed + 50);
+  const E = Array.from({ length: embers }, () => ({ x0: x + (er() - 0.5) * w, sp: 0.6 + er() * 0.9, ph: er() * 100, sz: 2 + er() * 5, c: er() > 0.5 ? "#ffae00" : "#fff099", sw: 20 + er() * 50 }));
+  return (
+    <g>
+      <defs><filter id={`${id}fb`} x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation={Math.max(14, w * 0.12)} /></filter>
+        <filter id={`${id}eb`} x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation={2.5} /></filter></defs>
+      {/* warm bloom */}
+      <g filter={`url(#${id}fb)`}>
+        <ellipse cx={x} cy={y - h * 0.35} rx={w * 0.75} ry={h * 0.7} fill="#ff6a00" opacity={0.55} />
+        {T.map((q, i) => <path key={i} d={tongue(q, 1.1, 1.3)} fill="#ff8c00" opacity={0.6} />)}
+      </g>
+      {T.map((q, i) => <path key={`o${i}`} d={tongue(q, 1, 1)} fill="#d93800" />)}
+      {T.map((q, i) => <path key={`m${i}`} d={tongue(q, 0.72, 0.72)} fill="#ff8c00" />)}
+      {T.map((q, i) => <path key={`c${i}`} d={tongue(q, 0.36, 0.46)} fill="#fff3b0" />)}
+      <ellipse cx={x} cy={y - 4} rx={w * 0.5} ry={10} fill="#fff3b0" opacity={0.7} filter={`url(#${id}eb)`} />
+      {/* embers drifting up */}
+      {E.map((e, i) => { const k = ((f * e.sp + e.ph) % 90) / 90; const ex = e.x0 + Math.sin(k * 6 + i) * e.sw + k * 40; const ey = y - h * 0.4 - k * h * 3;
+        return <g key={`e${i}`} opacity={(1 - k) * 0.95}><circle cx={ex} cy={ey} r={e.sz * 1.8} fill={e.c} opacity={0.35} filter={`url(#${id}eb)`} /><circle cx={ex} cy={ey} r={e.sz * (1 - k * 0.5)} fill={e.c} /></g>; })}
+    </g>
   );
 };
 /** Water surface band with moving ripples. Everything below `y` is water. Draw it again IN FRONT of waders. */
@@ -48,18 +92,24 @@ export const SetRiver: React.FC<{ f?: number; id?: string }> = ({ f = 0, id = "r
       <defs><Grad id={`${id}sk`} stops={[[0, "#080b10"], [0.65, "#1a1e26"], [0.82, "#4a2a1c"], [1, "#2a1a14"]]} /></defs>
       <rect width={W} height={H} fill={`url(#${id}sk)`} />
       {/* the far village on fire */}
-      <Light id={`${id}gl`} x={620} y={1060} rx={700} ry={300} c={FIRE} o={0.45 + 0.08 * Math.sin(f * 0.3)} />
-      <Smoke f={f} x={520} y={1040} s={0.7} c="#2a2220" o={0.7} />
-      <Smoke f={f + 40} x={760} y={1050} s={0.55} c="#2a2220" o={0.6} />
-      {[[380, 60, 70], [460, 80, 90], [560, 70, 60], [640, 90, 80], [740, 60, 70], [820, 70, 60]].map(([x, w, h], i) => <path key={i} d={`M${x},1110 L${x},${1110 - h} L${x + w / 2},${1110 - h - 40} L${x + w},${1110 - h} L${x + w},1110 Z`} fill="#140e0c" />)}
-      <Flames f={f} x={470} y={1110} w={110} h={70} seed={3} /><Flames f={f + 7} x={680} y={1110} w={140} h={90} seed={9} />
-      {/* far bank */}
+      <Light id={`${id}gl`} x={620} y={1080} rx={760} ry={330} c={FIRE} o={0.5 + 0.08 * Math.sin(f * 0.3)} />
+      <Smoke f={f} x={500} y={1080} id={`${id}s1`} s={0.75} drift={140} seed={4} />
+      <Smoke f={f + 50} x={720} y={1085} id={`${id}s2`} s={0.65} drift={180} seed={9} />
+      <Flames f={f} x={470} y={1112} w={150} h={130} id={`${id}f1`} seed={3} embers={12} lean={0.1} />
+      <Flames f={f + 7} x={690} y={1112} w={190} h={160} id={`${id}f2`} seed={9} embers={14} lean={0.15} />
+      {[[380, 60, 70], [460, 80, 90], [560, 70, 60], [640, 90, 80], [740, 60, 70], [820, 70, 60]].map(([x, w, h], i) => { const d = `M${x},1112 L${x},${1112 - h} L${x + w / 2},${1112 - h - 40} L${x + w},${1112 - h} L${x + w},1112`; return <g key={i}><path d={d + " Z"} fill="#140e0c" /><path d={`M${x},${1112 - h} L${x + w / 2},${1112 - h - 40} L${x + w},${1112 - h}`} fill="none" stroke={FIRE2} strokeWidth={3} opacity={0.55 + 0.15 * Math.sin(f * 0.4 + i)} /></g>; })}
+      {/* far bank with a warm rim along the horizon */}
       <path d={`M0,1140 Q300,1100 540,1120 T1080,1110 L1080,${RIVER_Y} L0,${RIVER_Y} Z`} fill="#141a16" />
+      <path d={`M0,1140 Q300,1100 540,1120 T1080,1110`} fill="none" stroke={FIRE} strokeWidth={4} opacity={0.45} />
+      <defs><filter id={`${id}rb`}><feGaussianBlur stdDeviation={10} /></filter></defs>
+      <path d={`M80,1128 Q300,1100 540,1120 T1000,1112`} fill="none" stroke={FIRE} strokeWidth={22} opacity={0.3} filter={`url(#${id}rb)`} />
       {/* the river */}
       <Water f={f} y={RIVER_Y} c="#22303c" c2="#141c24" />
       {Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M${((i * 230 - f * 2) % 1300) + 1100 - 1300},${1400 + i * 50} q40,-14 80,0 t80,0`} stroke="#4a6070" strokeWidth={4} fill="none" opacity={0.6} />)}
-      {/* the orange glow reflected on the water: broken horizontal streaks */}
-      {Array.from({ length: 9 }).map((_, i) => { const y = RIVER_Y + 20 + i * 34, w = 300 - i * 22 + 30 * Math.sin(f * 0.3 + i); return <rect key={i} x={620 - w / 2 + Math.sin(f * 0.2 + i * 2) * 20} y={y} width={w} height={8} rx={4} fill={FIRE} opacity={0.32 - i * 0.03} />; })}
+      {/* firelight shimmering on the water: thin wavy streaks that break up and fade with depth */}
+      {Array.from({ length: 16 }).map((_, i) => { const t = i / 15, y = RIVER_Y + 14 + Math.pow(t, 1.3) * 420; const w = (340 - t * 160) * (0.85 + 0.15 * Math.sin(f * 0.25 + i * 1.7)); const cx = 590 + Math.sin(f * 0.17 + i * 2.3) * (14 + t * 30); const amp = 3 + t * 5;
+        const seg = 18 + t * 26, gap = 10 + t * 40;
+        return <path key={i} d={`M${cx - w / 2},${y} q${w / 8},${-amp} ${w / 4},0 t${w / 4},0 t${w / 4},0 t${w / 4},0`} fill="none" stroke={i % 3 === 0 ? "#ffcf6a" : FIRE} strokeWidth={Math.max(2, 7 - t * 5)} strokeLinecap="round" strokeDasharray={`${seg} ${gap}`} strokeDashoffset={-f * 2 - i * 13} opacity={(0.75 - t * 0.6) * (0.8 + 0.2 * Math.sin(f * 0.5 + i))} />; })}
       {/* near bank: mud + reeds */}
       <path d={`M-20,${BANK_Y - 30} Q300,${BANK_Y - 70} 640,${BANK_Y - 20} T1100,${BANK_Y - 10} L1100,${H} L-20,${H} Z`} fill="#2a2620" {...ink(5)} />
       {Array.from({ length: 22 }).map((_, i) => { const r = rng(i + 300); const x = r() * W, y = BANK_Y - 20 + r() * 40, h = 80 + r() * 120; return <path key={i} d={`M${x},${y} Q${x + 8},${y - h / 2} ${x + (r() - 0.5) * 40},${y - h}`} stroke="#3a3a2c" strokeWidth={6} fill="none" strokeLinecap="round" />; })}
@@ -74,16 +124,30 @@ export const F_FAC5 = 1640, FAC_GATE5 = 800;
 export const SetFactoryFire: React.FC<{ f?: number; id?: string; fire?: number }> = ({ f = 0, id = "ff", fire = 1 }) => (
   <g>
     <SetFactoryStreet f={f} id={id} mode="open" />
-    <rect width={W} height={H} fill="#1a1412" opacity={0.45} />
-    {/* fire glow inside the gate + over the wall */}
-    <rect x={FAC_GATE5 - 170} y={1060} width={340} height={F_FAC5 - 1060} fill={FIRE_D} opacity={0.55 * fire} />
-    <Flames f={f} x={FAC_GATE5} y={F_FAC5 - 40} w={300} h={260 * fire} seed={4} />
-    <Flames f={f + 5} x={700} y={1120} w={220} h={140 * fire} seed={8} />
-    <Flames f={f + 9} x={980} y={1100} w={200} h={160 * fire} seed={12} />
-    <Light id={`${id}fg`} x={FAC_GATE5} y={1300} rx={620} ry={520} c={FIRE} o={(0.38 + 0.08 * Math.sin(f * 0.4)) * fire} />
-    <Smoke f={f} x={700} y={1100} s={1.1} c="#2a2a2c" o={0.85} drift={200} />
-    <Smoke f={f + 30} x={980} y={1080} s={1} c="#323234" o={0.8} drift={160} />
-    <Smoke f={f + 60} x={875} y={260} s={0.9} c="#2a2a2c" o={0.75} drift={240} />
+    <defs><linearGradient id={`${id}dk`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#080606" stopOpacity={0.9} /><stop offset="0.5" stopColor="#120c0a" stopOpacity={0.78} /><stop offset="1" stopColor="#120c0a" stopOpacity={0.55} /></linearGradient></defs>
+    <rect width={W} height={H} fill={`url(#${id}dk)`} />
+    <defs>
+      <linearGradient id={`${id}gt`} x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#ff8c00" stopOpacity={0.85} /><stop offset="0.5" stopColor="#d93800" stopOpacity={0.6} /><stop offset="1" stopColor="#3a1408" stopOpacity={0.5} /></linearGradient>
+      <radialGradient id={`${id}wb`} cx={FAC_GATE5} cy={1380} r={520} gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#ff8c00" stopOpacity={0.5} /><stop offset="1" stopColor="#ff8c00" stopOpacity={0} /></radialGradient>
+      <linearGradient id={`${id}se`} x1="1" y1="0" x2="0" y2="0"><stop offset="0" stopColor="#ff8c00" stopOpacity={0.55} /><stop offset="1" stopColor="#ff8c00" stopOpacity={0} /></linearGradient>
+      <radialGradient id={`${id}pv`} cx={FAC_GATE5} cy={F_FAC5 + 60} r={520} gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#ff9a2a" stopOpacity={0.6} /><stop offset="1" stopColor="#ff9a2a" stopOpacity={0} /></radialGradient>
+    </defs>
+    {/* fire inside the gate */}
+    <rect x={FAC_GATE5 - 170} y={1060} width={340} height={F_FAC5 - 1060} fill={`url(#${id}gt)`} opacity={fire} />
+    {/* bounce light: brick wall, the school's right edge + windows, the pavement */}
+    <rect x={430} y={1120} width={680} height={F_FAC5 - 1120} fill={`url(#${id}wb)`} opacity={(0.9 + 0.1 * Math.sin(f * 0.5)) * fire} style={{ mixBlendMode: "screen" }} />
+    <rect x={300} y={760} width={120} height={F_FAC5 - 760} fill={`url(#${id}se)`} opacity={(0.85 + 0.15 * Math.sin(f * 0.45)) * fire} style={{ mixBlendMode: "screen" }} />
+    <line x1={419} y1={770} x2={419} y2={F_FAC5} stroke={FIRE2} strokeWidth={5} opacity={0.6 * fire} />
+    {[[280, 840, 0.4], [280, 1040, 0.5], [40, 840, 0.14], [40, 1040, 0.18]].map(([wx, wy, k], i) => <g key={i} opacity={k * fire * (0.85 + 0.15 * Math.sin(f * 0.6 + i))}><rect x={wx} y={wy} width={100} height={130} fill="#ff8c00" style={{ mixBlendMode: "screen" }} /><line x1={wx + 100} y1={wy} x2={wx + 100} y2={wy + 130} stroke="#ffcf6a" strokeWidth={5} /><path d={`M${wx + 70},${wy + 10} L${wx + 30},${wy + 120}`} stroke="#fff3b0" strokeWidth={6} opacity={0.6} /></g>)}
+    <rect x={0} y={F_FAC5} width={W} height={H - F_FAC5} fill={`url(#${id}pv)`} opacity={fire} style={{ mixBlendMode: "screen" }} />
+    {Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M${FAC_GATE5 - 140 + i * 50 + Math.sin(f * 0.3 + i) * 8},${F_FAC5 + 30 + i * 22} l${50 - i * 4},0`} stroke="#ffae00" strokeWidth={4} strokeLinecap="round" opacity={(0.5 - i * 0.06) * fire} />)}
+    <Flames f={f} x={FAC_GATE5} y={F_FAC5 - 30} w={310} h={300 * fire} id={`${id}fl1`} seed={4} embers={22} />
+    <Flames f={f + 5} x={700} y={1122} w={230} h={170 * fire} id={`${id}fl2`} seed={8} embers={14} lean={0.12} />
+    <Flames f={f + 9} x={985} y={1102} w={210} h={190 * fire} id={`${id}fl3`} seed={12} embers={14} lean={0.18} />
+    <Light id={`${id}fg`} x={FAC_GATE5} y={1300} rx={640} ry={540} c={FIRE} o={(0.34 + 0.08 * Math.sin(f * 0.4)) * fire} />
+    <Smoke f={f} x={700} y={1110} id={`${id}sm1`} s={1.15} drift={220} seed={5} />
+    <Smoke f={f + 35} x={985} y={1090} id={`${id}sm2`} s={1.05} drift={180} seed={11} />
+    <Smoke f={f + 70} x={875} y={280} id={`${id}sm3`} s={0.9} drift={260} rise={600} seed={17} />
     {/* fire alarm bell on the gate post */}
     <g transform={`translate(${FAC_GATE5 + 200} 1080)`}><circle r={30} fill="#c9a640" {...ink(4)} /><circle r={8} fill={INKC} /></g>
     <Vignette id={`${id}v`} v={0.5} />
