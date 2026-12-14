@@ -11,7 +11,7 @@ import type { LegSet } from "./people";
 import { Bubble, Cool, Defs, Motes, Plate, Pop, breathe } from "./day01";
 import { CLUB, KID, KID2, Runner, SPEC_A, SPEC_B, VOLUNTEER, run, runCycle, runStride } from "./day04-cast";
 import { Awl, Belt, Breath, Car, FastCaption, FinishTape, HangingShoes, IcePack, KidBike, MarathonFlyer, Medal, Pant, Shoe, ShoePair, SnowPrints, SoleHole, Splash } from "./day04-props";
-import { HookSide } from "./day04-hook";
+import { HookSide, EndSide } from "./day04-hook";
 import { BLUE } from "./day04-sets";
 import { INKC } from "./day01-sets";
 import { LifeCtx, OUT_FPS, antic, authorF, camEase, secF, sp, stag } from "./motion";
@@ -339,30 +339,38 @@ const M9Ice: React.FC = () => {
 };
 /** DAY 181 · ties his laces anyway (close on the shoe). */
 const M10Laces: React.FC = () => {
+  // half a bar: bent right over the shoe he ties the laces (two loops), then tugs them tight
   const { f } = useClip();
-  const lean = 24;
-  const foot: Pt = [BEDX + 150 * BEDS, BEDG];
-  const pull = (Math.sin(f * 0.6) + 1) / 2;
+  const lean = 52, tilt = 20;
+  const knot: Pt = [BEDX + 118 * BEDS, BEDG - 36];
+  const a = Math.min(f, 18) * 0.75, tug = clamp01(antic(f, 18, 25, 0.2, 3));
+  const hF: Pt = f < 18 ? [knot[0] + 20 + Math.cos(a) * 22, knot[1] - 12 + Math.sin(a) * 14] : [knot[0] + 20 + 50 * tug, knot[1] - 14 - 26 * tug];
+  const hB: Pt = f < 18 ? [knot[0] - 16, knot[1] - 8] : [knot[0] - 16 - 44 * tug, knot[1] - 12 - 22 * tug];
   return (
     <g>
       <Defs /><Flat f={f} id="m10" />
-      <Runner build={1} x={BEDX} y={BEDG} s={BEDS} legs="sit" eye="down" brow={-0.6} lean={lean} tilt={18}
-        armF={reach(BEDX, BEDG, BEDS, false, lean, [foot[0] + 20 + pull * 30, foot[1] - 40 - pull * 20], 0.9, 105)} armB={reach(BEDX, BEDG, BEDS, false, lean, [foot[0] - 10 - pull * 20, foot[1] - 36], 0.9, 105)} />
+      <Runner build={1} x={BEDX} y={BEDG} s={BEDS} legs="sit" eye="down" brow={-0.6} lean={lean} tilt={tilt}
+        armF={reach(BEDX, BEDG, BEDS, false, lean, hF, 0.9, 105)} armB={reach(BEDX, BEDG, BEDS, false, lean, hB, 0.9, 105)} />
+      <path d={`M${knot[0]},${knot[1]} Q${(knot[0] + hF[0]) / 2},${knot[1] + 10} ${hF[0]},${hF[1]} M${knot[0]},${knot[1]} Q${(knot[0] + hB[0]) / 2},${knot[1] + 10} ${hB[0]},${hB[1]}`} fill="none" stroke="#f2f4f6" strokeWidth={5} strokeLinecap="round" />
     </g>
   );
 };
 /** DAY 300 · top of the hill at sunrise, catching his breath, looking at the city. */
 const M11Hill: React.FC = () => {
+  // one bar: he runs up the last of the hill (~1 s), stops on top, hands on hips, chest heaving, looking out over the city
   const { f } = useClip();
-  const t = win(f, 0, 30);
-  const x = lerp(430, 700, t), G = x >= 560 ? F_HILL : hillY(x), s = 1.8;
-  const arrived = f > 30;
+  const s = 1.8, E = 0.75, X0 = 300, X1 = 700;
+  const u = clamp01(f / 32), x = lerp(X0, X1, 1 - Math.pow(1 - u, 1.6));
+  const G = x >= 560 ? F_HILL : hillY(x);
+  const r = runCycle((x - X0) / (runStride(E) * s), E);
+  const stop = sp(f, 28, 42);
+  const heave = Math.sin(f * 0.5) * stop;
+  const HIPF: Arm = [[34, -296], [34, -232]], HIPB: Arm = [[-30, -296], [-26, -232]];
   return (
     <g>
       <Defs /><Plate dark={0.02}><SetHill f={f} id="m11" /></Plate>
-      {arrived
-        ? <Runner build={2} x={x} y={G} s={s} flip eye="soft" tilt={-6} lean={breathe(f, 1.2)} armF={[[22, -300], [-14, -236]]} armB={[[-28, -300], [6, -232]]} />
-        : <RunAt x={x} G={G} s={s} f={f} build={2} sp={0.3} effort={0.6} brow={-0.6} />}
+      <Runner build={2} x={x} y={G} s={s} footRoll={stop < 0.5} legsCustom={blendLegs(r.legs, STAND, stop)} lean={lerp(r.lean, 2 + 2 * heave, stop)}
+        armF={la(r.armF, HIPF, stop)} armB={la(r.armB, HIPB, stop)} eye={stop > 0.5 ? "soft" : "open"} brow={-0.6} tilt={lerp(0, -8 + 2 * heave, stop)} />
     </g>
   );
 };
@@ -377,52 +385,63 @@ const M12Belt: React.FC = () => {
       <Defs /><Flat f={f} id="m12" />
       <defs><clipPath id="m12mir"><rect x={712} y={920} width={156} height={700} rx={8} transform={`rotate(-3 700 ${F_RFLAT})`} /></clipPath></defs>
       <g clipPath="url(#m12mir)" opacity={0.42}><Runner build={2} x={800} y={G - 20} s={s * 0.92} flip eye="down" /></g>
-      <Runner build={2} x={x} y={G} s={s} eye="down" tilt={16} lean={6}
-        armF={reach(x, G, s, false, 6, [belt[0] - 40, belt[1] - 50 + punch * 30], 0.8)} armB={reach(x, G, s, false, 6, [belt[0] - 60, belt[1] + 6], 0.8)} />
+      <Runner build={2} x={x} y={G} s={s} eye={f > 40 ? "open" : "down"} tilt={16 - 20 * sp(f, 40, 52)} lean={6}
+        armF={reach(x, G, s, false, 6, [belt[0] - 40, belt[1] - 100 + punch * 80], 0.8)} armB={reach(x, G, s, false, 6, [belt[0] - 60, belt[1] + 6], 0.8)} />
       <Belt x={belt[0]} y={belt[1]} s={0.5} newHole={punch} />
-      <Awl x={belt[0] - 20} y={belt[1] - 10 + (1 - punch) * -30} s={0.6} />
+      <Awl x={belt[0] - 20} y={belt[1] - 10 + (1 - punch) * -80} s={0.6} />
     </g>
   );
 };
 /** DAY 600 · the sole is worn through; the old pair goes on the hook. */
 const M13Hook: React.FC = () => {
+  // one bar: he shows the worn-through sole (~1 s), then lifts the pair by the laces and hangs it on the hook (~1 s)
   const { f } = useClip();
   const x = 380, G = 1700, s = 1.9;
-  const hung = f >= 32;
   const show = sp(f, 2, 12);
+  const carry = sp(f, 24, 38);
+  const hold: Pt = [560, 1190 - show * 30];
+  const hand: Pt = lp([600, 1110], [630, 1062], carry);
+  const hung = f >= 38;
   return (
     <g>
       <Defs /><Plate dark={0.04}><SetRunHallway f={f} id="m13" /></Plate>
-      {hung && <HangingShoes x={630} y={1060} s={0.9} sway={Math.sin((f - 32) * 0.3) * 6 * (1 - win(f, 32, 58))} />}
-      <Runner build={3} x={x} y={G} s={s} eye={hung ? "soft" : "down"} tilt={hung ? -4 : 10}
-        armF={hung ? la(reach(x, G, s, false, 0, [630, 1070], 0.8), REST_F, sp(f, 34, 48)) : reach(x, G, s, false, 0, [560, 1190 - show * 30], 0.8)} armB={REST_B} />
-      {!hung && <SoleHole x={590} y={1150 - show * 30} s={0.55} r={14} />}
+      {f >= 22 && <HangingShoes x={hung ? 630 : hand[0]} y={hung ? 1060 : hand[1]} s={0.9} sway={hung ? Math.sin((f - 38) * 0.3) * 6 * (1 - win(f, 38, 60)) : 4} />}
+      <Runner build={3} x={x} y={G} s={s} eye={f > 40 ? "soft" : "down"} tilt={f > 40 ? -4 : 10}
+        armF={f < 22 ? reach(x, G, s, false, 0, hold, 0.8) : la(reach(x, G, s, false, 0, [hand[0], hand[1] + 8], 0.8), REST_F, sp(f, 40, 52))} armB={REST_B} />
+      {f < 22 && <SoleHole x={590} y={1150 - show * 30} s={0.55} r={14} />}
     </g>
   );
 };
 /** DAY 750 · dawn: he leads the running club. */
 const M14Club: React.FC = () => {
+  // one bar: dawn, he leads the running club; everyone on the real run cycle, each on their own phase
   const { f } = useClip();
-  const x = lerp(560, 760, f / 60);
+  const E = 0.75, x = lerp(560, 760, f / 60);
+  const r = runCycle((x - 560) / (runStride(E) * SSTR) + 0.1, E);
   return (
     <g>
       <Defs /><Street f={f} id="m14" look="dawn" />
-      {CLUB.map((L, i) => { const q = run(f * 0.34 + 1.7 * (i + 1), 0.55), cx = x - 220 - i * 190, G = GSTR - 20 - i * 20, s = 1.55 - i * 0.08; return <Stick key={i} x={cx} y={G - Math.abs(Math.sin(f * 0.34 + 1.7 * (i + 1))) * 10 * s} s={s} look={L} shorts tee dim={0.9} eye="open" legsCustom={q.legs} armF={q.armF} armB={q.armB} lean={10} />; })}
-      <RunAt x={x} G={GSTR} s={SSTR} f={f} build={3} sp={0.34} effort={0.6} brow={-0.6} />
+      {CLUB.map((L, i) => { const cx = x - 220 - i * 190, G = GSTR - 20 - i * 20, s = 1.55 - i * 0.08; const q = runCycle((x - 560) / (runStride(E) * s) + 0.35 + 0.27 * i, E);
+        return <Stick key={i} x={cx} y={G} s={s} look={L} shorts tee dim={0.9} eye="open" footRoll legsCustom={q.legs} armF={q.armF} armB={q.armB} lean={q.lean} />; })}
+      <Runner build={3} x={x} y={GSTR} s={SSTR} footRoll legsCustom={r.legs} armF={r.armF} armB={r.armB} lean={r.lean} brow={-0.6} />
     </g>
   );
 };
 /** DAY 900 · pinning on the blue race bib (close). */
 const M15Bib: React.FC = () => {
+  // half a bar: he presses the last safety pin through the bib's corner, lets go and looks down at it
   const { f } = useClip();
   const x = 470, G = 1700, s = 1.9;
   const c = toW(x, G, s, false, 0, [8, -318]);
-  const k = sp(f, 2, 16);
+  const pin = clamp01(antic(f, 3, 11, 0.2, 3));
+  const off = sp(f, 15, 26);
+  const pF: Pt = [c[0] + 44 + 6 * pin, c[1] - 30 + 8 * pin];
   return (
     <g>
       <Defs /><Plate dark={0.04}><SetRunHallway f={f} id="m15" /></Plate>
-      <Runner build={4} x={x} y={G} s={s} eye="down" tilt={22} bib="1095"
-        armF={reach(x, G, s, false, 0, [c[0] + 30, c[1] - 30 + k * 4], 0.9)} armB={reach(x, G, s, false, 0, [c[0] - 20, c[1] - 34], 0.9)} />
+      <Runner build={4} x={x} y={G} s={s} eye="down" brow={-0.4 * off} tilt={22} bib="1095"
+        armF={la(reach(x, G, s, false, 0, pF, 0.9), REST_F, off)} armB={REST_B} />
+      {pin > 0.6 && <circle cx={c[0] + 44} cy={c[1] - 26} r={6} fill="#c9cdd1" stroke={INKC} strokeWidth={2} />}
     </g>
   );
 };
@@ -462,8 +481,13 @@ const M17Wall: React.FC = () => {
 };
 /** Flashes (one beat each): the alarm · feet on the wet road · breath in the snow · the old shoes. */
 const FlashAlarm: React.FC = () => <g><rect width={W} height={H} fill="#121518" /><AlarmClock x={540} y={1060} s={3} t="5:00" /></g>;
-const FlashFeet: React.FC = () => { const { f } = useClip(); return (<g><Defs /><Street f={f} id="x2" look="rain" /><RunAt x={540} G={GSTR} s={SSTR} f={f * 2} build={3} sp={0.4} effort={0.8} /></g>); };
-const FlashBreath: React.FC = () => { const { f } = useClip(); const m = mouthW(540, GSTR, SSTR, 11); return (<g><Defs /><Street f={f} id="x3" look="snow" /><RunAt x={540} G={GSTR} s={SSTR} f={f * 2} build={2} sp={0.4} effort={0.6} brow={-1} /><Breath x={m[0]} y={m[1]} s={1.4} t={(f % 15) / 15} /></g>); };
+/** Flashes run in place on screen; the street scrolls under them (two tiles) so the feet never slide. */
+const Scroll: React.FC<{ dx: number; children: (id: string) => React.ReactNode }> = ({ dx, children }) => {
+  const o = ((dx % W) + W) % W;
+  return <g><g transform={`translate(${-o} 0)`}>{children("a")}</g><g transform={`translate(${W - o} 0)`}>{children("b")}</g></g>;
+};
+const FlashFeet: React.FC = () => { const { f } = useClip(); const E = 0.9, ph = f / 11, r = runCycle(ph, E); return (<g><Defs /><Scroll dx={ph * runStride(E) * SSTR}>{(k) => <Street f={f} id={`x2${k}`} look="rain" />}</Scroll><Runner build={3} x={540} y={GSTR} s={SSTR} footRoll legsCustom={r.legs} armF={r.armF} armB={r.armB} lean={r.lean} /></g>); };
+const FlashBreath: React.FC = () => { const { f } = useClip(); const E = 0.7, ph = f / 13, r = runCycle(ph, E); const m = mouthW(540, GSTR, SSTR, r.lean); return (<g><Defs /><Scroll dx={ph * runStride(E) * SSTR * 0.5}>{(k) => <Street f={f} id={`x3${k}`} look="snow" />}</Scroll><Runner build={2} x={540} y={GSTR} s={SSTR} footRoll legsCustom={r.legs} armF={r.armF} armB={r.armB} lean={r.lean} brow={-1} /><Breath x={m[0]} y={m[1]} s={1.4} t={(ph * 2 % 2) / 2} /></g>); };
 const FlashShoes: React.FC = () => <g><rect width={W} height={H} fill="#4a4f55" /><rect x={430} y={600} width={220} height={36} rx={6} fill="#6b5a4a" stroke="#121416" strokeWidth={4} /><HangingShoes x={540} y={636} s={2.2} /></g>;
 
 /* =========================================================================================
@@ -521,7 +545,7 @@ export const DAY04: Shot[] = [
   { el: FlashFeet, b0: 57, b1: 58, cam: [[0, 560, 1690, 2.8], [15, 560, 1690, 3.0]], day: "", label: "flash · wet road", count: [1071, 1080] },
   { el: FlashBreath, b0: 58, b1: 59, cam: [[0, 600, 1060, 2.4], [15, 600, 1060, 2.5]], day: "", label: "flash · breath in snow", count: [1081, 1090] },
   { el: FlashShoes, b0: 59, b1: 60, cam: [[0, 540, 960, 1.0], [15, 540, 960, 1.05]], day: "", label: "flash · the old shoes", count: [1091, 1094] },
-  { el: End, b0: 60, b1: 66, cam: [[0, 540, 1000, 1.08], [40, 540, 1000, 1.1], [89, 540, 1000, 1.13]], day: "DAY 1,095", label: "NOW · through the tape" },
+  { el: EndSide, b0: 60, b1: 66, cam: [[0, 540, 960, 1.0]], day: "DAY 1,095", label: "NOW · through the tape" },
 ];
 const startF = (S: Shot) => (S.b0 === OPEN_END ? 0 : beatF(S.b0));
 export const d4Dur = (i: number) => beatF(DAY04[i].b1) - startF(DAY04[i]);

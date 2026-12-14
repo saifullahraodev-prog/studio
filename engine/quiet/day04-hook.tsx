@@ -240,3 +240,56 @@ export const HookSide: React.FC = () => {
     </LifeCtx.Provider>
   );
 };
+
+/* ---------- the end (NOW · DAY 1,095): the freeze from the hook releases ----------
+   He takes the last stride, breaks the tape (~0.4 s), slows to a stop with both arms up, head back, eyes shut.
+   The camera eases wider and follows; the two spectators from the hook are at the barrier ahead: B uncrosses
+   his arms and claps, A claps too. The finish clock keeps running from the hook's frozen time. */
+const STAND_L = { B: [[-8, -106], [-14, 0]] as Pt[], F: [[8, -106], [14, 0]] as Pt[], off: 0 };
+const mix = (a: number, b: number, k: number) => a + (b - a) * k;
+const mixP = (a: Pt, b: Pt, k: number): Pt => [mix(a[0], b[0], k), mix(a[1], b[1], k)];
+const vEnd = (t: number) => t < 8 ? mix(16, 34, t / 8) : t < 14 ? 34 : 34 * Math.pow(1 - clamp01((t - 14) / 32), 1.6);
+const endX = (f: number) => { let x = 400; for (let t = 0; t < f; t += 0.5) x += vEnd(t) * 0.5; return x; };
+const X_STOP = endX(90), BREAK_X = 740;
+const BREAK_F = (() => { for (let t = 0; t < 90; t += 0.5) if (endX(t) >= BREAK_X) return t; return 90; })();
+const CAM_END: Cam = { cx: X_STOP + 40, cy: 1150, z: 1.3 };
+const EAX = centre(CAM_END, 0.77) + 190, EBX = centre(CAM_END, 0.77) + 320;
+const UP_F: Arm = [[56, -424], [100, -496]], UP_B: Arm = [[-40, -432], [-62, -508]];
+const CLAPA = (k: number): { armF: Arm; armB: Arm } => ({ armF: [[40, -300], [52 - 8 * k, -360]], armB: [[30, -302], [58 + 8 * k, -364]] });
+export const EndSide: React.FC = () => {
+  const { f } = useClip();
+  const rect = <rect x={-10} y={-10} width={1100} height={1940} fill="url(#enSky)" />;
+  const sky = <defs><linearGradient id="enSky" x1="0" y1="0" x2="0" y2="1"><stop offset={0} stopColor="#8796a6" /><stop offset={0.6} stopColor="#c9d0d6" /><stop offset={1} stopColor="#dfe3e6" /></linearGradient></defs>;
+  const x = endX(f);
+  const r = runCycle(phaseAt(x, 400, 0.4));
+  const stand = sp(f, 38, 52), up = clamp01(antic(f, 36, 48, 0.15));
+  const legs = { B: [mixP(r.legs.B[0], STAND_L.B[0], stand), mixP(r.legs.B[1], STAND_L.B[1], stand)] as [Pt, Pt], F: [mixP(r.legs.F[0], STAND_L.F[0], stand), mixP(r.legs.F[1], STAND_L.F[1], stand)] as [Pt, Pt], off: mix(r.legs.off, 0, stand) };
+  const k = sp(f, 10, 54);
+  const c: Cam = { cx: Math.max(560, mix(560, CAM_END.cx, k), Math.min(x - 40, CAM_END.cx)), cy: mix(1160, CAM_END.cy, k), z: mix(1.36, CAM_END.z, k) };
+  const fall = clamp01((f - BREAK_F) / 18), tip: Pt = [776, 1095];
+  const nTip = mixP([tip[0] + 20, tip[1]], [NEAR[0] + 70, NEAR[1] - 140], fall), fTip = mixP([tip[0] + 30, tip[1] - 8], [FAR[0] - 20, FAR[1] - 70], fall);
+  const tape = (a: Pt, b: Pt) => <path d={`M${a[0]},${a[1]} Q${(a[0] + b[0]) / 2},${(a[1] + b[1]) / 2 + 30 + 50 * fall} ${b[0]},${b[1]}`} fill="none" strokeLinecap="round" />;
+  const clapA = sp(f, 40, 50), clapB = sp(f, 46, 58), beat = (Math.sin(f * 0.8) + 1) / 2;
+  const B = { armF: la(CROSS.armF, CLAPA(beat).armF, clapB), armB: la(CROSS.armB, CLAPA(beat).armB, clapB) };
+  return (
+    <g>{sky}{rect}
+      <Skyline c={c} /><FarSide c={c} f={f + 260} gap={[EAX - 90, EBX + 90]} />
+      <g transform={layer(c, 0.77)}>
+        <Stick x={EAX} y={SG} s={1} look={SPEC_A} flip eye={clapA > 0.3 ? "open" : "wide"} tilt={-6} {...(clapA > 0 ? { armF: la(REST_F, CLAPA(1 - beat).armF, clapA), armB: la(REST_F, CLAPA(1 - beat).armB, clapA) } : {})} />
+        <Stick x={EBX} y={SG} s={1} look={SPEC_B} flip eye={clapB > 0.3 ? "open" : "soft"} brow={clapB > 0.3 ? 1 : undefined} tilt={-6} {...B} />
+      </g>
+      <Barrier c={c} par={0.77} y={GF} h={235} k={1} /><Road c={c} />
+      <GantryBack c={c} />
+      <g transform={layer(c, 1)}>
+        {f < BREAK_F
+          ? <g><line x1={TAPE_N[0]} y1={TAPE_N[1]} x2={TAPE_F[0]} y2={TAPE_F[1]} stroke={INKC} strokeWidth={14} strokeLinecap="round" /><line x1={TAPE_N[0]} y1={TAPE_N[1]} x2={TAPE_F[0]} y2={TAPE_F[1]} stroke={BLUE} strokeWidth={8} strokeLinecap="round" /></g>
+          : <g><g stroke={INKC} strokeWidth={14}>{tape(TAPE_N, nTip)}{tape(TAPE_F, fTip)}</g><g stroke={BLUE} strokeWidth={8}>{tape(TAPE_N, nTip)}{tape(TAPE_F, fTip)}</g></g>}
+        <Runner build={4} x={x} y={GM} s={RS} footRoll={stand < 0.5} legsCustom={legs} lean={mix(r.lean, -4, stand)} bib="1095"
+          armF={la(r.armF, UP_F, up)} armB={la(r.armB, UP_B, up)} eye={up > 0.3 ? "shut" : undefined} brow={up > 0.3 ? 0 : -1} tilt={-10 * up} />
+      </g>
+      <GantryFront c={c} clock={clockAt(HOOK_FREEZE + f)} />
+      <NearSide c={c} />
+      <Vignette id="enV" v={0.35} />
+    </g>
+  );
+};
