@@ -7,10 +7,13 @@ import { BOLD, W, H } from "./kit";
 import { AlarmClock } from "./day01-sets";
 import { Stick } from "./day01-cast";
 import { ClipCtx, useClip, win, clamp01, ease, la, lerp } from "./people";
+import type { LegSet } from "./people";
 import { Bubble, Cool, Defs, Motes, Plate, Pop, breathe } from "./day01";
-import { CLUB, KID, KID2, Runner, SPEC_A, SPEC_B, VOLUNTEER, run } from "./day04-cast";
+import { CLUB, KID, KID2, Runner, SPEC_A, SPEC_B, VOLUNTEER, run, runCycle, runStride } from "./day04-cast";
 import { Awl, Belt, Breath, Car, FastCaption, FinishTape, HangingShoes, IcePack, KidBike, MarathonFlyer, Medal, Pant, Shoe, ShoePair, SnowPrints, SoleHole, Splash } from "./day04-props";
 import { HookSide } from "./day04-hook";
+import { BLUE } from "./day04-sets";
+import { INKC } from "./day01-sets";
 import { LifeCtx, OUT_FPS, antic, authorF, camEase, secF, sp, stag } from "./motion";
 import { F_5K, F_HALL, F_HILL, F_PARK, F_RFLAT, F_STR, Set5K, SetFinishLine, SetHill, SetPark, SetRunFlat, SetRunHallway, SetRunStreet, hillY } from "./day04-sets";
 
@@ -127,32 +130,56 @@ const M1Alarm: React.FC = () => {
     </g>
   );
 };
-/** DAY 1 · first run: done in at the first lamp post, hands on knees. */
+/** DAY 1 · first run. Two actions in one bar: a heavy jog in (~1 s), then he grabs the lamp post, bent over, panting (~1 s). */
+const BENT: LegSet = { B: [[-4, -106], [-28, 0]], F: [[40, -100], [22, 0]], off: 9 };
+const blendLegs = (a: LegSet, b: LegSet, k: number): LegSet => ({ B: [lp(a.B[0], b.B[0], k), lp(a.B[1], b.B[1], k)], F: [lp(a.F[0], b.F[0], k), lp(a.F[1], b.F[1], k)], off: lerp(a.off, b.off, k) });
 const M2Lamp: React.FC = () => {
   const { f } = useClip();
-  const x = 470, G = GSTR, s = SSTR, lean = 26 + Math.sin(f * 0.5) * 2;
-  const h = headW(x, G, s, lean);
+  const G = GSTR, s = SSTR, POST = 300;
+  // he comes in from the right, running left toward the lamp post on the left of the street
+  const X1 = 600;                                           // where he stops, an arm's length from the post
+  const u = clamp01(f / 28), x = lerp(1280, X1, 1 - Math.pow(1 - u, 2));   // jog in, slowing to a stop
+  const r = runCycle((1280 - x) / (runStride(0.3) * s), 0.3);
+  const stop = sp(f, 22, 36);                               // run pose -> bent over
+  const heave = Math.sin(f * 0.55) * stop;                  // panting
+  const lean = lerp(r.lean, 30, stop) + 2 * heave;
+  const post: Pt = [POST + 4, 1150];
+  const knee: Pt = toW(x, G, s, true, 0, [40, -100]);
+  const armF = la(r.armF, reach(x, G, s, true, lean, post, 0.6), stop);
+  const armB = la(r.armB, reach(x, G, s, true, lean, [knee[0] + 6, knee[1] - 16], 0.8), stop);
+  const h = headW(x, G + BENT.off * s * stop, s, lean, true);
   return (
     <g>
       <Defs /><Street f={f} id="m2" look="morning" />
-      <Runner build={0} x={x} y={G} s={s} lean={lean} eye="shut" brow={1} tilt={6} armF={[[40, -300], [70, -232]]} armB={[[30, -300], [56, -228]]} />
-      <Pant x={h[0] + 10} y={h[1] + 10} s={s * 0.9} k={(Math.sin(f * 0.5) + 1) / 2} />
+      <Runner build={0} flip x={x} y={G} s={s} footRoll={stop < 0.5} legsCustom={blendLegs(r.legs, BENT, stop)} lean={lean} eye="shut" brow={1} tilt={4 + 6 * stop} armF={armF} armB={armB} />
+      <g transform={`translate(${2 * (h[0] - 34)} 0) scale(-1 1)`}><Pant x={h[0] - 34} y={h[1] + 6} s={s * 0.8} k={stop > 0.3 ? (heave + 1) / 2 : 0.4} /></g>
     </g>
   );
 };
-/** DAY 6 · the CITY MARATHON flyer goes on the fridge; he circles the date. */
+/** DAY 6 · the CITY MARATHON flyer goes on the fridge, he circles the date with a blue marker, then lowers his hand so we read it. */
 const M3Flyer: React.FC = () => {
   const { f } = useClip();
   const x = 740, G = 1700, s = 1.9;
-  const put = sp(f, 2, 14), circ = win(f, 18, 46);
+  const put = sp(f, 2, 14), circ = win(f, 16, 38), done = sp(f, 40, 54);
   const fl: Pt = lp([900, 1180], [985, 1070], put);
-  const pen: Pt = [fl[0] - 50 + Math.cos(circ * 6.28) * 46 * 0.7, fl[1] + 52 + Math.sin(circ * 6.28) * 18 * 0.7];
+  const date: Pt = [fl[0], fl[1] + 43];                                  // "OCT 12" on the flyer (s 0.7)
+  const a = circ * Math.PI * 2;
+  const tip: Pt = [date[0] + 46 * Math.cos(a), date[1] + 17 * Math.sin(a)];
+  const lift: Pt = [0, -10 * sp(f, 12, 16) * (1 - sp(f, 16, 20))];      // small lift before the pen touches
+  const handPen: Pt = [tip[0] - 50 + lift[0], tip[1] + 34 + lift[1]];   // fist holds the marker below-left of the tip
+  const hand = lp(handPen, [handPen[0] - 70, handPen[1] + 180], done);
+  const tipNow = lp(tip, [tip[0] - 70, tip[1] + 180], done);
   return (
     <g>
       <Defs /><Flat f={f} id="m3" />
       <MarathonFlyer x={fl[0]} y={fl[1]} s={0.7} r={lerp(-8, 2, put)} circle={circ} />
-      <Runner build={0} x={x} y={G} s={s} eye="open" brow={-0.5} tilt={-4}
-        armF={circ > 0 ? reach(x, G, s, false, 0, pen, 0.8) : reach(x, G, s, false, 0, [fl[0] - 30, fl[1] + 20], 0.8)} armB={put < 1 ? reach(x, G, s, false, 0, [fl[0] - 40, fl[1] - 10], 0.8) : REST_B} />
+      <Runner build={0} x={x} y={G} s={s} eye="open" brow={-0.5 - 0.5 * done} tilt={-4 + 4 * done}
+        armF={f < 12 ? REST_F : reach(x, G, s, false, 0, hand, 0.8)} armB={la(reach(x, G, s, false, 0, [fl[0] - 40, fl[1] - 10], 0.8), REST_B, sp(f, 14, 26))} />
+      {f >= 12 && <g>
+        <line x1={hand[0] - 6} y1={hand[1] + 4} x2={tipNow[0]} y2={tipNow[1]} stroke={INKC} strokeWidth={16} strokeLinecap="round" />
+        <line x1={hand[0] - 6} y1={hand[1] + 4} x2={tipNow[0]} y2={tipNow[1]} stroke="#5c6268" strokeWidth={10} strokeLinecap="round" />
+        <circle cx={tipNow[0]} cy={tipNow[1]} r={5} fill={BLUE} />
+      </g>}
     </g>
   );
 };
@@ -400,7 +427,7 @@ const OPEN_END = -1;
 export const DAY04: Shot[] = [
   { el: HookSide, b0: OPEN_END, b1: 0, cam: [[0, 540, 960, 1.0]], day: "", label: "HOOK · side view (3 shots)" },   // camera lives inside HookSide
   { el: M1Alarm, b0: 0, b1: 4, cam: [[0, 390, 1400, 1.62], [60, 400, 1395, 1.54]], day: "DAY 1", label: "5:00 alarm · new shoes", tr: "flash" },
-  { el: M2Lamp, b0: 4, b1: 8, cam: [[0, 460, 1380, 1.45], [60, 470, 1380, 1.52]], day: "DAY 1", label: "done at the first lamp post" },
+  { el: M2Lamp, b0: 4, b1: 8, cam: [[0, 470, 1360, 1.5], [60, 460, 1350, 1.56]], day: "DAY 1", label: "done at the first lamp post" },
   { el: M3Flyer, b0: 8, b1: 12, cam: [[0, 820, 1120, 1.5], [60, 830, 1120, 1.56]], day: "DAY 6", label: "the marathon flyer" },
   { el: M4Splash, b0: 12, b1: 16, cam: [[0, 520, 1320, 1.2], [60, 540, 1320, 1.25]], day: "DAY 19", label: "rain · splashed" },
   { el: M5Bikes, b0: 16, b1: 18, cam: [[0, 540, 1330, 1.3], [30, 540, 1330, 1.34]], day: "DAY 33", label: "kids overtake him" },

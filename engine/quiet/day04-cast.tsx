@@ -145,27 +145,30 @@ const herm = (keys: RunKey[], t: number, j: 1 | 2) => {
   return (2 * s3 - 3 * s2 + 1) * p0 + (s3 - 2 * s2 + s) * h * m0 + (-2 * s3 + 3 * s2) * p1 + (s3 - s2) * h * m1;
 };
 const rad = (d: number) => (d * Math.PI) / 180;
-const runLeg = (t: number): [Pt, Pt] => {
-  const th = rad(herm(RUN_KEYS, t, 1)), be = rad(herm(RUN_KEYS, t, 2));
+const runLeg = (t: number, e = 1): [Pt, Pt] => {
+  const th = rad(herm(RUN_KEYS, t, 1) * (0.5 + 0.5 * e)), be = rad(herm(RUN_KEYS, t, 2) * (0.55 + 0.45 * e));
   const knee: Pt = [Math.sin(th) * 108, -214 + Math.cos(th) * 108];
   return [knee, [knee[0] + Math.sin(th - be) * 108, knee[1] + Math.cos(th - be) * 108]];
 };
 /** Ground covered per cycle (body units): the planted foot travels this far back between contact and toe-off, x4. */
 export const RUN_STRIDE = 745;
-/** Run pose at cycle position t (0..1, no wrap needed). Returns legs (with body bob), pumping arms and lean. */
-export function runCycle(t: number): { legs: ReturnType<typeof walk>["legs"]; armF: Arm; armB: Arm; lean: number } {
-  const F = runLeg(t), B = runLeg(t + 0.5);
+/** Ground covered per cycle at a given effort (a heavy jog takes shorter steps). */
+export const runStride = (effort = 1) => RUN_STRIDE * (0.5 + 0.5 * effort);
+/** Run pose at cycle position t (0..1, no wrap needed). effort 1 = race pace, ~0.3 = heavy DAY 1 jog (short steps, low knees,
+ *  little flight). Returns legs (with body bob), pumping arms and lean. */
+export function runCycle(t: number, effort = 1): { legs: ReturnType<typeof walk>["legs"]; armF: Arm; armB: Arm; lean: number } {
+  const F = runLeg(t, effort), B = runLeg(t + 0.5, effort);
   // body: lowest just after each landing, highest in the flight phase; feet never sink below the ground
-  const want = 12 + 8 * Math.cos(4 * Math.PI * (t - 0.12));
+  const want = 12 + (2 + 6 * effort) * Math.cos(4 * Math.PI * (t - 0.12));
   const off = Math.min(want, -F[1][1], -B[1][1]);
   // arms: bent ~90 deg, each swings opposite its leg, a bit more bend on the forward swing
   const arm = (legT: number): Arm => {
-    const a = -(herm(RUN_KEYS, legT, 1) - 7) * 1.05;
+    const a = -(herm(RUN_KEYS, legT, 1) - 7) * (0.45 + 0.6 * effort);
     const e: Pt = [Math.sin(rad(a)) * 80, -368 + Math.cos(rad(a)) * 80];
     const fa = rad(a + 82 + 0.25 * a);
     return [e, [e[0] + Math.sin(fa) * 74, e[1] + Math.cos(fa) * 74]];
   };
-  const lean = 9 + 2 * Math.cos(4 * Math.PI * (t - 0.2));
+  const lean = 5 + 4 * effort + 2 * Math.cos(4 * Math.PI * (t - 0.2));
   return { legs: { F, B, off }, armF: arm(t + 0.5), armB: arm(t), lean };
 }
 /** Check sheet: one run cycle as 8 poses on a ground line. */
