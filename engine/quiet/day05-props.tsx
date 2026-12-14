@@ -72,51 +72,36 @@ export const SleepCar: React.FC<{ x?: number; y?: number; s?: number; f?: number
   );
 };
 
-/** A swaddled newborn, lying with the head to the LEFT. Origin = middle of the bundle, about 270 x 150 at s 1.
- *  kind "knit" = 1979 home blanket (soft blue-gray knit), "hospital" = 2010 striped hospital blanket + knit cap.
- *  Gray-world skin (only Grandpa is white). asleep = closed eyes; f = breathing. */
-export const Newborn: React.FC<{ x?: number; y?: number; s?: number; r?: number; f?: number; kind?: "knit" | "hospital"; asleep?: boolean }> = ({ x = 0, y = 0, s = 1, r = 0, f = 0, kind = "knit", asleep = true }) => {
+/** A swaddled newborn in the stickman style, head to the LEFT. Origin = middle of the bundle (~280 x 120 at s 1).
+ *  Plain round head with the cast's outline, sleeping arc eyes, a small stick-style hair cap; a curved cocoon swaddle
+ *  with two layered wrap folds. kind "hospital" = 2010 white striped blanket + knit cap. The outline is drawn at the
+ *  same weight as the figure holding it (pass the holder's line width in the holder's units as `line`). */
+export const Newborn: React.FC<{ x?: number; y?: number; s?: number; r?: number; f?: number; kind?: "knit" | "hospital"; asleep?: boolean; line?: number }> = ({ x = 0, y = 0, s = 1, r = 0, f = 0, kind = "knit", asleep = true, line = 6.4 }) => {
   const hosp = kind === "hospital";
-  const bl = hosp ? "#eef0f2" : "#a9b8c6", blD = hosp ? "#c9ced3" : "#8797a8", sk = "#c9cdd1", skD = "#aeb3b8";
-  const br = 1 + Math.sin(f * 0.12) * 0.018;
-  const st = { stroke: INKC, strokeWidth: 5, strokeLinejoin: "round" as const };
-  const HX = -86, HY = -14;      // head centre
-  const body = "M-96,-58 C-30,-74 70,-62 112,-24 C138,0 128,40 86,52 C20,66 -60,62 -112,40 C-140,26 -150,-38 -96,-58 Z";
+  const b0 = hosp ? "#eceef0" : "#b0b8c0", b1 = hosp ? "#d4d8dc" : "#949ca4";
+  const sw = line / s, br = 1 + Math.sin(f * 0.12) * 0.015;
+  const st = { stroke: INKC, strokeWidth: sw, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+  const HX = -96, HY = -8, HR = 44;
+  const cocoon = "M-110,-40 C-70,-62 10,-60 70,-44 C116,-32 146,-12 146,10 C146,32 116,42 76,40 C20,38 -50,46 -96,36 C-126,28 -136,-24 -110,-40 Z";
   return (
     <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
-      <defs><clipPath id={`nb${kind}`}><path d={body} /></clipPath></defs>
-      {/* swaddle body (breathes) */}
-      <g transform={`translate(10 0) scale(${br} ${br}) translate(-10 0)`}>
-        <path d={body} fill={bl} {...st} />
-        <g clipPath={`url(#nb${kind})`}>
-          {hosp
-            ? <g>{[-40, 10, 60, 100].map((k, i) => <path key={k} d={`M${k},-80 Q${k + 18},0 ${k - 6},80`} fill="none" stroke={i % 2 ? "#c98a8a" : "#7fa0c0"} strokeWidth={7} opacity={0.75} />)}</g>
-            : <g fill={blD} opacity={0.55}>{Array.from({ length: 40 }).map((_, i) => <circle key={i} cx={-60 + (i % 10) * 20 + (Math.floor(i / 10) % 2) * 10} cy={-44 + Math.floor(i / 10) * 26} r={2.6} />)}</g>}
-          {/* the wrap: one flap folded across the chest from top-left to bottom-right */}
-          <path d="M-60,-70 C0,-40 50,-6 140,30 L140,80 L-60,80 Z" fill={hosp ? "#f6f7f8" : "#b6c3cf"} opacity={0.95} />
-          <path d="M-60,-70 C0,-40 50,-6 140,30" fill="none" stroke={INKC} strokeWidth={4} />
-          <path d="M-20,-30 C20,-14 60,4 100,18" fill="none" stroke={blD} strokeWidth={4} strokeLinecap="round" />
-          <path d="M-40,30 C10,36 60,40 100,34" fill="none" stroke={blD} strokeWidth={4} strokeLinecap="round" />
-        </g>
-        <path d={body} fill="none" {...st} />
+      <g transform={`translate(20 0) scale(${br}) translate(-20 0)`}>
+        <path d={cocoon} fill={b0} {...st} />
+        {/* back fold: wraps over the top, tucked at the feet */}
+        <path d="M-70,-56 C0,-50 80,-30 140,0 C120,-4 60,-8 -10,-14 C-40,-16 -66,-28 -70,-56 Z" fill={b1} {...st} strokeWidth={sw * 0.45} />
+        {/* front fold: crosses the body from the chin to the feet */}
+        <path d="M-60,40 C-40,-4 30,-18 128,-2 C140,16 128,34 100,38 C40,40 -20,44 -60,40 Z" fill={b0} {...st} strokeWidth={sw * 0.45} />
+        {hosp && [20, 70].map((k, i) => <path key={k} d={`M${k},-12 Q${k + 10},14 ${k + 4},38`} fill="none" stroke={i ? "#c98a8a" : "#7fa0c0"} strokeWidth={sw * 0.5} />)}
+        <path d={cocoon} fill="none" {...st} />
       </g>
-      {/* hood of the blanket framing the face */}
-      <path d={`M${HX - 58},${HY + 30} C${HX - 70},${HY - 50} ${HX + 10},${HY - 78} ${HX + 52},${HY - 36} C${HX + 64},${HY - 20} ${HX + 62},${HY + 10} ${HX + 50},${HY + 30} Z`} fill={hosp ? "#f6f7f8" : "#b6c3cf"} {...st} />
-      {/* face */}
-      <circle cx={HX + 4} cy={HY + 2} r={40} fill={sk} {...st} />
+      {/* head */}
+      <circle cx={HX} cy={HY} r={HR} fill="#e6e6e6" {...st} />
       {hosp
-        ? <g><path d={`M${HX - 36},${HY - 8} C${HX - 34},${HY - 52} ${HX + 34},${HY - 58} ${HX + 44},${HY - 14} C${HX + 20},${HY - 28} ${HX - 10},${HY - 28} ${HX - 36},${HY - 8} Z`} fill="#dfe3e7" {...st} strokeWidth={4} />
-            <path d={`M${HX - 30},${HY - 18} C${HX - 6},${HY - 34} ${HX + 20},${HY - 34} ${HX + 40},${HY - 22}`} fill="none" stroke="#7fa0c0" strokeWidth={5} /><circle cx={HX + 4} cy={HY - 52} r={9} fill="#dfe3e7" stroke={INKC} strokeWidth={3.5} /></g>
-        : <path d={`M${HX - 6},${HY - 36} q8,-12 18,-6 q-10,2 -8,10`} fill="#4a4f55" stroke={INKC} strokeWidth={2.5} strokeLinejoin="round" />}
-      {/* cheeks, eyes, nose, mouth */}
-      <circle cx={HX - 16} cy={HY + 14} r={9} fill="#d8a49c" opacity={0.45} /><circle cx={HX + 26} cy={HY + 14} r={9} fill="#d8a49c" opacity={0.45} />
+        ? <path d={`M${HX - HR + 2},${HY + 6} C${HX - HR - 4},${HY - 44} ${HX + 6},${HY - 60} ${HX + 30},${HY - 30} C${HX + 6},${HY - 34} ${HX - 20},${HY - 18} ${HX - HR + 2},${HY + 6} Z`} fill="#c9d3dc" {...st} />
+        : <path d={`M${HX - HR + 1},${HY + 4} C${HX - HR - 2},${HY - 40} ${HX - 4},${HY - 56} ${HX + 26},${HY - 34} C${HX + 4},${HY - 38} ${HX - 22},${HY - 22} ${HX - HR + 1},${HY + 4} Z`} fill="#8c939a" {...st} />}
       {asleep
-        ? <g fill="none" stroke={INKC} strokeWidth={3.4} strokeLinecap="round"><path d={`M${HX - 18},${HY} q7,6 14,0`} /><path d={`M${HX + 10},${HY} q7,6 14,0`} /><path d={`M${HX - 16},${HY + 4} l-2,4 M${HX + 22},${HY + 4} l2,4`} strokeWidth={2} /></g>
-        : <g fill={INKC}><ellipse cx={HX - 11} cy={HY} rx={4} ry={5} /><ellipse cx={HX + 17} cy={HY} rx={4} ry={5} /></g>}
-      <path d={`M${HX + 2},${HY + 10} q2,3 4,0`} fill="none" stroke={skD} strokeWidth={3} strokeLinecap="round" />
-      <ellipse cx={HX + 4} cy={HY + 22} rx={5} ry={3.6} fill="#8a6a6a" opacity={0.75} />
-      {/* tiny fist peeking out of the wrap under the chin */}
-      <g transform={`translate(${HX + 52} ${HY + 34})`}><circle r={15} fill={sk} stroke={INKC} strokeWidth={3.5} /><path d="M-6,-10 q4,6 0,12 M2,-12 q4,6 0,12" fill="none" stroke={skD} strokeWidth={2.4} strokeLinecap="round" /></g>
+        ? <g fill="none" stroke={INKC} strokeWidth={sw * 0.5} strokeLinecap="round"><path d={`M${HX - 22},${HY + 4} q11,10 22,0`} /><path d={`M${HX + 8},${HY + 4} q11,10 22,0`} /></g>
+        : <g fill={INKC}><circle cx={HX - 4} cy={HY + 4} r={sw * 0.8} /><circle cx={HX + 22} cy={HY + 4} r={sw * 0.8} /></g>}
     </g>
   );
 };

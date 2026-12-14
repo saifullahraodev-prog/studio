@@ -55,6 +55,9 @@ const lerpLegs = (a: LegSet, b: LegSet, t: number): LegSet => ({
 });
 const STAND: LegSet = { B: [[-4, -108], [-6, 0]], F: [[6, -108], [8, 0]], off: 0 };
 const HOLD_UP = { armF: [[40, -420], [56, -500]] as Arm, armB: [[20, -424], [36, -504]] as Arm };
+/** Cradle hold: far arm under the baby's head, near forearm wrapping round the front of the blanket. Baby goes in holdM. */
+const CRADLE2 = { armB: [[18, -292], [58, -300]] as Arm, armF: [[34, -280], [122, -296]] as Arm };
+const cradled = (f: number, kind?: "knit" | "hospital") => <Newborn x={88} y={-316} s={0.52} r={27} f={f} kind={kind} />;
 const CRADLE = { armF: [[46, -300], [70, -330]] as Arm, armB: [[40, -306], [86, -320]] as Arm };
 const GRAVE_LOOK = { ...GP_OLD, top: "#3a3f45", bottom: "#2a2e33", shoe: "#2a2e33" };
 /** A figure standing in water: dim under the surface, full above it, a ripple at the waterline. */
@@ -204,7 +207,7 @@ const FloodB: React.FC = () => {
   return (
     <g>
       <Defs /><Plate dark={0.04}><SetFloodRoof f={f} id="fo1" /></Plate>
-      <Stick x={640} y={G} s={s} flip look={WIFE} hairD={HAIR_LONG} legs="sit" lean={8} tilt={10} eye="shut" brow={1} {...CRADLE} holdF={<Newborn x={74} y={-322} s={0.46} f={f} />} />
+      <Stick x={640} y={G} s={s} flip look={WIFE} hairD={HAIR_LONG} legs="sit" lean={8} tilt={10} eye="shut" brow={1} {...CRADLE2} holdM={cradled(f)} />
       <Stick x={400} y={G} s={s * 1.05} look={GP_FATHER} legs="sit" lean={10} tilt={6} eye="open" brow={1} scar={1} armF={reach(400, G, s * 1.05, false, 10, [636, G - 262 * s], 0.5, 105)} armB={[[20, -300], [50, -240]]} />
       <Flash o={bolt} c="#dfe8ff" />
     </g>
@@ -291,7 +294,7 @@ const M7Grave: React.FC = () => {
 const M8Newborn: React.FC = () => {
   const { f } = useClip();
   return <g><Defs /><Plate dark={0.02}><SetHospitalRoom f={f} id="m8" day /></Plate>
-    <Stick x={560} y={F_HROOM + 60} s={1.15} look={{ ...GP_OLD, hair: "#b8bdc2" }} eye="soft" lean={4} tilt={14} scar={1} {...CRADLE} holdF={<Newborn x={88} y={-334} s={0.5} f={f} kind="hospital" />} /></g>;
+    <Stick x={560} y={F_HROOM + 60} s={1.15} look={{ ...GP_OLD, hair: "#b8bdc2" }} eye="soft" lean={4} tilt={14} scar={1} {...CRADLE2} holdM={cradled(f, "hospital")} /></g>;
 };
 const M9Now: React.FC = () => {
   const { f } = useClip();

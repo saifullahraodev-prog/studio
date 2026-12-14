@@ -76,6 +76,7 @@ export type StickProps = {
   /** Day 4: running shorts (bare lower legs) and a short-sleeved tee (bare forearms). */ shorts?: boolean; tee?: boolean;
   /** Day 4: race bib on the chest; the number shown. */ bib?: string;
   /** Day 4 running: shoes tip with the lower leg (foot stays square to the shin). Off = flat shoes as before. */ footRoll?: boolean;
+  /** Day 5: something held between the arms: drawn over the body, under the front arm (a cradled baby). */ holdM?: React.ReactNode;
   /** Day 5: round glasses (old grandpa). */ glasses?: boolean;
   /** Day 5: head shawl in this colour (1956 mother). */ shawl?: string;
   /** Day 5: bridal veil (translucent, behind the head). */ veil?: boolean;
@@ -106,7 +107,7 @@ export const Shoe: React.FC<{ x: number; y: number; c: string; worn?: boolean; i
 );
 
 export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "stand", lean = 0, tilt = 0,
-  armB = [[-6, -290], [-4, -212]], armF = [[6, -290], [8, -212]], holdF, holdB, dim = 1, shadow = false, legsCustom, eye = "open", ink = 3.2, worn, brow, tear, watch = 0, hood, cardigan, hairD, apron, bun, cap, wrap, belly = 0, shorts, tee, bib, footRoll, glasses, shawl, veil, skirt, scar = 0 }) => {
+  armB = [[-6, -290], [-4, -212]], armF = [[6, -290], [8, -212]], holdF, holdB, dim = 1, shadow = false, legsCustom, eye = "open", ink = 3.2, worn, brow, tear, watch = 0, hood, cardigan, hairD, apron, bun, cap, wrap, belly = 0, shorts, tee, bib, footRoll, holdM, glasses, shawl, veil, skirt, scar = 0 }) => {
   const L = legsCustom ?? LEGS[legs];
   const life = React.useContext(LifeCtx);
   const seed = life.on ? seedOf(x, y) : 0;
@@ -190,6 +191,7 @@ export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "s
             {eyes()}
             {glasses && <g fill="none" stroke={INKC} strokeWidth={3.2}><circle cx={24} cy={hy - 4} r={12} /><circle cx={46} cy={hy - 2} r={11} /><path d="M36,-445 L35,-445 M12,-446 L-24,-452" strokeLinecap="round" /><circle cx={24} cy={hy - 4} r={12} fill="#fff" fillOpacity={0.12} stroke="none" /></g>}
           </g>
+          {holdM}
           {/* front arm */}
           <Limb a={SH} b={armF[0]} c={armF[1]} w={AW} col={front(tee ? look.skin : look.top)} ink={ink} />
           {tee && <Trunk a={SH} b={armF[0]} w={AW} col={front(look.top)} ink={ink} k={0.5} />}
