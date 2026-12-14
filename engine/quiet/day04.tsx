@@ -184,41 +184,85 @@ const M3Flyer: React.FC = () => {
   );
 };
 /** DAY 19 · rain: a car splashes him; he keeps going. */
-const M4Splash: React.FC = () => {
-  const { f } = useClip();
-  const rx = lerp(260, 520, f / 60);
-  const cx = lerp(1500, -500, (f - 6) / 50), cs = 1.25;
-  const hit = (f - 22) / 26;
-  const wet = win(f, 24, 30);
+/** A wave of puddle water thrown up by a wheel: rises over the runner's head (x0, top), curls toward him and crashes down. t 0..1. */
+const Drench: React.FC<{ x0: number; top: number; t: number }> = ({ x0, top, t }) => {
+  if (t <= 0 || t >= 1) return null;
+  const k = Math.sin(Math.min(1, t * 1.7) * Math.PI / 2), fall = Math.max(0, t - 0.5) * 2;
+  const y = lerp(1880, top, k) + fall * 420, B = 1880;
+  const d = `M${x0 + 300},${B} C${x0 + 280},${y + 260} ${x0 + 150},${y} ${x0 - 40},${y + 10} Q${x0 - 210},${y + 30} ${x0 - 250},${y + 170}`
+    + ` L${x0 - 170},${y + 130} Q${x0 - 60},${y + 110} ${x0 + 40},${y + 280} L${x0 + 60},${B} Z`;
   return (
-    <g>
-      <Defs /><Street f={f} id="m4" look="rain" />
-      <RunAt x={rx} G={GSTR} s={SSTR} f={f} build={0} sp={0.26} effort={0.3} eye={wet > 0.5 && f < 44 ? "shut" : "down"} brow={1} />
-      <Car x={cx} y={1900} s={cs} />
-      <Splash x={cx - 140 * cs} y={1880} s={1.3} t={hit} />
-      {wet > 0 && <g opacity={0.7 * wet}>{[0, 1, 2, 3].map((i) => <line key={i} x1={rx - 30 + i * 22} y1={1300 + ((f * 9 + i * 40) % 120)} x2={rx - 32 + i * 22} y2={1322 + ((f * 9 + i * 40) % 120)} stroke="#cfd9e2" strokeWidth={5} strokeLinecap="round" />)}</g>}
+    <g opacity={0.85 * (1 - Math.max(0, t - 0.65) * 2.8)}>
+      <path d={d} fill="#cfdde8" opacity={0.75} stroke={INKC} strokeWidth={4} strokeLinejoin="round" />
+      {Array.from({ length: 14 }).map((_, i) => { const u = (i * 37) % 100 / 100; return <circle key={i} cx={x0 - 260 + u * 520} cy={y - 30 - ((i * 53) % 90) + fall * (200 + u * 300)} r={8 + (i % 4) * 4} fill="#e8eef3" stroke={INKC} strokeWidth={2} />; })}
     </g>
   );
 };
-/** DAY 33 · park: two kids on bikes overtake him easily. */
+const M4Splash: React.FC = () => {
+  // two actions in one bar: a car hits the puddle and drenches him (~1 s), he flinches, shakes it off and keeps jogging (~1 s)
+  const { f } = useClip();
+  const G = GSTR, s = SSTR, E = 0.45;
+  const x = lerp(250, 560, f / 60);
+  const r = runCycle((x - 250) / (runStride(E) * s), E);
+  // real scale (owner 2026-12-14): a car is ~0.8x a person's height and ~2.5x as long, so it is bigger than him and passes fast
+  const PX = 470, cs = 3.6;                                   // the puddle, on the road just ahead of him
+  const cx = lerp(2400, -1500, (f - 14) / 24);                // car drives right -> left
+  const hit = (f - 22.5) / 24;
+  const flinch = sp(f, 23, 29) * (1 - sp(f, 34, 48));
+  const lean = r.lean - 16 * flinch;
+  const h = headW(x, G, s, lean);
+  const shield: Arm = reach(x, G, s, false, lean, [h[0] + 30, h[1] + 20], 0.6);
+  const armF = la(r.armF, shield, flinch);
+  const drip = f > 26 ? clamp01((f - 26) / 6) : 0;
+  return (
+    <g>
+      <Defs /><Street f={f} id="m4" look="rain" />
+      <Runner build={1} x={x} y={G} s={s} footRoll legsCustom={r.legs} lean={lean} armF={armF} armB={r.armB}
+        eye={flinch > 0.3 ? "shut" : f > 40 ? "open" : "down"} brow={f > 40 ? -0.6 : 1} tilt={-6 * flinch} />
+      {drip > 0 && <g opacity={drip}>{Array.from({ length: 9 }).map((_, i) => {
+        const ox = [-50, -20, 10, 40, -60, 30, -10, 55, -35][i] * s * 0.5, oy = [0, 30, 10, 40, 120, 140, 200, 230, 260][i];
+        const t = ((f * 0.06 + i * 0.37) % 1);
+        return <ellipse key={i} cx={h[0] + ox} cy={h[1] + oy + t * 260} rx={5} ry={9} fill="#cfdce6" stroke={INKC} strokeWidth={2} opacity={1 - t} />;
+      })}</g>}
+      <Drench x0={x} top={h[1] - 200} t={(f - 22) / 18} />{/* behind the car: the wave rises over the roof and crashes on him */}
+      <Car x={cx} y={1900} s={cs} />
+    </g>
+  );
+};
+/** DAY 33 · park: two kids on bikes overtake him easily (half a bar). Real scale: a kid on a bike reaches his chest. */
 const M5Bikes: React.FC = () => {
   const { f } = useClip();
+  const G = 1730, s = 1.7, E = 0.5;
+  const x = lerp(380, 480, f / 30);
+  const r = runCycle((x - 380) / (runStride(E) * s) + 0.3, E);
+  const k1 = 2.25, k2 = 2.15;
+  const x1 = lerp(-500, 1500, f / 30), x2 = lerp(-900, 1150, f / 30);
+  const pass = clamp01((x1 - x) / 500);
   return (
     <g>
       <Defs /><Plate dark={0.04}><SetPark f={f} id="m5" /></Plate>
-      <RunAt x={lerp(420, 470, f / 30)} G={1730} s={1.7} f={f} build={0} sp={0.24} effort={0.25} brow={1} eye="down" />
-      <Rider x={lerp(-160, 1250, f / 30)} G={1820} k={1.35} f={f} look={KID} />
-      <Rider x={lerp(-480, 900, f / 30)} G={1840} k={1.4} f={f + 4} look={KID2} />
+      <Runner build={1} x={x} y={G} s={s} footRoll legsCustom={r.legs} lean={r.lean} armF={r.armF} armB={r.armB}
+        eye={pass > 0.2 ? "open" : "down"} brow={1} tilt={pass > 0.2 ? -6 : 0} />
+      <Rider x={x2} G={1790} k={k2} f={f + 4} look={KID2} />
+      <Rider x={x1} G={1800} k={k1} f={f} look={KID} />
     </g>
   );
 };
 /** DAY 34 · same path: he speeds up anyway. */
 const M6Faster: React.FC = () => {
+  // half a bar: jaw set, he pushes from a jog into a real run (effort 0.5 -> 0.95, stride and speed grow)
   const { f } = useClip();
+  const G = 1730, s = 1.7;
+  const eff = (t: number) => 0.5 + 0.45 * sp(t, 2, 22);
+  const spd = (t: number) => lerp(5, 17, (eff(t) - 0.5) / 0.45);   // body units per author frame
+  let x = 300, ph = 0.1;
+  for (let t = 0; t < f; t += 0.5) { const v = spd(t) * 0.5; x += v; ph += v / (runStride(eff(t)) * s); }
+  const E = eff(f), r = runCycle(ph, E);
   return (
     <g>
       <Defs /><Plate dark={0.04}><SetPark f={f} id="m6" /></Plate>
-      <RunAt x={lerp(300, 640, f / 30)} G={1730} s={1.7} f={f} build={0} sp={0.42} effort={1} brow={-1} />
+      <Runner build={1} x={x} y={G} s={s} footRoll legsCustom={r.legs} lean={r.lean + 3 * E} armF={r.armF} armB={r.armB}
+        eye="open" brow={-1} tilt={-4} />
     </g>
   );
 };
@@ -431,7 +475,7 @@ export const DAY04: Shot[] = [
   { el: M3Flyer, b0: 8, b1: 12, cam: [[0, 820, 1120, 1.5], [60, 830, 1120, 1.56]], day: "DAY 6", label: "the marathon flyer" },
   { el: M4Splash, b0: 12, b1: 16, cam: [[0, 520, 1320, 1.2], [60, 540, 1320, 1.25]], day: "DAY 19", label: "rain · splashed" },
   { el: M5Bikes, b0: 16, b1: 18, cam: [[0, 540, 1330, 1.3], [30, 540, 1330, 1.34]], day: "DAY 33", label: "kids overtake him" },
-  { el: M6Faster, b0: 18, b1: 20, cam: [[0, 420, 1260, 1.5], [30, 640, 1260, 1.55]], day: "DAY 34", label: "he speeds up anyway" },
+  { el: M6Faster, b0: 18, b1: 20, cam: [[0, 420, 1300, 1.45], [30, 640, 1300, 1.5]], day: "DAY 34", label: "he speeds up anyway" },
   { el: M7Snow, b0: 20, b1: 24, cam: [[0, 380, 1320, 1.4], [60, 600, 1320, 1.4]], day: "DAY 70", label: "snow at night" },
   { el: M8Last, b0: 24, b1: 28, cam: [[0, 520, 1340, 1.25], [60, 540, 1340, 1.3]], day: "DAY 120", label: "first 5K · last in" },
   { el: M9Ice, b0: 28, b1: 30, cam: [[0, 470, 1330, 1.7], [30, 470, 1330, 1.8]], day: "DAY 180", label: "ice pack" },
