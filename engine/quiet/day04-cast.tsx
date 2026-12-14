@@ -118,3 +118,67 @@ export const Day04CastFaces: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/* ---------- real run cycle (owner 2026-12-14: "he looks like he is dragging") ----------
+   Side-view sprint/run built from the classic run poses, per leg (t = 0..1 of one full cycle):
+   contact (foot lands ahead) -> down (knee absorbs, body lowest) -> toe-off (leg long behind) ->
+   flight (both feet off the ground, body highest) -> heel kick (heel up under the hip) -> knee drive -> reach.
+   The other leg runs half a cycle later. Smooth periodic Hermite in-betweens, so 60 fps stays fluid. */
+type RunKey = [number, number, number];            // [t, thigh angle (deg, + = forward), knee bend (deg)]
+const RUN_KEYS: RunKey[] = [
+  [0.0, 28, 10],    // contact
+  [0.12, 12, 45],   // down
+  [0.25, -24, 4],   // toe-off
+  [0.38, -32, 66],  // flight, heel rising
+  [0.52, -6, 126],  // heel kick under the hip
+  [0.7, 44, 108],   // knee drive
+  [0.86, 46, 40],   // reach, shin swings out
+];
+const herm = (keys: RunKey[], t: number, j: 1 | 2) => {
+  const n = keys.length, u = ((t % 1) + 1) % 1;
+  let i = n - 1;
+  for (let q = 0; q < n; q++) if (keys[q][0] <= u) i = q;
+  const at = (q: number) => { const m = ((q % n) + n) % n, wrap = Math.floor(q / n); return [keys[m][0] + wrap, keys[m][j]]; };
+  const [t0, p0] = at(i), [t1, p1] = at(i + 1), [tm, pm] = at(i - 1), [t2, p2] = at(i + 2);
+  const m0 = (p1 - pm) / (t1 - tm), m1 = (p2 - p0) / (t2 - t0), h = t1 - t0, s = (u - t0) / h;
+  const s2 = s * s, s3 = s2 * s;
+  return (2 * s3 - 3 * s2 + 1) * p0 + (s3 - 2 * s2 + s) * h * m0 + (-2 * s3 + 3 * s2) * p1 + (s3 - s2) * h * m1;
+};
+const rad = (d: number) => (d * Math.PI) / 180;
+const runLeg = (t: number): [Pt, Pt] => {
+  const th = rad(herm(RUN_KEYS, t, 1)), be = rad(herm(RUN_KEYS, t, 2));
+  const knee: Pt = [Math.sin(th) * 108, -214 + Math.cos(th) * 108];
+  return [knee, [knee[0] + Math.sin(th - be) * 108, knee[1] + Math.cos(th - be) * 108]];
+};
+/** Ground covered per cycle (body units): the planted foot travels this far back between contact and toe-off, x4. */
+export const RUN_STRIDE = 745;
+/** Run pose at cycle position t (0..1, no wrap needed). Returns legs (with body bob), pumping arms and lean. */
+export function runCycle(t: number): { legs: ReturnType<typeof walk>["legs"]; armF: Arm; armB: Arm; lean: number } {
+  const F = runLeg(t), B = runLeg(t + 0.5);
+  // body: lowest just after each landing, highest in the flight phase; feet never sink below the ground
+  const want = 12 + 8 * Math.cos(4 * Math.PI * (t - 0.12));
+  const off = Math.min(want, -F[1][1], -B[1][1]);
+  // arms: bent ~90 deg, each swings opposite its leg, a bit more bend on the forward swing
+  const arm = (legT: number): Arm => {
+    const a = -(herm(RUN_KEYS, legT, 1) - 7) * 1.05;
+    const e: Pt = [Math.sin(rad(a)) * 80, -368 + Math.cos(rad(a)) * 80];
+    const fa = rad(a + 82 + 0.25 * a);
+    return [e, [e[0] + Math.sin(fa) * 74, e[1] + Math.cos(fa) * 74]];
+  };
+  const lean = 9 + 2 * Math.cos(4 * Math.PI * (t - 0.2));
+  return { legs: { F, B, off }, armF: arm(t + 0.5), armB: arm(t), lean };
+}
+/** Check sheet: one run cycle as 8 poses on a ground line. */
+export const D4RT_W = 2400, D4RT_H = 760;
+export const Day04RunTest: React.FC = () => (
+  <AbsoluteFill style={{ background: "#2a2e33" }}>
+    <svg viewBox={`0 0 ${D4RT_W} ${D4RT_H}`} width="100%" height="100%">
+      <line x1={0} y1={660} x2={D4RT_W} y2={660} stroke="#8d939a" strokeWidth={4} />
+      {Array.from({ length: 8 }).map((_, i) => { const t = i / 8, r = runCycle(t); return (
+        <g key={i}>
+          <Runner build={4} x={150 + i * 300} y={660} s={1.1} footRoll legsCustom={r.legs} armF={r.armF} armB={r.armB} lean={r.lean} brow={-1} bib="1095" />
+          <text x={150 + i * 300} y={720} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={26} fill="#ddd">{["contact", "down", "push", "toe-off", "flight", "heel kick", "knee drive", "reach"][i]}</text>
+        </g>); })}
+    </svg>
+  </AbsoluteFill>
+);

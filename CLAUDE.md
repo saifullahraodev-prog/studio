@@ -152,3 +152,28 @@ Commit and push at every gate. Private repo: https://github.com/saifullahraodev-
   transitions cut/dolly/door only). Storyboard: `node tools/howwe_storyboard.mjs <scenes.json> <outDir>`. Full renders need owner OK.
 - Retention-first: write a script (say with *emphasis* + `on` word triggers) -> `tools/howwe_build.py` -> `tools/howwe_mix.py` ->
   `tools/howwe_pacing.py` must pass R1-R5 (first hook <=3 s, no static gap >4 s) before any render.
+
+## Unsaid Stories (quiet 2D Shorts, `engine/quiet/`): workflow + motion rules (owner, 2026-12-14)
+Workflow gates, one episode at a time, STOP at each for approval:
+1. **Creative pitch** (Step 1: hook line, story, reply/caption, 2–3 options) → 2. production pack
+   (`D:/shorts/DayNN_<Name>/1_script/` + `videos/<date>-<slug>/script.md`) → 3. background sets →
+   4. props → 5. cast → 6. shots + storyboard (check close-ups: feet, hands, props, faces) →
+   7. silent render **scene by scene** (never the whole video at once: render one scene, send it, get approval, next) → 8. sound (send the audio ALONE first) → 9. final mp4 + `DayNN_<Name>_UPLOAD.md`
+   (title, description, tags, pinned comment, settings, music note) in the episode folder.
+- Look: white hero in a gray world, stickman cast (`day01-cast.tsx`), text bubbles only, no voice, 9:16.
+  No synthetic noise beds. Commit + push at every gate; run `node tools/golden.mjs check` (background, ~9 min)
+  before committing engine changes.
+Motion (`engine/quiet/motion.ts`), for every NEW episode:
+- Render at **60 fps** (`fps={OUT_FPS}`, `durationInFrames = total * 2`), but write scenes in **30 fps units**:
+  the video passes `f = authorF(frame)` (half-frames), times in seconds go through `secF()`.
+- Limbs, props, entrances: `sp(f, a, b)` (spring damping 16 / stiffness 120 / mass 0.85), never a plain linear
+  ramp. Big gestures: `antic()` (small pull-back first). Multi-part actions: `stag(f, a, b, i)` torso 0 → head 1
+  → arm 2 (4 rendered frames apart). Fades (opacity) keep `win()`. Travel at constant speed (walking, running,
+  cars) stays linear: that is how real movement looks.
+- Camera keys use `camEase` (bezier 0.25, 0.1, 0.25, 1.0).
+- Wrap scenes in `<LifeCtx.Provider value={{ on: true, f }}>`: every Stick then breathes (chest, head follows)
+  and blinks (4 rendered frames, about every 110, offset per figure). It is OFF by default, so finished
+  episodes (Days 1–3) render exactly as before.
+- Smoothness: the root `<svg>` gets `shapeRendering`/`textRendering="geometricPrecision"` (stops text shimmer
+  in slow zooms). CSS `translate3d`/`will-change` do nothing here: Remotion screenshots every frame on its own,
+  there is no GPU layer between frames.

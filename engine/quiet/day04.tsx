@@ -10,11 +10,13 @@ import { ClipCtx, useClip, win, clamp01, ease, la, lerp } from "./people";
 import { Bubble, Cool, Defs, Motes, Plate, Pop, breathe } from "./day01";
 import { CLUB, KID, KID2, Runner, SPEC_A, SPEC_B, VOLUNTEER, run } from "./day04-cast";
 import { Awl, Belt, Breath, Car, FastCaption, FinishTape, HangingShoes, IcePack, KidBike, MarathonFlyer, Medal, Pant, Shoe, ShoePair, SnowPrints, SoleHole, Splash } from "./day04-props";
+import { HookSide } from "./day04-hook";
+import { LifeCtx, OUT_FPS, antic, authorF, camEase, secF, sp, stag } from "./motion";
 import { F_5K, F_HALL, F_HILL, F_PARK, F_RFLAT, F_STR, Set5K, SetFinishLine, SetHill, SetPark, SetRunFlat, SetRunHallway, SetRunStreet, hillY } from "./day04-sets";
 
 /* ---------- beat grid (identical to Day 3) ---------- */
 export const D4_DROP = 9.17, D4_BEAT = 0.49633;
-const fr = (t: number) => Math.round(t * 30);
+const fr = secF;                                   // seconds -> author frames on the 60 fps grid
 const beatF = (k: number) => fr(D4_DROP + k * D4_BEAT);
 
 /* ---------- posing helpers ---------- */
@@ -68,27 +70,32 @@ const FrontRail: React.FC = () => (
     {[1560, 1700].map((y) => <g key={y}><line x1={-20} y1={y} x2={480} y2={y} stroke="#121416" strokeWidth={20} /><line x1={-20} y1={y} x2={480} y2={y} stroke="#b4b9be" strokeWidth={12} /></g>)}
   </g>
 );
+/** Speech bubble: springs in (slight overshoot), eases out. */
+const PopS: React.FC<{ f: number; a: number; b: number; c: number; d: number; cx: number; cy: number; children: React.ReactNode }> = ({ f, a, b, c, d, cx, cy, children }) => {
+  const o = clamp01(win(f, a, b) * 1.4) * (1 - win(f, c, d)), sc = (0.86 + 0.14 * sp(f, a, b)) * (1 - 0.06 * win(f, c, d));
+  return o <= 0 ? null : <g opacity={o} transform={`translate(${cx} ${cy}) scale(${sc}) translate(${-cx} ${-cy})`}>{children}</g>;
+};
 const LINE_A = ["LOOK AT", "HIM GO."], LINE_B = ["SOME PEOPLE ARE", "JUST BORN FAST."];
 const clockAt = (sec: number) => `2:58:${String(Math.min(59, Math.floor(sec))).padStart(2, "0")}`;
 const Hook: React.FC = () => {
   const { f } = useClip();
   const rf = Math.min(f, 258);                          // freeze on the song's silence
   const R = runPath(rf);
-  const point = win(f, 46, 58) * (1 - win(f, 150, 166));
+  const point = antic(f, 48, 60) * (1 - sp(f, 150, 166));
   return (
     <g>
       <Defs /><Plate dark={0.03}><SetFinishLine f={f} id="h1" clock={clockAt(30 + f / 30)} /></Plate>
       <RunAt x={R.x} G={R.G} s={R.s} f={rf} build={4} sp={0.36} effort={0.85} bib="1095" brow={-1} />
       <FinishTape x0={40} x1={1040} y={TAPE_Y} />
-      <P x={SAX} y={SG} s={SS} look={SPEC_A} tilt={-4} armF={la(REST_F, reach(SAX, SG, SS, false, 0, [SAX + 300, 1110], 0.9), point)} />
-      <P x={SBX} y={SG} s={SS} look={SPEC_B} eye="soft" tilt={-6 * win(f, 120, 136)} {...CROSS} />
+      <P x={SAX} y={SG} s={SS} look={SPEC_A} tilt={-4 - 4 * stag(f, 44, 56, 0)} armF={la(REST_F, reach(SAX, SG, SS, false, 0, [SAX + 300, 1110], 0.9), point)} />
+      <P x={SBX} y={SG} s={SS} look={SPEC_B} eye="soft" tilt={-6 * sp(f, 120, 136)} lean={-2 * stag(f, 118, 130, 0)} {...CROSS} />
       <FrontRail />
-      <Pop t={win(f, 50, 62) * (1 - win(f, 108, 118))} cx={260} cy={830}>
+      <PopS f={f} a={50} b={62} c={108} d={118} cx={260} cy={830}>
         <Bubble x={30} y={720} w={440} lines={LINE_A} tail={mouthW(SAX, SG, SS)} fs={48} />
-      </Pop>
-      <Pop t={win(f, 120, 132) * (1 - win(f, 214, 226))} cx={560} cy={760}>
+      </PopS>
+      <PopS f={f} a={120} b={132} c={214} d={226} cx={560} cy={760}>
         <Bubble x={200} y={640} w={700} lines={LINE_B} tail={mouthW(SBX, SG, SS)} fs={48} />
-      </Pop>
+      </PopS>
     </g>
   );
 };
@@ -100,7 +107,7 @@ const BEDX = 300, BEDG = 1690, BEDS = 1.9;
 /** DAY 1 · 5:00 alarm in the dark; he sits up; new blue shoes (tag on) on the floor. */
 const M1Alarm: React.FC = () => {
   const { f } = useClip();
-  const up = win(f, 8, 28), off = win(f, 30, 40);
+  const up = sp(f, 8, 28), off = antic(f, 30, 40, 0.1, 3);
   const lean = lerp(26, 8, up);
   return (
     <g>
@@ -129,7 +136,7 @@ const M2Lamp: React.FC = () => {
 const M3Flyer: React.FC = () => {
   const { f } = useClip();
   const x = 740, G = 1700, s = 1.9;
-  const put = win(f, 2, 14), circ = win(f, 18, 46);
+  const put = sp(f, 2, 14), circ = win(f, 18, 46);
   const fl: Pt = lp([900, 1180], [985, 1070], put);
   const pen: Pt = [fl[0] - 50 + Math.cos(circ * 6.28) * 46 * 0.7, fl[1] + 52 + Math.sin(circ * 6.28) * 18 * 0.7];
   return (
@@ -254,7 +261,7 @@ const M11Hill: React.FC = () => {
 const M12Belt: React.FC = () => {
   const { f } = useClip();
   const x = 540, G = 1700, s = 1.9;
-  const punch = win(f, 20, 34);
+  const punch = clamp01(antic(f, 22, 34, 0.25));
   const belt: Pt = [x + 100, G - 236 * s];
   return (
     <g>
@@ -273,13 +280,13 @@ const M13Hook: React.FC = () => {
   const { f } = useClip();
   const x = 380, G = 1700, s = 1.9;
   const hung = f >= 32;
-  const show = win(f, 2, 12);
+  const show = sp(f, 2, 12);
   return (
     <g>
       <Defs /><Plate dark={0.04}><SetRunHallway f={f} id="m13" /></Plate>
       {hung && <HangingShoes x={630} y={1060} s={0.9} sway={Math.sin((f - 32) * 0.3) * 6 * (1 - win(f, 32, 58))} />}
       <Runner build={3} x={x} y={G} s={s} eye={hung ? "soft" : "down"} tilt={hung ? -4 : 10}
-        armF={hung ? la(reach(x, G, s, false, 0, [630, 1070], 0.8), REST_F, win(f, 34, 48)) : reach(x, G, s, false, 0, [560, 1190 - show * 30], 0.8)} armB={REST_B} />
+        armF={hung ? la(reach(x, G, s, false, 0, [630, 1070], 0.8), REST_F, sp(f, 34, 48)) : reach(x, G, s, false, 0, [560, 1190 - show * 30], 0.8)} armB={REST_B} />
       {!hung && <SoleHole x={590} y={1150 - show * 30} s={0.55} r={14} />}
     </g>
   );
@@ -301,7 +308,7 @@ const M15Bib: React.FC = () => {
   const { f } = useClip();
   const x = 470, G = 1700, s = 1.9;
   const c = toW(x, G, s, false, 0, [8, -318]);
-  const k = win(f, 2, 16);
+  const k = sp(f, 2, 16);
   return (
     <g>
       <Defs /><Plate dark={0.04}><SetRunHallway f={f} id="m15" /></Plate>
@@ -315,13 +322,13 @@ const M16Medal: React.FC = () => {
   const { f } = useClip();
   const x = 430, G = GSTR, s = SSTR;
   const vx = 720, vs = 1.8;
-  const k = win(f, 0, 16);
+  const k = Math.min(1, sp(f, 0, 16));
   const neck = toW(x, G, s, false, 0, [8, -392]);
   const m: Pt = lp([neck[0] + 120, neck[1] - 210], neck, k);
   return (
     <g>
       <Defs /><Street f={f} id="m16" look="morning" />
-      <P x={vx} y={G} s={vs} look={VOLUNTEER} flip eye="soft" armF={k < 1 ? reach(vx, G, vs, true, 0, [m[0] + 30, m[1] - 10], 0.8) : la(reach(vx, G, vs, true, 0, [m[0] + 30, m[1]], 0.8), REST_F, win(f, 18, 28))} armB={k < 1 ? reach(vx, G, vs, true, 0, [m[0] + 60, m[1]], 0.8) : REST_B} />
+      <P x={vx} y={G} s={vs} look={VOLUNTEER} flip eye="soft" armF={k < 1 ? reach(vx, G, vs, true, 0, [m[0] + 30, m[1] - 10], 0.8) : la(reach(vx, G, vs, true, 0, [m[0] + 30, m[1]], 0.8), REST_F, sp(f, 18, 28))} armB={k < 1 ? reach(vx, G, vs, true, 0, [m[0] + 60, m[1]], 0.8) : REST_B} />
       <Runner build={4} x={x} y={G} s={s} eye={k > 0.8 ? "shut" : "soft"} tilt={-8} bib="1095" />
       <Medal x={m[0]} y={m[1]} s={0.85} len={70} n="10K" />
     </g>
@@ -340,7 +347,7 @@ const M17Wall: React.FC = () => {
       <HangingShoes x={630} y={1060} s={0.9} />
       <MarathonFlyer x={905} y={900} s={0.75} r={2} circle={1} tick={tick} />
       <Runner build={4} x={x} y={G} s={s} eye="open" tilt={-6}
-        armF={tick > 0 && tick < 1 ? reach(x, G, s, false, 0, pen, 0.8) : la(REST_F, reach(x, G, s, false, 0, pen, 0.8), win(f, 6, 16) * (1 - win(f, 44, 56)))} />
+        armF={tick > 0 && tick < 1 ? reach(x, G, s, false, 0, pen, 0.8) : la(REST_F, reach(x, G, s, false, 0, pen, 0.8), antic(f, 8, 18) * (1 - sp(f, 44, 56)))} />
     </g>
   );
 };
@@ -358,16 +365,17 @@ const End: React.FC = () => {
   const t = ease(clamp01(f / 34));
   const G = lerp(1640, 1790, t), s = lerp(1.6, 1.8, t), x = 560;
   const broke = win(f, 4, 22);
-  const up = win(f, 8, 20);
-  const clap = win(f, 34, 44);
+  const body = stag(f, 6, 18, 0), head = stag(f, 6, 18, 1), up = antic(f, 10, 22, 0.15);
+  const clap = sp(f, 34, 44);
   const k = (Math.sin(f * 0.7) + 1) / 2;
-  const B = clap > 0 ? CLAP(k) : CROSS;
+  const C = CLAP(k * clap);
+  const B = { armF: la(CROSS.armF, C.armF, clap), armB: la(CROSS.armB, C.armB, clap) };
   return (
     <g>
       <Defs /><Plate dark={0.03}><SetFinishLine f={f} id="e1" clock="2:58:41" /></Plate>
       {f < 10
         ? <RunAt x={x} G={G} s={s} f={f + 258} build={4} sp={0.36} effort={0.85} bib="1095" brow={-1} />
-        : <Runner build={4} x={x} y={G} s={s} bib="1095" eye="shut" tilt={-10 * up} lean={-4 * up} armF={la(REST_F, [[56, -424], [100, -496]], up)} armB={la(REST_B, [[-40, -432], [-62, -508]], up)} />}
+        : <Runner build={4} x={x} y={G} s={s} bib="1095" eye="shut" tilt={-10 * head} lean={-4 * body} armF={la(REST_F, [[56, -424], [100, -496]], up)} armB={la(REST_B, [[-40, -432], [-62, -508]], up)} />}
       <FinishTape x0={40} x1={1040} y={TAPE_Y} broken={broke} f={f} push={f < 4 ? f * 8 : 0} />
       <P x={SAX} y={SG} s={SS} look={SPEC_A} eye="wide" tilt={-4} />
       <P x={SBX} y={SG} s={SS} look={SPEC_B} eye={clap > 0 ? "open" : "soft"} brow={clap > 0 ? 1 : undefined} {...B} />
@@ -382,7 +390,7 @@ type Key = [number, number, number, number];
 type Shot = { el: React.FC; b0: number; b1: number; cam: Key[]; day: string; label: string; tr?: "cut" | "flash"; count?: [number, number] };
 const OPEN_END = -1;
 export const DAY04: Shot[] = [
-  { el: Hook, b0: OPEN_END, b1: 0, cam: [[0, 540, 960, 1.0], [150, 540, 1000, 1.05], [226, 550, 1020, 1.15], [258, 560, 1000, 1.22], [275, 560, 1000, 1.24]], day: "", label: "HOOK · the finish line" },
+  { el: HookSide, b0: OPEN_END, b1: 0, cam: [[0, 540, 960, 1.0]], day: "", label: "HOOK · side view (3 shots)" },   // camera lives inside HookSide
   { el: M1Alarm, b0: 0, b1: 4, cam: [[0, 440, 1380, 1.5], [60, 450, 1370, 1.42]], day: "DAY 1", label: "5:00 alarm · new shoes", tr: "flash" },
   { el: M2Lamp, b0: 4, b1: 8, cam: [[0, 460, 1380, 1.45], [60, 470, 1380, 1.52]], day: "DAY 1", label: "done at the first lamp post" },
   { el: M3Flyer, b0: 8, b1: 12, cam: [[0, 820, 1120, 1.5], [60, 830, 1120, 1.56]], day: "DAY 6", label: "the marathon flyer" },
@@ -409,12 +417,13 @@ export const DAY04: Shot[] = [
 const startF = (S: Shot) => (S.b0 === OPEN_END ? 0 : beatF(S.b0));
 export const d4Dur = (i: number) => beatF(DAY04[i].b1) - startF(DAY04[i]);
 export const D4_TOTAL = beatF(66);
+export const D4_FRAMES = Math.round(D4_TOTAL * (OUT_FPS / 30));   // rendered frames at 60 fps
 const camAt = (i: number, f: number): [number, number, number] => {
   const K = DAY04[i].cam;
   let k = 0;
   while (k < K.length - 1 && f > K[k + 1][0]) k++;
   const A = K[k], B = K[Math.min(k + 1, K.length - 1)];
-  const t = B[0] === A[0] ? 1 : ease(clamp01((f - A[0]) / (B[0] - A[0])));
+  const t = B[0] === A[0] ? 1 : camEase(clamp01((f - A[0]) / (B[0] - A[0])));
   const punch = i > 0 ? 1 + 0.05 * (1 - win(f, 0, 7)) : 1;
   const z = lerp(A[3], B[3], t) * punch;
   const hw = W / (2 * z), hh = H / (2 * z);
@@ -435,20 +444,22 @@ const Framed: React.FC<{ i: number; f: number; still?: boolean }> = ({ i, f, sti
   const S = DAY04[i];
   return (
     <ClipCtx.Provider value={{ f, d: d4Dur(i), still }}>
-      <g transform={camT(i, f)}><S.el /></g><Overlay i={i} f={f} />
+      <LifeCtx.Provider value={{ on: true, f }}>
+        <g transform={camT(i, f)}><S.el /></g><Overlay i={i} f={f} />
+      </LifeCtx.Provider>
     </ClipCtx.Provider>
   );
 };
 export type Day04VideoProps = { audio?: string };
 export const Day04Video: React.FC<Day04VideoProps> = ({ audio }) => {
-  const frame = useCurrentFrame();
+  const frame = authorF(useCurrentFrame());       // rendered at 60 fps, authored in 30 fps units
   let i = 0;
   while (i < DAY04.length - 1 && frame >= beatF(DAY04[i].b1)) i++;
   const f = frame - startF(DAY04[i]), S = DAY04[i];
   const fade = win(frame, D4_TOTAL - 20, D4_TOTAL - 1);
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" shapeRendering="geometricPrecision" textRendering="geometricPrecision">
         <Framed i={i} f={f} />
         {S.tr === "flash" && <rect width={W} height={H} fill="#fff" opacity={1 - win(f, 0, 12)} />}
         {i === 0 && <rect width={W} height={H} fill="#fff" opacity={win(f, 268, 275) * 0.9} />}
