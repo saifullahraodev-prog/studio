@@ -47,10 +47,13 @@ tacoma narrows bridge, galloping gertie, bridge collapse, 1940, engineering disa
 In the Shorts cover picker choose **0:00**: the twisting deck with Coatsworth crawling (`cover/cover-recommended.png`).
 Second choice: **0:37**, the splash as the middle falls (`cover/cover-alt.png`).
 
-## QC
-- Length 46.7 s (owner's voice 45.9 s + tail; 2.5 words/s, faster than #15), 1080x1920, 30 fps.
-- Loudness -14.9 LUFS integrated (LRA 1.7).
-- No black frames, no frozen frames (blackdetect / freezedetect).
-- Contact sheet: `out/contact.jpg`. Captions clear of faces; frame 1 is already in motion (cold open).
-- Moving world: flowing water + whitecaps, racing clouds, wind streaks, twisting/galloping/breaking bridge, turning wheels, splashes.
-- `words.json` aligned to the narration (115 words); raw transcript in `words-raw.json`. Sounds: built-in procedural set.
+## QC (v2, owner fixes 2026-12-15)
+- Length 45.8 s, 1080x1920, 30 fps. Loudness -15.0 LUFS (LRA 1.7). No black or frozen frames.
+- **Seamless loop:** on "or bad engineering?" the picture returns to the cold open and runs into frame 1; the music
+  cross-fades end-to-start (`out/loop-check.png`: first vs last frame).
+- **Music:** "Cinematic Tension" by Kulakovka (Pixabay Content License, no credit required; `audio/LICENSES.md`),
+  ~11 dB under the voice while speaking, rising in the gaps.
+- Cars drive (wheels turning, springs bouncing) while the bridge moves; the abandoned car shudders on the deck.
+- Workers stand on a grassy shore bank, not over the water.
+- Collapse: the car and each deck piece splash exactly where and when they hit the water.
+- Optional credit line for the description (not required): `Music: "Cinematic Tension" by Kulakovka (Pixabay)`.

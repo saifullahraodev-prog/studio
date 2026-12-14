@@ -33,3 +33,9 @@ with the owner's OK. Licence for all 8: **YouTube Audio Library licence** (API: 
 | soft-Fascination - Gregory Allison.mp3 | Fascination | Gregory Allison | Classical / Calm | 3:39 | 6zMpj4XX3Ik |
 | sparse-Laniakea - The Grey Room, Density & Time.mp3 | Laniakea | The Grey Room / Density & Time | Ambient / Calm | 4:00 | 6ANELTMqvfI |
 | sparse-inner_outer - Lish Grooves.mp3 | inner_outer | Lish Grooves | Cinematic / Calm | 4:00 | ipKjAnqkBy8 |
+
+## Music tracks (`audio/music/`), Pixabay Content License (free, commercial use OK, no attribution required)
+Owner-approved 2026-12-15. Licence summary: https://pixabay.com/service/license-summary/
+| File | Title / artist | Original page | Length | Used in |
+|---|---|---|---|---|
+| kulakovka-cinematic-tension-620587.mp3 | Cinematic Tension / Kulakovka | https://pixabay.com/music/action-cinematic-tension-620587/ | 1:55 | Short #16 (Galloping Gertie) |

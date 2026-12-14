@@ -91,7 +91,18 @@ export const Fire: React.FC<{ x: number; y: number; s: number; t: number; id: st
 //   gallop = vertical wave amplitude (px, the "Galloping Gertie" bounce), twist = torsional amplitude (px: near edge up,
 //   far edge down, node at mid-span, as filmed on 7 Nov 1940), w = speed; broken 0..1 = the middle of the deck falls out.
 export type BridgeProps = { id: string; t: number; y: number; xa: number; xb: number; side?: number; towerH?: number; gallop?: number; twist?: number;
-  w?: number; broken?: number; far?: number; col?: string; n?: number; girder?: number };
+  w?: number; broken?: number; far?: number; col?: string; n?: number; girder?: number; waterY?: number };
+// collapse timing (in units of `broken`): the middle goes first, the tear spreads outward; pieces fall with gravity
+const FALL = 3200;
+const goneAt = (b: BridgeProps, x: number) => { const r = Math.abs((x - b.xa) / (b.xb - b.xa) - 0.5); return r < 0.16 ? 0 : r < 0.4 ? (r - 0.16) / 0.24 / 1.6 : Infinity; };
+const fallK = (i: number) => 0.6 + 0.4 * rnd(i);
+// where and when (in `broken` units) falling deck pieces hit the water: for splashes placed exactly at each impact
+export const bridgeImpacts = (b: BridgeProps, waterY: number, every = 6) => {
+  const side = b.side ?? 600, xs0 = b.xa - side, xs1 = b.xb + side, N = b.n ?? 72, out: { x: number; at: number }[] = [];
+  for (let i = 0; i < N; i += every) { const x = xs0 + ((xs1 - xs0) * (i + 0.5)) / N, g = goneAt(b, x); if (!isFinite(g)) continue;
+    out.push({ x, at: g + Math.sqrt(Math.max(0, waterY - b.y) / (FALL * fallK(i))) }); }
+  return out;
+};
 export const deckAt = (b: BridgeProps, x: number) => {
   const { t, y, xa, xb, gallop = 0, twist = 0, w = 1 } = b, L = xb - xa, u = (x - xa) / L;
   const inMain = u >= 0 && u <= 1;
@@ -103,8 +114,8 @@ export const Bridge: React.FC<BridgeProps> = (b) => {
   const { id, t, y, xa, xb, side = 600, towerH = 620, broken = 0, col = "#5E7A6A" } = b, L = xb - xa;
   const xs0 = xa - side, xs1 = xb + side, N = b.n ?? 72, G = b.girder ?? 16;
   const xsAt = (i: number) => xs0 + ((xs1 - xs0) * i) / N;
-  const gone = (x: number) => broken > 0 && Math.abs((x - xa) / L - 0.5) < 0.16 + 0.24 * Math.min(1, broken * 1.6);
-  const fall = broken * broken * 1400;
+  const gone = (x: number) => broken > 0 && broken >= goneAt(b, x);
+  
   const segs = Array.from({ length: N }).map((_, i) => { const x0 = xsAt(i), x1 = xsAt(i + 1), a = deckAt(b, x0), c = deckAt(b, x1); return { x0, x1, a, c, gone: gone((x0 + x1) / 2) }; });
   const cableY = (x: number, nearSide: boolean) => { const top = y - towerH, d = deckAt(b, x);
     if (x < xa) return top + (y - 40 - top) * Math.pow((xa - x) / side, 0.9) * 0.9 + 0;
@@ -124,9 +135,10 @@ export const Bridge: React.FC<BridgeProps> = (b) => {
     {/* far cable + hangers (behind the deck) */}
     <path d={cable(false, -10)} fill="none" stroke={shadeOf(col, 0.8)} strokeWidth={7} opacity={0.75} />
     {/* deck: top surface ribbon (road colour where it faces up, girder underside where it flips), then the near girder band */}
-    {segs.map((sg, i) => { if (sg.gone && broken >= 1) return null; const up = sg.a.far < sg.a.near; const dy = sg.gone ? fall * (0.6 + 0.4 * rnd(i)) : 0, rot = sg.gone ? broken * (rnd(i * 3) - 0.5) * 50 : 0;
+    {segs.map((sg, i) => { const up = sg.a.far < sg.a.near; const gb = sg.gone ? broken - goneAt(b, (sg.x0 + sg.x1) / 2) : 0, dy = sg.gone ? gb * gb * FALL * fallK(i) : 0, rot = sg.gone ? gb * (rnd(i * 3) - 0.5) * 120 : 0;
+      if (sg.gone && (b.waterY !== undefined ? sg.a.near + dy > b.waterY : broken >= 1)) return null;
       const cx = (sg.x0 + sg.x1) / 2, cy = (sg.a.near + sg.c.near) / 2;
-      return <g key={i} transform={sg.gone ? `translate(0 ${dy}) rotate(${rot} ${cx} ${cy})` : undefined} opacity={sg.gone ? 1 - broken * 0.3 : 1}>
+      return <g key={i} transform={sg.gone ? `translate(0 ${dy}) rotate(${rot} ${cx} ${cy})` : undefined} opacity={1}>
         <path d={`M${sg.x0 - 0.6} ${sg.a.far} L ${sg.x1 + 0.6} ${sg.c.far} L ${sg.x1 + 0.6} ${sg.c.near} L ${sg.x0 - 0.6} ${sg.a.near} Z`} fill={up ? "#8A8884" : "#4E4C48"} />
         <path d={`M${sg.x0} ${(sg.a.far + sg.a.near) / 2} L ${sg.x1} ${(sg.c.far + sg.c.near) / 2}`} stroke="#E9E4DA" strokeWidth={2.5} strokeDasharray="10 10" opacity={up ? 0.8 : 0} />
         <path d={`M${sg.x0 - 0.6} ${sg.a.near} L ${sg.x1 + 0.6} ${sg.c.near} L ${sg.x1 + 0.6} ${sg.c.near + G} L ${sg.x0 - 0.6} ${sg.a.near + G} Z`} fill={col} />

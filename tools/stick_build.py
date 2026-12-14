@@ -2,7 +2,9 @@
 
 Usage: python -I tools/stick_build.py videos/<date>-<slug> <slug>
 Needs: narration-for-voice.txt (one beat per line after the 2-line header + blank), voice.wav, words.json,
-       sfx.json (optional: per beat list of [offset_s, name, gain] and a "music" mood per beat).
+       sfx.json (optional: per beat list of [offset_s, name, gain] and a "music" mood per beat;
+       "track": "audio/music/<file>" uses a real (licensed) music track instead of the procedural moods,
+       "track_start": seconds into the track, "track_gain": level multiplier (default 1)).
 Writes public/stick/<slug>/{timeline.json, voice.wav, mix.wav}.
 Music: sfx.music_bed moods, kept low and ducked under the voice (sidechain from the voice level).
 SFX: softened (gentle low-pass), placed in a small room (short reverb) and dipped under speech so they blend.
@@ -95,7 +97,29 @@ def main(vdir: str, slug: str):
             segs.append((b["start"], b["end"], mood))
     fx = sfx.render_events(ev, dur)[:n]
     fx = np.pad(fx, (0, max(0, n - len(fx))))
-    music = sfx.music_bed(segs, dur)[:n]
+    gap, under = MUSIC_GAP, MUSIC_UNDER
+    if plan.get("track"):
+        # owner 2026-12-15: "the background track is boring": a real track, louder in the gaps, normalised by RMS.
+        # Loop Shorts: the first 0.6 s cross-fades with the track just after the end, so the end flows into the start.
+        tr = read_wav(ROOT / plan["track"])
+        st = int(float(plan.get("track_start", 0)) * SR)
+        L = int(0.6 * SR)
+        need = st + n + L
+        if len(tr) < need:
+            tr = np.tile(tr, int(np.ceil(need / max(1, len(tr)))) + 1)
+        seg = tr[st:st + n + L].astype(np.float32)
+        music = seg[:n].copy()
+        if loop:
+            ramp = np.linspace(0, 1, L, dtype=np.float32)
+            music[:L] = music[:L] * ramp + seg[n:n + L] * (1 - ramp)
+        else:
+            f = int(0.05 * SR); music[:f] *= np.linspace(0, 1, f)
+            f = int(1.2 * SR); music[-f:] *= np.linspace(1, 0, f)
+        rms = np.sqrt(np.mean(music ** 2)) + 1e-6
+        music = music * (0.18 / rms) * float(plan.get("track_gain", 1.0))
+        gap, under = 0.42, 0.17  # voice speech RMS ~0.1: music ~11 dB under the words, ~3 dB under in the gaps
+    else:
+        music = sfx.music_bed(segs, dur)[:n]
     music = np.pad(music, (0, max(0, n - len(music))))
     # duck: music drops under speech, comes back up in the gaps (60 ms window, 250 ms smoothing)
     win = int(0.06 * SR)
@@ -104,7 +128,7 @@ def main(vdir: str, slug: str):
     sm = int(0.25 * SR)
     speech = np.convolve(speech, np.ones(sm) / sm, mode="same")
     sp = np.clip(speech, 0, 1)
-    duck = MUSIC_GAP - (MUSIC_GAP - MUSIC_UNDER) * sp  # owner 2026-12-01: music was too loud
+    duck = gap - (gap - under) * sp  # owner 2026-12-01: music was too loud
     # owner 2026-12-01: SFX should blend: take the edge off, give them a shared small room, dip them under the voice
     fx = sfx._lp(fx, 6500)
     fx = sfx._reverb(fx, 0.5, 0.22)[:n]

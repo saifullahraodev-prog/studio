@@ -804,3 +804,4 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   twists (torsion, node at mid-span) and breaks, a Spaniel. `motion.tsx`: crawl, fallen.
 - Short #16 script + fact check + storyboard in `videos/2026-12-15-sb-tacoma/`. Waiting for: the owner's voice.
 - Voice in (45.9 s), synced, rendered + QC (46.7 s, -14.9 LUFS, clean), covers + upload sheet.
+- v2 (owner fixes): real music track support in `stick_build.py` (`track` in sfx.json), Pixabay track downloaded with OK, seamless visual + audio loop, moving cars, workers on a shore, splashes at the impact points. Re-rendered 45.8 s, -15.0 LUFS, clean.

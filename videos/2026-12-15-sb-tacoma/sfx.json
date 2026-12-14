@@ -1,5 +1,5 @@
 {
- "loop": false,
+ "loop": true,
  "1": {
   "music": "tense",
   "fx": [
@@ -181,32 +181,32 @@
    [
     0.5,
     "riser",
-    0.25
+    0.2
    ],
    [
-    1.02,
+    0.75,
     "crunch",
     0.6
    ],
    [
-    1.1,
+    0.8,
     "boom",
+    0.45
+   ],
+   [
+    1.08,
+    "splash",
+    0.65
+   ],
+   [
+    1.45,
+    "splash",
     0.5
    ],
    [
-    1.7,
+    1.9,
     "splash",
-    0.6
-   ],
-   [
-    2.0,
-    "splash",
-    0.5
-   ],
-   [
-    2.7,
-    "splash",
-    0.5
+    0.45
    ]
   ]
  },
@@ -239,5 +239,8 @@
     0.35
    ]
   ]
- }
+ },
+ "track": "audio/music/kulakovka-cinematic-tension-620587.mp3",
+ "track_start": 0,
+ "track_gain": 1.0
 }
