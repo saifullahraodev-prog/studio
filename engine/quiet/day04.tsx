@@ -104,18 +104,26 @@ const Hook: React.FC = () => {
    MONTAGE
    ========================================================================================= */
 const BEDX = 300, BEDG = 1690, BEDS = 1.9;
-/** DAY 1 · 5:00 alarm in the dark; he sits up; new blue shoes (tag on) on the floor. */
+/** DAY 1 · 5:00. Slumped on the edge of the bed, he slaps the alarm off, straightens up, then looks down at the new shoes. */
 const M1Alarm: React.FC = () => {
   const { f } = useClip();
-  const up = sp(f, 8, 28), off = antic(f, 30, 40, 0.1, 3);
-  const lean = lerp(26, 8, up);
+  const x = 220, G = BEDG, s = 1.6;
+  const CK: Pt = [545, F_RFLAT - 176];                       // clock on the bedside table
+  // two calm actions in one bar (owner 2026-12-14: "a little fast"): slap the alarm (~1 s), then look at the shoes (~1 s)
+  const slap = antic(f, 7, 15, 0.18, 4) * (1 - sp(f, 20, 34));   // arm: pull back, slap, return
+  const torso = stag(f, 3, 14, 0) * (1 - sp(f, 20, 36));       // torso leans toward the clock first, head follows
+  const look = sp(f, 30, 48);                                   // then he looks down at the new shoes and stays
+  const lean = 16 + 14 * torso + 6 * look;
+  const tilt = 24 - 12 * torso + 2 * look;
+  const knee: Pt = [x + 96 * s, G - 112 * s];
+  const handF = la(reach(x, G, s, false, lean, knee, 0.8, 105), reach(x, G, s, false, lean, [CK[0] - 14, CK[1] - 60], 0.6, 105), clamp01(slap));
   return (
     <g>
       <Defs /><Flat f={f} id="m1" dark={0.6} pd={0.2} />
-      <AlarmClock x={545} y={1484} s={0.8} t="5:00" on={f % 16 < 10 || off > 0.5 ? 1 : 0.2} />
-      <ShoePair x={680} y={F_RFLAT + 4} s={1.1} tag />
-      <Runner build={0} x={BEDX} y={BEDG} s={BEDS} legs="sit" eye={up < 0.6 ? "shut" : "down"} brow={0.4} lean={lean + breathe(f, 0.5)} tilt={lerp(24, 10, up)}
-        armF={la(REST_F, reach(BEDX, BEDG, BEDS, false, lean, [540, 1450], 0.8, 105), off)} armB={reach(BEDX, BEDG, BEDS, false, lean, [BEDX + 70, 1560], 0.8, 105)} />
+      <AlarmClock x={CK[0]} y={CK[1]} s={0.8} t="5:00" on={f >= 13 ? 0.18 : f % 10 < 6 ? 1 : 0.25} />
+      <ShoePair x={560} y={F_RFLAT + 34} s={1.1} tag />
+      <Runner build={0} shoe="#7d838a" x={x} y={G} s={s} legs="sit" eye={f < 12 ? "shut" : look > 0.4 ? "down" : "soft"} brow={0.4} lean={lean} tilt={tilt}
+        armF={handF} armB={reach(x, G, s, false, lean, [knee[0] - 40, knee[1] + 6], 0.8, 105)} />
     </g>
   );
 };
@@ -391,7 +399,7 @@ type Shot = { el: React.FC; b0: number; b1: number; cam: Key[]; day: string; lab
 const OPEN_END = -1;
 export const DAY04: Shot[] = [
   { el: HookSide, b0: OPEN_END, b1: 0, cam: [[0, 540, 960, 1.0]], day: "", label: "HOOK · side view (3 shots)" },   // camera lives inside HookSide
-  { el: M1Alarm, b0: 0, b1: 4, cam: [[0, 440, 1380, 1.5], [60, 450, 1370, 1.42]], day: "DAY 1", label: "5:00 alarm · new shoes", tr: "flash" },
+  { el: M1Alarm, b0: 0, b1: 4, cam: [[0, 390, 1400, 1.62], [60, 400, 1395, 1.54]], day: "DAY 1", label: "5:00 alarm · new shoes", tr: "flash" },
   { el: M2Lamp, b0: 4, b1: 8, cam: [[0, 460, 1380, 1.45], [60, 470, 1380, 1.52]], day: "DAY 1", label: "done at the first lamp post" },
   { el: M3Flyer, b0: 8, b1: 12, cam: [[0, 820, 1120, 1.5], [60, 830, 1120, 1.56]], day: "DAY 6", label: "the marathon flyer" },
   { el: M4Splash, b0: 12, b1: 16, cam: [[0, 520, 1320, 1.2], [60, 540, 1320, 1.25]], day: "DAY 19", label: "rain · splashed" },

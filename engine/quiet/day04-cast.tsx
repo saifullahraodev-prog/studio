@@ -49,9 +49,9 @@ export function run(ph: number, effort = 0.6): { legs: ReturnType<typeof walk>["
   return { legs: w.legs, armF: arm(ph + Math.PI), armB: arm(ph) };
 }
 /** The runner. build 0..4; pass pose props as for Stick. */
-export const Runner: React.FC<Omit<React.ComponentProps<typeof Stick>, "look"> & { build?: number }> = ({ build = 4, ...p }) => {
+export const Runner: React.FC<Omit<React.ComponentProps<typeof Stick>, "look"> & { build?: number; shoe?: string }> = ({ build = 4, shoe, ...p }) => {
   const B = BUILDS[Math.max(0, Math.min(4, build))];
-  return <Stick look={B.look} belly={B.belly} shorts={B.shorts} tee={B.tee} {...p} />;
+  return <Stick look={shoe ? { ...B.look, shoe } : B.look} belly={B.belly} shorts={B.shorts} tee={B.tee} {...p} />;
 };
 const CROSS: { armF: Arm; armB: Arm } = { armF: [[30, -296], [-14, -318]], armB: [[-26, -298], [22, -326]] };
 const POINT: Arm = [[46, -380], [118, -404]];
