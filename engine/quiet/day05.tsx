@@ -144,21 +144,21 @@ const S_FAC = 1.05;
 const FireA: React.FC = () => {
   const { f } = useClip();
   // workers pour out of the gate (right -> left); he stands left, counts them, then runs back in at f ~62
-  const runIn = clamp01((f - 62) / 34), gx = lerp(250, FAC_GATE5 + 20, ease(runIn));
+  const runIn = clamp01((f - 64) / 26), gx = lerp(250, FAC_GATE5 + 20, ease(runIn));
   const me = runIn > 0 ? runCycle(f / 9, 0.95) : null;
   return (
     <g>
       <Defs /><Plate dark={0.02}><SetFactoryFire f={f} id="fa" /></Plate>
-      {WORKERS.concat([FRIEND, WORKERS[0]]).slice(0, 4).map((L, i) => {
-        const t = f - i * 12, wx = FAC_GATE5 - 10 - t * 11; if (t < 0 || wx < -150) return null;
-        const r = runCycle(t / 9 + i * 0.3, 0.8);
-        return <Stick key={i} x={wx} y={F_FAC5 + 30} s={S_FAC * 0.95} flip look={L} cap={i !== 1} dim={0.9} legsCustom={r.legs} armF={r.armF} armB={r.armB} lean={r.lean} eye="wide" />;
-      })}
-      <g opacity={1 - win(f, 88, 100)}>
-        <Stick x={gx} y={F_FAC5 + 40} s={S_FAC * (1 - 0.15 * runIn)} look={GP_YOUNG} cap eye={runIn > 0 ? "open" : "wide"} brow={runIn > 0 ? -1 : 1}
-          tilt={runIn > 0 ? 0 : -6 + 10 * Math.sin(f * 0.25) * (1 - win(f, 40, 50))}
+      <g opacity={1 - win(f, 84, 94)}>
+        <Stick x={gx} y={F_FAC5 + 10 + 30 * runIn} s={S_FAC * (0.94 - 0.1 * runIn)} look={GP_YOUNG} cap eye={runIn > 0 ? "open" : "wide"} brow={runIn > 0 ? -1 : 1}
+          tilt={runIn > 0 ? 0 : -6 + 10 * Math.sin(f * 0.3) * (1 - win(f, 44, 54))}
           {...(me ? { legsCustom: me.legs, armF: me.armF, armB: me.armB, lean: me.lean } : { armF: f > 48 ? [[30, -300], [20, -230]] : [[40, -320], [90, -360]] as Arm })} />
       </g>
+      {WORKERS.concat([FRIEND, WORKERS[0]]).slice(0, 4).map((L, i) => {
+        const t = f - i * 8, wx = FAC_GATE5 - 10 - t * 16; if (t < 0 || wx < -150) return null;
+        const r = runCycle(t / 9 + i * 0.3, 0.8);
+        return <Stick key={i} x={wx} y={F_FAC5 + 60} s={S_FAC} flip look={L} cap={i !== 1} dim={0.9} legsCustom={r.legs} armF={r.armF} armB={r.armB} lean={r.lean} eye="wide" />;
+      })}
     </g>
   );
 };
@@ -184,7 +184,7 @@ const FireC: React.FC = () => {
       <Defs /><Plate dark={0.02}><SetFactoryFire f={f + 160} id="fc" /></Plate>
       <Stick x={480} y={F_FAC5 + 60} s={1.15} look={GP_YOUNG} cap legsCustom={KNEEL} lean={14} eye="wide" brow={1} armF={armF} armB={[[-10, -300], [-20, -230]]} scar={1 + look}
         holdF={<HandSmoke x={armF[1][0]} y={armF[1][1] - 12} s={0.45} f={f} o={look} />} />
-      <Stick x={760} y={F_FAC5 + 50} s={1.0} flip look={FRIEND} cap legs="sit" lean={20} tilt={20} eye="shut" dim={0.9} armF={[[40, -290], [60, -220]]} />
+      <Stick x={850} y={F_FAC5 + 50} s={1.0} flip look={FRIEND} cap legs="sit" lean={20} tilt={20} eye="shut" dim={0.9} armF={[[40, -290], [60, -220]]} />
     </g>
   );
 };
