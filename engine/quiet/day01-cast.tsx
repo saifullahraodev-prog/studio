@@ -32,10 +32,22 @@ const Limb: React.FC<{ a: Pt; b: Pt; c: Pt; w: number; col: string; ink: number;
   );
 };
 
-/** Sleeve / shorts leg: an outlined stub from a toward b (k = how far along). */
-const Trunk: React.FC<{ a: Pt; b: Pt; w: number; col: string; ink: number; k?: number }> = ({ a, b, w, col, ink, k = 0.78 }) => {
-  const e: Pt = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
-  return <g strokeLinecap="butt"><line x1={a[0]} y1={a[1]} x2={e[0]} y2={e[1]} stroke={INKC} strokeWidth={w + ink * 2} /><line x1={a[0]} y1={a[1]} x2={e[0]} y2={e[1]} stroke={col} strokeWidth={w} /></g>;
+/** Sleeve / shorts leg drawn ON the limb (the limb keeps its one outline): cloth colour from a toward b
+ *  (k = how far along), slightly flared, with a single hem line. No box, no seams. */
+const Trunk: React.FC<{ a: Pt; b: Pt; w: number; col: string; ink: number; k?: number; flare?: number }> = ({ a, b, w, col, ink, k = 0.78, flare = 3 }) => {
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+  const e: Pt = [a[0] + dx * k, a[1] + dy * k];
+  const h0 = w / 2, h1 = w / 2 + flare;
+  const P = (p: Pt, h: number, sgn: number): string => `${p[0] + nx * h * sgn},${p[1] + ny * h * sgn}`;
+  const body = `M${P(a, h0, 1)} L${P(e, h1, 1)} L${P(e, h1, -1)} L${P(a, h0, -1)} Z`;
+  return (
+    <g>
+      <path d={body} fill={col} />
+      <circle cx={a[0]} cy={a[1]} r={h0} fill={col} />
+      <line x1={e[0] + nx * (h1 + ink * 0.5)} y1={e[1] + ny * (h1 + ink * 0.5)} x2={e[0] - nx * (h1 + ink * 0.5)} y2={e[1] - ny * (h1 + ink * 0.5)} stroke={INKC} strokeWidth={ink * 1.1} strokeLinecap="round" />
+      <path d={`M${P(a, h0 + ink * 0.6, 1)} L${P(e, h1 + ink * 0.6, 1)} M${P(a, h0 + ink * 0.6, -1)} L${P(e, h1 + ink * 0.6, -1)}`} stroke={INKC} strokeWidth={ink * 1.1} strokeLinecap="round" fill="none" />
+    </g>
+  );
 };
 
 export type Eye = "open" | "soft" | "down" | "shut" | "wide";
@@ -116,12 +128,12 @@ export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "s
       <g transform={`translate(0 ${L.off})`}>
         {/* back leg + shoe */}
         <Limb foot a={HIP} b={L.B[0]} c={L.B[1]} w={LW} col={back(shorts ? look.skin : look.bottom)} ink={ink} />
-        {shorts && <Trunk a={HIP} b={L.B[0]} w={LW + 8} col={back(look.bottom)} ink={ink} />}
+        {shorts && <Trunk a={HIP} b={L.B[0]} w={LW} col={back(look.bottom)} ink={ink} />}
         <Shoe x={L.B[1][0]} y={L.B[1][1]} c={back(look.shoe)} worn={worn} ink={ink} />
         <g transform={R}>
           {/* back arm */}
           <Limb a={SH} b={armB[0]} c={armB[1]} w={AW} col={back(tee ? look.skin : look.top)} ink={ink} />
-          {tee && <Trunk a={SH} b={armB[0]} w={AW + 8} col={back(look.top)} ink={ink} k={0.55} />}
+          {tee && <Trunk a={SH} b={armB[0]} w={AW} col={back(look.top)} ink={ink} k={0.5} />}
           {hand(armB[1], back(look.skin))}
           {holdB}
           {hood && <path d="M-34,-394 C-52,-372 -42,-338 -12,-346 L-2,-390 Z" fill={back(look.top)} {...st} />}
@@ -144,7 +156,7 @@ export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "s
         </g>
         {/* front leg + shoe */}
         <Limb foot a={HIP} b={L.F[0]} c={L.F[1]} w={LW} col={front(shorts ? look.skin : look.bottom)} ink={ink} />
-        {shorts && <Trunk a={HIP} b={L.F[0]} w={LW + 8} col={front(look.bottom)} ink={ink} />}
+        {shorts && <Trunk a={HIP} b={L.F[0]} w={LW} col={front(look.bottom)} ink={ink} />}
         <Shoe x={L.F[1][0]} y={L.F[1][1]} c={front(look.shoe)} worn={worn} ink={ink} />
         <g transform={R}>
           {/* head */}
@@ -157,7 +169,7 @@ export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "s
           </g>
           {/* front arm */}
           <Limb a={SH} b={armF[0]} c={armF[1]} w={AW} col={front(tee ? look.skin : look.top)} ink={ink} />
-          {tee && <Trunk a={SH} b={armF[0]} w={AW + 8} col={front(look.top)} ink={ink} k={0.55} />}
+          {tee && <Trunk a={SH} b={armF[0]} w={AW} col={front(look.top)} ink={ink} k={0.5} />}
           {watch !== 0 && (() => {
             const [e, h] = armF, t = 0.74, wx = e[0] + (h[0] - e[0]) * t, wy = e[1] + (h[1] - e[1]) * t;
             const ang = Math.atan2(h[1] - e[1], h[0] - e[0]) * 180 / Math.PI;
