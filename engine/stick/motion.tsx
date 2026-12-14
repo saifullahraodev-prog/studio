@@ -55,3 +55,16 @@ export const reach = (t: number, k: number, base: PP, armR: [number, number], ph
 };
 // seated (car seat / chair): thighs forward, shins down
 export const seated = (t: number, ph = 0, base: PP = REST): PP => ({ ...idle(t, ph, base, 0.6), hipY: -60, legL: [80, -85], legR: [86, -90] });
+// crawling on hands and knees toward +x (Short #16): body near horizontal, head up, knees on the ground,
+// opposite arm and leg move together (a real crawl), small body roll
+export const crawl = (t: number, ph = 0, sp = 0.2, amp = 1): PP => {
+  const p = t * sp + ph, a = sn(p);
+  return { lean: 74 + 3 * sn(2 * p), tilt: -66, hipY: -74 + 3 * Math.abs(a),
+    legL: [-4 + 16 * a * amp, -86 - 16 * a * amp], legR: [-4 - 16 * a * amp, -86 + 16 * a * amp],
+    armL: [20 - 20 * a * amp, -12 - 14 * hw(a) * amp], armR: [20 + 20 * a * amp, -12 - 14 * hw(-a) * amp] };
+};
+// thrown down: from standing (k=0) to sprawled on the ground (k=1)
+export const fallen = (k: number): PP => {
+  const e = smooth(k);
+  return { lean: 82 * e, tilt: -60 * e, hipY: -100 * e, armL: [-40 + 70 * e, 40 - 50 * e], armR: [40 + 40 * e, 30 - 40 * e], legL: [-6 - 40 * e, 2 - 40 * e], legR: [6 - 50 * e, -2 - 30 * e] };
+};

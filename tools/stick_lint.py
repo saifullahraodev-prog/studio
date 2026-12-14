@@ -40,13 +40,13 @@ def main(vdir: str, slug: str) -> int:
     total = sum(len(words(l)) for l in lines)
     if not 8 <= n <= 10:
         fails.append(f"{n} beats (want 8-10)")
-    if not 100 <= total <= 135:
-        fails.append(f"{total} words (want 100-135, about 45 s)")
-    if lines and len(words(lines[0])) > 16:
-        fails.append(f"hook line has {len(words(lines[0]))} words (want <= 16)")
+    if not 100 <= total <= 122:
+        fails.append(f"{total} words (want 100-122: fast read, about 42 s)")
+    if lines and len(words(lines[0])) > 14:
+        fails.append(f"hook line has {len(words(lines[0]))} words (want <= 14, a cold open mid-action)")
     for i, l in enumerate(lines, 1):
-        if len(words(l)) > 20:
-            fails.append(f"line {i} has {len(words(l))} words (want <= 20)")
+        if len(words(l)) > 16:
+            fails.append(f"line {i} has {len(words(l))} words (want <= 16)")
         for num in re.findall(r"\b\d+\b", l):
             if not re.fullmatch(r"1[0-9]{3}|20[0-9]{2}", num):
                 warns.append(f"line {i}: '{num}' - write numbers as spoken words (only years as digits)")

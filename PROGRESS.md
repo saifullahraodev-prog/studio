@@ -795,3 +795,11 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
 - `coffee-kit.tsx` + `coffee.tsx`: 9 shots in far/mid/near depth layers (background blurred + hazy, subject sharp, foreground soft).
 - Script + fact check: `videos/2026-12-14-sb-coffee/` (lint OK, 126 words). Storyboard checked. Waiting for: owner OK on the new look, the voice, sound choices.
 - Voice in (52.5 s), cuts/camera/sounds synced, rendered + QC (53.3 s, -15.4 LUFS, no black/frozen frames), covers + upload sheet. Waiting: owner's view of the new look.
+
+## 2026-12-14: Short #16 (Galloping Gertie), faster hooks + moving world
+- Owner: last hook was cold and the story slow; wants more motion (water, fire, moving cars, bridges) and more accurate cars.
+- Playbook + `stick_lint.py`: cold open at the climax, hook <= 14 words, 100-122 words read fast, lines <= 16 words, "the world moves" rule.
+- `engine/stick/cars.tsx`: 1938 sedan, 1989 hatchback, 1938 truck built from real proportions (wheel wells, fenders, running boards, glass).
+- `engine/stick/world.tsx`: flowing Water (waves, glints, whitecaps), Splash, Clouds, Wind, Fire, a suspension Bridge that gallops,
+  twists (torsion, node at mid-span) and breaks, a Spaniel. `motion.tsx`: crawl, fallen.
+- Short #16 script + fact check + storyboard in `videos/2026-12-15-sb-tacoma/`. Waiting for: the owner's voice.

@@ -21,8 +21,9 @@ import { SHEET_SHOTS, SHEET_CAMS, SHEET_KEYS } from "./char-sheet";
 import { SLINKY_SHOTS, SLINKY_CAMS, SLINKY_KEYS } from "./slinky";
 import { DASSLER_SHOTS, DASSLER_CAMS, DASSLER_KEYS } from "./dassler";
 import { COFFEE_SHOTS, COFFEE_CAMS, COFFEE_KEYS } from "./coffee";
+import { TACOMA_SHOTS, TACOMA_CAMS, TACOMA_KEYS } from "./tacoma";
 import { CamCtx, Grade, Light } from "./cine";
-const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS, "safety-glass": BENE_SHOTS, goodyear: GOODYEAR_SHOTS, greatbatch: GREATBATCH_SHOTS, "bertha-benz": BENZ_SHOTS, otis: OTIS_SHOTS, saccharin: SACC_SHOTS, sheet: SHEET_SHOTS, slinky: SLINKY_SHOTS, dassler: DASSLER_SHOTS, coffee: COFFEE_SHOTS };
+const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS, "safety-glass": BENE_SHOTS, goodyear: GOODYEAR_SHOTS, greatbatch: GREATBATCH_SHOTS, "bertha-benz": BENZ_SHOTS, otis: OTIS_SHOTS, saccharin: SACC_SHOTS, sheet: SHEET_SHOTS, slinky: SLINKY_SHOTS, dassler: DASSLER_SHOTS, coffee: COFFEE_SHOTS, tacoma: TACOMA_SHOTS };
 import { PaperBg } from "./Sheet";
 
 type Word = { w: string; s: number; e: number };
@@ -90,6 +91,7 @@ const CAMS: Record<string, Cam[]> = {
   slinky: SLINKY_CAMS,
   dassler: DASSLER_CAMS,
   coffee: COFFEE_CAMS,
+  tacoma: TACOMA_CAMS,
   sheet: SHEET_CAMS,
   "percy-spencer": SPENCER_CAMS,
   "josephine-cochrane": COCHRANE_CAMS,
@@ -168,6 +170,7 @@ const KEYS: Record<string, string[][]> = {
   slinky: SLINKY_KEYS,
   dassler: DASSLER_KEYS,
   coffee: COFFEE_KEYS,
+  tacoma: TACOMA_KEYS,
   sheet: SHEET_KEYS,
   "percy-spencer": SPENCER_KEYS,
   "josephine-cochrane": COCHRANE_KEYS,

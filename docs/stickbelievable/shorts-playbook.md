@@ -14,7 +14,12 @@ This is everything the first 13 Shorts taught us, in one place. Every new Short 
 - Leave out claims only one weak source has, and legends that aren't in our sources (for example the Dassler air-raid line). Say in the description what is dramatised.
 
 ## 2. The first 2 seconds (this is where the battle is won)
-- ⚙ **Line 1 names the object and the twist**, in 16 words or fewer.
+- **Cold open = start at the most dramatic moment** (owner 2026-12-14: "the hook was cold"). Frame 1 is the climax already
+  happening (the bridge twisting, the cup tipping), in the present tense, then line 2 jumps back to the start ("Washington, 1940.").
+  Never open on a calm pose with a prop.
+- **Frame 1 is already moving:** the camera is mid-move, the world is moving (water, wind, wheels), a sound hit on frame 0
+  and the first word on frame 1 (the trim leaves no silence at the start).
+- ⚙ **Line 1 names the object and the twist**, in 14 words or fewer.
 - ⚙ **The first big caption word is that object** (SHOE, SPRING, RUBBER): `KEYS[0][0]` must appear in the first 8 words.
 - **Frame 1 is one readable close-up:** one big object or one or two big faces, warm and bright, high contrast.
   - No wide shots, doors, empty rooms or tiny figures.
@@ -23,8 +28,10 @@ This is everything the first 13 Shorts taught us, in one place. Every new Short 
 - Faces sit in the middle third of the screen. Keep the top quarter clear, because the captions live at about y 300-560 on screen.
 
 ## 3. Length and pacing
-- ⚙ **9 beats (8-10), 100-135 words, about 45 s.** One idea per beat; cut any line that only explains.
-- ⚙ **No line over 20 words.**
+- ⚙ **9-10 beats, 100-122 words, about 42 s, read fast.** One idea per beat; cut any line that only explains.
+  Short #15 read at 2.3 words/s and felt slow: the aim is 2.6+. If the voice comes in slower, speed it up to at most 1.1x
+  (ffmpeg `atempo`) before transcribing. Average beat <= 5 s.
+- ⚙ **No line over 16 words.**
 - **A second hook around 40-50%**: a crack, a stamp, a number reveal, a twist. The saccharin Short lost viewers in the middle (~44% watched).
 - **A cut or a big move every 2-3 s.** Every shot has motion: walking, pulling, typing tags, a camera push.
 - ⚙ **Numbers are written as the voice should say them** ("Four hundred", "1948" is OK as a year). Whisper splits "400" oddly.
@@ -35,6 +42,11 @@ This is everything the first 13 Shorts taught us, in one place. Every new Short 
 - **Nobody stands still** (owner 2026-12-13): walkers use a real walk cycle (legs swing, knees bend, arms swing against the legs), runners a sprint cycle, people standing shift their weight and move their hands while talking, crossed arms tap a foot. Use the motion helpers in `engine/stick/dassler.tsx` (`walk`, `run`, `pull`, `idle`, `talk`, `crossTap`); never a fixed pose for a whole shot.
 - **Big faces:** in most shots the characters fill at least a third of the frame height.
 - **A colour code per side**, used in every shot (clothes, signs, backgrounds), so the story reads with the sound off.
+- **The world moves, never a still picture** (owner 2026-12-14): rivers and sea flow (`engine/stick/world.tsx` `Water`),
+  clouds drift, wind streaks, fire flickers, car wheels turn and bodies bounce on the suspension, bridges sway. Every
+  background has at least one moving thing.
+- **Vehicles come from `engine/stick/cars.tsx`** (true proportions from reference side views: wheel arches round the
+  wheels, wheelbase and overhangs, glass line, lights, bumpers). No hand-drawn one-off cars.
 - Faces must never be covered by props, hands, stamps or tags. The storyboard check rings (red dashes) flag overlaps.
 - Props follow kit rules v2: a material gradient, a shadow side, a hard highlight, a contact shadow, 5 px outlines.
 - No real logos, no hate symbols; names as plain text only.
