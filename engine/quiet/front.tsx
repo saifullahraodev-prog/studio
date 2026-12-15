@@ -20,8 +20,9 @@ const ShoeFront: React.FC<{ p: Pt; c: string; ink: number; toeDown?: number }> =
 
 export type StickFrontProps = Omit<PullUpFront, "p" | "barLocalY" | "grip"> & {
   x: number; y: number; s?: number; lk: Look; ink?: number; dim?: number; brow?: number;
+  /** 1 = toes pointing down (hanging, take-off), 0 = flat on the floor. */ toeDown?: number;
 };
-export const StickFront: React.FC<StickFrontProps> = ({ x, y, s = 1, lk, off, armL, armR, legL, legR, shL, shR, look, squint, crossed, ink = 3.2, dim = 1, brow = 0.6 }) => {
+export const StickFront: React.FC<StickFrontProps> = ({ x, y, s = 1, lk, off, armL, armR, legL, legR, shL, shR, look, squint, crossed, ink = 3.2, dim = 1, brow = 0.6, toeDown = 1 }) => {
   const front = (c: string) => tone(c, dim), back = (c: string) => tone(c, 0.82 * dim);
   const st = { stroke: INKC, strokeWidth: ink * 2, strokeLinejoin: "round" as const, paintOrder: "stroke" as const };
   const LW = 18, AW = 15, hy = -440 - 4 * look;
@@ -33,9 +34,9 @@ export const StickFront: React.FC<StickFrontProps> = ({ x, y, s = 1, lk, off, ar
       <g transform={`translate(0 ${off})`}>
         {/* legs: the back (crossed-behind) leg first */}
         <Limb a={hipR} b={legR[0]} c={legR[1]} w={LW} col={crossed ? back(lk.bottom) : front(lk.bottom)} ink={ink} />
-        <ShoeFront p={legR[1]} c={crossed ? back(lk.shoe) : front(lk.shoe)} ink={ink} />
+        <ShoeFront p={legR[1]} c={crossed ? back(lk.shoe) : front(lk.shoe)} ink={ink} toeDown={toeDown} />
         <Limb a={hipL} b={legL[0]} c={legL[1]} w={LW} col={front(lk.bottom)} ink={ink} />
-        <ShoeFront p={legL[1]} c={front(lk.shoe)} ink={ink} />
+        <ShoeFront p={legL[1]} c={front(lk.shoe)} ink={ink} toeDown={toeDown} />
         {/* torso: shoulders follow the shrug, shorts at the hips */}
         <path d={`M${shL[0] - 6},${shL[1] - 6} Q0,${topY - 16} ${shR[0] + 6},${shR[1] - 6} L32,-236 Q0,-226 -32,-236 Z`} fill={front(lk.top)} {...st} />
         <path d="M-34,-246 L34,-246 L34,-204 Q0,-196 -34,-204 Z" fill={front(lk.bottom)} {...st} />

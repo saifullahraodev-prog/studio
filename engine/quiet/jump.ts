@@ -25,7 +25,7 @@ const track = (keys: K[], u: number) => {
 };
 
 export type JumpState = { crouch: number; air: number; tuck: number; foot: number; arm: number; lean: number; tilt: number };
-export type JumpPose = { legs: { F: [P, P]; B: [P, P]; off: number }; armF: Arm; armB: Arm; lean: number; tilt: number; footAngleF: number; footAngleB: number };
+export type JumpPose = { legs: { F: [P, P]; B: [P, P]; off: number }; armF: Arm; armB: Arm; lean: number; tilt: number; footAngleF: number; footAngleB: number; air: number };
 
 /** Turn a body state into Stick props. crouch 0..1 (how far the hips drop), air = height of the soles above the floor,
  *  tuck 0..1 (knees up in flight), foot = shoe angle (+ = heel up / toes down), arm = arm swing deg (0 = hanging,
@@ -49,7 +49,7 @@ export function jumpPose(s: JumpState): JumpPose {
     const f = rad(a + 22);                                                   // relaxed elbow, forearm leads forward
     return [e, [e[0] + Math.sin(f) * 80, e[1] + Math.cos(f) * 80]];
   };
-  return { legs: { F, B, off }, armF: arm(s.arm), armB: arm(s.arm - 10), lean: s.lean, tilt: s.tilt, footAngleF: s.foot, footAngleB: s.foot };
+  return { legs: { F, B, off }, armF: arm(s.arm), armB: arm(s.arm - 10), lean: s.lean, tilt: s.tilt, footAngleF: s.foot, footAngleB: s.foot, air: s.air };
 }
 
 /** Flight height at progress k (0 take-off .. 1 landing) for a flight lasting T seconds: a real gravity arc. */
@@ -75,16 +75,37 @@ export function jumpBig(u0: number, cycleS: number): JumpPose {
 
 /** Quick hop, one per cycle; LANDS at u = 0 (the beat). Short ground contact (absorb + rebound in one bounce), then a
  *  small gravity flight (the last 60% of the cycle). cMax = how deep the bounce sinks. */
-export function jumpHop(u0: number, cycleS: number, cMax = 0.32): JumpPose {
-  const u = ((u0 % 1) + 1) % 1, TO = 0.4, T = (1 - TO) * cycleS;
+export function jumpHop(u0: number, cycleS: number, cMax = 0.32, TO = 0.4): JumpPose {
+  const u = ((u0 % 1) + 1) % 1, T = (1 - TO) * cycleS;
   const air = u > TO ? arc((u - TO) / (1 - TO), T) : 0, fl = u > TO ? (u - TO) / (1 - TO) : 0;
   const crouch = u > TO ? 0 : cMax * Math.pow(Math.sin(Math.PI * u / TO), 1.3);
   return jumpPose({
     crouch, air,
     tuck: u > TO ? 0.25 * Math.sin(Math.PI * fl) : 0,
-    foot: track([[0, 10, sm], [0.06, 0, easeOut], [0.32, 0, sm], [TO, 26, easeIn], [0.7, 18, sm], [1, 10, sm]], u),
+    foot: track([[0, 10, sm], [0.06, 0, easeOut], [TO - 0.08, 0, sm], [TO, 26, easeIn], [TO + 0.3 * (1 - TO), 18, sm], [1, 10, sm]], u),
     arm: 22 + 26 * Math.sin(2 * Math.PI * (u - 0.22)),
     lean: 6 + 10 * crouch,
     tilt: 3 * crouch * 3 - 2 * Math.sin(Math.PI * fl),
   });
 }
+
+/* ------------------------------------------------------------------ skipping rope */
+/** Rope hand pose: handles held low beside the hips, the wrists turning a small circle with the rope (angle in radians,
+ *  0 = rope under the feet). Torso-local points (Stick armF / armB). */
+export const ropeArms = (theta: number): { armF: Arm; armB: Arm } => {
+  const hand = (dx: number): P => [40 + dx + 9 * Math.sin(theta), -262 - 9 * Math.cos(theta)];
+  const hF = hand(4), hB = hand(-4);
+  return { armF: [[14, -300], hF], armB: [[6, -302], hB] };
+};
+/** Rope as a whipping curve from a handle (world point H) to its far point at angle theta (0 = straight down, turning
+ *  so the rope comes over the head and forward, then under the feet). The far point never goes below floorY: the rope
+ *  slaps the floor. s = figure scale. Returns an SVG path. */
+export const ropePath = (H: P, theta: number, s: number, floorY: number): string => {
+  const d: P = [-Math.sin(theta), Math.cos(theta)];
+  const ry = (d[1] > 0 ? 262 : 280) * s, rx = 210 * s;
+  const F: P = [H[0] + rx * d[0], Math.min(floorY, H[1] + ry * d[1])];
+  const L = Math.hypot(F[0] - H[0], F[1] - H[1]);
+  const trail: P = [Math.cos(theta), Math.sin(theta)];                                   // the rope bows back against its swing
+  const C: P = [(H[0] + F[0]) / 2 + trail[0] * 0.28 * L, (H[1] + F[1]) / 2 + trail[1] * 0.28 * L];
+  return `M${H[0].toFixed(1)},${H[1].toFixed(1)} Q${C[0].toFixed(1)},${C[1].toFixed(1)} ${F[0].toFixed(1)},${F[1].toFixed(1)}`;
+};
