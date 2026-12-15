@@ -221,6 +221,9 @@ export function walk(ph: number, stride = 1): { legs: LegSet; armB: Arm; armF: A
  *  Replaces the short-lived walkSmooth. walk() above is unchanged for older scenes. */
 export { walkGait, WALK_STRIDE, WALK_KEYS } from "./gait";
 export type { WalkGait, WalkGaitOpts } from "./gait";
+/** Exercise reps (owner 2026-12-15): hands locked to the bar / floor by the 2-bone elbow solver. */
+export { repCurve, pullUpCycle, pushUpCycle, PULLUP_BAR_Y, PUSHUP_TOP_DEG, PUSHUP_BOTTOM_DEG, PUSHUP_HAND_X } from "./exercise";
+export type { Rep, PullUp, PullUpOpts, PushUp, PushUpOpts } from "./exercise";
 
 /* ---------------- motion helpers ---------------- */
 export const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
