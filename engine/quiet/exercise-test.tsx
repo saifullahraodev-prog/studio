@@ -157,8 +157,8 @@ const ropeAngle = (b: number) => {                               // radians, 0 =
 };
 /** Front view (owner wants exercises seen from the front where both hands matter): the rope is a loop through both
  *  handles whose far side sweeps over the head (theta = pi) and under the feet (theta = 0, slapping the floor). */
-export const RopeBeatTest: React.FC = () => {
-  const n = useCurrentFrame(), b = n / 60 / BEAT_S, s = 1.35, FLOOR = 900, X = EXT_W / 2;
+const ropeGeo = (nf: number) => {                                // everything at (fractional) frame nf
+  const b = nf / 60 / BEAT_S, s = 1.35, FLOOR = 900, X = EXT_W / 2;
   const j = b < 8 ? jumpHop(b / 2, 2 * BEAT_S, 0.3, 0.62) : jumpHop(b - 8, BEAT_S, 0.26, 0.4);
   const th = ropeAngle(b), toeDown = Math.min(1, Math.max(0, j.footAngleF / 26));
   // front-view legs from the side solver's heights (knees come toward us, so a bent leg just looks shorter)
@@ -172,18 +172,29 @@ export const RopeBeatTest: React.FC = () => {
     look: 0, squint: 0, crossed: false };
   const W = (p: [number, number]): [number, number] => [X + s * p[0], FLOOR + s * (p[1] + off)];
   const L = W(hl), R = W(hr), hy = (L[1] + R[1]) / 2;
-  const c = Math.cos(th), bulge = c > 0 ? c * (FLOOR - hy) : c * 300 * s, wOut = (20 + 100 * Math.abs(c)) * s;                          // the loop bows out wider than the hands
+  const c = Math.cos(th), bulge = c > 0 ? c * (FLOOR - hy) : c * 300 * s, wOut = (20 + 100 * Math.abs(c)) * s;   // the loop bows out wider than the hands
   const rope = `M${L[0]},${L[1]} C${L[0] - wOut},${L[1] + 1.333 * bulge} ${R[0] + wOut},${R[1] + 1.333 * bulge} ${R[0]},${R[1]}`;
-  const inFront = Math.sin(th) < 0;                               // over the head -> in front -> under the feet -> behind
-  const ropeEl = <path d={rope} fill="none" stroke={inFront ? "#e3e7eb" : "#9aa1a8"} strokeWidth={5} strokeLinecap="round" />;
+  return { s, FLOOR, X, pose, toeDown, rope, inFront: Math.sin(th) < 0 };   // over the head -> in front -> under the feet -> behind
+};
+/** Front view (owner wants exercises seen from the front where both hands matter): the rope is a loop through both
+ *  handles whose far side sweeps over the head and under the feet, slapping the floor.
+ *  Motion blur (owner: "does not feel smooth"): the rope moves ~80 px per frame, so it is drawn at 8 moments across a
+ *  half-frame shutter (like a film camera at 180 degrees), each faint; the newest sample is the solid one. */
+const SHUTTER = 0.5, SAMPLES = 8;
+export const RopeBeatTest: React.FC = () => {
+  const n = useCurrentFrame(), g = ropeGeo(n);
+  const trail = Array.from({ length: SAMPLES }, (_, k) => ropeGeo(n - (SHUTTER * (SAMPLES - 1 - k)) / (SAMPLES - 1)));
+  const draw = (front: boolean) => trail.map((t, k) => t.inFront === front &&
+    <path key={k} d={t.rope} fill="none" stroke={front ? "#e3e7eb" : "#9aa1a8"} strokeWidth={5} strokeLinecap="round"
+      opacity={k === SAMPLES - 1 ? 1 : 0.22 + 0.3 * (k / (SAMPLES - 1))} />);
   return (
     <AbsoluteFill style={{ background: "#2f3338" }}>
       <svg viewBox={`0 0 ${EXT_W} ${EXT_H}`} width="100%" height="100%">
-        <rect x={0} y={FLOOR} width={EXT_W} height={EXT_H - FLOOR} fill="#24272b" />
-        <line x1={0} y1={FLOOR} x2={EXT_W} y2={FLOOR} stroke="#8d939a" strokeWidth={4} />
-        {!inFront && ropeEl}
-        <StickFront x={X} y={FLOOR} s={s} lk={HERO_PLAIN} toeDown={toeDown} {...pose} />
-        {inFront && ropeEl}
+        <rect x={0} y={g.FLOOR} width={EXT_W} height={EXT_H - g.FLOOR} fill="#24272b" />
+        <line x1={0} y1={g.FLOOR} x2={EXT_W} y2={g.FLOOR} stroke="#8d939a" strokeWidth={4} />
+        {draw(false)}
+        <StickFront x={g.X} y={g.FLOOR} s={g.s} lk={HERO_PLAIN} toeDown={g.toeDown} {...g.pose} />
+        {draw(true)}
       </svg>
     </AbsoluteFill>
   );
