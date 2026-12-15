@@ -167,6 +167,29 @@ export const HandSmoke: React.FC<{ x?: number; y?: number; s?: number; f?: numbe
   </g>
 );
 
+/** CLOSE-UP for 1971: the young man's hand, just burned (same hand + same scar place as the reply insert, so the
+ *  scar's origin reads). Fresh burn in the fire accent, glowing, smoking, the hand trembling. Origin = frame centre. */
+export const BurnHandClose: React.FC<{ x?: number; y?: number; s?: number; f?: number; heat?: number }> = ({ x = 0, y = 0, s = 1, f = 0, heat = 1 }) => {
+  const shake = Math.sin(f * 1.7) * 1.4 + Math.sin(f * 2.9) * 0.8;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s}) rotate(${shake})`}>
+      <defs><filter id="bhglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={18} /></filter></defs>
+      {/* white work-shirt cuff */}
+      <path d="M-640,-140 L-400,-130 Q-380,-20 -400,96 L-640,100 Z" fill="#e4e7ea" {...ink(6)} />
+      <path d="M-420,-90 Q-200,-110 -40,-96 Q60,-90 130,-60 Q170,-40 150,-14 Q130,6 80,-4 Q110,20 90,40 Q60,58 10,40 Q-80,40 -200,46 Q-330,50 -420,40 Z" fill={SKIN_W} {...ink(6)} />
+      {[[-10, -88], [40, -80], [86, -66]].map(([kx, ky], i) => <path key={i} d={`M${kx - 14},${ky + 6} q14,-10 28,0`} fill="none" stroke="#c9c4bb" strokeWidth={4} strokeLinecap="round" />)}
+      <path d="M60,-60 Q96,-40 92,-6 M20,-74 Q60,-50 62,-2 M110,-50 Q132,-34 124,-10" fill="none" stroke="#c9c4bb" strokeWidth={4} strokeLinecap="round" />
+      {/* the fresh burn: glow, raw patch, charred rim, blisters */}
+      <path d="M-330,-80 Q-260,-100 -180,-82 Q-120,-70 -90,-40 Q-110,-6 -170,4 Q-240,20 -300,6 Q-350,-10 -350,-44 Q-350,-70 -330,-80 Z" fill={FIRE} opacity={0.55 * heat * (0.85 + 0.15 * Math.sin(f * 0.6))} filter="url(#bhglow)" />
+      <path d="M-330,-80 Q-260,-100 -180,-82 Q-120,-70 -90,-40 Q-110,-6 -170,4 Q-240,20 -300,6 Q-350,-10 -350,-44 Q-350,-70 -330,-80 Z" fill={FIRE} stroke="#5a1e0c" strokeWidth={9} strokeLinejoin="round" />
+      <path d="M-300,-56 Q-250,-72 -190,-60 Q-150,-50 -140,-34 Q-180,-14 -240,-10 Q-290,-14 -300,-56 Z" fill="#ffb36a" opacity={0.65 + 0.2 * Math.sin(f * 0.5)} />
+      {[[-260, -50, 14], [-200, -20, 10], [-300, -16, 8], [-150, -46, 9]].map(([cx, cy, rr], i) => <ellipse key={i} cx={cx} cy={cy} rx={rr * 1.4} ry={rr} fill="#ffd9a8" opacity={0.85} />)}
+      {/* smoke curling up off the burn */}
+      {[0, 1, 2, 3].map((i) => { const k = ((f * 0.9 + i * 15) % 60) / 60; return <path key={i} d={`M${-280 + i * 50},-90 q${-30 + k * 20},-70 0,${-130 - k * 140} q30,-60 0,-130`} fill="none" stroke="#9aa0a6" strokeWidth={22 - k * 14} strokeLinecap="round" opacity={0.55 * (1 - k) * heat} transform={`translate(${k * 30} ${-k * 80})`} />; })}
+    </g>
+  );
+};
+
 /** CLOSE-UP INSERT for the reply: Grandpa's old white hand (with the burn scar) holding the teen's gray hand.
  *  Origin = centre of the frame (drawn about 900 wide). sleeve 0 covers the scar .. 1 pulled back. */
 export const ScarHands: React.FC<{ x?: number; y?: number; s?: number; sleeve?: number; f?: number }> = ({ x = 0, y = 0, s = 1, sleeve = 1, f = 0 }) => {
