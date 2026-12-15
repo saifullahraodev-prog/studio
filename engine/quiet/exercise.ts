@@ -127,17 +127,21 @@ const solveTheta = (handWX: number, bendDeg: number, lo: number, hi: number) => 
   for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (dist(m) > want) lo = m; else hi = m; }   // flatter = closer to the floor
   return (lo + hi) / 2;
 };
-// Top plank: hands straight under the shoulders with a soft 8 deg elbow. Find that angle, then the bottom angle (90 deg elbow).
+// Top plank: soft 8 deg elbow, hands a little behind the shoulders (toward the feet) so at the bottom they sit beside the
+// chest with the forearm near vertical (proper push-up form). Bottom (owner 2026-12-15: "go a little more down"):
+// solved for the chest, not the elbow: the chest stops CHEST_GAP above the floor.
+const HAND_BACK = 24, CHEST_GAP = 16, CHEST: P = [26, -336];        // CHEST = front of the torso (local), faces the floor in a plank
+const chestH = (th: number) => { const g = plank(th, th), c = doLean(CHEST, th); return -(c[1] + -g.toe[1]); };
 const PU = (() => {
-  // first guess the hand x from a plank at 68 deg, then refine (hand under shoulder at the top)
   let top = 68, handX = 0;
-  for (let k = 0; k < 6; k++) {
+  for (let k = 0; k < 8; k++) {
     const g = plank(top, top), dx = -g.toe[0];
-    handX = g.sh[0] + dx;
+    handX = g.sh[0] + dx - HAND_BACK;
     top = solveTheta(handX, 8, 55, 89);
   }
-  const bottom = solveTheta(handX, 90, top, 89.5);
-  return { top, bottom, handX };
+  let lo = top, hi = 89.5;                                         // flatter = chest lower
+  for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (chestH(m) > CHEST_GAP) lo = m; else hi = m; }
+  return { top, bottom: (lo + hi) / 2, handX };
 })();
 export const PUSHUP_TOP_DEG = PU.top, PUSHUP_BOTTOM_DEG = PU.bottom, PUSHUP_HAND_X = PU.handX;
 /** Push-up at rep time t: t = 0 bottom (chest near the floor), 0.45 top plank (drive), squeeze, then lowered under control.
