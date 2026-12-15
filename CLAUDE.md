@@ -184,6 +184,22 @@ Motion (`engine/quiet/motion.ts`), for every NEW episode:
 - Wrap scenes in `<LifeCtx.Provider value={{ on: true, f }}>`: every Stick then breathes (chest, head follows)
   and blinks (4 rendered frames, about every 110, offset per figure). It is OFF by default, so finished
   episodes (Days 1–3) render exactly as before.
+- Breathing arms: `value={{ on: true, f, limbs: true }}` also lets hands (and held props) drift with the breath;
+  pass `pin="F"|"B"|"FB"` on a Stick for any hand that grips another person, a bar or the floor.
+Motion library (owner training sessions 2026-12-15: build once, reuse in every new project; each piece was
+approved on a test clip in `D:/shorts/_tests/`). Use these instead of hand-keying:
+- **Walking:** `walkGait(t, { stride, lean, armSwing })` (`gait.ts`, via `people.tsx`): keyed heel-strike → loading →
+  mid-stance → push-off → swing; returns legs/arms/lean/headTilt/footAngleF/B and `x` = foot-locked travel.
+  Place `x = x0 + w.x * s` (never `f * speed`: feet would slide), pass `footAngleF/B` and `tilt={w.headTilt}`.
+  Tired walk: `t = f / 38`, stride 0.85 (Day 5 1988 shot).
+- **Pull-ups:** seen FROM THE FRONT (owner: both hands must show): `pullUpFront(t, opts)` + `<StickFront>` (`front.tsx`),
+  hands locked on the bar. `pullUpCycle` = side view, only if a shot needs it.
+- **Push-ups:** `pushUpCycle(t, opts)`: side view, pivots on the toes, palms locked, goes properly deep
+  (chest about 10 cm off the floor, body level). t = 0 is the bottom.
+- **Rep timing:** `repCurve` (drive, sticking point, squeeze, controlled lowering, `fatigue` adds hesitation + shake).
+  To music: pass `curve` (e.g. `beatRep1` in `exercise-test.tsx`): owner's pick is ONE full rep per beat, top landing
+  ON the beat, bottom on the "and". Find the beat grid by measuring the song (onset autocorrelation), not by ear.
+  ELECTROSOULS = 128 BPM, beats at song 30.454 + k × 0.46875 s, drop slams at 39.36 s.
 - Smoothness: the root `<svg>` gets `shapeRendering`/`textRendering="geometricPrecision"` (stops text shimmer
   in slow zooms). CSS `translate3d`/`will-change` do nothing here: Remotion screenshots every frame on its own,
   there is no GPU layer between frames.
