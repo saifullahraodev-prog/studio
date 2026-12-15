@@ -1,5 +1,6 @@
 // Day 5 · SCARS · the shot table written as SceneBeats (same order + timing as DAY05 in day05.tsx).
 // Check: node tools/beats-check.mjs engine/quiet/day05-beats.ts
+// Owner 2026-12-15: Day 5 stays as shipped (the checker flags 5 shots); the rules apply from Day 6 on.
 import type { SceneBeat } from "./beats";
 
 const FIRE = "#ff7a2e";
