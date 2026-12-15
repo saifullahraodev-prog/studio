@@ -6,6 +6,7 @@ import { authorF } from "./motion";
 import { pullUpFront, pushUpCycle } from "./exercise";
 import { StickFront } from "./front";
 import { runCycle, runStride } from "./day04-cast";
+import { jumpBig, jumpHop } from "./jump";
 const GP_FATHER = { skin: "#ffffff", hair: "#d4d8dc", style: "bald", top: "#ffffff", bottom: "#e4e7ea", shoe: "#c4c9ce" } as const;   // tests: plain bald protagonist
 
 export const EXT_W = 1920, EXT_H = 1080, EXT_FRAMES = 2 * 2 * 72;   // 2 reps x 72 author frames (2.4 s a rep), at 60 fps
@@ -115,6 +116,25 @@ export const RunBeatTest: React.FC = () => {
           return <line key={i} x1={x} y1={FLOOR + 14} x2={x + 46} y2={FLOOR + 14} stroke="#8d939a" strokeOpacity={0.28} strokeWidth={4} strokeLinecap="round" />;
         })}
         <Stick x={SX} y={FLOOR} s={s} look={HERO_PLAIN} footRoll legsCustom={r.legs} armF={r.armF} armB={r.armB} lean={r.lean} eye="open" />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- jumping to the beat (owner 2026-12-15). Same song cut (video 0 = song 35.610 s, 128 BPM).
+   Build-up: big jumps on a 4-beat cycle (stand, wind-up, launch) landing on beats 4 and 8 - the second landing is the
+   drop. After the drop: a quick hop on every beat, each landing ON the beat. Plain floor, static camera. ---------- */
+export const JumpBeatTest: React.FC = () => {
+  const n = useCurrentFrame(), b = n / 60 / BEAT_S, s = 1.35;
+  const j = b < 8 ? jumpBig(b < 4 ? Math.max(b / 4, 0.34) : b / 4, 4 * BEAT_S) : jumpHop(b - 8, BEAT_S, b < 9 ? 0.55 : 0.32);
+  const FLOOR = 900;
+  return (
+    <AbsoluteFill style={{ background: "#2f3338" }}>
+      <svg viewBox={`0 0 ${EXT_W} ${EXT_H}`} width="100%" height="100%">
+        <rect x={0} y={FLOOR} width={EXT_W} height={EXT_H - FLOOR} fill="#24272b" />
+        <line x1={0} y1={FLOOR} x2={EXT_W} y2={FLOOR} stroke="#8d939a" strokeWidth={4} />
+        <Stick x={EXT_W / 2} y={FLOOR} s={s} look={HERO_PLAIN} legsCustom={j.legs} armF={j.armF} armB={j.armB} lean={j.lean} tilt={j.tilt}
+          footAngleF={j.footAngleF} footAngleB={j.footAngleB} eye="open" />
       </svg>
     </AbsoluteFill>
   );

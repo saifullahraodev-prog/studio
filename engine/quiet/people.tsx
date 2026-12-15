@@ -223,6 +223,9 @@ export { walkGait, WALK_STRIDE, WALK_KEYS } from "./gait";
 export type { WalkGait, WalkGaitOpts } from "./gait";
 /** Exercise reps (owner 2026-12-15): hands locked to the bar / floor by the 2-bone elbow solver. */
 export { repCurve, pullUpCycle, pullUpFront, pullUpFrontBarY, pushUpCycle, PULLUP_BAR_Y, PUSHUP_TOP_DEG, PUSHUP_BOTTOM_DEG, PUSHUP_HAND_X } from "./exercise";
+/** Jumping (owner 2026-12-15): big jump with wind-up, quick hop; both land at u = 0. */
+export { jumpBig, jumpHop, jumpPose, arc, G_UNITS } from "./jump";
+export type { JumpPose, JumpState } from "./jump";
 export type { Rep, PullUp, PullUpOpts, PullUpFront, PullUpFrontOpts, PushUp, PushUpOpts } from "./exercise";
 
 /* ---------------- motion helpers ---------------- */
