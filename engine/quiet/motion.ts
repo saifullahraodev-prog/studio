@@ -26,7 +26,8 @@ export const stag = (f: number, a: number, b: number, i: number, gap = 2) => sp(
 export const camEase = Easing.bezier(0.25, 0.1, 0.25, 1.0);
 
 /** Idle life for Stick figures. Off unless a video turns it on (finished videos stay exactly as rendered). */
-export const LifeCtx = React.createContext<{ on: boolean; f: number }>({ on: false, f: 0 });
+export const LifeCtx = React.createContext<{ on: boolean; f: number; limbs?: boolean }>({ on: false, f: 0 });
+/** limbs: true = arms (and what the hands hold) also drift with the breath. Off by default: finished episodes stay identical. */
 const BREATH_P = 105;                 // author frames per breath (~3.5 s)
 const BLINK_P = 55;                   // author frames between blinks (110 rendered frames)
 /** Per-figure seed from its position so crowds don't breathe or blink in sync. */

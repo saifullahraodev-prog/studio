@@ -76,6 +76,7 @@ export type StickProps = {
   /** Day 4: running shorts (bare lower legs) and a short-sleeved tee (bare forearms). */ shorts?: boolean; tee?: boolean;
   /** Day 4: race bib on the chest; the number shown. */ bib?: string;
   /** Day 4 running: shoes tip with the lower leg (foot stays square to the shin). Off = flat shoes as before. */ footRoll?: boolean;
+  /** Arms that grip ANOTHER figure (hand-holding): no breathing drift, so the grip never slips. */ pin?: "F" | "B" | "FB";
   /** Day 5: something held between the arms: drawn over the body, under the front arm (a cradled baby). */ holdM?: React.ReactNode;
   /** Day 5: round glasses (old grandpa). */ glasses?: boolean;
   /** Day 5: head shawl in this colour (1956 mother). */ shawl?: string;
@@ -107,13 +108,22 @@ export const Shoe: React.FC<{ x: number; y: number; c: string; worn?: boolean; i
 );
 
 export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "stand", lean = 0, tilt = 0,
-  armB = [[-6, -290], [-4, -212]], armF = [[6, -290], [8, -212]], holdF, holdB, dim = 1, shadow = false, legsCustom, eye = "open", ink = 3.2, worn, brow, tear, watch = 0, hood, cardigan, hairD, apron, bun, cap, wrap, belly = 0, shorts, tee, bib, footRoll, holdM, glasses, shawl, veil, skirt, scar = 0 }) => {
+  armB: armB0 = [[-6, -290], [-4, -212]], armF: armF0 = [[6, -290], [8, -212]], holdF: holdF0, holdB: holdB0, holdM: holdM0, dim = 1, shadow = false, legsCustom, eye = "open", ink = 3.2, worn, brow, tear, watch = 0, hood, cardigan, hairD, apron, bun, cap, wrap, belly = 0, shorts, tee, bib, footRoll, glasses, shawl, veil, skirt, scar = 0, pin }) => {
   const L = legsCustom ?? LEGS[legs];
   const life = React.useContext(LifeCtx);
   const seed = life.on ? seedOf(x, y) : 0;
   const br = life.on ? breath(life.f, seed) : 0;                     // 0..1, chest rises, head follows a beat later
   const brH = life.on ? breath(life.f - 8, seed) : 0;
   const shut = life.on && eye !== "shut" && !(tear && tear > 0) ? blink(life.f, seed) : 0;
+  // breathing-linked micro-motion of the arms (opt-in via LifeCtx.limbs): hands rise and settle a beat after the chest,
+  // with a slow sideways sway; elbows move half as much. Held props ride with the hand so nothing slips.
+  const lm = life.on && life.limbs;
+  const mv = (k: number): Pt => lm ? [1.8 * Math.sin(life.f * 0.07 + seed * 6.3 + k), -3.2 * (breath(life.f - 12 - 4 * k, seed) - 0.5)] : [0, 0];
+  const dF = pin?.includes("F") ? [0, 0] as Pt : mv(0), dB = pin?.includes("B") ? [0, 0] as Pt : mv(1.7);
+  const nudge = (a: [Pt, Pt], d: Pt): [Pt, Pt] => lm ? [[a[0][0] + d[0] / 2, a[0][1] + d[1] / 2], [a[1][0] + d[0], a[1][1] + d[1]]] : a;
+  const armF = nudge(armF0, dF), armB = nudge(armB0, dB);
+  const ride = (el: React.ReactNode, d: Pt) => (lm && el ? <g transform={`translate(${d[0]} ${d[1]})`}>{el}</g> : el);
+  const holdF = ride(holdF0, dF), holdB = ride(holdB0, dB), holdM = ride(holdM0, [(dF[0] + dB[0]) / 2, (dF[1] + dB[1]) / 2]);
   const LW = 18 + 10 * belly, AW = 15 + 7 * belly;
   const back = (c: string) => tone(c, 0.82 * dim), front = (c: string) => tone(c, dim);
   const st = { stroke: INKC, strokeWidth: ink * 2, strokeLinejoin: "round" as const, paintOrder: "stroke" as const };

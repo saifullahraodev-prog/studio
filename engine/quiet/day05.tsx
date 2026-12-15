@@ -9,7 +9,7 @@ import { Stick } from "./day01-cast";
 import { ClipCtx, useClip, win, clamp01, ease, lerp, walk } from "./people";
 import type { LegSet } from "./people";
 import { Bubble, Defs, Plate } from "./day01";
-import { LifeCtx, OUT_FPS, authorF, camEase, secF } from "./motion";
+import { LifeCtx, OUT_FPS, antic, authorF, camEase, secF, sp, stag } from "./motion";
 import { runCycle } from "./day04-cast";
 import { F_STR, SetRunStreet } from "./day04-sets";
 import { ARM_X, F_LIV, SOFA_X, SetFactoryStreet } from "./shelf-years-sets";
@@ -70,6 +70,7 @@ const Wading: React.FC<{ id: string; y: number; f: number; x0?: number; x1?: num
   </g>
 );
 /** Gesture spring (owner 2026-12-15 motion standard): 0 -> 1 from author frame d, slight overshoot. */
+const c01 = (v: number) => Math.min(1, Math.max(0, v));
 const spr = (f: number, d = 0) => spring({ frame: f - d, fps: 30, config: { damping: 16, stiffness: 120, mass: 0.85 } });
 /** Soft radial light/vignette for depth: bright pool at (cx, cy), dark edges. */
 const Depth: React.FC<{ id: string; cx?: number; cy?: number; r?: number; v?: number; warm?: string }> = ({ id, cx = 540, cy = 1100, r = 1100, v = 0.55, warm }) => (
@@ -168,13 +169,13 @@ const BigArm: React.FC<{ p: [Pt, Pt, Pt]; sleeve: string; skin: string; w?: numb
 };
 const RiverGrab: React.FC = () => {
   const { f } = useClip();
-  const sink = ease(clamp01((f - 4) / 16)), lunge = spr(f, 10), up = ease(clamp01((f - 44) / 18));
+  const sink = ease(clamp01((f - 4) / 16)), lunge = antic(f, 12, 22, 0.18, 4), up = sp(f, 44, 62), trail = up - stag(f, 44, 62, 2);   // trail: elbows lag the hands
   // her hand: reaching up, slips under (f 4-20), hauled up and out (f 44-62)
   const hx = lerp(lerp(560, 600, sink), 500, up) + Math.sin(f * 1.3) * 6 * (1 - sink), hy = lerp(lerp(800, 1015, sink), 700, up);
-  const her = armPath([860, 1900], [hx, hy], 50);
+  const her = armPath([860, 1900], [hx, hy], 50 + 140 * trail);
     const rest: Pt = [300, 640];
   const bh: Pt = [lerp(rest[0], hx - 34, lunge), lerp(rest[1], hy - 34, lunge)];          // closes over her hand
-  const boy = armPath([60, 300], bh, -40);
+  const boy = armPath([60, 300], bh, -40 - 140 * trail);
   const gripped = f >= 20;
   const ripple = (t0: number, x: number) => f >= t0 && [0, 1, 2].map((k) => { const t = (f - t0 - k * 5) / 26; return t > 0 && t < 1 && <ellipse key={k} cx={x} cy={SURF} rx={60 + t * 300} ry={10 + t * 34} fill="none" stroke="#cfe0ec" strokeWidth={6 * (1 - t)} opacity={1 - t} />; });
   const drops = (t0: number, x: number, y: number, n: number) => f >= t0 && f < t0 + 24 && Array.from({ length: n }).map((_, k) => { const t = (f - t0) / 24, a = -Math.PI / 2 + (k / (n - 1) - 0.5) * 2.2; return <circle key={k} cx={x + Math.cos(a) * 260 * t} cy={y + Math.sin(a) * 320 * t + 520 * t * t} r={14 - 8 * t} fill="#cfe0ec" opacity={1 - t} />; });
@@ -232,22 +233,24 @@ const FireA: React.FC = () => {
   const { f } = useClip();
   // workers pour out of the gate (right -> left); he stands left, counts them, then runs back in at f ~62
   const runIn = clamp01((f - 50) / 34), gx = lerp(250, FAC_GATE5 + 20, camEase(runIn));
+  const tT = stag(f, 34, 46, 0), tH = stag(f, 34, 46, 1), tA = stag(f, 34, 46, 2);       // he turns back: torso, then head, then arm
+  const crouch = f < 50 ? c01(-antic(f, 50, 58, 0.15, 5) / 0.15) : 0;                   // a small dip before the first stride
   const me = runIn > 0 ? runCycle((f - 50) / 11, 0.85 * Math.min(1, runIn * 4)) : null;
   return (
     <g>
       <Defs /><Plate dark={0.02}><SetFactoryFire f={f} id="fa" /></Plate>
       <SmokeRoll f={f} build={0.35 + 0.65 * ease(win(f, 30, 80))} x={FAC_GATE5 + 40} y={F_FAC5 - 200} id="fas" />
       <Embers f={f} n={10 + Math.round(22 * win(f, 30, 80))} x0={300} x1={1080} y0={500} y1={F_FAC5} />
+      {[WORKERS[0], WORKERS[2]].map((L, i) => {                                      // two workers walk-jog out to the right, behind him
+        const t = f + 10 - i * 14, wx = FAC_GATE5 + 10 + 7 * (t - 10 * (1 - Math.exp(-t / 10))); if (t < 0 || wx > 1250) return null;
+        const r = runCycle(t / 15 + i * 0.4, 0.45);
+        return <Stick key={i} x={wx} y={F_FAC5 + 20} s={S_FAC * 0.9} look={L} cap={i !== 1} dim={0.75} legsCustom={r.legs} armF={r.armF} armB={r.armB} lean={r.lean} eye="wide" />;
+      })}
       <g opacity={1 - win(f, 78, 87)}>
         <Stick x={gx} y={F_FAC5 + 10 + 30 * runIn} s={S_FAC * (0.94 - 0.1 * runIn)} look={GP_YOUNG} cap eye={runIn > 0 ? "open" : "wide"} brow={runIn > 0 ? -1 : 1}
-          tilt={runIn > 0 ? 0 : -6 + 6 * Math.sin(f * 0.15) * (1 - win(f, 36, 48))}
-          {...(me ? { legsCustom: me.legs, armF: me.armF, armB: me.armB, lean: me.lean } : { armF: la([[40, -320], [90, -360]], [[30, -300], [20, -230]], ease(win(f, 36, 48))) })} />
+          tilt={runIn > 0 ? 0 : lerp(-6 + 6 * Math.sin(f * 0.15), 6, tH)}
+          {...(me ? { legsCustom: me.legs, armF: me.armF, armB: me.armB, lean: me.lean } : { lean: 5 * tT + 9 * crouch, armF: la([[40, -320], [90, -360]], [[30, -300], [20, -230]], tA) })} />
       </g>
-      {[WORKERS[0], WORKERS[2]].map((L, i) => {
-        const t = f + 16 - i * 15, wx = FAC_GATE5 - 10 - 12 * (t - 12 * (1 - Math.exp(-t / 12))); if (t < 0 || wx < -150) return null;   // eases up to a steady jog
-        const r = runCycle(t / 13 + i * 0.4, 0.6);
-        return <Stick key={i} x={wx} y={F_FAC5 + 60} s={S_FAC} flip look={L} cap={i !== 1} dim={0.9} legsCustom={r.legs} armF={r.armF} armB={r.armB} lean={r.lean} eye="wide" />;
-      })}
       <defs><radialGradient id="faflare" cx={FAC_GATE5 + 40} cy={F_FAC5 - 160} r={420} gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#ffcf6a" stopOpacity={0.75} /><stop offset="0.4" stopColor="#ff7a2e" stopOpacity={0.45} /><stop offset="1" stopColor="#ff7a2e" stopOpacity={0} /></radialGradient></defs>
       <rect x={FAC_GATE5 - 400} y={F_FAC5 - 600} width={880} height={880} fill="url(#faflare)" opacity={win(f, 72, 84)} />
       <Depth id="fad" cx={FAC_GATE5} cy={F_FAC5 - 200} r={1100} v={0.55} />
@@ -263,7 +266,7 @@ const FireB: React.FC = () => {
       <Defs /><Plate dark={0.02}><SetFactoryFire f={f + 110} id="fb" /></Plate>
       <SmokeRoll f={f + 90} build={1} x={FAC_GATE5 + 40} y={F_FAC5 - 200} id="fbs" />
       <g opacity={win(f, 2, 12)}>
-        <Stick x={lerp(FAC_GATE5 - 20, 620, out)} y={F_FAC5 + 40 + sag} s={S_FAC} flip look={GP_YOUNG} cap lean={16 + sag * 0.3} eye="down" brow={1} legsCustom={w.legs} armF={CARRY_ARM} armB={[[-6, -330], [10, -280]]} holdB={<FriendCarry />} />
+        <Stick x={lerp(FAC_GATE5 - 20, 620, out)} y={F_FAC5 + 40 + sag} s={S_FAC} flip look={GP_YOUNG} cap lean={16 + sag * 0.3} eye="down" brow={1} legsCustom={w.legs} armF={CARRY_ARM} armB={[[-6, -330], [10, -280]]} holdB={<FriendCarry ph={ph} />} />
       </g>
       <Embers f={f + 90} n={26} x0={300} x1={1080} y0={500} y1={F_FAC5} />
       <rect width={W} height={H} fill="#1a1a1a" opacity={0.35 * (1 - win(f, 0, 16))} />
@@ -273,15 +276,15 @@ const FireB: React.FC = () => {
 };
 const FireC: React.FC = () => {
   const { f } = useClip();
-  const drop = camEase(clamp01(f / 10)), look = win(f, 11, 21);
+  const drop = c01(sp(f, 0, 10)), bow = stag(f, 0, 10, 1), nod = stag(f, 0, 10, 2), look = antic(f, 12, 22, 0.12, 3);
   const armF: Arm = la([[30, -300], [30, -230]], [[46, -320], [72, -380]], look);
   return (
     <g>
       <Defs /><Plate dark={0.02}><SetFactoryFire f={f + 160} id="fc" /></Plate>
       <SmokeRoll f={f + 140} build={0.8} x={FAC_GATE5 + 40} y={F_FAC5 - 200} id="fcs" />
       <Embers f={f + 140} n={20} x0={200} x1={1080} y0={600} y1={F_FAC5} />
-      <Stick x={480} y={F_FAC5 + 60} s={1.15} look={GP_YOUNG} cap legsCustom={lerpLegs(STAND, KNEEL, drop)} lean={4 + 14 * drop} eye="wide" brow={1} armF={armF} armB={[[-10, -300], [-20, -230]]} scar={1 + look}
-        holdF={<HandSmoke x={armF[1][0]} y={armF[1][1] - 12} s={0.45} f={f} o={look} />} />
+      <Stick x={480} y={F_FAC5 + 60} s={1.15} look={GP_YOUNG} cap legsCustom={lerpLegs(STAND, KNEEL, drop)} lean={4 + 14 * bow} tilt={6 * nod + 10 * c01(look)} eye="wide" brow={1} armF={armF} armB={[[-10, -300], [-20, -230]]} scar={1 + c01(look)}
+        holdF={<HandSmoke x={armF[1][0]} y={armF[1][1] - 12} s={0.45} f={f} o={c01(look)} />} />
       <Stick x={850} y={F_FAC5 + 50} s={1.0} flip look={FRIEND} cap legs="sit" lean={20} tilt={20} eye="shut" dim={0.9} armF={[[40, -290], [60, -220]]} />
       <Depth id="fcd" cx={520} cy={F_FAC5 - 300} r={1000} v={0.6} />
     </g>
@@ -322,7 +325,7 @@ const Splashes: React.FC<{ f: number; y: number; n?: number; x0?: number; x1?: n
 );
 const FloodA: React.FC = () => {
   const { f, d } = useClip();
-  const water = lerp(0.12, 0.72, clamp01(f / d)), wy = floodY(water), lift = win(f, 14, 36);
+  const water = lerp(0.12, 0.72, clamp01(f / d)), wy = floodY(water), lift = antic(f, 16, 36, 0.1, 4), back = stag(f, 14, 34, 0), up = stag(f, 14, 34, 1);
   return (
     <g>
       <Defs /><Plate dark={0.06}><SetFloodRoom f={f} id="fa1" water={water} /></Plate>
@@ -335,7 +338,7 @@ const FloodA: React.FC = () => {
         const aF = armTo(hF, 0.7), aB = armTo(hB, 0.7);
         const bx = hF[0] + lerp(-34, -4, lift), by = hF[1] + lerp(-20, -40, lift), br = lerp(27, -4, lift);
         const baby = <Newborn x={bx} y={by} s={0.52} r={br} f={f} />;
-        return <Stick x={640} y={F_FROOM} s={1.2} look={GP_FATHER} eye="wide" brow={1} scar={1} armF={aF} armB={aB} holdM={lift < 0.35 ? baby : undefined} holdF={lift >= 0.35 ? baby : undefined} />;
+        return <Stick x={640} y={F_FROOM} s={1.2} look={GP_FATHER} eye="wide" brow={1} scar={1} lean={-5 * back} tilt={-12 * up} armF={aF} armB={aB} holdM={lift < 0.35 ? baby : undefined} holdF={lift >= 0.35 ? baby : undefined} />;
       })()}
       <Water f={f} y={wy} c="#3a4a58" c2="#26323c" o={0.86} />
       {[[150, 0, 120], [860, 1.7, 90]].map(([px, ph, w], k) => <g key={k} transform={`translate(${px + Math.sin(f * 0.05 + ph) * 26} ${wy - 6 + Math.sin(f * 0.13 + ph) * 6}) rotate(${Math.sin(f * 0.09 + ph) * 6})`}><rect x={-w / 2} y={-12} width={w} height={22} rx={5} fill="#6a5644" stroke={INKC} strokeWidth={5} /></g>)}
@@ -434,7 +437,7 @@ const M6Hospital: React.FC = () => {
       <Defs /><Plate dark={0.04}><SetHospitalRoom f={f} id="m6" chair={false} /></Plate>
       <g transform={`translate(985 ${F_HROOM + 20})`}>{[-74, 56].map((k) => <rect key={k} x={k} y={-HCHAIR} width={12} height={HCHAIR} fill="#2a2f34" />)}<rect x={56} y={-HCHAIR - 190} width={20} height={200} rx={8} fill="#7a8a94" stroke={INKC} strokeWidth={5} /></g>
       <InBed look={WIFE_OLD} />
-      <Stick x={960} y={G} s={s} flip look={{ ...GP_OLD, top: "#d4d8dc" }} legsCustom={HSEAT} lean={6} tilt={16} eye="down" brow={1} scar={1}
+      <Stick x={960} y={G} s={s} flip pin="F" look={{ ...GP_OLD, top: "#d4d8dc" }} legsCustom={HSEAT} lean={6} tilt={16} eye="down" brow={1} scar={1}
         armF={reach(960, G, s, true, 6, [800, BED_TOP - 34], 0.6, HSEAT.off)} armB={[[20, -300], [60, -250]]} />
       <g transform={`translate(985 ${F_HROOM + 20})`}><rect x={-84} y={-HCHAIR - 16} width={170} height={22} rx={8} fill="#7a8a94" stroke={INKC} strokeWidth={5} /></g>
     </g>
@@ -461,16 +464,16 @@ const M9Now: React.FC = () => {
 const RX = 430, TX2 = 880;   // where Grandpa sits down, facing the teen
 const ReplyA: React.FC = () => {
   const { f } = useClip();
-  const down = win(f, 4, 40), take = win(f, 44, 60);
-  const s = 1.42, lean = lerp(16, 8, down) + 10 * take;
+  const down = c01(sp(f, 4, 40)), settle = stag(f, 4, 40, 1), nod = stag(f, 4, 40, 2), take = antic(f, 44, 60, 0.1, 4), meet = c01(stag(f, 46, 62, 1));
+  const s = 1.42, lean = lerp(16, 8, settle) + 10 * take;
   const legs = lerpLegs(STAND, SITFLOOR, down);
-  const teenHand: Pt = toW(TX2, G_LIV, s, true, 6, [lerp(92, 150, take), lerp(-248, -326, take)], SITFLOOR.off);
+  const teenHand: Pt = toW(TX2, G_LIV, s, true, 6, [lerp(92, 150, meet), lerp(-248, -326, meet)], SITFLOOR.off);
   const knee: Arm = [[50, -300], [100, -250]];
   return (
     <g>
       <Defs /><Living f={f + 160} id="ra" />
-      <Stick x={TX2} y={G_LIV} s={s} flip look={TEEN} hood legsCustom={SITFLOOR} lean={6} eye="down" brow={1} tear={0.7} armF={[[50, -300], [lerp(92, 150, take), lerp(-248, -326, take)]]} armB={[[40, -304], [80, -254]]} />
-      <Stick x={RX - 40 * (1 - down)} y={G_LIV} s={s} look={GP_OLD} cardigan glasses legsCustom={legs} lean={lean} eye="soft" brow={0.4}
+      <Stick x={TX2} y={G_LIV} s={s} flip pin="F" look={TEEN} hood legsCustom={SITFLOOR} lean={6} eye="down" brow={1} tear={0.7} armF={[[50, -300], [lerp(92, 150, meet), lerp(-248, -326, meet)]]} armB={[[40, -304], [80, -254]]} />
+      <Stick x={RX - 40 * (1 - down)} y={G_LIV} s={s} pin="F" look={GP_OLD} cardigan glasses legsCustom={legs} lean={lean} tilt={5 * nod} eye="soft" brow={0.4}
         armF={la(la([[30, -300], [60, -250]], knee, down), reach(RX, G_LIV, s, false, lean, teenHand, 0.6, SITFLOOR.off), take)} armB={[[20, -300], [lerp(10, 90, down), lerp(-226, -240, down)]]} />
     </g>
   );
@@ -493,9 +496,9 @@ const ReplyC: React.FC = () => {
   return (
     <g>
       <Defs /><Living f={f + 220} id="rc" />
-      <Stick x={RX} y={G_LIV} s={s} look={GP_OLD} cardigan glasses legsCustom={SITFLOOR} lean={18} eye={f > 30 && f < 70 ? "soft" : "shut"} brow={0.3}
+      <Stick pin="F" x={RX} y={G_LIV} s={s} look={GP_OLD} cardigan glasses legsCustom={SITFLOOR} lean={18} eye={f > 30 && f < 70 ? "soft" : "shut"} brow={0.3}
         armF={reach(RX, G_LIV, s, false, 18, toW(tx, G_LIV, s, true, lerp(6, 22, lean), [150, -326], SITFLOOR.off), 0.6, SITFLOOR.off)} scar={1} />
-      <Stick x={tx} y={G_LIV} s={s} flip look={TEEN} hood legsCustom={SITFLOOR} lean={lerp(6, 22, lean)} tilt={lerp(-10 * up, 16, lean)} eye={lean > 0.5 ? "shut" : up > 0.5 ? "wide" : "down"} brow={1}
+      <Stick pin="F" x={tx} y={G_LIV} s={s} flip look={TEEN} hood legsCustom={SITFLOOR} lean={lerp(6, 22, lean)} tilt={lerp(-10 * up, 16, lean)} eye={lean > 0.5 ? "shut" : up > 0.5 ? "wide" : "down"} brow={1}
         armF={[[60, -310], [150, -326]]} armB={[[40, -304], [80, -254]]} />
       <g opacity={win(f, 16, 26)}><Bubble x={200} y={760} w={640} lines={["MAYBE I WOULDN'T.", "TELL ME ANYWAY.", "I'VE GOT TIME."]} tail={[m[0] + 10, m[1] - 40]} fs={52} /></g>
     </g>
@@ -565,7 +568,7 @@ const Framed: React.FC<{ i: number; f: number; still?: boolean }> = ({ i, f, sti
   const S = DAY05[i];
   return (
     <ClipCtx.Provider value={{ f, d: d5Dur(i), still }}>
-      <LifeCtx.Provider value={{ on: true, f }}>
+      <LifeCtx.Provider value={{ on: true, f, limbs: true }}>
         <g transform={camT(i, f)} style={{ willChange: "transform" }}><S.el /></g><Overlay i={i} f={f} />
       </LifeCtx.Provider>
     </ClipCtx.Provider>

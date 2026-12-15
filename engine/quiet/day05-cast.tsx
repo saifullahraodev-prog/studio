@@ -49,13 +49,20 @@ export const SITFLOOR = { B: [[70, -300], [136, -190]] as [Pt, Pt], F: [[82, -30
 /** Fireman's carry: the friend lies across the carrier's shoulders, belly on the shoulder, head and arms hanging down
  *  behind, legs hanging down in front. Draw it as the carrier's holdB (carrier local units): it sits behind his head
  *  and his front arm, which hooks over the friend's legs (use CARRY_ARM). */
-export const FriendCarry: React.FC<{ droop?: number }> = ({ droop = 1 }) => (
-  <g transform="translate(-6 -404) rotate(-90)">
-    <Stick x={0} y={214} look={FRIEND} eye="shut" lean={-38 * droop} tilt={-30 * droop} footRoll
-      legsCustom={{ F: [[6, -104], [-92, -96]], B: [[-2, -110], [-100, -106]], off: 0 }}
-      armF={[[-70, -400], [-140, -436]]} armB={[[-74, -392], [-146, -420]]} />
-  </g>
-);
+export const FriendCarry: React.FC<{ droop?: number; ph?: number }> = ({ droop = 1, ph }) => {
+  // ph = the carrier's walk phase: the limp arms swing a beat behind each step (pendulum), the head nods after them,
+  // the lower legs bounce on the footfall. No ph = still (cast sheet).
+  const on = ph !== undefined, w = on ? ph! * Math.PI * 2 : 0;
+  const swA = on ? 22 * Math.sin(w - 0.9) : 0, swB = on ? 18 * Math.sin(w - 1.3) : 0;     // arm swing (local units, along the drop)
+  const nod = on ? 5 * Math.sin(w - 1.6) : 0, kick = on ? 6 * Math.abs(Math.sin(w * 0.5)) : 0;
+  return (
+    <g transform="translate(-6 -404) rotate(-90)">
+      <Stick x={0} y={214} look={FRIEND} eye="shut" lean={-38 * droop} tilt={-30 * droop + nod} footRoll
+        legsCustom={{ F: [[6, -104], [-92 - kick, -96 + kick]], B: [[-2, -110], [-100 - kick * 0.7, -106 + kick * 0.7]], off: 0 }}
+        armF={[[-70, -400 + swA * 0.4], [-140, -436 + swA]]} armB={[[-74, -392 + swB * 0.4], [-146, -420 + swB]]} />
+    </g>
+  );
+};
 /** The carrier's front arm hooked over the friend's thighs, hand holding them on. */
 export const CARRY_ARM: [[number, number], [number, number]] = [[62, -352], [86, -414]];
 
