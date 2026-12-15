@@ -196,6 +196,11 @@ approved on a test clip in `D:/shorts/_tests/`). Use these instead of hand-keyin
   hands locked on the bar. `pullUpCycle` = side view, only if a shot needs it.
 - **Push-ups:** `pushUpCycle(t, opts)`: side view, pivots on the toes, palms locked, goes properly deep
   (chest about 10 cm off the floor, body level). t = 0 is the bottom.
+- **Running to music:** `RunBeatTest` in `exercise-test.tsx` (approved): `runCycle(t, effort)` from `day04-cast.tsx`, footfalls at
+  t = k/2. Jog = one footfall per beat (effort 0.45) for a build-up; sprint = two per beat (effort 1) from the drop, effort
+  eased in over 1.5 beats. Travel = sum of `runStride(effort)` per frame (feet never slide); camera follows the runner.
+- **Protagonist in tests and new work:** plain and bald (all white, no hair, no cap, no extras). Owner: keep it simple
+  and ASK before adding anything to a scene (even floor marks were asked first, then approved).
 - **Rep timing:** `repCurve` (drive, sticking point, squeeze, controlled lowering, `fatigue` adds hesitation + shake).
   To music: pass `curve` (e.g. `beatRep1` in `exercise-test.tsx`): owner's pick is ONE full rep per beat, top landing
   ON the beat, bottom on the "and". Find the beat grid by measuring the song (onset autocorrelation), not by ear.
