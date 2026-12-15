@@ -805,3 +805,7 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
 - Short #16 script + fact check + storyboard in `videos/2026-12-15-sb-tacoma/`. Waiting for: the owner's voice.
 - Voice in (45.9 s), synced, rendered + QC (46.7 s, -14.9 LUFS, clean), covers + upload sheet.
 - v2 (owner fixes): real music track support in `stick_build.py` (`track` in sfx.json), Pixabay track downloaded with OK, seamless visual + audio loop, moving cars, workers on a shore, splashes at the impact points. Re-rendered 45.8 s, -15.0 LUFS, clean.
+
+## Stickbelievable Short #17: Roy Sullivan (2026-12-15)
+- Engine upgrade first (owner spec): 60 fps Shorts, spring motion, staggered gestures with wind-up, bezier glide camera, blinks ~1.8 s.
+- Pitch: owner picked Roy Sullivan (lightning x7). Script + fact check done (122 words, hook 12, loops end->start). Waiting for voice.
