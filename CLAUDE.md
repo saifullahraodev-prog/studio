@@ -163,6 +163,16 @@ Workflow gates, one episode at a time, STOP at each for approval:
 - Look: white hero in a gray world, stickman cast (`day01-cast.tsx`), text bubbles only, no voice, 9:16.
   No synthetic noise beds. Commit + push at every gate; run `node tools/golden.mjs check` (background, ~9 min)
   before committing engine changes.
+Scene grammar (`engine/quiet/beats.ts`, owner brief 2026-12-15), for every NEW episode:
+- Plan every shot as a `SceneBeat` in `engine/quiet/dayNN-beats.ts` BEFORE staging it: `framing` WIDE | MED | CU,
+  `camera` STATIC_DRIFT | SLOW_ZOOM | SHAKE_IMPACT, `tempo` DELIBERATE_SLOW | HEAVY_LOAD | BRISK_CUT, plus
+  `propFocus`, `accentColor`, `audioNote` (and `key`, `actions`, `impact`, `crowd` where they apply).
+- `node tools/beats-check.mjs engine/quiet/dayNN-beats.ts` must print OK (no ERROR) before the storyboard gate.
+  It enforces: crowds/evacuations are left out or at most 2 figures, never rushing (slow, damped);
+  key emotional/prop beats are a CU with SLOW_ZOOM or DELIBERATE_SLOW; no more than 2 actions in a WIDE shot
+  (split into WIDE + CU). Tempo lengths and missing impact frames are warnings.
+- Stage from the beat: `camFor(beat, at, durF)` gives the shot's cam keys, drift, impact shake and dissolve;
+  carrying uses `loadStep(f)` (slower stride + a dip on every footfall). Day 5 (`day05-beats.ts`) is the worked example.
 Motion (`engine/quiet/motion.ts`), for every NEW episode:
 - Render at **60 fps** (`fps={OUT_FPS}`, `durationInFrames = total * 2`), but write scenes in **30 fps units**:
   the video passes `f = authorF(frame)` (half-frames), times in seconds go through `secF()`.
