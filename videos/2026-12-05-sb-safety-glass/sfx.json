@@ -1,4 +1,5 @@
 {
+ "fps": 30,
  "loop": true,
  "1": {"music": "investigate", "fx": [[0.05, "whoosh", 0.2], [1.42, "hit", 0.45], [1.44, "crackle", 0.55], [1.5, "tinkle", 0.35], [3.1, "whoosh", 0.12], [3.4, "tinkle", 0.25], [4.6, "tinkle", 0.18]]},
  "2": {"music": "light", "fx": [[0.0, "whoosh", 0.18], [0.3, "street_bed", 0.1, 1.6], [1.88, "whoosh", 0.2], [2.4, "pour", 0.35, 1.3], [4.06, "whoosh", 0.2], [4.5, "splat", 0.4], [5.74, "whoosh", 0.2], [5.85, "piano", 0.4]]},

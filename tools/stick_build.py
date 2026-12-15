@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "audio"))
 import sfx  # noqa: E402
 
 SR = sfx.SR
-FPS = 30
+FPS = 60  # default from 2026-12-15 (owner: 60 fps smoothness); old videos pin "fps": 30 in sfx.json
 TAIL = 0.8  # seconds of picture after the last word
 MUSIC_GAP, MUSIC_UNDER = 0.085, 0.035  # music level between lines / under the voice
 FX_GAIN = 0.34
@@ -61,6 +61,8 @@ def main(vdir: str, slug: str):
     voice = read_wav(vd / "voice.wav")
     plan = json.loads((vd / "sfx.json").read_text(encoding="utf-8")) if (vd / "sfx.json").exists() else {}
     loop = bool(plan.get("loop"))
+    global FPS
+    FPS = int(plan.get("fps", FPS))
     dur = len(voice) / SR + TAIL
     if loop:
         # loop Shorts (owner 2026-12-03: "the loop should be much smoother"): no tail of silence; the picture ends a breath

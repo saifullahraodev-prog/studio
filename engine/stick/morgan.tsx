@@ -9,7 +9,9 @@ export const SW = 1080, SH = 1920;
 const RED = ACCENT.scarf, AMBER = "#F2B705", WATER = "#C9D3CF", SMOKE = "#8E877B", NIGHT = "#2A2724";
 export const cl = (x: number) => Math.max(0, Math.min(1, x));
 export const ez = (x: number) => { const k = cl(x); return k * k * (3 - 2 * k); };
-export const popS = (t: number, at: number) => { const k = (t - at) / 7; return k <= 0 ? 0 : k >= 1 ? 1 : 1 + Math.sin(k * Math.PI) * 0.25 * (1 - k) + (k - 1) * 0 ; };
+// entrance pop: spring (damping 16, stiffness 120, mass 0.85) driven a little harder so it lands in ~0.3 s with a small overshoot
+export const popS = (t: number, at: number) => { const q = t - at; if (q <= 0) return 0; const w = 22, z = 0.55, wd = w * Math.sqrt(1 - z * z), s = q / 30;
+  return 1 - Math.exp(-z * w * s) * (Math.cos(wd * s) + ((z * w) / wd) * Math.sin(wd * s)); };
 export const lerpP = (a: Pose, b: Pose, k: number): Pose => ({ ...a, lean: a.lean + (b.lean - a.lean) * k, tilt: a.tilt + (b.tilt - a.tilt) * k, hipY: a.hipY + (b.hipY - a.hipY) * k,
   armL: [a.armL[0] + (b.armL[0] - a.armL[0]) * k, a.armL[1] + (b.armL[1] - a.armL[1]) * k], armR: [a.armR[0] + (b.armR[0] - a.armR[0]) * k, a.armR[1] + (b.armR[1] - a.armR[1]) * k],
   legL: [a.legL[0] + (b.legL[0] - a.legL[0]) * k, a.legL[1] + (b.legL[1] - a.legL[1]) * k], legR: [a.legR[0] + (b.legR[0] - a.legR[0]) * k, a.legR[1] + (b.legR[1] - a.legR[1]) * k] });

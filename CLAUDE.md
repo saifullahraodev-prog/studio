@@ -152,3 +152,9 @@ Commit and push at every gate. Private repo: https://github.com/saifullahraodev-
   transitions cut/dolly/door only). Storyboard: `node tools/howwe_storyboard.mjs <scenes.json> <outDir>`. Full renders need owner OK.
 - Retention-first: write a script (say with *emphasis* + `on` word triggers) -> `tools/howwe_build.py` -> `tools/howwe_mix.py` ->
   `tools/howwe_pacing.py` must pass R1-R5 (first hook <=3 s, no static gap >4 s) before any render.
+
+## Stickbelievable Shorts (2D stick channel)
+- Rules: `docs/stickbelievable/shorts-playbook.md` (hook, pacing, loop, real music track, motion). From Short #17 (2026-12-15):
+  **60 fps**, spring motion (`spr`/`mixS`/`act` in `engine/stick/motion.tsx`), no linear moves, characters never frozen.
+- Every new Short starts with a **creative pitch** (2-3 true-story options, hook line, why it travels) and the owner picks one
+  before any script, art or sound is made.

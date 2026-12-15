@@ -2,7 +2,7 @@
 // art per beat from the story file, a moving camera (push-ins, focus shifts, whip-pans, shakes, handheld drift),
 // live 2-4 word captions in the upper-middle with key words in the accent colour, and the mixed sound.
 import React from "react";
-import { AbsoluteFill, Audio, CalculateMetadataFunction, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, CalculateMetadataFunction, Easing, staticFile, useCurrentFrame } from "remotion";
 import { fontFamily } from "../shipguy/scenes";
 import { ACCENT, INK, PAPER } from "./char";
 import { cl, ez, MORGAN_SHOTS, SW, SH } from "./morgan";
@@ -49,7 +49,11 @@ export type Cam = { f0: [number, number]; f1?: [number, number]; z0: number; z1:
   v8?: boolean;
   // smooth (Short #15, owner: "camera movements more smoother"): calmer handheld, hits become a soft eased push-in (no shake,
   // no roll jolt), whips are a short eased slide with motion blur instead of a 360 px snap
-  smooth?: boolean };
+  smooth?: boolean;
+  // glide (2026-12-15, slow-zoom anchor shots): a two-key move follows the bezier(0.25, 0.1, 0.25, 1) curve (quick, soft start,
+  // long gentle settle) instead of a symmetric ease
+  glide?: boolean };
+const GLIDE = Easing.bezier(0.25, 0.1, 0.25, 1.0);
 // monotone cubic (PCHIP) through the keys of one cut segment; slopes 0 at the segment ends (ease in/out there only)
 const pchip = (ks: number[][], u: number): number[] => {
   const n = ks.length, xs = ks.map((k) => k[0]);
@@ -64,10 +68,11 @@ const pchip = (ks: number[][], u: number): number[] => {
     return h00 * y(i) + h10 * h * m(i) + h01 * y(i + 1) + h11 * h * m(i + 1);
   });
 };
-const keyAtS = (ks: number[][], u: number): number[] => {
+const keyAtS = (ks: number[][], u: number, glide = false): number[] => {
   const segs: number[][][] = [[ks[0]]];
   for (let i = 1; i < ks.length; i++) { if (ks[i][0] - ks[i - 1][0] < 0.004) segs.push([ks[i]]); else segs[segs.length - 1].push(ks[i]); }
   let sg = segs[0]; for (const g of segs) if (u >= g[0][0]) sg = g;
+  if (glide && sg.length === 2) { const e = GLIDE(Math.max(0, Math.min(1, (u - sg[0][0]) / (sg[1][0] - sg[0][0])))); return sg[0].slice(1).map((v, j) => v + (sg[1][j + 1] - v) * e); }
   return pchip(sg, u);
 };
 const ez5 = (x: number) => { const k = Math.max(0, Math.min(1, x)); return k * k * k * (k * (k * 6 - 15) + 10); };
@@ -241,7 +246,7 @@ const camAt = (slug: string, bi: number, t: number, d: number, f: number, N: num
 };
 const camV7 = (cam: Cam, t: number, d: number, f: number, N: number) => {
   const u = t / d, ks = cam.kr ?? (cam.kf ?? [[0, cam.f0[0], cam.f0[1], cam.z0], [1, (cam.f1 ?? cam.f0)[0], (cam.f1 ?? cam.f0)[1], cam.z1]]).map((k) => [...k, 0]);
-  let [fx, fy, z, roll] = cam.v8 ? keyAtS(ks, u) : keyAt5(ks, u);
+  let [fx, fy, z, roll] = cam.v8 ? keyAtS(ks, u, cam.glide) : keyAt5(ks, u);
   const focus = cam.foc ? keyAt5(cam.foc, u)[0] : 0;
   let dx = 0, dy = 0;
   if (N > 0) { const per = (w: number) => (2 * Math.PI * Math.max(1, Math.round((N * w) / (2 * Math.PI)))) / N;
@@ -293,15 +298,17 @@ export const StickShort: React.FC<StickShortProps> = ({ slug, beats = [], fps = 
   if (!beats.length) return null;
   let bi = beats.findIndex((b) => f >= b.from && f < b.from + b.dur);
   if (bi < 0) bi = beats.length - 1;
-  const b = beats[bi], t = f - b.from, d = b.dur;
+  // 60 fps (2026-12-15): all shot, camera and caption motion is written in 30-fps time units; at 60 fps each unit is
+  // sampled twice (k = 0.5), so motion is twice as fluid with the same timing. Old 30-fps videos: k = 1, unchanged.
+  const k = 30 / fps, b = beats[bi], t = (f - b.from) * k, d = b.dur * k;
   const shots = SHOTS[slug] ?? MORGAN_SHOTS;
   const cur = shots[Math.min(bi, shots.length - 1)], Shot = cur.fn;
   // handheld drift is periodic over the whole video so the last frame matches the first (seamless loop)
   const N = beats[beats.length - 1].from + beats[beats.length - 1].dur;
-  const cs = camAt(slug, bi, t, d, f, N), { fx, fy, z, wk, focus } = cs;
-  const mb = cs.v7 && t >= 1 ? blurOf(cs, camAt(slug, bi, t - 1, d, f - 1, N)) : [0, 0], mbOn = mb[0] + mb[1] > 1.2;
+  const cs = camAt(slug, bi, t, d, f * k, N * k), { fx, fy, z, wk, focus } = cs;
+  const mb = cs.v7 && t >= 1 ? blurOf(cs, camAt(slug, bi, t - 1, d, (f - 1 / k) * k, N * k)) : [0, 0], mbOn = mb[0] + mb[1] > 1.2;
   const cap = chunks(beats).filter((c) => c.s <= f / fps + 0.02).pop();
-  const capT = cap ? f - Math.round(cap.s * fps) : 0;
+  const capT = cap ? (f - Math.round(cap.s * fps)) * k : 0;
   const keys = (KEYS[slug] ?? [])[cap?.beat ?? 0] ?? [];
   const showCap = cap && f / fps < (beats[cap.beat].words[beats[cap.beat].words.length - 1].e + 0.6);
   return (
@@ -316,7 +323,7 @@ export const StickShort: React.FC<StickShortProps> = ({ slug, beats = [], fps = 
             <CamCtx.Provider value={{ focus, zoom: z, par: cs.v7, fx, fy }}><Shot t={t} d={d} /></CamCtx.Provider>
           </g>
         </g>
-        {cur.light ? <Grade l={cur.light} t={f} /> : <rect width={SW} height={SH} fill="url(#vign)" />}
+        {cur.light ? <Grade l={cur.light} t={f * k} /> : <rect width={SW} height={SH} fill="url(#vign)" />}
         {showCap && cap && <Caption ch={cap} t={capT} keys={keys} dark={slug === "garrett-morgan" && cap.beat === 8} />}
       </svg>
       <Audio src={staticFile(`stick/${slug}/mix.wav`)} />

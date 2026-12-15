@@ -51,6 +51,19 @@ This is everything the first 13 Shorts taught us, in one place. Every new Short 
 - Props follow kit rules v2: a material gradient, a shadow side, a hard highlight, a contact shadow, 5 px outlines.
 - No real logos, no hate symbols; names as plain text only.
 
+## 4b. Motion smoothness (owner spec 2026-12-15, applies from Short #17)
+- **60 fps.** `stick_build.py` builds at 60 fps by default (old videos pin `"fps": 30` in sfx.json). Shot code keeps writing
+  time in 30-fps units (`t`); at 60 fps the player samples each unit twice, so timings stay the same and motion is twice as fluid.
+  Never use `t` as an integer (no `t % n === 0`, no array index by `t`). A 60 fps render takes about twice as long.
+- **No linear motion.** Limbs, props and entrances use `spr(t, t0)` / `mixS(a, b, t, t0)` (spring: damping 16, stiffness 120,
+  mass 0.85) from `engine/stick/motion.tsx`; Burst pops (`popS`) are springs too. Use `kk` (ease in/out) only for slow processes.
+- **Big gestures use `act(a, b, t, t0)`:** torso first, head ~3.5 frames later, arms ~7 frames later, with a short wind-up of
+  the arms the other way just before they move.
+- **Slow-zoom anchor shots** (pick ~3 per Short: hook, turn, ending): camera `glide: true` with two keys = bezier(0.25, 0.1, 0.25, 1).
+- **Always alive:** characters breathe, sway and blink by themselves (~every 1.8 s, 4 frames); never set `kit.still` on a talking cast member.
+- translate3d / will-change were evaluated and NOT used: every frame is one SVG drawn fresh at sub-pixel precision, so there is no
+  browser compositing jitter to fix, and will-change can make Chrome reuse a blurry bitmap during zooms.
+
 ## 5. Storyboard self-review (before handing over the voice text)
 Render with `bash out/<slug>-board.sh` (StickBoard, 2-3 samples per shot), then check every frame:
 1. Is every face fully in frame, nothing cut off at the edges, and clear of the caption band?

@@ -1,4 +1,5 @@
 {
+ "fps": 30,
  "loop": true,
  "1": {"music": "investigate", "fx": [[0.0, "whoosh", 0.15], [0.96, "crunch", 0.45], [0.98, "ding", 0.3], [1.58, "hit", 0.3], [2.4, "whoosh", 0.2], [3.6, "ding", 0.3]]},
  "2": {"music": "ragtime", "fx": [[0.0, "whoosh", 0.2], [0.2, "crowd_bed", 0.12], [1.9, "tick", 0.25], [4.4, "whoosh", 0.18], [4.8, "ding", 0.25]]},

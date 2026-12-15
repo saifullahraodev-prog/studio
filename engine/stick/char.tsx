@@ -414,9 +414,9 @@ export type StickProps = {
   fx?: FaceFx[]; talk?: number; hold?: React.ReactNode; holdL?: React.ReactNode; blinks?: boolean;
   gripR?: Grip; gripL?: Grip; both?: boolean;
 };
-// eyes blink by themselves every ~3.5 s (each character on its own rhythm)
+// eyes blink by themselves ~every 1.8 s, 4 frames at 60 fps (2026-12-15 owner spec; each character on its own rhythm)
 const BLINKY: Expr[] = ["calm", "happy", "determined", "worried", "sad", "smug", "angry", "sly"];
-const blinkAt = (t: number, id: string) => { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) % 997; return (t + h) % 104 < 4; };
+const blinkAt = (t: number, id: string) => { let h = 0; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) % 997; return (t + h) % 55 < 2; };
 export const Stick: React.FC<StickProps> = ({ trait, pose: p0, expr, id, x, y, s, t = 0, flip, look, prop = "none", shadow = true, kit = {}, fx, talk, hold, holdL, blinks = true, gripR, gripL, both }) => {
   const acc = ACCENT[trait], blink = blinks && BLINKY.includes(expr) && blinkAt(t, id);
   const lc = React.useContext(LightCtx), check = React.useContext(CheckCtx);

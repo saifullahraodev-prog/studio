@@ -1,5 +1,5 @@
 // Smooth body motion for stick characters (Short #15 on; owner 2026-12-13: "movements should be much more smooth").
-// Everything is driven by the frame number t (30 fps), so renders are repeatable.
+// Everything is driven by t in 30-fps time units (fractional when the video runs at 60 fps), so renders are repeatable.
 // Smoothness rules: only sine-based curves (no kinks: knee bends use a squared half-wave, not max(0, sin)), forearms lag
 // the upper arm (follow-through), the hip sways with the step, gestures mix two slow frequencies so they never look looped,
 // and every change of pose is blended with `mix` over several frames instead of a hard switch.
@@ -67,4 +67,32 @@ export const crawl = (t: number, ph = 0, sp = 0.2, amp = 1): PP => {
 export const fallen = (k: number): PP => {
   const e = smooth(k);
   return { lean: 82 * e, tilt: -60 * e, hipY: -100 * e, armL: [-40 + 70 * e, 40 - 50 * e], armR: [40 + 40 * e, 30 - 40 * e], legL: [-6 - 40 * e, 2 - 40 * e], legR: [6 - 50 * e, -2 - 30 * e] };
+};
+
+// ---------- 2026-12-15 smoothness upgrade (owner spec: springs, follow-through, anticipation) ----------
+// spring 0 -> 1 started at t0 (t in 30-fps units, fractional at 60 fps): the same physics as Remotion's
+// spring({ config: { damping: 16, stiffness: 120, mass: 0.85 } }), solved exactly so any fractional frame works.
+// Settles in ~0.5 s with a ~2 % overshoot. Use it for entrances, props arriving and limb moves instead of linear ramps.
+const SPR = (() => { const m = 0.85, k = 120, c = 16, w = Math.sqrt(k / m), z = c / (2 * Math.sqrt(k * m)); return { w, z, wd: w * Math.sqrt(1 - z * z) }; })();
+export const spr = (t: number, t0 = 0) => {
+  const s = (t - t0) / 30; if (s <= 0) return 0;
+  const { w, z, wd } = SPR; return 1 - Math.exp(-z * w * s) * (Math.cos(wd * s) + ((z * w) / wd) * Math.sin(wd * s));
+};
+// pose blend driven by a spring (k may overshoot 1 a little: limbs settle like real weight, not a robot stop)
+export const mixS = (a: PP, b: PP, t: number, t0: number): PP => {
+  const e = spr(t, t0), n = (x?: number, y?: number) => (x ?? 0) + ((y ?? 0) - (x ?? 0)) * e;
+  const v = (x?: [number, number], y?: [number, number], d: [number, number] = [0, 0]): [number, number] => [n((x ?? d)[0], (y ?? d)[0]), n((x ?? d)[1], (y ?? d)[1])];
+  return { lean: n(a.lean, b.lean), tilt: n(a.tilt, b.tilt), hipY: n(a.hipY, b.hipY),
+    armL: v(a.armL, b.armL, [14, 8]), armR: v(a.armR, b.armR, [-16, -6]), legL: v(a.legL, b.legL, [-6, 2]), legR: v(a.legR, b.legR, [6, -2]) };
+};
+// a big gesture from pose a to pose b starting at t0, staggered like a real body: hips/torso first, the head ~3.5 frames
+// later, the arms ~7 frames later (60 fps), with a short anticipation pull-back of the arms just before they go
+export const act = (a: PP, b: PP, t: number, t0: number, pull = 0.14): PP => {
+  const body = spr(t, t0), head = spr(t, t0 + 1.75), arms = spr(t, t0 + 3.5);
+  const wind = t > t0 - 3 && t < t0 + 3.5 ? -pull * Math.sin(Math.PI * (t - (t0 - 3)) / 6.5) : 0; // arms dip the other way first
+  const ea = arms + wind, n = (x: number | undefined, y: number | undefined, e: number) => (x ?? 0) + ((y ?? 0) - (x ?? 0)) * e;
+  const v = (x: [number, number] | undefined, y: [number, number] | undefined, d: [number, number], e: number): [number, number] => [n((x ?? d)[0], (y ?? d)[0], e), n((x ?? d)[1], (y ?? d)[1], e)];
+  return { lean: n(a.lean, b.lean, body), hipY: n(a.hipY, b.hipY, body), tilt: n(a.tilt, b.tilt, head),
+    legL: v(a.legL, b.legL, [-6, 2], body), legR: v(a.legR, b.legR, [6, -2], body),
+    armL: v(a.armL, b.armL, [14, 8], ea), armR: v(a.armR, b.armR, [-16, -6], ea) };
 };

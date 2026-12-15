@@ -1,4 +1,5 @@
 {
+ "fps": 30,
  "1": {"music": "somber", "fx": [[0.0, "street_bed", 0.35, 6.6], [0.2, "bell", 0.45]]},
  "2": {"fx": [[0.0, "whoosh", 0.2], [2.2, "ding", 0.22]]},
  "3": {"music": "investigate", "fx": [[0.0, "whoosh", 0.2], [0.3, "quill", 0.45], [2.5, "quill", 0.35], [4.2, "ding", 0.3]]},
