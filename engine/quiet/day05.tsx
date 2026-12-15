@@ -231,8 +231,8 @@ const SmokeRoll: React.FC<{ f: number; build: number; x: number; y: number; id: 
 const FireA: React.FC = () => {
   const { f } = useClip();
   // workers pour out of the gate (right -> left); he stands left, counts them, then runs back in at f ~62
-  const runIn = clamp01((f - 64) / 26), gx = lerp(250, FAC_GATE5 + 20, ease(runIn));
-  const me = runIn > 0 ? runCycle(f / 9, 0.95) : null;
+  const runIn = clamp01((f - 50) / 34), gx = lerp(250, FAC_GATE5 + 20, camEase(runIn));
+  const me = runIn > 0 ? runCycle((f - 50) / 11, 0.85 * Math.min(1, runIn * 4)) : null;
   return (
     <g>
       <Defs /><Plate dark={0.02}><SetFactoryFire f={f} id="fa" /></Plate>
@@ -240,12 +240,12 @@ const FireA: React.FC = () => {
       <Embers f={f} n={10 + Math.round(22 * win(f, 30, 80))} x0={300} x1={1080} y0={500} y1={F_FAC5} />
       <g opacity={1 - win(f, 78, 87)}>
         <Stick x={gx} y={F_FAC5 + 10 + 30 * runIn} s={S_FAC * (0.94 - 0.1 * runIn)} look={GP_YOUNG} cap eye={runIn > 0 ? "open" : "wide"} brow={runIn > 0 ? -1 : 1}
-          tilt={runIn > 0 ? 0 : -6 + 10 * Math.sin(f * 0.3) * (1 - win(f, 44, 54))}
-          {...(me ? { legsCustom: me.legs, armF: me.armF, armB: me.armB, lean: me.lean } : { armF: f > 48 ? [[30, -300], [20, -230]] : [[40, -320], [90, -360]] as Arm })} />
+          tilt={runIn > 0 ? 0 : -6 + 6 * Math.sin(f * 0.15) * (1 - win(f, 36, 48))}
+          {...(me ? { legsCustom: me.legs, armF: me.armF, armB: me.armB, lean: me.lean } : { armF: la([[40, -320], [90, -360]], [[30, -300], [20, -230]], ease(win(f, 36, 48))) })} />
       </g>
-      {WORKERS.concat([FRIEND, WORKERS[0]]).slice(0, 4).map((L, i) => {
-        const t = f - i * 8, wx = FAC_GATE5 - 10 - t * 16; if (t < 0 || wx < -150) return null;
-        const r = runCycle(t / 9 + i * 0.3, 0.8);
+      {[WORKERS[0], WORKERS[2]].map((L, i) => {
+        const t = f + 16 - i * 15, wx = FAC_GATE5 - 10 - 12 * (t - 12 * (1 - Math.exp(-t / 12))); if (t < 0 || wx < -150) return null;   // eases up to a steady jog
+        const r = runCycle(t / 13 + i * 0.4, 0.6);
         return <Stick key={i} x={wx} y={F_FAC5 + 60} s={S_FAC} flip look={L} cap={i !== 1} dim={0.9} legsCustom={r.legs} armF={r.armF} armB={r.armB} lean={r.lean} eye="wide" />;
       })}
       <defs><radialGradient id="faflare" cx={FAC_GATE5 + 40} cy={F_FAC5 - 160} r={420} gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#ffcf6a" stopOpacity={0.75} /><stop offset="0.4" stopColor="#ff7a2e" stopOpacity={0.45} /><stop offset="1" stopColor="#ff7a2e" stopOpacity={0} /></radialGradient></defs>
@@ -256,13 +256,14 @@ const FireA: React.FC = () => {
 };
 const FireB: React.FC = () => {
   const { f } = useClip();
-  const out = clamp01((f - 6) / 30), w = walk(f * 0.16, 0.6);
+  const out = camEase(clamp01(f / 39)), ph = f * 0.11, w = walk(ph, 0.45);
+  const sag = 10 * Math.abs(Math.sin(ph * Math.PI)) * (1 - win(f, 32, 39));     // weight: the body dips on every footfall
   return (
     <g>
       <Defs /><Plate dark={0.02}><SetFactoryFire f={f + 110} id="fb" /></Plate>
       <SmokeRoll f={f + 90} build={1} x={FAC_GATE5 + 40} y={F_FAC5 - 200} id="fbs" />
       <g opacity={win(f, 2, 12)}>
-        <Stick x={lerp(FAC_GATE5, 600, out)} y={F_FAC5 + 40} s={S_FAC} flip look={GP_YOUNG} cap lean={14} eye="down" brow={1} legsCustom={w.legs} armF={CARRY_ARM} armB={[[-6, -330], [10, -280]]} holdB={<FriendCarry />} />
+        <Stick x={lerp(FAC_GATE5 - 20, 620, out)} y={F_FAC5 + 40 + sag} s={S_FAC} flip look={GP_YOUNG} cap lean={16 + sag * 0.3} eye="down" brow={1} legsCustom={w.legs} armF={CARRY_ARM} armB={[[-6, -330], [10, -280]]} holdB={<FriendCarry />} />
       </g>
       <Embers f={f + 90} n={26} x0={300} x1={1080} y0={500} y1={F_FAC5} />
       <rect width={W} height={H} fill="#1a1a1a" opacity={0.35 * (1 - win(f, 0, 16))} />
@@ -272,7 +273,7 @@ const FireB: React.FC = () => {
 };
 const FireC: React.FC = () => {
   const { f } = useClip();
-  const drop = clamp01(spr(f, 0)), look = win(f, 10, 20);
+  const drop = camEase(clamp01(f / 10)), look = win(f, 11, 21);
   const armF: Arm = la([[30, -300], [30, -230]], [[46, -320], [72, -380]], look);
   return (
     <g>
@@ -477,7 +478,7 @@ const ReplyC: React.FC = () => {
 
 /* ================= shot list (PLACEHOLDER seconds) ================= */
 type Key = [number, number, number, number];   // [author frame, cam x, cam y, zoom]
-type Shot = { el: React.FC; t0: number; t1: number; cam: Key[]; year: string; label: string; tr?: "cut" | "flash"; shake?: [number, number][] };
+type Shot = { el: React.FC; t0: number; t1: number; cam: Key[]; year: string; label: string; tr?: "cut" | "flash" | "dissolve"; shake?: [number, number][] };
 export const DAY05: Shot[] = [
   { el: Hook, t0: 0, t1: 5, cam: [[0, 540, 1100, 1.0], [100, 560, 1120, 1.08], [126, 330, 940, 1.9], [150, 330, 940, 2.0]], year: "", label: "HOOK" },
   { el: RiverA, t0: 5, t1: 6.8, cam: [[0, 540, 1180, 1.12], [54, 560, 1200, 1.22]], year: "1956", label: "river · wide, the village burning", tr: "flash" },
@@ -485,8 +486,8 @@ export const DAY05: Shot[] = [
   { el: RiverB, t0: 9, t1: 11, cam: [[0, 560, 1420, 1.2], [60, 560, 1460, 1.34]], year: "1956", label: "the bank · holding her" },
   { el: FireA, t0: 11, t1: 13.9, cam: [[0, 560, 1200, 1.1], [56, 600, 1200, 1.14], [87, 780, 1300, 1.32]], year: "1971", label: "the fire · smoke builds · he runs back in" },
   { el: FireB, t0: 13.9, t1: 15.2, cam: [[0, 760, 1280, 1.3], [39, 680, 1260, 1.2]], year: "1971", label: "out of the smoke with his friend" },
-  { el: FireC, t0: 15.2, t1: 16.1, cam: [[0, 560, 1300, 1.35], [8, 540, 1300, 1.5], [27, 520, 1270, 1.65]], year: "1971", label: "down on his knees", shake: [[7, 26]] },
-  { el: FireHand, t0: 16.1, t1: 17, cam: [[0, 540, 960, 1.0], [27, 520, 940, 1.08]], year: "1971", label: "the burn, smoking" },
+  { el: FireC, t0: 15.2, t1: 16.1, cam: [[0, 560, 1300, 1.35], [8, 540, 1300, 1.5], [27, 520, 1270, 1.65]], year: "1971", label: "down on his knees", shake: [[9, 14]] },
+  { el: FireHand, t0: 16.1, t1: 17, cam: [[0, 560, 970, 0.96], [27, 520, 940, 1.08]], year: "1971", label: "the burn, smoking", tr: "dissolve" },
   { el: FloodA, t0: 17, t1: 19.5, cam: [[0, 560, 1160, 1.15], [75, 570, 1120, 1.22]], year: "1979", label: "flood · the baby held high" },
   { el: FloodB, t0: 19.5, t1: 22, cam: [[0, 540, 1300, 1.2], [75, 520, 1280, 1.3]], year: "1979", label: "on the roof · rain" },
   { el: FloodC, t0: 22, t1: 24, cam: [[0, 540, 1240, 1.2], [60, 560, 1240, 1.4]], year: "1979", label: "dawn · the soaked photo" },
@@ -537,7 +538,7 @@ const Framed: React.FC<{ i: number; f: number; still?: boolean }> = ({ i, f, sti
   return (
     <ClipCtx.Provider value={{ f, d: d5Dur(i), still }}>
       <LifeCtx.Provider value={{ on: true, f }}>
-        <g transform={camT(i, f)}><S.el /></g><Overlay i={i} f={f} />
+        <g transform={camT(i, f)} style={{ willChange: "transform" }}><S.el /></g><Overlay i={i} f={f} />
       </LifeCtx.Provider>
     </ClipCtx.Provider>
   );
@@ -552,7 +553,8 @@ export const Day05Video: React.FC<Day05VideoProps> = ({ audio }) => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" shapeRendering="geometricPrecision" textRendering="geometricPrecision">
-        <Framed i={i} f={f} />
+        {S.tr === "dissolve" && f < 10 && <Framed i={i - 1} f={d5Dur(i - 1) + f} />}
+        <g opacity={S.tr === "dissolve" ? camEase(clamp01(f / 10)) : 1}><Framed i={i} f={f} /></g>
         {S.tr === "flash" && <rect width={W} height={H} fill="#fff" opacity={1 - win(f, 0, 14)} />}
         {i === 0 && <rect width={W} height={H} fill="#fff" opacity={win(f, 140, 150)} />}
         <rect width={W} height={H} fill="#000" opacity={fade} />
