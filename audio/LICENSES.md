@@ -64,3 +64,13 @@ New sound effects, all **Pixabay Content License** (free, no attribution require
 crowd_cheer ("Crowd Cheer and Applause"), crowd_cheer_long ("Crowd cheer in school auditorium"), applause_cheer ("Applause, cheer"),
 run_steps ("running sounds"), snow_steps ("Footsteps in thin snow"), car_splash ("Vehicle drive-by splashing on wet road"),
 water_splash ("Water splash"), panting ("Panting"), tape_snap ("Snap Sound").
+
+## Day 5 (SCARS / grandpa's burn scar): Adele "Skyfall" + Pixabay sound effects (2026-12-15)
+
+Music: "Skyfall" by Adele, file supplied by the owner (used from 3:35.00, eased out at 31 s).
+Not a free-licence track: a YouTube Content ID claim is likely.
+
+New sound effects, all **Pixabay Content License** (free, no attribution required); URLs in `D:/shorts/_SoundLibrary/library.csv`:
+fire_crackle ("Crackling Fire"), fire_roar ("Fire Sound"), river_flow ("Flowing Water"), flood_rush ("Flash Flood River"),
+wade_water ("Walking in deep water in tunnel"), heart_monitor ("Heart Monitor Beep"), church_bell ("Single Church Bell"),
+teen_sob ("Boy crying free sound", first 2 s).
