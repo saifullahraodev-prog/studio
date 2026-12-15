@@ -304,6 +304,22 @@ const FireHand: React.FC = () => {
 };
 
 /* ================= 4 · 1979 the flood ================= */
+/** Falling rain over the figures (world space): long thin streaks, slanted, two depths. */
+const RainFall: React.FC<{ f: number; n?: number; o?: number; slant?: number; y0?: number; y1?: number; c?: string }> = ({ f, n = 70, o = 0.5, slant = 0.18, y0 = 0, y1 = H, c = "#b8c6d2" }) => (
+  <g opacity={o}>{Array.from({ length: n }).map((_, i) => {
+    const r1 = ((i * 7919 + 13) % 1000) / 1000, r2 = ((i * 104729 + 7) % 1000) / 1000, near = i % 3 === 0;
+    const sp = near ? 62 : 40, len = near ? 90 : 56, span = y1 - y0 + 200;
+    const y = y0 - 100 + ((r2 * span + f * sp) % span), x = r1 * (W + 300) - 150 - (y - y0) * slant;
+    return <line key={i} x1={x} y1={y} x2={x - len * slant} y2={y + len} stroke={c} strokeWidth={near ? 4 : 2.5} strokeLinecap="round" opacity={near ? 0.8 : 0.5} />;
+  })}</g>
+);
+/** Rings where drops hit a surface at height y. */
+const Splashes: React.FC<{ f: number; y: number; n?: number; x0?: number; x1?: number; o?: number }> = ({ f, y, n = 10, x0 = 0, x1 = W, o = 0.6 }) => (
+  <g opacity={o}>{Array.from({ length: n }).map((_, i) => {
+    const t = ((f + i * 7) % 18) / 18, x = x0 + (((i * 3571) % 1000) / 1000) * (x1 - x0) + Math.floor((f + i * 7) / 18) * 97 % 200;
+    return <ellipse key={i} cx={x} cy={y + (i % 4) * 14} rx={6 + t * 34} ry={2 + t * 7} fill="none" stroke="#b8c6d2" strokeWidth={3 * (1 - t)} opacity={1 - t} />;
+  })}</g>
+);
 const FloodA: React.FC = () => {
   const { f, d } = useClip();
   const water = lerp(0.12, 0.72, clamp01(f / d)), wy = floodY(water), lift = win(f, 14, 36);
@@ -322,6 +338,9 @@ const FloodA: React.FC = () => {
         return <Stick x={640} y={F_FROOM} s={1.2} look={GP_FATHER} eye="wide" brow={1} scar={1} armF={aF} armB={aB} holdM={lift < 0.35 ? baby : undefined} holdF={lift >= 0.35 ? baby : undefined} />;
       })()}
       <Water f={f} y={wy} c="#3a4a58" c2="#26323c" o={0.86} />
+      {[[150, 0, 120], [860, 1.7, 90]].map(([px, ph, w], k) => <g key={k} transform={`translate(${px + Math.sin(f * 0.05 + ph) * 26} ${wy - 6 + Math.sin(f * 0.13 + ph) * 6}) rotate(${Math.sin(f * 0.09 + ph) * 6})`}><rect x={-w / 2} y={-12} width={w} height={22} rx={5} fill="#6a5644" stroke={INKC} strokeWidth={5} /></g>)}
+      {[260, 520, 790].map((dx, k) => { const t = ((f + k * 11) % 26) / 26; return <circle key={k} cx={dx} cy={lerp(560, wy, t)} r={6} fill="#b8c6d2" opacity={0.7 * (1 - t * 0.5)} />; })}
+      <Depth id="fad1" cx={560} cy={1100} r={1050} v={0.5} />
       <path d={`M0,${wy} q40,-10 80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0`} transform={`translate(${-(f * 3) % 160} 0)`} stroke="#8fa3b3" strokeWidth={5} fill="none" opacity={0.7} />
     </g>
   );
@@ -335,7 +354,10 @@ const FloodB: React.FC = () => {
       <Defs /><Plate dark={0.04}><SetFloodRoof f={f} id="fo1" /></Plate>
       <Stick x={640} y={G} s={s} flip look={WIFE} hairD={HAIR_LONG} legs="sit" lean={8} tilt={10} eye="shut" brow={1} {...CRADLE2} holdM={cradled(f)} />
       <Stick x={400} y={G} s={s * 1.05} look={GP_FATHER} legs="sit" lean={10} tilt={6} eye="open" brow={1} scar={1} armF={reach(400, G, s * 1.05, false, 10, [636, G - 262 * s], 0.5, 105)} armB={[[20, -300], [50, -240]]} />
+      <RainFall f={f} n={90} o={0.6} />
+      <Splashes f={f} y={G + 6} n={12} x0={200} x1={900} />
       <Flash o={bolt} c="#dfe8ff" />
+      <Depth id="fbd1" cx={540} cy={G - 300} r={1050} v={0.5} />
     </g>
   );
 };
@@ -347,6 +369,9 @@ const FloodC: React.FC = () => {
       <Defs /><Plate dark={0.02}><SetMudDawn f={f} id="md1" /></Plate>
       <Stick x={500} y={F_MUD + 80} s={1.25} look={{ ...GP_FATHER, bottom: "#b8ada0", shoe: "#7a6a5a" }} legsCustom={KNEEL} lean={16} tilt={18} eye="down" brow={1} tear={clamp01((f - 24) / 36)} scar={1}
         armF={[[50, -300], [100 + wipe, -330]]} armB={[[40, -306], [96 + wipe, -318]]} holdF={<FamilyPhoto x={112 + wipe} y={-330} s={0.5} r={-8} wet={1 - 0.3 * win(f, 20, 50)} />} />
+      <RainFall f={f} n={40} o={0.28} slant={0.1} />
+      <Splashes f={f} y={F_MUD + 90} n={8} o={0.45} />
+      <Depth id="fcd1" cx={520} cy={F_MUD - 200} r={1000} v={0.45} warm="#ffcf9a" />
     </g>
   );
 };
@@ -418,7 +443,8 @@ const M6Hospital: React.FC = () => {
 const M7Grave: React.FC = () => {
   const { f } = useClip();
   return <g><Defs /><Plate dark={0.04}><SetCemetery f={f} id="m7" /></Plate>
-    <Stick x={820} y={F_CEM + 80} s={1.1} flip look={GRAVE_LOOK} eye="down" brow={1} lean={8} armF={[[30, -300], [20, -340]]} holdF={<Umbrella x={20} y={-340} s={0.55} />} /></g>;
+    <Stick x={820} y={F_CEM + 80} s={1.1} flip look={GRAVE_LOOK} eye="down" brow={1} lean={8 + 6 * ease(win(f, 6, 36))} tilt={10 * ease(win(f, 6, 36))} armF={[[30, -300], [20, -340]]} holdF={<Umbrella x={20} y={-340} s={0.55} />} />
+    <RainFall f={f} n={70} o={0.45} slant={0.08} /><Depth id="m7d" cx={720} cy={F_CEM - 250} r={950} v={0.55} /></g>;
 };
 const M8Newborn: React.FC = () => {
   const { f } = useClip();
@@ -478,7 +504,7 @@ const ReplyC: React.FC = () => {
 
 /* ================= shot list (PLACEHOLDER seconds) ================= */
 type Key = [number, number, number, number];   // [author frame, cam x, cam y, zoom]
-type Shot = { el: React.FC; t0: number; t1: number; cam: Key[]; year: string; label: string; tr?: "cut" | "flash" | "dissolve"; shake?: [number, number][] };
+type Shot = { el: React.FC; t0: number; t1: number; cam: Key[]; year: string; label: string; tr?: "cut" | "flash" | "dissolve"; shake?: [number, number][]; drift?: number; dis?: number };
 export const DAY05: Shot[] = [
   { el: Hook, t0: 0, t1: 5, cam: [[0, 540, 1100, 1.0], [100, 560, 1120, 1.08], [126, 330, 940, 1.9], [150, 330, 940, 2.0]], year: "", label: "HOOK" },
   { el: RiverA, t0: 5, t1: 6.8, cam: [[0, 540, 1180, 1.12], [54, 560, 1200, 1.22]], year: "1956", label: "river · wide, the village burning", tr: "flash" },
@@ -488,18 +514,18 @@ export const DAY05: Shot[] = [
   { el: FireB, t0: 13.9, t1: 15.2, cam: [[0, 760, 1280, 1.3], [39, 680, 1260, 1.2]], year: "1971", label: "out of the smoke with his friend" },
   { el: FireC, t0: 15.2, t1: 16.1, cam: [[0, 560, 1300, 1.35], [8, 540, 1300, 1.5], [27, 520, 1270, 1.65]], year: "1971", label: "down on his knees", shake: [[9, 14]] },
   { el: FireHand, t0: 16.1, t1: 17, cam: [[0, 560, 970, 0.96], [27, 520, 940, 1.08]], year: "1971", label: "the burn, smoking", tr: "dissolve" },
-  { el: FloodA, t0: 17, t1: 19.5, cam: [[0, 560, 1160, 1.15], [75, 570, 1120, 1.22]], year: "1979", label: "flood · the baby held high" },
-  { el: FloodB, t0: 19.5, t1: 22, cam: [[0, 540, 1300, 1.2], [75, 520, 1280, 1.3]], year: "1979", label: "on the roof · rain" },
-  { el: FloodC, t0: 22, t1: 24, cam: [[0, 540, 1240, 1.2], [60, 560, 1240, 1.4]], year: "1979", label: "dawn · the soaked photo" },
-  { el: M1Car, t0: 24, t1: 24.78, cam: [[0, 540, 1400, 1.25], [24, 540, 1400, 1.3]], year: "1979", label: "asleep in the car" },
-  { el: M2Queue, t0: 24.78, t1: 25.56, cam: [[0, 560, 1360, 1.15], [24, 560, 1360, 1.2]], year: "1980", label: "work queue · bandage" },
-  { el: M3Bricks, t0: 25.56, t1: 26.33, cam: [[0, 420, 1360, 1.35], [24, 420, 1360, 1.42]], year: "1983", label: "the first bricks" },
-  { el: M4Shift, t0: 26.33, t1: 27.11, cam: [[0, 620, 1300, 1.2], [24, 640, 1300, 1.25]], year: "1988", label: "second shift" },
-  { el: M5Church, t0: 27.11, t1: 27.89, cam: [[0, 520, 1340, 1.25], [24, 540, 1340, 1.3]], year: "1995", label: "the aisle" },
-  { el: M6Hospital, t0: 27.89, t1: 28.67, cam: [[0, 640, 1260, 1.2], [24, 640, 1260, 1.26]], year: "2008", label: "holding her hand" },
-  { el: M7Grave, t0: 28.67, t1: 29.44, cam: [[0, 640, 1320, 1.2], [24, 640, 1320, 1.26]], year: "2009", label: "alone · the grave" },
-  { el: M8Newborn, t0: 29.44, t1: 30.22, cam: [[0, 580, 1240, 1.3], [24, 580, 1220, 1.38]], year: "2010", label: "the newborn (the teen)" },
-  { el: M9Now, t0: 30.22, t1: 31, cam: [[0, 540, 1120, 1.0], [24, 540, 1120, 1.04]], year: "2026", label: "back to now" },
+  { el: FloodA, t0: 17, t1: 19.5, cam: [[0, 560, 1160, 1.12], [75, 570, 1110, 1.24]], year: "1979", label: "flood · the baby held high", drift: 10 },
+  { el: FloodB, t0: 19.5, t1: 22, cam: [[0, 540, 1310, 1.18], [75, 520, 1270, 1.32]], year: "1979", label: "on the roof · rain", tr: "dissolve", dis: 14, drift: 12 },
+  { el: FloodC, t0: 22, t1: 24, cam: [[0, 540, 1250, 1.18], [60, 560, 1230, 1.42]], year: "1979", label: "dawn · the soaked photo", tr: "dissolve", dis: 14, drift: 8 },
+  { el: M1Car, t0: 24, t1: 24.71, cam: [[0, 540, 1400, 1.24], [22, 540, 1390, 1.34]], year: "1979", label: "asleep in the car", drift: 8 },
+  { el: M2Queue, t0: 24.71, t1: 25.43, cam: [[0, 560, 1360, 1.14], [22, 580, 1350, 1.24]], year: "1980", label: "work queue · bandage", drift: 8 },
+  { el: M3Bricks, t0: 25.43, t1: 26.14, cam: [[0, 420, 1360, 1.34], [22, 430, 1350, 1.44]], year: "1983", label: "the first bricks", drift: 8 },
+  { el: M4Shift, t0: 26.14, t1: 26.85, cam: [[0, 620, 1300, 1.18], [22, 650, 1290, 1.28]], year: "1988", label: "second shift", drift: 8 },
+  { el: M5Church, t0: 26.85, t1: 27.56, cam: [[0, 520, 1340, 1.24], [22, 540, 1330, 1.34]], year: "1995", label: "the aisle", drift: 8 },
+  { el: M6Hospital, t0: 27.56, t1: 28.28, cam: [[0, 640, 1260, 1.18], [22, 640, 1250, 1.28]], year: "2008", label: "holding her hand", drift: 8 },
+  { el: M7Grave, t0: 28.28, t1: 29.58, cam: [[0, 660, 1300, 1.12], [39, 640, 1330, 1.34]], year: "2009", label: "alone · the grave (held longer)", tr: "dissolve", dis: 8, drift: 10 },
+  { el: M8Newborn, t0: 29.58, t1: 30.29, cam: [[0, 580, 1240, 1.28], [22, 580, 1220, 1.38]], year: "2010", label: "the newborn (the teen)", drift: 8 },
+  { el: M9Now, t0: 30.29, t1: 31, cam: [[0, 540, 1120, 1.0], [22, 540, 1120, 1.05]], year: "2026", label: "back to now" },
   { el: ReplyA, t0: 31, t1: 33.2, cam: [[0, 640, 1260, 1.2], [66, 660, 1300, 1.32]], year: "2026", label: "sits · takes his hand" },
   { el: ReplyB, t0: 33.2, t1: 35, cam: [[0, 540, 960, 1.0], [54, 540, 960, 1.06]], year: "", label: "the scar" },
   { el: ReplyC, t0: 35, t1: 38, cam: [[0, 600, 1220, 1.18], [90, 620, 1240, 1.26]], year: "2026", label: "I'VE GOT TIME" },
@@ -520,6 +546,8 @@ const camAt = (i: number, f: number): [number, number, number] => {
   const hw = W / (2 * z), hh = H / (2 * z);
   let x = Math.min(W - hw, Math.max(hw, lerp(A[1], B[1], t)));
   let y = Math.min(H - hh, Math.max(hh, lerp(A[2], B[2], t)));
+  const dr = DAY05[i].drift ?? 0;                     // slow hand-held drift (px on screen)
+  if (dr) { x += (dr * Math.sin(f * 0.045 + i * 1.3)) / z; y += (dr * 0.7 * Math.cos(f * 0.037 + i * 2.1)) / z; }
   for (const [s0, amp] of DAY05[i].shake ?? []) {       // a short jolt that settles (impacts)
     const u = f - s0;
     if (u >= 0 && u < 18) { const k = amp * Math.exp(-u / 5); x += k * Math.sin(u * 2.3) / z; y += k * Math.cos(u * 1.9) / z; }
@@ -553,8 +581,8 @@ export const Day05Video: React.FC<Day05VideoProps> = ({ audio }) => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" shapeRendering="geometricPrecision" textRendering="geometricPrecision">
-        {S.tr === "dissolve" && f < 10 && <Framed i={i - 1} f={d5Dur(i - 1) + f} />}
-        <g opacity={S.tr === "dissolve" ? camEase(clamp01(f / 10)) : 1}><Framed i={i} f={f} /></g>
+        {S.tr === "dissolve" && f < (S.dis ?? 10) && <Framed i={i - 1} f={d5Dur(i - 1) + f} />}
+        <g opacity={S.tr === "dissolve" ? camEase(clamp01(f / (S.dis ?? 10))) : 1}><Framed i={i} f={f} /></g>
         {S.tr === "flash" && <rect width={W} height={H} fill="#fff" opacity={1 - win(f, 0, 14)} />}
         {i === 0 && <rect width={W} height={H} fill="#fff" opacity={win(f, 140, 150)} />}
         <rect width={W} height={H} fill="#000" opacity={fade} />
