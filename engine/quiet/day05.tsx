@@ -2,7 +2,7 @@
 // PLACEHOLDER TIMING (38 s). The owner will give the Skyfall lyric moments later; every shot's t0/t1 is in seconds in
 // DAY05 below, so re-timing = editing that table only. Authored in 30 fps units, rendered at 60 fps (motion.ts).
 import React from "react";
-import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, spring, staticFile, useCurrentFrame } from "remotion";
 import { BOLD, W, H } from "./kit";
 import { INKC } from "./day01-sets";
 import { Stick } from "./day01-cast";
@@ -69,6 +69,26 @@ const Wading: React.FC<{ id: string; y: number; f: number; x0?: number; x1?: num
     <path d={`M${x0},${y} q30,-8 60,0 t60,0 t60,0 t60,0`} transform={`translate(${Math.sin(f * 0.2) * 6} 0)`} stroke="#9fb4c4" strokeWidth={4} fill="none" opacity={0.7} />
   </g>
 );
+/** Gesture spring (owner 2026-12-15 motion standard): 0 -> 1 from author frame d, slight overshoot. */
+const spr = (f: number, d = 0) => spring({ frame: f - d, fps: 30, config: { damping: 16, stiffness: 120, mass: 0.85 } });
+/** Soft radial light/vignette for depth: bright pool at (cx, cy), dark edges. */
+const Depth: React.FC<{ id: string; cx?: number; cy?: number; r?: number; v?: number; warm?: string }> = ({ id, cx = 540, cy = 1100, r = 1100, v = 0.55, warm }) => (
+  <g pointerEvents="none">
+    <defs><radialGradient id={`${id}dp`} cx={cx} cy={cy} r={r} gradientUnits="userSpaceOnUse"><stop offset="0.35" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={v} /></radialGradient>
+      {warm && <radialGradient id={`${id}dw`} cx={cx} cy={cy} r={r * 0.6} gradientUnits="userSpaceOnUse"><stop offset="0" stopColor={warm} stopOpacity={0.16} /><stop offset="1" stopColor={warm} stopOpacity={0} /></radialGradient>}</defs>
+    {warm && <rect x={-400} y={-400} width={W + 800} height={H + 800} fill={`url(#${id}dw)`} />}
+    <rect x={-400} y={-400} width={W + 800} height={H + 800} fill={`url(#${id}dp)`} />
+  </g>
+);
+/** Drifting embers (screen-space friendly, deterministic). */
+const Embers: React.FC<{ f: number; n?: number; x0?: number; x1?: number; y0?: number; y1?: number; o?: number }> = ({ f, n = 18, x0 = 0, x1 = W, y0 = 300, y1 = 1500, o = 1 }) => (
+  <g opacity={o}>{Array.from({ length: n }).map((_, i) => {
+    const r1 = ((i * 9301 + 49297) % 233280) / 233280, r2 = ((i * 4271 + 1013) % 1000) / 1000;
+    const t = ((f * (0.6 + r2 * 0.8) + i * 37) % 120) / 120;
+    const x = x0 + r1 * (x1 - x0) + Math.sin(f * 0.07 + i) * 30, y = y1 - t * (y1 - y0);
+    return <circle key={i} cx={x} cy={y} r={3 + r2 * 4} fill={i % 3 ? "#ff7a2e" : "#ffcf6a"} opacity={Math.sin(t * Math.PI) * 0.85} />;
+  })}</g>
+);
 const Flash: React.FC<{ o: number; c?: string }> = ({ o, c = "#fff" }) => <rect width={W} height={H} fill={c} opacity={o} />;
 
 /* ================= 1 · HOOK (living room, night) ================= */
@@ -103,7 +123,8 @@ const Grandpa0: React.FC<{ f: number; eye?: any; brow?: number; tilt?: number }>
 /* ================= 2 · 1956 the river ================= */
 const G_RIV = 1560;
 const RiverA: React.FC = () => {
-  const { f } = useClip();
+  const { f: f0 } = useClip();
+  const f = f0 + 14;                                  // wide shot: she starts to go under right as we cut in close
   // they wade left -> right; at f 66 she slips under, he grabs her arm (both hands) and pulls her up by f 104
   const x = lerp(260, 560, clamp01(f / 120)), down = win(f, 62, 72), rise = win(f, 92, 112), slip = down * (1 - rise), grab = win(f, 66, 74);
   const mx = x + 170, my = G_RIV + 260 * slip, ml = 34 * slip;
@@ -123,7 +144,60 @@ const RiverA: React.FC = () => {
           armF={grab > 0 ? la([[30, -300], [40, -260]], reach(x, G_RIV, 0.95, false, 10 + 14 * grab, hand, 0.6), grab) : [[30, -300], [40, -260]]}
           armB={grab > 0 ? la([[20, -300], [30, -260]], reach(x, G_RIV, 0.95, false, 10 + 14 * grab, [hand[0] - 10, hand[1] + 10], 0.6), grab) : [[20, -300], [30, -260]]} />
       </Wading>
+      <Embers f={f} n={14} y0={700} y1={1250} o={0.7} />
       {slip > 0.2 && slip < 0.98 && <g opacity={slip}>{[0, 1, 2].map((i) => <circle key={i} cx={mx - 20 + i * 24} cy={RIVER_Y - 10 - ((f * 3 + i * 17) % 40)} r={6 + i * 2} fill="none" stroke="#cfe0ec" strokeWidth={3} />)}</g>}
+    </g>
+  );
+};
+const SURF = 1000;
+const armPath = (a: Pt, h: Pt, bend: number): [Pt, Pt, Pt] => {
+  const mx = (a[0] + h[0]) / 2, my = (a[1] + h[1]) / 2, dx = h[0] - a[0], dy = h[1] - a[1], L = Math.hypot(dx, dy) || 1;
+  return [a, [mx - (dy / L) * bend, my + (dx / L) * bend], h];
+};
+const BigArm: React.FC<{ p: [Pt, Pt, Pt]; sleeve: string; skin: string; w?: number }> = ({ p, sleeve, skin, w = 72 }) => {
+  const pl = (q: Pt[]) => q.map((v) => v.join(",")).join(" ");
+  const cuff: Pt = [lerp(p[1][0], p[2][0], 0.35), lerp(p[1][1], p[2][1], 0.35)];
+  return (
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points={pl(p)} stroke={INKC} strokeWidth={w + 30} />
+      <polyline points={pl([p[1], p[2]])} stroke={skin} strokeWidth={w} />
+      <polyline points={pl([p[0], p[1], cuff])} stroke={sleeve} strokeWidth={w} />
+      <circle cx={p[2][0]} cy={p[2][1]} r={w * 0.78} fill={skin} stroke={INKC} strokeWidth={15} />
+    </g>
+  );
+};
+const RiverGrab: React.FC = () => {
+  const { f } = useClip();
+  const sink = ease(clamp01((f - 4) / 16)), lunge = spr(f, 10), up = ease(clamp01((f - 44) / 18));
+  // her hand: reaching up, slips under (f 4-20), hauled up and out (f 44-62)
+  const hx = lerp(lerp(560, 600, sink), 500, up) + Math.sin(f * 1.3) * 6 * (1 - sink), hy = lerp(lerp(800, 1015, sink), 700, up);
+  const her = armPath([860, 1900], [hx, hy], 50);
+    const rest: Pt = [300, 640];
+  const bh: Pt = [lerp(rest[0], hx - 34, lunge), lerp(rest[1], hy - 34, lunge)];          // closes over her hand
+  const boy = armPath([60, 300], bh, -40);
+  const gripped = f >= 20;
+  const ripple = (t0: number, x: number) => f >= t0 && [0, 1, 2].map((k) => { const t = (f - t0 - k * 5) / 26; return t > 0 && t < 1 && <ellipse key={k} cx={x} cy={SURF} rx={60 + t * 300} ry={10 + t * 34} fill="none" stroke="#cfe0ec" strokeWidth={6 * (1 - t)} opacity={1 - t} />; });
+  const drops = (t0: number, x: number, y: number, n: number) => f >= t0 && f < t0 + 24 && Array.from({ length: n }).map((_, k) => { const t = (f - t0) / 24, a = -Math.PI / 2 + (k / (n - 1) - 0.5) * 2.2; return <circle key={k} cx={x + Math.cos(a) * 260 * t} cy={y + Math.sin(a) * 320 * t + 520 * t * t} r={14 - 8 * t} fill="#cfe0ec" opacity={1 - t} />; });
+  return (
+    <g>
+      <Defs />
+      <defs><linearGradient id="rgsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0a0c10" /><stop offset="0.45" stopColor="#2a1a14" /><stop offset="0.52" stopColor="#4a2a1c" /><stop offset="0.53" stopColor="#1a2430" /><stop offset="1" stopColor="#0c1218" /></linearGradient>
+        <radialGradient id="rgglow" cx="540" cy="760" r="760" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#ff7a2e" stopOpacity={0.42 + 0.06 * Math.sin(f * 0.4)} /><stop offset="1" stopColor="#ff7a2e" stopOpacity={0} /></radialGradient></defs>
+      <rect width={W} height={H} fill="url(#rgsky)" />
+      <rect width={W} height={SURF} fill="url(#rgglow)" />
+      <Embers f={f} n={16} y0={120} y1={SURF - 20} />
+      {Array.from({ length: 10 }).map((_, i) => { const y = SURF + 30 + i * 70, w = 520 - i * 30; return <path key={i} d={`M${540 - w / 2 + Math.sin(f * 0.2 + i) * 30},${y} q${w / 8},-10 ${w / 4},0 t${w / 4},0 t${w / 4},0 t${w / 4},0`} stroke={i % 3 ? "#ff7a2e" : "#ffcf6a"} strokeWidth={6} fill="none" strokeDasharray="40 30" strokeDashoffset={-f * 3 - i * 20} opacity={0.5 - i * 0.04} />; })}
+      <BigArm p={her} sleeve="#6b7178" skin="#a9aeb3" />
+      {/* the river closes over everything below the surface */}
+      <rect x={-200} y={SURF} width={W + 400} height={H} fill="#121a22" opacity={0.72} />
+      <circle cx={hx} cy={hy} r={56} fill="#a9aeb3" stroke={INKC} strokeWidth={15} opacity={sink > 0.9 && up < 0.2 ? 0.55 : 0} />
+      <BigArm p={boy} sleeve="#ffffff" skin="#ffffff" />
+      {gripped && <path d={`M${bh[0] + 10},${bh[1] + 50} q40,22 76,-6`} fill="none" stroke={INKC} strokeWidth={10} strokeLinecap="round" />}
+      <path d={`M-20,${SURF} ${Array.from({ length: 14 }).map((_, i) => `q40,${i % 2 ? 10 : -10} 80,0`).join(" ")}`} transform={`translate(${Math.sin(f * 0.25) * 20} 0)`} fill="none" stroke="#9fb4c4" strokeWidth={6} opacity={0.75} />
+      {ripple(10, 600)}{ripple(20, 580)}{ripple(46, 520)}
+      {drops(20, 580, SURF, 7)}{drops(46, 520, SURF, 9)}
+      {up > 0.3 && [0, 1, 2].map((k) => <circle key={k} cx={hx - 30 + k * 30} cy={hy + 70 + ((f * 9 + k * 40) % 160)} r={8} fill="#cfe0ec" opacity={0.8} />)}
+      <Depth id="rg" cy={900} r={1050} v={0.6} />
     </g>
   );
 };
@@ -133,8 +207,11 @@ const RiverB: React.FC = () => {
   return (
     <g>
       <Defs /><Plate dark={0.04}><SetRiver f={f + 120} id="r2" /></Plate>
-      <Stick x={620} y={G} s={1.3} flip look={MOTHER56} shawl="#5c6268" legsCustom={KNEEL} lean={-14} eye="shut" brow={1} armF={[[56, -330], [96, -350]]} armB={[[50, -338], [92, -362]]} />
-      <Stick x={480} y={G} s={0.95} look={GP_BOY} legsCustom={KNEEL} lean={2} tilt={-10 - 6 * win(f, 10, 40)} eye="open" brow={1} armF={[[20, -300], [10, -240]]} />
+      <Embers f={f + 120} n={16} y0={700} y1={1200} />
+      <Stick x={490} y={G} s={0.95} look={GP_BOY} legsCustom={KNEEL} lean={12} tilt={-8 - 14 * ease(win(f, 14, 44))} eye="open" brow={1}
+        armF={reach(490, G, 0.95, false, 12, [668, G - 330], 0.7, KNEEL.off)} armB={reach(490, G, 0.95, false, 12, [660, G - 280], 0.7, KNEEL.off)} />
+      <Stick x={620} y={G} s={1.3} flip look={MOTHER56} shawl="#5c6268" legsCustom={KNEEL} lean={-14} eye="shut" brow={1} armF={[[60, -320], [112, -300]]} armB={[[50, -338], [100, -330]]} />
+      <Depth id="rb" cx={560} cy={1300} r={1000} v={0.5} warm="#ff7a2e" />
     </g>
   );
 };
@@ -364,11 +441,12 @@ const ReplyC: React.FC = () => {
 
 /* ================= shot list (PLACEHOLDER seconds) ================= */
 type Key = [number, number, number, number];   // [author frame, cam x, cam y, zoom]
-type Shot = { el: React.FC; t0: number; t1: number; cam: Key[]; year: string; label: string; tr?: "cut" | "flash" };
+type Shot = { el: React.FC; t0: number; t1: number; cam: Key[]; year: string; label: string; tr?: "cut" | "flash"; shake?: [number, number][] };
 export const DAY05: Shot[] = [
   { el: Hook, t0: 0, t1: 5, cam: [[0, 540, 1100, 1.0], [100, 560, 1120, 1.08], [126, 330, 940, 1.9], [150, 330, 940, 2.0]], year: "", label: "HOOK" },
-  { el: RiverA, t0: 5, t1: 9, cam: [[0, 460, 1180, 1.25], [120, 560, 1180, 1.3]], year: "1956", label: "river · she slips", tr: "flash" },
-  { el: RiverB, t0: 9, t1: 11, cam: [[0, 540, 1480, 1.25], [60, 560, 1480, 1.32]], year: "1956", label: "the far bank · the hug" },
+  { el: RiverA, t0: 5, t1: 6.8, cam: [[0, 540, 1180, 1.12], [54, 560, 1200, 1.22]], year: "1956", label: "river · wide, the village burning", tr: "flash" },
+  { el: RiverGrab, t0: 6.8, t1: 9, cam: [[0, 560, 980, 1.55], [20, 560, 990, 1.65], [66, 520, 920, 1.7]], year: "1956", label: "her hand slips · he grabs", shake: [[20, 22], [46, 10]] },
+  { el: RiverB, t0: 9, t1: 11, cam: [[0, 560, 1420, 1.2], [60, 560, 1460, 1.34]], year: "1956", label: "the bank · holding her" },
   { el: FireA, t0: 11, t1: 14.2, cam: [[0, 560, 1200, 1.1], [60, 600, 1200, 1.12], [96, 760, 1260, 1.25]], year: "1971", label: "the fire · he runs back in" },
   { el: FireB, t0: 14.2, t1: 15.7, cam: [[0, 740, 1260, 1.25], [45, 680, 1260, 1.2]], year: "1971", label: "out with his friend" },
   { el: FireC, t0: 15.7, t1: 17, cam: [[0, 540, 1280, 1.5], [39, 520, 1240, 1.7]], year: "1971", label: "the burn" },
@@ -402,8 +480,12 @@ const camAt = (i: number, f: number): [number, number, number] => {
   const punch = i > 0 ? 1 + (fast ? 0.06 : 0.03) * (1 - win(f, 0, 7)) : 1;
   const z = lerp(A[3], B[3], t) * punch;
   const hw = W / (2 * z), hh = H / (2 * z);
-  const x = Math.min(W - hw, Math.max(hw, lerp(A[1], B[1], t)));
-  const y = Math.min(H - hh, Math.max(hh, lerp(A[2], B[2], t)));
+  let x = Math.min(W - hw, Math.max(hw, lerp(A[1], B[1], t)));
+  let y = Math.min(H - hh, Math.max(hh, lerp(A[2], B[2], t)));
+  for (const [s0, amp] of DAY05[i].shake ?? []) {       // a short jolt that settles (impacts)
+    const u = f - s0;
+    if (u >= 0 && u < 18) { const k = amp * Math.exp(-u / 5); x += k * Math.sin(u * 2.3) / z; y += k * Math.cos(u * 1.9) / z; }
+  }
   return [x, y, z];
 };
 const camT = (i: number, f: number) => { const [x, y, z] = camAt(i, f); return `translate(${W / 2} ${H / 2}) scale(${z}) translate(${-x} ${-y})`; };
@@ -449,7 +531,7 @@ export const Day05Shot: React.FC<Day05ShotProps> = ({ shot, frame }) => {
   return <AbsoluteFill><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%"><Framed i={i} f={f} still /></svg></AbsoluteFill>;
 };
 export const D5BW = 2370, D5BH = 1980;
-const BOARD_F = [80, 96, 40, 50, 36, 30, 60, 50, 46, 16, 16, 16, 16, 16, 16, 16, 16, 16, 50, 40, 46];
+const BOARD_F = [80, 40, 24, 40, 50, 36, 30, 60, 50, 46, 16, 16, 16, 16, 16, 16, 16, 16, 16, 50, 40, 46];
 export const Day05Board: React.FC = () => {
   const cw = 300, ch = 533, g = 40;
   return (
