@@ -97,7 +97,7 @@ export function pullUpCycle(t: number, opts: PullUpOpts = {}): PullUp {
 }
 
 /* ------------------------------------------------------------------ push-up */
-export type PushUpOpts = { fatigue?: number };
+export type PushUpOpts = { fatigue?: number; curve?: (t: number) => number };
 export type PushUp = {
   legs: Legs; armF: Arm; armB: Arm; lean: number; tilt: number; footAngleF: number; footAngleB: number;
   p: number; x: number; handX: number;
@@ -144,8 +144,8 @@ export const PUSHUP_TOP_DEG = PU.top, PUSHUP_BOTTOM_DEG = PU.bottom, PUSHUP_HAND
  *  The whole body pivots about the planted toes. Place the Stick at x = toeWorldX + x * s, y = floor: the toes and both
  *  palms then stay fixed on the floor for every t. The chest leads the hips by 0.03 of a rep on the press. */
 export function pushUpCycle(t: number, opts: PushUpOpts = {}): PushUp {
-  const { fatigue = 0 } = opts;
-  const r = repCurve(t, fatigue), rHip = repCurve(t - 0.03, fatigue);
+  const { fatigue = 0, curve } = opts;
+  const r0 = repCurve(t, fatigue), r = curve ? { ...r0, p: curve(t) } : r0, rHip = { p: curve ? curve(t - 0.03) : repCurve(t - 0.03, fatigue).p };
   const pT = Math.min(1, r.p), pL = Math.min(1, rHip.p);                              // the top squeeze never locks the elbows
   const thT = lerp(PU.bottom, PU.top, pT) + r.tremorRot, thL = lerp(PU.bottom, PU.top, pL);
   const g = plank(thL, thT);
@@ -169,7 +169,8 @@ const elbowAt = (sh: P, h: P, k: number): P => {
   const b = Math.sqrt(Math.max(0, UA * FA - (L / 2) ** 2)) * k;
   return [(sh[0] + h[0]) / 2 - (dy / L) * b, (sh[1] + h[1]) / 2 + (dx / L) * b];
 };
-export type PullUpFrontOpts = { grip?: number; barLocalY?: number; fatigue?: number; crossedLegs?: boolean; rise?: number };
+/** curve: custom height-over-time (p 0..1 for rep time t) instead of repCurve, e.g. to hit poses on music beats. */
+export type PullUpFrontOpts = { grip?: number; barLocalY?: number; fatigue?: number; crossedLegs?: boolean; rise?: number; curve?: (t: number) => number };
 export type PullUpFront = {
   off: number; armL: Arm; armR: Arm; legL: [P, P]; legR: [P, P]; shL: P; shR: P;
   look: number; squint: number; p: number; barLocalY: number; grip: number; crossed: boolean;
@@ -183,7 +184,8 @@ export const pullUpFrontBarY = (grip = 118) => -368 - SHRUG - Math.sqrt(reachFor
 export function pullUpFront(t: number, opts: PullUpFrontOpts = {}): PullUpFront {
   const { grip = 118, fatigue = 0, crossedLegs = true, rise = 145 } = opts;
   const barLocalY = opts.barLocalY ?? pullUpFrontBarY(grip);
-  const r = repCurve(t, fatigue), p = r.p, pHead = repCurve(t - 0.05, fatigue).p, pLeg = repCurve(t - 0.07, fatigue).p;
+  const P = (q: number) => (opts.curve ? opts.curve(q) : repCurve(q, fatigue).p);
+  const r = repCurve(t, fatigue), p = P(t), pHead = P(t - 0.05), pLeg = P(t - 0.07);
   const off = -rise * p + r.tremorY;
   const shY = -368 - SHRUG * (1 - clamp01(p * 3));                   // shoulders set down first (scapula), then the arms pull
   const shL: P = [-FRONT_SH + r.tremorRot, shY], shR: P = [FRONT_SH + r.tremorRot, shY];

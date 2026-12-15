@@ -36,13 +36,28 @@ export const ExerciseTest: React.FC = () => {
    after it one rep per 4 beats. Pull-up drives on beat 1 and peaks on beat 3; the push-up runs half a rep later
    (drives on 3, peaks on 1), so the two see-saw on the beat. ---------- */
 export const BEAT_S = 60 / 128, BT_BEATS = 40, BT_FRAMES = Math.round(BT_BEATS * BEAT_S * 60), BT_SONG_AT = 35.61;
+/** Owner 2026-12-15: one rep = 2 beats. On beat 1 they snap to HALF way up, on beat 2 to the TOP; they drop back down
+ *  on the "and" after beat 2 and snap to half again on the next beat 1. u = beats into the rep (0..2). */
+const easeOut = (k: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, k)), 3);
+const easeIO = (k: number) => { const c = Math.min(1, Math.max(0, k)); return c * c * (3 - 2 * c); };
+const hit = (a: number, b: number, from: number, to: number, u: number) => from + (to - from) * easeOut((u - a) / (b - a));
+export const beatRep = (t: number) => {
+  const u = (((t % 1) + 1) % 1) * 2;
+  if (u < 0.5) return 0.5;                                     // hold HALF (landed on beat 1)
+  if (u < 1.0) return hit(0.5, 1.0, 0.5, 1, u);                // drive to the TOP, landing on beat 2
+  if (u < 1.15) return 1;                                      // hold the top a moment
+  if (u < 1.62) return 1 - easeIO((u - 1.15) / 0.47);          // controlled drop to the bottom on the "and"
+  if (u < 1.66) return 0;
+  return hit(1.66, 2.0, 0, 0.5, u);                            // snap to HALF, landing on the next beat 1
+};
 export const BeatTest: React.FC = () => {
   const n = useCurrentFrame(), b = n / 60 / BEAT_S;                       // beats since video start (60 fps frames)
-  const t = b < 8 ? b / 8 : 1 + (b - 8) / 4;                              // rep progress
-  const reps = Math.max(0, t - 1), fat = Math.min(0.9, reps / 7);
+  // build-up: half / top every OTHER beat (a 4-beat rep); from the drop: half / top on every beat (a 2-beat rep)
+  const t = b < 8 ? b / 4 : 2 + (b - 8) / 2;
+  const reps = Math.max(0, t - 2), fat = Math.min(0.8, reps / 14);
   const s = 1.1;
-  const pu = pullUpFront(t, { fatigue: fat });
-  const ps = pushUpCycle(t - 0.5, { fatigue: fat });
+  const pu = pullUpFront(t, { fatigue: fat, curve: beatRep });
+  const ps = pushUpCycle(t, { fatigue: fat, curve: beatRep });
   const BAR_Y = 300, BAR_X = 470, py = BAR_Y - pu.barLocalY * s, FLOOR = 930, TOE_X = 1180;
   const ib = Math.floor(b), ph = b - ib, kick = Math.exp(-ph * 7) * (b >= 8 ? 1 : 0.5), down = ib % 4 === 0;
   return (
