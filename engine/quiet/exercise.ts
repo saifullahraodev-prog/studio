@@ -159,3 +159,46 @@ export function pushUpCycle(t: number, opts: PushUpOpts = {}): PushUp {
     p: r.p, x, handX: PU.handX,
   };
 }
+
+/* ------------------------------------------------------------------ pull-up, FRONT view (both hands seen) */
+// Front-view rig (StickFront in front.tsx): shoulders (+-40, -368), hips (+-16, -214), same 80 + 80 arms, 108 + 108 legs.
+// L = the figure's right side drawn on screen-left (x < 0), R = screen-right.
+export const FRONT_SH = 40, FRONT_HIP = 16;
+const elbowAt = (sh: P, h: P, k: number): P => {
+  const dx = h[0] - sh[0], dy = h[1] - sh[1], L = Math.hypot(dx, dy) || 1;
+  const b = Math.sqrt(Math.max(0, UA * FA - (L / 2) ** 2)) * k;
+  return [(sh[0] + h[0]) / 2 - (dy / L) * b, (sh[1] + h[1]) / 2 + (dx / L) * b];
+};
+export type PullUpFrontOpts = { grip?: number; barLocalY?: number; fatigue?: number; crossedLegs?: boolean; rise?: number };
+export type PullUpFront = {
+  off: number; armL: Arm; armR: Arm; legL: [P, P]; legR: [P, P]; shL: P; shR: P;
+  look: number; squint: number; p: number; barLocalY: number; grip: number; crossed: boolean;
+};
+const SHRUG = 10;                                    // dead hang: shoulders ride up toward the ears; they set down as he pulls
+/** Bar height (figure-local) that gives a soft 8 deg elbow at dead hang for a given grip half-width. */
+export const pullUpFrontBarY = (grip = 118) => -368 - SHRUG - Math.sqrt(reachFor(8) ** 2 - (grip - FRONT_SH) ** 2);
+/** Front-view pull-up at rep time t, hands wide on the bar at (+-grip, barLocalY). Place StickFront at
+ *  x = barCenterX, y = barWorldY - barLocalY * s; pass the returned pose straight to <StickFront {...pose} />.
+ *  Elbows bend out and down (a "W" at the top), chin clears the bar at the top, legs hang with a lagging knee lift. */
+export function pullUpFront(t: number, opts: PullUpFrontOpts = {}): PullUpFront {
+  const { grip = 118, fatigue = 0, crossedLegs = true, rise = 145 } = opts;
+  const barLocalY = opts.barLocalY ?? pullUpFrontBarY(grip);
+  const r = repCurve(t, fatigue), p = r.p, pHead = repCurve(t - 0.05, fatigue).p, pLeg = repCurve(t - 0.07, fatigue).p;
+  const off = -rise * p + r.tremorY;
+  const shY = -368 - SHRUG * (1 - clamp01(p * 3));                   // shoulders set down first (scapula), then the arms pull
+  const shL: P = [-FRONT_SH + r.tremorRot, shY], shR: P = [FRONT_SH + r.tremorRot, shY];
+  const hL: P = [-grip, barLocalY - off], hR: P = [grip, barLocalY - off];
+  // legs: seen from the front a knee lift shows as a shorter leg (the knee comes toward us); the lag makes them trail
+  const lift = clamp01(0.25 + 0.35 * p + 1.6 * (p - pLeg));
+  const leg = (hx: number, ax: number, k: number): [P, P] => {
+    const th = rad(14 + 30 * k * lift), sh = rad(-(10 + 34 * lift));   // thigh toward us, shin back
+    const knee: P = [hx * 0.9, -214 + Math.cos(th) * THIGH];
+    return [knee, [ax, knee[1] + Math.cos(sh) * SHIN]];
+  };
+  const legL = leg(-FRONT_HIP, crossedLegs ? 7 : -18, 1), legR = leg(FRONT_HIP, crossedLegs ? -7 : 18, 0.9);
+  const uu = (((t % 1) + 1) % 1 - 0.28) / 0.1, env = Math.exp(-uu * uu);              // effort face around the sticking point
+  return {
+    off, armL: [elbowAt(shL, hL, -1), hL], armR: [elbowAt(shR, hR, 1), hR], legL, legR, shL, shR,
+    look: pHead, squint: clamp01(0.25 + 0.75 * fatigue) * env, p, barLocalY, grip, crossed: crossedLegs,
+  };
+}
