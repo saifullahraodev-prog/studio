@@ -1,0 +1,20 @@
+{
+ "fps": 60,
+ "loop": true,
+ "track": "audio/music/maheralhilo-cool-suspense-pizzicato-full-206157.mp3",
+ "track_start": 0,
+ "track_gain": 1.0,
+ "1": {"music": "tense", "fx": [[0.0, "rain", 1.0, 4.8], [0.08, "thunder", 1.0], [0.08, "zap", 0.9], [0.25, "fire", 0.5], [2.64, "tick", 0.8], [2.76, "tick", 0.8], [2.88, "tick", 0.8], [3.0, "tick", 0.8], [3.12, "tick", 0.8], [3.24, "tick", 0.8], [3.36, "pop", 0.9], [3.46, "stamp", 0.6]]},
+ "2": {"music": "light", "fx": [[0.0, "whoosh", 0.6], [1.18, "pop", 0.5]]},
+ "3": {"music": "tense", "fx": [[0.0, "rain", 1.0, 4.6], [0.46, "thunder", 0.55], [1.1, "thunder", 0.45], [1.0, "fire", 0.6], [3.1, "thunder", 0.9], [3.1, "zap", 0.9]]},
+ "4": {"music": "tense", "fx": [[0.0, "rain", 0.9, 4.0], [1.1, "thunder", 0.6], [1.42, "zap", 0.9], [2.52, "whoosh", 0.6], [3.06, "stamp", 0.7]]},
+ "5": {"music": "tense", "fx": [[0.93, "thunder", 0.8], [0.95, "zap", 0.8], [1.95, "whoosh", 0.6], [3.48, "thunder", 0.5], [3.48, "zap", 0.7], [3.6, "fire", 0.4]]},
+ "6": {"music": "light", "fx": [[0.9, "clang", 0.3], [1.65, "stamp", 0.7]]},
+ "7": {"music": "tense", "fx": [[0.0, "putt", 0.35, 3.2], [1.0, "thunder", 0.3], [3.24, "whoosh", 0.6], [3.3, "putt", 0.5, 1.2], [4.49, "whoosh", 0.4]]},
+ "8": {"music": "tense", "fx": [[0.0, "rain", 0.8, 3.8], [0.03, "thunder", 1.0], [0.03, "zap", 0.9], [0.2, "fire", 0.5], [1.93, "pour", 0.7], [2.75, "hiss", 0.6]]},
+ "9": {"music": "tense", "fx": [[0.0, "rain", 0.7, 3.2], [1.27, "thunder", 0.3], [2.23, "thunder", 0.9], [2.23, "zap", 0.9]]},
+ "10": {"music": "tense", "fx": [[0.0, "rain", 0.9, 5.3], [2.07, "thunder", 1.0], [2.07, "zap", 0.9], [2.2, "fire", 0.4], [3.3, "growl", 0.7], [4.26, "growl", 0.8]]},
+ "11": {"music": "tense", "fx": [[0.0, "rain", 0.7, 2.1], [0.4, "whoosh", 0.7], [0.63, "hit", 1.0], [0.63, "knock", 0.7], [0.66, "pop", 0.8], [1.0, "growl", 0.5]]},
+ "12": {"music": "light", "fx": [[0.52, "thunder", 0.5], [1.75, "pop", 0.5], [2.3, "whoosh", 0.5]]},
+ "13": {"music": "light", "fx": [[0.3, "ding", 0.6], [2.89, "thunder", 0.3], [3.2, "rain", 0.6, 1.9]]}
+}

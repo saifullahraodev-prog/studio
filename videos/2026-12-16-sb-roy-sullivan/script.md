@@ -1,6 +1,6 @@
 # Stickbelievable Short #17: Roy Sullivan, struck by lightning seven times (1942-1977)
 
-Status: pitch approved by owner (2026-12-15); script ready, waiting for the owner's voice. True story; every line checked.
+Status: voice recorded (51.1 s), animated at 60 fps, rendered. True story; every line checked.
 First Short on the 60 fps smoothness engine (playbook section 4b).
 
 ## Narration (13 beats, read FAST, ~42 s)
@@ -20,13 +20,17 @@ back into the first ("Lightning just set this man's hair on fire.").
 | 8 | Struck, hair on fire; crawled to the truck and poured the can of water over his head | [W] |
 | 9 | 5 Jun 1976: a cloud he believed followed him; ankle injured | [W] [G] |
 | 10 | 25 Jun 1977: fishing; chest and stomach burned; a bear tried to steal trout from his line | [W] [G] |
-| 11 | He hit the bear with a tree branch | [W] |
+| 11 | He hit the bear with a tree branch; on-screen tag: he claimed it was the 22nd time he had hit a bear with a stick | [W] |
 | 12 | People avoided him for fear of lightning; the Chief Ranger once walked off ("I'll see you later") when lightning struck far away | [W] |
 | 13 | Guinness World Records: struck by lightning more times than anyone (7) | [G] |
 
 Notes: sources differ on small details (boat vs pool in 1977, in vs beside the truck in 1973); the script follows Wikipedia,
 which cites contemporary newspapers. Strikes were recorded by superintendent Hoskins, who was not present at them [W].
 Not mentioned (owner-safe): his 1983 death. Dramatised: faces, clothes, truck model, bear look, scenery.
+
+## Music
+"cool suspense pizzicato FULL" by MaherAlhilo (Pixabay Content License; marked AI-generated on Pixabay), owner-picked 2026-12-15.
+New procedural sounds in `audio/sfx.py`: thunder, zap, growl, rain.
 
 ## Sources
 - [W] Wikipedia, "Roy Sullivan" (citing Lakeland Ledger 1972, Washington Post 2013, Friedman "Out of the Blue" 2008): https://en.wikipedia.org/wiki/Roy_Sullivan

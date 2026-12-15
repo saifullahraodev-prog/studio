@@ -39,3 +39,4 @@ Owner-approved 2026-12-15. Licence summary: https://pixabay.com/service/license-
 | File | Title / artist | Original page | Length | Used in |
 |---|---|---|---|---|
 | kulakovka-cinematic-tension-620587.mp3 | Cinematic Tension / Kulakovka | https://pixabay.com/music/action-cinematic-tension-620587/ | 1:55 | Short #16 (Galloping Gertie) |
+| maheralhilo-cool-suspense-pizzicato-full-206157.mp3 | cool suspense pizzicato FULL / MaherAlhilo (marked AI-generated on Pixabay) | https://pixabay.com/music/sneaky-cool-suspense-pizzicato-full-206157/ | 1:00 | Short #17 (Roy Sullivan) |

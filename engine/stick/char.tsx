@@ -9,7 +9,7 @@ export type Trait = "scarf" | "aviator" | "professor" | "none";
 export const ACCENT: Record<Trait, string> = { scarf: "#D7263D", aviator: "#F2A007", professor: "#1F8A8A", none: "#D7263D" };
 export const TRAIT_NAME: Record<Trait, string> = { scarf: "THE SCARF", aviator: "THE AVIATOR", professor: "THE PROFESSOR", none: "" };
 // costume kit for the story cast (the star keeps his scarf; everyone else is told apart by hat + shirt)
-export type Hat = "none" | "bowler" | "top" | "miner" | "cap" | "hood" | "army" | "medic" | "lady" | "driver" | "navy" | "newsboy" | "chef" | "victorian" | "flat";
+export type Hat = "none" | "bowler" | "top" | "miner" | "cap" | "hood" | "army" | "medic" | "lady" | "driver" | "navy" | "newsboy" | "chef" | "victorian" | "flat" | "ranger";
 // v9 scene light: dir = +1 light from screen right, -1 from screen left; rim = rim-light colour; long = cast shadow length (0..1)
 export const LightCtx = React.createContext<{ dir: number; rim: string; op: number; long: number } | null>(null);
 // v9 storyboard hand check: characters with both hands on the same side of the body get a red ring (unless twoHands)
@@ -274,7 +274,7 @@ const Extras: React.FC<{ fx: FaceFx[]; t: number }> = ({ fx, t }) => (
   </g>
 );
 
-const HatArt: React.FC<{ hat: Hat; lamp: number; id: string }> = ({ hat, lamp, id }) => {
+export const HatArt: React.FC<{ hat: Hat; lamp: number; id: string }> = ({ hat, lamp, id }) => {
   switch (hat) {
     case "bowler": return <g fill={INK}><path d="M-60 -44 Q -62 -118 2 -118 Q 64 -118 62 -44 Z" /><ellipse cx={0} cy={-44} rx={88} ry={13} />
       <path d="M-40 -100 Q -20 -112 6 -112" fill="none" stroke={HEAD} strokeWidth={4} opacity={0.35} strokeLinecap="round" /></g>;
@@ -323,6 +323,14 @@ const HatArt: React.FC<{ hat: Hat; lamp: number; id: string }> = ({ hat, lamp, i
     case "flat": return <g><path d="M-74 -40 Q -76 -100 2 -102 Q 78 -100 76 -46 Q 40 -34 -74 -40 Z" fill="#4A4F5A" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
       <path d="M24 -44 Q 84 -52 112 -36 Q 96 -24 30 -30 Z" fill="#3A3E48" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
       <path d="M-46 -88 Q -10 -98 30 -94" fill="none" stroke="#fff" strokeWidth={4} opacity={0.2} strokeLinecap="round" /></g>;
+    // park ranger "campaign" hat (Montana peak: four dents pinched into a tall crown, a wide flat brim, a leather band)
+    case "ranger": return <g>
+      <ellipse cx={4} cy={-46} rx={132} ry={20} fill="#B89A62" stroke={INK} strokeWidth={6} />
+      <path d="M-112 -42 Q 4 -30 120 -42" fill="none" stroke="#8E7444" strokeWidth={5} opacity={0.6} />
+      <path d="M-56 -52 Q -60 -96 -30 -128 L 0 -150 Q 6 -153 12 -150 L 40 -128 Q 66 -96 62 -52 Z" fill="#C4A66C" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M6 -148 L 4 -92 M-30 -126 Q -16 -110 -18 -84 M40 -126 Q 28 -110 30 -84" fill="none" stroke="#8E7444" strokeWidth={4} strokeLinecap="round" />
+      <path d="M-57 -66 Q 4 -76 63 -66 L 62 -52 Q 4 -62 -56 -52 Z" fill="#5A3E26" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M-40 -100 Q -30 -124 -12 -136" fill="none" stroke="#fff" strokeWidth={5} opacity={0.3} strokeLinecap="round" /></g>;
     default: return null;
   }
 };

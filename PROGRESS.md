@@ -809,3 +809,4 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
 ## Stickbelievable Short #17: Roy Sullivan (2026-12-15)
 - Engine upgrade first (owner spec): 60 fps Shorts, spring motion, staggered gestures with wind-up, bezier glide camera, blinks ~1.8 s.
 - Pitch: owner picked Roy Sullivan (lightning x7). Script + fact check done (122 words, hook 12, loops end->start). Waiting for voice.
+- Voice in (51.1 s). Built `engine/stick/sullivan.tsx` + `sullivan-kit.tsx` (ridges, pines, bolts, flash, fire tower, truck, bear, rod, trout, water can, strike tally), ranger hat in char.tsx, thunder/zap/growl/rain in sfx.py. Pixabay track (owner-picked). Rendered at 60 fps: 51.2 s, -15.3 LUFS, clean, seamless loop.

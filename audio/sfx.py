@@ -927,3 +927,56 @@ def morse(sec=1.2):
 
 SOUNDS.update({"sputter": sputter, "morse": morse})
 GAINS.update({"sputter": 0.5, "morse": 0.25})
+
+
+# ── Short #17 (Roy Sullivan, lightning x7): thunder, electric zap, bear growl, rain bed ──
+def thunder(sec=3.2, seed=21):
+    """A close strike: a sharp tearing crack, then a long rolling rumble that swells and fades (with reverb)."""
+    rng = np.random.default_rng(seed)
+    n = int(sec * SR); tt = _t(sec); out = np.zeros(n)
+    crack = _bp(_noise(n), 900, 9000) * np.exp(-tt * 28) * 1.6
+    for i in range(6):  # a ripple of crack fragments (the "tearing" sound)
+        p = rng.uniform(0.0, 0.18)
+        k = int(0.05 * SR); _add(crack, _bp(_noise(k), 1200, 8000) * np.hanning(k) * rng.uniform(0.4, 1.0), p)
+    env = np.clip(tt / 0.25, 0, 1) * np.exp(-tt * 1.1)
+    roll = 1 + 0.5 * np.sin(2 * np.pi * 1.7 * tt) * np.sin(2 * np.pi * 0.6 * tt + 1)
+    rumble = _lp(_noise(n), 140) * 9 * env * roll + _bp(_noise(n), 60, 400) * 2.5 * env * roll
+    out = crack + rumble
+    return norm(_reverb(out, 1.8, 0.3)[:n], 0.95)
+
+
+def zap(sec=0.7, seed=9):
+    """Electricity: a buzzing 120 Hz arc with crackles and a hot sizzle tail."""
+    rng = np.random.default_rng(seed)
+    n = int(sec * SR); tt = _t(sec)
+    buzz = np.sign(np.sin(2 * np.pi * 120 * tt + 3 * np.sin(2 * np.pi * 9 * tt))) * 0.35 * np.exp(-tt * 5)
+    hissy = _bp(_noise(n), 2500, 10000) * np.exp(-tt * 4) * 0.8
+    out = buzz + hissy
+    p = 0.0
+    while p < sec * 0.7:
+        k = int(0.006 * SR); _add(out, _noise(k) * rng.uniform(0.6, 1.4), p); p += rng.uniform(0.006, 0.04)
+    return norm(out * _env(n, 0.002, 0.15), 0.8)
+
+
+def growl(sec=1.4):
+    """A bear growl: a low rough voice (sawtooth with jitter + breath noise) through a moving vowel filter."""
+    n = int(sec * SR); tt = _t(sec)
+    f = 70 + 18 * np.sin(2 * np.pi * 1.3 * tt) + 6 * _lp(_noise(n), 30) * 20
+    ph = np.cumsum(f) / SR
+    saw = 2 * (ph % 1) - 1
+    voice = _bp(saw + _noise(n) * 0.5, 150, 900 + 400 * np.sin(2 * np.pi * 0.9 * tt))
+    env = np.clip(tt / 0.15, 0, 1) * np.clip((sec - tt) / 0.35, 0, 1) * (0.8 + 0.2 * np.sin(2 * np.pi * 7 * tt))
+    return norm(voice * env, 0.8)
+
+
+def rain(sec=4.0):
+    """Steady rain: soft wide noise with random drop ticks."""
+    n = int(sec * SR); rng = np.random.default_rng(31)
+    out = _bp(_noise(n), 400, 6000) * 0.35
+    for p in rng.uniform(0, sec - 0.01, int(sec * 60)):
+        k = int(0.004 * SR); _add(out, _bp(_noise(k), 2000, 9000) * rng.uniform(0.2, 0.7), p)
+    return norm(out * _env(n, 0.4, 0.6), 0.6)
+
+
+SOUNDS.update({"thunder": thunder, "zap": zap, "growl": growl, "rain": rain})
+GAINS.update({"thunder": 0.9, "zap": 0.55, "growl": 0.6, "rain": 0.22})
