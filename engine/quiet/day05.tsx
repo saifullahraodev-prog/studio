@@ -6,7 +6,7 @@ import { AbsoluteFill, Audio, spring, staticFile, useCurrentFrame } from "remoti
 import { BOLD, W, H } from "./kit";
 import { INKC } from "./day01-sets";
 import { Stick } from "./day01-cast";
-import { ClipCtx, useClip, win, clamp01, ease, lerp, walk } from "./people";
+import { ClipCtx, useClip, win, clamp01, ease, lerp, walk, walkSmooth } from "./people";
 import type { LegSet } from "./people";
 import { Bubble, Defs, Plate } from "./day01";
 import { LifeCtx, OUT_FPS, antic, authorF, camEase, secF, sp, stag } from "./motion";
@@ -405,9 +405,9 @@ const M3Bricks: React.FC = () => {
 };
 const M4Shift: React.FC = () => {
   const { f } = useClip();
-  const w = walk(f * 0.18, 0.7);
+  const PH = 0.085, w = walkSmooth(f * PH, { stride: 0.75, bob: 1, armSwing: 0.8, lean: 7 });   // calm, measured night walk
   return <g><Defs /><Plate dark={0.1}><SetFactoryStreet f={f} id="m4" mode="closed" /></Plate>
-    <Stick x={520 + f * 4} y={F_FAC5 + 40} s={1.05} look={GP_FATHER} cap legsCustom={w.legs} armF={w.armF} armB={w.armB} lean={8} eye="down" brow={0.6} /></g>;
+    <Stick x={520 + f * PH * w.pace * 1.05} y={F_FAC5 + 40} s={1.05} look={GP_FATHER} cap legsCustom={w.legs} armF={w.armF} armB={w.armB} lean={w.lean} eye="down" brow={0.6} /></g>;
 };
 const M5Church: React.FC = () => {
   const { f } = useClip();
