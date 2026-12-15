@@ -1,8 +1,8 @@
-"""Day 5 (SCARS) sound design: Adele "Skyfall" from 3:27.00 + effects for every memory.
+"""Day 5 (SCARS) sound design: Adele "Skyfall" from 3:25.00 + effects for every memory.
 Usage: python -I audio/quiet_day05_mix.py <song file> <out.wav> [--no-music]
 Library: D:/shorts/_SoundLibrary/<name>.wav (one-shots peak -3 dBFS, ambiences -26 dBFS RMS).
 
-Music shape (owner 2026-12-15): starts at 3:27 softly under the hook, rises to full when the flashback starts,
+Music shape (owner 2026-12-15): starts at 3:25 softly under the hook, rises to full when the flashback starts,
 a little higher for the fast montage, then comes down when the flashback ends (back to the living room).
 """
 import os
@@ -14,7 +14,7 @@ import numpy as np
 SR = 48000
 LIB = "D:/shorts/_SoundLibrary"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SONG_AT = 3 * 60 + 27.0              # video 0 = song 3:27.00 (owner 2026-12-15)
+SONG_AT = 3 * 60 + 25.0              # video 0 = song 3:25.00 (owner 2026-12-15)
 # shot starts (s) = engine/quiet/day05.tsx DAY05 table
 S = np.array([0, 5, 6.8, 9, 11, 13.9, 15.2, 16.1, 17, 19.5, 22, 24, 24.71, 25.43, 26.14, 26.85, 27.56, 28.28, 29.58, 30.29, 31, 33.2, 35])   # upgrade pass 2026-12-15
 TOTAL = 38.0
