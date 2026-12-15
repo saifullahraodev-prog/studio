@@ -1,8 +1,8 @@
-"""Day 5 (SCARS) sound design: Adele "Skyfall" from 3:25.00 + effects for every memory.
+"""Day 5 (SCARS) sound design: Adele "Skyfall" from 3:35.00 + effects for every memory.
 Usage: python -I audio/quiet_day05_mix.py <song file> <out.wav> [--no-music]
 Library: D:/shorts/_SoundLibrary/<name>.wav (one-shots peak -3 dBFS, ambiences -26 dBFS RMS).
 
-Music shape (owner 2026-12-15): starts at 3:25 softly under the hook, rises to full when the flashback starts,
+Music shape (owner 2026-12-15): starts at 3:35 softly under the hook, rises to full when the flashback starts,
 a little higher for the fast montage, then comes down when the flashback ends (back to the living room).
 """
 import os
@@ -14,7 +14,7 @@ import numpy as np
 SR = 48000
 LIB = "D:/shorts/_SoundLibrary"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SONG_AT = 3 * 60 + 25.0              # video 0 = song 3:25.00 (owner 2026-12-15)
+SONG_AT = 3 * 60 + 35.0              # video 0 = song 3:35.00 (owner 2026-12-15)
 # shot starts (s) = engine/quiet/day05.tsx DAY05 table
 S = np.array([0, 5, 6.8, 9, 11, 13.9, 15.2, 16.1, 17, 19.5, 22, 24, 24.71, 25.43, 26.14, 26.85, 27.56, 28.28, 29.58, 30.29, 31, 33.2, 35])   # upgrade pass 2026-12-15
 TOTAL = 38.0
@@ -91,7 +91,7 @@ def _rms_db(x):
 
 def render(mus):
     """Auto-level every cue against the music bed where it plays, then mix."""
-    floor = -40.0                       # music level assumed when the music is (near) silent
+    floor = -28.0                       # music level assumed when the music is (near) silent (keeps the quiet reply audible)
     for c in CUES:
         x, a = c["x"], int(c["t"] * SR)
         b = min(N, a + len(x)); x = x[: b - a]
@@ -204,8 +204,8 @@ def design():
 CURVE = [   # owner 2026-12-15: every change eases in and out, no jumps
     (0.00, -40), (1.5, -9), (FLASH - 2.4, -9), (FLASH + 2.0, 0),      # soft under the hook, swells into the flashback
     (MONT - 1.5, 0), (MONT + 1.5, +3),                                 # a little higher for the montage
-    (BACK - 1.2, +3), (BACK + 2.2, -7),                                # settles down as the flashback ends
-    (TOTAL - 1.8, -7), (TOTAL, -40),                                   # fade with the picture
+    (BACK - 0.2, +3), (BACK + 2.6, -40),                               # owner: eases out completely while Grandpa sits down
+    (TOTAL, -40),                                                      # the reply plays in the quiet room
 ]
 
 
