@@ -30,3 +30,37 @@ export const ExerciseTest: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/* ---------- beat test: reps locked to "ELECTROSOULS" (128 BPM). Video 0 = song 35.610 s (beat 11 of the grid
+   30.454 + k * 0.46875 s); the drop lands on video beat 8 (song 39.360). Before the drop one slow rep per 8 beats,
+   after it one rep per 4 beats. Pull-up drives on beat 1 and peaks on beat 3; the push-up runs half a rep later
+   (drives on 3, peaks on 1), so the two see-saw on the beat. ---------- */
+export const BEAT_S = 60 / 128, BT_BEATS = 40, BT_FRAMES = Math.round(BT_BEATS * BEAT_S * 60), BT_SONG_AT = 35.61;
+export const BeatTest: React.FC = () => {
+  const n = useCurrentFrame(), b = n / 60 / BEAT_S;                       // beats since video start (60 fps frames)
+  const t = b < 8 ? b / 8 : 1 + (b - 8) / 4;                              // rep progress
+  const reps = Math.max(0, t - 1), fat = Math.min(0.9, reps / 7);
+  const s = 1.1;
+  const pu = pullUpFront(t, { fatigue: fat });
+  const ps = pushUpCycle(t - 0.5, { fatigue: fat });
+  const BAR_Y = 300, BAR_X = 470, py = BAR_Y - pu.barLocalY * s, FLOOR = 930, TOE_X = 1180;
+  const ib = Math.floor(b), ph = b - ib, kick = Math.exp(-ph * 7) * (b >= 8 ? 1 : 0.5), down = ib % 4 === 0;
+  return (
+    <AbsoluteFill style={{ background: "#2f3338" }}>
+      <svg viewBox={`0 0 ${EXT_W} ${EXT_H}`} width="100%" height="100%">
+        <rect x={0} y={0} width={EXT_W} height={EXT_H} fill="#ffffff" opacity={0.035 * kick * (down ? 1.6 : 1)} />
+        <rect x={0} y={FLOOR} width={EXT_W} height={EXT_H - FLOOR} fill="#24272b" />
+        <line x1={0} y1={FLOOR} x2={EXT_W} y2={FLOOR} stroke="#8d939a" strokeWidth={4 + 4 * kick} />
+        {/* beat dots: which beat of the bar we are on (for checking sync) */}
+        {[0, 1, 2, 3].map((k) => <circle key={k} cx={EXT_W / 2 - 54 + k * 36} cy={60} r={9 + (k === ib % 4 ? 5 * kick : 0)}
+          fill={k === ib % 4 ? (k === 0 ? "#ffb347" : "#e8ecef") : "#4a5057"} />)}
+        <rect x={250} y={BAR_Y - 20} width={16} height={FLOOR - BAR_Y + 20} fill="#5b6168" />
+        <rect x={680} y={BAR_Y - 20} width={16} height={FLOOR - BAR_Y + 20} fill="#5b6168" />
+        <rect x={240} y={BAR_Y - 9} width={470} height={18} rx={9} fill="#9aa1a8" stroke="#16181b" strokeWidth={4} />
+        <StickFront x={BAR_X} y={py} s={s} lk={GP_FATHER} {...pu} />
+        <Stick x={TOE_X + ps.x * s} y={FLOOR} s={s} look={GP_FATHER} legsCustom={ps.legs} armF={ps.armF} armB={ps.armB} lean={ps.lean} tilt={ps.tilt}
+          footAngleF={ps.footAngleF} footAngleB={ps.footAngleB} eye={fat > 0.6 && ps.p < 0.6 ? "shut" : "open"} brow={0.8 + fat} />
+      </svg>
+    </AbsoluteFill>
+  );
+};
