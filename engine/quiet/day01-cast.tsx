@@ -76,6 +76,7 @@ export type StickProps = {
   /** Day 4: running shorts (bare lower legs) and a short-sleeved tee (bare forearms). */ shorts?: boolean; tee?: boolean;
   /** Day 4: race bib on the chest; the number shown. */ bib?: string;
   /** Day 4 running: shoes tip with the lower leg (foot stays square to the shin). Off = flat shoes as before. */ footRoll?: boolean;
+  /** Walk gait shoe angles in degrees (walkGait footAngleF/B): - = toe up (heel strike), 0 = flat, + = heel up (toe-off). Wins over footRoll. */ footAngleF?: number; footAngleB?: number;
   /** Arms that grip ANOTHER figure (hand-holding): no breathing drift, so the grip never slips. */ pin?: "F" | "B" | "FB";
   /** Day 5: something held between the arms: drawn over the body, under the front arm (a cradled baby). */ holdM?: React.ReactNode;
   /** Day 5: round glasses (old grandpa). */ glasses?: boolean;
@@ -108,7 +109,7 @@ export const Shoe: React.FC<{ x: number; y: number; c: string; worn?: boolean; i
 );
 
 export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "stand", lean = 0, tilt = 0,
-  armB: armB0 = [[-6, -290], [-4, -212]], armF: armF0 = [[6, -290], [8, -212]], holdF: holdF0, holdB: holdB0, holdM: holdM0, dim = 1, shadow = false, legsCustom, eye = "open", ink = 3.2, worn, brow, tear, watch = 0, hood, cardigan, hairD, apron, bun, cap, wrap, belly = 0, shorts, tee, bib, footRoll, glasses, shawl, veil, skirt, scar = 0, pin }) => {
+  armB: armB0 = [[-6, -290], [-4, -212]], armF: armF0 = [[6, -290], [8, -212]], holdF: holdF0, holdB: holdB0, holdM: holdM0, dim = 1, shadow = false, legsCustom, eye = "open", ink = 3.2, worn, brow, tear, watch = 0, hood, cardigan, hairD, apron, bun, cap, wrap, belly = 0, shorts, tee, bib, footRoll, glasses, shawl, veil, skirt, scar = 0, pin, footAngleF, footAngleB }) => {
   const L = legsCustom ?? LEGS[legs];
   const life = React.useContext(LifeCtx);
   const seed = life.on ? seedOf(x, y) : 0;
@@ -158,7 +159,7 @@ export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "s
         {/* back leg + shoe */}
         <Limb foot a={HIP} b={L.B[0]} c={L.B[1]} w={LW} col={back(shorts ? look.skin : look.bottom)} ink={ink} />
         {shorts && <Trunk a={HIP} b={L.B[0]} w={LW} col={back(look.bottom)} ink={ink} />}
-        <Shoe x={L.B[1][0]} y={L.B[1][1]} c={back(look.shoe)} worn={worn} ink={ink} r={footRoll ? roll(L.B, L.off) : 0} />
+        <Shoe x={L.B[1][0]} y={L.B[1][1]} c={back(look.shoe)} worn={worn} ink={ink} r={footAngleB ?? (footRoll ? roll(L.B, L.off) : 0)} />
         <g transform={`${R} translate(0 ${-2.2 * br})`}>
           {/* back arm */}
           <Limb a={SH} b={armB[0]} c={armB[1]} w={AW} col={back(tee ? look.skin : look.top)} ink={ink} />
@@ -186,7 +187,7 @@ export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "s
         {/* front leg + shoe */}
         <Limb foot a={HIP} b={L.F[0]} c={L.F[1]} w={LW} col={front(shorts ? look.skin : look.bottom)} ink={ink} />
         {shorts && <Trunk a={HIP} b={L.F[0]} w={LW} col={front(look.bottom)} ink={ink} />}
-        <Shoe x={L.F[1][0]} y={L.F[1][1]} c={front(look.shoe)} worn={worn} ink={ink} r={footRoll ? roll(L.F, L.off) : 0} />
+        <Shoe x={L.F[1][0]} y={L.F[1][1]} c={front(look.shoe)} worn={worn} ink={ink} r={footAngleF ?? (footRoll ? roll(L.F, L.off) : 0)} />
         {skirt && (() => { const fx = Math.max(L.F[0][0], L.B[0][0]) + 10, bx = Math.min(L.F[0][0], L.B[0][0]) - 10, by = Math.max(L.F[0][1], L.B[0][1]) + 50;
           return <g transform={R}><path d={`M-26,-246 L26,-246 Q${fx + 24},${by - 40} ${fx + 30},${by} Q${(fx + bx) / 2},${by + 14} ${bx - 30},${by} Q${bx - 24},${by - 40} -26,-246 Z`} fill={front(skirt)} {...st} /></g>; })()}
         <g transform={`${R} translate(0 ${-2.2 * br})`}>

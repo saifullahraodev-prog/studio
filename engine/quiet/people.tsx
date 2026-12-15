@@ -217,36 +217,10 @@ export function walk(ph: number, stride = 1): { legs: LegSet; armB: Arm; armF: A
   return { legs: { B, F, off: -low }, armF: arm(ph), armB: arm(ph + Math.PI) };
 }
 
-/** Measured walk (owner 2026-12-15). Same rig as walk(), phase in radians, but:
- *  - the leg swing is a softened sine (it dwells a touch at each extreme: weight settles before the next step),
- *  - weight-transfer bob comes from flexing the loaded knee, and the lowest foot is pinned to the ground,
- *    so the body dips without the feet ever sinking or floating,
- *  - arms swing less, upper arm a beat behind the opposite leg and the forearm a beat behind that (follow-through).
- *  Returns pace = travel (local units) per radian of phase: move the figure by dPhase * pace * scale so feet don't skate. */
-export type WalkSmoothOpts = { stride?: number; bob?: number; armSwing?: number; lean?: number };
-export function walkSmooth(ph: number, opts: WalkSmoothOpts = {}): { legs: LegSet; armB: Arm; armF: Arm; lean: number; pace: number } {
-  const { stride = 1, bob = 1, armSwing = 1, lean = 6 } = opts;
-  const TH = 108, SHIN = 108, AMP = 0.42 * stride;
-  const soft = (q: number) => { const v = Math.sin(q); return (v * (1 - 0.14 * v * v)) / 0.86; };     // flattened peaks, same range
-  const leg = (q: number): [P, P] => {
-    const a = soft(q) * AMP;
-    const knee: P = [Math.sin(a) * TH, -212 + Math.cos(a) * TH];
-    const swing = Math.pow(Math.max(0, Math.cos(q)), 1.5) * 0.5;                     // swing leg folds, softer onset
-    const load = bob * 0.09 * Math.max(0, -Math.cos(q)) * (0.5 + 0.5 * Math.cos(2 * q)); // stance knee gives a little on loading
-    const sa = a - swing + load;
-    return [knee, [knee[0] + Math.sin(sa) * SHIN, knee[1] + Math.cos(sa) * SHIN]];
-  };
-  const F = leg(ph), B = leg(ph + Math.PI);
-  const low = Math.max(F[1][1], B[1][1]);                                              // pin the lowest foot to the ground
-  const arm = (q: number): Arm => {
-    const up = -Math.sin(q - 0.35) * 0.3 * armSwing;                                   // upper arm lags the leg
-    const fore = up * 1.25 - Math.sin(q - 0.75) * 0.08 * armSwing + 0.16;              // forearm lags more, small resting bend forward
-    const e: P = [Math.sin(up) * 84, -372 + Math.cos(up) * 84];
-    return [e, [e[0] + Math.sin(fore) * 80, e[1] + Math.cos(fore) * 80]];
-  };
-  const pace = (2 * 2 * TH * Math.sin(AMP)) / Math.PI;                                // stance foot sweeps 2 * reach per half cycle
-  return { legs: { B, F, off: -low }, armF: arm(ph), armB: arm(ph + Math.PI), lean: lean + 1.2 * Math.cos(2 * ph), pace };
-}
+/** Keyed biomechanical walk (owner 2026-12-15): 6-pose Hermite cycle, heel-toe shoe angles, foot-locked travel.
+ *  Replaces the short-lived walkSmooth. walk() above is unchanged for older scenes. */
+export { walkGait, WALK_STRIDE, WALK_KEYS } from "./gait";
+export type { WalkGait, WalkGaitOpts } from "./gait";
 
 /* ---------------- motion helpers ---------------- */
 export const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
