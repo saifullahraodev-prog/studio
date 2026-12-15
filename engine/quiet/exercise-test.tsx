@@ -5,7 +5,8 @@ import { Stick } from "./day01-cast";
 import { authorF } from "./motion";
 import { pullUpFront, pushUpCycle } from "./exercise";
 import { StickFront } from "./front";
-import { GP_FATHER } from "./day05-cast";
+import { runCycle, runStride } from "./day04-cast";
+const GP_FATHER = { skin: "#ffffff", hair: "#d4d8dc", style: "bald", top: "#ffffff", bottom: "#e4e7ea", shoe: "#c4c9ce" } as const;   // tests: plain bald protagonist
 
 export const EXT_W = 1920, EXT_H = 1080, EXT_FRAMES = 2 * 2 * 72;   // 2 reps x 72 author frames (2.4 s a rep), at 60 fps
 export const ExerciseTest: React.FC = () => {
@@ -84,6 +85,36 @@ export const BeatTest: React.FC = () => {
         <StickFront x={BAR_X} y={py} s={s} lk={GP_FATHER} {...pu} />
         <Stick x={TOE_X + ps.x * s} y={FLOOR} s={s} look={GP_FATHER} legsCustom={ps.legs} armF={ps.armF} armB={ps.armB} lean={ps.lean} tilt={ps.tilt}
           footAngleF={ps.footAngleF} footAngleB={ps.footAngleB} eye={fat > 0.6 && ps.p < 0.6 ? "shut" : "open"} brow={0.8 + fat} />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- running to the beat (owner 2026-12-15). Same song cut as BeatTest (video 0 = song 35.610 s, 128 BPM).
+   Build-up: a jog with a footfall on every beat. From the drop (video beat 8): a sprint with a footfall on every
+   half-beat (2 per beat). Footfalls = run cycle contact at t = k / 2, so t is a whole or half number on each footfall.
+   Bald, plain protagonist; the camera follows him; faint floor marks slide by at exactly his travel speed. ---------- */
+const HERO_PLAIN = { skin: "#ffffff", hair: "#d4d8dc", style: "bald", top: "#ffffff", bottom: "#e4e7ea", shoe: "#c4c9ce" } as const;
+const runT = (b: number) => (b < 8 ? b / 2 : 4 + (b - 8));                // cycles (2 footfalls each)
+const runEffort = (b: number) => (b < 8 ? 0.45 : 0.45 + 0.55 * Math.min(1, (b - 8) / 1.5));
+export const RunBeatTest: React.FC = () => {
+  const n = useCurrentFrame(), bt = (k: number) => k / 60 / BEAT_S, b = bt(n);
+  // travel: sum of ground covered per frame (stride grows with effort), so the floor marks match his feet
+  let travel = 0;
+  for (let k = 1; k <= n; k++) travel += (runT(bt(k)) - runT(bt(k - 1))) * runStride(runEffort(bt(k)));
+  const s = 1.25, r = runCycle(runT(b), runEffort(b));
+  const FLOOR = 880, SX = 820, camX = travel * s;                          // runner stays at screen x SX
+  const GAP = 180, first = Math.floor(camX / GAP) * GAP;
+  return (
+    <AbsoluteFill style={{ background: "#2f3338" }}>
+      <svg viewBox={`0 0 ${EXT_W} ${EXT_H}`} width="100%" height="100%">
+        <rect x={0} y={FLOOR} width={EXT_W} height={EXT_H - FLOOR} fill="#24272b" />
+        <line x1={0} y1={FLOOR} x2={EXT_W} y2={FLOOR} stroke="#8d939a" strokeWidth={4} />
+        {Array.from({ length: 14 }).map((_, i) => {
+          const wx = first + i * GAP - SX - GAP; const x = wx - camX + SX;
+          return <line key={i} x1={x} y1={FLOOR + 14} x2={x + 46} y2={FLOOR + 14} stroke="#8d939a" strokeOpacity={0.28} strokeWidth={4} strokeLinecap="round" />;
+        })}
+        <Stick x={SX} y={FLOOR} s={s} look={HERO_PLAIN} footRoll legsCustom={r.legs} armF={r.armF} armB={r.armB} lean={r.lean} eye="open" />
       </svg>
     </AbsoluteFill>
   );
