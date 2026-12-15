@@ -16,7 +16,7 @@ LIB = "D:/shorts/_SoundLibrary"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SONG_AT = 3 * 60 + 17.0              # video 0 = song 3:17.00
 # shot starts (s) = engine/quiet/day05.tsx DAY05 table
-S = np.array([0, 5, 9, 11, 14.2, 15.7, 17, 19.5, 22, 24, 24.78, 25.56, 26.33, 27.11, 27.89, 28.67, 29.44, 30.22, 31, 33.2, 35])
+S = np.array([0, 5, 6.8, 9, 11, 13.9, 15.2, 16.1, 17, 19.5, 22, 24, 24.71, 25.43, 26.14, 26.85, 27.56, 28.28, 29.58, 30.29, 31, 33.2, 35])   # upgrade pass 2026-12-15
 TOTAL = 38.0
 N = int(round(TOTAL * SR))
 FLASH, MONT, BACK = 5.0, 24.0, 31.0
@@ -152,48 +152,52 @@ def design():
     place("sigh", T(0, 96), -6, dur=0.8, fo=0.4)
     read_window(T(0, 36), T(0, 110), 0.25)
     place("chair_creak", T(0, 108), -10, dur=0.7, fo=0.3)
-    # 1-2 RIVER (1956): the river runs, she slips in, he grabs her wrist and pulls her out
-    amb("river_flow", S[1], S[3], -9, fade=0.3)
-    amb("fire_crackle", S[1], S[3], -20, fade=0.4, start=10.0)      # the village burning far behind
-    place("water_splash", T(1, 62), -1, start=0.4, dur=1.0, fo=0.4, key=0.4)
-    place("water_splash", T(1, 100), -5, start=2.0, dur=0.8, fo=0.4)
-    place("panting", S[2] + 0.1, -5, start=0.3, dur=1.7, fo=0.5)
-    # 3-5 FIRE (1971): factory fire, workers run out past him, he runs back in, carries his friend out, the burn
-    amb("fire_roar", S[3], S[6], -7, fade=0.3)
-    amb("fire_crackle", S[3], S[6], -12, fade=0.3)
-    amb("crowd_murmur", S[3], S[4], -16, fade=0.3)
-    runs(S[3] + 0.1, T(3, 60), 0.3, -8)
-    runs(T(3, 64), T(3, 92), 0.26, -7, first=4)
-    place("whoosh_soft", T(3, 84), -4)
-    runs(S[4] + 0.1, S[5], 0.42, -8, first=8, fall=0.5)               # heavy steps with the friend on his shoulders
-    place("panting", S[4] + 0.3, -6, start=4.0, dur=1.2, fo=0.4)
-    place("sigh", T(5, 6), -4, dur=0.8, fo=0.3)                        # he looks at the burnt hand
-    # 6-8 FLOOD (1979): water fills the room, he lifts the baby up; on the roof in the rain; the wet family photo
-    amb("flood_rush", S[6], S[7], -8, fade=0.3)
-    place("wade_water", S[6] + 0.2, -6, dur=2.0, fo=0.4)
-    place("baby_cry", T(6, 20), -8, dur=1.6, fo=0.5)
-    amb("rain_heavy", S[7], S[9], -8, fade=0.3)
-    amb("flood_rush", S[7], S[8], -14, fade=0.3, start=6.0)
-    place("thunder_far", S[7] + 0.4, -6, dur=2.0, fo=0.8)
-    place("baby_coo", T(7, 30), -12, start=3.0, dur=1.2, fo=0.4)
-    place("paper", T(8, 18), -8, start=0.4, dur=0.5, fi=0.05, fo=0.2)  # wiping the photo
-    # 9-17 MONTAGE: one short sound on each flash
-    place("rain_light", S[9], -10, dur=0.75, fi=0.05, fo=0.2)          # 1979 asleep in the car
-    place("snow_steps", S[10] + 0.1, -9, start=0.2, dur=0.6, fo=0.2)   # 1980 the queue
-    place("tool_clank", S[11] + 0.2, -8, dur=0.5, fo=0.2)              # 1983 the brick goes down
-    place("footsteps_indoor", S[12] + 0.05, -9, dur=0.7, fo=0.2)       # 1988 second shift
-    place("church_bell", S[13], -6, dur=0.78, fo=0.3)                  # 1995 the wedding
-    place("heart_monitor", S[14], -6, dur=0.75, fo=0.15)               # 2008 the hospital
-    place("rain_light", S[15], -8, dur=0.75, fi=0.05, fo=0.2)          # 2009 the grave, umbrella in the rain
-    place("baby_coo", S[16] + 0.05, -8, start=1.0, dur=0.7, fo=0.2)    # 2010 the newborn
-    place("clock_tick", S[17], -12, dur=0.78, fo=0.2)                  # 2026 back in the room
-    # 18-20 REPLY (2026): he sits down on the floor, the sleeve slides back, his reply pops up
+    # 1-3 RIVER (1956): wide wade; close-up: her hand slips under, he grabs it, hauls her out; the bank
+    amb("river_flow", S[1], S[4], -9, fade=0.3)
+    amb("fire_crackle", S[1], S[4], -20, fade=0.4, start=10.0)      # the village burning far behind
+    place("water_splash", T(2, 9), -1, start=0.4, dur=1.0, fo=0.4, key=0.4)        # her hand goes under
+    place("water_splash", T(2, 20), -4, start=2.0, dur=0.6, fo=0.3)                 # his hand plunges in: the grab
+    place("water_splash", T(2, 46), -3, start=0.4, dur=0.9, fo=0.4, key=0.3)        # hauled out
+    place("panting", S[3] + 0.1, -5, start=0.3, dur=1.7, fo=0.5)
+    # 4-7 FIRE (1971): two workers jog out, smoke builds, he runs in; carries his friend out; knees; the burn
+    amb("fire_roar", S[4], S[8], -7, fade=0.3)
+    amb("fire_crackle", S[4], S[8], -12, fade=0.3)
+    amb("crowd_murmur", S[4], T(4, 50), -16, fade=0.3)
+    runs(S[4] + 0.1, T(4, 44), 0.4, -9)                                # the two workers jogging out
+    runs(T(4, 52), T(4, 84), 0.36, -7, first=4)                        # his run in
+    place("whoosh_soft", T(4, 74), -4)                                 # the flare swallows him
+    runs(S[5] + 0.1, S[6] - 0.1, 0.5, -7, first=8, fall=0.5)           # slow heavy steps with the friend
+    place("panting", S[5] + 0.3, -6, start=4.0, dur=1.2, fo=0.4)
+    place("dough_thud", T(6, 9), -4, key=0.3)                          # down on his knees
+    place("sigh", T(6, 14), -4, dur=0.8, fo=0.3)
+    amb("fire_crackle", S[7], S[8], -6, fade=0.15, start=4.0)          # close on the smoking burn
+    # 8-10 FLOOD (1979): water fills the room, the baby lifted; dissolve to the roof in the rain; dissolve to dawn
+    amb("flood_rush", S[8], S[9] + 0.5, -8, fade=0.3)
+    place("wade_water", S[8] + 0.2, -6, dur=2.0, fo=0.4)
+    place("baby_cry", T(8, 20), -8, dur=1.6, fo=0.5)
+    amb("rain_heavy", S[9] - 0.2, S[10] + 0.5, -8, fade=0.5)
+    amb("flood_rush", S[9], S[10], -14, fade=0.3, start=6.0)
+    place("thunder_far", T(9, 31), -6, dur=2.0, fo=0.8)
+    place("baby_coo", T(9, 40), -12, start=3.0, dur=1.2, fo=0.4)
+    amb("rain_light", S[10], S[11], -14, fade=0.5)                     # dawn drizzle
+    place("paper", T(10, 18), -8, start=0.4, dur=0.5, fi=0.05, fo=0.2)  # wiping the photo
+    # 11-19 MONTAGE: one short sound on each flash (the 2009 grave is held longer)
+    place("rain_light", S[11], -10, dur=0.7, fi=0.05, fo=0.2)          # 1979 asleep in the car
+    place("snow_steps", S[12] + 0.1, -9, start=0.2, dur=0.55, fo=0.2)  # 1980 the queue
+    place("tool_clank", S[13] + 0.2, -8, dur=0.45, fo=0.2)             # 1983 the brick goes down
+    place("footsteps_indoor", S[14] + 0.05, -9, dur=0.65, fo=0.2)      # 1988 second shift
+    place("church_bell", S[15], -6, dur=0.72, fo=0.3)                  # 1995 the wedding
+    place("heart_monitor", S[16], -6, dur=0.7, fo=0.15)                # 2008 the hospital
+    place("rain_light", S[17], -7, dur=1.3, fi=0.25, fo=0.3)           # 2009 the grave, rain on the umbrella
+    place("baby_coo", S[18] + 0.05, -8, start=1.0, dur=0.65, fo=0.2)   # 2010 the newborn
+    place("clock_tick", S[19], -12, dur=0.7, fo=0.2)                   # 2026 back in the room
+    # 20-22 REPLY (2026): he sits down on the floor, the sleeve slides back, his reply pops up
     amb("clock_tick", BACK, TOTAL, -18, fade=0.5, start=1.0)
-    place("chair_creak", S[18] + 0.15, -10, dur=0.8, fo=0.3)
-    place("cloth", T(19, 10), -6, dur=0.8, fo=0.3)
-    place("pop_bubble", T(20, 18), +1, key=0.35)
-    read_window(T(20, 18), T(20, 70), 0.25)
-    place("sigh", T(20, 64), -10, dur=0.8, fo=0.4)
+    place("chair_creak", S[20] + 0.15, -10, dur=0.8, fo=0.3)
+    place("cloth", T(21, 10), -6, dur=0.8, fo=0.3)
+    place("pop_bubble", T(22, 18), +1, key=0.35)
+    read_window(T(22, 18), T(22, 70), 0.25)
+    place("sigh", T(22, 64), -10, dur=0.8, fo=0.4)
 
 
 # music level vs its own body (dB), the owner's shape
