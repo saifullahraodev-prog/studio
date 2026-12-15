@@ -199,6 +199,14 @@ approved on a test clip in `D:/shorts/_tests/`). Use these instead of hand-keyin
 - **Running to music:** `RunBeatTest` in `exercise-test.tsx` (approved): `runCycle(t, effort)` from `day04-cast.tsx`, footfalls at
   t = k/2. Jog = one footfall per beat (effort 0.45) for a build-up; sprint = two per beat (effort 1) from the drop, effort
   eased in over 1.5 beats. Travel = sum of `runStride(effort)` per frame (feet never slide); camera follows the runner.
+- **Jumping:** `jumpBig(u, cycleS)` (stand, wind-up with arms back, push, real-gravity flight, toe-first landing) and
+  `jumpHop(u, cycleS, cMax, TO)`; both LAND at u = 0, so put u = 0 on the beat (`JumpBeatTest`, approved).
+- **Skipping rope:** seen FROM THE FRONT (`RopeBeatTest`, approved): `StickFront` hopping, rope loop through both handles,
+  under the feet at the top of each hop (slaps the floor), drawn behind/in front by its side. A hop every 2 beats
+  in a build-up, every beat after the drop.
+- **Fast things need motion blur** (owner: "does not feel smooth" at a true 60 fps): anything moving more than about
+  30 px per frame (ropes, swung objects) is drawn at ~8 moments across half a frame, faint, newest solid
+  (see `ropeGeo` + SHUTTER in `exercise-test.tsx`). Check speed per frame before blaming the frame rate.
 - **Protagonist in tests and new work:** plain and bald (all white, no hair, no cap, no extras). Owner: keep it simple
   and ASK before adding anything to a scene (even floor marks were asked first, then approved).
 - **Rep timing:** `repCurve` (drive, sticking point, squeeze, controlled lowering, `fatigue` adds hesitation + shake).
