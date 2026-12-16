@@ -810,3 +810,12 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
 - Engine upgrade first (owner spec): 60 fps Shorts, spring motion, staggered gestures with wind-up, bezier glide camera, blinks ~1.8 s.
 - Pitch: owner picked Roy Sullivan (lightning x7). Script + fact check done (122 words, hook 12, loops end->start). Waiting for voice.
 - Voice in (51.1 s). Built `engine/stick/sullivan.tsx` + `sullivan-kit.tsx` (ridges, pines, bolts, flash, fire tower, truck, bear, rod, trout, water can, strike tally), ranger hat in char.tsx, thunder/zap/growl/rain in sfx.py. Pixabay track (owner-picked). Rendered at 60 fps: 51.2 s, -15.3 LUFS, clean, seamless loop.
+
+## 2026-12-16: Stick rig v13 "real-world physics" (owner spec after Short #17), then Short #18
+- Owner asked: natural arm/wrist arcs and grips, grounded walks with no sliding feet, faces synced to emotion, cause -> effect physics.
+- Found in #17: walk cycle ran on a timer, not on distance travelled (feet skated); arms switched shoulders mid-swing (pop);
+  hands fixed to the forearm; props never turned or swung with the hand; expressions swapped in one frame; the flying hat never landed.
+- Built rig v13 (`body: "v13"`, old videos unchanged): foot IK + distance-driven `gait`, planted `stand`, fixed shoulders that lift
+  overhead, automatic wrists (gravity droop + drag), `holdAt` hand/hang grips with pendulum swing, `feel()` face timelines (reaction
+  blink, spring mouth, brow jump), `ant`/`crouch`/`kick`/`land`/`fly` for anticipation, impact and gravity. Rules: playbook 4c.
+- Check reel `RigLab` (old on top, v13 below): walk, sprint + stop, carry a can, lightning strike, swing + hit.

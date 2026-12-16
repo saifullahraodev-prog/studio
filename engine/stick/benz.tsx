@@ -36,9 +36,11 @@ export const MAN = (c: string, hat: "bowler" | "top" | "none" = "bowler"): Kit =
 export const LADY = (c: string): Kit => ({ ...V9, gown: c, shirt: c, sleeve: c, puff: true, hair: "bun", hairC: "#3A2A20", lips: true, lashes: true, hat: "victorian" });
 
 export const ST = (o: { kit: Kit; t: number; x: number; y: number; s: number; id: string; pose?: Partial<Pose> | Pose; expr?: any; fx?: any[]; look?: number; hold?: React.ReactNode; holdL?: React.ReactNode;
-  flip?: boolean; talk?: number; shadow?: boolean; gr?: Grip; gl?: Grip; both?: boolean }) =>
+  flip?: boolean; talk?: number; shadow?: boolean; gr?: Grip; gl?: Grip; both?: boolean;
+  motion?: (tt: number) => Partial<Pose>; path?: (tt: number) => [number, number]; holdAt?: "fixed" | "hand" | "hang"; holdLAt?: "fixed" | "hand" | "hang"; blink?: boolean; mo?: number; browY?: number }) =>
   <Stick trait="none" pose={P(o.pose ?? {})} expr={o.expr ?? "calm"} fx={o.fx} id={o.id} x={o.x} y={o.y} s={o.s} t={o.t} kit={o.kit} look={o.look} hold={o.hold} holdL={o.holdL}
-    flip={o.flip} talk={o.talk} shadow={o.shadow} gripR={o.gr} gripL={o.gl} both={o.both} />;
+    flip={o.flip} talk={o.talk} shadow={o.shadow} gripR={o.gr} gripL={o.gl} both={o.both}
+    motion={o.motion ? (tt: number) => P(o.motion!(tt)) : undefined} path={o.path} holdAt={o.holdAt} holdLAt={o.holdLAt} blink={o.blink} mo={o.mo} browY={o.browY} />;
 // v9 poses: far arm (L) angled forward (+), near arm (R) angled back (-) -> one hand on each side of the body
 export const REST: Partial<Pose> = { armL: [14, 8], armR: [-16, -6] };
 export const WAVE: Partial<Pose> = { armL: [16, 6], armR: [-150, -30] };

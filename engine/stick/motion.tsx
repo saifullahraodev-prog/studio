@@ -3,10 +3,33 @@
 // Smoothness rules: only sine-based curves (no kinks: knee bends use a squared half-wave, not max(0, sin)), forearms lag
 // the upper arm (follow-through), the hip sways with the step, gestures mix two slow frequencies so they never look looped,
 // and every change of pose is blended with `mix` over several frames instead of a hard switch.
-import type { Pose } from "./char";
+import type { Expr, Pose } from "./char";
+import { RIG } from "./char";
 
 type PP = Partial<Pose>;
 const sn = Math.sin, cs = Math.cos;
+// v13 blend of every pose field. When either pose plants its feet (footL/footR), the other's angle legs are converted to
+// ankle positions first, so a walk blends into a stance without the feet skating
+type V2 = [number, number];
+const D = Math.PI / 180;
+export const feetOf = (p: PP): { footL: V2; footR: V2; ftL: number; ftR: number } => {
+  const hy = -RIG.HIP - (p.hipY ?? 0), hx = p.hipX ?? 0;
+  const one = (side: number, a: V2 = side < 0 ? [-6, 2] : [6, -2], f?: V2, ft?: number): [V2, number] => f ? [f, ft ?? 0]
+    : [[hx + side * RIG.SOCK + Math.sin(a[0] * D) * RIG.THIGH + Math.sin((a[0] + a[1]) * D) * RIG.SHIN, hy + Math.cos(a[0] * D) * RIG.THIGH + Math.cos((a[0] + a[1]) * D) * RIG.SHIN], ft ?? -(a[0] + a[1])];
+  const [footL, ftL] = one(-1, p.legL, p.footL, p.ftL), [footR, ftR] = one(1, p.legR, p.footR, p.ftR);
+  return { footL, footR, ftL, ftR };
+};
+export const blend = (a: PP, b: PP, e: number): PP => {
+  const n = (x?: number, y?: number) => (x ?? 0) + ((y ?? 0) - (x ?? 0)) * e;
+  const u = (x?: number, y?: number) => (x === undefined && y === undefined ? undefined : n(x, y));
+  const v = (x?: V2, y?: V2, d: V2 = [0, 0]): V2 => [n((x ?? d)[0], (y ?? d)[0]), n((x ?? d)[1], (y ?? d)[1])];
+  const out: PP = { lean: n(a.lean, b.lean), tilt: n(a.tilt, b.tilt), hipY: n(a.hipY, b.hipY), hipX: u(a.hipX, b.hipX),
+    armL: v(a.armL, b.armL, [14, 8]), armR: v(a.armR, b.armR, [-16, -6]), legL: v(a.legL, b.legL, [-6, 2]), legR: v(a.legR, b.legR, [6, -2]),
+    wrL: u(a.wrL, b.wrL), wrR: u(a.wrR, b.wrR) };
+  if (a.footL || b.footL || a.footR || b.footR) { const A = feetOf(a), B = feetOf(b);
+    Object.assign(out, { footL: v(A.footL, B.footL), footR: v(A.footR, B.footR), ftL: n(A.ftL, B.ftL), ftR: n(A.ftR, B.ftR) }); }
+  return out;
+};
 // smooth half-wave: 0 when x <= 0, x^2 when x > 0 (no corner where it starts)
 const hw = (x: number) => (x > 0 ? x * x : 0);
 export const smooth = (k: number) => { const c = Math.max(0, Math.min(1, k)); return c * c * (3 - 2 * c); };
@@ -15,13 +38,7 @@ export const REST: PP = { armL: [14, 8], armR: [-16, -6] };
 export const CROSS: PP = { armL: [30, -100], armR: [-40, 100] };
 
 // blend two poses (k 0..1, eased): use it for every pose change so limbs travel instead of popping
-export const mix = (a: PP, b: PP, k: number): PP => {
-  const e = smooth(k), n = (x?: number, y?: number) => (x ?? 0) + ((y ?? 0) - (x ?? 0)) * e;
-  const v = (x?: [number, number], y?: [number, number], d: [number, number] = [0, 0]): [number, number] => [n((x ?? d)[0], (y ?? d)[0]), n((x ?? d)[1], (y ?? d)[1])];
-  return { lean: n(a.lean, b.lean), tilt: n(a.tilt, b.tilt), hipY: n(a.hipY, b.hipY),
-    armL: v(a.armL, b.armL, [14, 8]), armR: v(a.armR, b.armR, [-16, -6]), legL: v(a.legL, b.legL, [-6, 2]), legR: v(a.legR, b.legR, [6, -2]) };
-};
-
+export const mix = (a: PP, b: PP, k: number): PP => blend(a, b, smooth(k));
 // a relaxed walk (one full cycle ~ 1.1 s): legs swing, the back knee bends smoothly, arms swing against the legs with the
 // forearm trailing, the body bobs twice per cycle and sways a little
 export const walk = (t: number, ph = 0, sp = 0.19, amp = 1): PP => {
@@ -79,12 +96,7 @@ export const spr = (t: number, t0 = 0) => {
   const { w, z, wd } = SPR; return 1 - Math.exp(-z * w * s) * (Math.cos(wd * s) + ((z * w) / wd) * Math.sin(wd * s));
 };
 // pose blend driven by a spring (k may overshoot 1 a little: limbs settle like real weight, not a robot stop)
-export const mixS = (a: PP, b: PP, t: number, t0: number): PP => {
-  const e = spr(t, t0), n = (x?: number, y?: number) => (x ?? 0) + ((y ?? 0) - (x ?? 0)) * e;
-  const v = (x?: [number, number], y?: [number, number], d: [number, number] = [0, 0]): [number, number] => [n((x ?? d)[0], (y ?? d)[0]), n((x ?? d)[1], (y ?? d)[1])];
-  return { lean: n(a.lean, b.lean), tilt: n(a.tilt, b.tilt), hipY: n(a.hipY, b.hipY),
-    armL: v(a.armL, b.armL, [14, 8]), armR: v(a.armR, b.armR, [-16, -6]), legL: v(a.legL, b.legL, [-6, 2]), legR: v(a.legR, b.legR, [6, -2]) };
-};
+export const mixS = (a: PP, b: PP, t: number, t0: number): PP => blend(a, b, spr(t, t0));
 // a big gesture from pose a to pose b starting at t0, staggered like a real body: hips/torso first, the head ~3.5 frames
 // later, the arms ~7 frames later (60 fps), with a short anticipation pull-back of the arms just before they go
 export const act = (a: PP, b: PP, t: number, t0: number, pull = 0.14): PP => {
@@ -92,7 +104,80 @@ export const act = (a: PP, b: PP, t: number, t0: number, pull = 0.14): PP => {
   const wind = t > t0 - 3 && t < t0 + 3.5 ? -pull * Math.sin(Math.PI * (t - (t0 - 3)) / 6.5) : 0; // arms dip the other way first
   const ea = arms + wind, n = (x: number | undefined, y: number | undefined, e: number) => (x ?? 0) + ((y ?? 0) - (x ?? 0)) * e;
   const v = (x: [number, number] | undefined, y: [number, number] | undefined, d: [number, number], e: number): [number, number] => [n((x ?? d)[0], (y ?? d)[0], e), n((x ?? d)[1], (y ?? d)[1], e)];
-  return { lean: n(a.lean, b.lean, body), hipY: n(a.hipY, b.hipY, body), tilt: n(a.tilt, b.tilt, head),
-    legL: v(a.legL, b.legL, [-6, 2], body), legR: v(a.legR, b.legR, [6, -2], body),
-    armL: v(a.armL, b.armL, [14, 8], ea), armR: v(a.armR, b.armR, [-16, -6], ea) };
+  return { ...blend(a, b, body), tilt: n(a.tilt, b.tilt, head),
+    armL: v(a.armL, b.armL, [14, 8], ea), armR: v(a.armR, b.armR, [-16, -6], ea), wrL: n(a.wrL, b.wrL, ea), wrR: n(a.wrR, b.wrR, ea) };
+};
+
+// ---------- v13 (Short #18, owner 2026-12-16): real-world movement physics. Use these with body "v13". ----------
+// WALK / RUN driven by DISTANCE, not time: pass how far the character has travelled in its own body units
+// ((worldX - startX) / scale, positive = the way it faces). A planted foot moves backwards exactly as fast as the body
+// moves forwards, so feet never skate. Heel strike (toe up) -> flat foot -> heel lifts, push off the toe -> swing.
+// The hips are highest over the standing foot and lowest when both feet are down; arms swing against the legs with the
+// forearm trailing; hands hang loose (the v13 wrist does the rest).
+export type GaitOpt = { step?: number; duty?: number; lift?: number; run?: boolean; arms?: number; lean?: number };
+export const gait = (dist: number, o: GaitOpt = {}): PP => {
+  const run = !!o.run, S = o.step ?? (run ? 110 : 88), duty = o.duty ?? (run ? 0.36 : 0.62), lift = o.lift ?? (run ? 46 : 20), A = o.arms ?? 1;
+  const ph = dist / (2 * S), G = RIG.GND;
+  const foot = (c: number, side: number): [V2, number] => {
+    const f = c - Math.floor(c), half = duty * S, sx = side * 9;
+    if (f < duty) { // stance: planted
+      let x = (duty / 2 - f) * 2 * S, y = G, pit = 0;
+      if (f < 0.1) pit = -13 * (1 - smooth(f / 0.1));
+      const off = duty - (run ? 0.2 : 0.17); if (f > off) pit = (run ? 34 : 28) * smooth((f - off) / (duty - off));
+      if (pit > 0) { y -= 30 * Math.sin(pit * D); x += 30 * (1 - Math.cos(pit * D)); } else y -= 14 * Math.sin(-pit * D);
+      return [[sx + x, y], pit];
+    }
+    const k = (f - duty) / (1 - duty), e = (1 - Math.cos(Math.PI * k)) / 2, ex = 30 * (1 - Math.cos((run ? 34 : 28) * D));
+    const x = -half + ex * (1 - e) + 2 * half * e, y = G - 30 * Math.sin((run ? 34 : 28) * D) * (1 - e) - lift * Math.pow(Math.sin(Math.PI * Math.min(1, k * 1.08)), 0.9);
+    const pit = (run ? 34 : 28) * (1 - smooth(k * 1.6)) - 13 * smooth((k - 0.55) / 0.45);
+    return [[sx + x, y], pit];
+  };
+  const [footL, ftL] = foot(ph, -1), [footR, ftR] = foot(ph + 0.5, 1);
+  const bob = Math.cos(4 * Math.PI * (ph - duty / 2));
+  const hipY = run ? -20 + 9 * Math.cos(4 * Math.PI * (ph - duty - 0.04)) : -10 + 4 * bob;
+  const sw = (q: number) => Math.cos(2 * Math.PI * q);
+  // right arm swings with the left leg, left arm with the right leg; the forearm follows ~0.1 cycle later and bends more going forward
+  const arm = (q: number): V2 => run ? [46 * sw(q - 0.03) * A - 4, 78 + 18 * sw(q - 0.12) * A] : [24 * sw(q - 0.04) * A, 14 + 13 * (0.5 + 0.5 * sw(q - 0.12)) * A];
+  return { lean: o.lean ?? (run ? 15 : 5), tilt: (run ? -3 : 0) - 1.6 * bob, hipY, hipX: 0, footL, footR, ftL, ftR, armR: arm(ph), armL: arm(ph + 0.5),
+    legL: [0, 0], legR: [0, 0] };
+};
+// STANDING, planted: both feet stay where they are; the weight drifts from foot to foot through the hips (knees take it),
+// the chest breathes, the head balances against the hips, hands hang and drift a little
+export const stand = (t: number, ph = 0, base: PP = {}, amp = 1, wide = 1): PP => {
+  const a = sn(t * 0.042 + ph), b = sn(t * 0.067 + ph * 1.7), c = sn(t * 0.105 + ph * 0.6), L = base.armL ?? [10, 10], R = base.armR ?? [-8, 8];
+  return { lean: (base.lean ?? 0) - 1.2 * a * amp, tilt: (base.tilt ?? 0) + 1.6 * a * amp + 0.8 * c * amp, hipY: (base.hipY ?? 0) - 4 + 1.2 * b * amp, hipX: (base.hipX ?? 0) + 4.5 * a * amp,
+    footL: base.footL ?? [-24 * wide, RIG.GND], footR: base.footR ?? [24 * wide, RIG.GND], ftL: base.ftL ?? 0, ftR: base.ftR ?? 0,
+    armL: [L[0] + (2.5 * b + 1.5 * c) * amp, L[1] + (4 * a + 2 * c) * amp], armR: [R[0] - (2.5 * a + 1.5 * c) * amp, R[1] + (4 * b - 2 * c) * amp],
+    wrL: base.wrL, wrR: base.wrR, legL: [0, 0], legR: [0, 0] };
+};
+// CAUSE AND EFFECT. ant = anticipation (0 -> 1 over `lead` before t0, then springs back after the action);
+// kick = the reaction after an impact (a quick jolt that rings out: 0 before t0, peak ~3 frames after, decays);
+// land = squash on landing (0..1 spike that recovers)
+export const ant = (t: number, t0: number, lead = 7) => (t < t0 ? smooth((t - (t0 - lead)) / lead) : 1 - spr(t, t0));
+export const kick = (t: number, t0: number, freq = 0.34, decay = 0.11) => (t < t0 ? 0 : Math.exp(-decay * (t - t0)) * Math.sin(freq * (t - t0)) * 1.25);
+export const land = (t: number, t0: number) => (t < t0 ? 0 : Math.exp(-0.16 * (t - t0)) * Math.cos(0.3 * (t - t0)) * smooth((t - t0) / 1.5 + 0.4));
+// a crouch-and-spring for any jump, hop, throw or swing: blend the body down by ant() before the move
+export const crouch = (pose: PP, k: number): PP => ({ ...pose, hipY: (pose.hipY ?? 0) - 26 * k, lean: (pose.lean ?? 0) + 6 * k, tilt: (pose.tilt ?? 0) + 4 * k });
+// THROWN / KNOCKED-OFF things (hats, tools, splashes): gravity, a spin that slows, bounces that lose energy on the ground.
+// t in 30-fps units; v in px per unit; g px per unit^2; floor = ground y. Returns [x, y, rotation].
+export const fly = (t: number, t0: number, p: V2, v: V2, o: { g?: number; floor?: number; bounce?: number; spin?: number; drag?: number } = {}): [number, number, number] => {
+  const g = o.g ?? 1.1, fl = o.floor ?? 1e9, bo = o.bounce ?? 0.32, sp = o.spin ?? 0, dr = o.drag ?? 0.985;
+  if (t <= t0) return [p[0], p[1], 0];
+  let x = p[0], y = p[1], vx = v[0], vy = v[1], r = 0, vr = sp, tt = t0;
+  while (tt < t) { const h = Math.min(0.5, t - tt); vy += g * h; vx *= Math.pow(dr, h); x += vx * h; y += vy * h; r += vr * h; vr *= Math.pow(0.97, h);
+    if (y > fl) { y = fl; vy = -vy * bo; vx *= 0.6; vr *= 0.4; if (Math.abs(vy) < 1.2) vy = 0; } tt += h; }
+  return [x, y, r];
+};
+// FACE TIMELINE: keys [t0, expression] in order. Each change comes with a 2-frame blink (a real reaction blink),
+// the new mouth grows in on a spring (gasps open, a grin widens), brows jump with surprise / pull down with anger and
+// settle, and the mouth breathes a little so it is never frozen. Spread the result into ST/Stick: { expr, blink, mo, browY }.
+const BIG: Expr[] = ["shocked", "scared", "furious", "laugh", "starry"];
+export const feel = (t: number, keys: [number, Expr][]) => {
+  let i = 0; for (let k = 0; k < keys.length; k++) if (t >= keys[k][0]) i = k;
+  const [t0, expr] = keys[i], since = t - t0, changed = i > 0 || t0 > 0;
+  const grow = changed ? spr(t, t0) : 1, from = BIG.includes(expr) ? 0.25 : 0.6;
+  const jump = expr === "shocked" || expr === "scared" || expr === "starry" ? -13 : expr === "angry" || expr === "furious" || expr === "determined" ? 7 : expr === "happy" || expr === "laugh" ? -4 : 0;
+  const mo = (from + (1 - from) * grow) * (1 + 0.07 * sn(t * 0.14 + i));
+  const browY = jump * (changed ? Math.max(0, 1 - spr(t, t0 + 1)) * 1.6 - 0.15 * kick(t, t0) : 0) + 1.2 * sn(t * 0.09 + i);
+  return { expr, blink: changed && since > 0.2 && since < 2.2, mo, browY };
 };

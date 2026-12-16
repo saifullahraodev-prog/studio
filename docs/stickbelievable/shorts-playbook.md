@@ -64,6 +64,27 @@ This is everything the first 13 Shorts taught us, in one place. Every new Short 
 - translate3d / will-change were evaluated and NOT used: every frame is one SVG drawn fresh at sub-pixel precision, so there is no
   browser compositing jitter to fix, and will-change can make Chrome reuse a blurry bitmap during zooms.
 
+## 4c. Real-world movement physics (owner spec 2026-12-16, rig v13, applies from Short #18)
+Cast kits use `body: "v13"`. Check reel: `RigLab` composition (`engine/stick/rig-lab.tsx`, old rig on top, v13 below).
+- **Feet never skate.** Anyone who travels walks or runs with `gait(dist, {run?})`, where `dist` = distance actually travelled
+  in body units (`(x - x0) / s`). Legs are solved by IK to planted ankle targets: heel strike, flat foot, heel lift, toe push-off,
+  swing; hips are highest over the standing foot. Standing characters use `stand(t, ph, base)`: feet stay put, the weight drifts
+  through the hips and knees. Stopping = the feet freeze where they landed (`stand(..., {footL, footR})`), and the body brakes (`kick`).
+  Old `walk(t)` / `hurry(t)` / `idle(t)` stay only for old videos.
+- **Hands and arms.** v13 shoulders are fixed (no side switch mid-swing) and rise when the arm goes overhead; arms swing against the
+  legs with the forearm trailing. Wrists are automatic: loose hands droop with gravity and drag behind a fast forearm (pass
+  `motion={(tt) => pose}` so the rig can see where the arm was a moment ago); fists stay firm. Held props: `holdAt: "hand"` (turns
+  with the fist: bats, branches, rods, tools; prop's +x = out of the fist, a handle runs along -y through the grip) or `holdAt: "hang"`
+  (buckets, cans, lanterns hang from the hand and swing from the real hand + body acceleration; also pass `path`). Use the `hold` grip.
+- **Faces follow the action.** Expressions come from `feel(t, [[t0, expr], ...])` spread into the character: a reaction blink on every
+  change, the mouth grows in on a spring (gasp opens, grin widens) and breathes, brows jump on surprise / pull down on anger and settle.
+  Typical arcs: calm -> shocked -> scared (pain) -> worried -> happy (relief); determined -> angry -> furious (effort) -> happy.
+  Never a hard expression swap on a cut-free shot, never a mouth that moves when nothing is happening.
+- **Cause -> effect.** Every action = anticipation (`ant`, `crouch`: wind up, crouch, lean back, slow), action (fast spring),
+  follow-through past the target, settle. Every impact gets a reaction: `kick(t, t0)` jolts the body (knees buckle, torso snaps back,
+  arms fly up a beat later and come down slowly). Things knocked loose (hats, cans, tools, splashes) use `fly(t, t0, p, v, {floor})`:
+  gravity, slowing spin, bounces that lose energy, then they lie still. Nothing floats, nothing stops dead in mid-air.
+
 ## 5. Storyboard self-review (before handing over the voice text)
 Render with `bash out/<slug>-board.sh` (StickBoard, 2-3 samples per shot), then check every frame:
 1. Is every face fully in frame, nothing cut off at the edges, and clear of the caption band?

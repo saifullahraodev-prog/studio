@@ -156,5 +156,7 @@ Commit and push at every gate. Private repo: https://github.com/saifullahraodev-
 ## Stickbelievable Shorts (2D stick channel)
 - Rules: `docs/stickbelievable/shorts-playbook.md` (hook, pacing, loop, real music track, motion). From Short #17 (2026-12-15):
   **60 fps**, spring motion (`spr`/`mixS`/`act` in `engine/stick/motion.tsx`), no linear moves, characters never frozen.
+  From Short #18 (2026-12-16): **rig v13 physics** (playbook 4c): `body: "v13"`, distance-driven `gait` (no skating feet), planted
+  `stand`, automatic wrists + `holdAt` grips, `feel()` face timelines, anticipation -> action -> reaction (`ant`/`kick`/`fly`).
 - Every new Short starts with a **creative pitch** (2-3 true-story options, hook line, why it travels) and the owner picks one
   before any script, art or sound is made.
