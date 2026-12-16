@@ -1,4 +1,6 @@
-"""Day 6 (TREADMILL) sound design: ELECTROSOULS + treadmill belts, footfalls on the beat, the quit, the toll, the collapse.
+"""Day 6 (TREADMILL) sound design v2 (owner 2026-12-16): music = REVENGE (Super Slowed, 1HXSX), owner's file; the mix
+was "too saturated", so only soft breathing, a heavy body fall when he collapses (the zoom) and soft bubble pops.
+(v1 = ELECTROSOULS + belts, footfalls, beeps...: replaced.)
 Usage: python -I audio/quiet_day06_mix.py <song file> <out.wav> [--no-music]
 Library: D:/shorts/_SoundLibrary/<name>.wav (one-shots peak -3 dBFS, ambiences -26 dBFS RMS).
 
@@ -16,9 +18,10 @@ import numpy as np
 SR = 48000
 LIB = "D:/shorts/_SoundLibrary"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BEAT = 60 / 128
+# REVENGE grid (measured): beats at 0.069 + k * 0.48925 s (122.64 BPM); the full drop lands on beat 33 = 16.214 s
+BEAT = 0.48925
 PRE = 4 * BEAT
-SONG_AT = 39.36 - PRE
+SONG_AT = 0.069 + 33 * BEAT - PRE
 TOTAL = PRE + 36
 N = int(round(TOTAL * SR))
 V = lambda m: PRE + m                       # music seconds (the TSX timeline) -> video seconds
@@ -163,64 +166,22 @@ def mot_falls():
 
 
 def design():
-    hum = snd("treadmill_hum")
-    # PRE-ROLL: three idle belts, the three reasons pop up
-    amb("treadmill_hum", 0.0, CUT[1], -16, fade=0.3)
-    for t in POPS: place("pop_bubble", t, +1, key=0.3)
-    read_window(0.25, PRE + 3.6, 0.2)
-    # FOOTFALLS on the beat: DISCIPLINE even and soft, MOTIVATION's burst, OBSESSION louder and harder over time
-    on = onsets("run_steps")
-    for j, t in enumerate(dis_falls()):
-        place("run_steps", t, -13, start=max(0, on[j % len(on)] - 0.01), dur=0.28, fo=0.08, pan=-0.15)
-    for j, t in enumerate(mot_falls()):
-        place("run_steps", t, -11 - 4 * (t > B(8)), start=max(0, on[(j + 3) % len(on)] - 0.01), dur=0.28, fo=0.08, pan=0.2)
-    for j, t in enumerate(obs_falls()):
-        close = CUT[2] <= t < V(19.0)                                    # the feet close-up: you hear every step
-        rel = -6 if close else -10 + 3 * (t > CUT[2])
-        place("run_steps", t, rel, start=max(0, on[(j + 7) % len(on)] - 0.01), dur=0.3, fo=0.08)
-        if t > CUT[2] and j % 3 == 1:                                    # the weak leg scuffs
-            place("footsteps_indoor", t + 0.04, rel - 4, dur=0.25, fo=0.1)
-    # BELTS through the run
-    amb("treadmill_hum", CUT[1], CUT[3], -15, fade=0.4, start=4.0)
-    # MOTIVATION quits: stumble, grabs the rail, beep, his belt winds down, sits
-    place("footsteps_indoor", V(MQ["stumble"]), -6, dur=0.35, fo=0.15)
-    place("cloth", V(MQ["grab"]) - 0.1, -8, dur=0.5, fo=0.2)
-    place("alarm_beep", V(MQ["grab"]), -10, dur=0.22, fo=0.08)
-    n = int((MQ["halt"] - MQ["grab"] + 0.6) * SR)
-    u = np.linspace(0, 1, n); rate = np.clip(1 - u * u * (3 - 2 * u), 0.18, 1)
-    wind = varispeed(hum[int(10 * SR):], rate)
-    wind = wind * np.linspace(1, 0, len(wind))[:, None] ** 1.5
-    place("belt_wind_down", V(MQ["grab"]), -10, x=wind, fo=0.3, amb=True)
-    place("cloth", V(MQ["sit0"]) + 0.3, -8, dur=0.8, fo=0.3)
-    place("sigh", V(MQ["sit1"]) - 0.2, -6, dur=0.9, fo=0.4)
-    # THE TOLL: ragged breath and his heart under the close-up
-    place("panting", CUT[2] + 0.1, -5, start=0.3, dur=9.6, fi=0.4, fo=0.8, amb=True)
-    place("heartbeat", CUT[2] + 0.2, -10, dur=9.5, fi=0.6, fo=0.8, amb=True)
-    # THE COLLAPSE: music cuts out; only the belts, his breath and the hits
-    amb("treadmill_hum", CUT[3], TOTAL, +4, fade=0.3, start=12.0)
-    place("dough_thud", V(OC["knees"]), +3, key=0.5)                     # knees on the belt
-    place("box_drop", V(OC["knees"]) + 0.02, -2, dur=0.5, fo=0.2)
-    place("sub_drop", V(OC["knees"]), -4, dur=1.2, fo=0.5)
-    place("dough_thud", V(OC["hands"]), -3)                              # hands slap down
-    place("dough_thud", V(OC["prone"]) - 0.15, -2)                       # chest down
-    place("panting", V(OC["knees"]) + 0.3, +2, start=4.0, dur=TOTAL - V(OC["knees"]) - 0.3, fi=0.3, fo=1.0, amb=True)
-    place("heartbeat", V(OC["knees"]) + 0.5, -2, start=1.0, dur=V(OC["payoff"]) - V(OC["knees"]), fi=0.5, fo=1.5, amb=True)
-    k = 0
-    while V(OC["prone"]) + k * 2 * BEAT < TOTAL - 0.5:                   # each arm pull: a palm slap and a drag
-        t = V(OC["prone"]) + k * 2 * BEAT
-        place("dough_thud", t, -6 - (k % 2), key=0.0)
-        place("cloth", t + 0.05, -7, dur=0.7, fo=0.3)
-        k += 1
-    read_window(V(31.0), TOTAL, 0.2)
+    # bubble pops, soft
+    for t in POPS: place("pop_bubble", t, -6, key=0.15)
+    # breathing only, low: OBSESSION through the toll, then on the floor
+    place("panting", CUT[2] + 0.3, -13, start=0.3, dur=CUT[3] - CUT[2] - 0.3, fi=0.6, fo=0.6, amb=True)
+    # the collapse (the zoom): one heavy body fall as his knees hit
+    place("body_fall", V(OC["knees"]) - 0.05, +2, key=0.4)
+    place("panting", V(OC["knees"]) + 0.4, -8, start=4.0, dur=TOTAL - V(OC["knees"]) - 0.4, fi=0.4, fo=1.2, amb=True)
 
 
 # music level vs its own body (dB)
 CURVE = [
-    (0.0, -1), (PRE - 0.15, -1), (PRE + 0.05, 0),                     # the riser under the reasons (already soft in the song), then the drop
-    (CUT[2] - 0.2, 0), (CUT[2] + 1.0, -5),                             # thins under the toll
-    (CUT[3] - 0.25, -5), (CUT[3] + 0.05, -60),                         # silence as his legs go
-    (V(OC["payoff"]) - 0.1, -60), (V(OC["payoff"]) + 1.6, -3),         # the softer section returns for the payoff
-    (TOTAL - 1.4, -3), (TOTAL, -40),
+    (0.0, -2), (PRE - 0.15, -2), (PRE + 0.05, 0),                     # the build into the drop, the take-off on it
+    (CUT[2] - 0.2, 0), (CUT[2] + 1.0, -3),                             # a touch lower under the toll
+    (CUT[3] - 0.25, -3), (CUT[3] + 0.05, -60),                         # silence as his legs go
+    (V(OC["payoff"]) - 0.1, -60), (V(OC["payoff"]) + 1.6, -4),         # back for the payoff
+    (TOTAL - 1.4, -4), (TOTAL, -40),
 ]
 
 

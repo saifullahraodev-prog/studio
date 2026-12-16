@@ -77,8 +77,8 @@ teen_sob ("Boy crying free sound", first 2 s).
 
 ## Day 6 (TREADMILL / obsession, discipline, motivation): ELECTROSOULS + Pixabay sound effects (2026-12-16)
 
-Music: "ELECTROSOULS" by HARDX, NX!ZE, HRXSTAL, file supplied by the owner (used from 0:37.485, the riser into the first drop).
-Not a free-licence track: a YouTube Content ID claim is possible.
+Music (v2, owner 2026-12-16): "REVENGE (Super Slowed)" by 1HXSX, file supplied by the owner (used from 0:14.257; the take-off on the
+full drop at 0:16.214). Not a free-licence track: a YouTube Content ID claim is possible. (v1 used ELECTROSOULS.)
 
-New sound effect, **Pixabay Content License** (free, no attribution required); URL in `D:/shorts/_SoundLibrary/library.csv`:
-treadmill_hum ("20131202_Laufband_H2nXY", 28-34 s, low-passed and looped).
+New sound effects, **Pixabay Content License** (free, no attribution required); URL in `D:/shorts/_SoundLibrary/library.csv`:
+treadmill_hum ("20131202_Laufband_H2nXY", 28-34 s, low-passed and looped; v1 only), body_fall ("Heavy Body Fall", Universfield).

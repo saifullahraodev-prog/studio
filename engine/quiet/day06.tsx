@@ -46,10 +46,12 @@ export const Day06Set: React.FC = () => {
    Footfalls land on beats: a run cycle has 2 footfalls (t = k/2), so a lane's phase is a whole or half
    number on every beat. JOG = 1 footfall per beat (0.5 cycle/beat), SPRINT = 2 per beat (1 cycle/beat).
    ====================================================================================================== */
-export const BEAT = 60 / 128;
+/** Owner 2026-12-16: music changed to REVENGE (Super Slowed): 122.64 BPM, beats at song 0.069 + k * 0.48925 s,
+ *  the full drop on beat 33 (16.214 s). (Was ELECTROSOULS at 128 BPM.) */
+export const BEAT = 0.48925;
 /** Owner 2026-12-16: the block 1 lines come while they stand, just before they start. So the video opens with a
  *  4-beat standing pre-roll over the song's riser; the drop (song 39.360) lands at PRE and they take off on it. */
-export const PRE = 4 * BEAT, SONG_AT = 39.36 - PRE;
+export const PRE = 4 * BEAT, SONG_AT = 0.069 + 33 * BEAT - PRE;
 export const CUT_B = [0, 11, 30, 51];
 export const CUT_S = CUT_B.map((b, k) => (k === 0 ? 0 : PRE + b * BEAT));
 export const END_S = PRE + 36;
