@@ -4,10 +4,13 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { W, H } from "./kit";
 import { Stick } from "./day01-cast";
 import { runCycle, runStride } from "./day04-cast";
-import { LifeCtx } from "./motion";
+import { LifeCtx, sp, stag } from "./motion";
+import { walkGait } from "./gait";
+import { elbow } from "./exercise";
+import { SITFLOOR } from "./day05-cast";
 import { Pop } from "./day01";
 import { BOLD } from "./kit";
-import { BELT_Y, LANES, LANE_H, LANE_S, Lane, LaneUi, RUN_X, Treadmill } from "./day06-sets";
+import { BELT_Y, DECK_X1, FLOOR_Y, LANES, LANE_H, LANE_S, Lane, LaneUi, PX_M, RUN_X, Treadmill } from "./day06-sets";
 
 /** Runner looks: plain and bald, one tone per lane (owner: protagonist plain and bald). */
 export const RUNNER_LOOK = LANES.map((L, i) => ({
@@ -82,29 +85,87 @@ export const milesAt = (i: number, sv: number) => {
   return 21.9 + 0.375 * (s - 24);
 };
 
-/** Belt travel (metres) = sum of stride length per frame, so the slats move exactly with the planted foot. */
+/* ---------- MOTIVATION quits (block 2, music seconds): tired jog -> stumble + grab the rail + hit stop -> the belt winds
+   down while he walks it out holding the rail -> lets go and sits down on the stopped belt, head down. ---------- */
+export const MQ = { stumble: 7.5, grab: 8.2, halt: 9.6, sit0: 9.9, sit1: 11.1 };
+const runSpeed = (i: number, sv: number) => {                    // belt speed (units/s) while running
+  const a = laneState(i, sv - 1 / 120), z = laneState(i, sv + 1 / 120);
+  return (z.t - a.t) * 120 * runStride(z.effort) * z.start;
+};
+/** Belt speed (units/s) per lane. MOTIVATION's belt eases to a stop between grab and halt. */
+export const beltSpeed = (i: number, sv: number) => {
+  if (i !== 2) return runSpeed(i, sv);
+  const m = sv - PRE;
+  if (m < MQ.grab) return runSpeed(2, sv);
+  return runSpeed(2, PRE + MQ.grab) * (1 - smooth((m - MQ.grab) / (MQ.halt - MQ.grab)));
+};
+/** Belt travel (metres) = sum of belt speed per frame, so the slats move exactly with the planted foot. */
 const beltCache: number[][] = [[], [], []];
 export const beltAt = (i: number, frame: number) => {
   const C = beltCache[i];
   if (C.length === 0) C.push(0);
-  for (let k = C.length; k <= frame; k++) {
-    const a = laneState(i, (k - 1) / 60), z = laneState(i, k / 60);
-    C.push(C[k - 1] + ((z.t - a.t) * runStride(z.effort) * z.start) / 274);
-  }
+  for (let k = C.length; k <= frame; k++) C.push(C[k - 1] + beltSpeed(i, (k - 0.5) / 60) / 60 / 274);
   return C[frame];
 };
+/** MOTIVATION's walking phase while the belt winds down: cycles = belt travel / ground per walk cycle. */
+const WALK_S = 0.55, WALK_PER = walkGait(1, { stride: WALK_S }).x - walkGait(0, { stride: WALK_S }).x;
+const motWalk: number[] = [];
+const motWalkAt = (frame: number) => {
+  if (motWalk.length === 0) motWalk.push(0);
+  for (let k = motWalk.length; k <= frame; k++) {
+    const sv = (k - 0.5) / 60, m = sv - PRE;
+    motWalk.push(motWalk[k - 1] + (m > MQ.grab ? beltSpeed(2, sv) / 60 / WALK_PER : 0));
+  }
+  return motWalk[frame];
+};
+/** Lane point -> MOTIVATION's torso-local frame (for hands on the rail). */
+const toLocal = (X: number, Y: number, dx: number, lean: number, off: number): [number, number] => {
+  const lx = (X - RUN_X - dx) / LANE_S, ly = (Y - BELT_Y) / LANE_S - off, a = (-lean * Math.PI) / 180, ddy = ly + 214;
+  return [lx * Math.cos(a) - ddy * Math.sin(a), -214 + lx * Math.sin(a) + ddy * Math.cos(a)];
+};
+const RAIL_Y = FLOOR_Y - PX_M + 4, GRIP_X = DECK_X1 - 40 - 0.45 * PX_M;
 
 const STAND_LEGS = { B: [[-12, -108], [-20, 0]] as [number, number][], F: [[10, -108], [16, 0]] as [number, number][], off: 0 };
 const mixPt = (a: [number, number], b: [number, number], k: number): [number, number] => [lerpN(a[0], b[0], k), lerpN(a[1], b[1], k)];
 const mix2 = (a: [number, number][], b: [number, number][], k: number) => [mixPt(a[0], b[0], k), mixPt(a[1], b[1], k)] as [[number, number], [number, number]];
 
-/** One lane's runner pose at video second s (blocks 1-2 running; later blocks extend this). */
-export const runnerPose = (i: number, s: number) => {
+type Pose = { legs: { F: [[number, number], [number, number]]; B: [[number, number], [number, number]]; off: number };
+  armF: [[number, number], [number, number]]; armB: [[number, number], [number, number]]; lean: number; dx: number;
+  tilt: number; eye: "open" | "down" | "shut" | "wide"; footF?: number; footB?: number };
+/** One lane's runner pose at video second s. */
+export const runnerPose = (i: number, s: number, frame = Math.round(s * 60)): Pose => {
   const L = laneState(i, s), r = runCycle(L.t, L.effort), k = L.start;
   const legs = { F: mix2(STAND_LEGS.F, r.legs.F, k), B: mix2(STAND_LEGS.B, r.legs.B, k), off: lerpN(0, r.legs.off, k) };
   const armF = mix2([[6, -290], [8, -212]], r.armF, k), armB = mix2([[-6, -290], [-4, -212]], r.armB, k);
   const fwd = i === 2 ? 70 * c01((L.effort - 0.55) / 0.4) * k : 0;          // MOTIVATION surges toward the console
-  return { legs, armF, armB, lean: r.lean * k, dx: fwd };
+  const run: Pose = { legs, armF, armB, lean: r.lean * k, dx: fwd, tilt: 0, eye: "open" };
+  if (i !== 2) return run;
+  const m = s - PRE;
+  if (m < MQ.stumble) {                                                   // tiring: head and arms drop as the effort fades
+    const tired = smooth((m - 4) / 3.5);
+    return { ...run, tilt: 10 * tired, eye: tired > 0.5 ? "down" : "open", lean: run.lean - 3 * tired };
+  }
+  // stumble -> lurch forward and grab the rail (hands lock to it), then walk the slowing belt out
+  const g = c01(sp(m * 30, MQ.stumble * 30, MQ.grab * 30)), dx = lerpN(fwd, 92, g);
+  const lean = lerpN(run.lean - 3, 22, g) + 6 * Math.sin(Math.PI * c01((m - MQ.stumble) / 0.35));   // the trip pitches him forward
+  const v = beltSpeed(2, s), v0 = beltSpeed(2, PRE + MQ.grab - 0.01), amp = m > MQ.grab ? c01(v / Math.max(1, v0)) : 1;
+  const w = walkGait(motWalkAt(frame), { stride: WALK_S * Math.max(0.15, amp), lean: 0 });
+  const toWalk = smooth((m - MQ.stumble) / (MQ.grab - MQ.stumble));
+  const still = smooth((m - MQ.halt + 0.3) / 0.5);                       // the belt stops: he stands still
+  const wl = { F: mix2(w.legs.F, STAND_LEGS.F, still), B: mix2(w.legs.B, STAND_LEGS.B, still), off: lerpN(w.legs.off, 0, still) };
+  const walkLegs = { F: mix2(run.legs.F, wl.F, toWalk), B: mix2(run.legs.B, wl.B, toWalk), off: lerpN(run.legs.off, wl.off, toWalk) };
+  const hand = (dy: number): [[number, number], [number, number]] => { const h = toLocal(GRIP_X + dy, RAIL_Y, dx, lean, walkLegs.off); return [elbow(h, 1), h]; };
+  const railF = hand(8), railB = hand(-6);
+  const pre: Pose = { legs: walkLegs, armF: mix2(run.armF, railF, g), armB: mix2(run.armB, railB, g), lean, dx, tilt: 12, eye: "down",
+    footF: toWalk > 0.5 ? w.footAngleF * (1 - still) : undefined, footB: toWalk > 0.5 ? w.footAngleB * (1 - still) : undefined };
+  if (m < MQ.sit0) return pre;
+  // lets go and sits down on the stopped belt: legs first, then the body, then the head (stag)
+  const kL = c01(sp(m * 30, MQ.sit0 * 30, MQ.sit1 * 30)), kB = stag(m * 30, MQ.sit0 * 30, MQ.sit1 * 30, 1), kH = stag(m * 30, MQ.sit0 * 30, MQ.sit1 * 30, 2);
+  const sit = SITFLOOR as unknown as Pose["legs"];
+  const sLegs = { F: mix2(pre.legs.F, sit.F, kL), B: mix2(pre.legs.B, sit.B, kL), off: lerpN(pre.legs.off, sit.off, kL) };
+  const knees: [[number, number], [number, number]] = [elbow([86, -300], 1), [86, -300]], kneesB: [[number, number], [number, number]] = [elbow([74, -296], 1), [74, -296]];
+  return { legs: sLegs, armF: mix2(pre.armF, knees, kB), armB: mix2(pre.armB, kneesB, kB), lean: lerpN(lean, 18, kB), dx: lerpN(dx, -60, kL),
+    tilt: lerpN(12, 24, kH), eye: "down", footF: kL > 0.5 ? undefined : pre.footF, footB: kL > 0.5 ? undefined : pre.footB };
 };
 
 /** Camera: zoom about a point plus a slow hand-held drift (STATIC_DRIFT). toScreen maps a set point to the screen. */
@@ -128,7 +189,7 @@ export const LINES: { lane: number; at: number; until: number; text: string }[] 
   B.forEach((blk, k) => blk.forEach(([lane, text], j) => {
     // block 1: while they stand before the drop, held until 1.6 s into the run; later blocks: 2 s before the cut
     const until = k === 0 ? PRE + 1.6 : k < 3 ? CUT_S[k + 1] : END_S;
-    const at = k === 0 ? 0.25 + 0.25 * j : k < 3 ? until - 2.0 + 0.25 * j : PRE + 31 + 0.5 * j;
+    const at = k === 0 ? 0.25 + 0.25 * j : k === 1 && lane === 2 ? PRE + MQ.sit0 + 0.3 : k < 3 ? until - 2.0 + 0.25 * j : PRE + 31 + 0.5 * j;
     out.push({ lane, at, until, text });
   }));
   return out;
@@ -160,12 +221,13 @@ const LaneBubble: React.FC<{ i: number; s: number; mouth: [number, number] }> = 
 const Lanes: React.FC<{ s: number; frame: number }> = ({ s, frame }) => (
   <g>
     {[0, 1, 2].map((i) => {
-      const p = runnerPose(i, s);
+      const p = runnerPose(i, s, frame), mStop = s - PRE > MQ.grab;
       return (
         <Lane key={i} y={i * LANE_H} i={i} miles={milesAt(i, s)}
           ui={false}>
-          <Treadmill id={`v${i}`} belt={beltAt(i, frame)} screen={i === 0 ? "#ff7a2e" : "#6b7178"} />
-          <Stick x={RUN_X + p.dx} y={BELT_Y} s={LANE_S} look={RUNNER_LOOK[i]} footRoll legsCustom={p.legs} armF={p.armF} armB={p.armB} lean={p.lean} eye="open" />
+          <Treadmill id={`v${i}`} belt={beltAt(i, frame)} screen={i === 0 ? "#ff7a2e" : i === 2 && mStop ? "#2a2d33" : "#6b7178"} />
+          <Stick x={RUN_X + p.dx} y={BELT_Y} s={LANE_S} look={RUNNER_LOOK[i]} footRoll={p.footF === undefined} footAngleF={p.footF} footAngleB={p.footB}
+            pin={i === 2 && mStop ? "FB" : undefined} legsCustom={p.legs} armF={p.armF} armB={p.armB} lean={p.lean} tilt={p.tilt} eye={p.eye} />
           <Treadmill id={`v${i}f`} belt={0} front />
         </Lane>
       );
@@ -178,7 +240,9 @@ export const Day06Video: React.FC = () => {
   // block 1 (the-burst): WIDE, STATIC_DRIFT: zoom 1 -> 1.04, drift 10
   const blk = s < CUT_S[1] ? 0 : s < CUT_S[2] ? 1 : s < CUT_S[3] ? 2 : 3;
   const u = (s - CUT_S[blk]) / ((blk < 3 ? CUT_S[blk + 1] : END_S) - CUT_S[blk]);
-  const z = blk === 0 ? 1 + 0.04 * u : 1.02, c = camXf(s, z, [W / 2, H / 2], 10);
+  // block 2 cuts back to the full frame and creeps in again (a full-height zoom past ~1.04 would clip the top lane's head)
+  const z = blk === 0 ? 1 + 0.04 * u : blk === 1 ? 1.0 + 0.03 * u : 1.02, at: [number, number] = [W / 2, H / 2];
+  const c = camXf(s, z, at, 10);
   return (
     <AbsoluteFill style={{ background: "#141418" }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" shapeRendering="geometricPrecision" textRendering="geometricPrecision">
@@ -186,7 +250,7 @@ export const Day06Video: React.FC = () => {
           <Cam c={c}><Lanes s={s} frame={frame} /></Cam>
           {/* labels, mile badges and speech bubbles stay fixed on screen while the camera moves; tails follow the mouths */}
           {[0, 1, 2].map((i) => {
-            const p = runnerPose(i, s), a = (p.lean * Math.PI) / 180;   // tail to the back of the head (head centre 226 above the hip, radius 46)
+            const p = runnerPose(i, s, frame), a = (p.lean * Math.PI) / 180;   // tail to the back of the head (head centre 226 above the hip, radius 46)
             const m = c.toScreen([RUN_X + p.dx + LANE_S * (4 + 226 * Math.sin(a) - 40), i * LANE_H + BELT_Y + LANE_S * (-214 - 226 * Math.cos(a) + 6 + p.legs.off)]);
             return <g key={i}><LaneUi y={i * LANE_H} i={i} miles={milesAt(i, s)} />
               <g transform={`translate(0 ${i * LANE_H})`}><LaneBubble i={i} s={s} mouth={[m[0], m[1] - i * LANE_H]} /></g></g>;
