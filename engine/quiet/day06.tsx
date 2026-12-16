@@ -8,6 +8,7 @@ import { LifeCtx, camEase, sp, stag } from "./motion";
 import { walkGait } from "./gait";
 import { elbow } from "./exercise";
 import { SITFLOOR } from "./day05-cast";
+import { KNEEL2, crawlHand, mixLegs, prone } from "./crawl";
 import { Pop } from "./day01";
 import { BOLD } from "./kit";
 import { BELT_Y, DECK_X1, FLOOR_Y, LANES, LANE_H, LANE_S, Lane, LaneUi, PX_M, RUN_X, Treadmill } from "./day06-sets";
@@ -99,7 +100,18 @@ const runSpeed = (i: number, sv: number) => {                    // belt speed (
   return (z.t - a.t) * 120 * runStride(z.effort) * z.start;
 };
 /** Belt speed (units/s) per lane. MOTIVATION's belt eases to a stop between grab and halt. */
+/* ---------- the collapse (block 4, music seconds). His legs give out mid-stride, knees hit the moving belt (the impact),
+   the belt carries him back while he tips forward onto his hands, he drops prone, then drags himself forward with his
+   arms, one pull every 2 beats; his legs trail behind and hang off the rear of the belt. The belt slows to his pace. ---------- */
+export const C4 = 51 * BEAT;
+export const OC = { buckle: C4 + 0.45, knees: C4 + 0.85, hands: C4 + 1.35, prone: C4 + 1.9, payoff: 30.0 };
+const PULL_BEATS = 2, V_CRAWL = 150 / LANE_S;                              // belt speed while he crawls (units/s): 150 px/s
 export const beltSpeed = (i: number, sv: number) => {
+  if (i === 0) {
+    const m = sv - PRE;
+    if (m < OC.buckle) return runSpeed(0, sv);
+    return lerpN(runSpeed(0, PRE + OC.buckle), V_CRAWL, smooth((m - OC.buckle) / (OC.knees - OC.buckle)));
+  }
   if (i !== 2) return runSpeed(i, sv);
   const m = sv - PRE;
   if (m < MQ.grab) return runSpeed(2, sv);
@@ -112,6 +124,16 @@ export const beltAt = (i: number, frame: number) => {
   if (C.length === 0) C.push(0);
   for (let k = C.length; k <= frame; k++) C.push(C[k - 1] + beltSpeed(i, (k - 0.5) / 60) / 60 / 274);
   return C[frame];
+};
+/** How far the belt has carried him back since his knees hit (px), up to the first pull (then the crawl holds him). */
+const carry: number[] = [];
+const carryAt = (frame: number) => {
+  if (carry.length === 0) carry.push(0);
+  for (let k = carry.length; k <= frame; k++) {
+    const m = (k - 0.5) / 60 - PRE;
+    carry.push(carry[k - 1] + (m > OC.knees && m < OC.prone ? (beltSpeed(0, (k - 0.5) / 60) * LANE_S) / 60 : 0));
+  }
+  return carry[frame];
 };
 /** MOTIVATION's walking phase while the belt winds down: cycles = belt travel / ground per walk cycle. */
 const WALK_S = 0.55, WALK_PER = walkGait(1, { stride: WALK_S }).x - walkGait(0, { stride: WALK_S }).x;
@@ -135,6 +157,41 @@ const STAND_LEGS = { B: [[-12, -108], [-20, 0]] as [number, number][], F: [[10, 
 const mixPt = (a: [number, number], b: [number, number], k: number): [number, number] => [lerpN(a[0], b[0], k), lerpN(a[1], b[1], k)];
 const mix2 = (a: [number, number][], b: [number, number][], k: number) => [mixPt(a[0], b[0], k), mixPt(a[1], b[1], k)] as [[number, number], [number, number]];
 
+/** OBSESSION from the buckle on. */
+const collapsePose = (m: number, frame: number, run: Pose): Pose => {
+  const A = (a: number, b: number) => c01(sp(m * 30, a * 30, b * 30));
+  const k1 = A(OC.buckle, OC.knees), k2 = A(OC.knees, OC.hands), k3 = A(OC.hands, OC.prone);
+  const back = 80 * k1 - carryAt(frame);                                 // pitches forward as his legs go, then the belt carries him back
+  // legs: running -> both knees down -> prone, trailing off the rear of the belt
+  const hipX = RUN_X + back;
+  const edge = (hipX - (250 + 30)) / LANE_S, drop = (FLOOR_Y - BELT_Y) / LANE_S;
+  const ph = (m - OC.prone) / (PULL_BEATS * BEAT);                        // pull cycles since he went prone
+  const surge = m > OC.prone ? Math.sin(2 * Math.PI * ph) : 0;            // each pull jolts the body a little
+  const legs = mixLegs(mixLegs(run.legs as never, KNEEL2, k1), prone(edge, drop, 0.5 + 0.5 * surge), k3);
+  const lean = lerpN(lerpN(run.lean, 8, k1), 62, k2) + 20 * k3 - 2.5 * surge * k3;
+  const dx = back + 6 * surge * k3;
+  // hands: flail forward while falling, catch on the belt, then the crawl (planted hands ride back with the belt)
+  const shW = (ln: number, off: number): [number, number] => {           // shoulder in lane coords
+    const a = (ln * Math.PI) / 180;
+    return [RUN_X + dx + LANE_S * 154 * Math.sin(a), BELT_Y + LANE_S * (-214 - 154 * Math.cos(a) + off)];
+  };
+  const sh = shW(lean, legs.off), PALM = 11 * LANE_S, STROKE = V_CRAWL * LANE_S * PULL_BEATS * BEAT / 2 * 2;
+  const reachX = sh[0] + 140;                                            // reach past the head, then pull back to the shoulder
+  const handW = (side: number): [number, number] => {
+    if (m < OC.hands) { const fall = c01((m - OC.knees) / (OC.hands - OC.knees)); return [sh[0] + 70 + 20 * side, lerpN(sh[1] + 60, BELT_Y - PALM, fall)]; }
+    const [hx, hy] = crawlHand(Math.max(0, ph) / 2 + (side > 0 ? 0 : 0.5), STROKE, 16);   // low recovery: the hand stays under the face
+    const crawlW: [number, number] = [reachX + hx, BELT_Y - PALM + hy];
+    if (m < OC.prone) return [lerpN(sh[0] + 64 + 16 * side, crawlW[0], k3), BELT_Y - PALM];
+    return crawlW;
+  };
+  const toL = (w: [number, number]) => toLocal(w[0], w[1], dx, lean, legs.off);
+  const armTo = (w: [number, number]): [[number, number], [number, number]] => { const h = toL(w); return [elbow(h, 1), h]; };   // elbows bend down toward the belt
+  const catchK = c01((m - OC.knees) / 0.35);
+  const armF = mix2(run.armF, armTo(handW(1)), catchK), armB = mix2(run.armB, armTo(handW(-1)), catchK);
+  const tilt = lerpN(lerpN(run.tilt, 12, k1), -20, k2) - 34 * k3 + 4 * surge * k3;   // the head comes up to look ahead
+  return { legs, armF, armB, lean, dx, tilt, eye: m > OC.prone && Math.sin(ph * Math.PI * 2) > 0.3 ? "shut" : "down",
+    footF: k1 > 0.5 ? lerpN(70, 55, k3) : undefined, footB: k1 > 0.5 ? lerpN(74, 60, k3) : undefined };
+};
 type Pose = { legs: { F: [[number, number], [number, number]]; B: [[number, number], [number, number]]; off: number };
   armF: [[number, number], [number, number]]; armB: [[number, number], [number, number]]; lean: number; dx: number;
   tilt: number; eye: "open" | "down" | "shut" | "wide"; footF?: number; footB?: number };
@@ -146,6 +203,7 @@ export const runnerPose = (i: number, s: number, frame = Math.round(s * 60)): Po
   const fwd = i === 2 ? 70 * c01((L.effort - 0.55) / 0.4) * k : 0;          // MOTIVATION surges toward the console
   const run: Pose = { legs, armF, armB, lean: r.lean * k, dx: fwd, tilt: 0, eye: "open" };
   const m = s - PRE;
+  if (i === 0 && m >= OC.buckle) return collapsePose(m, frame, run);
   if (i === 0) {
     const toll = smooth((m - TOLL) / 1.5);
     const wob = toll * (3.2 * Math.sin(m * 2.3) + 1.6 * Math.sin(m * 5.1 + 1));
@@ -238,7 +296,7 @@ const rollDeg = (leg: [[number, number], [number, number]], off: number) => {
 const ShoeMarks: React.FC<{ p: Pose; k: number }> = ({ p, k }) => {
   if (k <= 0) return null;
   const mark = (leg: [[number, number], [number, number]], j: number) => {
-    const a = leg[1], r = rollDeg(leg, p.legs.off);
+    const a = leg[1], r = (j === 1 ? p.footF : p.footB) ?? rollDeg(leg, p.legs.off);
     return <g key={j} transform={`translate(${RUN_X + p.dx + LANE_S * a[0]} ${BELT_Y + LANE_S * (a[1] + p.legs.off)}) scale(${LANE_S}) rotate(${r})`} opacity={k}>
       <path d="M22,-17 C30,-19 38,-14 40,-8 C34,-6 27,-9 22,-17 Z" fill={HEAT} opacity={0.85} />
       <path d="M-10,-4 C-6,-10 0,-9 2,-4 C-2,-1 -7,-1 -10,-4 Z" fill={HEAT} opacity={0.6} />
@@ -256,7 +314,7 @@ const BeltDrops: React.FC<{ s: number; frame: number }> = ({ s, frame }) => {
   for (let k = Math.ceil(laneState(0, PRE + DROP_T0).t * 2); k / 2 <= tNow; k++) {
     if ((k * 7) % 3 !== 0) continue;                                    // about one footfall in three
     const tk = k / 2, bk = tk - phaseJog(8) + 8, sk = PRE + bk * BEAT;   // that footfall's time (sprint cadence)
-    if (sk - PRE < DROP_T0 || sk > s) continue;
+    if (sk - PRE < DROP_T0 || sk > s || sk - PRE > OC.buckle) continue;
     const fk = Math.round(sk * 60), leg = runCycle(tk, laneState(0, sk).effort).legs, foot = k % 2 === 0 ? leg.F[1] : leg.B[1];
     const x0 = RUN_X + LANE_S * (foot[0] + 22), x = x0 - (beltAt(0, frame) - beltAt(0, fk)) * PX_M;
     if (x < BX0 - 4 || x > BX1) continue;
@@ -280,6 +338,7 @@ const Lanes: React.FC<{ s: number; frame: number; blur?: number; solo?: number }
           ui={false} divider={solo < 0.5}>
           <Treadmill id={`v${i}`} belt={beltAt(i, frame)} screen={i === 0 ? "#ff7a2e" : i === 2 && mStop ? "#2a2d33" : "#6b7178"} />
           {i === 0 && <BeltDrops s={s} frame={frame} />}
+          {i === 0 && s - PRE > OC.buckle && <Treadmill id="v0fb" belt={0} front />}
           {i === 0 && blur > 1 && Array.from({ length: blur - 1 }, (_, k) => {
             const sk = s - (0.5 / 60) * (blur - 1 - k) / (blur - 1), q = runnerPose(0, sk, frame);
             return <g key={k} opacity={0.16 + 0.18 * (k / (blur - 1))}><Stick x={RUN_X + q.dx} y={BELT_Y} s={LANE_S} look={RUNNER_LOOK[0]} footRoll legsCustom={q.legs} armF={q.armF} armB={q.armB} lean={q.lean} tilt={q.tilt} eye={q.eye} /></g>;
@@ -287,7 +346,7 @@ const Lanes: React.FC<{ s: number; frame: number; blur?: number; solo?: number }
           <Stick x={RUN_X + p.dx} y={BELT_Y} s={LANE_S} look={RUNNER_LOOK[i]} footRoll={p.footF === undefined} footAngleF={p.footF} footAngleB={p.footB}
             pin={i === 2 && mStop ? "FB" : undefined} legsCustom={p.legs} armF={p.armF} armB={p.armB} lean={p.lean} tilt={p.tilt} eye={p.eye} />
           {i === 0 && <ShoeMarks p={p} k={smooth((s - PRE - TOLL - 0.3) / 3)} />}
-          <Treadmill id={`v${i}f`} belt={0} front />
+          {!(i === 0 && s - PRE > OC.buckle) && <Treadmill id={`v${i}f`} belt={0} front />}
         </Lane></g>
       );
     })}
@@ -310,13 +369,24 @@ export const Day06Video: React.FC = () => {
     at = [lerpN(FEET[0], W / 2, k), lerpN(FEET[1], H / 2, k)];
     drift = lerpN(6, 10, k);
   }
-  const c = camXf(s, z, at, drift);
+  let shake: [number, number] = [0, 0];
+  if (blk === 3) {
+    const m = s - PRE, BODY: [number, number] = [RUN_X - 30, BELT_Y - 90], OUT = 1.8;
+    const k = camEase(c01((m - OC.payoff) / OUT));
+    z = Math.exp(lerpN(Math.log(2.05 + 0.25 * c01((m - C4) / (OC.payoff - C4))), Math.log(1.0), k));
+    at = [lerpN(BODY[0], W / 2, k), lerpN(BODY[1], H / 2, k)];
+    drift = lerpN(5, 10, k);
+    const u = (m - OC.knees) * 30;                                         // impact shake (author frames after the knees hit)
+    if (u >= 0 && u < 18) { const a = 22 * Math.exp(-u / 5); shake = [a * Math.sin(u * 2.3), a * 0.7 * Math.cos(u * 1.9)]; }
+  }
+  const c0 = camXf(s, z, at, drift), c = { ...c0, tx: c0.tx + shake[0], ty: c0.ty + shake[1], toScreen: (p: [number, number]): [number, number] => { const q = c0.toScreen(p); return [q[0] + shake[0], q[1] + shake[1]]; } };
+  const fadeEnd = c01((s - (END_S - 0.6)) / 0.6);
   const uiO = (i: number) => (i === 0 ? 1 : c01((1.3 - z) / 0.25));     // in the close-up only OBSESSION's label + badge show
   return (
     <AbsoluteFill style={{ background: "#141418" }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" shapeRendering="geometricPrecision" textRendering="geometricPrecision">
         <LifeCtx.Provider value={{ on: true, f: frame / 2 }}>
-          <Cam c={c}><Lanes s={s} frame={frame} blur={z > 1.6 ? 7 : 0} solo={c01((z - 1.4) / 0.8)} /></Cam>
+          <Cam c={c}><Lanes s={s} frame={frame} blur={blk === 2 && z > 1.6 ? 7 : 0} solo={c01((z - 1.3) / 0.5)} /></Cam>
           {/* labels, mile badges and speech bubbles stay fixed on screen while the camera moves; tails follow the mouths */}
           {[0, 1, 2].map((i) => {
             const p = runnerPose(i, s, frame), a = (p.lean * Math.PI) / 180;   // tail to the back of the head (head centre 226 above the hip, radius 46)
@@ -325,6 +395,7 @@ export const Day06Video: React.FC = () => {
               <g transform={`translate(0 ${i * LANE_H})`}><LaneBubble i={i} s={s} mouth={[m[0], m[1] - i * LANE_H]} /></g></g>;
           })}
         </LifeCtx.Provider>
+        {fadeEnd > 0 && <rect width={W} height={H} fill="#000" opacity={fadeEnd} />}
       </svg>
     </AbsoluteFill>
   );
