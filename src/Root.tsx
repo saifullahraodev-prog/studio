@@ -39,7 +39,7 @@ import { YSB_H, YSB_W, YearsSetFull, YearsSetsBoard } from "../engine/quiet/shel
 import { D5SB_H, D5SB_W, Day05SetFull, Day05SetsBoard } from "../engine/quiet/day05-sets";
 import { D5IB_H, D5IB_W, Day05ItemsBoard } from "../engine/quiet/day05-props";
 import { D5BH, D5BW, D5_FRAMES, Day05Board, Day05Shot, Day05Video } from "../engine/quiet/day05";
-import { Day06Set } from "../engine/quiet/day06";
+import { D6_FRAMES, Day06Set, Day06Video } from "../engine/quiet/day06";
 import { BT_FRAMES, BeatTest, JumpBeatTest, RopeBeatTest, RunBeatTest, EXT_FRAMES, EXT_H, EXT_W, ExerciseTest } from "../engine/quiet/exercise-test";
 import { D5CF_H, D5CF_W, D5CS_H, D5CS_W, Day05CastFaces, Day05CastSheet } from "../engine/quiet/day05-cast";
 import { D4IB_H, D4IB_W, Day04ItemsBoard } from "../engine/quiet/day04-props";
@@ -244,6 +244,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Day05Sets" component={Day05SetsBoard} durationInFrames={1} fps={30} width={D5SB_W} height={D5SB_H} />
       <Composition id="Day05Board" component={Day05Board} durationInFrames={1} fps={30} width={D5BW} height={D5BH} />
       <Composition id="Day05Shot" component={Day05Shot} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ shot: 1 }} />
+      <Composition id="Day06Video" component={Day06Video} durationInFrames={D6_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="Day06Set" component={Day06Set} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="RopeBeatTest" component={RopeBeatTest} durationInFrames={BT_FRAMES} fps={60} width={EXT_W} height={EXT_H} />
       <Composition id="JumpBeatTest" component={JumpBeatTest} durationInFrames={BT_FRAMES} fps={60} width={EXT_W} height={EXT_H} />
