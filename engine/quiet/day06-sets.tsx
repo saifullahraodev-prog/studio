@@ -69,14 +69,11 @@ export const Treadmill: React.FC<{ belt: number; front?: boolean; screen?: strin
 };
 
 /** Lane background, label and mile badge. Children = what stands on the treadmill. */
-export const Lane: React.FC<{ y: number; i: number; miles: number; children?: React.ReactNode; over?: React.ReactNode }> = ({ y, i, miles, children, over }) => {
+/** Lane label (top-left) + mile badge (top-right). Drawn by Lane, or on its own over a moving camera (screen-fixed). */
+export const LaneUi: React.FC<{ y: number; i: number; miles: number }> = ({ y, i, miles }) => {
   const L = LANES[i];
   return (
     <g transform={`translate(0 ${y})`}>
-      <rect x={0} y={0} width={LANE_W} height={LANE_H} fill={BG} />
-      <rect x={0} y={FLOOR_Y} width={LANE_W} height={LANE_H - FLOOR_Y} fill={FLOOR} />
-      {children}
-      {/* label + badge */}
       <text x={44} y={66} fontFamily={BOLD} fontWeight={800} fontSize={30} letterSpacing={6} fill={L.color} opacity={0.9}>{L.name}</text>
       <rect x={44} y={80} width={46} height={4} rx={2} fill={L.color} opacity={0.6} />
       <g transform="translate(1036 30)">
@@ -84,6 +81,17 @@ export const Lane: React.FC<{ y: number; i: number; miles: number; children?: Re
         <text x={-66} y={43} textAnchor="end" fontFamily={MONO} fontWeight={600} fontSize={34} fill={L.color}>{miles.toFixed(1)}</text>
         <text x={-56} y={43} textAnchor="start" fontFamily={MONO} fontWeight={600} fontSize={20} fill={L.color} opacity={0.7}>MI</text>
       </g>
+    </g>
+  );
+};
+export const Lane: React.FC<{ y: number; i: number; miles: number; children?: React.ReactNode; over?: React.ReactNode; ui?: boolean }> = ({ y, i, miles, children, over, ui = true }) => {
+  const L = LANES[i];
+  return (
+    <g transform={`translate(0 ${y})`}>
+      <rect x={0} y={0} width={LANE_W} height={LANE_H} fill={BG} />
+      <rect x={0} y={FLOOR_Y} width={LANE_W} height={LANE_H - FLOOR_Y} fill={FLOOR} />
+      {children}
+      {ui && <LaneUi y={0} i={i} miles={miles} />}
       {over}
       {i < 2 && <rect x={0} y={LANE_H - 2} width={LANE_W} height={4} fill="#2e3138" />}
     </g>

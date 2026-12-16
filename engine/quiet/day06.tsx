@@ -5,7 +5,9 @@ import { W, H } from "./kit";
 import { Stick } from "./day01-cast";
 import { runCycle, runStride } from "./day04-cast";
 import { LifeCtx } from "./motion";
-import { BELT_Y, LANES, LANE_H, LANE_S, Lane, RUN_X, Treadmill } from "./day06-sets";
+import { Pop } from "./day01";
+import { BOLD } from "./kit";
+import { BELT_Y, LANES, LANE_H, LANE_S, Lane, LaneUi, RUN_X, Treadmill } from "./day06-sets";
 
 /** Runner looks: plain and bald, one tone per lane (owner: protagonist plain and bald). */
 export const RUNNER_LOOK = LANES.map((L, i) => ({
@@ -100,10 +102,51 @@ export const runnerPose = (i: number, s: number) => {
   return { legs, armF, armB, lean: r.lean * k, dx: fwd };
 };
 
-/** Camera: zoom about a point plus a slow hand-held drift (STATIC_DRIFT). */
-const Cam: React.FC<{ s: number; z: number; at: [number, number]; drift: number; children: React.ReactNode }> = ({ s, z, at, drift, children }) => {
-  const dx = drift * Math.sin(s * 1.35) , dy = drift * 0.7 * Math.cos(s * 1.1);
-  return <g transform={`translate(${W / 2 + dx} ${H / 2 + dy}) scale(${z}) translate(${-at[0]} ${-at[1]})`} style={{ willChange: "transform" }}>{children}</g>;
+/** Camera: zoom about a point plus a slow hand-held drift (STATIC_DRIFT). toScreen maps a set point to the screen. */
+const camXf = (s: number, z: number, at: [number, number], drift: number) => {
+  const dx = drift * Math.sin(s * 1.35), dy = drift * 0.7 * Math.cos(s * 1.1);
+  return { tx: W / 2 + dx, ty: H / 2 + dy, z, at, toScreen: (p: [number, number]): [number, number] => [W / 2 + dx + z * (p[0] - at[0]), H / 2 + dy + z * (p[1] - at[1])] };
+};
+const Cam: React.FC<{ c: ReturnType<typeof camXf>; children: React.ReactNode }> = ({ c, children }) =>
+  <g transform={`translate(${c.tx} ${c.ty}) scale(${c.z}) translate(${-c.at[0]} ${-c.at[1]})`} style={{ willChange: "transform" }}>{children}</g>;
+
+/* ---------- speech bubbles (owner-picked lines 2026-12-16: block 3 = B, the rest = A; Day06_Treadmill_Lines.md) ----------
+   A block's bubbles pop 2 s before its cut, top lane first, 0.25 s apart, and stay until the cut. Block 4's stay to the end. */
+export const LINES: { lane: number; at: number; until: number; text: string }[] = (() => {
+  const B: [number, string][][] = [
+    [[0, "I have to prove|them wrong."], [1, "Same time as|yesterday."], [2, "New year.|New me!"]],
+    [[0, "Not enough.|Faster."], [1, "I don't need a|reason anymore."], [2, "I'll start again|Monday."]],
+    [[0, "Pain means|it's working."], [1, "Halfway is still|progress."], [2, "Maybe it's just|not for me."]],
+    [[0, "I can't stop."], [1, "See you|tomorrow."]],
+  ];
+  const out: { lane: number; at: number; until: number; text: string }[] = [];
+  B.forEach((blk, k) => blk.forEach(([lane, text], j) => {
+    const until = k < 3 ? CUT_S[k + 1] : END_S, at = k < 3 ? until - 2.0 + 0.25 * j : 31 + 0.5 * j;
+    out.push({ lane, at, until, text });
+  }));
+  return out;
+})();
+const BUB_FS = 30, BUB_X = 590, BUB_W = 440, BUB_Y = 104;
+/** Speech bubble beside the speaker: rounded box with a short tail from its left edge to the mouth (owner's lines
+ *  are pre-broken with "|" so each row ends on a phrase). */
+const SideBubble: React.FC<{ rows: string[]; mouth: [number, number] }> = ({ rows, mouth }) => {
+  const h = rows.length * BUB_FS * 1.25 + 44, cy = BUB_Y + h * 0.62;
+  const ty = Math.min(BUB_Y + h - 26, Math.max(BUB_Y + 26, cy));
+  return (
+    <g>
+      <path d={`M${BUB_X + 2},${ty - 16} L${mouth[0]},${mouth[1]} L${BUB_X + 2},${ty + 12} Z`} fill="#17191c" stroke="#dfe3e6" strokeWidth={3} strokeLinejoin="round" />
+      <rect x={BUB_X} y={BUB_Y} width={BUB_W} height={h} rx={24} fill="#17191c" stroke="#dfe3e6" strokeWidth={3} />
+      <rect x={BUB_X - 2} y={ty - 14} width={8} height={24} fill="#17191c" />
+      {rows.map((t, k) => <text key={k} x={BUB_X + BUB_W / 2} y={BUB_Y + 22 + BUB_FS + k * BUB_FS * 1.25 - 4} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={BUB_FS} fill="#f2f4f6" letterSpacing={0.5}>{t}</text>)}
+    </g>
+  );
+};
+/** The bubble for lane i at second s (or nothing). mouth = the speaker's mouth, in lane coordinates. */
+const LaneBubble: React.FC<{ i: number; s: number; mouth: [number, number] }> = ({ i, s, mouth }) => {
+  const L = LINES.find((l) => l.lane === i && s >= l.at && s < l.until);
+  if (!L) return null;
+  const rows = L.text.split("|");
+  return <Pop t={(s - L.at) / 0.25} cx={BUB_X} cy={BUB_Y + 60}><SideBubble rows={rows} mouth={mouth} /></Pop>;
 };
 
 /** The three lanes at video second s (frame for the belts). */
@@ -112,7 +155,8 @@ const Lanes: React.FC<{ s: number; frame: number }> = ({ s, frame }) => (
     {[0, 1, 2].map((i) => {
       const p = runnerPose(i, s);
       return (
-        <Lane key={i} y={i * LANE_H} i={i} miles={milesAt(i, s)}>
+        <Lane key={i} y={i * LANE_H} i={i} miles={milesAt(i, s)}
+          ui={false}>
           <Treadmill id={`v${i}`} belt={beltAt(i, frame)} screen={i === 0 ? "#ff7a2e" : "#6b7178"} />
           <Stick x={RUN_X + p.dx} y={BELT_Y} s={LANE_S} look={RUNNER_LOOK[i]} footRoll legsCustom={p.legs} armF={p.armF} armB={p.armB} lean={p.lean} eye="open" />
           <Treadmill id={`v${i}f`} belt={0} front />
@@ -127,12 +171,18 @@ export const Day06Video: React.FC = () => {
   // block 1 (the-burst): WIDE, STATIC_DRIFT: zoom 1 -> 1.04, drift 10
   const blk = s < CUT_S[1] ? 0 : s < CUT_S[2] ? 1 : s < CUT_S[3] ? 2 : 3;
   const u = (s - CUT_S[blk]) / ((blk < 3 ? CUT_S[blk + 1] : END_S) - CUT_S[blk]);
-  const z = blk === 0 ? 1 + 0.04 * u : 1.02;
+  const z = blk === 0 ? 1 + 0.04 * u : 1.02, c = camXf(s, z, [W / 2, H / 2], 10);
   return (
     <AbsoluteFill style={{ background: "#141418" }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" shapeRendering="geometricPrecision" textRendering="geometricPrecision">
         <LifeCtx.Provider value={{ on: true, f: frame / 2 }}>
-          <Cam s={s} z={z} at={[W / 2, H / 2]} drift={10}><Lanes s={s} frame={frame} /></Cam>
+          <Cam c={c}><Lanes s={s} frame={frame} /></Cam>
+          {/* labels, mile badges and speech bubbles stay fixed on screen while the camera moves; tails follow the mouths */}
+          {[0, 1, 2].map((i) => {
+            const p = runnerPose(i, s), m = c.toScreen([RUN_X + p.dx + 60, i * LANE_H + BELT_Y + LANE_S * (-428 + p.legs.off)]);
+            return <g key={i}><LaneUi y={i * LANE_H} i={i} miles={milesAt(i, s)} />
+              <g transform={`translate(0 ${i * LANE_H})`}><LaneBubble i={i} s={s} mouth={[m[0], m[1] - i * LANE_H]} /></g></g>;
+          })}
         </LifeCtx.Provider>
       </svg>
     </AbsoluteFill>
