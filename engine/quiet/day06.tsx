@@ -9,6 +9,7 @@ import { walkGait } from "./gait";
 import { elbow } from "./exercise";
 import { SITFLOOR } from "./day05-cast";
 import { KNEEL2, crawlHand, mixLegs, prone } from "./crawl";
+import { HeroRimLight, MotivatedLight, WallCastShadow, WhipBlur } from "./lighting";
 import { Pop } from "./day01";
 import { BOLD } from "./kit";
 import { BELT_Y, DECK_X1, FLOOR_Y, LANES, LANE_H, LANE_S, Lane, LaneUi, PX_M, RUN_X, Treadmill } from "./day06-sets";
@@ -348,7 +349,18 @@ const BeltDrops: React.FC<{ s: number; frame: number }> = ({ s, frame }) => {
 
 /** The three lanes at video second s (frame for the belts). blur = how many shutter samples to draw for OBSESSION
  *  (close-ups only: fast limbs at high zoom strobe without it; same 180-degree shutter as the rope). */
-const Lanes: React.FC<{ s: number; frame: number; blur?: number; solo?: number }> = ({ s, frame, blur = 0, solo = 0 }) => (
+/* ---------- lighting trial (owner 2026-12-16): lit = the lighting kit on (off = the approved final, unchanged).
+   Each console is the lane's practical light: amber for OBSESSION (red once he collapses), monitor blue for the others
+   (MOTIVATION's goes dark when he hits stop). It throws each runner's soft shadow on the wall behind, and wraps OBSESSION
+   in a rim of its colour; the top of each lane falls into shadow. ---------- */
+const CONSOLE: [number, number] = [DECK_X1 - 40 + 34, FLOOR_Y - 1.35 * PX_M + 22];
+const laneLight = (i: number, s: number) => {
+  const m = s - PRE;
+  if (i === 0) { const red = smooth((m - C4) / 0.6); return { color: red > 0.5 ? "#ff2e2e" : "#ff7a2e", I: 0.75 + 0.35 * red }; }
+  if (i === 2) return { color: "#3b82f6", I: 0.7 * (1 - smooth((m - MQ.grab) / 0.4)) };
+  return { color: "#3b82f6", I: 0.7 };
+};
+const Lanes: React.FC<{ s: number; frame: number; blur?: number; solo?: number; lit?: boolean }> = ({ s, frame, blur = 0, solo = 0, lit = false }) => (
   <g>
     {/* close-up: only OBSESSION's lane; his floor runs on below so the next lane never peeks in */}
     {solo > 0 && <rect x={-200} y={FLOOR_Y} width={1480} height={1400} fill="#141418" opacity={solo} />}
@@ -359,14 +371,24 @@ const Lanes: React.FC<{ s: number; frame: number; blur?: number; solo?: number }
         <g key={i} opacity={i > 0 ? 1 - solo : 1}><Lane y={i * LANE_H} i={i} miles={milesAt(i, s)}
           ui={false} divider={solo < 0.5}>
           <Treadmill id={`v${i}`} belt={beltAt(i, frame)} screen={i === 0 ? "#ff7a2e" : i === 2 && mStop ? "#2a2d33" : "#6b7178"} />
+          {lit && (() => { const L = laneLight(i, s); return L.I > 0.01 && <MotivatedLight id={`ml${i}`} x={CONSOLE[0]} y={CONSOLE[1]} color={L.color} core={18} pool={330}
+            intensity={L.I} flicker={i === 0 ? 0.5 + 0.5 * Math.sin(s * 9) * Math.sin(s * 3.7) : 0} ceiling={{ y0: 0, y1: 260, opacity: 0.6, x0: -400, x1: 1480 }} />; })()}
+          {lit && <WallCastShadow id={`sh${i}`} light={CONSOLE} anchor={[RUN_X + p.dx, BELT_Y]} distance={70} opacity={0.42} blur={14}
+            render={() => <Stick x={RUN_X + p.dx} y={BELT_Y} s={LANE_S} look={RUNNER_LOOK[i]} footRoll={p.footF === undefined} footAngleF={p.footF} footAngleB={p.footB}
+              legsCustom={p.legs} armF={p.armF} armB={p.armB} lean={p.lean} tilt={p.tilt} eye={p.eye} />} />}
           {i === 0 && <BeltDrops s={s} frame={frame} />}
           {i === 0 && s - PRE > OC.buckle && <Treadmill id="v0fb" belt={0} front />}
           {i === 0 && blur > 1 && Array.from({ length: blur - 1 }, (_, k) => {
             const sk = s - (0.5 / 60) * (blur - 1 - k) / (blur - 1), q = runnerPose(0, sk, frame);
             return <g key={k} opacity={0.16 + 0.18 * (k / (blur - 1))}><Stick x={RUN_X + q.dx} y={BELT_Y} s={LANE_S} look={RUNNER_LOOK[0]} footRoll legsCustom={q.legs} armF={q.armF} armB={q.armB} lean={q.lean} tilt={q.tilt} eye={q.eye} /></g>;
           })}
-          <Stick x={RUN_X + p.dx} y={BELT_Y} s={LANE_S} look={RUNNER_LOOK[i]} footRoll={p.footF === undefined} footAngleF={p.footF} footAngleB={p.footB}
-            pin={i === 2 && mStop ? "FB" : undefined} legsCustom={p.legs} armF={p.armF} armB={p.armB} lean={p.lean} tilt={p.tilt} eye={p.eye} brow={p.brow} tear={p.tear} />
+          {(() => {
+            const hero = <Stick x={RUN_X + p.dx} y={BELT_Y} s={LANE_S} look={RUNNER_LOOK[i]} footRoll={p.footF === undefined} footAngleF={p.footF} footAngleB={p.footB}
+              pin={i === 2 && mStop ? "FB" : undefined} legsCustom={p.legs} armF={p.armF} armB={p.armB} lean={p.lean} tilt={p.tilt} eye={p.eye} brow={p.brow} tear={p.tear} />;
+            if (!lit || i !== 0) return hero;
+            const L = laneLight(0, s);
+            return <HeroRimLight id="rim0" color={L.color} dir={[CONSOLE[0] - RUN_X - p.dx, CONSOLE[1] - (BELT_Y - 250)]} strength={0.4 + 0.2 * L.I} width={3} ink={4}>{hero}</HeroRimLight>;   // thin: close-ups magnify it 3x
+          })()}
           {i === 0 && <ShoeMarks p={p} k={smooth((s - PRE - TOLL - 0.3) / 3)} />}
           {!(i === 0 && s - PRE > OC.buckle) && <Treadmill id={`v${i}f`} belt={0} front />}
         </Lane></g>
@@ -375,7 +397,8 @@ const Lanes: React.FC<{ s: number; frame: number; blur?: number; solo?: number }
   </g>
 );
 
-export const Day06Video: React.FC = () => {
+const V_KNEES = PRE + OC.knees;
+export const Day06Video: React.FC<{ lit?: boolean }> = ({ lit = false }) => {
   const frame = useCurrentFrame(), s = frame / 60;
   // block 1 (the-burst): WIDE, STATIC_DRIFT: zoom 1 -> 1.04, drift 10
   const blk = s < CUT_S[1] ? 0 : s < CUT_S[2] ? 1 : s < CUT_S[3] ? 2 : 3;
@@ -409,7 +432,12 @@ export const Day06Video: React.FC = () => {
     <AbsoluteFill style={{ background: "#141418" }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" shapeRendering="geometricPrecision" textRendering="geometricPrecision">
         <LifeCtx.Provider value={{ on: true, f: frame / 2 }}>
-          <Cam c={c}><Lanes s={s} frame={frame} blur={blk === 2 && z > 1.6 ? 7 : 0} solo={c01((z - 1.3) / 0.5)} /></Cam>
+          {(() => {
+            const cam = <Cam c={c}><Lanes s={s} frame={frame} blur={blk === 2 && z > 1.6 ? 7 : 0} solo={c01((z - 1.3) / 0.5)} lit={lit} /></Cam>;
+            if (!lit) return cam;
+            const cuts = [Math.ceil(CUT_S[2] * 60), Math.ceil(CUT_S[3] * 60), Math.ceil(V_KNEES * 60)];   // the two hard cuts + the knee impact
+            return <WhipBlur id="whip" frame={frame} cuts={cuts} frames={4} amount={16}>{cam}</WhipBlur>;
+          })()}
           {/* labels, mile badges and speech bubbles stay fixed on screen while the camera moves; tails follow the mouths */}
           {[0, 1, 2].map((i) => {
             const p = runnerPose(i, s, frame), a = (p.lean * Math.PI) / 180;   // tail to the back of the head (head centre 226 above the hip, radius 46)
