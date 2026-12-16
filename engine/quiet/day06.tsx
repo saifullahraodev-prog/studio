@@ -83,13 +83,16 @@ export const laneState = (i: number, sv: number): LaneState => {
 };
 
 /** Story-time miles (the counters): DISCIPLINE even, OBSESSION escalating, MOTIVATION fades and stops at 2.4. */
+/* Owner 2026-12-16: faster counters: OBSESSION hits 100 MI as he collapses, MOTIVATION stops at 10 MI. Same shapes as
+   the approved table, scaled: x 100/21.9 for OBSESSION and DISCIPLINE, MOTIVATION normalised to 10. */
+const MI_K = 100 / 21.9, MOT_STOP = 10;
 export const milesAt = (i: number, sv: number) => {
-  const s = Math.max(0, sv - PRE);
-  if (i === 1) return 0.5 * s;
-  if (i === 2) return s >= 9 ? 2.4 : (2.4 * (1 - Math.exp(-s / 2.2))) / (1 - Math.exp(-9 / 2.2));
-  if (s < 14) return 0.6 * s + (0.25 * s * s) / 14;
-  if (s < 24) return 11.9 + (s - 14);
-  return 21.9 + 0.375 * (s - 24);
+  const s = Math.max(0, sv - PRE), c = Math.min(s, C4);                   // OBSESSION's curve keys off the collapse beat
+  if (i === 1) return MI_K * 0.5 * s;
+  if (i === 2) return s >= 9 ? MOT_STOP : (MOT_STOP * (1 - Math.exp(-s / 2.2))) / (1 - Math.exp(-9 / 2.2));
+  if (s < 14) return MI_K * (0.6 * s + (0.25 * s * s) / 14);
+  if (s < C4) return MI_K * 11.9 + ((100 - MI_K * 11.9) * (c - 14)) / (C4 - 14);
+  return 100 + MI_K * 0.375 * (s - C4);
 };
 
 /* ---------- MOTIVATION quits (block 2, music seconds): tired jog -> stumble + grab the rail + hit stop -> the belt winds
@@ -189,12 +192,13 @@ const collapsePose = (m: number, frame: number, run: Pose): Pose => {
   const catchK = c01((m - OC.knees) / 0.35);
   const armF = mix2(run.armF, armTo(handW(1)), catchK), armB = mix2(run.armB, armTo(handW(-1)), catchK);
   const tilt = lerpN(lerpN(run.tilt, 12, k1), -20, k2) - 34 * k3 + 4 * surge * k3;   // the head comes up to look ahead
-  return { legs, armF, armB, lean, dx, tilt, eye: m > OC.prone && Math.sin(ph * Math.PI * 2) > 0.3 ? "shut" : "down",
+  return { legs, armF, armB, lean, dx, tilt, brow: 1, tear: m > OC.prone + 1 ? ((m - OC.prone - 1) / 3) % 1 : undefined,
+    eye: m < OC.knees + 0.4 ? "wide" : m > OC.prone && Math.sin(ph * Math.PI * 2) > -0.2 ? "shut" : "down",
     footF: k1 > 0.5 ? lerpN(70, 55, k3) : undefined, footB: k1 > 0.5 ? lerpN(74, 60, k3) : undefined };
 };
 type Pose = { legs: { F: [[number, number], [number, number]]; B: [[number, number], [number, number]]; off: number };
   armF: [[number, number], [number, number]]; armB: [[number, number], [number, number]]; lean: number; dx: number;
-  tilt: number; eye: "open" | "down" | "shut" | "wide"; footF?: number; footB?: number };
+  tilt: number; eye: "open" | "down" | "shut" | "wide"; footF?: number; footB?: number; brow?: number; tear?: number };
 /** One lane's runner pose at video second s. */
 export const runnerPose = (i: number, s: number, frame = Math.round(s * 60)): Pose => {
   const L = laneState(i, s), r = runCycle(L.t, L.effort), k = L.start;
@@ -207,7 +211,9 @@ export const runnerPose = (i: number, s: number, frame = Math.round(s * 60)): Po
   if (i === 0) {
     const toll = smooth((m - TOLL) / 1.5);
     const wob = toll * (3.2 * Math.sin(m * 2.3) + 1.6 * Math.sin(m * 5.1 + 1));
-    return { ...run, lean: run.lean + 2 * toll + wob, tilt: toll * (8 + 5 * Math.sin(m * 3.1)), eye: toll > 0.5 ? (Math.sin(m * 1.7) > 0.6 ? "shut" : "down") : "open" };
+    const strain = smooth((m - 9) / 5);                                  // the hurt shows from block 2 on, full in the toll
+    return { ...run, lean: run.lean + 2 * toll + wob, tilt: toll * (8 + 5 * Math.sin(m * 3.1)), brow: strain > 0.05 ? strain : undefined,
+      eye: toll > 0.4 ? (Math.sin(m * 1.7) > 0.35 ? "shut" : "wide") : strain > 0.5 ? "down" : "open" };
   }
   if (i !== 2) return run;
   if (m < MQ.stumble) {                                                   // tiring: head and arms drop as the effort fades
@@ -257,8 +263,9 @@ export const LINES: { lane: number; at: number; until: number; text: string }[] 
   const out: { lane: number; at: number; until: number; text: string }[] = [];
   B.forEach((blk, k) => blk.forEach(([lane, text], j) => {
     // block 1: while they stand before the drop, held until 1.6 s into the run; later blocks: 2 s before the cut
-    const until = k === 0 ? PRE + 1.6 : k < 3 ? CUT_S[k + 1] : END_S;
-    const at = k === 0 ? 0.25 + 0.25 * j : k === 1 && lane === 2 ? PRE + MQ.sit0 + 0.3 : k < 3 ? until - 2.0 + 0.25 * j : PRE + 31 + 0.5 * j;
+    // owner 2026-12-16: hold each caption ~2 s longer (block 1 stays 2 s more into the run; blocks 2-3 pop 4 s before the cut)
+    const until = k === 0 ? PRE + 3.6 : k < 3 ? CUT_S[k + 1] : END_S;
+    const at = k === 0 ? 0.25 + 0.25 * j : k === 1 && lane === 2 ? PRE + MQ.sit0 + 0.3 : k < 3 ? until - 4.0 + 0.25 * j : PRE + 31 + 0.5 * j;
     out.push({ lane, at, until, text });
   }));
   return out;
@@ -288,7 +295,7 @@ const LaneBubble: React.FC<{ i: number; s: number; mouth: [number, number] }> = 
 
 /* ---------- the toll (block 3): heat-orange strain marks bleeding through his shoes, and drops left on the belt that ride
    back with it and fall off the rear roller. Shoe angle mirrors Stick's footRoll so the marks sit on the shoes. ---------- */
-const HEAT = "#ff7a2e";
+const HEAT = "#ff7a2e", BLOOD = "#d0242a", BLOOD_D = "#8e1418";   // owner: the blood must read as red
 const rollDeg = (leg: [[number, number], [number, number]], off: number) => {
   const dx = leg[1][0] - leg[0][0], dy = leg[1][1] - leg[0][1], lift = c01((-(leg[1][1] + off) - 4) / 40);
   return ((Math.atan2(-dx, dy) * 180) / Math.PI) * lift;
@@ -298,12 +305,23 @@ const ShoeMarks: React.FC<{ p: Pose; k: number }> = ({ p, k }) => {
   const mark = (leg: [[number, number], [number, number]], j: number) => {
     const a = leg[1], r = (j === 1 ? p.footF : p.footB) ?? rollDeg(leg, p.legs.off);
     return <g key={j} transform={`translate(${RUN_X + p.dx + LANE_S * a[0]} ${BELT_Y + LANE_S * (a[1] + p.legs.off)}) scale(${LANE_S}) rotate(${r})`} opacity={k}>
-      <path d="M22,-17 C30,-19 38,-14 40,-8 C34,-6 27,-9 22,-17 Z" fill={HEAT} opacity={0.85} />
-      <path d="M-10,-4 C-6,-10 0,-9 2,-4 C-2,-1 -7,-1 -10,-4 Z" fill={HEAT} opacity={0.6} />
-      <path d="M-4,-24 q6,-8 14,-4" fill="none" stroke={HEAT} strokeWidth={3} strokeLinecap="round" opacity={0.7} />
+      <path d="M14,-19 C26,-23 40,-15 44,-6 C42,-2 30,-2 22,-6 C16,-9 12,-14 14,-19 Z" fill={BLOOD} />
+      <path d="M-11,-6 C-8,-14 2,-15 5,-7 C3,-2 -6,-1 -11,-6 Z" fill={BLOOD} opacity={0.9} />
+      <path d="M-12,-1 L44,-1" stroke={BLOOD_D} strokeWidth={4} strokeLinecap="round" />
+      <circle cx={30} cy={-12} r={3} fill={BLOOD_D} />
     </g>;
   };
-  return <g>{mark(p.legs.B, 0)}{mark(p.legs.F, 1)}</g>;
+  // blood running down each shin into the sock (along the last half of the lower leg)
+  const shin = (leg: [[number, number], [number, number]], j: number) => {
+    const W = (q: [number, number]): [number, number] => [RUN_X + p.dx + LANE_S * q[0], BELT_Y + LANE_S * (q[1] + p.legs.off)];
+    const kn = W(leg[0]), an = W(leg[1]), at = (u: number): [number, number] => [lerpN(kn[0], an[0], u), lerpN(kn[1], an[1], u)];
+    const a = at(0.5), b = at(0.96), d = at(0.72);
+    return <g key={`s${j}`} opacity={k * (j === 0 ? 0.75 : 1)}>
+      <path d={`M${a[0]},${a[1]} L${b[0]},${b[1]}`} stroke={BLOOD} strokeWidth={7 * LANE_S} strokeLinecap="round" />
+      <circle cx={d[0] + 5} cy={d[1]} r={4 * LANE_S} fill={BLOOD} />
+    </g>;
+  };
+  return <g>{shin(p.legs.B, 0)}{mark(p.legs.B, 0)}{shin(p.legs.F, 1)}{mark(p.legs.F, 1)}</g>;
 };
 /** Drops: one at some footfalls after the toll sets in; each rides back with the belt from where the foot landed. */
 const DROP_T0 = TOLL + 1.2;
@@ -312,14 +330,14 @@ const BeltDrops: React.FC<{ s: number; frame: number }> = ({ s, frame }) => {
   const m = s - PRE, out: React.ReactNode[] = [];
   const tNow = laneState(0, s).t;
   for (let k = Math.ceil(laneState(0, PRE + DROP_T0).t * 2); k / 2 <= tNow; k++) {
-    if ((k * 7) % 3 !== 0) continue;                                    // about one footfall in three
+    if ((k * 7) % 2 !== 0) continue;                                    // about one footfall in two
     const tk = k / 2, bk = tk - phaseJog(8) + 8, sk = PRE + bk * BEAT;   // that footfall's time (sprint cadence)
     if (sk - PRE < DROP_T0 || sk > s || sk - PRE > OC.buckle) continue;
     const fk = Math.round(sk * 60), leg = runCycle(tk, laneState(0, sk).effort).legs, foot = k % 2 === 0 ? leg.F[1] : leg.B[1];
     const x0 = RUN_X + LANE_S * (foot[0] + 22), x = x0 - (beltAt(0, frame) - beltAt(0, fk)) * PX_M;
     if (x < BX0 - 4 || x > BX1) continue;
     const r = 4 + ((k * 13) % 4);
-    out.push(<ellipse key={k} cx={x} cy={BELT_Y - 1} rx={r * 1.6} ry={r * 0.55} fill={HEAT} opacity={0.75 * c01((x - BX0 + 4) / 14)} />);
+    out.push(<ellipse key={k} cx={x} cy={BELT_Y - 1} rx={r * 2.2} ry={r * 0.7} fill={BLOOD} opacity={0.9 * c01((x - BX0 + 4) / 14)} />);
   }
   return m >= DROP_T0 ? <g>{out}</g> : null;
 };
@@ -344,7 +362,7 @@ const Lanes: React.FC<{ s: number; frame: number; blur?: number; solo?: number }
             return <g key={k} opacity={0.16 + 0.18 * (k / (blur - 1))}><Stick x={RUN_X + q.dx} y={BELT_Y} s={LANE_S} look={RUNNER_LOOK[0]} footRoll legsCustom={q.legs} armF={q.armF} armB={q.armB} lean={q.lean} tilt={q.tilt} eye={q.eye} /></g>;
           })}
           <Stick x={RUN_X + p.dx} y={BELT_Y} s={LANE_S} look={RUNNER_LOOK[i]} footRoll={p.footF === undefined} footAngleF={p.footF} footAngleB={p.footB}
-            pin={i === 2 && mStop ? "FB" : undefined} legsCustom={p.legs} armF={p.armF} armB={p.armB} lean={p.lean} tilt={p.tilt} eye={p.eye} />
+            pin={i === 2 && mStop ? "FB" : undefined} legsCustom={p.legs} armF={p.armF} armB={p.armB} lean={p.lean} tilt={p.tilt} eye={p.eye} brow={p.brow} tear={p.tear} />
           {i === 0 && <ShoeMarks p={p} k={smooth((s - PRE - TOLL - 0.3) / 3)} />}
           {!(i === 0 && s - PRE > OC.buckle) && <Treadmill id={`v${i}f`} belt={0} front />}
         </Lane></g>
