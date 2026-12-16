@@ -74,3 +74,11 @@ New sound effects, all **Pixabay Content License** (free, no attribution require
 fire_crackle ("Crackling Fire"), fire_roar ("Fire Sound"), river_flow ("Flowing Water"), flood_rush ("Flash Flood River"),
 wade_water ("Walking in deep water in tunnel"), heart_monitor ("Heart Monitor Beep"), church_bell ("Single Church Bell"),
 teen_sob ("Boy crying free sound", first 2 s).
+
+## Day 6 (TREADMILL / obsession, discipline, motivation): ELECTROSOULS + Pixabay sound effects (2026-12-16)
+
+Music: "ELECTROSOULS" by HARDX, NX!ZE, HRXSTAL, file supplied by the owner (used from 0:37.485, the riser into the first drop).
+Not a free-licence track: a YouTube Content ID claim is possible.
+
+New sound effect, **Pixabay Content License** (free, no attribution required); URL in `D:/shorts/_SoundLibrary/library.csv`:
+treadmill_hum ("20131202_Laufband_H2nXY", 28-34 s, low-passed and looped).
