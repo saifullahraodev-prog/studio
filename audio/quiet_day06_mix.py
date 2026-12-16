@@ -179,8 +179,8 @@ def design():
 CURVE = [
     (0.0, -2), (PRE - 0.15, -2), (PRE + 0.05, 0),                     # the build into the drop, the take-off on it
     (CUT[2] - 0.2, 0), (CUT[2] + 1.0, -3),                             # a touch lower under the toll
-    (CUT[3] - 0.25, -3), (CUT[3] + 0.05, -60),                         # silence as his legs go
-    (V(OC["payoff"]) - 0.1, -60), (V(OC["payoff"]) + 1.6, -4),         # back for the payoff
+    (CUT[3] - 0.25, -3),                                               # owner 2026-12-16: the music does NOT stop when he falls
+    (V(OC["payoff"]), -3), (V(OC["payoff"]) + 1.6, -4),                # carries on through the crawl into the payoff
     (TOTAL - 1.4, -4), (TOTAL, -40),
 ]
 
