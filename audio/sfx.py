@@ -980,3 +980,53 @@ def rain(sec=4.0):
 
 SOUNDS.update({"thunder": thunder, "zap": zap, "growl": growl, "rain": rain})
 GAINS.update({"thunder": 0.9, "zap": 0.55, "growl": 0.6, "rain": 0.22})
+
+
+# ── Short #18 (Lawnchair Larry): high-altitude wind, jet airliner pass, pellet gun, police siren, rope snap ──
+def wind(sec=4.0, seed=41):
+    """High, cold wind: a hollow band of noise that gusts slowly (good under the whole flight)."""
+    n = int(sec * SR); tt = _t(sec)
+    gust = 0.55 + 0.45 * np.sin(2 * np.pi * 0.23 * tt + 1) * np.sin(2 * np.pi * 0.11 * tt)
+    whistle = _bp(_noise(n), 700 + 0 * tt, 1500) * 0.5 * gust ** 2
+    body = _bp(_noise(n), 120, 900) * gust
+    return norm((body + whistle) * _env(n, 0.6, 0.8), 0.6)
+
+
+def jet(sec=3.0):
+    """A jet airliner passing: rising-then-falling roar with a whining turbine tone (doppler)."""
+    n = int(sec * SR); tt = _t(sec); m = tt / sec
+    env = np.exp(-((m - 0.45) / 0.22) ** 2)
+    roar = _bp(_noise(n), 150, 2500) * env * 1.2
+    f = 1800 * (1.12 - 0.24 * m)
+    whine = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.08 * env
+    return norm(roar + whine, 0.85)
+
+
+def pellet(sec=0.25):
+    """A pellet / air gun: a short dry 'pfft' crack with a tiny metallic click."""
+    n = int(sec * SR); tt = _t(sec)
+    puff = _bp(_noise(n), 800, 6000) * np.exp(-tt * 40)
+    click = np.sin(2 * np.pi * 3200 * tt) * np.exp(-tt * 120) * 0.4
+    return norm(puff + click, 0.8)
+
+
+def siren(sec=2.0):
+    """A police siren (wail) at a little distance."""
+    n = int(sec * SR); tt = _t(sec)
+    f = 950 + 350 * np.sin(2 * np.pi * 0.9 * tt - 1.2)
+    ph = np.cumsum(f) / SR
+    tone = np.sin(2 * np.pi * ph) * 0.6 + np.sin(4 * np.pi * ph) * 0.15
+    return norm(_lp(tone, 3500) * _env(n, 0.15, 0.5), 0.6)
+
+
+def snap(sec=0.5):
+    """A rope snapping under load: a sharp crack plus a fast whip-whoosh."""
+    n = int(sec * SR); tt = _t(sec)
+    crack = _bp(_noise(n), 1500, 9000) * np.exp(-tt * 60) * 1.4
+    whip = _bp(_noise(n), 300, 3000) * np.exp(-((tt - 0.08) / 0.05) ** 2) * 0.7
+    thud = np.sin(2 * np.pi * 90 * tt) * np.exp(-tt * 25) * 0.5
+    return norm(crack + whip + thud, 0.9)
+
+
+SOUNDS.update({"wind": wind, "jet": jet, "pellet": pellet, "siren": siren, "snap": snap})
+GAINS.update({"wind": 0.3, "jet": 0.5, "pellet": 0.6, "siren": 0.3, "snap": 0.8})

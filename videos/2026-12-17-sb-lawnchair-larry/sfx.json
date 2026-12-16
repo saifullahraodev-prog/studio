@@ -1,0 +1,20 @@
+{
+ "fps": 60,
+ "loop": true,
+ "track": "audio/music/maksymmalko-quirky-quirky-music-616896.mp3",
+ "track_start": 0,
+ "track_gain": 1.0,
+ "1": {"music": "light", "fx": [[0.0, "wind", 1.0, 3.8], [0.76, "pop", 0.6], [1.0, "jet", 0.9], [1.97, "whoosh", 0.7]]},
+ "2": {"music": "light", "fx": [[0.0, "whoosh", 0.5], [0.3, "pop", 0.4], [1.72, "creak", 0.3]]},
+ "3": {"music": "light", "fx": [[0.0, "jet", 0.35], [1.65, "whoosh", 0.5], [2.18, "stamp", 0.8]]},
+ "4": {"music": "light", "fx": [[0.34, "tick", 0.6], [0.6, "tick", 0.6], [0.86, "tick", 0.6], [1.12, "tick", 0.6], [1.38, "tick", 0.6], [1.64, "tick", 0.6], [1.9, "tick", 0.6], [2.16, "tick", 0.6], [2.42, "tick", 0.6], [2.62, "creak", 0.5]]},
+ "5": {"music": "light", "fx": [[0.43, "whoosh", 0.5], [1.85, "knock", 0.5], [1.55, "whoosh", 0.5], [2.95, "knock", 0.5], [2.41, "whoosh", 0.5], [3.8, "knock", 0.5], [3.62, "whoosh", 0.6], [4.12, "clang", 0.4], [4.18, "pop", 0.7]]},
+ "6": {"music": "light", "fx": [[0.78, "squeak", 0.4], [2.16, "pop", 0.6], [2.4, "pop", 0.6], [3.1, "squeak", 0.4]]},
+ "7": {"music": "tense", "fx": [[0.6, "creak", 0.5], [1.4, "creak", 0.7], [2.25, "snap", 1.0], [2.3, "whoosh", 0.8], [2.36, "boing", 0.4]]},
+ "8": {"music": "tense", "fx": [[0.0, "wind", 1.0, 4.2], [0.0, "riser", 0.6], [0.1, "whoosh", 0.8], [2.65, "ding", 0.5], [3.08, "crackle", 0.4]]},
+ "9": {"music": "light", "fx": [[0.0, "jet", 0.6], [0.82, "pop", 0.4], [1.33, "blip", 0.5], [1.52, "pop", 0.5]]},
+ "10": {"music": "light", "fx": [[0.0, "wind", 0.4, 2.6], [0.21, "pellet", 0.9], [0.28, "pop", 0.9], [0.54, "pellet", 0.9], [0.61, "pop", 0.9], [0.86, "pellet", 0.9], [0.93, "pop", 0.9], [1.66, "whoosh", 0.6]]},
+ "11": {"music": "tense", "fx": [[0.0, "wind", 0.5, 3.9], [1.98, "zap", 1.0], [2.0, "crackle", 0.7], [2.08, "pop", 0.5], [3.0, "zap", 0.6]]},
+ "12": {"music": "light", "fx": [[0.0, "siren", 0.8, 2.4], [1.47, "stamp", 0.8]]},
+ "13": {"music": "light", "fx": [[0.3, "ding", 0.4], [2.4, "wind", 0.6, 0.6]]}
+}

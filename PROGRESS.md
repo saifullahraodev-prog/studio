@@ -819,3 +819,6 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   overhead, automatic wrists (gravity droop + drag), `holdAt` hand/hang grips with pendulum swing, `feel()` face timelines (reaction
   blink, spring mouth, brow jump), `ant`/`crouch`/`kick`/`land`/`fly` for anticipation, impact and gravity. Rules: playbook 4c.
 - Check reel `RigLab` (old on top, v13 below): walk, sprint + stop, carry a can, lightning strike, swing + hit.
+- Short #18 Lawnchair Larry (owner-picked): voice 45.0 s, `engine/stick/larry.tsx` + `larry-kit.tsx` (lawn chair, 42-balloon cluster with pops,
+  jugs, airliner, Jeep, poles + wires, ranch houses, palms, eye chart, museum case), wind/jet/pellet/siren/snap in sfx.py, Pixabay
+  track "Quirky - Quirky Music" (owner-picked, not Content ID registered). 60 fps render: 44.7 s, -14.9 LUFS, clean, loops.

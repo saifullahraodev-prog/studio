@@ -1,0 +1,587 @@
+[
+ {
+  "word": " This",
+  "start": 0.0,
+  "end": 0.2
+ },
+ {
+  "word": " man",
+  "start": 0.2,
+  "end": 0.5
+ },
+ {
+  "word": " is",
+  "start": 0.5,
+  "end": 0.78
+ },
+ {
+  "word": " sixteen",
+  "start": 0.78,
+  "end": 1.24
+ },
+ {
+  "word": " thousand",
+  "start": 1.292,
+  "end": 1.803
+ },
+ {
+  "word": " feet",
+  "start": 1.86,
+  "end": 2.12
+ },
+ {
+  "word": " up.",
+  "start": 2.12,
+  "end": 2.38
+ },
+ {
+  "word": " In",
+  "start": 2.38,
+  "end": 2.76
+ },
+ {
+  "word": " a",
+  "start": 2.76,
+  "end": 2.88
+ },
+ {
+  "word": " lawn",
+  "start": 2.88,
+  "end": 3.06
+ },
+ {
+  "word": " chair.",
+  "start": 3.06,
+  "end": 3.42
+ },
+ {
+  "word": " Larry",
+  "start": 3.9,
+  "end": 4.16
+ },
+ {
+  "word": " Walters,",
+  "start": 4.16,
+  "end": 4.62
+ },
+ {
+  "word": " Los",
+  "start": 4.94,
+  "end": 5.1
+ },
+ {
+  "word": " Angeles,",
+  "start": 5.1,
+  "end": 5.46
+ },
+ {
+  "word": " 1982.",
+  "start": 5.64,
+  "end": 6.14
+ },
+ {
+  "word": " He",
+  "start": 6.66,
+  "end": 6.9
+ },
+ {
+  "word": " dreamed",
+  "start": 6.9,
+  "end": 7.24
+ },
+ {
+  "word": " of",
+  "start": 7.24,
+  "end": 7.42
+ },
+ {
+  "word": " flying.",
+  "start": 7.42,
+  "end": 7.72
+ },
+ {
+  "word": " Bad",
+  "start": 8.2,
+  "end": 8.36
+ },
+ {
+  "word": " eyesight",
+  "start": 8.36,
+  "end": 8.68
+ },
+ {
+  "word": " grounded",
+  "start": 8.68,
+  "end": 9.36
+ },
+ {
+  "word": " him.",
+  "start": 9.36,
+  "end": 9.64
+ },
+ {
+  "word": " So",
+  "start": 9.96,
+  "end": 10.12
+ },
+ {
+  "word": " he",
+  "start": 10.12,
+  "end": 10.28
+ },
+ {
+  "word": " ties",
+  "start": 10.28,
+  "end": 10.56
+ },
+ {
+  "word": " forty-two",
+  "start": 10.56,
+  "end": 11.082
+ },
+ {
+  "word": " weather",
+  "start": 11.14,
+  "end": 11.52
+ },
+ {
+  "word": " balloons",
+  "start": 11.52,
+  "end": 11.9
+ },
+ {
+  "word": " to",
+  "start": 11.9,
+  "end": 12.14
+ },
+ {
+  "word": " a",
+  "start": 12.14,
+  "end": 12.3
+ },
+ {
+  "word": " lawn",
+  "start": 12.3,
+  "end": 12.5
+ },
+ {
+  "word": " chair.",
+  "start": 12.5,
+  "end": 12.88
+ },
+ {
+  "word": " He",
+  "start": 13.14,
+  "end": 13.34
+ },
+ {
+  "word": " packs",
+  "start": 13.34,
+  "end": 13.58
+ },
+ {
+  "word": " sandwiches,",
+  "start": 13.58,
+  "end": 14.14
+ },
+ {
+  "word": " a",
+  "start": 14.58,
+  "end": 14.66
+ },
+ {
+  "word": " parachute,",
+  "start": 14.66,
+  "end": 15.04
+ },
+ {
+  "word": " a",
+  "start": 15.44,
+  "end": 15.56
+ },
+ {
+  "word": " radio...",
+  "start": 15.56,
+  "end": 15.92
+ },
+ {
+  "word": " and",
+  "start": 16.5,
+  "end": 17.06
+ },
+ {
+  "word": " a",
+  "start": 17.06,
+  "end": 17.26
+ },
+ {
+  "word": " pellet",
+  "start": 17.26,
+  "end": 17.56
+ },
+ {
+  "word": " gun.",
+  "start": 17.56,
+  "end": 17.8
+ },
+ {
+  "word": " The",
+  "start": 18.48,
+  "end": 18.58
+ },
+ {
+  "word": " plan:",
+  "start": 18.58,
+  "end": 18.82
+ },
+ {
+  "word": " float",
+  "start": 19.22,
+  "end": 19.56
+ },
+ {
+  "word": " up",
+  "start": 19.56,
+  "end": 19.7
+ },
+ {
+  "word": " gently,",
+  "start": 19.7,
+  "end": 19.98
+ },
+ {
+  "word": " then",
+  "start": 20.36,
+  "end": 20.58
+ },
+ {
+  "word": " shoot",
+  "start": 20.58,
+  "end": 20.88
+ },
+ {
+  "word": " balloons",
+  "start": 20.88,
+  "end": 21.3
+ },
+ {
+  "word": " to",
+  "start": 21.3,
+  "end": 21.5
+ },
+ {
+  "word": " come",
+  "start": 21.5,
+  "end": 21.66
+ },
+ {
+  "word": " down.",
+  "start": 21.66,
+  "end": 21.88
+ },
+ {
+  "word": " Then",
+  "start": 22.4,
+  "end": 22.86
+ },
+ {
+  "word": " the",
+  "start": 23.48,
+  "end": 23.7
+ },
+ {
+  "word": " rope",
+  "start": 23.7,
+  "end": 23.92
+ },
+ {
+  "word": " to",
+  "start": 23.92,
+  "end": 24.14
+ },
+ {
+  "word": " his",
+  "start": 24.14,
+  "end": 24.24
+ },
+ {
+  "word": " Jeep",
+  "start": 24.24,
+  "end": 24.56
+ },
+ {
+  "word": " snaps.",
+  "start": 24.56,
+  "end": 24.9
+ },
+ {
+  "word": " He",
+  "start": 25.4,
+  "end": 25.56
+ },
+ {
+  "word": " shoots",
+  "start": 25.56,
+  "end": 25.84
+ },
+ {
+  "word": " straight",
+  "start": 25.84,
+  "end": 26.3
+ },
+ {
+  "word": " up.",
+  "start": 26.3,
+  "end": 26.6
+ },
+ {
+  "word": " Sixteen",
+  "start": 26.6,
+  "end": 27.197
+ },
+ {
+  "word": " thousand",
+  "start": 27.263,
+  "end": 27.926
+ },
+ {
+  "word": " feet.",
+  "start": 28.0,
+  "end": 28.36
+ },
+ {
+  "word": " Freezing.",
+  "start": 28.36,
+  "end": 29.08
+ },
+ {
+  "word": " Airline",
+  "start": 29.68,
+  "end": 30.06
+ },
+ {
+  "word": " pilots",
+  "start": 30.06,
+  "end": 30.32
+ },
+ {
+  "word": " report",
+  "start": 30.32,
+  "end": 30.64
+ },
+ {
+  "word": " a",
+  "start": 30.64,
+  "end": 30.9
+ },
+ {
+  "word": " man",
+  "start": 30.9,
+  "end": 31.16
+ },
+ {
+  "word": " in",
+  "start": 31.16,
+  "end": 31.48
+ },
+ {
+  "word": " a",
+  "start": 31.48,
+  "end": 31.6
+ },
+ {
+  "word": " lawn",
+  "start": 31.6,
+  "end": 31.84
+ },
+ {
+  "word": " chair.",
+  "start": 31.84,
+  "end": 32.18
+ },
+ {
+  "word": " He",
+  "start": 32.72,
+  "end": 32.84
+ },
+ {
+  "word": " pops",
+  "start": 32.84,
+  "end": 33.06
+ },
+ {
+  "word": " a",
+  "start": 33.06,
+  "end": 33.28
+ },
+ {
+  "word": " few",
+  "start": 33.28,
+  "end": 33.36
+ },
+ {
+  "word": " balloons.",
+  "start": 33.36,
+  "end": 33.62
+ },
+ {
+  "word": " Then",
+  "start": 33.96,
+  "end": 34.14
+ },
+ {
+  "word": " he",
+  "start": 34.14,
+  "end": 34.34
+ },
+ {
+  "word": " drops",
+  "start": 34.34,
+  "end": 34.6
+ },
+ {
+  "word": " the",
+  "start": 34.6,
+  "end": 34.8
+ },
+ {
+  "word": " gun.",
+  "start": 34.8,
+  "end": 35.0
+ },
+ {
+  "word": " He",
+  "start": 35.4,
+  "end": 35.64
+ },
+ {
+  "word": " drifts",
+  "start": 35.64,
+  "end": 35.94
+ },
+ {
+  "word": " down...",
+  "start": 35.94,
+  "end": 36.28
+ },
+ {
+  "word": " right",
+  "start": 36.28,
+  "end": 36.8
+ },
+ {
+  "word": " into",
+  "start": 36.8,
+  "end": 37.16
+ },
+ {
+  "word": " power",
+  "start": 37.16,
+  "end": 37.5
+ },
+ {
+  "word": " lines.",
+  "start": 37.5,
+  "end": 38.0
+ },
+ {
+  "word": " The",
+  "start": 38.2,
+  "end": 38.28
+ },
+ {
+  "word": " lights",
+  "start": 38.28,
+  "end": 38.56
+ },
+ {
+  "word": " go",
+  "start": 38.56,
+  "end": 38.76
+ },
+ {
+  "word": " out.",
+  "start": 38.76,
+  "end": 39.04
+ },
+ {
+  "word": " Police",
+  "start": 39.36,
+  "end": 39.58
+ },
+ {
+  "word": " are",
+  "start": 39.58,
+  "end": 39.78
+ },
+ {
+  "word": " waiting.",
+  "start": 39.78,
+  "end": 40.0
+ },
+ {
+  "word": " The",
+  "start": 40.3,
+  "end": 40.38
+ },
+ {
+  "word": " FAA",
+  "start": 40.38,
+  "end": 40.76
+ },
+ {
+  "word": " fines",
+  "start": 40.76,
+  "end": 41.192
+ },
+ {
+  "word": " him.",
+  "start": 41.24,
+  "end": 41.48
+ },
+ {
+  "word": " And",
+  "start": 41.88,
+  "end": 42.06
+ },
+ {
+  "word": " today,",
+  "start": 42.06,
+  "end": 42.38
+ },
+ {
+  "word": " that",
+  "start": 42.5,
+  "end": 42.6
+ },
+ {
+  "word": " lawn",
+  "start": 42.6,
+  "end": 42.84
+ },
+ {
+  "word": " chair",
+  "start": 42.84,
+  "end": 43.16
+ },
+ {
+  "word": " is",
+  "start": 43.16,
+  "end": 43.52
+ },
+ {
+  "word": " in",
+  "start": 43.52,
+  "end": 43.76
+ },
+ {
+  "word": " the",
+  "start": 43.76,
+  "end": 43.94
+ },
+ {
+  "word": " Smithsonian.",
+  "start": 43.94,
+  "end": 44.3
+ }
+]
