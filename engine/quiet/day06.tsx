@@ -4,7 +4,7 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { W, H } from "./kit";
 import { Stick } from "./day01-cast";
 import { runCycle, runStride } from "./day04-cast";
-import { LifeCtx, sp, stag } from "./motion";
+import { LifeCtx, camEase, sp, stag } from "./motion";
 import { walkGait } from "./gait";
 import { elbow } from "./exercise";
 import { SITFLOOR } from "./day05-cast";
@@ -66,10 +66,16 @@ const phaseObs = (b: number) => (b < 8 ? phaseJog(b) : phaseJog(8) + (b - 8));
 const phaseMot = (b: number) => (b < 8 ? phaseSprint(b) : phaseSprint(8) + 0.5 * (b - 8));
 
 export type LaneState = { t: number; effort: number; start: number };
+/** Block 3 starts here (music seconds). */
+export const TOLL = 30 * BEAT;
 /** Effort (stride size / knee lift) per lane at video second s. start = 0..1 blend from standing into the run. */
 export const laneState = (i: number, sv: number): LaneState => {
   const s = Math.max(0, sv - PRE), b = s / BEAT, start = sv < PRE ? 0 : smooth(b / (i === 2 ? 1 : 2));
-  if (i === 0) return { t: phaseObs(b), effort: lerpN(0.5, 0.75, c01(s / 5)) + 0.25 * c01((s - 5) / 9), start };
+  if (i === 0) {
+    const t = phaseObs(b), base = lerpN(0.5, 0.75, c01(s / 5)) + 0.25 * c01((s - 5) / 9);
+    const toll = smooth((s - TOLL) / 1.5);                              // block 3: one leg weaker -> uneven strides
+    return { t, effort: base * (1 - toll * (0.08 + 0.07 * Math.cos(2 * Math.PI * t))), start };
+  }
   if (i === 1) return { t: phaseJog(b), effort: 0.55, start };
   const burst = 0.95 * smooth(b / 1.2), fade = 1 - 0.65 * smooth((s - 2.6) / 4.6);
   return { t: phaseMot(b), effort: Math.max(0.3, burst * fade), start };
@@ -139,8 +145,13 @@ export const runnerPose = (i: number, s: number, frame = Math.round(s * 60)): Po
   const armF = mix2([[6, -290], [8, -212]], r.armF, k), armB = mix2([[-6, -290], [-4, -212]], r.armB, k);
   const fwd = i === 2 ? 70 * c01((L.effort - 0.55) / 0.4) * k : 0;          // MOTIVATION surges toward the console
   const run: Pose = { legs, armF, armB, lean: r.lean * k, dx: fwd, tilt: 0, eye: "open" };
-  if (i !== 2) return run;
   const m = s - PRE;
+  if (i === 0) {
+    const toll = smooth((m - TOLL) / 1.5);
+    const wob = toll * (3.2 * Math.sin(m * 2.3) + 1.6 * Math.sin(m * 5.1 + 1));
+    return { ...run, lean: run.lean + 2 * toll + wob, tilt: toll * (8 + 5 * Math.sin(m * 3.1)), eye: toll > 0.5 ? (Math.sin(m * 1.7) > 0.6 ? "shut" : "down") : "open" };
+  }
+  if (i !== 2) return run;
   if (m < MQ.stumble) {                                                   // tiring: head and arms drop as the effort fades
     const tired = smooth((m - 4) / 3.5);
     return { ...run, tilt: 10 * tired, eye: tired > 0.5 ? "down" : "open", lean: run.lean - 3 * tired };
@@ -217,19 +228,67 @@ const LaneBubble: React.FC<{ i: number; s: number; mouth: [number, number] }> = 
   return <Pop t={(s - L.at) / 0.25} cx={BUB_X + BUB_W} cy={BUB_Y + 60}><SideBubble rows={rows} mouth={mouth} /></Pop>;
 };
 
-/** The three lanes at video second s (frame for the belts). */
-const Lanes: React.FC<{ s: number; frame: number }> = ({ s, frame }) => (
+/* ---------- the toll (block 3): heat-orange strain marks bleeding through his shoes, and drops left on the belt that ride
+   back with it and fall off the rear roller. Shoe angle mirrors Stick's footRoll so the marks sit on the shoes. ---------- */
+const HEAT = "#ff7a2e";
+const rollDeg = (leg: [[number, number], [number, number]], off: number) => {
+  const dx = leg[1][0] - leg[0][0], dy = leg[1][1] - leg[0][1], lift = c01((-(leg[1][1] + off) - 4) / 40);
+  return ((Math.atan2(-dx, dy) * 180) / Math.PI) * lift;
+};
+const ShoeMarks: React.FC<{ p: Pose; k: number }> = ({ p, k }) => {
+  if (k <= 0) return null;
+  const mark = (leg: [[number, number], [number, number]], j: number) => {
+    const a = leg[1], r = rollDeg(leg, p.legs.off);
+    return <g key={j} transform={`translate(${RUN_X + p.dx + LANE_S * a[0]} ${BELT_Y + LANE_S * (a[1] + p.legs.off)}) scale(${LANE_S}) rotate(${r})`} opacity={k}>
+      <path d="M22,-17 C30,-19 38,-14 40,-8 C34,-6 27,-9 22,-17 Z" fill={HEAT} opacity={0.85} />
+      <path d="M-10,-4 C-6,-10 0,-9 2,-4 C-2,-1 -7,-1 -10,-4 Z" fill={HEAT} opacity={0.6} />
+      <path d="M-4,-24 q6,-8 14,-4" fill="none" stroke={HEAT} strokeWidth={3} strokeLinecap="round" opacity={0.7} />
+    </g>;
+  };
+  return <g>{mark(p.legs.B, 0)}{mark(p.legs.F, 1)}</g>;
+};
+/** Drops: one at some footfalls after the toll sets in; each rides back with the belt from where the foot landed. */
+const DROP_T0 = TOLL + 1.2;
+const BX0 = 250 + 30, BX1 = DECK_X1 - 60;
+const BeltDrops: React.FC<{ s: number; frame: number }> = ({ s, frame }) => {
+  const m = s - PRE, out: React.ReactNode[] = [];
+  const tNow = laneState(0, s).t;
+  for (let k = Math.ceil(laneState(0, PRE + DROP_T0).t * 2); k / 2 <= tNow; k++) {
+    if ((k * 7) % 3 !== 0) continue;                                    // about one footfall in three
+    const tk = k / 2, bk = tk - phaseJog(8) + 8, sk = PRE + bk * BEAT;   // that footfall's time (sprint cadence)
+    if (sk - PRE < DROP_T0 || sk > s) continue;
+    const fk = Math.round(sk * 60), leg = runCycle(tk, laneState(0, sk).effort).legs, foot = k % 2 === 0 ? leg.F[1] : leg.B[1];
+    const x0 = RUN_X + LANE_S * (foot[0] + 22), x = x0 - (beltAt(0, frame) - beltAt(0, fk)) * PX_M;
+    if (x < BX0 - 4 || x > BX1) continue;
+    const r = 4 + ((k * 13) % 4);
+    out.push(<ellipse key={k} cx={x} cy={BELT_Y - 1} rx={r * 1.6} ry={r * 0.55} fill={HEAT} opacity={0.75 * c01((x - BX0 + 4) / 14)} />);
+  }
+  return m >= DROP_T0 ? <g>{out}</g> : null;
+};
+
+/** The three lanes at video second s (frame for the belts). blur = how many shutter samples to draw for OBSESSION
+ *  (close-ups only: fast limbs at high zoom strobe without it; same 180-degree shutter as the rope). */
+const Lanes: React.FC<{ s: number; frame: number; blur?: number; solo?: number }> = ({ s, frame, blur = 0, solo = 0 }) => (
   <g>
+    {/* close-up: only OBSESSION's lane; his floor runs on below so the next lane never peeks in */}
+    {solo > 0 && <rect x={-200} y={FLOOR_Y} width={1480} height={1400} fill="#141418" opacity={solo} />}
     {[0, 1, 2].map((i) => {
+      if (i > 0 && solo >= 1) return null;
       const p = runnerPose(i, s, frame), mStop = s - PRE > MQ.grab;
       return (
-        <Lane key={i} y={i * LANE_H} i={i} miles={milesAt(i, s)}
-          ui={false}>
+        <g key={i} opacity={i > 0 ? 1 - solo : 1}><Lane y={i * LANE_H} i={i} miles={milesAt(i, s)}
+          ui={false} divider={solo < 0.5}>
           <Treadmill id={`v${i}`} belt={beltAt(i, frame)} screen={i === 0 ? "#ff7a2e" : i === 2 && mStop ? "#2a2d33" : "#6b7178"} />
+          {i === 0 && <BeltDrops s={s} frame={frame} />}
+          {i === 0 && blur > 1 && Array.from({ length: blur - 1 }, (_, k) => {
+            const sk = s - (0.5 / 60) * (blur - 1 - k) / (blur - 1), q = runnerPose(0, sk, frame);
+            return <g key={k} opacity={0.16 + 0.18 * (k / (blur - 1))}><Stick x={RUN_X + q.dx} y={BELT_Y} s={LANE_S} look={RUNNER_LOOK[0]} footRoll legsCustom={q.legs} armF={q.armF} armB={q.armB} lean={q.lean} tilt={q.tilt} eye={q.eye} /></g>;
+          })}
           <Stick x={RUN_X + p.dx} y={BELT_Y} s={LANE_S} look={RUNNER_LOOK[i]} footRoll={p.footF === undefined} footAngleF={p.footF} footAngleB={p.footB}
             pin={i === 2 && mStop ? "FB" : undefined} legsCustom={p.legs} armF={p.armF} armB={p.armB} lean={p.lean} tilt={p.tilt} eye={p.eye} />
+          {i === 0 && <ShoeMarks p={p} k={smooth((s - PRE - TOLL - 0.3) / 3)} />}
           <Treadmill id={`v${i}f`} belt={0} front />
-        </Lane>
+        </Lane></g>
       );
     })}
   </g>
@@ -241,18 +300,28 @@ export const Day06Video: React.FC = () => {
   const blk = s < CUT_S[1] ? 0 : s < CUT_S[2] ? 1 : s < CUT_S[3] ? 2 : 3;
   const u = (s - CUT_S[blk]) / ((blk < 3 ? CUT_S[blk + 1] : END_S) - CUT_S[blk]);
   // block 2 cuts back to the full frame and creeps in again (a full-height zoom past ~1.04 would clip the top lane's head)
-  const z = blk === 0 ? 1 + 0.04 * u : blk === 1 ? 1.0 + 0.03 * u : 1.02, at: [number, number] = [W / 2, H / 2];
-  const c = camXf(s, z, at, 10);
+  let z = blk === 0 ? 1 + 0.04 * u : blk === 1 ? 1.0 + 0.03 * u : 1.02, at: [number, number] = [W / 2, H / 2], drift = 10;
+  if (blk === 2) {
+    // the toll: hard cut to a CU on his shoes (SLOW_ZOOM 1.55 -> 1.77), then the camera eases out to all three lanes
+    // (a lane is a third of the frame, so the shoes need ~3.4x where a full-frame CU would be 1.55x)
+    const m = s - PRE, FEET: [number, number] = [RUN_X - 30, BELT_Y - 70], CU_END = 19.0, OUT = 1.6;
+    const zin = 2.9 * Math.pow(1.14, c01((m - TOLL) / (CU_END - TOLL))), k = camEase(c01((m - CU_END) / OUT));
+    z = Math.exp(lerpN(Math.log(zin), Math.log(1.02), k));
+    at = [lerpN(FEET[0], W / 2, k), lerpN(FEET[1], H / 2, k)];
+    drift = lerpN(6, 10, k);
+  }
+  const c = camXf(s, z, at, drift);
+  const uiO = (i: number) => (i === 0 ? 1 : c01((1.3 - z) / 0.25));     // in the close-up only OBSESSION's label + badge show
   return (
     <AbsoluteFill style={{ background: "#141418" }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" shapeRendering="geometricPrecision" textRendering="geometricPrecision">
         <LifeCtx.Provider value={{ on: true, f: frame / 2 }}>
-          <Cam c={c}><Lanes s={s} frame={frame} /></Cam>
+          <Cam c={c}><Lanes s={s} frame={frame} blur={z > 1.6 ? 7 : 0} solo={c01((z - 1.4) / 0.8)} /></Cam>
           {/* labels, mile badges and speech bubbles stay fixed on screen while the camera moves; tails follow the mouths */}
           {[0, 1, 2].map((i) => {
             const p = runnerPose(i, s, frame), a = (p.lean * Math.PI) / 180;   // tail to the back of the head (head centre 226 above the hip, radius 46)
             const m = c.toScreen([RUN_X + p.dx + LANE_S * (4 + 226 * Math.sin(a) - 40), i * LANE_H + BELT_Y + LANE_S * (-214 - 226 * Math.cos(a) + 6 + p.legs.off)]);
-            return <g key={i}><LaneUi y={i * LANE_H} i={i} miles={milesAt(i, s)} />
+            return <g key={i} opacity={uiO(i)}><LaneUi y={i * LANE_H} i={i} miles={milesAt(i, s)} />
               <g transform={`translate(0 ${i * LANE_H})`}><LaneBubble i={i} s={s} mouth={[m[0], m[1] - i * LANE_H]} /></g></g>;
           })}
         </LifeCtx.Provider>

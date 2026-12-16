@@ -84,7 +84,7 @@ export const LaneUi: React.FC<{ y: number; i: number; miles: number }> = ({ y, i
     </g>
   );
 };
-export const Lane: React.FC<{ y: number; i: number; miles: number; children?: React.ReactNode; over?: React.ReactNode; ui?: boolean }> = ({ y, i, miles, children, over, ui = true }) => {
+export const Lane: React.FC<{ y: number; i: number; miles: number; children?: React.ReactNode; over?: React.ReactNode; ui?: boolean; divider?: boolean }> = ({ y, i, miles, children, over, ui = true, divider = true }) => {
   const L = LANES[i];
   return (
     <g transform={`translate(0 ${y})`}>
@@ -93,7 +93,7 @@ export const Lane: React.FC<{ y: number; i: number; miles: number; children?: Re
       {children}
       {ui && <LaneUi y={0} i={i} miles={miles} />}
       {over}
-      {i < 2 && <rect x={0} y={LANE_H - 2} width={LANE_W} height={4} fill="#2e3138" />}
+      {divider && i < 2 && <rect x={0} y={LANE_H - 2} width={LANE_W} height={4} fill="#2e3138" />}
     </g>
   );
 };
