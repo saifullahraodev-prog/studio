@@ -359,7 +359,8 @@ export const Day06Video: React.FC = () => {
   const blk = s < CUT_S[1] ? 0 : s < CUT_S[2] ? 1 : s < CUT_S[3] ? 2 : 3;
   const u = (s - CUT_S[blk]) / ((blk < 3 ? CUT_S[blk + 1] : END_S) - CUT_S[blk]);
   // block 2 cuts back to the full frame and creeps in again (a full-height zoom past ~1.04 would clip the top lane's head)
-  let z = blk === 0 ? 1 + 0.04 * u : blk === 1 ? 1.0 + 0.03 * u : 1.02, at: [number, number] = [W / 2, H / 2], drift = 10;
+  // blocks 1-2: one continuous slow creep (a 4% zoom jump at the 5.16 s cut read as a twitch with all lanes in view)
+  let z = blk === 0 ? 1 + 0.02 * u : blk === 1 ? 1.02 + 0.015 * u : 1.02, at: [number, number] = [W / 2, H / 2], drift = 10;
   if (blk === 2) {
     // the toll: hard cut to a CU on his shoes (SLOW_ZOOM 1.55 -> 1.77), then the camera eases out to all three lanes
     // (a lane is a third of the frame, so the shoes need ~3.4x where a full-frame CU would be 1.55x)
