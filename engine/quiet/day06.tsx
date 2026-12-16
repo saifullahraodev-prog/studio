@@ -192,8 +192,8 @@ const collapsePose = (m: number, frame: number, run: Pose): Pose => {
   const catchK = c01((m - OC.knees) / 0.35);
   const armF = mix2(run.armF, armTo(handW(1)), catchK), armB = mix2(run.armB, armTo(handW(-1)), catchK);
   const tilt = lerpN(lerpN(run.tilt, 12, k1), -20, k2) - 34 * k3 + 4 * surge * k3;   // the head comes up to look ahead
-  return { legs, armF, armB, lean, dx, tilt, brow: 1, tear: m > OC.prone + 1 ? ((m - OC.prone - 1) / 3) % 1 : undefined,
-    eye: m < OC.knees + 0.4 ? "wide" : m > OC.prone && Math.sin(ph * Math.PI * 2) > -0.2 ? "shut" : "down",
+  return { legs, armF, armB, lean, dx, tilt, brow: -1,                   // angry: glaring ahead while he drags, squeezing on each pull
+    eye: m < OC.knees + 0.4 ? "wide" : m > OC.prone && Math.sin(ph * Math.PI * 2) > 0.6 ? "shut" : "down",
     footF: k1 > 0.5 ? lerpN(70, 55, k3) : undefined, footB: k1 > 0.5 ? lerpN(74, 60, k3) : undefined };
 };
 type Pose = { legs: { F: [[number, number], [number, number]]; B: [[number, number], [number, number]]; off: number };
@@ -211,9 +211,11 @@ export const runnerPose = (i: number, s: number, frame = Math.round(s * 60)): Po
   if (i === 0) {
     const toll = smooth((m - TOLL) / 1.5);
     const wob = toll * (3.2 * Math.sin(m * 2.3) + 1.6 * Math.sin(m * 5.1 + 1));
-    const strain = smooth((m - 9) / 5);                                  // the hurt shows from block 2 on, full in the toll
-    return { ...run, lean: run.lean + 2 * toll + wob, tilt: toll * (8 + 5 * Math.sin(m * 3.1)), brow: strain > 0.05 ? strain : undefined,
-      eye: toll > 0.4 ? (Math.sin(m * 1.7) > 0.35 ? "shut" : "wide") : strain > 0.5 ? "down" : "open" };
+    // owner 2026-12-16: OBSESSION is ANGRY, not hurt: frustrated brows (inner ends down) from block 2 on, a narrowed
+    // glare, and in the toll a hard squeeze of the eyes now and then as he forces each stride
+    const anger = smooth((m - 9) / 5);
+    return { ...run, lean: run.lean + 2 * toll + wob, tilt: toll * (8 + 5 * Math.sin(m * 3.1)), brow: anger > 0.05 ? -anger : undefined,
+      eye: toll > 0.4 && Math.sin(m * 1.7) > 0.7 ? "shut" : anger > 0.3 ? "down" : "open" };
   }
   if (i !== 2) return run;
   if (m < MQ.stumble) {                                                   // tiring: head and arms drop as the effort fades
