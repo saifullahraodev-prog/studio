@@ -9,7 +9,7 @@ export type Trait = "scarf" | "aviator" | "professor" | "none";
 export const ACCENT: Record<Trait, string> = { scarf: "#D7263D", aviator: "#F2A007", professor: "#1F8A8A", none: "#D7263D" };
 export const TRAIT_NAME: Record<Trait, string> = { scarf: "THE SCARF", aviator: "THE AVIATOR", professor: "THE PROFESSOR", none: "" };
 // costume kit for the story cast (the star keeps his scarf; everyone else is told apart by hat + shirt)
-export type Hat = "none" | "bowler" | "top" | "miner" | "cap" | "hood" | "army" | "medic" | "lady" | "driver" | "navy" | "newsboy" | "chef" | "victorian" | "flat" | "ranger";
+export type Hat = "none" | "bowler" | "top" | "miner" | "cap" | "hood" | "army" | "medic" | "lady" | "driver" | "navy" | "newsboy" | "chef" | "victorian" | "flat" | "ranger" | "veil";
 // v9 scene light: dir = +1 light from screen right, -1 from screen left; rim = rim-light colour; long = cast shadow length (0..1)
 export const LightCtx = React.createContext<{ dir: number; rim: string; op: number; long: number } | null>(null);
 // v9 storyboard hand check: characters with both hands on the same side of the body get a red ring (unless twoHands)
@@ -312,6 +312,12 @@ export const HatArt: React.FC<{ hat: Hat; lamp: number; id: string }> = ({ hat, 
     case "medic": return <g><path d="M-80 -20 Q -80 -112 2 -114 Q 84 -112 84 -20 Z" fill="#6B7050" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
       <path d="M-96 -18 H 100" stroke={INK} strokeWidth={9} strokeLinecap="round" />
       <circle cx={10} cy={-66} r={28} fill="#ffffff" stroke={INK} strokeWidth={4} /><path d="M10 -84 V -48 M-8 -66 H 28" stroke={ACCENT.none} strokeWidth={11} /></g>;
+    // WWI VAD nurse headdress (Short #19): white cap + forehead band with a small red cross, cloth draped down the back of the head
+    case "veil": return <g>
+      <path d="M-62 -70 Q -112 -10 -100 70 Q -70 96 -30 84 Q -46 10 -20 -48 Z" fill="#F4F1E8" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M-82 -34 Q -78 -112 2 -114 Q 74 -112 84 -44 Q 0 -72 -82 -34 Z" fill="#FBFBF6" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M-84 -36 Q 0 -74 86 -46 L 84 -30 Q 0 -56 -82 -20 Z" fill="#FFFFFF" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M34 -66 V -42 M22 -54 H 46" stroke="#C8302A" strokeWidth={8} /></g>;
     case "navy": return <g><path d="M-74 -40 Q -70 -92 0 -94 Q 70 -92 74 -40 Z" fill="#F7F5EE" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
       <path d="M-84 -40 Q 0 -26 84 -40 L 80 -26 Q 0 -12 -80 -26 Z" fill="#E4E0D4" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
       <path d="M-50 -80 Q -10 -90 30 -86" fill="none" stroke="#ffffff" strokeWidth={5} strokeLinecap="round" /></g>;

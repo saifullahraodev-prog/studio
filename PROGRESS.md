@@ -824,3 +824,7 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   track "Quirky - Quirky Music" (owner-picked, not Content ID registered). 60 fps render: 44.7 s, -14.9 LUFS, clean, loops.
 - 2026-12-17: Short #19 pitch (Violet Jessop / Mike the headless chicken / Juliane Koepcke); owner picked Violet Jessop. Script + fact check +
   narration in `videos/2026-12-18-sb-violet-jessop/` (131 words, ~45 s). Waiting for the owner's voice.
+- Short #19 Violet Jessop (owner-picked): voice 44.1 s, `engine/stick/jessop.tsx` + `jessop-kit.tsx` (Olympic/Titanic/Britannic liners,
+  HMS Hawke, iceberg, lifeboat in two parts, animated sea + front crest, underwater, propellers, mine, baby, tray, toothbrush, DISASTERS
+  tally, nameplate), new nurse `veil` hat in char.tsx, Pixabay track "Soon May the Wellerman Come" (JuliusH, owner-picked, not Content ID).
+  60 fps render: 44.2 s, -15.1 LUFS, clean, loops.
