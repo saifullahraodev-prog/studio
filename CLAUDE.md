@@ -204,6 +204,11 @@ approved on a test clip in `D:/shorts/_tests/`). Use these instead of hand-keyin
 - **Skipping rope:** seen FROM THE FRONT (`RopeBeatTest`, approved): `StickFront` hopping, rope loop through both handles,
   under the feet at the top of each hop (slaps the floor), drawn behind/in front by its side. A hop every 2 beats
   in a build-up, every beat after the drop.
+- **Boxing / shadow-boxing:** `boxPose(tSec, script, { beat })` (`box.ts`, `BoxBeatTest`, approved 2026-12-17): side view,
+  orthodox (lead = near side = Stick F). Guard, bounce down on every beat, and punches `jab | cross | hook | upper | duck`
+  given as `{ t, kind }` where t = the IMPACT time (put it on the beat; doubles on the half-beat). Body drives each punch
+  (lean, weight shift `dx`, back heel lifts on the cross); feet stay planted (place Stick at `x + p.dx * s`). Punching arm
+  gets a faint smear via `torsoToWorld` + `p.hot`. Next fighting steps: heavy bag, defence, getting hit, two-person exchange.
 - **Fast things need motion blur** (owner: "does not feel smooth" at a true 60 fps): anything moving more than about
   30 px per frame (ropes, swung objects) is drawn at ~8 moments across half a frame, faint, newest solid
   (see `ropeGeo` + SHUTTER in `exercise-test.tsx`). Check speed per frame before blaming the frame rate.

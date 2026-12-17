@@ -7,6 +7,7 @@ import { pullUpFront, pushUpCycle } from "./exercise";
 import { StickFront } from "./front";
 import { runCycle, runStride } from "./day04-cast";
 import { jumpBig, jumpHop } from "./jump";
+import { boxPose, torsoToWorld, BOX_SHOULDER, Punch, PunchKind } from "./box";
 const GP_FATHER = { skin: "#ffffff", hair: "#d4d8dc", style: "bald", top: "#ffffff", bottom: "#e4e7ea", shoe: "#c4c9ce" } as const;   // tests: plain bald protagonist
 
 export const EXT_W = 1920, EXT_H = 1080, EXT_FRAMES = 2 * 2 * 72;   // 2 reps x 72 author frames (2.4 s a rep), at 60 fps
@@ -195,6 +196,49 @@ export const RopeBeatTest: React.FC = () => {
         {draw(false)}
         <StickFront x={g.X} y={g.FLOOR} s={g.s} lk={HERO_PLAIN} toeDown={g.toeDown} {...g.pose} />
         {draw(true)}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- shadow-boxing to the beat (owner 2026-12-17, fighting kit step 1). Same song cut (video 0 = song
+   35.610 s, 128 BPM, drop on video beat 8). Side view, orthodox. Build-up: bouncing in guard, a jab every 2 beats,
+   a double jab into the drop; the drop is a big cross. After it, 4-beat combos with every IMPACT on a beat (or the
+   half-beat for doubles). Fast fists get a short motion smear (rule: anything over ~30 px / frame). ---------- */
+const BOX_SCRIPT: Punch[] = (() => {
+  const B = (b: number, kind: PunchKind): Punch => ({ t: b * BEAT_S, kind });
+  const s: Punch[] = [B(2, "jab"), B(4, "jab"), B(6, "jab"), B(7, "jab"), B(7.5, "jab")];
+  const bars: [number, PunchKind][][] = [
+    [[0, "cross"], [1, "jab"], [2, "cross"], [3, "hook"]],
+    [[0, "jab"], [0.5, "jab"], [1, "cross"], [2, "duck"], [3, "upper"]],
+    [[0, "jab"], [1, "cross"], [2, "jab"], [3, "cross"]],
+    [[0, "duck"], [1, "hook"], [2, "cross"], [2.5, "hook"], [3, "upper"]],
+  ];
+  for (let k = 0; k < 8; k++) for (const [o, kind] of bars[k % 4]) if (8 + 4 * k + o < 39.5) s.push(B(8 + 4 * k + o, kind));
+  return s;
+})();
+export const BoxBeatTest: React.FC = () => {
+  const n = useCurrentFrame(), b = n / 60 / BEAT_S, s = 1.35, FLOOR = 900, X = EXT_W / 2 - 60;
+  const at = (nf: number) => boxPose(nf / 60, BOX_SCRIPT, { beat: BEAT_S });
+  const p = at(n);
+  // motion smear: the punching arm drawn at 5 earlier moments within the last ~0.8 frame, faint, behind the body
+  const smear = p.hot && p.hot.e > 0.05 ? [1, 2, 3, 4, 5].map((k) => {
+    const q = at(n - k * 0.16), arm = p.hot!.arm === "F" ? q.armF : q.armB;
+    const pts = [BOX_SHOULDER, arm[0], arm[1]].map((v) => torsoToWorld(v, q, X, FLOOR, s));
+    return <polyline key={k} points={pts.map((v) => v.join(",")).join(" ")} fill="none" stroke="#e8ecef" strokeWidth={15 * s}
+      strokeLinecap="round" strokeLinejoin="round" opacity={0.16 * (1 - k / 6)} />;
+  }) : null;
+  const ib = Math.floor(b), ph = b - ib, kick = Math.exp(-ph * 7);
+  return (
+    <AbsoluteFill style={{ background: "#2f3338" }}>
+      <svg viewBox={`0 0 ${EXT_W} ${EXT_H}`} width="100%" height="100%">
+        <rect x={0} y={FLOOR} width={EXT_W} height={EXT_H - FLOOR} fill="#24272b" />
+        <line x1={0} y1={FLOOR} x2={EXT_W} y2={FLOOR} stroke="#8d939a" strokeWidth={4} />
+        {[0, 1, 2, 3].map((k) => <circle key={k} cx={EXT_W / 2 - 54 + k * 36} cy={60} r={9 + (k === ib % 4 ? 5 * kick : 0)}
+          fill={k === ib % 4 ? (k === 0 ? "#ffb347" : "#e8ecef") : "#4a5057"} />)}
+        {smear}
+        <Stick x={X + p.dx * s} y={FLOOR} s={s} look={HERO_PLAIN} legsCustom={p.legs} armF={p.armF} armB={p.armB} lean={p.lean} tilt={p.tilt}
+          footAngleF={p.footAngleF} footAngleB={p.footAngleB} eye="open" brow={-0.6} />
       </svg>
     </AbsoluteFill>
   );
