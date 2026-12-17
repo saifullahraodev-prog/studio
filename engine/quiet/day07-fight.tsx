@@ -70,7 +70,7 @@ const scripts = (() => {
 })();
 
 /* ---------- impact FX (landed: bright ring, streaks, sweat; blocked: small dull ring) ---------- */
-const Impact: React.FC<{ u: number; at: P; dir: P; power: number; landed: boolean; seed: number }> = ({ u, at, dir, power, landed, seed }) => {
+export const Impact: React.FC<{ u: number; at: P; dir: P; power: number; landed: boolean; seed: number }> = ({ u, at, dir, power, landed, seed }) => {
   const k = Math.min(1, u / (landed ? 0.2 : 0.12));
   if (k >= 1) return null;
   const r = rng(seed), ang = Math.atan2(dir[1], dir[0]);

@@ -62,9 +62,9 @@ const SUP_OFF = 168;
 const SUP_F: [P, P] = [[92, -252], [186, -172]], SUP_B: [P, P] = [[110, -198], [214, -172]];
 const SUP_ARM_F: [P, P] = [[-42, -446], [-36, -524]], SUP_ARM_B: [P, P] = [[-24, -324], [-30, -254]];   // near arm flung on the floor past his head
 const SNAP_ARM_F: [P, P] = [[40, -330], [96, -350]], SNAP_ARM_B: [P, P] = [[24, -320], [70, -300]];      // arms fly up in front as he goes back (never over the face)
-const START = heroBox(T_UP);
-function fallPose(u: number): BP {
-  const s0 = START, k1 = sm(u / 0.12), f = c01((u - 0.1) / (LAND - 0.1)), g = f * f, fs = sm(f);
+/** A knockout fall from any standing box pose s0 (u = seconds since the punch landed). Used for both fighters. */
+export const makeFall = (s0: BP) => (u: number): BP => {
+  const k1 = sm(u / 0.12), f = c01((u - 0.1) / (LAND - 0.1)), g = f * f, fs = sm(f);
   const leanSnap = s0.lean - 20 * k1, offSnap = s0.legs.off - 8 * k1;
   let lean = lerp(leanSnap, -90, g), off = lerp(offSnap, SUP_OFF, g), tilt = lerp(lerp(s0.tilt, -42, k1), -14, sm((u - 0.2) / 0.5));
   const dx = s0.dx - 22 * k1 - 64 * fs;
@@ -85,7 +85,11 @@ function fallPose(u: number): BP {
     legs: { F: [kF, aF], B: [kB, aB], off }, armF: arm(s0.armF, SNAP_ARM_F, SUP_ARM_F), armB: arm(s0.armB, SNAP_ARM_B, SUP_ARM_B),
     lean, tilt, footAngleF: lerp(s0.footAngleF, -78, fs), footAngleB: lerp(s0.footAngleB, -84, fs), dx, hot: null, stun: 1,
   };
-}
+};
+const fallPose = makeFall(heroBox(T_UP));
+/** The hero lying flat after the knockdown (start pose of the get-up). */
+export const LYING = fallPose(4);
+export { knee as legKnee, LAND as FALL_LAND };
 const heroAt = (S: number): BP => (S < T_UP ? heroBox(S) : fallPose(S - T_UP));
 const mouthAt = (p: BP): P => { const h = headAt(p, HX, 1); const a = (p.lean + p.tilt) * Math.PI / 180; return [h[0] + 30 * Math.cos(a) - 22 * Math.sin(a), h[1] + 30 * Math.sin(a) + 22 * Math.cos(a)]; };
 

@@ -223,6 +223,13 @@ approved on a test clip in `D:/shorts/_tests/`). Use these instead of hand-keyin
   face) -> stiff fall onto the back (lean to -90, off to 168) -> bounce/dust/shake; lying pose SUP_* is the get-up start.
   Blood = red drops with gravity from the mouth, splats on the canvas, trickle at the mouth. Ref walks in (walkGait),
   chops on each count; big white numbers. LitRing has a `back` slot for figures behind the fighters.
+- **Comeback (approved 2026-12-17, `day07-comeback.tsx` ComebackTest):** get-up = keyframed poses LIE -> SIT (hand
+  pushes the canvas) -> KNEE -> guard, blended with `blend()`. FOOTWORK: `feet(steps)` + `stepPose()` - steps are
+  [beat, distance] in each fighter's own forward units; forward = lead foot first, backward = rear foot first, feet
+  lift, body moves between; keep the sum of both fighters' steps so contact punches still meet at GAP. Owner wants
+  DRAMA on the finisher: duck under a wild hook -> slow-mo LOAD (crouch, rear glove cocked low, tremble, vignette,
+  heartbeat push-in) -> fast release -> ~0.35 s freeze with speed lines -> slow-mo fall. `makeFall(pose)` works for
+  either fighter.
 - **Lighting is required on new work (owner: "lighting very important, premium look"):** one motivated source per set
   (`day07-light.tsx` RIGS: ring rig / sun / street lamp / bulb), every figure gets `Shadow` (floor or wall, from that
   source) and `Rim` = HeroRimLight + BLOOM glow (owner: "add glow in the character too"; hero 0.55, gray cast ~0.3-0.35).
