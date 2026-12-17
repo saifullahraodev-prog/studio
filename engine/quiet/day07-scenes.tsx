@@ -14,6 +14,8 @@ import { Bicycle, BoxShoe, GiftBox, Glove, PhotoFrame } from "./day07-props";
 import { BOY_S, DAD7, Fighter, HandsOn, HERO7, MOM7 } from "./day07-cast";
 import { RainLight, Rim, RoomLight, Shadow, YardLight } from "./day07-light";
 import { legKnee } from "./day07-knock";
+import { CB_BEAT, CB_FINAL_FRAMES, ComebackTest, cbFrame } from "./day07-comeback";
+import { BOLD } from "./kit";
 import { ExchangeTest } from "./day07-fight";
 import { KnockdownTest, KO_COUNT0, koFrame } from "./day07-knock";
 import { FaceCU } from "./day07-board";
@@ -227,3 +229,38 @@ export const Day07Scene2: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/* =====================================================================================================================
+   Scene 3 (shots 09-12): back in the ring. Close on his face: the count "6", Dad's line comes back faint, his eyes
+   open. Then the approved comeback from the sit-up ("7", up on "8", footwork, combo, the long uppercut), and the
+   ending: he raises one red glove to the sky; ease in; fade to black. No text.
+   ===================================================================================================================== */
+const S09 = 3.8;
+const Shot09: React.FC = () => {
+  const t = useCurrentFrame() / 60;
+  const fromDark = 1 - sm(t / 0.5);
+  const cu = t - 0.6, six = cu >= 0 && cu < 0.95;
+  const open = t > 2.9;
+  const push = 1 + 0.03 * t;
+  return (
+    <AbsoluteFill style={{ background: "#0e0f12" }}>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
+        <g transform={`translate(${540 * (1 - push)} ${1000 * (1 - push)}) scale(${push})`}><FaceCU open={open} /></g>
+        <Say t={t} t0={1.3} x={90} y={560} w={460} lines={["Just don't", "stay down."]} tail={[420, 860]} fs={52} o={0.55} />
+        {six && <text x={820} y={560} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={230 * (1 + 0.35 * Math.exp(-cu * 10))} fill="#ffffff"
+          opacity={cu > 0.7 ? (0.95 - cu) / 0.25 : 1} style={{ filter: "drop-shadow(0 0 18px rgba(255,255,255,0.55))" }}>6</text>}
+        {fromDark > 0 && <rect width={W} height={H} fill="#0b0c10" opacity={fromDark} />}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+const CB_FROM = cbFrame(CB_BEAT(1.5));
+export const S3_FRAMES = Math.round(S09 * 60) + (CB_FINAL_FRAMES - CB_FROM);
+export const Day07Scene3: React.FC = () => (
+  <AbsoluteFill style={{ background: "#0e0f12" }}>
+    <Sequence from={0} durationInFrames={Math.round(S09 * 60)}><Shot09 /></Sequence>
+    <Sequence from={Math.round(S09 * 60)}>
+      <Sequence from={-CB_FROM}><ComebackTest labels={[null, 7, 8, null]} final /></Sequence>
+    </Sequence>
+  </AbsoluteFill>
+);

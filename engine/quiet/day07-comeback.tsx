@@ -63,8 +63,14 @@ const speed = (S: number) => {
   if (S < T_KO + FALL_LAND + 0.15) return lerp(0.25, 1, sm((S - (T_KO + FALL_LAND - 0.05)) / 0.2));
   return 1;
 };
-const STORY: number[] = (() => { const s = [0]; while (s[s.length - 1] < END_S) s.push(s[s.length - 1] + speed(s[s.length - 1]) / 60); return s; })();
-export const CB_FRAMES = STORY.length;
+const FINAL_EXTRA = 4.8;                                          // the film's ending: glove to the sky, hold, fade
+const STORY: number[] = (() => { const s = [0]; while (s[s.length - 1] < END_S + FINAL_EXTRA) s.push(s[s.length - 1] + speed(s[s.length - 1]) / 60); return s; })();
+/** First frame at which story time reaches S. */
+export const cbFrame = (S: number) => Math.max(0, STORY.findIndex((v) => v >= S));
+export const CB_FRAMES = cbFrame(END_S) + 1, CB_FINAL_FRAMES = STORY.length;
+export const CB_BEAT = (b: number) => b * BEAT_S;
+const T_RAISE = T_KO + 2.4;
+const RAISE_F: [P, P] = [[62, -424], [92, -538]];
 
 /* ---------- footwork: steps in each fighter's own forward direction (figure units) ---------- */
 type Step = [number, number];                                     // [beat, distance (+ forward)]
@@ -175,7 +181,7 @@ const HeroBlood: React.FC<{ p: BP; part: "floor" | "mouth"; X: number }> = ({ p,
 
 /* ---------- referee: counts 5..8 over him, waves the fight on, walks out left ---------- */
 const REF_STOP = 210, REF_Y = F_RING - 30, REF_S = 0.96;
-const RefFig: React.FC<{ S: number }> = ({ S }) => {
+const RefFig: React.FC<{ S: number; chops?: number[] }> = ({ S, chops = COUNT_B }) => {
   const common = { y: REF_Y, s: REF_S, look: REF, holdM: <BowTie /> };
   if (S >= T_REF_OUT) {
     const g = walkGait((S - T_REF_OUT) * 1.15, { stride: 1 }), x = REF_STOP - g.x * REF_S;
@@ -189,7 +195,7 @@ const RefFig: React.FC<{ S: number }> = ({ S }) => {
       armF={[lerpP([60, -330], [84, -372], k), hand]} armB={[lerpP([-10, -300], [-80, -372], k), lerpP([-4, -226], [-158, -380 + 30 * w], k)]} />;
   }
   let hand: P = [70, -330];
-  for (const b of COUNT_B) {
+  for (const b of chops) {
     const u = S - B(b);
     if (u > -0.4 && u < 0) hand = lerpP([70, -330], [36, -500], sm((u + 0.4) / 0.28));
     if (u >= 0 && u < 0.3) hand = lerpP([36, -500], [150, -290], sm(u / 0.09));
@@ -209,9 +215,14 @@ const Lines: React.FC<{ at: P; k: number }> = ({ at, k }) => {
   })}</g>;
 };
 
-export const ComebackTest: React.FC = () => {
+/** labels: the number shown on each count of COUNT_B (null = the referee does not count that one). final = the film's
+ *  ending: after the knockout the hero raises his lead glove to the sky, the camera eases in, fade to black. */
+export const ComebackTest: React.FC<{ labels?: (number | null)[]; final?: boolean }> = ({ labels = [5, 6, 7, 8], final = false }) => {
   const n = useCurrentFrame(), S = STORY[Math.min(n, STORY.length - 1)];
-  const hp = heroAt(S), rp = rivalAt(S);
+  const rp = rivalAt(S);
+  let hp = heroAt(S);
+  const kR = final ? sm((S - T_RAISE) / 1.1) : 0;
+  if (kR > 0) hp = { ...hp, armF: [lerpP(hp.armF[0], RAISE_F[0], kR), lerpP(hp.armF[1], RAISE_F[1], kR)], tilt: lerp(hp.tilt, -16, kR), lean: lerp(hp.lean, -3, kR) };
   // impacts: the combo, the rival's one clean jab, and the uppercut
   let shake = 0;
   const lands: { t: number; who: "H" | "R"; arm: "F" | "B"; pw: number }[] = [
@@ -248,9 +259,13 @@ export const ComebackTest: React.FC = () => {
   const k3 = sm((S - (T_KO + FREEZE + 0.05)) / 0.45), k4 = sm((S - (T_KO + 1.3)) / 1.3);
   c = lerpP(c, rLie, k3); z = lerp(z, 1.75, k3);
   c = lerpP(c, [(hW + rx0) / 2 + 170, F_RING - 270], k4); z = lerp(z, 1.18, k4);   // wide: the hero standing over him
-  const ci = COUNT_B.findIndex((b) => S >= B(b) && S < B(b) + 0.85), cu = ci >= 0 ? S - B(COUNT_B[ci]) : 0;
+  const kE = final ? sm((S - T_RAISE) / 3.0) : 0;
+  c = lerpP(c, [hW + 140, F_RING - 330], kE); z = lerp(z, 1.42, kE);              // ease in on the raised glove
+  const fade = final ? sm((S - (END_S + FINAL_EXTRA - 1.2)) / 1.1) : 0;
+  const ci = COUNT_B.findIndex((b, i) => labels[i] != null && S >= B(b) && S < B(b) + 0.85), cu = ci >= 0 ? S - B(COUNT_B[ci]) : 0;
+  const chops = COUNT_B.filter((_, i) => labels[i] != null);
   const refX = S >= T_REF_OUT ? REF_STOP - walkGait((S - T_REF_OUT) * 1.15).x * REF_S : REF_STOP;
-  const ref = <g><Shadow rig="ring" id="cref" feet={[refX, REF_Y]}>{() => <RefFig S={S} />}</Shadow><Rim rig="ring" id="crefr" x={refX} strength={0.4} bloom={0.3}><RefFig S={S} /></Rim></g>;
+  const ref = <g><Shadow rig="ring" id="cref" feet={[refX, REF_Y]}>{() => <RefFig S={S} chops={chops} />}</Shadow><Rim rig="ring" id="crefr" x={refX} strength={0.4} bloom={0.3}><RefFig S={S} chops={chops} /></Rim></g>;
   return (
     <AbsoluteFill style={{ background: "#0e0f12" }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
@@ -265,7 +280,8 @@ export const ComebackTest: React.FC = () => {
         {load > 0 && <rect width={W} height={H} fill="url(#cbvig)" opacity={0.75 * load + 0.1 * beat} />}
         {flash > 0 && <rect width={W} height={H} fill="#ffffff" opacity={flash} />}
         {ci >= 0 && <text x={250} y={760} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={230 * (1 + 0.35 * Math.exp(-cu * 10))}
-          fill="#ffffff" opacity={cu > 0.6 ? Math.max(0, (0.85 - cu) / 0.25) : 1} style={{ filter: "drop-shadow(0 0 18px rgba(255,255,255,0.55))" }}>{ci + 5}</text>}
+          fill="#ffffff" opacity={cu > 0.6 ? Math.max(0, (0.85 - cu) / 0.25) : 1} style={{ filter: "drop-shadow(0 0 18px rgba(255,255,255,0.55))" }}>{labels[ci]}</text>}
+        {fade > 0 && <rect width={W} height={H} fill="#000" opacity={fade} />}
       </svg>
     </AbsoluteFill>
   );
