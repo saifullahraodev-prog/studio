@@ -34,6 +34,8 @@ const clampReach = (h: P, max = UA + FA - 2): P => {
 /* ------------------------------------------------------------------ poses */
 // Guard: lead fist in front of the face at eye height, rear fist tucked under the chin, elbows down on the ribs.
 export const GUARD_L: P = [64, -420], GUARD_R: P = [48, -394];
+// With boxing gloves on (big mitts) the guard sits lower and further out, so the face and eyes stay readable.
+export const GUARD_GL: P = [92, -392], GUARD_GR: P = [66, -372];
 // Stance: feet a little wider than the hips, lead foot ahead; both heels a touch off the floor (on the balls of the feet).
 const ANK_L = 60, ANK_R = -66, HEEL = 8;          // deg of heel lift while bouncing
 export type PunchKind = "jab" | "cross" | "hook" | "upper" | "duck";
@@ -71,16 +73,17 @@ export type BoxPose = {
   /** which arm is punching hardest right now and how far out it is (for motion smear / impact effects) */
   hot: { arm: "F" | "B"; e: number; kind: PunchKind } | null;
 };
-export type BoxOpts = { beat?: number; bounce?: number; bounceAt?: number };
+export type BoxOpts = { beat?: number; bounce?: number; bounceAt?: number; gloves?: boolean };
 /** Shadow-boxing pose at time t (s). `script` = punches with their impact times. Between punches he bounces on the
  *  balls of his feet: down on every beat (beat length opts.beat, first beat at opts.bounceAt), up on the "and". */
 export function boxPose(t: number, script: Punch[], opts: BoxOpts = {}): BoxPose {
-  const { beat = 0.46875, bounce = 1, bounceAt = 0 } = opts;
+  const { beat = 0.46875, bounce = 1, bounceAt = 0, gloves = false } = opts;
+  const GL = gloves ? GUARD_GL : GUARD_L, GR = gloves ? GUARD_GR : GUARD_R;
   // bounce: sink on the beat, small lift between (both feet stay down; heels lift more at the top)
   const ph = ((((t - bounceAt) / beat) % 1) + 1) % 1;
   const bob = bounce * (Math.cos(ph * 2 * Math.PI) * 0.5 + 0.5);          // 1 on the beat (lowest), 0 on the "and"
   let off = 6 + 8 * bob, lean = 4, tilt = 6, dx = 0, heelF = HEEL - 4 * bob, heelB = HEEL + 4 - 4 * bob;
-  let hL: P = [GUARD_L[0], GUARD_L[1] + 3 * bob], hR: P = [GUARD_R[0], GUARD_R[1] + 3 * bob];
+  let hL: P = [GL[0], GL[1] + 3 * bob], hR: P = [GR[0], GR[1] + 3 * bob];
   let eL: P | null = null, eR: P | null = null;
   let hot: BoxPose["hot"] = null;
   for (const p of script) {
@@ -92,13 +95,13 @@ export function boxPose(t: number, script: Punch[], opts: BoxOpts = {}): BoxPose
       continue;
     }
     const lead = p.kind === "jab" || p.kind === "hook";
-    const g = lead ? GUARD_L : GUARD_R;
+    const g = lead ? GL : GR;
     // on the way out: a curved path through CTRL; on the way back: straight home (a real fist retracts on the same line)
     const k = goingOut ? e : e;
     const h = goingOut || p.kind === "jab" || p.kind === "cross" ? bez(g, CTRL[p.kind](g), TARGET[p.kind], k) : lerpP(g, TARGET[p.kind], k);
     if (lead) hL = h; else hR = h;
-    if (p.kind === "hook") eL = lerpP(elbowDown(GUARD_L), [52, -404], smooth(e * 1.3));      // elbow rises to fist height
-    if (p.kind === "upper") eR = lerpP(elbowDown(GUARD_R), [84, -360], smooth(e));          // elbow stays under the fist
+    if (p.kind === "hook") eL = lerpP(elbowDown(GL), [52, -404], smooth(e * 1.3));      // elbow rises to fist height
+    if (p.kind === "upper") eR = lerpP(elbowDown(GR), [84, -360], smooth(e));          // elbow stays under the fist
     // the body drives every punch
     if (p.kind === "jab") { lean += 6 * e; dx += 10 * e; tilt -= 2 * e; heelF += 4 * e; }
     if (p.kind === "cross") { lean += 13 * e; dx += 24 * e; heelB += 26 * e; off += 4 * e; tilt -= 3 * e; }
