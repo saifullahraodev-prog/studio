@@ -191,3 +191,6 @@ export const KnockdownTest: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/** Sound cues (story seconds) for the mixer. */
+export const KO_SFX = { T_UP, LAND, COUNT0, REF_IN };

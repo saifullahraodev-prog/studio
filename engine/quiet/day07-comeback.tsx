@@ -286,3 +286,7 @@ export const ComebackTest: React.FC<{ labels?: (number | null)[]; final?: boolea
     </AbsoluteFill>
   );
 };
+
+/** Sound cues (story seconds) for the mixer. */
+export const CB_SFX = { COUNT_B: COUNT_B.map(B), T_STAND, T_WAVE, T_REF_OUT, R_ATT: R_ATT.map(([b, k]) => [B(b), k]), H_DODGE: H_DODGE.map(([b, k]) => [B(b), k]),
+  COMBO: COMBO.map(([b, k, p]) => [B(b), k, p]), RIVAL_LAND: B(14), T_DUCK, T_REL, T_KO, FREEZE, LAND: T_KO + FALL_LAND, T_RAISE, STEPS_H: H_STEPS.map(([b]) => B(b)), STEPS_R: R_STEPS.map(([b]) => B(b)) };
