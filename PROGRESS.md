@@ -822,3 +822,5 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
 - Short #18 Lawnchair Larry (owner-picked): voice 45.0 s, `engine/stick/larry.tsx` + `larry-kit.tsx` (lawn chair, 42-balloon cluster with pops,
   jugs, airliner, Jeep, poles + wires, ranch houses, palms, eye chart, museum case), wind/jet/pellet/siren/snap in sfx.py, Pixabay
   track "Quirky - Quirky Music" (owner-picked, not Content ID registered). 60 fps render: 44.7 s, -14.9 LUFS, clean, loops.
+- 2026-12-17: Short #19 pitch (Violet Jessop / Mike the headless chicken / Juliane Koepcke); owner picked Violet Jessop. Script + fact check +
+  narration in `videos/2026-12-18-sb-violet-jessop/` (131 words, ~45 s). Waiting for the owner's voice.
