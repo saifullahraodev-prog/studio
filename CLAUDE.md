@@ -218,6 +218,11 @@ approved on a test clip in `D:/shorts/_tests/`). Use these instead of hand-keyin
   land|block|duck|pull, power]; defenders get `hits` (head snap / block / body) or a duck/pull on the same beat. Pass
   `aim` so straight punches land at the OTHER's head height from the leaned shoulder (hero -34, 8%-bigger rival +18);
   the gap is solved so a full jab just touches the face. Landed = impact ring + streaks + sweat + small shake.
+- **Knockdown (approved 2026-12-17, `day07-knock.tsx` KnockdownTest):** story time S is mapped to frames through a
+  speed curve (0.25x slow-mo through hit + fall). `fallPose(u)` = snap (head back, arms fly up in FRONT, never over the
+  face) -> stiff fall onto the back (lean to -90, off to 168) -> bounce/dust/shake; lying pose SUP_* is the get-up start.
+  Blood = red drops with gravity from the mouth, splats on the canvas, trickle at the mouth. Ref walks in (walkGait),
+  chops on each count; big white numbers. LitRing has a `back` slot for figures behind the fighters.
 - **Lighting is required on new work (owner: "lighting very important, premium look"):** one motivated source per set
   (`day07-light.tsx` RIGS: ring rig / sun / street lamp / bulb), every figure gets `Shadow` (floor or wall, from that
   source) and `Rim` = HeroRimLight + BLOOM glow (owner: "add glow in the character too"; hero 0.55, gray cast ~0.3-0.35).

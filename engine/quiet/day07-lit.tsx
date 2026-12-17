@@ -19,13 +19,14 @@ type Arm = [P, P];
 /* ---------- the ring, lit: any poses ---------- */
 type BP = ReturnType<typeof boxPose>;
 const fighterProps = (p: BP) => ({ legsCustom: p.legs, armF: p.armF, armB: p.armB, lean: p.lean, tilt: p.tilt, footAngleF: p.footAngleF, footAngleB: p.footAngleB });
-export const LitRing: React.FC<{ f: number; hero: BP; heroX: number; rival?: BP; rivalX?: number; ref?: boolean; smear?: React.ReactNode; cheer?: number; fx?: React.ReactNode }> = ({ f, hero, heroX, rival, rivalX = 740, ref, smear, cheer = 0, fx }) => {
+export const LitRing: React.FC<{ f: number; hero: BP; heroX: number; rival?: BP; rivalX?: number; ref?: boolean; smear?: React.ReactNode; cheer?: number; fx?: React.ReactNode; back?: React.ReactNode }> = ({ f, hero, heroX, rival, rivalX = 740, ref, smear, cheer = 0, fx, back }) => {
   const H1 = () => <Fighter x={heroX + hero.dx} y={F_RING} s={1} look={HERO7} shorts kind="red" brow={hero.stun > 0.4 ? 1 : -0.7} eye={hero.stun > 0.4 ? "shut" : "open"} {...fighterProps(hero)} />;
   const R1 = rival ? () => <Fighter x={rivalX - rival.dx * RIVAL_S} y={F_RING} s={RIVAL_S} flip look={RIVAL} shorts kind="rival" brow={rival.stun > 0.4 ? 1 : -1} eye={rival.stun > 0.4 ? "shut" : "open"} {...fighterProps(rival)} /> : null;
   const Ref = () => <Stick x={965} y={F_RING} s={0.98} flip look={REF} holdM={<BowTie />} eye="open" />;
   return (
     <g>
       <SetRing f={f} cheer={cheer} />
+      {back}
       {ref && <><Shadow rig="ring" id="shref" feet={[965, F_RING]}>{Ref}</Shadow><Rim rig="ring" id="rimref" x={965} strength={0.4} bloom={0.3}><Ref /></Rim></>}
       {R1 && <><Shadow rig="ring" id="shrv" feet={[rivalX, F_RING]}>{R1}</Shadow><Rim rig="ring" id="rimrv" x={rivalX} strength={0.5} bloom={0.35}><R1 /></Rim></>}
       <Shadow rig="ring" id="shhero" feet={[heroX + hero.dx, F_RING]}>{H1}</Shadow>

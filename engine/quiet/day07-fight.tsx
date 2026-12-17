@@ -36,8 +36,8 @@ export const headAt = (p: BP, X: number, s: number, flip?: boolean): P => {
 };
 // Solve the gap once: hero's jab at impact, rival standing in guard. The glove front sinks 10 px into his face.
 // Aim: each fighter's straight punches land at the OTHER's head height (the rival is 8% bigger).
-const AIM_H = -34, AIM_R = 18;
-const GAP = (() => {
+export const AIM_H = -34, AIM_R = 18;
+export const GAP = (() => {
   const jab = boxPose(0, [{ t: 0, kind: "jab" }], { gloves: true, energy: 0, aim: AIM_H });
   const g = gloveFront(jab, "F", 0, 1);
   const rv = boxPose(0, [], { gloves: true, energy: 0 });
