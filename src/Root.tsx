@@ -44,6 +44,7 @@ import { D7SB_H, D7SB_W, Day07SetFull, Day07SetsBoard } from "../engine/quiet/da
 import { D7PB_H, D7PB_W, Day07PropsBoard } from "../engine/quiet/day07-props";
 import { D7CS_H, D7CS_W, Day07CastSheet } from "../engine/quiet/day07-cast";
 import { BoxRingTest, D7LB_H, D7LB_W, Day07LitBoard } from "../engine/quiet/day07-lit";
+import { ExchangeTest } from "../engine/quiet/day07-fight";
 import { BT_FRAMES, BeatTest, BoxBeatTest, JumpBeatTest, RopeBeatTest, RunBeatTest, EXT_FRAMES, EXT_H, EXT_W, ExerciseTest } from "../engine/quiet/exercise-test";
 import { D5CF_H, D5CF_W, D5CS_H, D5CS_W, Day05CastFaces, Day05CastSheet } from "../engine/quiet/day05-cast";
 import { D4IB_H, D4IB_W, Day04ItemsBoard } from "../engine/quiet/day04-props";
@@ -256,6 +257,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Day07Cast" component={Day07CastSheet} durationInFrames={1} fps={30} width={D7CS_W} height={D7CS_H} />
       <Composition id="Day07Lit" component={Day07LitBoard} durationInFrames={1} fps={30} width={D7LB_W} height={D7LB_H} />
       <Composition id="BoxRingTest" component={BoxRingTest} durationInFrames={BT_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="ExchangeTest" component={ExchangeTest} durationInFrames={BT_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="BoxBeatTest" component={BoxBeatTest} durationInFrames={BT_FRAMES} fps={60} width={EXT_W} height={EXT_H} />
       <Composition id="RopeBeatTest" component={RopeBeatTest} durationInFrames={BT_FRAMES} fps={60} width={EXT_W} height={EXT_H} />
       <Composition id="JumpBeatTest" component={JumpBeatTest} durationInFrames={BT_FRAMES} fps={60} width={EXT_W} height={EXT_H} />

@@ -214,6 +214,10 @@ approved on a test clip in `D:/shorts/_tests/`). Use these instead of hand-keyin
   weight over 2 beats with shoulders then head following, gloves circle small. Hips LEAD every punch (HIP_LEAD 0.04 s)
   and rock back after. Draw fighters with `Fighter` (`day07-cast.tsx`): far glove BEHIND the body, near glove in front,
   `Stick hands={false}` under gloves. Red gloves stay RED inside the `Past` grade (redraw them outside it).
+- **Two-fighter exchange (approved 2026-12-17, `day07-fight.tsx` ExchangeTest):** list blows as [beat, attacker, punch,
+  land|block|duck|pull, power]; defenders get `hits` (head snap / block / body) or a duck/pull on the same beat. Pass
+  `aim` so straight punches land at the OTHER's head height from the leaned shoulder (hero -34, 8%-bigger rival +18);
+  the gap is solved so a full jab just touches the face. Landed = impact ring + streaks + sweat + small shake.
 - **Lighting is required on new work (owner: "lighting very important, premium look"):** one motivated source per set
   (`day07-light.tsx` RIGS: ring rig / sun / street lamp / bulb), every figure gets `Shadow` (floor or wall, from that
   source) and `Rim` = HeroRimLight + BLOOM glow (owner: "add glow in the character too"; hero 0.55, gray cast ~0.3-0.35).

@@ -40,22 +40,24 @@ export const GUARD_L: P = [64, -420], GUARD_R: P = [48, -394];
 export const GUARD_GL: P = [114, -410], GUARD_GR: P = [58, -392];
 // Stance: feet wider than the hips, lead foot ahead, knees bent, on the balls of the feet (heels a touch up).
 const HEEL = 8;
-export type PunchKind = "jab" | "cross" | "hook" | "upper" | "duck";
+export type PunchKind = "jab" | "cross" | "hook" | "upper" | "duck" | "pull";
+/** A blow RECEIVED: head = snaps back, block = gloves slammed back into the guard, body = folds forward. */
+export type Hit = { t: number; kind: "head" | "block" | "body"; power?: number };
 export type Punch = { t: number; kind: PunchKind };
 /** Straight punches land at shoulder-to-chin height; the hook's elbow comes up level with the fist (foreshortened,
  *  the upper arm points at the camera); the uppercut dips low first and drives up under an imagined chin. */
-const TARGET: Record<Exclude<PunchKind, "duck">, P> = {
+const TARGET: Record<Exclude<PunchKind, "duck" | "pull">, P> = {
   jab: clampReach([156, -420]), cross: clampReach([158, -414]), hook: [112, -418], upper: [108, -434],
 };
-const CTRL: Record<Exclude<PunchKind, "duck">, (g: P) => P> = {
+const CTRL: Record<Exclude<PunchKind, "duck" | "pull">, (g: P) => P> = {
   jab: (g) => [lerp(g[0], 156, 0.5), g[1] + 6],
   cross: (g) => [lerp(g[0], 158, 0.45), g[1] + 4],
   hook: () => [30, -440],                          // the fist swings out wide (up and back) before it whips across
   upper: () => [58, -300],                         // drops to the belt first
 };
 // timing (seconds): the fist travels out fast, freezes on the impact, comes back a little slower (always back to guard)
-const OUT = { jab: 0.085, cross: 0.11, hook: 0.13, upper: 0.15, duck: 0.13 };
-const HOLD = 0.04, BACK = { jab: 0.14, cross: 0.17, hook: 0.17, upper: 0.19, duck: 0.24 };
+const OUT = { jab: 0.085, cross: 0.11, hook: 0.13, upper: 0.15, duck: 0.13, pull: 0.1 };
+const HOLD = 0.04, BACK = { jab: 0.14, cross: 0.17, hook: 0.17, upper: 0.19, duck: 0.24, pull: 0.22 };
 /** Hips lead the fist (owner: "hip movement"): the body's drive runs HIP_LEAD seconds ahead of the arm. */
 const HIP_LEAD = 0.04;
 /** 0..1..0 envelope of one punch at time t (1 = impact). The way out eases in (accelerates into the target). */
@@ -83,9 +85,12 @@ export type BoxPose = {
   footAngleF: number; footAngleB: number; dx: number;
   /** which arm is punching hardest right now and how far out it is (for motion smear / impact effects) */
   hot: { arm: "F" | "B"; e: number; kind: PunchKind } | null;
+  /** 0..1: how rocked he is by a blow right now (eyes shut above ~0.4). */ stun: number;
 };
 /** gloves: gloved guard + fighter's stance. energy 0..1: how lively the idle rhythm is (bounce, weight rock, hands). */
-export type BoxOpts = { beat?: number; bounce?: number; bounceAt?: number; gloves?: boolean; energy?: number };
+export type BoxOpts = { beat?: number; bounce?: number; bounceAt?: number; gloves?: boolean; energy?: number; hits?: Hit[];
+  /** Aim height shift for punches in figure units (+ = lower, - = higher), e.g. to hit a taller/shorter opponent's head.
+   *  Set aim (any number, even 0) to aim in the UPRIGHT frame: the fist lands at that height however far he leans. */ aim?: number };
 /** Boxing pose at time t (s). `script` = punches with their impact times. Between punches he is never still:
  *  a springy bounce on the balls of his feet (lowest ON the beat), the hips rocking his weight forward and back over
  *  two beats with the shoulders following a moment later, the gloves circling small and the head moving with them. */
@@ -113,6 +118,10 @@ export function boxPose(t: number, script: Punch[], opts: BoxOpts = {}): BoxPose
       off += 50 * e; lean += 16 * e; tilt += 5 * e; dx -= 6 * e;
       continue;
     }
+    if (p.kind === "pull") {                       // pull back out of range: weight onto the back foot, chin away
+      lean -= 16 * e; dx -= 22 * e; tilt -= 8 * e; off += 4 * e; heelF += 10 * e;
+      continue;
+    }
     const lead = p.kind === "jab" || p.kind === "hook";
     // the body drives every punch, hips first (eb runs ahead of the arm and rocks back after)
     if (p.kind === "jab") { lean += 6 * eb; dx += 12 * eb; tilt -= 2 * eb; heelF += 4 * Math.max(0, eb); }
@@ -124,13 +133,36 @@ export function boxPose(t: number, script: Punch[], opts: BoxOpts = {}): BoxPose
     }
     if (e <= 0) continue;
     const g = lead ? GL : GR;
+    // aiming: targets are given upright; un-rotate by the current lean so leaning in does not drag the fist down
+    const tgt0 = TARGET[p.kind];
+    const tgt: P = opts.aim === undefined ? tgt0 : (() => {
+      if (p.kind === "hook") return [tgt0[0], tgt0[1] + opts.aim];
+      if (p.kind === "upper") return [tgt0[0], tgt0[1] + opts.aim + 22];            // under the chin
+      // straight punches: land at height (target + aim) in the upright frame, as far forward as the arm reaches from the
+      // LEANED shoulder (leaning in carries the shoulder forward, so the fist goes further, not lower)
+      const rot = (q: P, deg: number): P => { const a = rad(deg), ddx = q[0] - HIP[0], ddy = q[1] - HIP[1]; return [HIP[0] + ddx * Math.cos(a) - ddy * Math.sin(a), HIP[1] + ddx * Math.sin(a) + ddy * Math.cos(a)]; };
+      const shW = rot(SH, lean), R = Math.hypot(tgt0[0] - SH[0], tgt0[1] - SH[1]) - 1, y = tgt0[1] + opts.aim, dy = y - shW[1];
+      return clampReach(rot([shW[0] + Math.sqrt(Math.max(0, R * R - dy * dy)), y], -lean));
+    })();
     // on the way out: a curved path through CTRL; on the way back: straight home along the same line
-    const h = goingOut || p.kind === "jab" || p.kind === "cross" ? bez(g, CTRL[p.kind](g), TARGET[p.kind], e) : lerpP(g, TARGET[p.kind], e);
+    const h = goingOut || p.kind === "jab" || p.kind === "cross" ? bez(g, CTRL[p.kind](g), tgt, e) : lerpP(g, tgt, e);
     if (lead) hL = h; else hR = h;
     if (p.kind === "hook") eL = lerpP(elbowDown(GL), [52, -404], smooth(e * 1.3));      // elbow rises to fist height
     if (p.kind === "upper") eR = lerpP(elbowDown(GR), [84, -360], smooth(e));          // elbow stays under the fist
     if (!hot || e > hot.e) hot = { arm: lead ? "F" : "B", e: goingOut ? e : e * 0.6, kind: p.kind };
   }
+  // blows received (applied before the legs so the feet stay planted): a fast snap, then a damped return
+  let stun = 0;
+  const shove = (h: P, k: number, v: P): P => [h[0] + v[0] * k, h[1] + v[1] * k];
+  for (const h of opts.hits ?? []) {
+    const u = t - h.t, P0 = h.power ?? 1;
+    if (u < 0 || u > 0.6) continue;
+    const r = P0 * (u < 0.045 ? smooth(u / 0.045) : Math.exp(-(u - 0.045) * 6.5) * (1 + 0.25 * Math.sin((u - 0.045) * 18)));
+    if (h.kind === "head") { lean -= 11 * r; tilt -= 24 * r; dx -= 18 * r; off += 4 * r; hL = shove(hL, r, [-18, 14]); hR = shove(hR, r, [-14, 18]); stun = Math.max(stun, r); }
+    if (h.kind === "block") { lean -= 4 * r; dx -= 12 * r; tilt -= 4 * r; hL = shove(hL, r, [-22, 4]); hR = shove(hR, r, [-10, 2]); }
+    if (h.kind === "body") { lean += 13 * r; off += 12 * r; dx -= 10 * r; tilt += 10 * r; hL = shove(hL, r, [-6, 30]); hR = shove(hR, r, [-4, 36]); stun = Math.max(stun, 0.6 * r); }
+  }
+  if (eL && stun > 0) eL = null;                 // a rocked fighter's elbows fall back to the natural solve
   // legs: ankles planted on the floor (figure frame: y = -off); a lifted heel raises the ankle and keeps the toe planted
   const foot = (ax: number, heel: number): P => {
     const r = rad(Math.max(0, heel)); return [ax - dx + TOE * (1 - Math.cos(r)), -off - TOE * Math.sin(r)];
@@ -138,7 +170,7 @@ export function boxPose(t: number, script: Punch[], opts: BoxOpts = {}): BoxPose
   const aF = foot(ANK_L, heelF), aB = foot(ANK_R, heelB);
   const kF = joint(HIP, aF, THIGH, SHIN, "fwd"), kB = joint(HIP, aB, THIGH, SHIN, "fwd");
   const armF: Arm = [eL ?? elbowDown(hL), hL], armB: Arm = [eR ?? elbowDown(hR), hR];
-  return { legs: { F: [kF, aF], B: [kB, aB], off }, armF, armB, lean, tilt, footAngleF: Math.max(0, heelF), footAngleB: Math.max(0, heelB), dx, hot };
+  return { legs: { F: [kF, aF], B: [kB, aB], off }, armF, armB, lean, tilt, footAngleF: Math.max(0, heelF), footAngleB: Math.max(0, heelB), dx, hot, stun };
 }
 
 /** Torso-frame point -> figure-world point (Stick at x, y, scale s, with the pose's dx/off/lean; no LifeCtx breathing). */
