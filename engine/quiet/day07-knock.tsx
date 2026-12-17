@@ -38,6 +38,9 @@ const speed = (S: number) => {                                    // 1 = real ti
 };
 const STORY: number[] = (() => { const s = [0]; while (s[s.length - 1] < END_S) s.push(s[s.length - 1] + speed(s[s.length - 1]) / 60); return s; })();
 export const KO_FRAMES = STORY.length;
+/** First frame at which story time reaches S. */
+export const koFrame = (S: number) => Math.max(0, STORY.findIndex((v) => v >= S));
+export const KO_COUNT0 = T_UP + 2.5;
 
 /* ---------- the two fighters before the hit ---------- */
 const HX = 440;

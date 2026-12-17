@@ -9,7 +9,7 @@ import { BOLD, Bubble, MONO, Past, W, H } from "./kit";
 import { walk } from "./people";
 import { Stick } from "./day01-cast";
 import { boxPose } from "./box";
-import { F_RAIN7, F_RING, F_ROOM7, F_YARD, DOOR_X, SetEmptyRoom, SetRainWalk, SetYard } from "./day07-sets";
+import { F_RAIN7, F_RING, F_ROOM7, F_YARD, DOOR_X, GLOVE_RED, GLOVE_RED_D, SetEmptyRoom, SetRainWalk, SetYard } from "./day07-sets";
 import { Bicycle, BoxShoe, GiftBox, PhotoFrame } from "./day07-props";
 import { BOY_S, DAD7, Fighter, HandsOn, HERO7, MOM7 } from "./day07-cast";
 import { RainLight, Rim, RoomLight, Shadow, YardLight } from "./day07-light";
@@ -26,9 +26,15 @@ const Cam: React.FC<{ c: P; z: number; children: React.ReactNode }> = ({ c, z, c
 
 /* ring close-up on the downed hero's face */
 const HX = 440;
-const FaceCU: React.FC<{ open: boolean }> = ({ open }) => {
-  const p = { ...LYING, stun: open ? 0.3 : 1 }, h = headAt(p, HX, 1);
-  return <Cam c={[h[0] + 40, h[1] - 110]} z={3.0}><LitRing f={20} hero={p} heroX={HX} cheer={0.1} /></Cam>;
+export const FaceCU: React.FC<{ open: boolean }> = ({ open }) => {
+  const p = { ...LYING, stun: open ? 0.3 : 1 }, h = headAt(p, HX, 1), a = ((p.lean + p.tilt) * Math.PI) / 180;
+  const m: P = [h[0] + 30 * Math.cos(a) - 22 * Math.sin(a), h[1] + 30 * Math.sin(a) + 22 * Math.cos(a)];
+  const blood = <g>
+    {[[-150, 9], [-96, 5], [-40, 12], [10, 6], [60, 10], [120, 5], [170, 8]].map(([dx, w], i) =>
+      <ellipse key={i} cx={h[0] + dx} cy={F_RING - 6 + (i % 3) * 7} rx={w * 1.8} ry={w * 0.55} fill={GLOVE_RED_D} opacity={0.9} />)}
+    <path d={`M${m[0]},${m[1]} q-8,6 -18,8`} stroke={GLOVE_RED} strokeWidth={5} strokeLinecap="round" fill="none" />
+  </g>;
+  return <Cam c={[h[0] + 40, h[1] - 110]} z={3.0}><LitRing f={20} hero={p} heroX={HX} cheer={0.1} fx={blood} /></Cam>;
 };
 
 const Shot1: React.FC = () => (
