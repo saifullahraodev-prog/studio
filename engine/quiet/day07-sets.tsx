@@ -117,7 +117,16 @@ export const SetYard: React.FC<{ f?: number; id?: string }> = ({ f = 0, id = "yd
 
 /* ---------- 3) Dad's walk to work in the rain: the Day 3 roadside, rain version (reused) ---------- */
 export const F_RAIN7 = 1560;
-export const SetRainWalk: React.FC<{ f?: number; id?: string }> = ({ f = 0, id = "rw" }) => <SetRoadside f={f} id={id} rain />;
+/** The street lamp that lights Dad's walk (the rain set's one light source), up left. */
+export const LampPost: React.FC<{ x?: number; F?: number }> = ({ x = 80, F = F_RAIN7 }) => (
+  <g>
+    <rect x={x - 9} y={700} width={18} height={F - 700} fill="#2a2e33" {...ink(4)} />
+    <path d={`M${x},708 Q${x + 10},672 ${x + 70},676`} fill="none" stroke="#2a2e33" strokeWidth={12} strokeLinecap="round" />
+    <path d={`M${x + 44},672 L${x + 100},672 L${x + 92},694 L${x + 52},694 Z`} fill="#3a3f45" {...ink(3)} />
+    <ellipse cx={x + 72} cy={698} rx={18} ry={6} fill="#eef4ff" />
+  </g>
+);
+export const SetRainWalk: React.FC<{ f?: number; id?: string }> = ({ f = 0, id = "rw" }) => <g><SetRoadside f={f} id={id} rain /><LampPost /></g>;
 
 /* ---------- 4) Inside the house after Dad is gone: his empty chair, the empty bike hooks, Mom's bench, the doorway ---------- */
 export const F_ROOM7 = 1640, DOOR_X = 860, CHAIR_X = 430;
@@ -155,8 +164,8 @@ export const SetEmptyRoom: React.FC<{ f?: number; id?: string }> = ({ f = 0, id 
       </g>
       {/* Mom's low bench on the left */}
       <g transform={`translate(110 ${F})`}>
-        <rect x={-120} y={-0.42 * PX_M7} width={260} height={24} rx={6} fill="#7a7068" {...ink(4)} />
-        {[-108, 118].map((x) => <rect key={x} x={x} y={-0.42 * PX_M7 + 24} width={16} height={0.42 * PX_M7 - 24} fill="#5a5048" {...ink(3)} />)}
+        <rect x={-120} y={-0.38 * PX_M7} width={260} height={24} rx={6} fill="#7a7068" {...ink(4)} />
+        {[-108, 118].map((x) => <rect key={x} x={x} y={-0.38 * PX_M7 + 24} width={16} height={0.38 * PX_M7 - 24} fill="#5a5048" {...ink(3)} />)}
       </g>
       <Baseboard F={F} c="#2e3338" />
       <Floor id={id} F={F} vp={[540, 900]} c1="#5a5550" c2="#4e4944" seam="#3e3a36" n={10} />

@@ -209,6 +209,15 @@ approved on a test clip in `D:/shorts/_tests/`). Use these instead of hand-keyin
   given as `{ t, kind }` where t = the IMPACT time (put it on the beat; doubles on the half-beat). Body drives each punch
   (lean, weight shift `dx`, back heel lifts on the cross); feet stay planted (place Stick at `x + p.dx * s`). Punching arm
   gets a faint smear via `torsoToWorld` + `p.hot`. Next fighting steps: heavy bag, defence, getting hit, two-person exchange.
+- **Boxing v2 (approved 2026-12-17, Day 7):** `boxPose(t, script, { gloves: true })` = fighter's guard (lead glove out in
+  front of the face, rear glove at the jaw), wide low stance, never still: springy bounce (low ON the beat), hips rock the
+  weight over 2 beats with shoulders then head following, gloves circle small. Hips LEAD every punch (HIP_LEAD 0.04 s)
+  and rock back after. Draw fighters with `Fighter` (`day07-cast.tsx`): far glove BEHIND the body, near glove in front,
+  `Stick hands={false}` under gloves. Red gloves stay RED inside the `Past` grade (redraw them outside it).
+- **Lighting is required on new work (owner: "lighting very important, premium look"):** one motivated source per set
+  (`day07-light.tsx` RIGS: ring rig / sun / street lamp / bulb), every figure gets `Shadow` (floor or wall, from that
+  source) and `Rim` = HeroRimLight + BLOOM glow (owner: "add glow in the character too"; hero 0.55, gray cast ~0.3-0.35).
+  Light overlay (`RingLight` etc.) goes on top of everything. Use `lighting.tsx` pieces; never ship flat panels.
 - **Fast things need motion blur** (owner: "does not feel smooth" at a true 60 fps): anything moving more than about
   30 px per frame (ropes, swung objects) is drawn at ~8 moments across half a frame, faint, newest solid
   (see `ropeGeo` + SHUTTER in `exercise-test.tsx`). Check speed per frame before blaming the frame rate.

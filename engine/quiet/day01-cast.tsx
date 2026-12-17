@@ -78,6 +78,7 @@ export type StickProps = {
   /** Day 4 running: shoes tip with the lower leg (foot stays square to the shin). Off = flat shoes as before. */ footRoll?: boolean;
   /** Walk gait shoe angles in degrees (walkGait footAngleF/B): - = toe up (heel strike), 0 = flat, + = heel up (toe-off). Wins over footRoll. */ footAngleF?: number; footAngleB?: number;
   /** Arms that grip ANOTHER figure (hand-holding): no breathing drift, so the grip never slips. */ pin?: "F" | "B" | "FB";
+  /** Day 7: false = no hand circles (gloves are drawn by the caller). Default true. */ hands?: boolean;
   /** Day 5: something held between the arms: drawn over the body, under the front arm (a cradled baby). */ holdM?: React.ReactNode;
   /** Day 5: round glasses (old grandpa). */ glasses?: boolean;
   /** Day 5: head shawl in this colour (1956 mother). */ shawl?: string;
@@ -109,7 +110,7 @@ export const Shoe: React.FC<{ x: number; y: number; c: string; worn?: boolean; i
 );
 
 export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "stand", lean = 0, tilt = 0,
-  armB: armB0 = [[-6, -290], [-4, -212]], armF: armF0 = [[6, -290], [8, -212]], holdF: holdF0, holdB: holdB0, holdM: holdM0, dim = 1, shadow = false, legsCustom, eye = "open", ink = 3.2, worn, brow, tear, watch = 0, hood, cardigan, hairD, apron, bun, cap, wrap, belly = 0, shorts, tee, bib, footRoll, glasses, shawl, veil, skirt, scar = 0, pin, footAngleF, footAngleB }) => {
+  armB: armB0 = [[-6, -290], [-4, -212]], armF: armF0 = [[6, -290], [8, -212]], holdF: holdF0, holdB: holdB0, holdM: holdM0, dim = 1, shadow = false, legsCustom, eye = "open", ink = 3.2, worn, brow, tear, watch = 0, hood, cardigan, hairD, apron, bun, cap, wrap, belly = 0, shorts, tee, bib, footRoll, glasses, shawl, veil, skirt, scar = 0, pin, footAngleF, footAngleB, hands = true }) => {
   const L = legsCustom ?? LEGS[legs];
   const life = React.useContext(LifeCtx);
   const seed = life.on ? seedOf(x, y) : 0;
@@ -164,7 +165,7 @@ export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "s
           {/* back arm */}
           <Limb a={SH} b={armB[0]} c={armB[1]} w={AW} col={back(tee ? look.skin : look.top)} ink={ink} />
           {tee && <Trunk a={SH} b={armB[0]} w={AW} col={back(look.top)} ink={ink} k={0.5} />}
-          {hand(armB[1], back(look.skin))}
+          {hands && hand(armB[1], back(look.skin))}
           {holdB}
           {hood && <path d="M-34,-394 C-52,-372 -42,-338 -12,-346 L-2,-390 Z" fill={back(look.top)} {...st} />}
           {/* neck + body */}
@@ -215,7 +216,7 @@ export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "s
                 : <rect x={-6} y={-9.5} width={12} height={19} rx={3} fill="#9aa0a6" opacity={0.55} />}
             </g>;
           })()}
-          {hand(armF[1], front(look.skin))}
+          {hands && hand(armF[1], front(look.skin))}
           {wrap && (() => {
             const [e, h] = armF, ang = Math.atan2(h[1] - e[1], h[0] - e[0]) * 180 / Math.PI;
             return <g transform={`translate(${h[0]} ${h[1]}) rotate(${ang})`}>

@@ -205,7 +205,7 @@ export const RopeBeatTest: React.FC = () => {
    35.610 s, 128 BPM, drop on video beat 8). Side view, orthodox. Build-up: bouncing in guard, a jab every 2 beats,
    a double jab into the drop; the drop is a big cross. After it, 4-beat combos with every IMPACT on a beat (or the
    half-beat for doubles). Fast fists get a short motion smear (rule: anything over ~30 px / frame). ---------- */
-const BOX_SCRIPT: Punch[] = (() => {
+export const BOX_SCRIPT: Punch[] = (() => {
   const B = (b: number, kind: PunchKind): Punch => ({ t: b * BEAT_S, kind });
   const s: Punch[] = [B(2, "jab"), B(4, "jab"), B(6, "jab"), B(7, "jab"), B(7.5, "jab")];
   const bars: [number, PunchKind][][] = [
