@@ -828,3 +828,8 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   HMS Hawke, iceberg, lifeboat in two parts, animated sea + front crest, underwater, propellers, mine, baby, tray, toothbrush, DISASTERS
   tally, nameplate), new nurse `veil` hat in char.tsx, Pixabay track "Soon May the Wellerman Come" (JuliusH, owner-picked, not Content ID).
   60 fps render: 44.2 s, -15.1 LUFS, clean, loops.
+- Owner feedback on #19 (2026-12-18): a square outline over the ships (a straight mast-to-mast wire boxed the funnels). Fixed in
+  `jessop-kit.tsx` (thin tapered masts, faint stays, no top wire; #19 not re-rendered yet). New playbook section 4d: prop sheet
+  check for stray lines, gliding camera, follow-through on every move, curved silhouettes.
+- Short #20 Agent Garbo (owner-picked from Garbo / Mike the Headless Chicken / Juliane Koepcke): script, fact check (Wikipedia, MI5,
+  National WWII Museum, English Heritage) and narration in `videos/2026-12-19-sb-agent-garbo/` (149 words, ~48 s). Waiting for voice.

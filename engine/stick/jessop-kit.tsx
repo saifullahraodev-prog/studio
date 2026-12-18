@@ -79,7 +79,11 @@ export const Liner: React.FC<{ x: number; y: number; s: number; t: number; kind:
     {smoke > 0 && fx.slice(0, carp ? 1 : 3).map((f, j) => Array.from({ length: 5 }).map((_, i) => { const q = ((t * 0.012 + i / 5 + j * 0.13) % 1);
       return <circle key={`${j}${i}`} cx={f - 40 - q * 420} cy={-420 - q * 140 + 10 * sn(t * 0.05 + i)} r={30 + q * 70} fill={lit > 0 ? "#4A4E5A" : "#5A5A5E"} opacity={smoke * (1 - q) * 0.55} />; }))}
     {/* masts + rigging */}
-    <path d="M-600 -150 L -585 -470 M 560 -150 L 548 -480 M -585 -470 L 548 -480" stroke={INK} strokeWidth={5} fill="none" />
+    {/* (owner fix 2026-12-18: the old straight top wire joined the two masts into a box outline; now thin tapered masts, faint stays, no top wire) */}
+    <path d="M-620 -168 L -572 -505 M-572 -505 L -520 -262 M 735 -168 L 566 -515 M 566 -515 L 470 -300" stroke="#8C8A84" strokeWidth={2.5} opacity={0.6} fill="none" />
+    <path d="M-582 -150 L -575 -505 L -569 -505 L -560 -150 Z" fill="#B49C72" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+    <path d="M554 -150 L 562 -515 L 570 -515 L 580 -150 Z" fill="#B49C72" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+    <path d="M550 -420 H 582 L 578 -400 H 554 Z" fill="#B49C72" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
     {/* hull: below waterline red */}
     <path d="M-700 0 L -690 60 Q -690 80 -660 80 H 640 Q 690 70 700 0 Z" fill={RED_HULL} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
     <path d="M-705 -150 L -700 0 H 700 L 735 -168 Q 720 -160 600 -156 Z" fill={hull} stroke={INK} strokeWidth={8} strokeLinejoin="round" />

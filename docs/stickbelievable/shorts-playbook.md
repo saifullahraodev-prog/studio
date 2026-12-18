@@ -85,6 +85,18 @@ Cast kits use `body: "v13"`. Check reel: `RigLab` composition (`engine/stick/rig
   arms fly up a beat later and come down slowly). Things knocked loose (hats, cans, tools, splashes) use `fly(t, t0, p, v, {floor})`:
   gravity, slowing spin, bounces that lose energy, then they lie still. Nothing floats, nothing stops dead in mid-air.
 
+## 4d. Clean drawings + smoother feel (owner feedback 2026-12-18 on Short #19, applies from Short #20)
+- **Prop sheet check before any shot is built.** Every new kit drawing (ships, vehicles, buildings, machines) is rendered alone,
+  big, on a plain background, and checked for stray lines: no wire, rope or rail may join two uprights in a straight line that
+  reads as a box or frame around the object (#19's liners had a mast-to-mast wire that boxed the funnels). Rigging, cables and
+  ropes = thin, light, slightly sagging, never the same ink weight as the outline.
+- **Camera glides, it doesn't jerk.** No more mid-shot whip cuts with heavy blur (max 1 per Short, only on a real shock beat);
+  within a shot the camera eases between keys (`glide`), push-ins are gentle (zoom change <= 0.15 per beat).
+- **Overlap on every move.** Head, hair, hat, skirt/coat hem and loose hands follow the body a few frames late and settle
+  (follow-through), so no part of a body starts or stops at the same instant as the rest. Pose changes always blend
+  (`mixS`/`act`), never a key-to-key snap.
+- **Softer silhouettes.** Skirts, coats and props use curved edges (Q/C paths), not straight-edged polygons.
+
 ## 5. Storyboard self-review (before handing over the voice text)
 Render with `bash out/<slug>-board.sh` (StickBoard, 2-3 samples per shot), then check every frame:
 1. Is every face fully in frame, nothing cut off at the edges, and clear of the caption band?
