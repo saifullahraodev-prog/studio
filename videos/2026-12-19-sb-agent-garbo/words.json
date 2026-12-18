@@ -1,0 +1,747 @@
+[
+ {
+  "word": " This",
+  "start": 0.0,
+  "end": 0.4
+ },
+ {
+  "word": " spy",
+  "start": 0.4,
+  "end": 0.72
+ },
+ {
+  "word": " got",
+  "start": 0.72,
+  "end": 1.08
+ },
+ {
+  "word": " medals",
+  "start": 1.08,
+  "end": 1.42
+ },
+ {
+  "word": " from",
+  "start": 1.42,
+  "end": 1.7
+ },
+ {
+  "word": " BOTH",
+  "start": 1.7,
+  "end": 2.02
+ },
+ {
+  "word": " sides",
+  "start": 2.02,
+  "end": 2.4
+ },
+ {
+  "word": " of",
+  "start": 2.4,
+  "end": 2.6
+ },
+ {
+  "word": " World",
+  "start": 2.6,
+  "end": 2.78
+ },
+ {
+  "word": " War",
+  "start": 2.78,
+  "end": 3.0
+ },
+ {
+  "word": " Two.",
+  "start": 3.0,
+  "end": 3.648
+ },
+ {
+  "word": " Juan",
+  "start": 3.72,
+  "end": 4.14
+ },
+ {
+  "word": " Pujol.",
+  "start": 4.14,
+  "end": 4.932
+ },
+ {
+  "word": " Spanish.",
+  "start": 5.02,
+  "end": 5.34
+ },
+ {
+  "word": " He",
+  "start": 5.86,
+  "end": 5.98
+ },
+ {
+  "word": " hated",
+  "start": 5.98,
+  "end": 6.42
+ },
+ {
+  "word": " Hitler's",
+  "start": 6.42,
+  "end": 6.84
+ },
+ {
+  "word": " regime.",
+  "start": 6.84,
+  "end": 7.12
+ },
+ {
+  "word": " He",
+  "start": 7.46,
+  "end": 7.66
+ },
+ {
+  "word": " offers",
+  "start": 7.66,
+  "end": 7.92
+ },
+ {
+  "word": " to",
+  "start": 7.92,
+  "end": 8.12
+ },
+ {
+  "word": " spy",
+  "start": 8.12,
+  "end": 8.32
+ },
+ {
+  "word": " for",
+  "start": 8.32,
+  "end": 8.5
+ },
+ {
+  "word": " Britain.",
+  "start": 8.5,
+  "end": 8.72
+ },
+ {
+  "word": " Three",
+  "start": 9.1,
+  "end": 9.3
+ },
+ {
+  "word": " times.",
+  "start": 9.3,
+  "end": 9.72
+ },
+ {
+  "word": " They",
+  "start": 9.96,
+  "end": 10.06
+ },
+ {
+  "word": " say",
+  "start": 10.06,
+  "end": 10.24
+ },
+ {
+  "word": " no.",
+  "start": 10.24,
+  "end": 10.5
+ },
+ {
+  "word": " So",
+  "start": 10.94,
+  "end": 11.14
+ },
+ {
+  "word": " he",
+  "start": 11.14,
+  "end": 11.28
+ },
+ {
+  "word": " becomes",
+  "start": 11.28,
+  "end": 11.6
+ },
+ {
+  "word": " a",
+  "start": 11.6,
+  "end": 11.84
+ },
+ {
+  "word": " German",
+  "start": 11.84,
+  "end": 12.12
+ },
+ {
+  "word": " spy",
+  "start": 12.12,
+  "end": 12.48
+ },
+ {
+  "word": " instead...",
+  "start": 12.48,
+  "end": 12.88
+ },
+ {
+  "word": " on",
+  "start": 13.2,
+  "end": 13.38
+ },
+ {
+  "word": " purpose.",
+  "start": 13.38,
+  "end": 13.76
+ },
+ {
+  "word": " He",
+  "start": 14.3,
+  "end": 14.5
+ },
+ {
+  "word": " never",
+  "start": 14.5,
+  "end": 14.8
+ },
+ {
+  "word": " goes",
+  "start": 14.8,
+  "end": 15.02
+ },
+ {
+  "word": " to",
+  "start": 15.02,
+  "end": 15.2
+ },
+ {
+  "word": " Britain.",
+  "start": 15.2,
+  "end": 15.4
+ },
+ {
+  "word": " He",
+  "start": 15.72,
+  "end": 15.84
+ },
+ {
+  "word": " sits",
+  "start": 15.84,
+  "end": 16.08
+ },
+ {
+  "word": " in",
+  "start": 16.08,
+  "end": 16.26
+ },
+ {
+  "word": " Lisbon",
+  "start": 16.26,
+  "end": 16.58
+ },
+ {
+  "word": " with",
+  "start": 16.58,
+  "end": 16.8
+ },
+ {
+  "word": " a",
+  "start": 16.8,
+  "end": 16.94
+ },
+ {
+  "word": " guidebook,",
+  "start": 16.94,
+  "end": 17.36
+ },
+ {
+  "word": " and",
+  "start": 17.36,
+  "end": 17.74
+ },
+ {
+  "word": " makes",
+  "start": 17.74,
+  "end": 18.0
+ },
+ {
+  "word": " it",
+  "start": 18.0,
+  "end": 18.18
+ },
+ {
+  "word": " all",
+  "start": 18.18,
+  "end": 18.44
+ },
+ {
+  "word": " up.",
+  "start": 18.44,
+  "end": 18.74
+ },
+ {
+  "word": " His",
+  "start": 19.18,
+  "end": 19.36
+ },
+ {
+  "word": " Glasgow",
+  "start": 19.36,
+  "end": 19.84
+ },
+ {
+  "word": " agent",
+  "start": 19.84,
+  "end": 20.28
+ },
+ {
+  "word": " \"would",
+  "start": 20.28,
+  "end": 20.52
+ },
+ {
+  "word": " do",
+  "start": 20.52,
+  "end": 20.7
+ },
+ {
+  "word": " anything",
+  "start": 20.7,
+  "end": 21.06
+ },
+ {
+  "word": " for",
+  "start": 21.06,
+  "end": 21.34
+ },
+ {
+  "word": " a",
+  "start": 21.34,
+  "end": 21.52
+ },
+ {
+  "word": " litre",
+  "start": 21.52,
+  "end": 21.61
+ },
+ {
+  "word": " of",
+  "start": 21.62,
+  "end": 21.84
+ },
+ {
+  "word": " wine.\"",
+  "start": 21.84,
+  "end": 22.1
+ },
+ {
+  "word": " Brits",
+  "start": 22.54,
+  "end": 22.94
+ },
+ {
+  "word": " drink",
+  "start": 22.94,
+  "end": 23.22
+ },
+ {
+  "word": " pints.",
+  "start": 23.22,
+  "end": 23.68
+ },
+ {
+  "word": " The",
+  "start": 24.18,
+  "end": 24.4
+ },
+ {
+  "word": " British",
+  "start": 24.4,
+  "end": 24.68
+ },
+ {
+  "word": " notice.",
+  "start": 24.68,
+  "end": 25.06
+ },
+ {
+  "word": " MI5",
+  "start": 25.58,
+  "end": 26.14
+ },
+ {
+  "word": " hires",
+  "start": 26.14,
+  "end": 26.56
+ },
+ {
+  "word": " him.",
+  "start": 26.56,
+  "end": 26.76
+ },
+ {
+  "word": " Codename:",
+  "start": 27.08,
+  "end": 27.5
+ },
+ {
+  "word": " Garbo.",
+  "start": 27.5,
+  "end": 28.12
+ },
+ {
+  "word": " He",
+  "start": 28.12,
+  "end": 28.82
+ },
+ {
+  "word": " invents",
+  "start": 28.82,
+  "end": 29.22
+ },
+ {
+  "word": " twenty-seven",
+  "start": 29.22,
+  "end": 30.066
+ },
+ {
+  "word": " fake",
+  "start": 30.16,
+  "end": 30.5
+ },
+ {
+  "word": " spies.",
+  "start": 30.5,
+  "end": 30.78
+ },
+ {
+  "word": " The",
+  "start": 31.38,
+  "end": 31.44
+ },
+ {
+  "word": " Germans",
+  "start": 31.44,
+  "end": 31.76
+ },
+ {
+  "word": " pay",
+  "start": 31.76,
+  "end": 32.12
+ },
+ {
+  "word": " all",
+  "start": 32.12,
+  "end": 32.38
+ },
+ {
+  "word": " of",
+  "start": 32.38,
+  "end": 32.52
+ },
+ {
+  "word": " them.",
+  "start": 32.52,
+  "end": 32.7
+ },
+ {
+  "word": " One",
+  "start": 33.1,
+  "end": 33.34
+ },
+ {
+  "word": " fake",
+  "start": 33.34,
+  "end": 33.62
+ },
+ {
+  "word": " spy",
+  "start": 33.62,
+  "end": 33.98
+ },
+ {
+  "word": " \"dies\".",
+  "start": 33.98,
+  "end": 34.38
+ },
+ {
+  "word": " The",
+  "start": 34.9,
+  "end": 35.02
+ },
+ {
+  "word": " Germans",
+  "start": 35.02,
+  "end": 35.3
+ },
+ {
+  "word": " pay",
+  "start": 35.3,
+  "end": 35.64
+ },
+ {
+  "word": " his",
+  "start": 35.64,
+  "end": 35.84
+ },
+ {
+  "word": " widow",
+  "start": 35.84,
+  "end": 36.16
+ },
+ {
+  "word": " a",
+  "start": 36.16,
+  "end": 36.4
+ },
+ {
+  "word": " pension.",
+  "start": 36.4,
+  "end": 36.72
+ },
+ {
+  "word": " 1944.",
+  "start": 37.36,
+  "end": 38.0
+ },
+ {
+  "word": " He",
+  "start": 38.72,
+  "end": 38.9
+ },
+ {
+  "word": " tells",
+  "start": 38.9,
+  "end": 39.1
+ },
+ {
+  "word": " the",
+  "start": 39.1,
+  "end": 39.3
+ },
+ {
+  "word": " Germans:",
+  "start": 39.3,
+  "end": 39.54
+ },
+ {
+  "word": " Normandy",
+  "start": 39.54,
+  "end": 40.38
+ },
+ {
+  "word": " is",
+  "start": 40.38,
+  "end": 40.62
+ },
+ {
+  "word": " a",
+  "start": 40.62,
+  "end": 40.78
+ },
+ {
+  "word": " trick.",
+  "start": 40.78,
+  "end": 40.94
+ },
+ {
+  "word": " The",
+  "start": 41.32,
+  "end": 41.36
+ },
+ {
+  "word": " real",
+  "start": 41.36,
+  "end": 41.66
+ },
+ {
+  "word": " attack",
+  "start": 41.66,
+  "end": 41.94
+ },
+ {
+  "word": " comes",
+  "start": 41.94,
+  "end": 42.3
+ },
+ {
+  "word": " at",
+  "start": 42.3,
+  "end": 42.46
+ },
+ {
+  "word": " Calais.",
+  "start": 42.46,
+  "end": 42.84
+ },
+ {
+  "word": " They",
+  "start": 43.32,
+  "end": 43.46
+ },
+ {
+  "word": " believe",
+  "start": 43.46,
+  "end": 43.86
+ },
+ {
+  "word": " him.",
+  "start": 43.86,
+  "end": 44.14
+ },
+ {
+  "word": " Twenty-one",
+  "start": 44.14,
+  "end": 44.878
+ },
+ {
+  "word": " divisions",
+  "start": 44.96,
+  "end": 45.44
+ },
+ {
+  "word": " wait",
+  "start": 45.44,
+  "end": 45.8
+ },
+ {
+  "word": " at",
+  "start": 45.8,
+  "end": 45.96
+ },
+ {
+  "word": " Calais...",
+  "start": 45.96,
+  "end": 46.34
+ },
+ {
+  "word": " for",
+  "start": 46.34,
+  "end": 46.64
+ },
+ {
+  "word": " nobody.",
+  "start": 46.64,
+  "end": 47.06
+ },
+ {
+  "word": " The",
+  "start": 47.6,
+  "end": 47.76
+ },
+ {
+  "word": " Germans",
+  "start": 47.76,
+  "end": 48.1
+ },
+ {
+  "word": " give",
+  "start": 48.1,
+  "end": 48.46
+ },
+ {
+  "word": " him",
+  "start": 48.46,
+  "end": 48.58
+ },
+ {
+  "word": " the",
+  "start": 48.58,
+  "end": 48.7
+ },
+ {
+  "word": " Iron",
+  "start": 48.7,
+  "end": 49.06
+ },
+ {
+  "word": " Cross.",
+  "start": 49.06,
+  "end": 49.4
+ },
+ {
+  "word": " The",
+  "start": 49.82,
+  "end": 49.9
+ },
+ {
+  "word": " King",
+  "start": 49.9,
+  "end": 50.18
+ },
+ {
+  "word": " gives",
+  "start": 50.18,
+  "end": 50.54
+ },
+ {
+  "word": " him",
+  "start": 50.54,
+  "end": 50.68
+ },
+ {
+  "word": " an",
+  "start": 50.68,
+  "end": 50.82
+ },
+ {
+  "word": " MBE.",
+  "start": 50.82,
+  "end": 51.24
+ },
+ {
+  "word": " Then",
+  "start": 51.88,
+  "end": 52.14
+ },
+ {
+  "word": " he",
+  "start": 52.14,
+  "end": 52.4
+ },
+ {
+  "word": " fakes",
+  "start": 52.4,
+  "end": 52.7
+ },
+ {
+  "word": " his",
+  "start": 52.7,
+  "end": 52.9
+ },
+ {
+  "word": " own",
+  "start": 52.9,
+  "end": 53.02
+ },
+ {
+  "word": " death,",
+  "start": 53.02,
+  "end": 53.3
+ },
+ {
+  "word": " and",
+  "start": 53.3,
+  "end": 53.68
+ },
+ {
+  "word": " vanishes.",
+  "start": 53.68,
+  "end": 54.18
+ },
+ {
+  "word": " Medals",
+  "start": 54.18,
+  "end": 54.936
+ },
+ {
+  "word": " from",
+  "start": 55.02,
+  "end": 55.28
+ },
+ {
+  "word": " both",
+  "start": 55.28,
+  "end": 55.5
+ },
+ {
+  "word": " sides.",
+  "start": 55.5,
+  "end": 55.88
+ }
+]

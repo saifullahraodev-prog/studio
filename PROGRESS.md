@@ -833,3 +833,10 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   check for stray lines, gliding camera, follow-through on every move, curved silhouettes.
 - Short #20 Agent Garbo (owner-picked from Garbo / Mike the Headless Chicken / Juliane Koepcke): script, fact check (Wikipedia, MI5,
   National WWII Museum, English Heritage) and narration in `videos/2026-12-19-sb-agent-garbo/` (149 words, ~48 s). Waiting for voice.
+- Short #20 Agent Garbo built: voice 56.3 s, `engine/stick/garbo.tsx` + `garbo-kit.tsx` (medals: plain Iron Cross + MBE, Barcelona
+  street, embassy door, Lisbon cafe, Glasgow dock + pub, MI5 office, money rain, fake-spy lineup, Channel map + spy radio, Calais
+  dunes, split ceremony hall, Angola), prop check sheet `garbo-props.tsx`; rig: new `fedora`/`peaked`/`crown` hats + chest `badges`
+  (char.tsx); ShortVideo: opt-in `cleanCuts` (no blur smear on cuts) and `lightTo`/`lightAt` (grade cross-fade for loops).
+  Pixabay track "Spy parody-style music with plucked strings" (DesiFreeMusic, owner-picked, not Content ID). 60 fps render:
+  56.3 s, -15.0 LUFS, clean, loops. `golden.mjs check` can't bundle (src/Root.tsx imports missing engine/backwards/lab, pre-existing);
+  checked an old Short frame instead (Larry, PSNR 40 dB = unchanged).

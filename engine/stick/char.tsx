@@ -9,7 +9,7 @@ export type Trait = "scarf" | "aviator" | "professor" | "none";
 export const ACCENT: Record<Trait, string> = { scarf: "#D7263D", aviator: "#F2A007", professor: "#1F8A8A", none: "#D7263D" };
 export const TRAIT_NAME: Record<Trait, string> = { scarf: "THE SCARF", aviator: "THE AVIATOR", professor: "THE PROFESSOR", none: "" };
 // costume kit for the story cast (the star keeps his scarf; everyone else is told apart by hat + shirt)
-export type Hat = "none" | "bowler" | "top" | "miner" | "cap" | "hood" | "army" | "medic" | "lady" | "driver" | "navy" | "newsboy" | "chef" | "victorian" | "flat" | "ranger" | "veil";
+export type Hat = "none" | "bowler" | "top" | "miner" | "cap" | "hood" | "army" | "medic" | "lady" | "driver" | "navy" | "newsboy" | "chef" | "victorian" | "flat" | "ranger" | "veil" | "fedora" | "peaked" | "crown";
 // v9 scene light: dir = +1 light from screen right, -1 from screen left; rim = rim-light colour; long = cast shadow length (0..1)
 export const LightCtx = React.createContext<{ dir: number; rim: string; op: number; long: number } | null>(null);
 // v9 storyboard hand check: characters with both hands on the same side of the body get a red ring (unless twoHands)
@@ -81,7 +81,9 @@ export type Kit = { hat?: Hat; stache?: boolean; shirt?: string; stripes?: boole
   frock?: boolean; cuffs?: string;
   // v12 face (Short #15, owner 2026-12-13: "mouths too big and messy"): small clean mouths (no tongues, no giant open shapes),
   // finer brows; everything else as the body version says
-  face?: "v12" };
+  face?: "v12";
+  // badges (Short #20): any drawing pinned on the chest (medals); follows the torso, drawn at 0.5 body scale, origin = pin point
+  badges?: React.ReactNode };
 // face extras drawn on top of the head
 export type FaceFx = "sweat" | "blush" | "vein" | "tears" | "steam" | "sparkle" | "dizzy";
 // darken a #rrggbb colour (shadow side of cloth, skin)
@@ -318,6 +320,21 @@ export const HatArt: React.FC<{ hat: Hat; lamp: number; id: string }> = ({ hat, 
       <path d="M-82 -34 Q -78 -112 2 -114 Q 74 -112 84 -44 Q 0 -72 -82 -34 Z" fill="#FBFBF6" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
       <path d="M-84 -36 Q 0 -74 86 -46 L 84 -30 Q 0 -56 -82 -20 Z" fill="#FFFFFF" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
       <path d="M34 -66 V -42 M22 -54 H 46" stroke="#C8302A" strokeWidth={8} /></g>;
+    // Short #20 (Agent Garbo): spy fedora with a pinched crown + band; plain grey officer's peaked cap (no insignia); small royal crown
+    case "fedora": return <g>
+      <path d="M-104 -34 Q -96 -52 -60 -50 L 66 -52 Q 104 -50 112 -30 Q 70 -40 0 -40 Q -60 -40 -104 -34 Z" fill="#4A4038" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M-62 -50 Q -70 -112 -24 -118 Q 0 -104 22 -118 Q 70 -112 66 -52 Z" fill="#5A4E44" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M-63 -66 Q 2 -74 67 -66 L 66 -52 Q 2 -60 -62 -50 Z" fill="#2A2420" />
+      <path d="M-40 -100 Q -26 -110 -12 -108" fill="none" stroke="#ffffff" strokeWidth={4} opacity={0.3} strokeLinecap="round" /></g>;
+    case "peaked": return <g>
+      <path d="M-76 -56 Q -96 -104 0 -110 Q 96 -104 80 -58 Q 0 -70 -76 -56 Z" fill="#6E747A" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M-70 -58 Q 0 -70 74 -60 L 72 -42 Q 0 -54 -68 -40 Z" fill="#3A3E42" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M-6 -44 Q 50 -46 104 -30 Q 96 -18 40 -24 Q 10 -28 -6 -34 Z" fill={INK} />
+      <circle cx={4} cy={-80} r={9} fill="#C9CDD2" stroke={INK} strokeWidth={3} /></g>;
+    case "crown": return <g>
+      <path d="M-58 -44 L -66 -110 L -32 -80 L 0 -122 L 32 -80 L 66 -110 L 58 -44 Q 0 -54 -58 -44 Z" fill="#E2B33C" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M-58 -48 Q 0 -58 58 -48 L 58 -36 Q 0 -46 -58 -36 Z" fill="#B8323A" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      {[-66, 0, 66].map((x, i) => <circle key={i} cx={x} cy={i === 1 ? -124 : -112} r={8} fill="#F4F0E6" stroke={INK} strokeWidth={3} />)}</g>;
     case "navy": return <g><path d="M-74 -40 Q -70 -92 0 -94 Q 70 -92 74 -40 Z" fill="#F7F5EE" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
       <path d="M-84 -40 Q 0 -26 84 -40 L 80 -26 Q 0 -12 -80 -26 Z" fill="#E4E0D4" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
       <path d="M-50 -80 Q -10 -90 30 -86" fill="none" stroke="#ffffff" strokeWidth={5} strokeLinecap="round" /></g>;
@@ -604,6 +621,7 @@ export const Stick: React.FC<StickProps> = ({ trait, pose: p0, expr, id, x, y, s
               return <g><path d={`M${add(n, mul(pr0, 22))} L${q1} L${m} L${q2} L${add(n, mul(pr0, -22))}`} fill={kit.coat === "suit" ? "#F3EEE2" : shadeOf(kit.shirt!, 0.92)} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
                 {kit.tie && <path d={`M${add(n, mul(u, -6))} L${add(add(n, mul(u, -30)), mul(pr0, 6))} L${add(mul(neck, 0.6), mul(add(hip, mul(u, -16 - long)), 0.4))} L${add(add(n, mul(u, -30)), mul(pr0, -6))} Z`} fill={kit.tie} stroke={INK} strokeWidth={3} />}
                 {[0.55, 0.75].map((k) => { const b = add(mul(neck, 1 - k), mul(add(hip, mul(u, -16 - long)), k)); return <circle key={k} cx={b[0] + pr0[0] * 4} cy={b[1]} r={4} fill={INK} />; })}</g>; })()}
+            {kit.badges && (() => { const m = add(add(hip, mul(u, TORSO - 44)), mul(pr0, 20)); return <g transform={`translate(${m[0]} ${m[1]}) rotate(${p.lean + p.tilt * 0.5}) scale(0.5)`}>{kit.badges}</g>; })()}
             {kit.lace && <g transform={`translate(${neck[0]} ${neck[1]}) rotate(${p.lean})`}><path d="M-20 4 V -16 Q 0 -22 20 -16 V 4 Q 0 10 -20 4 Z" fill="#FBF6EA" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
               <path d="M-20 4 q 5 7 10 0 q 5 7 10 0 q 5 7 10 0 q 5 7 10 0" fill="#FBF6EA" stroke={INK} strokeWidth={3} /><circle cx={2} cy={14} r={7} fill="#C9A24A" stroke={INK} strokeWidth={3} /></g>}
           </g>; })()}

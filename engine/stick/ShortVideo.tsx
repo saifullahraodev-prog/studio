@@ -25,8 +25,12 @@ import { TACOMA_SHOTS, TACOMA_CAMS, TACOMA_KEYS } from "./tacoma";
 import { SULLIVAN_SHOTS, SULLIVAN_CAMS, SULLIVAN_KEYS } from "./sullivan";
 import { LARRY_SHOTS, LARRY_CAMS, LARRY_KEYS } from "./larry";
 import { JESSOP_SHOTS, JESSOP_CAMS, JESSOP_KEYS } from "./jessop";
+import { GARBO_PROPS } from "./garbo-props";
+import { GARBO_SHOTS, GARBO_CAMS, GARBO_KEYS } from "./garbo";
 import { CamCtx, Grade, Light } from "./cine";
-const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS, "safety-glass": BENE_SHOTS, goodyear: GOODYEAR_SHOTS, greatbatch: GREATBATCH_SHOTS, "bertha-benz": BENZ_SHOTS, otis: OTIS_SHOTS, saccharin: SACC_SHOTS, sheet: SHEET_SHOTS, slinky: SLINKY_SHOTS, dassler: DASSLER_SHOTS, coffee: COFFEE_SHOTS, tacoma: TACOMA_SHOTS, sullivan: SULLIVAN_SHOTS, larry: LARRY_SHOTS, jessop: JESSOP_SHOTS };
+// lightTo/lightAt (Short #20 loop): the shot's colour grade cross-fades into another preset between u = lightAt[0]..[1]
+// (so a loop dissolve into shot 1 also takes on shot 1's grade). Opt-in; other videos unchanged.
+const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light; lightTo?: Light; lightAt?: [number, number] }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS, "safety-glass": BENE_SHOTS, goodyear: GOODYEAR_SHOTS, greatbatch: GREATBATCH_SHOTS, "bertha-benz": BENZ_SHOTS, otis: OTIS_SHOTS, saccharin: SACC_SHOTS, sheet: SHEET_SHOTS, slinky: SLINKY_SHOTS, dassler: DASSLER_SHOTS, coffee: COFFEE_SHOTS, tacoma: TACOMA_SHOTS, sullivan: SULLIVAN_SHOTS, larry: LARRY_SHOTS, jessop: JESSOP_SHOTS, "garbo-props": GARBO_PROPS, garbo: GARBO_SHOTS };
 import { PaperBg } from "./Sheet";
 
 type Word = { w: string; s: number; e: number };
@@ -55,7 +59,10 @@ export type Cam = { f0: [number, number]; f1?: [number, number]; z0: number; z1:
   smooth?: boolean;
   // glide (2026-12-15, slow-zoom anchor shots): a two-key move follows the bezier(0.25, 0.1, 0.25, 1) curve (quick, soft start,
   // long gentle settle) instead of a symmetric ease
-  glide?: boolean };
+  glide?: boolean;
+  // cleanCuts (Short #20, owner: smoother): a hard cut inside a shot (keys < 0.006 apart) gets NO motion blur; before, the blur read
+  // the cut as a huge camera move and smeared 2-3 frames. Old videos leave it off and render unchanged.
+  cleanCuts?: boolean };
 const GLIDE = Easing.bezier(0.25, 0.1, 0.25, 1.0);
 // monotone cubic (PCHIP) through the keys of one cut segment; slopes 0 at the segment ends (ease in/out there only)
 const pchip = (ks: number[][], u: number): number[] => {
@@ -99,7 +106,7 @@ const CAMS: Record<string, Cam[]> = {
   slinky: SLINKY_CAMS,
   dassler: DASSLER_CAMS,
   coffee: COFFEE_CAMS,
-  tacoma: TACOMA_CAMS, sullivan: SULLIVAN_CAMS, larry: LARRY_CAMS, jessop: JESSOP_CAMS,
+  tacoma: TACOMA_CAMS, sullivan: SULLIVAN_CAMS, larry: LARRY_CAMS, jessop: JESSOP_CAMS, garbo: GARBO_CAMS,
   sheet: SHEET_CAMS,
   "percy-spencer": SPENCER_CAMS,
   "josephine-cochrane": COCHRANE_CAMS,
@@ -178,7 +185,7 @@ const KEYS: Record<string, string[][]> = {
   slinky: SLINKY_KEYS,
   dassler: DASSLER_KEYS,
   coffee: COFFEE_KEYS,
-  tacoma: TACOMA_KEYS, sullivan: SULLIVAN_KEYS, larry: LARRY_KEYS, jessop: JESSOP_KEYS,
+  tacoma: TACOMA_KEYS, sullivan: SULLIVAN_KEYS, larry: LARRY_KEYS, jessop: JESSOP_KEYS, garbo: GARBO_KEYS,
   sheet: SHEET_KEYS,
   "percy-spencer": SPENCER_KEYS,
   "josephine-cochrane": COCHRANE_KEYS,
@@ -309,7 +316,9 @@ export const StickShort: React.FC<StickShortProps> = ({ slug, beats = [], fps = 
   // handheld drift is periodic over the whole video so the last frame matches the first (seamless loop)
   const N = beats[beats.length - 1].from + beats[beats.length - 1].dur;
   const cs = camAt(slug, bi, t, d, f * k, N * k), { fx, fy, z, wk, focus } = cs;
-  const mb = cs.v7 && t >= 1 ? blurOf(cs, camAt(slug, bi, t - 1, d, (f - 1 / k) * k, N * k)) : [0, 0], mbOn = mb[0] + mb[1] > 1.2;
+  const camPrev = cs.v7 && t >= 1 ? camAt(slug, bi, t - 1, d, (f - 1 / k) * k, N * k) : null;
+  const cutNow = !!(CAMS[slug]?.[bi] as Cam | undefined)?.cleanCuts && !!camPrev && (Math.abs(cs.fx - camPrev.fx) + Math.abs(cs.fy - camPrev.fy) > 60 || Math.abs(cs.z - camPrev.z) > 0.06);
+  const mb = camPrev && !cutNow ? blurOf(cs, camPrev) : [0, 0], mbOn = mb[0] + mb[1] > 1.2;
   const cap = chunks(beats).filter((c) => c.s <= f / fps + 0.02).pop();
   const capT = cap ? (f - Math.round(cap.s * fps)) * k : 0;
   const keys = (KEYS[slug] ?? [])[cap?.beat ?? 0] ?? [];
@@ -326,7 +335,9 @@ export const StickShort: React.FC<StickShortProps> = ({ slug, beats = [], fps = 
             <CamCtx.Provider value={{ focus, zoom: z, par: cs.v7, fx, fy }}><Shot t={t} d={d} /></CamCtx.Provider>
           </g>
         </g>
-        {cur.light ? <Grade l={cur.light} t={f * k} /> : <rect width={SW} height={SH} fill="url(#vign)" />}
+        {cur.light && cur.lightTo && cur.lightAt ? (() => { const q = Math.max(0, Math.min(1, (t / d - cur.lightAt![0]) / (cur.lightAt![1] - cur.lightAt![0]))), m = q * q * (3 - 2 * q);
+          return <><g opacity={1 - m}><Grade l={cur.light!} t={f * k} /></g>{m > 0 && <g opacity={m}><Grade l={cur.lightTo!} t={f * k} /></g>}</>; })()
+          : cur.light ? <Grade l={cur.light} t={f * k} /> : <rect width={SW} height={SH} fill="url(#vign)" />}
         {showCap && cap && <Caption ch={cap} t={capT} keys={keys} dark={slug === "garrett-morgan" && cap.beat === 8} />}
       </svg>
       <Audio src={staticFile(`stick/${slug}/mix.wav`)} />
