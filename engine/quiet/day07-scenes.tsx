@@ -28,7 +28,7 @@ const KO_LEN = koFrame(KO_COUNT0 + 1 + 0.75);                     // knockdown t
 const WASH_LEN = 150;                                             // 2.5 s: face, wash, card
 export const S1_FRAMES = EX_LEN + KO_LEN + WASH_LEN;
 
-const Wash: React.FC = () => {
+const Wash: React.FC<{ card?: boolean }> = ({ card: showCard = true }) => {
   const n = useCurrentFrame(), t = n / 60;
   const white = sm((t - 0.5) / 1.1), card = sm((t - 1.2) / 0.5);
   const push = 1 + 0.04 * t;                                      // a slow push in while it fades
@@ -37,17 +37,18 @@ const Wash: React.FC = () => {
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
         <g transform={`translate(${540 * (1 - push)} ${1000 * (1 - push)}) scale(${push})`}><FaceCU open={false} /></g>
         <rect width={W} height={H} fill="#ffffff" opacity={white} />
-        <text x={540} y={980} textAnchor="middle" fontFamily={MONO} fontWeight={600} fontSize={74} fill="#2a2e33" letterSpacing={10} opacity={card}>12 YEARS AGO</text>
+        <text x={540} y={980} textAnchor="middle" fontFamily={MONO} fontWeight={600} fontSize={74} fill="#2a2e33" letterSpacing={10} opacity={showCard ? card : 0}>12 YEARS AGO</text>
       </svg>
     </AbsoluteFill>
   );
 };
 
-export const Day07Scene1: React.FC = () => (
+/** v2 (owner 2026-12-18): card={false} = a plain white flash into the grave flashback. */
+export const Day07Scene1: React.FC<{ card?: boolean }> = ({ card = true }) => (
   <AbsoluteFill style={{ background: "#0e0f12" }}>
     <Sequence from={-EX_FROM} durationInFrames={EX_FROM + EX_LEN}><ExchangeTest /></Sequence>
     <Sequence from={EX_LEN} durationInFrames={KO_LEN}><KnockdownTest /></Sequence>
-    <Sequence from={EX_LEN + KO_LEN} durationInFrames={WASH_LEN}><Wash /></Sequence>
+    <Sequence from={EX_LEN + KO_LEN} durationInFrames={WASH_LEN}><Wash card={card} /></Sequence>
   </AbsoluteFill>
 );
 
