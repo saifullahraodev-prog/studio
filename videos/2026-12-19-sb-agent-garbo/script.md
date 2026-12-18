@@ -5,7 +5,7 @@ First Short under playbook 4d (owner feedback on #19): prop sheet check for stra
 follow-through on head/hat/coat/hands, curved silhouettes.
 
 ## Narration (13 beats, read FAST, ~48 s)
-See `narration-for-voice.txt` (149 words, hook = 10 words). A running counter "FAKE SPIES: 0 → 27" and a "MEDALS" box with two empty
+See `narration-for-voice.txt` (149 words, hook = 10 words; no spoken "Nazi", owner choice 2026-12-18). A running counter "FAKE SPIES: 0 → 27" and a "MEDALS" box with two empty
 slots (swastika-free German cross on the left, British crown on the right) fill up through the video. The last line ("…Medals from
 both sides.") loops back into "This spy got medals from BOTH sides…".
 
