@@ -199,11 +199,11 @@ const Stay: React.FC<{ t: number; f: number }> = ({ t, f }) => {
 /** C: the first man goes down. He prays. Counter 1. */
 const Prayer: React.FC<{ t: number; f: number }> = ({ t, f }) => {
   const k = c01((t - 0.3) / 0.12), p = 0.75 + 0.25 * k + 0.05 * Math.sin(Math.PI * k), c = t - 2.15, pop = c < 0 ? 0 : 1 + 0.45 * Math.exp(-c * 9) * Math.cos(c * 14);
-  return <g><Dutch d={3}><Camera8 x={575} y={930} z={2.03 + 0.02 * t} f={f}><RopeTest t={0.1 + 0.74 * t} f={f} bl={0} eye={t < 0.22 || t > 2.5 ? "open" : "shut"} /></Camera8></Dutch>
+  return <g><Dutch d={3}><Camera8 x={575} y={930} z={2.03 + 0.02 * t} f={f}><RopeTest t={0.1 + 0.655 * t} f={f} bl={0} eye={t < 0.22 || t > 2.5 ? "open" : "shut"} /></Camera8></Dutch>
     {t > 0.3 && <g transform={`translate(330 545) scale(${p}) translate(-330 -545)`} opacity={k}><Bubble x={40} y={240} w={600} lines={["One more, God.", "Just one more."]} tail={[330, 545]} fs={72} /></g>}
     {c > 0 && <g transform={`translate(310 30) translate(540 330) scale(${pop}) translate(-540 -330)`}><Counter8 n={1} s={0.9} o={c01(c / 0.06)} /></g>}</g>;
 };
-export const D8S3_FRAMES = 540;
+export const D8S3_FRAMES = 563;
 export const Day08Scene3: React.FC = () => {
   const f = useCurrentFrame(), t = (f + 0.001) / 60;
   return <AbsoluteFill style={{ background: "#101214" }}><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
@@ -246,11 +246,13 @@ const Landed: React.FC<{ t: number; f: number }> = ({ t, f }) => {
     {v > 0 && v < 1 && [-1, -0.5, 0, 0.5, 1].map((k) => <ellipse key={k} cx={545 + k * (210 + 340 * v)} cy={G + 6 - 70 * v} rx={80 + 130 * v} ry={26 + 60 * v} fill="#8b8f92" opacity={0.6 * (1 - v)} style={{ filter: "blur(16px)" }} />)}<BaseLight8 /></Camera8></Dutch>
     {c > 0 && <g transform={`translate(540 330) scale(${pop}) translate(-540 -330)`}><Counter8 n={75} o={c01(c / 0.06)} /></g>}</g>;
 };
-export const D8S5_FRAMES = 480;
+/** the middle of "Leave me." runs slower (7 beats instead of 2.6 s) */
+const LM = 3.281, warpLM = (t: number) => t - (LM - 2.6) * sm((t - 0.8) / 1.6);
+export const D8S5_FRAMES = 521;
 export const Day08Scene5: React.FC = () => {
   const f = useCurrentFrame(), t = (f + 0.001) / 60;
   return <AbsoluteFill style={{ background: "#101214" }}><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
-    {t < 2.6 ? <LeaveMe t={t} f={f} /> : t < 5.4 ? <FireTest t={t - 2.6 + 1.1} f={f} /> : t < 6.55 ? <Slide8 t={t - 5.4} f={f} /> : <Landed t={t - 6.55} f={f} />}
+    {t < LM ? <LeaveMe t={warpLM(t)} f={f} /> : t < LM + 2.8 ? <FireTest t={t - LM + 1.1} f={f} /> : t < LM + 3.95 ? <Slide8 t={t - LM - 2.8} f={f} /> : <Landed t={t - LM - 3.95} f={f} />}
   </svg></AbsoluteFill>;
 };
 
@@ -283,8 +285,8 @@ export const Day08Scene6: React.FC = () => {
 
 /* ---------- scene 4: the rescues (24-37 s of the film), cut to the beat ---------- */
 /** seconds per beat: set this from the song. Cuts are counted in beats. */
-const BEAT = 0.5;
-const CUTS4 = [0, 5, 9, 12, 16, 20, 21, 22, 23, 26], SAVED4 = [3, 9, 20, 41, 60, 63, 67, 71, 74];
+const BEAT = 0.46875; // ELECTROSOULS, 128 BPM
+const CUTS4 = [0, 4, 8, 12, 16, 20, 21, 22, 23, 28], SAVED4 = [3, 9, 20, 41, 60, 63, 67, 71, 74];
 /** running with a man over the shoulder */
 const Carry8: React.FC<{ t: number; f: number; id: string; look?: typeof BIG8; x0?: number }> = ({ t, f, id, look = SOLDIERS[0], x0 = 250 }) => {
   const V = 330, s = 1, r = runCycle((V * t) / runStride(0.6), 0.6), x = x0 + V * t, b: Body = { x, y: F, s, lean: r.lean + 18, off: r.legs.off + 10 }, sh = toWorld(b, [0, -376]), bob = Math.sin(((V * t) / runStride(0.6)) * 4 * Math.PI), mx = sh[0] - 12, my = sh[1] + 194, mb: Body = { x: mx, y: my, lean: -128 + 3 * bob }, ms = toWorld(mb, [0, -368]);
@@ -316,15 +318,15 @@ const Crawl8: React.FC<{ t: number; f: number; id: string }> = ({ t, f, id }) =>
     <Spurt x={820 + X * 0.3} y={F + 30} u={t - 0.5} /><Spurt x={520} y={F + 34} u={t - 0.9} /><Spurt x={760} y={F + 36} u={t - 1.5} /><DirtRain u={t - 0.3} x0={500} x1={1080} y={F + 20} seed={8} n={60} /><FieldLight8 f={f} /></Camera8></Dutch>;
 };
 const Close: React.FC<{ z: number; x: number; y: number; children: React.ReactNode }> = ({ z, x, y, children }) => <g transform={`translate(540 960) scale(${z}) translate(${-x} ${-y})`}>{children}</g>;
-export const D8S4_FRAMES = Math.round(26 * BEAT * 60);
+export const D8S4_FRAMES = 787;
 export const Day08Scene4: React.FC = () => {
   const f = useCurrentFrame(), t = (f + 0.001) / 60, beat = t / BEAT, i = Math.max(0, CUTS4.findIndex((c) => beat < c) - 1), u = t - CUTS4[i] * BEAT, prev = i ? SAVED4[i - 1] : 1;
-  const late = i === 8 ? 0.95 : 0, cu = u - late, n = Math.round(lerp(prev, SAVED4[i], c01(cu / 0.28))), pop = 1 + (cu > 0 ? 0.28 * Math.exp(-cu * 9) * Math.cos(cu * 14) : 0), ph = (beat % 1) * BEAT, pulse = 1 + 0.014 * Math.exp(-ph * 9), hands = sm((u - 0.8) / 0.6);
+  const late = i === 8 ? 2 * BEAT : 0, cu = u - late, n = Math.round(lerp(prev, SAVED4[i], c01(cu / 0.28))), pop = 1 + (cu > 0 ? 0.28 * Math.exp(-cu * 9) * Math.cos(cu * 14) : 0), ph = (beat % 1) * BEAT, pulse = 1 + 0.014 * Math.exp(-ph * 9), hands = sm((u - 0.8) / 0.6);
   return <AbsoluteFill style={{ background: "#101214" }}><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
     <g transform={`translate(540 960) scale(${pulse}) translate(-540 -960)`}>
-      {i === 0 ? <DragTest t={0.95 + u} f={f} /> : i === 1 ? <Dutch d={-4}><Carry8 id="s4b" t={u} f={f} /></Dutch> : i === 2 ? <Camera8 x={640} y={1150} z={1.5 + 0.08 * u} f={f}><RopeTest t={0.5 + u} f={f} bl={0.4} /></Camera8> : i === 3 ? <BigSaved t={u} f={f} /> : i === 4 ? <Crawl8 id="s4e" t={u} f={f} />
-        : i === 5 ? <Dutch d={5}><Close z={1.35} x={540} y={900}><Carry8 id="s4f" t={0.62 + u} f={f} look={SOLDIERS[1]} x0={160} /></Close></Dutch> : i === 6 ? <Dutch d={-5}><Close z={1.35} x={480} y={1040}><DragTest t={4.0 + u} f={f} blood={0.8} /></Close></Dutch> : i === 7 ? <Close z={1.3} x={640} y={1020}><Crawl8 id="s4g" t={0.9 + u} f={f} /></Close>
-        : <Camera8 x={lerp(548, 560, hands)} y={lerp(985, 900, hands)} z={lerp(3.1 + 0.2 * u, 2.15, hands)} shake={hits(u, [[0.38, 22]], 5)} f={f}><RopeTest t={2.07 + u} f={f} bl={lerp(0.6, 1, c01((u - 0.38) / 0.3))} /></Camera8>}
+      {i === 0 ? <DragTest t={1.081 + u} f={f} /> : i === 1 ? <Dutch d={-4}><Carry8 id="s4b" t={0.081 + u} f={f} /></Dutch> : i === 2 ? <Camera8 x={640} y={1150} z={1.5 + 0.08 * u} f={f}><RopeTest t={0.5 + u} f={f} bl={0.4} /></Camera8> : i === 3 ? <BigSaved t={u / 0.9375} f={f} /> : i === 4 ? <Crawl8 id="s4e" t={u - 0.169} f={f} />
+        : i === 5 ? <Dutch d={5}><Close z={1.35} x={540} y={900}><Carry8 id="s4f" t={0.55 + u} f={f} look={SOLDIERS[1]} x0={160} /></Close></Dutch> : i === 6 ? <Dutch d={-5}><Close z={1.35} x={480} y={1040}><DragTest t={4.0 + u} f={f} blood={0.8} /></Close></Dutch> : i === 7 ? <Close z={1.3} x={640} y={1020}><Crawl8 id="s4g" t={1.28 + u} f={f} /></Close>
+        : <Camera8 x={lerp(548, 560, hands)} y={lerp(985, 900, hands)} z={lerp(3.1 + 0.2 * u, 2.15, hands)} shake={hits(u, [[BEAT, 22]], 5)} f={f}><RopeTest t={2.45 - BEAT + u} f={f} bl={lerp(0.6, 1, c01((u - BEAT) / 0.3))} /></Camera8>}
     </g>
     {i > 0 && <Flash u={u} o={i > 4 ? 0.4 : 0.28} />}
     <g transform={`translate(${i === 8 ? 260 : 0} 0) translate(540 330) scale(${pop}) translate(-540 -330)`}><Counter8 n={n} /></g>

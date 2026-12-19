@@ -1,10 +1,11 @@
 """Day 8 (ONE MORE) sound: battlefield effects on the animation's own event times, the flashback almost silent,
 the captain loud, the ending only wind. The song is optional until the owner supplies it.
-Usage: python -I audio/quiet_day08_mix.py <out.wav> [song file] [song start second]
+v7: ELECTROSOULS (owner), used the Day 7 way: the soft "ehhh" on the flashback, the drop as he is thrown back into the war.
+Usage: python -I audio/quiet_day08_mix.py <out.wav> [nomusic]
 """
 import os, sys, wave, subprocess
 import numpy as np
-SR = 48000; LIB = "D:/shorts/_SoundLibrary/"; TOTAL = 50.6; N = int(round(TOTAL * SR))
+SR = 48000; LIB = "D:/shorts/_SoundLibrary/"; TOTAL = 3107 / 60; N = int(round(TOTAL * SR))
 
 def read_any(path, ss=0, t=None):
     cmd = ["ffmpeg", "-loglevel", "error", "-ss", str(ss)] + (["-t", str(t)] if t else []) + ["-i", path, "-ac", "2", "-ar", str(SR), "-f", "s16le", "-"]
@@ -83,9 +84,9 @@ def war(t0, t1, pts, off):
 bus(BG)
 # the battle is a far rumble now
 war(0, 2.6, [(0, 0), (.1, .24), (1.2, .22), (2.6, 0)], 0)
-war(15.5, 24.0, [(15.5, 0), (16.1, .20), (17.8, .18), (20.3, .10), (21.0, 0)], 16)
-war(24.0, 37.4, [(24, .05), (24.2, .18), (28.3, .18), (28.7, .07), (31.9, .07), (32.1, .20), (35.3, .18), (35.6, 0)], 24)
-war(39.5, 42.5, [(39.5, 0), (40.0, .20), (42.3, .20), (42.5, 0)], 48)
+war(15.5, 24.38, [(15.5, 0), (16.1, .20), (17.8, .18), (20.3, .10), (21.0, 0)], 16)
+war(24.38, 37.5, [(24.38, .05), (24.6, .18), (28.0, .18), (28.4, .07), (31.7, .07), (31.95, .20), (35.0, .18), (35.3, 0)], 24)
+war(40.7, 43.7, [(40.7, 0), (41.2, .20), (43.5, .20), (43.7, 0)], 48)
 
 # v3b (owner): distant firing all through the war, so it presses on him. Bursts come closer together in the rescues;
 # it ducks under every hush, thins out for the prayer, and is absent from the flashback, the slide and the ending.
@@ -95,11 +96,11 @@ def guns(t, g, i=0, p=0.0, fc=1700):
     for dt, k, q in ((0, 1, p), (.17, .34, -p), (.39, .20, p), (.71, .10, -p)): put(x, t + dt, g * k, q)
 def shots(t, g, p=0.0): put(low(snd("guns_far"), 1300), t, g, p)
 PLAN = [(.02, .5), (2.5, .16), (3.2, .13), (15.75, .42), (18.15, .34), (19.3, .34), (20.35, .22), (21.9, .10), (23.3, .10)]
-t = 24.95; step = 1.25
-while t < 35.2: PLAN.append((round(t, 2), .34 + .16 * (t - 24.95) / 10)); t += step; step = max(.7, step - .08)
-PLAN += [(36.75, .20), (37.1, .22), (38.75, .26), (39.7, .34), (42.0, .34)]
+t = 25.3; step = 1.25
+while t < 34.9: PLAN.append((round(t, 2), .34 + .16 * (t - 25.3) / 10)); t += step; step = max(.7, step - .08)
+PLAN += [(37.25, .20), (37.65, .22), (39.6, .26), (40.9, .34), (43.2, .34)]
 for i, (t, g) in enumerate(PLAN): guns(t, 1.3 * g, i, .45 * (-1) ** i, 450 if 2.4 < t < 4 else 1700)
-for i, (t, g) in enumerate(((.25, .30), (16.2, .25), (18.7, .22), (25.6, .28), (28.8, .22), (31.2, .24), (33.2, .28), (38.2, .18), (39.9, .22))): shots(t, g, .5 * (-1) ** (i + 1))
+for i, (t, g) in enumerate(((.25, .30), (16.2, .25), (18.7, .22), (25.9, .28), (28.6, .22), (31.0, .24), (33.0, .28), (39.0, .18), (41.1, .22))): shots(t, g, .5 * (-1) ** (i + 1))
 
 # scene 1: one bullet, one hit, then only his heart
 clip("run_steps", 0, .55, .35); whiz(.46, .30); big(.62, .95, "mortar", back=2.5, floor=.05)
@@ -117,36 +118,38 @@ bus(BG); bed("wind_night", 13.5, 15.0, .20, .5, .2, 8); swell(14.95)
 
 # scene 3: his heart carries him back; the shell; then the cliff is almost silent for the prayer
 heart(15.0, 1.1, 1.3, .02, .5); clip("run_steps", S3 + .85, .42, .45, 1.0); whiz(S3 + 1.34, .22)
-big(S3 + 2.2, 1.15, "large"); bus(HERO); put(snd("blast_grenade"), S3 + 2.2, .9); bus(BG); bed("wind_night", 18.0, 24.0, .26, .8, .15, 12); shell(20.10, "blast_far", .30, -.3)
-bed("rope_creak", 21.2, 24.0, .5, .4, .12, 2); heart(22.4, 1.55, .5, .3, .1)
+big(S3 + 2.2, 1.15, "large"); bus(HERO); put(snd("blast_grenade"), S3 + 2.2, .9); bus(BG); bed("wind_night", 18.0, 24.38, .26, .8, .15, 12); shell(20.10, "blast_far", .30, -.3)
+bed("rope_creak", 21.2, 24.38, .5, .4, .12, 2); heart(22.6, 1.75, .5, .3, .1)
 say(21.12, (3, 3), .75)                                 # "One more, God. Just one more."
 
-# scene 4: one lead sound per cut
-clip("drag_dirt", 24.0, .32, .8, .7); big(24.6, 1.0, "field", hush=.25); clip("drag_dirt", 26.0, .5, .55, 1.0)
-clip("run_steps", 26.5, 2.0, .5, 3.0); shell(27.05, "blast_medium", .55, .3)
-bed("rope_creak", 28.5, 30.05, .75, .1, .12, 10.3); bed("wind_night", 28.5, 30.2, .45, .2, .2, 14)
-clip("rope_cinch", 30.5, .45, .8); clip("rope_cinch", 31.0, .5, .8, .8); bed("wind_night", 30.0, 32.05, .24, .2, .2, 20)
-bed("mud_move", 32.0, 34.0, .45, .1, .08, 3); big(32.3, .9, "grenade", hush=.2, back=.9, floor=.2); whiz(33.4, .24)
+# scene 4: one lead sound per cut, on the song's beats (128 BPM; the scene opens on the bar at 24.375)
+b = lambda k: 24.375 + .46875 * k
+clip("drag_dirt", b(0), .4, .8, .7); big(b(1), 1.0, "field", hush=.2)
+clip("run_steps", b(4), 1.87, .5, 3.0); shell(b(5), "blast_medium", .60, .3); shell(b(7), "blast_medium", .35, -.4)
+bed("rope_creak", b(8), b(12) + .05, .75, .1, .12, 10.3); bed("wind_night", b(8), b(12) + .1, .45, .2, .2, 14)
+clip("rope_cinch", b(13), .42, .8); clip("rope_cinch", b(14), .5, .8, .8); bed("wind_night", b(12), b(16), .24, .2, .2, 20)
+bed("mud_move", b(16), b(20), .45, .1, .08, 3); big(b(17), .9, "grenade", hush=.2, back=.9, floor=.2); whiz(33.1, .24)
 bus(HERO)                                               # three fast cuts = three deep drum-like thumps, rising
-for t, g in ((34.0, .6), (34.5, .75), (35.0, .95)): put(low(snd("blast_medium"), 900), t, g); put(BOOM, t, .6 * g); EV.append(t)
-bus(BG); bed("rope_creak", 35.5, 35.9, .5, .05, .05, 14)
-bus(HERO); clip("rope_cinch", 35.88, .28, .95, .2); put(snd("whoosh_soft"), 35.84, .45); bus(BG)
-big(36.14, .55, blast=False, hush=.02); heart(36.3, .95, 1.3, .1, .15)
+for k, v in ((20, .6), (21, .75), (22, .95)): put(low(snd("blast_medium"), 900), b(k), v); put(BOOM, b(k), .6 * v); EV.append(b(k))
+bus(BG); bed("rope_creak", b(23), b(24), .6, .05, .05, 10.5)
+bus(HERO); clip("rope_cinch", b(24), .28, .95, .2); put(snd("whoosh_soft"), b(24) - .04, .45); bus(BG)
+big(b(24) + .26, .55, blast=False, hush=.02); heart(36.1, 1.3, 1.3, .1, .3)
 
 # scene 5: "Leave me." in near silence; his four shots; the shell; a silent slide; the ground
-bed("wind_night", 37.0, 39.5, .20, .3, .3, 5); heart(38.5, 1.1, .45, .3, .4)
-say(37.72, (2,))                                        # "Leave me."
-clip("rope_cinch", 38.72, .5, .8); clip("drag_dirt", 39.2, .4, .6, .9)
-bus(HERO)
-for q in (1.95, 2.3, 2.62, 3.75): put(snd("rifle_shot"), 39.6 + q - 1.1, .72, .1); put(BOOM, 39.6 + q - 1.1, .30); EV.append(39.6 + q - 1.1)
-bus(BG); clip("drag_dirt", 39.65, .45, .55, .8)
-big(41.65, .7, "mortar", hush=.12, back=.4, floor=.2); big(42.40, 1.0, "field", hush=.1, back=.2, floor=.3)
-bus(HERO); fade = env(N, [(0, 1), (42.75, 1), (43.15, .06), (43.5, .02), (43.78, .02), (43.80, 1)]); HERO *= fade           # the blast is sucked away
-bed("wind_night", 42.9, 43.75, .55, .3, .08, 5); bus(BG)
-big(43.81, .95, blast=False, hush=.02); bus(HERO); put(snd("body_fall"), 43.81, 1.0); bus(BG); heart(44.3, 1.5, .7, .2, .6)
+bed("wind_night", 37.5, 40.7, .20, .3, .3, 5); heart(38.9, 1.2, .45, .3, .4)
+say(38.22, (2,))                                        # "Leave me."
+clip("rope_cinch", 39.90, .5, .8); clip("drag_dirt", 40.38, .4, .6, .9)
+FS = 37.5 + 3.281; bus(HERO)
+for q in (1.95, 2.3, 2.62, 3.75): put(snd("rifle_shot"), FS + q - 1.1, .85, .1); put(BOOM, FS + q - 1.1, .30); EV.append(FS + q - 1.1)
+bus(BG); clip("drag_dirt", FS + .05, .45, .55, .8)
+big(FS + 2.05, .7, "mortar", hush=.12, back=.4, floor=.2); big(FS + 2.8, 1.0, "field", hush=.1, back=.2, floor=.3)
+LAND = FS + 4.21
+HERO *= env(N, [(0, 1), (FS + 3.15, 1), (FS + 3.55, .06), (FS + 3.9, .02), (LAND - .03, .02), (LAND - .01, 1)])              # the blast is sucked away
+bus(BG); bed("wind_night", FS + 3.3, LAND - .06, .55, .3, .08, 5)
+big(LAND, .95, blast=False, hush=.02); bus(HERO); put(snd("body_fall"), LAND, 1.0); bus(BG); heart(45.5, 1.5, .7, .2, .6)
 
 # scene 6: wind, his hand being held, and nothing else
-bed("wind_night", 44.6, 50.4, .46, 1.2, 1.4, 25); clip("cloth", 45.55, .6, .45, .3)
+bed("wind_night", 45.8, 51.6, .40, 1.2, 1.4, 25); clip("cloth", 46.73, .6, .45, .3)
 
 g = np.ones(N); tt = np.arange(N) / SR
 for t, hush, back, fl in HITS:
@@ -154,16 +157,29 @@ for t, hush, back, fl in HITS:
     k[(tt >= t - hush) & (tt < t + .25)] = fl; m = (tt >= t + .25) & (tt < t + .25 + back); u = (tt[m] - t - .25) / back; k[m] = fl + (1 - fl) * u * u * (3 - 2 * u); g = np.minimum(g, k)
 sfx = BG * g[:, None] + HERO
 
-mus = np.zeros((N, 2)); has = len(sys.argv) > 2
+# ---- music: one song, never stopped, only eased up and down
+# video 0 = song 26.235; the soft part (song 30.10) opens at 3.87; one bar of it is repeated (song 33.47 -> 31.595, hidden by the rifle hit)
+# so the drop (song 39.36) slams at 15.0 = the white flash back into the war; new phrases at 37.5 ("Leave me.") and 45.0 (he hits the ground),
+# where the soft "ehhh" comes back for his hands.
+SONG = LIB + "music/electrosouls_hardx.mp3"; has = "nomusic" not in sys.argv; mus = np.zeros((N, 2))
 if has:
-    m = read_any(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 0, TOTAL)[:N]
-    mus[:len(m)] = m * env(len(m), [(0, 0), (.25, 1), (TOTAL - 2.2, 1), (TOTAL - .15, 0)])
-mix = (mus * .62 + sfx * (.75 if has else 1.0)) * .53
-pk = np.abs(mix).max(); a = np.abs(mix); o = a > .75; mix[o] = np.sign(mix[o]) * (.75 + .2 * np.tanh((a[o] - .75) / .2))
+    a = read_any(SONG, 0, 80); X = int(.12 * SR); P = lambda t: int(round(t * SR))
+    def lay(v0, s0, v1, fi, fo):                        # song from s0 at video v0 until v1, equal-power edges
+        L = P(v1 - v0); y = a[P(s0):P(s0) + L].copy(); e = np.ones(L)
+        if fi: e[:P(fi)] = np.sin(np.linspace(0, np.pi / 2, P(fi)))
+        if fo: e[-P(fo):] = np.cos(np.linspace(0, np.pi / 2, P(fo)))
+        mus[P(v0):P(v0) + L] += (y * e[:, None])[:max(0, N - P(v0))]
+    lay(0, 26.235, 7.235 + .06, .05, .12); lay(7.235 - .06, 31.595 - .06, LAND + .10, .12, .25); lay(LAND - .02, 30.10, TOTAL, .25, 0)
+    full = env(N, [(0, .85), (1.1, .85), (1.5, .42), (3.5, .42), (4.0, 1.35), (14.6, 1.35), (14.98, 1.0), (20.3, 1.0), (21.1, .10), (23.4, .10), (24.36, 1.0), (37.2, 1.0), (37.8, .08), (40.0, .08), (40.76, 1.0), (43.55, 1.0), (43.95, .10), (LAND - .05, .10), (LAND, 1.45), (TOTAL - 1.6, 1.45), (TOTAL - .1, 0)])
+    dull = env(N, [(0, 0), (1.1, 0), (1.5, .4), (3.5, .4), (4.0, 0), (20.3, 0), (21.1, .50), (23.4, .50), (24.36, 0), (37.2, 0), (37.8, .45), (40.0, .45), (40.76, 0), (43.55, 0), (43.95, .35), (LAND - .05, .35), (LAND, 0), (TOTAL, 0)])
+    mus = mus * full + low(mus, 420) * dull
+    mus *= (1 - .45 * (1 - g))[:, None]                 # a small dip under every big hit, so it still punches through the song
+mix = (mus * .47 + sfx * .95) * (.54 if has else .60)
+pk = np.abs(mix).max(); a = np.abs(mix); o = a > .66; mix[o] = np.sign(mix[o]) * (.66 + .18 * np.tanh((a[o] - .66) / .18))
 with wave.open(sys.argv[1], "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
 print("peak before limit %.2f, limited %.3f%%" % (pk, 100 * o.mean()))
 e = np.sqrt((sfx.mean(1)[:N // 480 * 480].reshape(-1, 480) ** 2).mean(1)); db = 20 * np.log10(e + 1e-5)
 for t in sorted(EV):
     i = int(t * 100); print("%.2f: %d -> %d dB" % (t, db[max(0, i - 6):max(1, i)].mean(), db[i:i + 12].max()), end=" | ")
-print("\nloudness per second:", " ".join("%d" % (20 * np.log10(np.sqrt((mix[s * SR:(s + 1) * SR] ** 2).mean()) + 1e-5)) for s in range(50)))
+print("\nloudness per second:", " ".join("%d" % (20 * np.log10(np.sqrt((mix[s * SR:(s + 1) * SR] ** 2).mean()) + 1e-5)) for s in range(51)))

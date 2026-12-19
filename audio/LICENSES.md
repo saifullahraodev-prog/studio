@@ -90,3 +90,4 @@ shell_near, shell_mid, shell_hard, shell_far, war_field, rifle_shot, rifle_far, 
 v3 (same licence and list): blast_large, blast_field, blast_mortar, blast_grenade, blast_medium, blast_far, voice_medic, voice_mumble, sigh_tired.
 v4 (same licence and list; replaces voice_medic and voice_mumble): whisper_man, cry_pain, exhale_soft, gun_far_bursts, guns_far.
 v6 (no human voices at the bubbles; pop_bubble from the library is used): whisper_man, sigh_tired dropped. Also in the library from the audition: radio_hiss, type_key1-3 (same licence).
+Music (owner 2026-12-20): "ELECTROSOULS" by HARDX, NX!ZE, HRXSTAL, file supplied by the owner (used from 0:26.2). Not a free-licence track: a YouTube Content ID claim is likely.
