@@ -27,7 +27,7 @@ export const reach = (b: Body, w: P, side: 1 | -1 = 1): Arm => {
 };
 /** legs whose ankles stand on WORLD points */
 export const stand = (b: Body, F: P, B: P): Legs => { const s = b.s ?? 1, off = b.off ?? 0, L = (w: P): Arm => { const a: P = [(w[0] - b.x) / (b.flip ? -s : s), (w[1] - b.y) / s - off], dx = a[0] - HIP[0], dy = a[1] - HIP[1], D = Math.hypot(dx, dy), k = Math.min(1, 215 / D), q: P = [HIP[0] + dx * k, HIP[1] + dy * k]; return [legKnee(HIP, q), q]; }; return { F: L(F), B: L(B), off }; };
-const Fist: React.FC<{ p: P; s?: number; blood?: number; f?: number }> = ({ p, s = 1, blood = 0, f = 0 }) => <g transform={`translate(${p[0]} ${p[1]}) scale(${s})`}><circle r={11} fill="#fff" stroke="#121416" strokeWidth={6.4} style={{ paintOrder: "stroke" }} /><BloodHand x={0} y={0} k={blood} f={f} /></g>;
+export const Fist: React.FC<{ p: P; s?: number; blood?: number; f?: number }> = ({ p, s = 1, blood = 0, f = 0 }) => <g transform={`translate(${p[0]} ${p[1]}) scale(${s})`}><circle r={11} fill="#fff" stroke="#121416" strokeWidth={6.4} style={{ paintOrder: "stroke" }} /><BloodHand x={0} y={0} k={blood} f={f} /></g>;
 
 /* ---------- camera + blast dressing ---------- */
 type Cam8 = { x: number; y: number; z: number; shake?: number; f: number };
@@ -40,13 +40,13 @@ const hits = (t: number, at: [number, number][], k = 5) => at.reduce((a, [t0, p]
 /** screen-wide flash of a blast (drawn outside the camera) */
 const Flash: React.FC<{ u: number; o?: number }> = ({ u, o = 0.7 }) => u < 0 || u > 0.25 ? null : <rect width={W} height={H} fill="#fff6e4" opacity={o * Math.pow(1 - u / 0.25, 2)} />;
 /** clods and grit raining down after a blast. x0..x1 = width of the shower, u = seconds since the blast */
-const DirtRain: React.FC<{ u: number; x0: number; x1: number; y: number; seed?: number; n?: number }> = ({ u, x0, x1, y, seed = 3, n = 46 }) => u < 0.2 || u > 2 ? null : <g>{Array.from({ length: n }).map((_, i) => { const r = rng(seed * 100 + i), x = lerp(x0, x1, r()), d = 0.2 + r() * 0.75, q = u - d, k = 2.5 + r() * 7, v = (r() - 0.5) * 60, gy = y + (r() - 0.5) * 60; if (q < 0) return null; const py = gy - 900 + 500 * q + 1300 * q * q, b = py - gy; return b > 60 ? null : <path key={i} transform={`translate(${x + v * q} ${Math.min(py, gy)}) rotate(${i * 50 + 300 * q})`} d={`M${-k},0 L${-k * 0.3},${-k} L${k},${-k * 0.4} L${k * 0.6},${k * 0.7} Z`} fill={i % 3 ? "#3d4145" : "#5b5f63"} stroke="#121416" strokeWidth={1.5} />; })}</g>;
+export const DirtRain: React.FC<{ u: number; x0: number; x1: number; y: number; seed?: number; n?: number }> = ({ u, x0, x1, y, seed = 3, n = 46 }) => u < 0.2 || u > 2 ? null : <g>{Array.from({ length: n }).map((_, i) => { const r = rng(seed * 100 + i), x = lerp(x0, x1, r()), d = 0.2 + r() * 0.75, q = u - d, k = 2.5 + r() * 7, v = (r() - 0.5) * 60, gy = y + (r() - 0.5) * 60; if (q < 0) return null; const py = gy - 900 + 500 * q + 1300 * q * q, b = py - gy; return b > 60 ? null : <path key={i} transform={`translate(${x + v * q} ${Math.min(py, gy)}) rotate(${i * 50 + 300 * q})`} d={`M${-k},0 L${-k * 0.3},${-k} L${k},${-k * 0.4} L${k * 0.6},${k * 0.7} Z`} fill={i % 3 ? "#3d4145" : "#5b5f63"} stroke="#121416" strokeWidth={1.5} />; })}</g>;
 /** a bullet hitting the dirt */
 const Spurt: React.FC<{ x: number; y: number; u: number }> = ({ x, y, u }) => u < 0 || u > 0.45 ? null : <g transform={`translate(${x} ${y})`} opacity={1 - u / 0.45}>{[-28, -12, 4, 19].map((a, i) => { const h = (60 + 26 * (i % 2)) * (1 - Math.exp(-u * 14)); return <path key={a} d={`M-5,0 L${Math.sin((a * Math.PI) / 180) * h},${-Math.cos((a * Math.PI) / 180) * h} L5,0 Z`} fill={i % 2 ? "#74787b" : "#4b4f53"} />; })}</g>;
 
 /* ---------- 0) run under fire: the blast throws him down, he gets up and runs again ---------- */
 const RUN_S = 0.96, B1 = 0.5, B2 = 1.2, UP = 2.15;
-const RunTest: React.FC<{ t: number; f: number }> = ({ t, f }) => {
+export const RunTest: React.FC<{ t: number; f: number }> = ({ t, f }) => {
   const y = F_FIELD + 84, V = 530, stride = runStride(0.9) * RUN_S, t1 = Math.min(t, B2 + 0.06), u = t - B2 - 0.06, up = t - UP;
   const slide = u > 0 ? 170 * (1 - Math.exp(-u * 5.5)) : 0, again = up > 0 ? V * 0.95 * (up - 0.32 * (1 - Math.exp(-up / 0.32))) : 0, x = -110 + V * t1 + slide + again;
   const r = runCycle((-110 + V * t1 + (u > 0 ? Math.min(slide, 60) : 0) + again) / stride, 0.9);
@@ -76,7 +76,7 @@ const Trail: React.FC<{ x0: number; x1: number; y: number; blood?: number }> = (
 
 /* ---------- 1) drag: a shell lands, he throws himself over the man, then pulls again ---------- */
 const DB = 1.55, DUP = 2.95;
-const DragTest: React.FC<{ t: number; f: number }> = ({ t, f }) => {
+export const DragTest: React.FC<{ t: number; f: number }> = ({ t, f }) => {
   const s = 0.96, y = F_FIELD + 84, x0 = 600, GO = DUP + 0.5, tp = t < DB ? t : t < GO ? DB : DB + (t - GO), p = pull(tp, 6), c = sm((t - DB) / 0.24) * (1 - sm((t - DUP) / 0.5)), h = p.heave * (1 - c);
   const xw = x0 + p.X * s, x = xw + 104 * s * c, tremble = c * Math.sin(t * 38) * 1.2, mx = xw + (382 - 4 * p.heave * (1 - c)) * s;
   const leanW = 36 - 20 * h, lean = lerp(leanW, 74 + tremble, c), offW = 46 - 8 * h, hb: Body = { x, y, s, lean, off: offW };
@@ -95,7 +95,7 @@ const DragTest: React.FC<{ t: number; f: number }> = ({ t, f }) => {
 
 /* ---------- 2) lowering, hand over hand ---------- */
 const CYC = 138, CT = 1.05, HOLD = 0.56, SLIP = 2.45;
-const RopeTest: React.FC<{ t: number; f: number }> = ({ t, f }) => {
+export const RopeTest: React.FC<{ t: number; f: number; /** force the blood level (0 = the first, clean rescue) */ bl?: number }> = ({ t, f, bl }) => {
   const n0 = (q: number) => { const n = q / CT; return n + 0.03 * Math.sin(4 * Math.PI * n); };
   const held = t < SLIP ? t : t < SLIP + 0.75 ? SLIP : t - 0.75, m = n0(held);                       // he stops feeding rope while it slips and while he recovers
   const slip = t < SLIP ? 0 : 120 * (1 - Math.pow(1 - c01((t - SLIP) / 0.26), 2)), ran = CYC * m + slip;
@@ -104,13 +104,13 @@ const RopeTest: React.FC<{ t: number; f: number }> = ({ t, f }) => {
   const hero: Body = { x: 506, y: F, lean: -17 + 1.5 * breathe + 17 * jerk - 9 * strain, off: 48 + 8 * strain }, legs = stand(hero, [592, F], [462, F]);
   const lip: P = [EDGE_X + 4, F_EDGE - 4], G0: P = [488, F - 232], L = Math.hypot(lip[0] - G0[0], lip[1] - G0[1]), dir: P = [(lip[0] - G0[0]) / L, (lip[1] - G0[1]) / L];
   const hand = (sh: number): P => { const u = (((m + sh) % 1) + 1) % 1, a = u < HOLD ? CYC * u : CYC * HOLD * (1 - sm((u - HOLD) / (1 - HOLD))), up = u < HOLD ? 0 : 22 * Math.sin((Math.PI * (u - HOLD)) / (1 - HOLD)), q = a + 14 * jerk; return [G0[0] + dir[0] * q + dir[1] * up, G0[1] + dir[1] * q - dir[0] * up]; };
-  const hF = hand(0), hB = hand(0.5), blood = 0.35 + 0.15 * c01(t / SLIP) + 0.5 * sm((t - SLIP) / 0.3);
+  const hF = hand(0), hB = hand(0.5), blood = bl ?? 0.35 + 0.15 * c01(t / SLIP) + 0.5 * sm((t - SLIP) / 0.3);
   const hang: P = [EDGE_X + 18, F_EDGE + 12], loopY = F_EDGE + 90 + ran, sw = 5 * Math.sin(t * 2.1) + 10 * jerk * Math.sin(t * 20), man: Body = { x: hang[0] + 28 + sw, y: loopY + 332 };
   const knot: P = [ANCHOR_X + 34, F_EDGE - 70];
   return <g><SetCliffTop f={f} id="m2" />
     <RopeHitch x={knot[0]} y={knot[1]} half={36} />
     <Rope pts={[knot, [300, F - 108 + 3 * breathe], [400, F - 164 + 2 * breathe], G0]} shift={ran} />
-    <Rope pts={[hang, [hang[0] + sw * 0.5, (hang[1] + loopY) / 2], [man.x - 28, loopY]]} shift={ran} blood={0.5 + 0.5 * blood} u1={c01(0.15 + ran / 700)} />
+    <Rope pts={[hang, [hang[0] + sw * 0.5, (hang[1] + loopY) / 2], [man.x - 28, loopY]]} shift={ran} blood={blood > 0 ? 0.5 + 0.5 * blood : 0} u1={c01(0.15 + ran / 700)} />
     <Lit8 rig="edge" id="m2w" feet={[man.x, man.y]} bloom={0.15} shadow={0}><g transform={`rotate(${-sw * 0.5} ${man.x - 28} ${loopY})`}><Stick x={man.x} y={man.y} look={{ ...SOLDIERS[1], hair: "#4b5156" }} hairD={HELMET} eye="shut" tilt={14 + 3 * Math.sin(t * 2.1 + 1)} lean={3} holdM={<ChestLoop />} armF={[[12, -292], [20, -216]]} armB={[[2, -290], [6, -212]]} legsCustom={{ F: [[20, -108], [10 + sw, -2]], B: [[-2, -107], [-20 + sw, -1]], off: 0 }} footAngleF={22} footAngleB={26} /></g></Lit8>
     <Contact x={526} y={F + 4} w={150} o={0.5} /><Lit8 rig="edge" id="m2h" feet={[hero.x, F]} bloom={0.42} shadow={0}><Medic x={hero.x} y={F} lean={hero.lean} tilt={4 + 10 * strain - 8 * jerk} brow={1} eye={jerk > 0.3 ? "wide" : strain > 0.4 ? "shut" : "open"} dirt={1} swing={-(hero.lean ?? 0)} legsCustom={legs} armF={reach(hero, hF, 1)} armB={reach(hero, hB, 1)} /></Lit8>
     <Rope pts={[G0, lip, hang]} shift={ran} blood={blood} u0={0.02} u1={1} /><Fist p={hB} blood={blood} f={f + 9} /><Fist p={hF} blood={blood} f={f} />
@@ -138,7 +138,7 @@ const Faller: React.FC<{ t: number; x0: number; y: number; s: number; hit: numbe
     {u > 0.05 && <ellipse cx={chest[0]} cy={chest[1]} rx={13 * s * sm(u / 0.8)} ry={10 * s * sm(u / 0.8)} fill={BLOOD} />}
     {u > FALL_LAND - 0.04 && u < FALL_LAND + 0.8 && <g opacity={0.5 * (1 - (u - FALL_LAND) / 0.8)}>{[-1, -0.4, 0.3, 0.9].map((k) => <ellipse key={k} cx={X + (kind === "back" ? -110 : 110) * s + k * (150 + 130 * (u - FALL_LAND)) * s} cy={y - 8 - 30 * (u - FALL_LAND)} rx={50 + 60 * (u - FALL_LAND)} ry={16 + 24 * (u - FALL_LAND)} fill="#85898c" style={{ filter: "blur(10px)" }} />)}</g>}</g>;
 };
-const FallTest: React.FC<{ t: number; f: number }> = ({ t, f }) => (
+export const FallTest: React.FC<{ t: number; f: number }> = ({ t, f }) => (
   <g><SetBattlefield f={f} id="m3" />
     {[0.25, 0.6, 0.92, 1.35, 1.72, 2.3].map((t0, i) => { const y = [1170, 1390, 1262, 1180, 1330, 1250][i]; return <Tracer key={i} a={[1200, y]} b={[i === 2 ? 560 : i === 4 ? 330 : -200, y + 20]} k={(t - t0) / (i === 2 || i === 4 ? 0.09 : 0.2)} />; })}
     <Faller id="m3a" t={t} x0={240} y={F_FIELD + 40} s={0.86} hit={1.0} ph={0.1} kind="back" look={SOLDIERS[0]} />
@@ -148,7 +148,7 @@ const FallTest: React.FC<{ t: number; f: number }> = ({ t, f }) => (
 
 /* ---------- 4) the captain fires while he is dragged: close on his face, then the camera pulls back as an enemy charges ---------- */
 const SHOTS = [0.55, 0.95, 1.95, 2.3, 2.62, 3.75], KILL = 2.62, NEAR = 3.15;
-const FireTest: React.FC<{ t: number; f: number }> = ({ t, f }) => {
+export const FireTest: React.FC<{ t: number; f: number }> = ({ t, f }) => {
   const s = 0.96, y = F_FIELD + 84, x0 = 560, p = pull(t, 40), h = p.heave, x = x0 + p.X * 0.8 * s + 0;
   const hero: Body = { x, y, s, lean: -8 - 18 * h, off: 34 }, legs = stand(hero, [x0 + p.F[0] * 0.8 * s + 8, y + p.F[1] * s], [x0 + p.B[0] * 0.8 * s + 8, y + p.B[1] * s]);
   const last = SHOTS.filter((q) => t >= q).pop(), since = last === undefined ? 9 : t - last, kick = Math.exp(-since * 10) * c01(since / 0.016);
