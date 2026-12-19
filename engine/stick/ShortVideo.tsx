@@ -29,10 +29,12 @@ import { GARBO_PROPS } from "./garbo-props";
 import { GARBO_SHOTS, GARBO_CAMS, GARBO_KEYS } from "./garbo";
 import { EMU_PROPS } from "./emu-props";
 import { EMU_SHOTS, EMU_CAMS, EMU_KEYS } from "./emu";
+import { APOLLO_PROPS } from "./apollo-props";
+import { APOLLO_SHOTS, APOLLO_CAMS, APOLLO_KEYS } from "./apollo";
 import { CamCtx, Grade, Light } from "./cine";
 // lightTo/lightAt (Short #20 loop): the shot's colour grade cross-fades into another preset between u = lightAt[0]..[1]
 // (so a loop dissolve into shot 1 also takes on shot 1's grade). Opt-in; other videos unchanged.
-const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light; lightTo?: Light; lightAt?: [number, number] }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS, "safety-glass": BENE_SHOTS, goodyear: GOODYEAR_SHOTS, greatbatch: GREATBATCH_SHOTS, "bertha-benz": BENZ_SHOTS, otis: OTIS_SHOTS, saccharin: SACC_SHOTS, sheet: SHEET_SHOTS, slinky: SLINKY_SHOTS, dassler: DASSLER_SHOTS, coffee: COFFEE_SHOTS, tacoma: TACOMA_SHOTS, sullivan: SULLIVAN_SHOTS, larry: LARRY_SHOTS, jessop: JESSOP_SHOTS, "garbo-props": GARBO_PROPS, garbo: GARBO_SHOTS, "emu-props": EMU_PROPS, emu: EMU_SHOTS };
+const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light; lightTo?: Light; lightAt?: [number, number] }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS, "safety-glass": BENE_SHOTS, goodyear: GOODYEAR_SHOTS, greatbatch: GREATBATCH_SHOTS, "bertha-benz": BENZ_SHOTS, otis: OTIS_SHOTS, saccharin: SACC_SHOTS, sheet: SHEET_SHOTS, slinky: SLINKY_SHOTS, dassler: DASSLER_SHOTS, coffee: COFFEE_SHOTS, tacoma: TACOMA_SHOTS, sullivan: SULLIVAN_SHOTS, larry: LARRY_SHOTS, jessop: JESSOP_SHOTS, "garbo-props": GARBO_PROPS, garbo: GARBO_SHOTS, "emu-props": EMU_PROPS, emu: EMU_SHOTS, "apollo-props": APOLLO_PROPS, apollo13: APOLLO_SHOTS };
 import { PaperBg } from "./Sheet";
 
 type Word = { w: string; s: number; e: number };
@@ -108,7 +110,7 @@ const CAMS: Record<string, Cam[]> = {
   slinky: SLINKY_CAMS,
   dassler: DASSLER_CAMS,
   coffee: COFFEE_CAMS,
-  tacoma: TACOMA_CAMS, sullivan: SULLIVAN_CAMS, larry: LARRY_CAMS, jessop: JESSOP_CAMS, garbo: GARBO_CAMS, emu: EMU_CAMS,
+  tacoma: TACOMA_CAMS, sullivan: SULLIVAN_CAMS, larry: LARRY_CAMS, jessop: JESSOP_CAMS, garbo: GARBO_CAMS, emu: EMU_CAMS, apollo13: APOLLO_CAMS,
   sheet: SHEET_CAMS,
   "percy-spencer": SPENCER_CAMS,
   "josephine-cochrane": COCHRANE_CAMS,
@@ -187,7 +189,7 @@ const KEYS: Record<string, string[][]> = {
   slinky: SLINKY_KEYS,
   dassler: DASSLER_KEYS,
   coffee: COFFEE_KEYS,
-  tacoma: TACOMA_KEYS, sullivan: SULLIVAN_KEYS, larry: LARRY_KEYS, jessop: JESSOP_KEYS, garbo: GARBO_KEYS, emu: EMU_KEYS,
+  tacoma: TACOMA_KEYS, sullivan: SULLIVAN_KEYS, larry: LARRY_KEYS, jessop: JESSOP_KEYS, garbo: GARBO_KEYS, emu: EMU_KEYS, apollo13: APOLLO_KEYS,
   sheet: SHEET_KEYS,
   "percy-spencer": SPENCER_KEYS,
   "josephine-cochrane": COCHRANE_KEYS,

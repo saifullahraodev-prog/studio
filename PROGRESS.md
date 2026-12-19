@@ -849,3 +849,8 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
 - Analytics review (owner, 2026-12-19): Pacemaker/Goodyear kept 82-84% "stayed to watch" vs 59-66% for Larry/Jessop/Garbo. New playbook
   section 2b (hands-on-object question hook, no date / "This man..." opener, cause-effect arc, curious read, 40-90 s allowed);
   stick_lint.py enforces it. Short #21 re-cut to the 2b hook (41.0 s, -14.7 LUFS, clean, loops).
+- Short #22 Apollo 13 (the box of tape and a sock) built to playbook 2b: voice 75.2 s, `engine/stick/apollo.tsx` (15 shots) +
+  `apollo-kit.tsx` (lander cabin, CO2 light, square filter "mailbox" build stages, round socket, tape/sock/bag/manual/hose, rocket,
+  spacecraft with the tank blast, Mission Control, Earth/Moon, parachutes, ocean), prop sheet `apollo-props.tsx`; char.tsx: `snoopy`
+  headset cap. Pixabay track "Space Suspense - Cinematic Orchestral" (Luis_Humanoide, owner-picked, not Content ID). 60 fps render:
+  75.0 s, -14.7 LUFS, clean, loops.
