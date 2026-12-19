@@ -2,7 +2,7 @@
 // he skids, turns and runs back alone against the stream. Freeze, grey, white flash into the flashback.
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { Bubble, H, Past, W } from "./kit";
+import { BOLD, Bubble, H, Past, W } from "./kit";
 import { Stick } from "./day01-cast";
 import { runCycle, runStride } from "./day04-cast";
 import { KNEEL2, mixLegs } from "./crawl";
@@ -11,7 +11,7 @@ import { BLOOD, ChestLoop, HEAD_WRAP, LegEnd, HELMET, LimbWrap, RifleH, Rope, Ro
 import { BIG8, CAPTAIN, CaptainDown, DOSS, DOSS_CIVIL, HOLD_B, HOLD_F, Legs, Lit8, Medic, OFFICER, OnHead, SHORT8, SOLDIERS, Soldier, THIN8 } from "./day08-cast";
 import { ANCHOR_X, BarracksLight8, BaseLight8, F_BASE, DrillLight8, EDGE_X, EdgeLight8, F_BARR, F_DRILL, F_EDGE, F_FIELD, F_SIGN, FieldLight8, SetBarracks, SetBattlefield, SetCliffBottom, SetCliffTop, SetDrill, SetSignup, SignLight8 } from "./day08-sets";
 import { Body, callHand, Camera8, DirtRain, Faller, fallenBack, FireTest, Fist, Flash, hits, reach, RopeTest, Spurt, stand, toWorld } from "./day08-motion";
-import { Counter8, Dutch, FlatR, OFF_CAP } from "./day08-board";
+import { Counter8, Dutch, FlatR, OFF_CAP, SIT } from "./day08-board";
 
 type P = [number, number]; type Arm = [P, P];
 const c01 = (v: number) => Math.max(0, Math.min(1, v)), sm = (v: number) => { const k = c01(v); return k * k * (3 - 2 * k); }, lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -251,5 +251,32 @@ export const Day08Scene5: React.FC = () => {
   const f = useCurrentFrame(), t = (f + 0.001) / 60;
   return <AbsoluteFill style={{ background: "#101214" }}><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
     {t < 2.6 ? <LeaveMe t={t} f={f} /> : t < 5.4 ? <FireTest t={t - 2.6 + 1.1} f={f} /> : t < 6.55 ? <Slide8 t={t - 5.4} f={f} /> : <Landed t={t - 6.55} f={f} />}
+  </svg></AbsoluteFill>;
+};
+
+/* ---------- scene 6: the ending (45-50.5 s of the film), one slow shot from the hands to the whole crowd ---------- */
+const CROWD = [[330, -14, 0, 0.78, 2.15], [845, -10, 1, 0.79, 2.4], [455, -30, 1, 0.76, 2.6], [720, -28, 0, 0.77, 2.78], [590, -34, 2, 0.76, 2.94], [985, 100, 1, 0.98, 3.08], [66, 50, 2, 0.9, 3.2]] as const;
+/** a man getting up off the ground at t0 and bowing his head */
+const Riser: React.FC<{ id: string; t: number; t0: number; x: number; y: number; s: number; look: typeof BIG8; kind: number; big?: boolean }> = ({ id, t, t0, x, y, s, look, kind, big }) => {
+  const k = sm((t - t0) / 0.75), bow = sm((t - t0 - 0.8) / 0.5), flip = x > 540, st = stepTo({ y, s, flip }, x, x, 9, 0, 1, 16).legs, push = Math.sin(Math.PI * c01((t - t0) / 0.75)), kn = sm((t - t0) / 0.36) * (1 - sm((t - t0 - 0.3) / 0.4)), legs = mixLegs(mixLegs(SIT, KNEEL2, sm((t - t0) / 0.34)), st, sm((t - t0 - 0.28) / 0.5)), lean = lerp(16, 0, k) + 16 * push, tilt = lerp(22, big ? 14 : 10, bow) - 14 * k * (1 - bow);
+  const wrap = kind === 0, arm = ik([lerp(44, 8, k) + 24 * push, lerp(-262, -212, k)]), p = { x, y, s, flip, lean, tilt, legsCustom: legs, footAngleF: 70 * kn, footAngleB: 70 * kn, armF: arm, armB: ik([lerp(30, -4, k), lerp(-256, -212, k)]), eye: "soft" as const, brow: big ? 0.9 : 0.6 };
+  return <Lit8 rig="base" id={id} feet={[x, y]} bloom={0.12} shadow={0.25}>{big ? <Soldier {...p} look={look} stache rifle={false} /> : <g><Stick {...p} look={{ ...look, hair: wrap ? "#eceff1" : "#4b5156" }} hairD={wrap ? HEAD_WRAP : HELMET} />{kind === 1 && k > 0.98 && <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}><LimbWrap a={[5, -168]} b={[6, -112]} /></g>}</g>}</Lit8>;
+};
+export const D8S6_FRAMES = 336;
+export const Day08Scene6: React.FC = () => {
+  const f = useCurrentFrame(), t = f / 60, G = F_BASE + 80, GH = G + 8, M: P = [585, G - 84];
+  const take = sm((t - 0.45) / 0.5), cover = sm((t - 1.05) / 0.45), up = sm((t - 1.35) / 0.5), see = sm((t - 2.7) / 0.5), br = Math.sin(t * 4.2), sh = (1 - cover) * (Math.sin(t * 41) + 0.6 * Math.sin(t * 67));
+  const cap: Body = { x: 430, y: G, lean: 14 + 0.5 * br, off: 190 }, h: Body = { x: 740, y: GH, flip: true, lean: 14 + 0.6 * br, off: SIT.off };
+  const hp: P = [lerp(622, M[0] + 7, take) + 1.5 * sh, lerp(G - 70, M[1], take) + 1.3 * Math.cos(t * 47) * (1 - cover)], hp2: P = [lerp(652, 640, cover) + 1.5 * sh, G - 62], cp: P = [lerp(486, M[0] - 6, take), lerp(G - 44, M[1] + 8, take)], cp2: P = [lerp(470, M[0] + 8, cover), lerp(G - 70, M[1] - 13, cover)];
+  const out1 = sm((t - 0.9) / 0.9), out2 = sm((t - 1.9) / 1.7), z = 3.3 * Math.pow(1.95 / 3.3, out1) * Math.pow(1.04 / 1.95, out2) - 0.004 * t, blur = 6 * (1 - sm((t - 1.5) / 0.9)), txt = sm((t - 3.35) / 0.5), black = sm((t - 4.95) / 0.45);
+  return <AbsoluteFill style={{ background: "#101214" }}><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
+    <Camera8 x={lerp(588, 540, out2)} y={lerp(lerp(G - 110, 1520, out1), 960, out2)} z={z} f={f}><SetCliffBottom f={f} id="s6" />
+      <g style={blur > 0.1 ? { filter: `blur(${blur}px) brightness(${1 - 0.05 * blur})` } : undefined}>{CROWD.map(([x, dy, l, s, t0], i) => <Riser key={i} id={`s6m${i}`} t={t} t0={t0} x={x} y={F_BASE + dy} s={s} look={SOLDIERS[l]} kind={i % 3} />)}
+      <Riser id="s6big" t={t} t0={3.3} x={205} y={F_BASE + 110} s={1.08} look={BIG8} kind={2} big /></g>
+      <Lit8 rig="base" id="s6c" feet={[430, G]} bloom={0.2}><CaptainDown x={430} y={G} brow={0.9} lean={cap.lean} tilt={lerp(10, -6, up) + 0.5 * br} eye="soft" armF={reach(cap, cp, 1)} armB={reach(cap, cp2, -1)} /></Lit8>
+      <Lit8 rig="base" id="s6h" feet={[740, GH]} bloom={0.44}><Medic x={740} y={GH} flip brow={1} eye={up < 0.5 ? "down" : "soft"} tilt={lerp(lerp(22, -4, up), -14, see) + 0.6 * br} lean={h.lean} dirt={1} blood={0.95} f={f} legsCustom={SIT} armF={reach(h, hp, 1)} armB={reach(h, hp2, 1)} /></Lit8>
+      <Fist p={hp} blood={1} f={f} />{cover > 0.5 && <circle cx={cp2[0]} cy={cp2[1]} r={12} fill={CAPTAIN.skin} stroke="#121416" strokeWidth={3.5} />}<BaseLight8 /></Camera8>
+    <rect width={W} height={H} fill="#07090b" opacity={black} />
+    <text x={540} y={560 + 14 * (1 - txt)} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={78} fill="#ffffff" stroke="#121416" strokeWidth={12} style={{ paintOrder: "stroke" }} opacity={txt * (1 - sm((t - 5.3) / 0.28))}>He never fired a shot.</text>
   </svg></AbsoluteFill>;
 };
