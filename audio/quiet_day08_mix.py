@@ -41,83 +41,85 @@ EV = []                                                # blasts, for the timing 
 def shell(t, kind, g, p=0.0): EV.append(t); put(snd(kind), t, g, p)
 S1, S2, S3, S4, S5, S6 = 0, 4, 15, 24, 37, 45
 
-# ---- the battlefield under everything that is war; lower at the cliff, under his prayer and for "Leave me."
-W = snd("war_field")
+# v2 (owner: "too loud or messy", "not dramatic enough"): ONE lead sound per moment, the battle far behind it,
+# near silence right before every big hit, and the hits themselves deeper.
+BG, HERO = np.zeros((N, 2)), np.zeros((N, 2))
+def bus(b):
+    global sfx; sfx = b
+def lead_in(n):                                        # start a deep sound on its attack, not on its fade-in
+    x = snd(n); return x[max(0, int(np.argmax(np.abs(x).max(1) > .12 * np.abs(x).max())) - 120):]
+SUB, BOOM = lead_in("sub_drop"), lead_in("boom_soft"); HITS = []
+def big(t, p=1.0, blast=True, hush=.28, back=1.3, floor=.08):
+    """a big moment: hush -> blast + deep sub -> the world comes back slowly"""
+    EV.append(t); HITS.append((t, hush, back, floor)); bus(HERO)
+    if blast: put(snd("shell_near"), t, 1.0 * p); put(low(snd("shell_hard"), 1400), t, .55 * p)
+    put(SUB, t, .55 * p); put(BOOM, t, .65 * p); bus(BG)
+hb = snd("heartbeat"); sw = snd("swell_reverse"); W = snd("war_field"); WL = low(W, 800)
+def heart(t0, d, g, fi=.3, fo=.4):
+    L = int(d * SR); bus(HERO); put(hb[:L] * env(L, [(0, 0), (fi, g), (d - fo, g), (d, 0)]), t0); bus(BG)
+def swell(t, g=.45, d=1.6):
+    n = int(d * SR); bus(HERO); put(sw[-n:] * env(n, [(0, 0), (.5, 1), (d, 1)]), t - n / SR, g); bus(BG)
 def war(t0, t1, pts, off):
-    L = int((t1 - t0) * SR); put(W[int(off * SR):int(off * SR) + L] * env(L, [(a - t0, g) for a, g in pts]), t0)
-full = [(0, 0), (0.12, .34), (2.35, .34), (2.9, .05), (4.0, 0)]
-war(0, 4, full, 0)
-L = int(2.0 * SR); put(low(W[int(2.2 * SR):int(2.2 * SR) + L], 350) * env(L, [(0, 0), (.5, .5), (1.4, .5), (1.8, 0)]), 2.2)          # the world goes dull in his head
-L = int(1.0 * SR); put(low(W[:L], 350) * env(L, [(0, 0), (.25, .45), (.5, .45), (1.0, 0)]), S3)
-war(15.4, 37.0, [(15.4, 0), (15.9, .32), (17.8, .32), (18.3, .2), (20.6, .2), (21.2, .07), (23.7, .07), (24.1, .30), (28.4, .30), (28.7, .16), (31.9, .16), (32.1, .34), (35.4, .34), (35.8, .10), (37, .10)], 16)
-war(37.0, 43.8, [(37, .10), (37.4, .13), (39.4, .13), (39.8, .32), (42.4, .32), (43.1, .15), (43.8, 0)], 48)
+    L = int((t1 - t0) * SR); put(WL[int(off * SR):int(off * SR) + L] * env(L, [(a - t0, g) for a, g in pts]), t0)
+bus(BG)
+# the battle is a far rumble now
+war(0, 2.6, [(0, 0), (.1, .24), (1.2, .22), (2.6, 0)], 0)
+war(15.5, 24.0, [(15.5, 0), (16.1, .20), (17.8, .18), (20.3, .10), (21.0, 0)], 16)
+war(24.0, 37.4, [(24, .05), (24.2, .18), (28.3, .18), (28.7, .07), (31.9, .07), (32.1, .20), (35.3, .18), (35.6, 0)], 24)
+war(39.5, 42.5, [(39.5, 0), (40.0, .20), (42.3, .20), (42.5, 0)], 48)
 
-# ---- scene 1: the man ahead goes down, his breath and heart
-for a in (.04, .3, .54, 1.1, 1.6, 2.1): whiz(S1 + a)
-shell(.12, "shell_mid", .40, -.4); shell(.62, "shell_near", .75, .4); shell(1.75, "shell_far", .40, -.4); put(snd("body_fall"), .95, .5, .3)
-clip("run_steps", 0, .8, .35)
-hb = snd("heartbeat"); put(hb[:int(2.9 * SR)] * env(int(2.9 * SR), [(0, 0), (.9, .75), (2.5, .85), (2.9, 0)]), 1.25)
-pa = snd("panting"); put(pa[:int(2.6 * SR)] * env(int(2.6 * SR), [(0, 0), (.6, .30), (2.1, .30), (2.6, 0)]), 1.4)
-sw = snd("swell_reverse"); n = int(1.6 * SR); put(sw[-n:] * env(n, [(0, 0), (.5, 1), (1.6, 1)]), 4.0 - n / SR, .35)
+# scene 1: one bullet, one hit, then only his heart
+clip("run_steps", 0, .55, .35); whiz(.46, .30); big(.62, .95, back=2.5, floor=.05)
+heart(1.2, 2.8, 1.5, .5, .15); swell(4.0)
 
-# ---- scene 2: the flashback, small dry sounds only
-bed("wind_night", 4.0, 15.0, .26, 1.0, .6)
-clip("pencil_write", 4.2, .95, .75); clip("paper", 5.35, .7, .30)
-for t, g in ((7.06, .42), (8.30, .36)): put(low(snd("punch_hit2"), 2500), t, g)
-clip("cloth", 6.85, .5, .22)
-clip("footsteps_indoor", 9.2, .55, .30); clip("cloth", 9.68, .5, .45, .5); clip("cloth", 10.14, .4, .3, 1.2)
-put(snd("whoosh_soft"), 10.52, .35); put(low(snd("body_fall"), 1800), 10.72, .30)
-for a, g in ((.86, .55), (1.16, .5), (1.46, .55), (1.72, .5), (1.94, .55), (2.14, .6)): put(low(snd("punch_hit"), 750), 11.1 + a, g * .95)
-clip("cloth", 13.65, 1.1, .75, 2.0)
-put(sw[-n:] * env(n, [(0, 0), (.5, 1), (1.6, 1)]), 14.95 - n / SR, .35)
+# scene 2: the flashback. Pen, rifle, six blows, nothing else
+bed("wind_night", 4.0, 13.3, .34, 1.0, .5); clip("pencil_write", 4.2, .95, .75)
+for t, p in ((7.06, .75), (8.30, .6)): bus(HERO); put(low(snd("punch_hit2"), 1800), t, .65 * p); put(BOOM, t, .5 * p); bus(BG)
+clip("cloth", 9.68, .5, .6, .5); bus(HERO); put(low(snd("body_fall"), 1400), 10.66, .55); put(BOOM, 10.66, .35)
+for a, g in ((.86, .6), (1.16, .55), (1.46, .65), (1.72, .65), (1.94, .75), (2.14, 1.0)): put(low(snd("punch_hit"), 700), 11.1 + a, g); put(BOOM, 11.1 + a, .5 * g)
+bus(BG); bed("wind_night", 13.5, 15.0, .20, .5, .2, 8); swell(14.95)
 
-# ---- scene 3: back to the war, the cliff, the prayer
-put(hb[:int(1.3 * SR)] * env(int(1.3 * SR), [(0, .8), (.6, .7), (1.3, 0)]), 15.0)
-for a in (.7, .9, 1.12, 1.34, 1.62, 1.9, 2.4): whiz(S3 + a)
-shell(S3 + .98, "shell_mid", .45, .4); shell(S3 + 2.2, "shell_near", .9, -.2); put(snd("body_fall"), S3 + 1.62, .3, -.5)
-clip("run_steps", S3 + .85, .42, .4, 1.0); clip("drag_dirt", S3 + 1.15, .35, .5, .8)
-C = 17.9
-for a in (.3, 1.2, 1.75, 2.5): whiz(C + a, .12)
-shell(C + .9, "shell_far", .45, -.5); shell(C + 2.2, "shell_far", .40, -.2); bed("rope_creak", C, 20.8, .16, .3, .3, 12)
-clip("cloth", C + 2.15, .6, .30, 3.0)
-bed("wind_night", 17.9, 24.1, .16, .5, .4, 12); bed("rope_creak", 20.8, 24.0, .34, .2, .25, 2)
+# scene 3: his heart carries him back; the shell; then the cliff is almost silent for the prayer
+heart(15.0, 1.1, 1.3, .02, .5); clip("run_steps", S3 + .85, .42, .45, 1.0); whiz(S3 + 1.34, .22)
+big(S3 + 2.2, 1.0); bed("wind_night", 18.0, 24.0, .26, .8, .15, 12); shell(20.10, "shell_far", .22, -.3)
+bed("rope_creak", 21.2, 24.0, .5, .4, .12, 2); heart(22.4, 1.55, .6, .3, .1)
 
-# ---- scene 4: the rescues
-for a in (1.0, 1.65): whiz(S4 + a)
-shell(24.6, "shell_near", .95, .2); shell(25.25, "shell_far", .4, -.5)
-clip("drag_dirt", 24.0, .55, .7, .7); put(snd("body_fall"), 24.78, .28); clip("drag_dirt", 26.0, .5, .55, 1.0)
-clip("run_steps", 26.5, 2.0, .42, 3.0)
-for a, k, g, p in ((.1, "shell_far", .4, -.4), (.55, "shell_mid", .65, .4), (1.45, "shell_mid", .45, -.4)): shell(26.5 + a, k, g, p)
-for a in (.1, .8, 1.2, 1.6): whiz(26.5 + a)
-bed("rope_creak", 28.5, 30.05, .42, .1, .12, 6); bed("wind_night", 28.5, 32.1, .30, .3, .3, 20)
-clip("rope_cinch", 30.5, .45, .8); clip("rope_cinch", 31.0, .5, .8, .8); shell(30.7, "shell_far", .40, -.5); clip("cloth", 31.3, .4, .6, 1.5)
-bed("mud_move", 32.0, 34.05, .42, .1, .1, 3); shell(32.3, "shell_near", .8, .4); shell(33.3, "shell_mid", .5, -.4)
-for i in range(0, 13, 2): whiz(32 + .15 * i, .15)
-shell(34.0, "shell_hard", .5, .3); clip("run_steps", 34.0, .5, .42, 5.0); clip("drag_dirt", 34.5, .5, .75, .8); bed("mud_move", 35.0, 35.55, .42, .05, .08, 8); shell(35.4, "shell_mid", .45, -.4)
-whiz(35.1)
-bed("rope_creak", 35.5, 37.05, .45, .06, .2, 14); clip("rope_cinch", 35.88, .3, .8, .2); put(snd("whoosh_soft"), 35.84, .4); put(low(snd("punch_hit2"), 1500), 36.14, .4)
-hbs = snd("heartbeat"); L = int(1.2 * SR); put(hbs[:L] * env(L, [(0, 0), (.3, .6), (.9, .6), (1.2, 0)]), 35.9)
+# scene 4: one lead sound per cut
+clip("drag_dirt", 24.0, .32, .8, .7); big(24.6, 1.0, hush=.25); clip("drag_dirt", 26.0, .5, .55, 1.0)
+clip("run_steps", 26.5, 2.0, .5, 3.0); shell(27.05, "shell_mid", .50, .3)
+bed("rope_creak", 28.5, 30.05, .8, .1, .12, 14); bed("wind_night", 28.5, 30.2, .24, .2, .2, 14)
+clip("rope_cinch", 30.5, .45, .8); clip("rope_cinch", 31.0, .5, .8, .8); bed("wind_night", 30.0, 32.05, .24, .2, .2, 20)
+bed("mud_move", 32.0, 34.0, .45, .1, .08, 3); big(32.3, .85, hush=.2, back=.9, floor=.2); whiz(33.4, .24)
+bus(HERO)                                               # three fast cuts = three deep drum-like thumps, rising
+for t, g in ((34.0, .6), (34.5, .75), (35.0, .95)): put(low(snd("shell_hard"), 500), t, g); put(BOOM, t, .6 * g); EV.append(t)
+bus(BG); bed("rope_creak", 35.5, 35.9, .5, .05, .05, 14)
+bus(HERO); clip("rope_cinch", 35.88, .28, .95, .2); put(snd("whoosh_soft"), 35.84, .45); bus(BG)
+big(36.14, .55, blast=False, hush=.02); heart(36.3, .95, 1.3, .1, .15)
 
-# ---- scene 5: the captain
-shell(37.3, "shell_far", .30, .5); clip("run_steps", 37.0, .35, .35, 2.0); whiz(38.1, .10); clip("rope_cinch", 38.72, .5, .55); clip("drag_dirt", 39.2, .45, .6, .9)
-for q in (1.95, 2.3, 2.62, 3.75): put(snd("rifle_shot"), 39.6 + q - 1.1, .62, .15)
-for q in (1.55, 1.85, 2.25, 3.2, 3.5): put(snd("rifle_far"), 39.6 + q - 1.1, .28, .5); whiz(39.6 + q - 1.1, .12)
-for a in (0, .62, 1.24, 1.86, 2.48): clip("drag_dirt", 39.6 + a, .32, .45, .7 + .4 * a, -.1)
-shell(41.65, "shell_near", .95, -.3); shell(42.40, "shell_hard", .7)
-bed("rope_creak", 42.45, 43.6, .55, .08, .1, 10); clip("wind_night", 42.6, 1.15, .45, 5, 0, .12)
-EV.append(43.81); put(snd("body_fall"), 43.81, .95); put(snd("boom_soft"), 43.81, .6)
+# scene 5: "Leave me." in near silence; his four shots; the shell; a silent slide; the ground
+bed("wind_night", 37.0, 39.5, .20, .3, .3, 5); heart(37.2, 1.4, .55, .3, .5); clip("rope_cinch", 38.72, .5, .8); clip("drag_dirt", 39.2, .4, .6, .9)
+bus(HERO)
+for q in (1.95, 2.3, 2.62, 3.75): put(snd("rifle_shot"), 39.6 + q - 1.1, .72, .1); put(BOOM, 39.6 + q - 1.1, .30); EV.append(39.6 + q - 1.1)
+bus(BG); clip("drag_dirt", 39.65, .45, .55, .8)
+big(41.65, .7, hush=.12, back=.4, floor=.2); big(42.40, 1.0, hush=.1, back=.2, floor=.3)
+bus(HERO); fade = env(N, [(0, 1), (42.75, 1), (43.15, .06), (43.5, .02), (43.78, .02), (43.80, 1)]); HERO *= fade           # the blast is sucked away
+bed("wind_night", 42.9, 43.75, .55, .3, .08, 5); bus(BG)
+big(43.81, .95, blast=False, hush=.02); bus(HERO); put(snd("body_fall"), 43.81, 1.0); bus(BG); heart(44.3, 1.5, .7, .2, .6)
 
-# ---- scene 6: the ending, only wind and cloth
-bed("wind_night", 43.7, 50.4, .50, 1.0, 1.4, 25)
-L = int(1.6 * SR); put(pa[int(4 * SR):int(4 * SR) + L] * env(L, [(0, 0), (.4, .16), (1.0, .16), (1.6, 0)]), 44.2)
-clip("cloth", 45.55, .6, .5, .3); clip("cloth", 46.1, .5, .42, 3.4)
-for i, a in enumerate((2.15, 2.6, 2.94, 3.3)): clip("cloth", 45 + a + .1, .55, .26, .4 * i + .5, .5 * (-1) ** i)
+# scene 6: wind, his hand being held, and nothing else
+bed("wind_night", 44.6, 50.4, .46, 1.2, 1.4, 25); clip("cloth", 45.55, .6, .45, .3)
+
+g = np.ones(N); tt = np.arange(N) / SR
+for t, hush, back, fl in HITS:
+    k = np.ones(N); m = (tt >= t - hush - .12) & (tt < t - hush); u = (tt[m] - t + hush + .12) / .12; k[m] = 1 - (1 - fl) * u * u * (3 - 2 * u)
+    k[(tt >= t - hush) & (tt < t + .25)] = fl; m = (tt >= t + .25) & (tt < t + .25 + back); u = (tt[m] - t - .25) / back; k[m] = fl + (1 - fl) * u * u * (3 - 2 * u); g = np.minimum(g, k)
+sfx = BG * g[:, None] + HERO
 
 mus = np.zeros((N, 2)); has = len(sys.argv) > 2
 if has:
     m = read_any(sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 0, TOTAL)[:N]
     mus[:len(m)] = m * env(len(m), [(0, 0), (.25, 1), (TOTAL - 2.2, 1), (TOTAL - .15, 0)])
-mix = (mus * .62 + sfx * (.75 if has else 1.0)) * .8
+mix = (mus * .62 + sfx * (.75 if has else 1.0)) * .56
 pk = np.abs(mix).max(); a = np.abs(mix); o = a > .75; mix[o] = np.sign(mix[o]) * (.75 + .2 * np.tanh((a[o] - .75) / .2))
 with wave.open(sys.argv[1], "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
