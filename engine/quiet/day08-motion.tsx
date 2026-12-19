@@ -127,8 +127,8 @@ export const makeDrop = (s0: BP) => (u: number): BP => {
 };
 const JOG = 0.3, JV = 250;
 const jog = (t: number, ph: number): BP => { const r = runCycle((JV * t) / runStride(JOG) + ph, JOG); return { legs: r.legs, armF: HOLD_F, armB: HOLD_B, lean: r.lean + 7, tilt: -6, footAngleF: 0, footAngleB: 0, dx: 0, hot: null, stun: 0 }; };
-export const Faller: React.FC<{ t: number; x0: number; y: number; s: number; hit: number; ph: number; kind: "back" | "front"; look: typeof BIG8; id: string; stache?: boolean }> = ({ t, x0, y, s, hit, ph, kind, look, id, stache }) => {
-  const alive = t < hit, x = x0 + JV * s * Math.min(t, hit), s0 = jog(Math.min(t, hit), ph), p = alive ? s0 : (kind === "back" ? makeFall(s0) : makeDrop(s0))(t - hit), X = x + p.dx * s, u = t - hit;
+export const Faller: React.FC<{ t: number; x0: number; y: number; s: number; hit: number; ph: number; kind: "back" | "front"; look: typeof BIG8; id: string; stache?: boolean; /** seconds after the hit when someone catches him on his knees */ caught?: number }> = ({ t, x0, y, s, hit, ph, kind, look, id, stache, caught }) => {
+  const alive = t < hit, x = x0 + JV * s * Math.min(t, hit), s0 = jog(Math.min(t, hit), ph), p = alive ? s0 : (kind === "back" ? makeFall(s0) : makeDrop(s0))(Math.min(t - hit, caught ?? 99)), X = x + p.dx * s, u = t - hit;
   const at = toWorld({ x, y, s, lean: s0.lean, off: s0.legs.off }, [64, -318]), gT = 0.5, fl = c01(u / gT), gr: P = [at[0] + (kind === "back" ? 150 : 130) * s * fl, lerp(at[1], y + 14, fl * fl) - 60 * Math.sin(Math.PI * fl)], gRot = lerp(-7 + s0.lean, kind === "back" ? 186 : 4, sm(fl)) + (u > gT ? 5 * Math.exp(-(u - gT) * 9) * Math.sin((u - gT) * 24) : 0);
   const chest = toWorld({ x: X, y, s, lean: p.lean, off: p.legs.off }, [18, -330]);
   const body = <Soldier x={X} y={y} s={s} look={look} stache={stache} rifle={alive} {...(alive ? {} : { armF: p.armF, armB: p.armB })} legsCustom={p.legs} lean={p.lean} tilt={p.tilt} {...(alive ? { footRoll: true } : { footAngleF: p.footAngleF, footAngleB: p.footAngleB })} eye={alive ? "open" : "shut"} brow={alive ? -0.3 : 0.8} />;
@@ -136,7 +136,7 @@ export const Faller: React.FC<{ t: number; x0: number; y: number; s: number; hit
     {!alive && <g><ellipse cx={X + (kind === "back" ? -150 : 120) * s} cy={y + 4} rx={190 * s} ry={12} fill="#000" opacity={0.35 * sm((u - 0.3) / 0.3)} style={{ mixBlendMode: "multiply" }} /><RifleH x={gr[0]} y={gr[1]} r={gRot} s={s} /></g>}
     {u > 0 && u < 0.7 && Array.from({ length: 9 }).map((_, i) => { const r = rng(70 + i), c0 = toWorld({ x, y, s, lean: s0.lean, off: s0.legs.off }, [18, -330]), vx = -80 - 240 * r(), vy = -60 - 240 * r(), q = 3 + 4 * r(); return <circle key={i} cx={c0[0] + vx * u} cy={c0[1] + vy * u + 700 * u * u} r={q} fill={BLOOD} opacity={1 - c01((u - 0.4) / 0.3)} />; })}
     {u > 0.05 && <ellipse cx={chest[0]} cy={chest[1]} rx={13 * s * sm(u / 0.8)} ry={10 * s * sm(u / 0.8)} fill={BLOOD} />}
-    {u > FALL_LAND - 0.04 && u < FALL_LAND + 0.8 && <g opacity={0.5 * (1 - (u - FALL_LAND) / 0.8)}>{[-1, -0.4, 0.3, 0.9].map((k) => <ellipse key={k} cx={X + (kind === "back" ? -110 : 110) * s + k * (150 + 130 * (u - FALL_LAND)) * s} cy={y - 8 - 30 * (u - FALL_LAND)} rx={50 + 60 * (u - FALL_LAND)} ry={16 + 24 * (u - FALL_LAND)} fill="#85898c" style={{ filter: "blur(10px)" }} />)}</g>}</g>;
+    {caught === undefined && u > FALL_LAND - 0.04 && u < FALL_LAND + 0.8 && <g opacity={0.5 * (1 - (u - FALL_LAND) / 0.8)}>{[-1, -0.4, 0.3, 0.9].map((k) => <ellipse key={k} cx={X + (kind === "back" ? -110 : 110) * s + k * (150 + 130 * (u - FALL_LAND)) * s} cy={y - 8 - 30 * (u - FALL_LAND)} rx={50 + 60 * (u - FALL_LAND)} ry={16 + 24 * (u - FALL_LAND)} fill="#85898c" style={{ filter: "blur(10px)" }} />)}</g>}</g>;
 };
 export const FallTest: React.FC<{ t: number; f: number }> = ({ t, f }) => (
   <g><SetBattlefield f={f} id="m3" />

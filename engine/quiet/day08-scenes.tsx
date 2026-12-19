@@ -5,12 +5,13 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { Bubble, H, Past, W } from "./kit";
 import { Stick } from "./day01-cast";
 import { runCycle, runStride } from "./day04-cast";
-import { mixLegs } from "./crawl";
-import { BLOOD, HELMET, RifleH, ShellBurst, SignForm, Tracer } from "./day08-props";
+import { KNEEL2, mixLegs } from "./crawl";
+import { Contact } from "./day01-sets";
+import { BLOOD, HEAD_WRAP, HELMET, LimbWrap, RifleH, Rope, RopeHitch, ShellBurst, SignForm, Tracer } from "./day08-props";
 import { BIG8, DOSS, DOSS_CIVIL, HOLD_B, HOLD_F, Legs, Lit8, Medic, OFFICER, SHORT8, SOLDIERS, Soldier, THIN8 } from "./day08-cast";
-import { BarracksLight8, DrillLight8, F_BARR, F_DRILL, F_FIELD, F_SIGN, FieldLight8, SetBarracks, SetBattlefield, SetDrill, SetSignup, SignLight8 } from "./day08-sets";
-import { Body, Camera8, DirtRain, Faller, Flash, hits, reach, Spurt, stand, toWorld } from "./day08-motion";
-import { Dutch, FlatR, OFF_CAP } from "./day08-board";
+import { ANCHOR_X, BarracksLight8, DrillLight8, EDGE_X, EdgeLight8, F_BARR, F_DRILL, F_EDGE, F_FIELD, F_SIGN, FieldLight8, SetBarracks, SetBattlefield, SetCliffTop, SetDrill, SetSignup, SignLight8 } from "./day08-sets";
+import { Body, Camera8, DirtRain, Faller, Flash, hits, reach, RopeTest, Spurt, stand, toWorld } from "./day08-motion";
+import { Counter8, Dutch, FlatR, OFF_CAP } from "./day08-board";
 
 type P = [number, number]; type Arm = [P, P];
 const c01 = (v: number) => Math.max(0, Math.min(1, v)), sm = (v: number) => { const k = c01(v); return k * k * (3 - 2 * k); }, lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -152,5 +153,63 @@ export const Day08Scene2: React.FC = () => {
     {t < 0.35 && <rect width={W} height={H} fill="#fff" opacity={1 - sm(t / 0.35)} />}
     {i === 4 && u > 2.22 && <rect width={W} height={H} fill="#07090b" opacity={sm((u - 2.22) / 0.12)} />}{i === 5 && u < 0.3 && <rect width={W} height={H} fill="#07090b" opacity={1 - sm(u / 0.3)} />}
     {t > 10.82 && <rect width={W} height={H} fill="#fff6e4" opacity={sm((t - 10.82) / 0.15)} />}
+  </svg></AbsoluteFill>;
+};
+
+/* ---------- scene 3: back to the war (15-24 s of the film), three shots ---------- */
+/** A: the ambush. Men drop; he runs in and catches one before he hits the ground. */
+const Ambush: React.FC<{ t: number; f: number }> = ({ t, f }) => {
+  const F = F_FIELD + 84, HB = 0.95, CATCH = 0.42, GOT = HB + CATCH, S = 1.04, X1 = 690, VH = 640, T0 = 0.5;
+  const mX = 180 + 250 * S * HB + 46 * S, mb: Body = { x: mX, y: F + 46, s: S, lean: 16, off: KNEEL2.off }, sh = toWorld(mb, [6, -372]), bk = toWorld(mb, [-16, -318]);
+  // run in from the right, slide onto the knees, hold him
+  const run = Math.max(0, t - T0), stop = T0 + 0.72, u = t - stop, x = X1 + VH * Math.max(0, 0.72 - run) + (u < 0 ? 62 : 62 * Math.exp(-u * 7)), r = runCycle((VH * run) / (runStride(0.9) * 1.04) + 0.2, 0.9);
+  const kn = sm((u + 0.08) / 0.3), hug = sm((t - GOT + 0.12) / 0.2), jolt = kick(t, GOT, 1) + kick(t, 2.3, 0.7), cov = sm((t - 2.18) / 0.16);
+  const legs = mixLegs(r.legs, KNEEL2, kn), lean = lerp(lerp(r.lean + 13, 10, kn), 26, cov) + 5 * jolt, b: Body = { x, y: F + 40, s: 1.04, flip: true, lean, off: legs.off };
+  const B: [number, number][] = [[0, 26], [0.78, 14], [1.55, 18], [2.3, 30]];
+  return <g><Dutch d={lerp(3, 6, sm(t / 2))}><Camera8 x={lerp(500, 560, sm(t / 1.3))} y={lerp(1330, 1400, sm((t - 1.1) / 0.7))} z={1.42 + 0.36 * sm((t - 1.1) / 0.9) + 0.03 * t} shake={hits(t, B, 5) + 2.5} f={f}><SetBattlefield f={f} id="s3as" />
+    <ShellBurst x={690} y={F_FIELD - 40} t={t} s={1.6} seed={6} /><ShellBurst x={120} y={F_FIELD - 20} t={t - 0.78} s={1} seed={9} /><ShellBurst x={930} y={F_FIELD - 30} t={t - 1.55} s={1.2} seed={11} /><ShellBurst x={430} y={F_FIELD - 34} t={t - 2.3} s={1.7} seed={5} />
+    {([[0.2, 1210, 420], [0.36, 1262, -200], [0.55, 1330, -200], [0.86, 1290, mX], [1.15, 1200, -200], [1.45, 1350, -200], [1.62, 1240, 200], [1.9, 1180, -200], [2.1, 1300, -200], [2.5, 1220, -200], [2.75, 1330, -200]] as const).map(([a, y, to]) => <Tracer key={a} a={[1200, y]} b={[to, y + 20]} k={(t - a) / (to > -200 ? 0.1 : 0.18)} />)}
+    <Faller id="s3a1" t={t} x0={300} y={F - 50} s={0.9} hit={0.3} ph={0.1} kind="back" look={SOLDIERS[0]} /><Faller id="s3a2" t={t} x0={-190} y={F - 30} s={0.94} hit={1.72} ph={0.7} kind="front" look={SOLDIERS[2]} />
+    <Runner8 id="s3r" t={t - 1.2} x0={-120} v={880} y={F - 62} s={0.88} look={SOLDIERS[2]} duck={1} />
+    <Faller id="s3a3" t={t} x0={180} y={F + 46} s={S} hit={HB} ph={0.45} kind="front" look={SOLDIERS[1]} caught={CATCH} />
+    {t > T0 && <Lit8 rig="field" id="s3ah" feet={[x, F + 40]} bloom={0.38}><Medic x={x} y={F + 40} s={1.04} flip lean={lean} tilt={lerp(-12, 8, hug) + 10 * cov} brow={1} eye={cov > 0.4 || (t > GOT && t < GOT + 0.14) ? "shut" : "wide"} dirt={0.6} blood={0.55 * sm((t - GOT - 0.2) / 0.4)} f={f} swing={-lean + 14 * (1 - kn) * Math.sin(t * 13)} legsCustom={legs} {...(kn < 0.4 ? { footRoll: true } : { footAngleF: 70 * kn, footAngleB: 70 * kn })} armF={la(r.armF, reach(b, bk, 1), hug)} armB={la(r.armB, reach(b, sh, 1), hug)} /></Lit8>}
+    <Spurt x={780} y={F + 60} u={t - 1.2} /><Spurt x={360} y={F + 70} u={t - 1.8} /><Spurt x={720} y={F + 66} u={t - 2.05} />
+    <DirtRain u={t} x0={420} x1={980} y={F + 10} seed={6} n={60} /><DirtRain u={t - 1.55} x0={560} x1={1080} y={F + 20} seed={8} n={40} /><FieldLight8 f={f} /></Camera8></Dutch><Flash u={t - 1.55} o={0.3} /><Flash u={t - 2.3} o={0.65} /></g>;
+};
+/** a man going down the rope hand over hand */
+const Climber: React.FC<{ id: string; t: number; y0: number; look: typeof BIG8 }> = ({ id, t, y0, look }) => {
+  const n = t * 1.5, a = Math.sin(n * Math.PI * 2), y = y0 + 118 * (n + 0.06 * Math.sin(n * 4 * Math.PI)), s = 0.96;
+  return <Lit8 rig="edge" id={id} feet={[756, y]} shadow={0} bloom={0.12}><Soldier x={756 + 3 * a} y={y} s={s} flip look={look} rifle={false} tilt={-14} brow={0.8} eye="wide" armF={ik([50, -474 + 34 * a])} armB={ik([50, -474 - 34 * a])} legsCustom={{ F: [[46, -150 + 12 * a], [42, -60 + 20 * a]], B: [[36, -118 - 12 * a], [44, -16 - 20 * a]], off: 0 }} /></Lit8>;
+};
+/** B: everyone climbs down. He has the rope in his hand, looks back, and goes back. */
+const Stay: React.FC<{ t: number; f: number }> = ({ t, f }) => {
+  const F = F_EDGE + 6, LOOK = 0.86, GO = 2.1, lip: P = [EDGE_X + 4, F_EDGE - 4], k: P = [ANCHOR_X + 34, F_EDGE - 70];
+  // he turns, shuts his eyes for a breath, then goes down on his knees and takes the raised hand
+  const q = sm((t - LOOK) / 0.16), flip = q > 0.5, nx = q > 0 && q < 1 ? Math.max(0.66, Math.abs(1 - 2 * q)) : 1, go = sm((t - GO) / 0.3), take = sm((t - GO - 0.1) / 0.22), clasp = kick(t, GO + 0.32, 1);
+  const st = stepTo({ y: F, lean: 12 }, 560, 608, t, 0.0, 0.42, 26), x = st.x - 72 * sm((t - GO + 0.04) / 0.34), br = Math.sin(t * 9) * (1 - go), shut = t > 1.56 && t < 1.88, hard = sm((t - 1.88) / 0.12);
+  const lean = lerp(lerp(14, 5, q) + br, 22, go) + 3 * clasp, base: Legs = { F: [[34, -112], [58, 0]], B: [[-12, -108], [-40, 0]], off: 6 }, legs = mixLegs(t < LOOK + 0.08 ? st.legs : mixLegs(st.legs, base, sm((t - LOOK - 0.08) / 0.14)), KNEEL2, go);
+  const w = Math.sin(t * 6), wh: P = [122 + 12 * Math.sin(t * 5 + 1) * (1 - take) + 5 * clasp, -450 + 14 * Math.sin(t * 5 + 2) * (1 - take)], wa = ik(wh), hw: P = [-60 - 1.06 * wa[1][1], F + 34 - 24 * 1.06 - 1.06 * wa[1][0]];
+  const hb: Body = { x, y: F, lean, off: legs.off }, rope = reach(hb, [EDGE_X + 4, F_EDGE - 70], 1), hold = reach({ ...hb, flip: true }, hw, 1), hold2 = reach({ ...hb, flip: true }, [hw[0] + 14, hw[1] - 14], 1);
+  return <Dutch d={lerp(1, -4, sm((t - LOOK) / 0.6))}><Camera8 x={lerp(650, 440, sm((t - LOOK + 0.05) / 0.55)) - 20 * go} y={lerp(1090, 1035, sm((t - LOOK) / 0.6))} z={1.5 + 0.14 * sm((t - LOOK) / 1.2) + 0.03 * t + 0.12 * go} shake={hits(t, [[0.9, 12], [2.2, 12]], 5) + 1.5} f={f}><SetCliffTop f={f} id="s3bs" />
+    <ShellBurst x={70} y={F_EDGE - 30} t={t - 0.9} s={1.2} seed={7} /><ShellBurst x={330} y={F_EDGE - 20} t={t - 2.2} s={0.9} seed={9} />{([[0.3, 625], [1.2, 600], [1.75, 640], [2.5, 610]] as const).map(([a, y]) => <Tracer key={a} a={[-200, y]} b={[1250, y - 30]} k={(t - a) / 0.2} />)}
+    <RopeHitch x={k[0]} y={k[1]} half={36} /><Rope pts={[k, [420, F_EDGE - 34], lip, [EDGE_X + 16, F_EDGE + 14], [EDGE_X + 18 + 4 * Math.sin(t * 5), 1960]]} />
+    <Climber id="s3c1" t={t} y0={1500} look={SOLDIERS[0]} /><Climber id="s3c2" t={t + 0.3} y0={1960} look={SOLDIERS[2]} />
+    <Lit8 rig="edge" id="s3w2" feet={[300, F]} shadow={0} bloom={0.1}><FlatR x={-60} y={F - 14} s={0.86}><Stick x={0} y={0} look={SOLDIERS[1]} hairD={HELMET} eye="soft" brow={1} tilt={14 + 3 * w} armF={ik([140 + 10 * w, -420 + 12 * w])} /></FlatR></Lit8>
+    <Lit8 rig="edge" id="s3w" feet={[150, F]} shadow={0} bloom={0.14}><FlatR x={-60} y={F + 34} s={1.06}><Stick x={0} y={0} look={{ ...SOLDIERS[2], hair: "#eceff1" }} hairD={HEAD_WRAP} eye="soft" brow={1} tilt={12 - 3 * w} armF={wa} /><LimbWrap a={[6, -330]} b={[6, -276]} w={44} /></FlatR></Lit8>
+    <Contact x={x} y={F + 4} w={120} o={0.5} /><Lit8 rig="edge" id="s3bh" feet={[x, F]} shadow={0} bloom={0.42}><g transform={`translate(${x} 0) scale(${nx} 1) translate(${-x} 0)`}><Medic x={x} y={F} flip={flip} dirt={0.7} brow={lerp(1, 0.25, hard)} eye={shut ? "shut" : t < LOOK ? "down" : hard > 0.5 ? "open" : "wide"} tilt={lerp(lerp(14, 8, q), 12, go)} lean={lean} swing={-lean + 14 * clasp} legsCustom={legs} footAngleF={70 * go} footAngleB={70 * go} armF={la(la(ik([20, -214]), rope, sm((t - 0.3) / 0.25)), flip ? la(la(ik([30, -222]), ik([74, -262]), sm((t - 1.05) / 0.3)), hold, take) : rope, q)} armB={la(ik([-10, -214]), hold2, take)} /></g></Lit8><EdgeLight8 f={f} /></Camera8></Dutch>;
+};
+/** C: the first man goes down. He prays. Counter 1. */
+const Prayer: React.FC<{ t: number; f: number }> = ({ t, f }) => {
+  const k = c01((t - 0.3) / 0.12), p = 0.75 + 0.25 * k + 0.05 * Math.sin(Math.PI * k), c = t - 2.15, pop = c < 0 ? 0 : 1 + 0.45 * Math.exp(-c * 9) * Math.cos(c * 14);
+  return <g><Dutch d={3}><Camera8 x={575} y={930} z={2.03 + 0.02 * t} f={f}><RopeTest t={0.1 + 0.74 * t} f={f} bl={0} eye={t < 0.22 || t > 2.5 ? "open" : "shut"} /></Camera8></Dutch>
+    {t > 0.3 && <g transform={`translate(330 545) scale(${p}) translate(-330 -545)`} opacity={k}><Bubble x={40} y={240} w={600} lines={["One more, God.", "Just one more."]} tail={[330, 545]} fs={72} /></g>}
+    {c > 0 && <g transform={`translate(310 30) translate(540 330) scale(${pop}) translate(-540 -330)`}><Counter8 n={1} s={0.9} o={c01(c / 0.06)} /></g>}</g>;
+};
+export const D8S3_FRAMES = 540;
+export const Day08Scene3: React.FC = () => {
+  const f = useCurrentFrame(), t = (f + 0.001) / 60;
+  return <AbsoluteFill style={{ background: "#101214" }}><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
+    {t < 2.9 ? <Ambush t={t} f={f} /> : t < 5.8 ? <Stay t={t - 2.9} f={f} /> : <Prayer t={t - 5.8} f={f} />}
+    {t < 0.3 && <rect width={W} height={H} fill="#fff6e4" opacity={1 - sm(t / 0.3)} />}
   </svg></AbsoluteFill>;
 };
