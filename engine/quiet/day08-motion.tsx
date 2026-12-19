@@ -36,13 +36,13 @@ export const Camera8: React.FC<Cam8 & { children: React.ReactNode }> = ({ x, y, 
   const m = 14 + shake, hw = W / 2 / z + m / z, hh = H / 2 / z + m / z, cx = Math.max(hw, Math.min(W - hw, x)), cy = Math.max(hh, Math.min(H - hh, y));
   return <g transform={`translate(${W / 2 + shake * Math.sin(f * 2.3)} ${H / 2 + shake * Math.cos(f * 1.9)}) rotate(${0.05 * shake * Math.sin(f * 1.3)}) scale(${z}) translate(${-cx} ${-cy})`}>{children}</g>;
 };
-const hits = (t: number, at: [number, number][], k = 5) => at.reduce((a, [t0, p]) => a + (t > t0 ? p * Math.exp(-(t - t0) * k) : 0), 0);
+export const hits = (t: number, at: [number, number][], k = 5) => at.reduce((a, [t0, p]) => a + (t > t0 ? p * Math.exp(-(t - t0) * k) : 0), 0);
 /** screen-wide flash of a blast (drawn outside the camera) */
-const Flash: React.FC<{ u: number; o?: number }> = ({ u, o = 0.7 }) => u < 0 || u > 0.25 ? null : <rect width={W} height={H} fill="#fff6e4" opacity={o * Math.pow(1 - u / 0.25, 2)} />;
+export const Flash: React.FC<{ u: number; o?: number }> = ({ u, o = 0.7 }) => u < 0 || u > 0.25 ? null : <rect width={W} height={H} fill="#fff6e4" opacity={o * Math.pow(1 - u / 0.25, 2)} />;
 /** clods and grit raining down after a blast. x0..x1 = width of the shower, u = seconds since the blast */
 export const DirtRain: React.FC<{ u: number; x0: number; x1: number; y: number; seed?: number; n?: number }> = ({ u, x0, x1, y, seed = 3, n = 46 }) => u < 0.2 || u > 2 ? null : <g>{Array.from({ length: n }).map((_, i) => { const r = rng(seed * 100 + i), x = lerp(x0, x1, r()), d = 0.2 + r() * 0.75, q = u - d, k = 2.5 + r() * 7, v = (r() - 0.5) * 60, gy = y + (r() - 0.5) * 60; if (q < 0) return null; const py = gy - 900 + 500 * q + 1300 * q * q, b = py - gy; return b > 60 ? null : <path key={i} transform={`translate(${x + v * q} ${Math.min(py, gy)}) rotate(${i * 50 + 300 * q})`} d={`M${-k},0 L${-k * 0.3},${-k} L${k},${-k * 0.4} L${k * 0.6},${k * 0.7} Z`} fill={i % 3 ? "#3d4145" : "#5b5f63"} stroke="#121416" strokeWidth={1.5} />; })}</g>;
 /** a bullet hitting the dirt */
-const Spurt: React.FC<{ x: number; y: number; u: number }> = ({ x, y, u }) => u < 0 || u > 0.45 ? null : <g transform={`translate(${x} ${y})`} opacity={1 - u / 0.45}>{[-28, -12, 4, 19].map((a, i) => { const h = (60 + 26 * (i % 2)) * (1 - Math.exp(-u * 14)); return <path key={a} d={`M-5,0 L${Math.sin((a * Math.PI) / 180) * h},${-Math.cos((a * Math.PI) / 180) * h} L5,0 Z`} fill={i % 2 ? "#74787b" : "#4b4f53"} />; })}</g>;
+export const Spurt: React.FC<{ x: number; y: number; u: number }> = ({ x, y, u }) => u < 0 || u > 0.45 ? null : <g transform={`translate(${x} ${y})`} opacity={1 - u / 0.45}>{[-28, -12, 4, 19].map((a, i) => { const h = (60 + 26 * (i % 2)) * (1 - Math.exp(-u * 14)); return <path key={a} d={`M-5,0 L${Math.sin((a * Math.PI) / 180) * h},${-Math.cos((a * Math.PI) / 180) * h} L5,0 Z`} fill={i % 2 ? "#74787b" : "#4b4f53"} />; })}</g>;
 
 /* ---------- 0) run under fire: the blast throws him down, he gets up and runs again ---------- */
 const RUN_S = 0.96, B1 = 0.5, B2 = 1.2, UP = 2.15;

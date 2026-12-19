@@ -16,7 +16,7 @@ const STRIDE: Legs = { F: [[40, -116], [70, 0]], B: [[-30, -112], [-66, -8]], of
 /** the rescue counter: a big number, small word under it */
 export const Counter8: React.FC<{ n: number; o?: number; s?: number }> = ({ n, o = 1, s = 1 }) => <g opacity={o} transform={`translate(${W / 2} 350) scale(${s})`} textAnchor="middle"><text fontFamily={MONO} fontWeight={700} fontSize={210} fill="#ffffff" stroke="#121416" strokeWidth={14} style={{ paintOrder: "stroke" }}>{n}</text><text y={64} fontFamily={BOLD} fontWeight={800} fontSize={42} letterSpacing={12} fill="#e9ecee" stroke="#121416" strokeWidth={8} style={{ paintOrder: "stroke" }}>SAVED</text></g>;
 /** a man flat on his back with his head to the right, (x, y) = under the soles */
-const FlatR: React.FC<{ x: number; y: number; s?: number; children: React.ReactNode }> = ({ x, y, s = 1, children }) => <g transform={`translate(${x} ${y - 24 * s}) rotate(90) scale(${-s} ${s})`}>{children}</g>;
+export const FlatR: React.FC<{ x: number; y: number; s?: number; children: React.ReactNode }> = ({ x, y, s = 1, children }) => <g transform={`translate(${x} ${y - 24 * s}) rotate(90) scale(${-s} ${s})`}>{children}</g>;
 
 const RUNL: Legs = { F: [[74, -142], [66, -36]], B: [[-30, -112], [-116, -50]], off: 2 };
 /** a tilted (dutch) frame, scaled up just enough to hide the corners */
