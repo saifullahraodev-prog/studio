@@ -11,7 +11,7 @@ import { ANCHOR_X, BarracksLight8, BaseLight8, DrillLight8, EDGE_X, EdgeLight8, 
 import { Body, Camera8, DirtRain, DragTest, Faller, FireTest, Fist, reach, RopeTest, toWorld } from "./day08-motion";
 
 type P = [number, number]; type Arm = [P, P];
-const OFF_CAP = "M-48,-456 L-26,-500 Q10,-512 56,-480 L52,-460 Q4,-470 -48,-456 Z";
+export const OFF_CAP = "M-48,-456 L-26,-500 Q10,-512 56,-480 L52,-460 Q4,-470 -48,-456 Z";
 const STRIDE: Legs = { F: [[40, -116], [70, 0]], B: [[-30, -112], [-66, -8]], off: 0 }, SIT: Legs = { F: [[60, -300], [100, -190]], B: [[48, -304], [78, -190]], off: 190 };
 /** the rescue counter: a big number, small word under it */
 export const Counter8: React.FC<{ n: number; o?: number; s?: number }> = ({ n, o = 1, s = 1 }) => <g opacity={o} transform={`translate(${W / 2} 350) scale(${s})`} textAnchor="middle"><text fontFamily={MONO} fontWeight={700} fontSize={210} fill="#ffffff" stroke="#121416" strokeWidth={14} style={{ paintOrder: "stroke" }}>{n}</text><text y={64} fontFamily={BOLD} fontWeight={800} fontSize={42} letterSpacing={12} fill="#e9ecee" stroke="#121416" strokeWidth={8} style={{ paintOrder: "stroke" }}>SAVED</text></g>;
