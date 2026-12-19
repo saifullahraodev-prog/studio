@@ -27,8 +27,33 @@ This is everything the first 13 Shorts taught us, in one place. Every new Short 
 - **Something moves in frame 1** (a pull, a flip, a fall). No impact blur or camera hit in the first 3 s, so the hook frame stays sharp.
 - Faces sit in the middle third of the screen. Keep the top quarter clear, because the captions live at about y 300-560 on screen.
 
+## 2b. What the Studio numbers say (owner analytics review 2026-12-19, applies from Short #21)
+"Stayed to watch" is decided in the first ~1.5 s, and it decides whether YouTube keeps pushing a Short after the first test batch.
+Every Short since #18 got a ~1K test spike and then stopped.
+- **Best: Goodyear 83.8%, Pacemaker 82.2%.** About 47 s watched per view.
+- **Last three: Larry 59.0%, Jessop 66.3%, Garbo 63.5%.** About 16-23 s watched per view.
+
+What the winners did and the losers didn't:
+1. **Frame 0 = hands doing something to an object, close up.** For example, a hand digging through a box of resistors.
+   - The losers opened on one character standing in the middle of the frame, posing with a prop.
+   - The winners show no posing character and no date.
+2. **Line 1 asks a question; it does not give the answer.**
+   - Good: "He grabbed the wrong part. Then his machine started to beat, like a heart." (what part? what machine?)
+   - Bad: "This man is sixteen thousand feet up. In a lawn chair." That is the whole story in line 1, so there is no reason to stay.
+3. ⚙ **Never open with a date** ("In 1932…"): put the date on screen.
+   ⚙ **Never open with the "This man / woman / spy…" trivia template**: people recognise it and swipe.
+4. **A cause-and-effect story with stakes beats a list of funny facts.**
+   - Pacemaker: a mistake → nobody wants it → a barn → a dog → a dying man walks home → millions of people today.
+   - Recent Shorts were "and then… and then…" lists of quirks.
+5. **Read it curious and warm, then build.** "FAST and punchy" from the first word sounds like every other trivia channel.
+6. ⚙ **Longer is allowed (40-90 s)** when the story has an arc: the 90-100 s winners held about 50% to the end.
+   The 42-s rule in section 3 was not backed by the data and is relaxed. The lint now allows 8-16 beats, 100-240 words.
+7. ⚙ **The pick-a-side last line is optional**: it got about 0 comments either way. An earned payoff line ("All because he grabbed
+   the wrong part.") that echoes the hook also loops well.
+Test plan: the next 2 Shorts follow 2b exactly, and their "stayed" % goes into the table in section 8 before more rules change.
+
 ## 3. Length and pacing
-- ⚙ **9-10 beats, 100-122 words, about 42 s, read fast.** One idea per beat; cut any line that only explains.
+- ⚙ **(relaxed by 2b) 9-10 beats, 100-122 words, about 42 s, read fast** was the old rule; now 40-90 s if the story has an arc. One idea per beat; cut any line that only explains.
   Short #15 read at 2.3 words/s and felt slow: the aim is 2.6+. If the voice comes in slower, speed it up to at most 1.1x
   (ffmpeg `atempo`) before transcribing. Average beat <= 5 s.
 - ⚙ **No line over 16 words.**
@@ -128,3 +153,7 @@ Render with `bash out/<slug>-board.sh` (StickBoard, 2-3 samples per shot), then 
 | 12 | Saccharin | 61 s | 1.3K | 76% | ~44% | ? | the close-up hook works; the middle sags → shorter, second hook |
 | 13 | Slinky | 46 s | | | | | first char v11 + 45 s rules |
 | 14 | Dassler | ~45 s | | | | | first playbook v1 Short: built-in pick-a-side |
+| 18 | Lawnchair Larry | 45 s | 1.3K | 59.0% | ~51% (23 s) | ? | "This man is 16,000 ft up" gives the payoff away; a posing figure in frame 0 |
+| 19 | Violet Jessop | 44 s | 1.3K | 66.3% | ~35% (16 s) | ? | "This woman survived…" template; a standing figure |
+| 20 | Agent Garbo | 57 s | 1.0K | 63.5% | ~35% (20 s) | ? | "This spy got…" template; a posing figure with medals |
+| 21 | Emu War | 41 s | | | | | first 2b hook: action at frame 0, no date, no "this man" |

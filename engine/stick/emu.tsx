@@ -22,7 +22,7 @@ type PP = Partial<Pose>;
 const sn = Math.sin, cs = Math.cos;
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 // real beat lengths (30-fps units) from the voice; word marks are written in these units and scaled to the beat (storyboards use d=150)
-const D = [163, 124, 140, 113, 139, 104, 162, 137, 128, 67];
+const D = [118, 124.5, 140.5, 112.5, 138.5, 105, 160.5, 137.5, 128, 64.5];
 const mk = (i: number, d: number) => (f: number) => (f / D[i]) * d;
 
 // ---------- cast (rig v13 + face v12) ----------
@@ -52,27 +52,29 @@ const SC: React.FC<{ t: number; at: number; n: number; k?: number; win?: boolean
   <Score x={540} y={1790} k={k} emus={t >= at ? n : n - 1} pop={t >= at ? spr(t, at) : 1} win={win && t >= at} />;
 
 // ---------------------------------------------------------------- shots
-// 1. COLD OPEN: In 1932, Australia's army went to war with emus... and lost.   A giant emu stares into the lens (blinks, tilts);
-// on "army" a soldier pops up beside it with a machine gun; on "emus" the emu turns and glares; on "lost" one kick and the soldier
-// flies off, hat spinning. Scoreboard: ARMY 0 : 1 EMUS.
+// 1. COLD OPEN (v2, after the owner's analytics review): Australia's army went to war with emus... and lost.   Frame 0 is already
+// a conflict: an emu stares into the lens while a soldier strides in with a machine gun. On "war" he fires: dirt kicks up at the
+// emu's feet and it doesn't even blink. On "emus" it turns and glares; on "lost" one kick and the soldier flies off, hat spinning.
 const S1: ShotFn = ({ t, d }) => {
   const m = mk(0, d), u = t / d;
-  const kicked = t > m(138), SW = (tt: number) => walkTo(tt, 1180, 760, m(54), m(86), 1.05, { armR: [62, 26], armL: [52, 30] });
-  const look = 1 - spr(t, m(106)), ex = t < m(106) ? (t > m(80) ? "shock" : "calm") : t < m(150) ? "angry" : "smug";
-  const kk1 = clamp((t - m(130)) / 14);
-  const SP = (tt: number): PP => act(SW(tt).pose, stand(tt, 0.3, { armR: [80, 40], armL: [70, 44], lean: -6 }), tt, m(110), 0.12);
-  const [sx, sy, sr] = fly(t, m(138), [760, 1760], [26, -22], { g: 1.1, floor: 9999, spin: 9 });
+  const kicked = t > m(93), SW = (tt: number) => walkTo(tt, 1180, 760, m(-30), m(38), 1.05, { armR: [62, 26], armL: [52, 30] });
+  const look = 1 - spr(t, m(61)), ex = t < m(61) ? (t > m(47) ? "smug" : "calm") : t < m(105) ? "angry" : "smug";
+  const kk1 = clamp((t - m(85)) / 14);
+  const fire = (tt: number) => tt > m(46) && tt < m(63) ? Math.max(0, sn(tt * 1.8)) : 0;
+  const SP = (tt: number): PP => act(SW(tt).pose, stand(tt, 0.3, { armR: [80, 40], armL: [70, 44], lean: -6 }), tt, m(65), 0.12);
+  const [sx, sy, sr] = fly(t, m(93), [760, 1760], [26, -22], { g: 1.1, floor: 9999, spin: 9 });
   return <Lit l="morning">
     <Lyr id="s1b" z={0.45}><Wheatbelt y={1640} t={t} home={false} /></Lyr>
     <Lyr id="s1m" z={0}>
       {!kicked ? <g>
-        {SW(t).x < 1170 && ST({ t, x: SW(t).x, y: 1760, s: 1.05, path: (tt) => [SW(tt).x, 1760], id: "s1s", kit: SOLDIER, ...feel(t, [[-1e3, "determined"], [m(100), "shocked"], [m(116), "scared"]]), flip: true, look: 6, gr: "hold", gl: "hold", pose: SP(t), motion: SP, holdAt: "fixed",
-          hold: <g transform="translate(-40 -10) scale(-1 1)"><LewisGun s={0.55} bipod={false} /></g> })}</g>
+        {SW(t).x < 1170 && ST({ t, x: SW(t).x, y: 1760, s: 1.05, path: (tt) => [SW(tt).x, 1760], id: "s1s", kit: SOLDIER, ...feel(t, [[-1e3, "determined"], [m(56), "shocked"], [m(71), "scared"]]), flip: true, look: 6, gr: "hold", gl: "hold", pose: SP(t), motion: SP, holdAt: "fixed",
+          hold: <g transform="translate(-40 -10) scale(-1 1)"><LewisGun s={0.55} bipod={false} flash={fire(t)} /></g> })}</g>
         : sx < 1500 && <g transform={`translate(${sx} ${sy}) rotate(${sr}) translate(-760 -1760)`}>{ST({ t, x: 760, y: 1760, s: 1.05, id: "s1s", kit: { ...SOLDIER, hat: undefined }, expr: "scared", flip: true, pose: stand(t, 0.3, { armR: [150, 100], armL: [140, 110], lean: -20 }) })}</g>}
-      <Emu x={420} y={1760} s={1.2} t={t} id="s1e" look={look} expr={ex as any} blink={(t > m(14) && t < m(18)) || (t > m(60) && t < m(63))} kick={kk1} />
+      <Emu x={420} y={1760} s={1.2} t={t} id="s1e" look={look} expr={ex as any} blink={t > m(14) && t < m(17)} kick={kk1} />
+      {Array.from({ length: 6 }).map((_, i) => <DirtHit key={i} x={520 + 44 * i + 20 * rnd(i)} y={1755 + 16 * rnd(i + 3)} k={(t - m(48) - i * 2.4) / 13} s={1.45} />)}
     </Lyr>
-    {kicked && (() => { const [hx, hy, hr] = fly(t, m(140), [800, 1300], [14, -26], { g: 1.0, floor: 9999, spin: 16 }); return <g transform={`translate(${hx} ${hy}) rotate(${hr}) scale(1.05)`}><g transform="translate(0 60)"><SlouchOnly /></g></g>; })()}
-    <Screen><SC t={t} at={m(142)} n={1} k={kk(t, m(132), m(140))} /><Tag x={60} y={1640} k={kk(u, 0.06, 0.16) * (1 - kk(u, 0.5, 0.56))} text="WESTERN AUSTRALIA · 1932" size={42} /></Screen>
+    {kicked && (() => { const [hx, hy, hr] = fly(t, m(95), [800, 1300], [14, -26], { g: 1.0, floor: 9999, spin: 16 }); return <g transform={`translate(${hx} ${hy}) rotate(${hr}) scale(1.05)`}><g transform="translate(0 60)"><SlouchOnly /></g></g>; })()}
+    <Screen><SC t={t} at={m(97)} n={1} k={kk(t, m(87), m(95))} /><Tag x={60} y={1640} k={kk(u, 0.02, 0.08) * (1 - kk(u, 0.33, 0.39))} text="WESTERN AUSTRALIA · 1932" size={42} /></Screen>
   </Lit>;
 };
 // a loose slouch hat (same drawing as the rig's hat) for the one that flies off
@@ -290,7 +292,7 @@ const S10: ShotFn = ({ t, d }) => {
     {mix > 0 && <g opacity={mix}><S1 t={t - d} d={S1_D} /></g>}
   </Lit>;
 };
-const S1_D = 163;
+const S1_D = 118;
 
 export const EMU_SHOTS: { fn: ShotFn; light?: Light; lightTo?: Light; lightAt?: [number, number] }[] = [
   { fn: S1, light: "day" }, { fn: S2, light: "day" }, { fn: S3, light: "day" }, { fn: S4, light: "day" }, { fn: S5, light: "day" },
@@ -299,9 +301,9 @@ export const EMU_SHOTS: { fn: ShotFn; light?: Light; lightTo?: Light; lightAt?: 
 type K5 = [number, number, number, number, number];
 // cleanCuts: no motion-blur smear on cuts; few whips (only into a new place), gentle push-ins
 const C = (kr: K5[], whips: number[] = [], hits: number[] = [], glide = false): Cam => ({ f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, smooth: true, cleanCuts: true, kr, whips, hits, glide } as Cam);
-const S1K: K5 = [0, 600, 1080, 2.2, 0];
+const S1K: K5 = [0, 700, 1190, 1.6, 0];
 export const EMU_CAMS: Cam[] = [
-  C([S1K, [0.36, 610, 1088, 2.25, 0], [0.62, 640, 1250, 1.45, 0], [1, 660, 1280, 1.35, 0]], [], [0.83], true),
+  C([S1K, [0.45, 680, 1250, 1.45, 0], [1, 660, 1280, 1.35, 0]], [], [0.55, 0.8], true),
   C([[0, 420, 1330, 1.12, 0], [1, 520, 1340, 1.2, 0]], [0], [0.4]),
   C([[0, 300, 1340, 1.3, 0], [0.42, 320, 1340, 1.3, 0], [0.62, 660, 1320, 1.05, 0], [1, 680, 1320, 1.08, 0]], [0], [0.5, 0.8]),
   C([[0, 560, 1360, 1.15, 0], [1, 560, 1340, 1.05, 0]], [0], [0.36]),

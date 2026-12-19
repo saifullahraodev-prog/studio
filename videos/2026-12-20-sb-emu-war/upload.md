@@ -53,11 +53,13 @@ emu war, great emu war, australia emu war, emus vs army, 1932, western australia
 "Cartoon Bouncy Chase Antics" by alex-morgan (Pixabay Content License; NOT Content ID registered; marked AI-generated on Pixabay).
 
 ## Cover (thumbnail frame)
-In the Shorts cover picker choose **0:04** (the emu's kick: soldier's hat flying, "AND LOST", ARMY 0 : 1 EMUS) (`cover/cover-recommended.png`).
-Second choice: **0:22**, the gun JAMMED with a row of smug emus behind the soldiers (`cover/cover-alt.png`).
+In the Shorts cover picker choose **0:03** (the emu's kick: soldier's hat flying, "AND LOST", ARMY 0 : 1 EMUS) (`cover/cover-recommended.png`).
+Second choice: **0:20**, the gun JAMMED with a row of smug emus behind the soldiers (`cover/cover-alt.png`).
 
 ## QC
-- Length 42.6 s, 1080x1920, **60 fps** (2,555 frames). Loudness -14.7 LUFS (LRA 1.5). No black or frozen frames.
+- v2 hook (owner analytics review 2026-12-19): "In 1932" cut from the voice (date stays on screen); frame 0 is already a soldier
+  marching at the emu with a machine gun, he fires on "war" and the emu doesn't flinch.
+- Length 41.0 s, 1080x1920, **60 fps** (2,459 frames). Loudness -14.7 LUFS (LRA 1.6). No black or frozen frames.
 - Playbook 4d: all new drawings checked alone on the `emu-props` sheet first (legs through the feathers, striped neck, hidden medal,
   stick-thin wheat fixed before any shot used them); clean cuts; camera glides; emus' feet stay planted on every stride.
 - Ad-safe: no bird is hurt anywhere (bullets only kick up dust); cartoon slapstick only.

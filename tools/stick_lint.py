@@ -38,21 +38,30 @@ def main(vdir: str, slug: str) -> int:
     fails, warns = [], []
     n = len(lines)
     total = sum(len(words(l)) for l in lines)
-    if not 8 <= n <= 10:
-        fails.append(f"{n} beats (want 8-10)")
-    if not 100 <= total <= 122:
-        fails.append(f"{total} words (want 100-122: fast read, about 42 s)")
-    if lines and len(words(lines[0])) > 14:
-        fails.append(f"hook line has {len(words(lines[0]))} words (want <= 14, a cold open mid-action)")
+    # playbook 2b (owner analytics 2026-12-19): the 82-84% "stayed" Shorts ran 90-100 s with a real story arc, so a longer
+    # Short is allowed; the 42-s quick-fact Shorts sat at 59-66%.
+    if not 8 <= n <= 16:
+        fails.append(f"{n} beats (want 8-16)")
+    if not 100 <= total <= 240:
+        fails.append(f"{total} words (want 100-240: 40-90 s)")
+    elif total > 122:
+        warns.append(f"{total} words: long Short (~{total / 2.6:.0f} s), keep a cause-effect chain with a payoff, no fact list")
+    hook = lines[0].lower() if lines else ""
+    if re.match(r"(in |on |by )?(the )?(\d{4}|january|february|march|april|may|june|july|august|september|october|november|december)\b", hook):
+        fails.append("hook starts with a date: put the date on screen, open on the action (playbook 2b)")
+    if re.match(r"this (man|woman|guy|girl|spy|kid|person|boy|lady)\b", hook):
+        fails.append("hook starts 'This man/woman...': the trivia template people swipe; open on an action + a question (playbook 2b)")
+    if lines and len(words(lines[0])) > 24:
+        fails.append(f"hook line has {len(words(lines[0]))} words (want <= 24: one action + one open question)")
     for i, l in enumerate(lines, 1):
-        if len(words(l)) > 16:
-            fails.append(f"line {i} has {len(words(l))} words (want <= 16)")
+        if i > 1 and len(words(l)) > 20:
+            fails.append(f"line {i} has {len(words(l))} words (want <= 20)")
         for num in re.findall(r"\b\d+\b", l):
             if not re.fullmatch(r"1[0-9]{3}|20[0-9]{2}", num):
                 warns.append(f"line {i}: '{num}' - write numbers as spoken words (only years as digits)")
     last = lines[-1] if lines else ""
     if not last.endswith("?") or " or " not in f" {last.lower()} ":
-        fails.append("last line must be a pick-a-side question (ends with '?' and contains ' or ')")
+        warns.append("last line is not a pick-a-side question (optional since playbook 2b: an earned payoff line is fine)")
     keys = keys_for(slug)
     if keys is None:
         warns.append(f"no KEYS found for slug '{slug}' in ShortVideo.tsx")

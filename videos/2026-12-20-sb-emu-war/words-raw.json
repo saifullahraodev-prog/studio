@@ -1,572 +1,562 @@
 [
  {
-  "word": "In",
-  "start": 0.0,
-  "end": 0.3
- },
- {
-  "word": "1932,",
-  "start": 0.3,
-  "end": 1.24
- },
- {
   "word": "Australia's",
-  "start": 1.58,
-  "end": 2.38
+  "start": 0.0,
+  "end": 0.88
  },
  {
   "word": "army",
-  "start": 2.38,
-  "end": 2.72
+  "start": 0.88,
+  "end": 1.2
  },
  {
   "word": "went",
-  "start": 2.72,
-  "end": 2.94
+  "start": 1.2,
+  "end": 1.44
  },
  {
   "word": "to",
-  "start": 2.94,
-  "end": 3.1
+  "start": 1.44,
+  "end": 1.62
  },
  {
   "word": "war",
-  "start": 3.1,
-  "end": 3.44
+  "start": 1.62,
+  "end": 1.94
  },
  {
   "word": "with",
-  "start": 3.44,
-  "end": 3.66
+  "start": 1.94,
+  "end": 2.16
  },
  {
   "word": "emus",
-  "start": 3.66,
-  "end": 4.22
+  "start": 2.16,
+  "end": 2.7
  },
  {
   "word": "and",
-  "start": 4.22,
-  "end": 4.56
+  "start": 2.7,
+  "end": 3.06
  },
  {
   "word": "lost.",
-  "start": 4.56,
-  "end": 4.98
+  "start": 3.06,
+  "end": 3.62
  },
  {
   "word": "Western",
-  "start": 5.56,
-  "end": 5.9
+  "start": 4.06,
+  "end": 4.38
  },
  {
   "word": "Australia,",
-  "start": 5.9,
-  "end": 6.52
+  "start": 4.38,
+  "end": 4.96
  },
  {
   "word": "20",
-  "start": 6.88,
-  "end": 7.22
+  "start": 5.38,
+  "end": 5.7
  },
  {
   "word": ",000",
-  "start": 7.22,
-  "end": 7.62
+  "start": 5.7,
+  "end": 6.1
  },
  {
   "word": "emus",
-  "start": 7.62,
-  "end": 8.04
+  "start": 6.1,
+  "end": 6.54
  },
  {
   "word": "storm",
-  "start": 8.04,
-  "end": 8.48
+  "start": 6.54,
+  "end": 6.98
  },
  {
   "word": "the",
-  "start": 8.48,
-  "end": 8.7
+  "start": 6.98,
+  "end": 7.2
  },
  {
   "word": "wheat",
-  "start": 8.7,
-  "end": 8.88
+  "start": 7.2,
+  "end": 7.38
  },
  {
   "word": "farms.",
-  "start": 8.88,
-  "end": 9.26
+  "start": 7.38,
+  "end": 7.76
  },
  {
   "word": "The",
-  "start": 9.7,
-  "end": 9.82
+  "start": 8.2,
+  "end": 8.32
  },
  {
   "word": "farmers",
-  "start": 9.82,
-  "end": 10.08
+  "start": 8.32,
+  "end": 8.58
  },
  {
   "word": "begged",
-  "start": 10.08,
-  "end": 10.42
+  "start": 8.58,
+  "end": 8.94
  },
  {
   "word": "the",
-  "start": 10.42,
-  "end": 10.62
+  "start": 8.94,
+  "end": 9.12
  },
  {
   "word": "army",
-  "start": 10.62,
-  "end": 10.84
+  "start": 9.12,
+  "end": 9.34
  },
  {
   "word": "for",
-  "start": 10.84,
-  "end": 11.04
+  "start": 9.34,
+  "end": 9.54
  },
  {
   "word": "help.",
-  "start": 11.04,
-  "end": 11.34
+  "start": 9.54,
+  "end": 9.82
  },
  {
   "word": "It",
-  "start": 11.62,
-  "end": 11.74
+  "start": 10.12,
+  "end": 10.24
  },
  {
   "word": "sends",
-  "start": 11.74,
-  "end": 11.98
+  "start": 10.24,
+  "end": 10.48
  },
  {
   "word": "three",
-  "start": 11.98,
-  "end": 12.28
+  "start": 10.48,
+  "end": 10.78
  },
  {
   "word": "soldiers",
-  "start": 12.28,
-  "end": 12.66
+  "start": 10.78,
+  "end": 11.14
  },
  {
   "word": "and",
-  "start": 12.66,
-  "end": 13.0
+  "start": 11.14,
+  "end": 11.5
  },
  {
   "word": "two",
-  "start": 13.0,
-  "end": 13.26
+  "start": 11.5,
+  "end": 11.76
  },
  {
   "word": "machine",
-  "start": 13.26,
-  "end": 13.58
+  "start": 11.76,
+  "end": 12.1
  },
  {
   "word": "guns.",
-  "start": 13.58,
-  "end": 13.9
+  "start": 12.1,
+  "end": 12.38
  },
  {
   "word": "First",
-  "start": 14.36,
-  "end": 14.6
+  "start": 12.88,
+  "end": 13.1
  },
  {
   "word": "battle,",
-  "start": 14.6,
-  "end": 14.98
+  "start": 13.1,
+  "end": 13.48
  },
  {
   "word": "the",
-  "start": 15.26,
-  "end": 15.34
+  "start": 13.76,
+  "end": 13.84
  },
  {
   "word": "emus",
-  "start": 15.34,
-  "end": 15.72
+  "start": 13.84,
+  "end": 14.24
  },
  {
   "word": "split",
-  "start": 15.72,
-  "end": 16.1
+  "start": 14.24,
+  "end": 14.6
  },
  {
   "word": "up",
-  "start": 16.1,
-  "end": 16.32
+  "start": 14.6,
+  "end": 14.82
  },
  {
   "word": "and",
-  "start": 16.32,
-  "end": 16.48
+  "start": 14.82,
+  "end": 14.98
  },
  {
   "word": "run",
-  "start": 16.48,
-  "end": 16.76
+  "start": 14.98,
+  "end": 15.24
  },
  {
   "word": "in",
-  "start": 16.76,
-  "end": 16.9
+  "start": 15.24,
+  "end": 15.4
  },
  {
   "word": "every",
-  "start": 16.9,
-  "end": 17.22
+  "start": 15.4,
+  "end": 15.72
  },
  {
   "word": "direction.",
-  "start": 17.22,
-  "end": 17.68
+  "start": 15.72,
+  "end": 16.16
  },
  {
   "word": "At",
-  "start": 18.12,
-  "end": 18.34
+  "start": 16.64,
+  "end": 16.82
  },
  {
   "word": "a",
-  "start": 18.34,
-  "end": 18.48
+  "start": 16.82,
+  "end": 16.98
  },
  {
   "word": "dam,",
-  "start": 18.48,
-  "end": 18.7
+  "start": 16.98,
+  "end": 17.2
  },
  {
   "word": "a",
-  "start": 19.12,
-  "end": 19.24
+  "start": 17.6,
+  "end": 17.74
  },
  {
   "word": "thousand",
-  "start": 19.24,
-  "end": 19.64
+  "start": 17.74,
+  "end": 18.14
  },
  {
   "word": "emus",
-  "start": 19.64,
-  "end": 20.22
+  "start": 18.14,
+  "end": 18.72
  },
  {
   "word": "walk",
-  "start": 20.22,
-  "end": 20.5
+  "start": 18.72,
+  "end": 19.0
  },
  {
   "word": "right",
-  "start": 20.5,
-  "end": 20.8
+  "start": 19.0,
+  "end": 19.3
  },
  {
-  "word": "up,",
-  "start": 20.8,
-  "end": 21.06
+  "word": "up",
+  "start": 19.3,
+  "end": 19.56
  },
  {
   "word": "and",
-  "start": 21.32,
-  "end": 21.46
+  "start": 19.56,
+  "end": 19.96
  },
  {
   "word": "the",
-  "start": 21.46,
-  "end": 21.62
+  "start": 19.96,
+  "end": 20.1
  },
  {
   "word": "gun",
-  "start": 21.62,
-  "end": 21.9
+  "start": 20.1,
+  "end": 20.38
  },
  {
   "word": "jams.",
-  "start": 21.9,
-  "end": 22.26
+  "start": 20.38,
+  "end": 20.8
  },
  {
   "word": "They",
-  "start": 22.74,
-  "end": 22.92
+  "start": 21.26,
+  "end": 21.42
  },
  {
   "word": "put",
-  "start": 22.92,
-  "end": 23.06
+  "start": 21.42,
+  "end": 21.58
  },
  {
   "word": "a",
-  "start": 23.06,
-  "end": 23.2
+  "start": 21.58,
+  "end": 21.7
  },
  {
   "word": "gun",
-  "start": 23.2,
-  "end": 23.4
+  "start": 21.7,
+  "end": 21.9
  },
  {
   "word": "on",
-  "start": 23.4,
-  "end": 23.56
+  "start": 21.9,
+  "end": 22.04
  },
  {
   "word": "a",
-  "start": 23.56,
-  "end": 23.66
- },
- {
-  "word": "truck,",
-  "start": 23.66,
-  "end": 23.9
- },
- {
-  "word": "the",
-  "start": 24.2,
-  "end": 24.3
- },
- {
-  "word": "emus",
-  "start": 24.3,
-  "end": 24.74
- },
- {
-  "word": "outrun",
-  "start": 24.74,
-  "end": 25.3
- },
- {
-  "word": "the",
-  "start": 25.3,
-  "end": 25.46
+  "start": 22.04,
+  "end": 22.18
  },
  {
   "word": "truck.",
-  "start": 25.46,
-  "end": 25.84
- },
- {
-  "word": "Six",
-  "start": 26.2,
-  "end": 26.46
- },
- {
-  "word": "days",
-  "start": 26.46,
-  "end": 26.72
- },
- {
-  "word": "in,",
-  "start": 26.72,
-  "end": 27.06
- },
- {
-  "word": "the",
-  "start": 27.28,
-  "end": 27.36
- },
- {
-  "word": "army",
-  "start": 27.36,
-  "end": 27.7
- },
- {
-  "word": "retreats.",
-  "start": 27.7,
-  "end": 28.4
- },
- {
-  "word": "A",
-  "start": 28.4,
-  "end": 28.7
- },
- {
-  "word": "politician",
-  "start": 28.7,
-  "end": 29.1
- },
- {
-  "word": "says",
-  "start": 29.1,
-  "end": 29.5
- },
- {
-  "word": "the",
-  "start": 29.5,
-  "end": 29.68
- },
- {
-  "word": "emus",
-  "start": 29.68,
-  "end": 30.18
- },
- {
-  "word": "should",
-  "start": 30.18,
-  "end": 30.38
- },
- {
-  "word": "get",
-  "start": 30.38,
-  "end": 30.56
- },
- {
-  "word": "the",
-  "start": 30.56,
-  "end": 30.68
- },
- {
-  "word": "medals.",
-  "start": 30.68,
-  "end": 31.04
- },
- {
-  "word": "Round",
-  "start": 31.6,
-  "end": 31.8
- },
- {
-  "word": "two,",
-  "start": 31.8,
-  "end": 32.16
- },
- {
-  "word": "10",
-  "start": 32.5,
-  "end": 32.76
- },
- {
-  "word": "bullets",
-  "start": 32.76,
-  "end": 33.12
- },
- {
-  "word": "per",
-  "start": 33.12,
-  "end": 33.4
- },
- {
-  "word": "bird.",
-  "start": 33.4,
-  "end": 33.74
+  "start": 22.18,
+  "end": 22.4
  },
  {
   "word": "The",
-  "start": 34.08,
-  "end": 34.18
- },
- {
-  "word": "major",
-  "start": 34.18,
-  "end": 34.48
- },
- {
-  "word": "says",
-  "start": 34.48,
-  "end": 34.8
- },
- {
-  "word": "they're",
-  "start": 34.8,
-  "end": 35.02
- },
- {
-  "word": "like",
-  "start": 35.02,
-  "end": 35.2
- },
- {
-  "word": "tanks.",
-  "start": 35.2,
-  "end": 35.64
- },
- {
-  "word": "December,",
-  "start": 36.18,
-  "end": 36.56
- },
- {
-  "word": "the",
-  "start": 37.0,
-  "end": 37.06
- },
- {
-  "word": "army",
-  "start": 37.06,
-  "end": 37.34
- },
- {
-  "word": "goes",
-  "start": 37.34,
-  "end": 37.64
- },
- {
-  "word": "home,",
-  "start": 37.64,
-  "end": 37.98
- },
- {
-  "word": "and",
-  "start": 38.34,
-  "end": 38.4
- },
- {
-  "word": "the",
-  "start": 38.4,
-  "end": 38.52
+  "start": 22.72,
+  "end": 22.82
  },
  {
   "word": "emus",
-  "start": 38.52,
-  "end": 39.02
+  "start": 22.82,
+  "end": 23.24
+ },
+ {
+  "word": "outrun",
+  "start": 23.24,
+  "end": 23.8
+ },
+ {
+  "word": "the",
+  "start": 23.8,
+  "end": 23.96
+ },
+ {
+  "word": "truck.",
+  "start": 23.96,
+  "end": 24.34
+ },
+ {
+  "word": "Six",
+  "start": 24.76,
+  "end": 24.96
+ },
+ {
+  "word": "days",
+  "start": 24.96,
+  "end": 25.24
+ },
+ {
+  "word": "in,",
+  "start": 25.24,
+  "end": 25.56
+ },
+ {
+  "word": "the",
+  "start": 25.8,
+  "end": 25.86
+ },
+ {
+  "word": "army",
+  "start": 25.86,
+  "end": 26.18
+ },
+ {
+  "word": "retreats.",
+  "start": 26.18,
+  "end": 26.9
+ },
+ {
+  "word": "A",
+  "start": 26.9,
+  "end": 27.2
+ },
+ {
+  "word": "politician",
+  "start": 27.2,
+  "end": 27.6
+ },
+ {
+  "word": "says",
+  "start": 27.6,
+  "end": 28.0
+ },
+ {
+  "word": "the",
+  "start": 28.0,
+  "end": 28.18
+ },
+ {
+  "word": "emus",
+  "start": 28.18,
+  "end": 28.68
+ },
+ {
+  "word": "should",
+  "start": 28.68,
+  "end": 28.88
+ },
+ {
+  "word": "get",
+  "start": 28.88,
+  "end": 29.06
+ },
+ {
+  "word": "the",
+  "start": 29.06,
+  "end": 29.18
+ },
+ {
+  "word": "medals.",
+  "start": 29.18,
+  "end": 29.54
+ },
+ {
+  "word": "Round",
+  "start": 30.1,
+  "end": 30.3
+ },
+ {
+  "word": "two,",
+  "start": 30.3,
+  "end": 30.66
+ },
+ {
+  "word": "10",
+  "start": 31.0,
+  "end": 31.26
+ },
+ {
+  "word": "bullets",
+  "start": 31.26,
+  "end": 31.62
+ },
+ {
+  "word": "per",
+  "start": 31.62,
+  "end": 31.9
+ },
+ {
+  "word": "bird.",
+  "start": 31.9,
+  "end": 32.24
+ },
+ {
+  "word": "The",
+  "start": 32.58,
+  "end": 32.68
+ },
+ {
+  "word": "major",
+  "start": 32.68,
+  "end": 32.98
+ },
+ {
+  "word": "says",
+  "start": 32.98,
+  "end": 33.3
+ },
+ {
+  "word": "they're",
+  "start": 33.3,
+  "end": 33.52
+ },
+ {
+  "word": "like",
+  "start": 33.52,
+  "end": 33.7
+ },
+ {
+  "word": "tanks.",
+  "start": 33.7,
+  "end": 34.14
+ },
+ {
+  "word": "December,",
+  "start": 34.68,
+  "end": 35.06
+ },
+ {
+  "word": "the",
+  "start": 35.5,
+  "end": 35.56
+ },
+ {
+  "word": "army",
+  "start": 35.56,
+  "end": 35.84
+ },
+ {
+  "word": "goes",
+  "start": 35.84,
+  "end": 36.14
+ },
+ {
+  "word": "home",
+  "start": 36.14,
+  "end": 36.48
+ },
+ {
+  "word": "and",
+  "start": 36.48,
+  "end": 36.9
+ },
+ {
+  "word": "the",
+  "start": 36.9,
+  "end": 37.02
+ },
+ {
+  "word": "emus",
+  "start": 37.02,
+  "end": 37.52
  },
  {
   "word": "are",
-  "start": 39.02,
-  "end": 39.22
+  "start": 37.52,
+  "end": 37.72
  },
  {
   "word": "still",
-  "start": 39.22,
-  "end": 39.62
+  "start": 37.72,
+  "end": 38.1
  },
  {
   "word": "there.",
-  "start": 39.62,
-  "end": 40.02
+  "start": 38.1,
+  "end": 38.52
  },
  {
   "word": "Team",
-  "start": 40.46,
-  "end": 40.7
+  "start": 38.96,
+  "end": 39.2
  },
  {
   "word": "emu",
-  "start": 40.7,
-  "end": 41.28
+  "start": 39.2,
+  "end": 39.8
  },
  {
   "word": "or",
-  "start": 41.28,
-  "end": 41.52
+  "start": 39.8,
+  "end": 40.02
  },
  {
   "word": "team",
-  "start": 41.52,
-  "end": 41.84
+  "start": 40.02,
+  "end": 40.34
  },
  {
   "word": "army?",
-  "start": 41.84,
-  "end": 42.26
+  "start": 40.34,
+  "end": 40.76
  }
 ]
