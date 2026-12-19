@@ -17,12 +17,12 @@ export const HELMET = "M-52,-440 C-60,-506 -30,-522 6,-522 C46,-522 66,-502 61,-
 /** a bandage wound round the head: hairD path, look.hair = CLOTH */
 export const HEAD_WRAP = "M-40,-452 Q6,-478 50,-462 L49,-480 Q8,-500 -37,-470 Z M-38,-460 L-62,-444 L-54,-438 L-36,-450 Z";
 /** his medic bag (30 x 24 cm) on a strap across the chest. Pass as holdM. */
-export const MedicBag: React.FC<{ swing?: number }> = ({ swing = 0 }) => (
+export const MedicBag: React.FC<{ swing?: number; flip?: boolean }> = ({ swing = 0, flip }) => (
   <g>
     <path d="M18,-388 L-38,-264" stroke="#121416" strokeWidth={13} strokeLinecap="round" /><path d="M18,-388 L-38,-264" stroke="#8d9297" strokeWidth={7} strokeLinecap="round" />
     <g transform={`translate(-62 -266) rotate(${swing})`}>
       <path d="M-40,0 L44,0 L46,58 Q2,70 -42,58 Z" fill="#767b80" {...ink(4)} /><path d="M-44,-4 L48,-4 L46,30 Q2,42 -42,30 Z" fill="#94999e" {...ink(4)} />
-      <text x={2} y={23} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={20} letterSpacing={1} fill="#1d2023">MEDIC</text>
+      <g transform={flip ? "translate(4 0) scale(-1 1)" : undefined}><text x={2} y={23} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={20} letterSpacing={1} fill="#1d2023">MEDIC</text></g>
     </g>
   </g>
 );
