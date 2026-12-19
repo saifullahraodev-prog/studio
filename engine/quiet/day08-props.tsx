@@ -39,16 +39,16 @@ export const RifleH: React.FC<{ x?: number; y?: number; r?: number; s?: number }
 );
 
 /* ---------- rope ---------- */
-const along = (pts: P[], step: number) => { const o: { p: P; a: number; u: number }[] = []; let L = 0; const seg = pts.slice(1).map((b, i) => Math.hypot(b[0] - pts[i][0], b[1] - pts[i][1])); const T = seg.reduce((a, b) => a + b, 0) || 1; let next = step / 2;
+const along = (pts: P[], step: number, shift = 0) => { const o: { p: P; a: number; u: number }[] = []; let L = 0; const seg = pts.slice(1).map((b, i) => Math.hypot(b[0] - pts[i][0], b[1] - pts[i][1])); const T = seg.reduce((a, b) => a + b, 0) || 1; let next = ((step / 2 + shift) % step + step) % step;
   seg.forEach((d, i) => { while (next <= L + d) { const k = (next - L) / d; o.push({ p: [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k], a: Math.atan2(pts[i + 1][1] - pts[i][1], pts[i + 1][0] - pts[i][0]), u: next / T }); next += step; } L += d; }); return o; };
 /** twisted rope along points, ~3 cm thick. blood 0..1 soaks it red from u0 to u1 (shares of its length). */
-export const Rope: React.FC<{ pts: P[]; w?: number; blood?: number; u0?: number; u1?: number }> = ({ pts, w = 9, blood = 0, u0 = 0, u1 = 1 }) => {
+export const Rope: React.FC<{ pts: P[]; w?: number; blood?: number; u0?: number; u1?: number; /** px the rope has run along its path (moves the twist) */ shift?: number }> = ({ pts, w = 9, blood = 0, u0 = 0, u1 = 1, shift = 0 }) => {
   const d = `M${pts.map((p) => p.join(",")).join(" L")}`;
   return (
     <g fill="none" strokeLinecap="round" strokeLinejoin="round">
       <path d={d} stroke="#121416" strokeWidth={w + 6} /><path d={d} stroke={ROPE} strokeWidth={w} />
-      {blood > 0 && <g opacity={blood}>{along(pts, 4).filter((q) => q.u >= u0 && q.u <= u1).map((q, i) => <circle key={i} cx={q.p[0]} cy={q.p[1]} r={w / 2} fill={i % 7 < 5 ? BLOOD : BLOOD_D} />)}</g>}
-      {along(pts, 13).map((q, i) => { const a = q.a + 0.9, h = w * 0.55; return <line key={i} x1={q.p[0] - Math.cos(a) * h} y1={q.p[1] - Math.sin(a) * h} x2={q.p[0] + Math.cos(a) * h} y2={q.p[1] + Math.sin(a) * h} stroke={blood > 0.5 && q.u >= u0 && q.u <= u1 ? "#4d080c" : ROPE_D} strokeWidth={2.6} />; })}
+      {blood > 0 && <g>{along(pts, 4, shift).map((q, i) => ({ ...q, id: i - Math.floor((2 + shift) / 4) + 40000 })).filter((q) => q.u >= u0 && q.u <= u1 && (blood >= 1 || (Math.floor(q.id / 6) * 0.618) % 1 < blood)).map((q) => <circle key={q.id} cx={q.p[0]} cy={q.p[1]} r={w / 2} fill={q.id % 7 < 5 ? BLOOD : BLOOD_D} />)}</g>}
+      {along(pts, 13, shift).map((q, i) => { const a = q.a + 0.9, h = w * 0.55; return <line key={i} x1={q.p[0] - Math.cos(a) * h} y1={q.p[1] - Math.sin(a) * h} x2={q.p[0] + Math.cos(a) * h} y2={q.p[1] + Math.sin(a) * h} stroke={blood > 0.5 && q.u >= u0 && q.u <= u1 ? "#4d080c" : ROPE_D} strokeWidth={2.6} />; })}
     </g>
   );
 };
@@ -102,7 +102,7 @@ export const SignForm: React.FC<{ x: number; y: number; s?: number; r?: number; 
 
 /* ---------- battle effects (gray-white light, no orange) ---------- */
 /** muzzle flash pointing along r. k 1 = full, fades to 0 */
-export const Muzzle: React.FC<{ x: number; y: number; r?: number; k?: number; s?: number }> = ({ x, y, r = 0, k = 1, s = 1 }) => k <= 0 ? null : <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s * (0.6 + 0.4 * k)})`} opacity={k}><circle cx={22} r={56} fill="#fff3dc" opacity={0.22} /><path d="M0,-7 L34,-30 L30,-11 L92,-8 L48,0 L92,10 L30,11 L34,32 L0,7 Z" fill="#fff8ea" /><ellipse cx={16} rx={22} ry={8} fill="#ffffff" /></g>;
+export const Muzzle: React.FC<{ x: number; y: number; r?: number; k?: number; s?: number }> = ({ x, y, r = 0, k = 1, s = 1 }) => k <= 0 ? null : <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s * (0.6 + 0.4 * k)})`} opacity={k}><defs><radialGradient id="mzg"><stop offset="0" stopColor="#fff3dc" stopOpacity={0.7} /><stop offset="1" stopColor="#fff3dc" stopOpacity={0} /></radialGradient></defs><circle cx={26} r={92} fill="url(#mzg)" /><path d="M0,-7 L34,-30 L30,-11 L92,-8 L48,0 L92,10 L30,11 L34,32 L0,7 Z" fill="#fff8ea" /><ellipse cx={16} rx={22} ry={8} fill="#ffffff" /></g>;
 export const Tracer: React.FC<{ a: P; b: P; k: number; len?: number }> = ({ a, b, k, len = 0.16 }) => { if (k <= 0 || k >= 1) return null; const q = (u: number): P => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; const h = q(k), t = q(Math.max(0, k - len)); return <g strokeLinecap="round"><line x1={t[0]} y1={t[1]} x2={h[0]} y2={h[1]} stroke="#fff3dc" strokeWidth={12} opacity={0.2} /><line x1={t[0]} y1={t[1]} x2={h[0]} y2={h[1]} stroke="#fffaf0" strokeWidth={4} /></g>; };
 /** a shell hitting the ground: flash, dirt fan, rocks, dust. t = seconds since the hit. ~2 m tall. */
 export const ShellBurst: React.FC<{ x: number; y: number; t: number; s?: number; seed?: number }> = ({ x, y, t, s = 1, seed = 5 }) => {
@@ -113,9 +113,11 @@ export const ShellBurst: React.FC<{ x: number; y: number; t: number; s?: number;
       <defs><filter id={`sb${seed}`} x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation={16} /></filter><filter id={`sr${seed}`} x="-40%" y="-40%" width="180%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves={3} seed={seed} /><feDisplacementMap in="SourceGraphic" scale={34} xChannelSelector="R" yChannelSelector="G" /><feGaussianBlur stdDeviation={1.2} /></filter></defs>
       <g filter={`url(#sb${seed})`} opacity={0.85 * fade}>{Array.from({ length: 11 }).map((_, i) => { const a = -Math.PI * (0.1 + 0.8 * r()), d = (130 + r() * 190) * g; return <circle key={i} cx={Math.cos(a) * d * 0.8} cy={Math.sin(a) * d - 20 * t} r={(44 + r() * 50) * (0.4 + g)} fill={i % 3 ? "#54585c" : "#85898c"} />; })}</g>
       <g filter={`url(#sr${seed})`} opacity={Math.min(1, fade * 1.5)}>{Array.from({ length: 19 }).map((_, i) => { const u = ((i * 7) % 19) / 18, a = -Math.PI * (0.2 + 0.6 * u), L = (200 + 250 * Math.sin(Math.PI * (0.2 + 0.6 * u)) * (0.45 + 0.6 * r())) * g, w = (13 + r() * 13) * (0.5 + 0.5 * g), tx = Math.cos(a) * L, ty = Math.sin(a) * L + fall * 0.3, nx = -Math.sin(a) * w, ny = Math.cos(a) * w;
-        return <path key={i} d={`M-20,6 Q${tx * 0.5 - nx * 0.7},${ty * 0.5 - ny * 0.7} ${tx - nx},${ty - ny} Q${tx + Math.cos(a) * w * 1.6},${ty + Math.sin(a) * w * 1.6} ${tx + nx},${ty + ny} Q${tx * 0.5 + nx * 0.7},${ty * 0.5 + ny * 0.7} 20,6 Z`} fill={["#26292c", "#34383b", "#484c50", "#2d3033"][i % 4]} />; })}</g>
+        return <path key={i} d={`M-20,6 Q${tx * 0.5 - nx * 0.7},${ty * 0.5 - ny * 0.7} ${tx - nx},${ty - ny} Q${tx + Math.cos(a) * w * 1.6},${ty + Math.sin(a) * w * 1.6} ${tx + nx},${ty + ny} Q${tx * 0.5 + nx * 0.7},${ty * 0.5 + ny * 0.7} 20,6 Z`} fill={["#2b2e31", "#313538", "#383c3f", "#2e3134"][i % 4]} />; })}</g>
       {Array.from({ length: 16 }).map((_, i) => { const a = -Math.PI * (0.12 + 0.76 * r()), v = 420 + r() * 420, k = 6 + r() * 12, px = Math.cos(a) * v * t, py = Math.sin(a) * v * t + fall; return py > 10 ? null : <path key={i} transform={`translate(${px} ${py}) rotate(${t * 400 * (r() - 0.5)})`} d={`M${-k},0 L${-k * 0.3},${-k} L${k},${-k * 0.4} L${k * 0.6},${k * 0.7} Z`} fill="#4b4f53" {...ink(2.5)} />; })}
-      {fl > 0 && <g opacity={fl}><circle r={260} fill="#fff3dc" opacity={0.35} filter={`url(#sb${seed})`} /><circle cy={-30} r={110} fill="#fffdf6" filter={`url(#sb${seed})`} /></g>}
+      <g filter={`url(#sb${seed})`} opacity={0.7 * fade * g}>{Array.from({ length: 12 }).map((_, i) => { const a = -Math.PI * (0.05 + 0.9 * r()), d = (60 + r() * 250) * g; return <circle key={i} cx={Math.cos(a) * d} cy={Math.sin(a) * d * 0.9 - 30 * t} r={(26 + r() * 46) * (0.4 + 0.8 * g)} fill={["#5b5f63", "#3c4043", "#74787b"][i % 3]} opacity={0.75} />; })}</g>
+      <radialGradient id={`sg${seed}`}><stop offset="0" stopColor="#fff3dc" stopOpacity={0.75} /><stop offset="0.45" stopColor="#fff3dc" stopOpacity={0.25} /><stop offset="1" stopColor="#fff3dc" stopOpacity={0} /></radialGradient>
+      {fl > 0 && <g opacity={fl}><circle r={430} fill={`url(#sg${seed})`} /><circle cy={-30} r={110} fill="#fffdf6" filter={`url(#sb${seed})`} /></g>}
     </g>
   );
 };
