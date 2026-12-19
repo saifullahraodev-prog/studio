@@ -76,7 +76,7 @@ const Trail: React.FC<{ x0: number; x1: number; y: number; blood?: number }> = (
 
 /* ---------- 1) drag: a shell lands, he throws himself over the man, then pulls again ---------- */
 const DB = 1.55, DUP = 2.95;
-export const DragTest: React.FC<{ t: number; f: number }> = ({ t, f }) => {
+export const DragTest: React.FC<{ t: number; f: number; blood?: number }> = ({ t, f, blood = 0 }) => {
   const s = 0.96, y = F_FIELD + 84, x0 = 600, GO = DUP + 0.5, tp = t < DB ? t : t < GO ? DB : DB + (t - GO), p = pull(tp, 6), c = sm((t - DB) / 0.24) * (1 - sm((t - DUP) / 0.5)), h = p.heave * (1 - c);
   const xw = x0 + p.X * s, x = xw + 104 * s * c, tremble = c * Math.sin(t * 38) * 1.2, mx = xw + (382 - 4 * p.heave * (1 - c)) * s;
   const leanW = 36 - 20 * h, lean = lerp(leanW, 74 + tremble, c), offW = 46 - 8 * h, hb: Body = { x, y, s, lean, off: offW };
@@ -89,7 +89,7 @@ export const DragTest: React.FC<{ t: number; f: number }> = ({ t, f }) => {
     <ShellBurst x={970} y={F_FIELD + 10} t={t - DB} s={1.55} seed={6} /><ShellBurst x={150} y={F_FIELD - 40} t={t - 2.2} s={0.9} seed={9} />
     {([[0.35, 1330, 1290], [0.9, 1270, 1330], [1.95, 1290, 1260], [2.6, 1330, 1300], [3.9, 1280, 1330]] as const).map(([t0, a, q]) => <Tracer key={t0} a={[1180, a]} b={[-200, q]} k={(t - t0) / 0.17} />)}
     <Lit8 rig="field" id="m1w" feet={[mx - 60, y]} bloom={0.12}><Stick x={mx} y={y} s={s} look={{ ...SOLDIERS[2], hair: "#eceff1" }} hairD={HEAD_WRAP} eye="shut" brow={0.9} lean={man.lean} tilt={-10 + 10 * h} legsCustom={mLegs} footAngleF={-72} footAngleB={-78} armF={mF} armB={mB} /><g transform={`translate(${mx} ${y}) scale(${s}) translate(0 194)`}><LimbWrap a={[48, -221]} b={[98, -227]} /></g></Lit8>
-    <Lit8 rig="field" id="m1h" feet={[x, y]} bloom={0.36}><Medic x={x} y={y} s={s} lean={lean} tilt={lerp(-18 - 10 * h, 22, c)} brow={1} eye={h > 0.5 || c > 0.3 ? "shut" : "open"} dirt={0.7 + 0.3 * c} swing={-lean + 5 * Math.sin(t * 5)} legsCustom={legs} footAngleF={70 * c} footAngleB={70 * c} armF={reach(hero, hF, 1)} armB={reach(hero, hB, 1)} />{c < 0.5 && <Fist p={gB} s={s} />}{c < 0.5 && <Fist p={gF} s={s} />}</Lit8>
+    <Lit8 rig="field" id="m1h" feet={[x, y]} bloom={0.36}><Medic blood={blood} f={f} x={x} y={y} s={s} lean={lean} tilt={lerp(-18 - 10 * h, 22, c)} brow={1} eye={h > 0.5 || c > 0.3 ? "shut" : "open"} dirt={0.7 + 0.3 * c} swing={-lean + 5 * Math.sin(t * 5)} legsCustom={legs} footAngleF={70 * c} footAngleB={70 * c} armF={reach(hero, hF, 1)} armB={reach(hero, hB, 1)} />{c < 0.5 && <Fist p={gB} s={s} blood={blood} f={f} />}{c < 0.5 && <Fist p={gF} s={s} blood={blood} f={f + 9} />}</Lit8>
     <DirtRain u={t - DB} x0={x - 260} x1={x + 560} y={y + 10} seed={7} n={60} /><Spurt x={x0 + 40} y={y + 22} u={t - 2.08} /><FieldLight8 f={f} /></Camera8><Flash u={t - DB} o={0.9} /><Flash u={t - 2.2} o={0.25} /></g>;
 };
 
