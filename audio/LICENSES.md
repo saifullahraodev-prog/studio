@@ -82,3 +82,8 @@ full drop at 0:16.214). Not a free-licence track: a YouTube Content ID claim is 
 
 New sound effects, **Pixabay Content License** (free, no attribution required); URL in `D:/shorts/_SoundLibrary/library.csv`:
 treadmill_hum ("20131202_Laufband_H2nXY", 28-34 s, low-passed and looped; v1 only), body_fall ("Heavy Body Fall", Universfield).
+
+## Day 8 (ONE MORE): Pixabay sound effects (2026-12-20); song still to come from the owner
+
+New sound effects, all **Pixabay Content License** (free, no attribution required); URLs in `D:/shorts/_SoundLibrary/library.csv`:
+shell_near, shell_mid, shell_hard, shell_far, war_field, rifle_shot, rifle_far, bullet_by, bullet_by2, rope_creak, rope_cinch, drag_dirt, mud_move.
