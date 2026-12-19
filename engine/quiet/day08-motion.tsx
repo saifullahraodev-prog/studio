@@ -95,7 +95,7 @@ export const DragTest: React.FC<{ t: number; f: number }> = ({ t, f }) => {
 
 /* ---------- 2) lowering, hand over hand ---------- */
 const CYC = 138, CT = 1.05, HOLD = 0.56, SLIP = 2.45;
-export const RopeTest: React.FC<{ t: number; f: number; /** force the blood level (0 = the first, clean rescue) */ bl?: number }> = ({ t, f, bl }) => {
+export const RopeTest: React.FC<{ t: number; f: number; /** force the blood level (0 = the first, clean rescue) */ bl?: number; eye?: "shut" | "open" }> = ({ t, f, bl, eye }) => {
   const n0 = (q: number) => { const n = q / CT; return n + 0.03 * Math.sin(4 * Math.PI * n); };
   const held = t < SLIP ? t : t < SLIP + 0.75 ? SLIP : t - 0.75, m = n0(held);                       // he stops feeding rope while it slips and while he recovers
   const slip = t < SLIP ? 0 : 120 * (1 - Math.pow(1 - c01((t - SLIP) / 0.26), 2)), ran = CYC * m + slip;
@@ -112,7 +112,7 @@ export const RopeTest: React.FC<{ t: number; f: number; /** force the blood leve
     <Rope pts={[knot, [300, F - 108 + 3 * breathe], [400, F - 164 + 2 * breathe], G0]} shift={ran} />
     <Rope pts={[hang, [hang[0] + sw * 0.5, (hang[1] + loopY) / 2], [man.x - 28, loopY]]} shift={ran} blood={blood > 0 ? 0.5 + 0.5 * blood : 0} u1={c01(0.15 + ran / 700)} />
     <Lit8 rig="edge" id="m2w" feet={[man.x, man.y]} bloom={0.15} shadow={0}><g transform={`rotate(${-sw * 0.5} ${man.x - 28} ${loopY})`}><Stick x={man.x} y={man.y} look={{ ...SOLDIERS[1], hair: "#4b5156" }} hairD={HELMET} eye="shut" tilt={14 + 3 * Math.sin(t * 2.1 + 1)} lean={3} holdM={<ChestLoop />} armF={[[12, -292], [20, -216]]} armB={[[2, -290], [6, -212]]} legsCustom={{ F: [[20, -108], [10 + sw, -2]], B: [[-2, -107], [-20 + sw, -1]], off: 0 }} footAngleF={22} footAngleB={26} /></g></Lit8>
-    <Contact x={526} y={F + 4} w={150} o={0.5} /><Lit8 rig="edge" id="m2h" feet={[hero.x, F]} bloom={0.42} shadow={0}><Medic x={hero.x} y={F} lean={hero.lean} tilt={4 + 10 * strain - 8 * jerk} brow={1} eye={jerk > 0.3 ? "wide" : strain > 0.4 ? "shut" : "open"} dirt={1} swing={-(hero.lean ?? 0)} legsCustom={legs} armF={reach(hero, hF, 1)} armB={reach(hero, hB, 1)} /></Lit8>
+    <Contact x={526} y={F + 4} w={150} o={0.5} /><Lit8 rig="edge" id="m2h" feet={[hero.x, F]} bloom={0.42} shadow={0}><Medic x={hero.x} y={F} lean={hero.lean} tilt={4 + 10 * strain - 8 * jerk} brow={1} eye={eye ?? (jerk > 0.3 ? "wide" : strain > 0.4 ? "shut" : "open")} dirt={1} swing={-(hero.lean ?? 0)} legsCustom={legs} armF={reach(hero, hF, 1)} armB={reach(hero, hB, 1)} /></Lit8>
     <Rope pts={[G0, lip, hang]} shift={ran} blood={blood} u0={0.02} u1={1} /><Fist p={hB} blood={blood} f={f + 9} /><Fist p={hF} blood={blood} f={f} />
     <EdgeLight8 f={f} /></g>;
 };
@@ -127,7 +127,7 @@ export const makeDrop = (s0: BP) => (u: number): BP => {
 };
 const JOG = 0.3, JV = 250;
 const jog = (t: number, ph: number): BP => { const r = runCycle((JV * t) / runStride(JOG) + ph, JOG); return { legs: r.legs, armF: HOLD_F, armB: HOLD_B, lean: r.lean + 7, tilt: -6, footAngleF: 0, footAngleB: 0, dx: 0, hot: null, stun: 0 }; };
-const Faller: React.FC<{ t: number; x0: number; y: number; s: number; hit: number; ph: number; kind: "back" | "front"; look: typeof BIG8; id: string; stache?: boolean }> = ({ t, x0, y, s, hit, ph, kind, look, id, stache }) => {
+export const Faller: React.FC<{ t: number; x0: number; y: number; s: number; hit: number; ph: number; kind: "back" | "front"; look: typeof BIG8; id: string; stache?: boolean }> = ({ t, x0, y, s, hit, ph, kind, look, id, stache }) => {
   const alive = t < hit, x = x0 + JV * s * Math.min(t, hit), s0 = jog(Math.min(t, hit), ph), p = alive ? s0 : (kind === "back" ? makeFall(s0) : makeDrop(s0))(t - hit), X = x + p.dx * s, u = t - hit;
   const at = toWorld({ x, y, s, lean: s0.lean, off: s0.legs.off }, [64, -318]), gT = 0.5, fl = c01(u / gT), gr: P = [at[0] + (kind === "back" ? 150 : 130) * s * fl, lerp(at[1], y + 14, fl * fl) - 60 * Math.sin(Math.PI * fl)], gRot = lerp(-7 + s0.lean, kind === "back" ? 186 : 4, sm(fl)) + (u > gT ? 5 * Math.exp(-(u - gT) * 9) * Math.sin((u - gT) * 24) : 0);
   const chest = toWorld({ x: X, y, s, lean: p.lean, off: p.legs.off }, [18, -330]);
