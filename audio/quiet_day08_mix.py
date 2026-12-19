@@ -56,11 +56,12 @@ def big(t, p=1.0, blast="large", hush=.28, back=1.3, floor=.08):
     if blast: put(snd(BLASTS[blast]), t, 1.25 * p); put(SUB, t, .28 * p)         # v3: real outdoor blasts, only a little added bass
     else: put(SUB, t, .55 * p); put(BOOM, t, .65 * p)
     bus(BG)
+WHISPER = .45                                          # v5 (owner: whispers quieter): about 7 dB lower
 def say(a, b, t, g, pitch=1.0, fc=9000):
     """a whispered phrase (seconds a-b of the recording) as a bubble appears; pitch < 1 = a deeper man"""
     x = snd("whisper_man")[int(a * SR):int(b * SR)]; n = int(len(x) / pitch); q = np.arange(n) * pitch
     y = np.stack([np.interp(q, np.arange(len(x)), x[:, c]) for c in (0, 1)], 1); y = low(y, fc); y *= .7 / np.abs(y).max()
-    d = n / SR; bus(HERO); put(y * env(n, [(0, 0), (.05, 1), (d - .12, 1), (d, 0)]), t, g); bus(BG); print("voice %.2f-%.2f" % (t, t + d))
+    d = n / SR; bus(HERO); put(y * env(n, [(0, 0), (.12, 1), (d - .2, 1), (d, 0)]), t, g * WHISPER); bus(BG); print("voice %.2f-%.2f" % (t, t + d))
 hb = snd("heartbeat"); sw = snd("swell_reverse"); W = snd("war_field"); WL = low(W, 800)
 def heart(t0, d, g, fi=.3, fo=.4):
     L = int(d * SR); bus(HERO); put(hb[:L] * env(L, [(0, 0), (fi, g), (d - fo, g), (d, 0)]), t0); bus(BG)
