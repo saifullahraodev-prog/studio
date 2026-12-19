@@ -9,7 +9,7 @@ import React from "react";
 import { INK, shadeOf } from "./char";
 import { mixC, ContactShadow } from "./saccharin-kit";
 
-export type CarKind = "sedan38" | "hatch89" | "truck38";
+export type CarKind = "sedan38" | "hatch89" | "truck38" | "army32";
 type Spec = { wb: number; r: number; body: string; win: string; pillars: number[]; doors: number[]; hood?: string; fenders?: string[];
   board?: [number, number, number]; lights: { head: [number, number, number]; tail: [number, number, number] }; bumpers: [number, number, number, number][];
   grille?: [number, number, number, number]; c: string; whitewall?: boolean; under: [number, number] };
@@ -55,7 +55,10 @@ const TRUCK38: Spec = {
   bumpers: [[218, -52, 24, 12], [-322, -52, 20, 12]],
   grille: [212, -110, 12, 54],
 };
-export const CAR_SPECS: Record<CarKind, Spec> = { sedan38: SEDAN38, hatch89: HATCH89, truck38: TRUCK38 };
+// ---- 1930s army truck (Short #21): cab + open low-sided tray, so the people and gun standing in the back show above the side ----
+const ARMY32: Spec = { ...TRUCK38, c: "#6A6A44",
+  body: "M210 -46 L 220 -60 C 226 -84 222 -106 212 -112 L 110 -122 L 92 -170 Q 80 -186 50 -186 L 30 -186 L 30 -112 Q -140 -116 -306 -112 Q -312 -80 -310 -48 Z" };
+export const CAR_SPECS: Record<CarKind, Spec> = { sedan38: SEDAN38, hatch89: HATCH89, truck38: TRUCK38, army32: ARMY32 };
 // world position of a point of the car (cm coordinates) for a car drawn at (x, y, s): e.g. where a driver's head goes
 export const carPt = (x: number, y: number, s: number, cx: number, cy: number): [number, number] => [x + cx * 2 * s, y + cy * 2 * s];
 
@@ -109,6 +112,7 @@ export const Car: React.FC<{ x: number; y: number; s: number; id: string; kind?:
       {sp.hood && <path d={sp.hood} stroke={shadeOf(col, 0.62)} strokeWidth={1.4} fill="none" />}
       {kind === "sedan38" && [0, 1, 2, 3].map((i) => <path key={i} d={`M${150 - i * 14} -96 l 8 0`} stroke={mixC(col, "#fff", 0.5)} strokeWidth={2.5} strokeLinecap="round" />)}
       {kind === "hatch89" && <><path d="M-216 -60 H 222" stroke="#1C1C1E" strokeWidth={5} /><path d="M-216 -62 H 222" stroke="#fff" strokeWidth={1} opacity={0.3} /></>}
+      {kind === "army32" && <><path d="M-306 -96 Q -140 -100 26 -96" stroke={shadeOf(col, 0.62)} strokeWidth={1.6} fill="none" />{[-250, -170, -90, -10].map((bx) => <path key={bx} d={`M${bx} -110 L ${bx} -52`} stroke={shadeOf(col, 0.7)} strokeWidth={1.4} />)}</>}
       {kind === "truck38" && <><rect x={-300} y={-222} width={318} height={8} fill={mixC(col, "#fff", 0.25)} /><path d="M-300 -120 H 18" stroke={shadeOf(col, 0.62)} strokeWidth={1.6} /></>}
       {/* separate fenders + running board (1930s) */}
       {sp.fenders?.map((d, i) => <g key={i}><path d={d} fill={`url(#${id}-bd)`} stroke={INK} strokeWidth={sw} strokeLinejoin="round" />

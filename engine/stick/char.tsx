@@ -9,7 +9,7 @@ export type Trait = "scarf" | "aviator" | "professor" | "none";
 export const ACCENT: Record<Trait, string> = { scarf: "#D7263D", aviator: "#F2A007", professor: "#1F8A8A", none: "#D7263D" };
 export const TRAIT_NAME: Record<Trait, string> = { scarf: "THE SCARF", aviator: "THE AVIATOR", professor: "THE PROFESSOR", none: "" };
 // costume kit for the story cast (the star keeps his scarf; everyone else is told apart by hat + shirt)
-export type Hat = "none" | "bowler" | "top" | "miner" | "cap" | "hood" | "army" | "medic" | "lady" | "driver" | "navy" | "newsboy" | "chef" | "victorian" | "flat" | "ranger" | "veil" | "fedora" | "peaked" | "crown";
+export type Hat = "none" | "bowler" | "top" | "miner" | "cap" | "hood" | "army" | "medic" | "lady" | "driver" | "navy" | "newsboy" | "chef" | "victorian" | "flat" | "ranger" | "veil" | "fedora" | "peaked" | "crown" | "slouch" | "farmer";
 // v9 scene light: dir = +1 light from screen right, -1 from screen left; rim = rim-light colour; long = cast shadow length (0..1)
 export const LightCtx = React.createContext<{ dir: number; rim: string; op: number; long: number } | null>(null);
 // v9 storyboard hand check: characters with both hands on the same side of the body get a red ring (unless twoHands)
@@ -335,6 +335,19 @@ export const HatArt: React.FC<{ hat: Hat; lamp: number; id: string }> = ({ hat, 
       <path d="M-58 -44 L -66 -110 L -32 -80 L 0 -122 L 32 -80 L 66 -110 L 58 -44 Q 0 -54 -58 -44 Z" fill="#E2B33C" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
       <path d="M-58 -48 Q 0 -58 58 -48 L 58 -36 Q 0 -46 -58 -36 Z" fill="#B8323A" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
       {[-66, 0, 66].map((x, i) => <circle key={i} cx={x} cy={i === 1 ? -124 : -112} r={8} fill="#F4F0E6" stroke={INK} strokeWidth={3} />)}</g>;
+    // Australian slouch hat (Short #21): khaki felt, brim turned up on the far side, cloth puggaree band; plain, no badge
+    case "slouch": return <g>
+      <path d="M-118 -40 Q -60 -56 20 -50 Q 70 -46 86 -54 Q 94 -94 104 -104 Q 116 -96 112 -54 Q 108 -34 60 -32 Q -40 -28 -118 -40 Z" fill="#9C8A5E" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M-60 -50 Q -66 -106 -20 -114 Q 0 -102 22 -114 Q 66 -106 62 -52 Z" fill="#A8956A" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M-62 -72 Q 0 -80 64 -72 L 63 -54 Q 0 -62 -61 -52 Z" fill="#C9B88A" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M-62 -64 Q 0 -71 63 -63" fill="none" stroke="#8E7C52" strokeWidth={3} />
+      <path d="M-38 -98 Q -24 -108 -8 -106" fill="none" stroke="#ffffff" strokeWidth={4} opacity={0.3} strokeLinecap="round" /></g>;
+    // farmer's wide straw-felt hat (Short #21)
+    case "farmer": return <g>
+      <path d="M-128 -38 Q -110 -56 -60 -54 L 66 -56 Q 118 -54 132 -36 Q 80 -46 0 -46 Q -70 -46 -128 -38 Z" fill="#C9AE72" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M-58 -54 Q -62 -104 -16 -110 Q 4 -100 20 -110 Q 64 -104 62 -56 Z" fill="#D8BE82" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M-59 -68 Q 2 -76 63 -68 L 62 -56 Q 2 -64 -58 -54 Z" fill="#7A4E2E" />
+      <path d="M-36 -94 Q -22 -104 -6 -102" fill="none" stroke="#ffffff" strokeWidth={4} opacity={0.3} strokeLinecap="round" /></g>;
     case "navy": return <g><path d="M-74 -40 Q -70 -92 0 -94 Q 70 -92 74 -40 Z" fill="#F7F5EE" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
       <path d="M-84 -40 Q 0 -26 84 -40 L 80 -26 Q 0 -12 -80 -26 Z" fill="#E4E0D4" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
       <path d="M-50 -80 Q -10 -90 30 -86" fill="none" stroke="#ffffff" strokeWidth={5} strokeLinecap="round" /></g>;

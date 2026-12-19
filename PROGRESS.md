@@ -841,3 +841,8 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   56.3 s, -15.0 LUFS, clean, loops. `golden.mjs check` can't bundle (src/Root.tsx imports missing engine/backwards/lab, pre-existing);
   checked an old Short frame instead (Larry, PSNR 40 dB = unchanged).
 - Short #21 The Great Emu War (1932): owner-picked pitch, script + fact check (Wikipedia, National Geographic, Australian Geographic), 10-beat narration (lint OK). Waiting for the owner's voice.
+- Short #21 The Great Emu War built: voice 42.6 s, `engine/stick/emu.tsx` + `emu-kit.tsx` (running emu rig with distance-driven
+  stride + IK legs, front/side head, flock; wheat belt, dam, Parliament; Lewis gun with flash/jam, scoreboard, bullet counter,
+  emu-tank thought bubble), prop check sheet `emu-props.tsx`; rig: `slouch` + `farmer` hats (char.tsx); cars.tsx: `army32` open-tray
+  truck. Pixabay track "Cartoon Bouncy Chase Antics" (alex-morgan, owner-picked, not Content ID). 60 fps render: 42.6 s, -14.7 LUFS,
+  clean, loops. Old Shorts unchanged (Larry, Sullivan PSNR 40 dB).
