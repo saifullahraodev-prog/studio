@@ -89,3 +89,4 @@ New sound effects, all **Pixabay Content License** (free, no attribution require
 shell_near, shell_mid, shell_hard, shell_far, war_field, rifle_shot, rifle_far, bullet_by, bullet_by2, rope_creak, rope_cinch, drag_dirt, mud_move.
 v3 (same licence and list): blast_large, blast_field, blast_mortar, blast_grenade, blast_medium, blast_far, voice_medic, voice_mumble, sigh_tired.
 v4 (same licence and list; replaces voice_medic and voice_mumble): whisper_man, cry_pain, exhale_soft, gun_far_bursts, guns_far.
+v6 (no human voices at the bubbles; pop_bubble from the library is used): whisper_man, sigh_tired dropped. Also in the library from the audition: radio_hiss, type_key1-3 (same licence).

@@ -56,12 +56,23 @@ def big(t, p=1.0, blast="large", hush=.28, back=1.3, floor=.08):
     if blast: put(snd(BLASTS[blast]), t, 1.25 * p); put(SUB, t, .28 * p)         # v3: real outdoor blasts, only a little added bass
     else: put(SUB, t, .55 * p); put(BOOM, t, .65 * p)
     bus(BG)
-WHISPER = .45                                          # v5 (owner: whispers quieter): about 7 dB lower
-def say(a, b, t, g, pitch=1.0, fc=9000):
-    """a whispered phrase (seconds a-b of the recording) as a bubble appears; pitch < 1 = a deeper man"""
-    x = snd("whisper_man")[int(a * SR):int(b * SR)]; n = int(len(x) / pitch); q = np.arange(n) * pitch
-    y = np.stack([np.interp(q, np.arange(len(x)), x[:, c]) for c in (0, 1)], 1); y = low(y, fc); y *= .7 / np.abs(y).max()
-    d = n / SR; bus(HERO); put(y * env(n, [(0, 0), (.12, 1), (d - .2, 1), (d, 0)]), t, g * WHISPER); bus(BG); print("voice %.2f-%.2f" % (t, t + d))
+# v6 (owner: the human talking sounds were "too cringe"): no voices at the bubbles. TALK = pop | hiss | type | none
+TALK = os.environ.get("TALK", "pop")
+def say(t, words, g=1.0):
+    """words = word count of each sentence in the bubble"""
+    bus(HERO)
+    if TALK == "pop": put(low(snd("pop_bubble"), 5000), t - .02, .50 * g)
+    if TALK == "hiss":
+        u = t
+        for n in words:
+            L = int((.14 + .13 * n) * SR); d = L / SR
+            put(low(snd("radio_hiss")[:L], 5000) * env(L, [(0, 0), (.02, 1), (d - .07, .7), (d, 0)]), u, .40 * g); u += d + .16
+    if TALK == "type":
+        u, k = t, 0
+        for n in words:
+            for _ in range(n): put(low(snd("type_key%d" % (1 + k % 3)), 6000), u, (.34 if k % 2 else .42) * g); k += 1; u += .17
+            u += .22
+    bus(BG)
 hb = snd("heartbeat"); sw = snd("swell_reverse"); W = snd("war_field"); WL = low(W, 800)
 def heart(t0, d, g, fi=.3, fo=.4):
     L = int(d * SR); bus(HERO); put(hb[:L] * env(L, [(0, 0), (fi, g), (d - fo, g), (d, 0)]), t0); bus(BG)
@@ -99,7 +110,7 @@ heart(1.2, 2.8, 1.5, 1.5, .15); swell(4.0)
 # scene 2: the flashback. Pen, rifle, six blows, nothing else
 bed("wind_night", 4.0, 13.3, .34, 1.0, .5); clip("pencil_write", 4.2, .95, .75)
 for t, p in ((7.06, .75), (8.30, .6)): bus(HERO); put(low(snd("punch_hit2"), 1800), t, .65 * p); put(BOOM, t, .5 * p); bus(BG)
-say(11.82, 13.26, 7.24, 1.0, 1.0)                        # "I won't touch a gun."
+say(7.24, (5,))                                         # "I won't touch a gun."
 clip("cloth", 9.68, .5, .6, .5); bus(HERO); put(low(snd("body_fall"), 1400), 10.66, .55); put(BOOM, 10.66, .35)
 for a, g in ((.86, .6), (1.16, .55), (1.46, .65), (1.72, .65), (1.94, .75), (2.14, 1.0)): put(low(snd("punch_hit"), 700), 11.1 + a, g); put(BOOM, 11.1 + a, .5 * g)
 bus(BG); bed("wind_night", 13.5, 15.0, .20, .5, .2, 8); swell(14.95)
@@ -108,7 +119,7 @@ bus(BG); bed("wind_night", 13.5, 15.0, .20, .5, .2, 8); swell(14.95)
 heart(15.0, 1.1, 1.3, .02, .5); clip("run_steps", S3 + .85, .42, .45, 1.0); whiz(S3 + 1.34, .22)
 big(S3 + 2.2, 1.15, "large"); bus(HERO); put(snd("blast_grenade"), S3 + 2.2, .9); bus(BG); bed("wind_night", 18.0, 24.0, .26, .8, .15, 12); shell(20.10, "blast_far", .30, -.3)
 bed("rope_creak", 21.2, 24.0, .5, .4, .12, 2); heart(22.4, 1.55, .5, .3, .1)
-say(33.03, 35.03, 21.12, .75, 1.0)                        # the prayer, under his breath
+say(21.12, (3, 3), .75)                                 # "One more, God. Just one more."
 
 # scene 4: one lead sound per cut
 clip("drag_dirt", 24.0, .32, .8, .7); big(24.6, 1.0, "field", hush=.25); clip("drag_dirt", 26.0, .5, .55, 1.0)
@@ -124,7 +135,7 @@ big(36.14, .55, blast=False, hush=.02); heart(36.3, .95, 1.3, .1, .15)
 
 # scene 5: "Leave me." in near silence; his four shots; the shell; a silent slide; the ground
 bed("wind_night", 37.0, 39.5, .20, .3, .3, 5); heart(38.5, 1.1, .45, .3, .4)
-bus(HERO); put(snd("sigh_tired"), 37.25, .35, .2); bus(BG); say(10.94, 11.67, 37.74, 1.0, .86)   # a tired breath, then "Leave me."
+say(37.72, (2,))                                        # "Leave me."
 clip("rope_cinch", 38.72, .5, .8); clip("drag_dirt", 39.2, .4, .6, .9)
 bus(HERO)
 for q in (1.95, 2.3, 2.62, 3.75): put(snd("rifle_shot"), 39.6 + q - 1.1, .72, .1); put(BOOM, 39.6 + q - 1.1, .30); EV.append(39.6 + q - 1.1)
