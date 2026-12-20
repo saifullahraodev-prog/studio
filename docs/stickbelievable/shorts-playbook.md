@@ -156,5 +156,5 @@ Render with `bash out/<slug>-board.sh` (StickBoard, 2-3 samples per shot), then 
 | 18 | Lawnchair Larry | 45 s | 1.3K | 59.0% | ~51% (23 s) | ? | "This man is 16,000 ft up" gives the payoff away; a posing figure in frame 0 |
 | 19 | Violet Jessop | 44 s | 1.3K | 66.3% | ~35% (16 s) | ? | "This woman survived…" template; a standing figure |
 | 20 | Agent Garbo | 57 s | 1.0K | 63.5% | ~35% (20 s) | ? | "This spy got…" template; a posing figure with medals |
-| 21 | Emu War | 41 s | | | | | first 2b hook: action at frame 0, no date, no "this man" |
+| 21 | Emu War | 41 s | 106 (day 1; typical 894) | 43.4% | not enough data | ? | worst so far: line 1 gives the ending ("...and lost") on a meme-famous story; wide posing shot at frame 0, "1932" tag on screen at 0.5 s; title repeats the spoiler; posted with #inventions #viral #fyp |
 | 22 | Apollo 13 sock box | 75 s | | | | | first full 2b Short: hands + object question hook, arc, curious read |
