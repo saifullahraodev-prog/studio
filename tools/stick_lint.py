@@ -38,21 +38,20 @@ def main(vdir: str, slug: str) -> int:
     fails, warns = [], []
     n = len(lines)
     total = sum(len(words(l)) for l in lines)
-    # playbook 2b (owner analytics 2026-12-19): the 82-84% "stayed" Shorts ran 90-100 s with a real story arc, so a longer
-    # Short is allowed; the 42-s quick-fact Shorts sat at 59-66%.
-    if not 8 <= n <= 16:
-        fails.append(f"{n} beats (want 8-16)")
-    if not 100 <= total <= 240:
-        fails.append(f"{total} words (want 100-240: 40-90 s)")
-    elif total > 122:
-        warns.append(f"{total} words: long Short (~{total / 2.6:.0f} s), keep a cause-effect chain with a payoff, no fact list")
+    # playbook 2c (owner 2026-12-21): every Short under 60 s; the owner reads ~2.65 words/s, so 155 words ~ 58 s.
+    if not 8 <= n <= 14:
+        fails.append(f"{n} beats (want 8-14)")
+    if not 110 <= total <= 155:
+        fails.append(f"{total} words (want 110-155: 42-58 s, owner cap 60 s)")
     hook = lines[0].lower() if lines else ""
     if re.match(r"(in |on |by )?(the )?(\d{4}|january|february|march|april|may|june|july|august|september|october|november|december)\b", hook):
         fails.append("hook starts with a date: put the date on screen, open on the action (playbook 2b)")
     if re.match(r"this (man|woman|guy|girl|spy|kid|person|boy|lady)\b", hook):
         fails.append("hook starts 'This man/woman...': the trivia template people swipe; open on an action + a question (playbook 2b)")
-    if lines and len(words(lines[0])) > 24:
-        fails.append(f"hook line has {len(words(lines[0]))} words (want <= 24: one action + one open question)")
+    if lines and len(words(lines[0])) > 20:
+        fails.append(f"hook line has {len(words(lines[0]))} words (want <= 20: one impossible result + an open 'how?')")
+    if re.search(r"\b(lost|won|died|survived|saved|failed|win|lose)\W*$", hook):
+        warns.append("hook ends on an outcome word: does it give the ending away? leave the 'how?' open (playbook 2c)")
     for i, l in enumerate(lines, 1):
         if i > 1 and len(words(l)) > 20:
             fails.append(f"line {i} has {len(words(l))} words (want <= 20)")
@@ -77,7 +76,7 @@ def main(vdir: str, slug: str) -> int:
             for k in row:
                 if k.lower() not in lw:
                     warns.append(f"line {i}: key '{k}' is not a word of the line")
-    print(f"{slug}: {n} beats, {total} words (~{total / 2.75:.0f} s at a lively read)")
+    print(f"{slug}: {n} beats, {total} words (~{total / 2.65:.0f} s at the owner's pace)")
     for w in warns:
         print("  warn:", w)
     for f in fails:

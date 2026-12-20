@@ -46,11 +46,28 @@ What the winners did and the losers didn't:
    - Pacemaker: a mistake → nobody wants it → a barn → a dog → a dying man walks home → millions of people today.
    - Recent Shorts were "and then… and then…" lists of quirks.
 5. **Read it curious and warm, then build.** "FAST and punchy" from the first word sounds like every other trivia channel.
-6. ⚙ **Longer is allowed (40-90 s)** when the story has an arc: the 90-100 s winners held about 50% to the end.
+6. ~~⚙ **Longer is allowed (40-90 s)**~~ (replaced by 2c: owner caps Shorts at 60 s) when the story has an arc: the 90-100 s winners held about 50% to the end.
    The 42-s rule in section 3 was not backed by the data and is relaxed. The lint now allows 8-16 beats, 100-240 words.
 7. ⚙ **The pick-a-side last line is optional**: it got about 0 comments either way. An earned payoff line ("All because he grabbed
    the wrong part.") that echoes the hook also loops well.
 Test plan: the next 2 Shorts follow 2b exactly, and their "stayed" % goes into the table in section 8 before more rules change.
+
+## 2c. Full Studio read: the object recipe (owner decision 2026-12-21, applies from Short #23)
+Claude read all 21 Shorts in Studio (`docs/stickbelievable/studio-numbers-2026-12-21.md`).
+Only 79-84% "stayed" Shorts got past the ~1.1-1.4K test batch: Rubber 83.8%, Pacemaker 82.2%, Flask 79.1%.
+All three are **an object doing something impossible**. The bottom ones are "amazing person" stories (lawn chair, lightning,
+spy, Titanic nurse, emus: 43-66%) whose top viewers were 13-17. Hashtags made no difference.
+**Owner rule: every Short stays under 60 s.** Everything else follows the data:
+1. **Story:** an OBJECT does something impossible or unexpected (flask, rubber, wrong part, sock). No "amazing person"
+   stories, no internet-famous meme stories (people already know the ending).
+2. **Frame 0:** hands holding or working the object, close up. No posing figure. No date or place tag in the first 3 s.
+3. **Line 1:** show the impossible result and leave the "how?" open ("This flask shattered… and not one piece fell out.").
+   Never give the ending ("…and lost").
+4. **Shape (50-58 s, 10-14 beats):** impossible result → the problem → a failed try → the accident or twist → the fix →
+   "and that's why, today…" → payoff line that echoes the hook (loops). One picture per beat; cut the fact list, not the arc.
+5. **Read:** curious and warm, then build. No sports-commentator speed from the first word.
+6. ⚙ **Lint:** 8-14 beats, 110-155 words (fails above 155 ≈ 58 s at the owner's ~2.65 words/s), hook ≤ 20 words,
+   warns if the hook ends on an outcome word (lost / won / died / survived / saved / failed).
 
 ## 3. Length and pacing
 - ⚙ **(relaxed by 2b) 9-10 beats, 100-122 words, about 42 s, read fast** was the old rule; now 40-90 s if the story has an arc. One idea per beat; cut any line that only explains.
