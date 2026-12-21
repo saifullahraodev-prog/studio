@@ -61,6 +61,65 @@ export const Glove: React.FC<{ grip?: Grip; c?: string; th?: number; s?: number;
     </g>
   );
 };
+// v14 (owner 2026-12-22 "hands, arms, legs and face perfect and clear"): classic cartoon glove. Rolled cuff, a fuller palm,
+// fingers drawn back-to-front with their own outlines (each finger reads), a clear thumb, three stitch lines on the back,
+// knuckle bumps on a fist, a shadow side and a highlight. Origin = wrist, +x = along the forearm, th = thumb side.
+export const Glove14: React.FC<{ grip?: Grip; c?: string; th?: number; s?: number; sw?: number }> = ({ grip = "rest", c = "#FBF8F1", th = -1, s = 1, sw = 4 }) => {
+  const fist = grip === "fist" || grip === "hold" || grip === "point", sh = shadeOf(c, 0.86), o = sw * 2;
+  const palm = "M1 -13 C 9 -17 24 -16 29 -7 C 32 0 31 9 25 13 C 17 18 7 17 1 13 C -2 6 -2 -6 1 -13 Z";
+  const cuff = "M-9 -16 Q -12 0 -9 16 L 3 13.5 Q 5.5 0 3 -13.5 Z";
+  // fingers: [x, y, angle, length, width]; drawn far side first so each finger's outline sits on the one behind it
+  const F: Cap[] = [];
+  if (grip === "open") [-26, -9, 8, 25].forEach((a, i) => F.push([24, -9.5 + i * 6.3, a, [12, 15, 15.5, 13][i], 7.4]));
+  if (grip === "rest") [-7.2, 0, 7.2].forEach((y, i) => F.push([26, y, -th * (22 + i * 6), [9.5, 11, 10][i], 7.6]));
+  if (fist) [-9.3, -3.1, 3.1, 9.3].forEach((y) => F.push([28, y, 0, 1.5, 7.2]));
+  if (grip === "point") F.push([26, th * 7, 0, 19, 7.2]);
+  const T: Cap = grip === "open" ? [12, th * 10, th * 60, 12, 8] : fist ? [14, th * 10.5, th * -26, 10, 8.2] : [12, th * 10, th * 36, 11, 8];
+  const seg = ([x, y, a, l]: Cap) => `M${x} ${y} L ${(x + Math.cos(a * D) * l).toFixed(2)} ${(y + Math.sin(a * D) * l).toFixed(2)}`;
+  const order = th < 0 ? [...F].reverse() : F;
+  return (
+    <g transform={`scale(${s})`}>
+      <path d={cuff} fill={c} stroke={INK} strokeWidth={sw} strokeLinejoin="round" />
+      <path d="M-6 -12 Q -8 0 -6 12" fill="none" stroke={sh} strokeWidth={3} strokeLinecap="round" />
+      <path d={palm} fill={INK} stroke={INK} strokeWidth={o} strokeLinejoin="round" />
+      {!fist && <path d={seg(T)} stroke={INK} strokeWidth={T[4] + o} strokeLinecap="round" />}
+      <path d={palm} fill={c} />
+      <path d={th < 0 ? "M4 6 C 10 14 20 14 27 8 C 26 12 20 16 12 16 C 7 16 3 12 4 6 Z" : "M4 -6 C 10 -14 20 -14 27 -8 C 26 -12 20 -16 12 -16 C 7 -16 3 -12 4 -6 Z"} fill={sh} opacity={0.9} />
+      {fist ? <>{/* curled fingers: one merged row of knuckles, then the thumb wrapped across the front */}
+        {F.map((k, i) => <path key={`o${i}`} d={seg(k)} stroke={INK} strokeWidth={k[4] + o} strokeLinecap="round" />)}
+        <path d={palm} fill={c} />
+        {F.map((k, i) => <path key={`f${i}`} d={seg(k)} stroke={c} strokeWidth={k[4]} strokeLinecap="round" />)}
+        <path d="M24 -6.2 h 9.5 M24 0 h 10 M24 6.2 h 9.5" stroke={INK} strokeWidth={sw * 0.6} strokeLinecap="round" opacity={0.7} />
+        <path d={seg(T)} stroke={INK} strokeWidth={T[4] + o} strokeLinecap="round" /><path d={seg(T)} stroke={c} strokeWidth={T[4]} strokeLinecap="round" /></>
+        : <>{order.map((k, i) => <g key={i}><path d={seg(k)} stroke={INK} strokeWidth={k[4] + o} strokeLinecap="round" /><path d={seg(k)} stroke={c} strokeWidth={k[4]} strokeLinecap="round" /></g>)}
+        <path d={seg(T)} stroke={c} strokeWidth={T[4]} strokeLinecap="round" /></>}
+      {!fist && <path d="M8 -6 L 16 -6.5 M8 0 L 17 0 M8 6 L 16 6.5" stroke={INK} strokeWidth={sw * 0.5} strokeLinecap="round" opacity={0.55} />}
+      
+      {grip === "hold" && <ellipse cx={21} cy={th * -1} rx={3.5} ry={6.5} fill={shadeOf(c, 0.5)} />}
+      <path d={th < 0 ? "M5 -10 Q 14 -14 22 -10" : "M5 10 Q 14 14 22 10"} fill="none" stroke="#fff" strokeWidth={2.8} opacity={0.75} strokeLinecap="round" />
+    </g>
+  );
+};
+// v14 point-of-view arm (hands entering the frame from below): coat sleeve with a shadow side and highlight, an elbow fold,
+// a cuff band, a big Glove14. (x0, y0) = where the arm enters the frame, (x, y) = wrist; s = glove scale; a = hand angle
+export const PovArm: React.FC<{ x0: number; y0: number; x: number; y: number; grip?: Grip; s?: number; a?: number; th?: number; sleeve?: string; cuff?: string; bend?: number }> =
+  ({ x0, y0, x, y, grip = "hold", s = 4, a, th = -1, sleeve = "#F3F1EA", cuff, bend = 1 }) => {
+  const ang = a ?? Math.atan2(y - y0, x - x0) * 180 / Math.PI, dx = x - x0, dy = y - y0, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+  const nx = -uy, ny = ux, mx = (x0 + x) / 2 + nx * 40 * bend, my = (y0 + y) / 2 + ny * 40 * bend;
+  const W = 30 * s, ex = x - ux * 6 * s, ey = y - uy * 6 * s, cx = x - ux * 20 * s, cy = y - uy * 20 * s;
+  const d = `M${x0} ${y0} Q ${mx} ${my} ${cx} ${cy}`, sh = shadeOf(sleeve, 0.82);
+  const off = (k: number) => `M${x0 + nx * W * k} ${y0 + ny * W * k} Q ${mx + nx * W * k} ${my + ny * W * k} ${cx + nx * W * k} ${cy + ny * W * k}`;
+  return <g>
+    <path d={d} stroke={INK} strokeWidth={W + 12} fill="none" strokeLinecap="round" />
+    <path d={d} stroke={sleeve} strokeWidth={W} fill="none" strokeLinecap="round" />
+    <path d={off(0.3)} stroke={sh} strokeWidth={W * 0.34} fill="none" strokeLinecap="round" opacity={0.75} />
+    <path d={off(-0.26)} stroke="#fff" strokeWidth={W * 0.09} fill="none" strokeLinecap="round" opacity={0.5} />
+    <path d={`M${mx - ux * 30 + nx * W * 0.05} ${my - uy * 30 + ny * W * 0.05} Q ${mx + nx * W * 0.32} ${my + ny * W * 0.32} ${mx + ux * 30 + nx * W * 0.05} ${my + uy * 30 + ny * W * 0.05}`} stroke={shadeOf(sleeve, 0.7)} strokeWidth={5} fill="none" strokeLinecap="round" />
+    <line x1={cx} y1={cy} x2={ex} y2={ey} stroke={INK} strokeWidth={W * 1.1 + 12} strokeLinecap="round" />
+    <line x1={cx} y1={cy} x2={ex} y2={ey} stroke={cuff ?? sh} strokeWidth={W * 1.1} strokeLinecap="round" />
+    <g transform={`translate(${x} ${y}) rotate(${ang})`}><Glove14 grip={grip} s={s} th={th} /></g>
+  </g>;
+};
 export type Kit = { hat?: Hat; stache?: boolean; shirt?: string; stripes?: boolean; bow?: boolean; lamp?: number; medal?: boolean; skin?: string;
   coat?: "lab" | "suit"; tie?: string; glasses?: boolean; hair?: "side" | "crew" | "bald" | "bun" | "curls"; dress?: string;
   hairC?: string; lips?: boolean; lashes?: boolean; pearls?: boolean; apron?: string;
@@ -69,7 +128,7 @@ export type Kit = { hat?: Hat; stache?: boolean; shirt?: string; stripes?: boole
   // v6 (Short #6): slim tailored body. Both legs sit UNDER a shaped shirt (no leg cap poking out over the hem), joined by a
   // trouser seat; slimmer cloth limbs (1.25x, thin outline); shaped torso (rounded shoulders, waist, hem).
   // gown = floor-length Victorian skirt with bustle (legs hidden); puff = leg-of-mutton sleeves; lace = high lace collar
-  body?: "v6" | "v7" | "v8" | "v9" | "v10" | "v11" | "v13"; gown?: string; puff?: boolean; lace?: boolean; belt?: string;
+  body?: "v6" | "v7" | "v8" | "v9" | "v10" | "v11" | "v13" | "v14"; gown?: string; puff?: boolean; lace?: boolean; belt?: string;
   // v7 (Short #7): smooth curved limbs (no elbow/knee hinge), idle breathing + sway; mask = WWI gas mask; still = no idle motion
   mask?: boolean; still?: boolean;
   // v9 (Short #10): front + back shoulder (one arm each side of the body), 4-finger hands with grips, rim light + cast shadow from
@@ -389,6 +448,7 @@ export const Head: React.FC<{ trait: Trait; expr: Expr; id: string; look?: numbe
   const lc = React.useContext(LightCtx);
   const acc = ACCENT[trait], hid = `${id}-head`, SK = kit.skin ?? HEAD, SKD = kit.skin ? shadeOf(kit.skin) : SHADE, HC = kit.hairC ?? INK;
   const jit = expr === "scared" ? Math.sin(t * 2.3) * 1.6 : 0;
+  const v14h = kit.body === "v14", EK = v14h ? 1.12 : 1;
   const CURL = [150, 168, 186, 204, 222, 240, 258, 276, 294].map((a, i) => ({ p: dv(a, R - 6), r: 25 + (i % 3) * 4 }));
   return (
     <g>
@@ -402,7 +462,7 @@ export const Head: React.FC<{ trait: Trait; expr: Expr; id: string; look?: numbe
       <g clipPath={`url(#${hid})`}>
         <rect x={-R} y={-R} width={2 * R} height={2 * R} fill={SKD} />
         <circle cx={10 * lx} cy={-10} r={R} fill={SK} />
-        {(kit.body === "v10" || kit.body === "v11" || kit.body === "v13") && <><defs><radialGradient id={`${hid}-v`} cx={lx > 0 ? "0.68" : "0.32"} cy="0.3" r="0.9"><stop offset="0.5" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#6A4A2A" stopOpacity={0.2} /></radialGradient></defs>
+        {(kit.body === "v10" || kit.body === "v11" || kit.body === "v13" || kit.body === "v14") && <><defs><radialGradient id={`${hid}-v`} cx={lx > 0 ? "0.68" : "0.32"} cy="0.3" r="0.9"><stop offset="0.5" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#6A4A2A" stopOpacity={0.2} /></radialGradient></defs>
           <circle r={R} fill={`url(#${hid}-v)`} />
           {kit.hat && kit.hat !== "none" && <ellipse cx={0} cy={-R + 6} rx={R * 1.05} ry={30} fill="#3A2A1A" opacity={0.17} />}</>}
         {kit.soft && <circle r={R} fill={`url(#${hid}-g)`} />}
@@ -417,15 +477,15 @@ export const Head: React.FC<{ trait: Trait; expr: Expr; id: string; look?: numbe
       {trait === "scarf" && <g fill="none" stroke={INK} strokeWidth={7} strokeLinecap="round">
         <path d="M-18 -66 Q -34 -92 -6 -86" /><path d="M2 -68 Q 2 -98 24 -82" />
       </g>}
-      {lc && (kit.body === "v9" || kit.body === "v10" || kit.body === "v11" || kit.body === "v13") && <path d={`M${lx * R * Math.sin(-25 * D)} ${-R * Math.cos(-25 * D) + 0} A ${R - 6} ${R - 6} 0 0 ${lx > 0 ? 1 : 0} ${lx * R * Math.sin(110 * D)} ${-R * Math.cos(110 * D)}`}
+      {lc && (kit.body === "v9" || kit.body === "v10" || kit.body === "v11" || kit.body === "v13" || kit.body === "v14") && <path d={`M${lx * R * Math.sin(-25 * D)} ${-R * Math.cos(-25 * D) + 0} A ${R - 6} ${R - 6} 0 0 ${lx > 0 ? 1 : 0} ${lx * R * Math.sin(110 * D)} ${-R * Math.cos(110 * D)}`}
         transform={`scale(0.9)`} fill="none" stroke={lc.rim} strokeWidth={8} opacity={lc.op} strokeLinecap="round" />}
-      {kit.beard && kit.body !== "v10" && kit.body !== "v11" && kit.body !== "v13" && <path d="M-60 6 Q -66 60 -20 86 Q 14 104 48 86 Q 82 62 70 6 Q 62 40 40 46 Q 14 56 -10 46 Q -40 40 -60 6 Z" fill={kit.beard} stroke={INK} strokeWidth={5} strokeLinejoin="round" />}
+      {kit.beard && kit.body !== "v10" && kit.body !== "v11" && kit.body !== "v13" && kit.body !== "v14" && <path d="M-60 6 Q -66 60 -20 86 Q 14 104 48 86 Q 82 62 70 6 Q 62 40 40 46 Q 14 56 -10 46 Q -40 40 -60 6 Z" fill={kit.beard} stroke={INK} strokeWidth={5} strokeLinejoin="round" />}
       <circle r={R} fill="none" stroke={INK} strokeWidth={7} />
-      {kit.beard && (kit.body === "v10" || kit.body === "v11" || kit.body === "v13") && (() => { const bd = "M-36 16 C -42 58 -16 92 16 94 C 48 94 68 68 64 24 C 56 48 40 62 16 62 C -6 62 -24 46 -36 16 Z";
+      {kit.beard && (kit.body === "v10" || kit.body === "v11" || kit.body === "v13" || kit.body === "v14") && (() => { const bd = "M-36 16 C -42 58 -16 92 16 94 C 48 94 68 68 64 24 C 56 48 40 62 16 62 C -6 62 -24 46 -36 16 Z";
         return <g><path d={bd} fill={kit.beard} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
           <path d="M-28 34 C -24 64 -6 80 16 82 C 38 82 54 66 58 38" fill="none" stroke={shadeOf(kit.beard!, 0.72)} strokeWidth={5} strokeLinecap="round" opacity={0.7} />
           <path d="M-26 44 C -20 64 -6 76 8 80" fill="none" stroke="#fff" strokeWidth={4} opacity={0.22} strokeLinecap="round" /></g>; })()}
-      {EYES.map((c, i) => <Eye key={i} c={c} i={i} expr={expr} id={id} look={look} skin={SK} blink={blink} lash={kit.lashes} jit={jit} />)}
+      {EYES.map((c, i) => <g key={i} transform={EK === 1 ? undefined : `translate(${c[0]} ${c[1]}) scale(${EK}) translate(${-c[0]} ${-c[1]})`}><Eye c={c} i={i} expr={expr} id={id} look={look} skin={SK} blink={blink} lash={kit.lashes} jit={jit} /></g>)}
       {trait !== "aviator" && <g transform={`translate(0 ${browY.toFixed(2)})`}>{EYES.map((c, i) => <Brow key={i} c={c} i={i} expr={expr} fine={kit.face === "v12"} />)}</g>}
       {trait === "aviator" && EYES.map((c, i) => <Brow key={i} c={[c[0], c[1] + 2]} i={i} expr={expr} />)}
       {kit.face === "v12" ? <g transform={mo === 1 ? undefined : `translate(14 36) scale(${(0.72 + 0.28 * mo).toFixed(3)} ${Math.max(0.15, mo).toFixed(3)}) translate(-14 -36)`}><Mouth12 expr={expr} talk={talk} lips={kit.lips} /></g> : <Mouth expr={expr} accent={acc} talk={talk} lips={kit.lips} />}
@@ -436,7 +496,11 @@ export const Head: React.FC<{ trait: Trait; expr: Expr; id: string; look?: numbe
           <path d={`M${x - 12} ${y - 12} Q ${x - 4} ${y - 19} ${x + 6} ${y - 17}`} fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" opacity={0.85} /></g>)}
         <g transform="translate(22 66) rotate(18)"><rect x={-22} y={-8} width={44} height={56} rx={10} fill="#55543F" stroke={INK} strokeWidth={5} /><path d="M-22 8 H 22 M-22 24 H 22" stroke={INK} strokeWidth={3} opacity={0.5} /></g>
         <path d="M-60 -10 Q -84 -30 -70 -60" fill="none" stroke="#55543F" strokeWidth={10} strokeLinecap="round" /></g>}
-      {kit.hair === "side" && <path d="M-70 -20 Q -78 -66 -36 -70 Q -60 -60 -56 -34 Q -66 -30 -70 -20 Z M-30 -70 Q 10 -80 40 -62 Q 4 -64 -24 -58 Z" fill={HC} />}
+      {kit.hair === "side" && !v14h && <path d="M-70 -20 Q -78 -66 -36 -70 Q -60 -60 -56 -34 Q -66 -30 -70 -20 Z M-30 -70 Q 10 -80 40 -62 Q 4 -64 -24 -58 Z" fill={HC} />}
+      {kit.hair === "side" && v14h && <g>
+        <path d="M-71 -4 C -80 -50 -54 -80 -10 -80 C 30 -80 58 -64 66 -40 C 50 -54 28 -60 4 -58 C -14 -57 -24 -50 -30 -42 C -40 -48 -48 -40 -52 -26 C -58 -22 -64 -14 -71 -4 Z" fill={HC} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+        <path d="M-30 -42 C -22 -60 0 -70 30 -68" fill="none" stroke={shadeOf(HC, 0.6)} strokeWidth={3.5} strokeLinecap="round" />
+        <path d="M-40 -66 C -24 -74 -4 -76 14 -74" fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" opacity={0.25} /></g>}
       {kit.hair === "crew" && <path d="M-66 -34 Q -64 -78 0 -80 Q 60 -78 66 -40 L 56 -50 L 44 -46 L 30 -56 L 14 -50 L -4 -58 L -22 -50 L -40 -56 L -52 -44 Z" fill={HC} stroke={kit.hairC ? INK : "none"} strokeWidth={4} strokeLinejoin="round" />}
       {kit.hair === "curls" && <path d="M-68 -22 Q -84 -78 -22 -80 Q 32 -86 60 -48 Q 46 -50 40 -40 Q 30 -60 12 -52 Q 0 -68 -18 -56 Q -34 -66 -44 -48 Q -58 -50 -60 -26 Z" fill={HC} stroke={INK} strokeWidth={5} strokeLinejoin="round" />}
       {kit.glasses && <g fill="none" stroke={INK} strokeWidth={5}>{EYES.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={23} fill="#ffffff" fillOpacity={0.12} />)}
@@ -487,7 +551,7 @@ export const Stick: React.FC<StickProps> = ({ trait, pose: p0, expr, id, x, y, s
   motion, path, holdAt = "fixed", holdLAt = "fixed", blink: blinkF, mo, browY }) => {
   const acc = ACCENT[trait], blink = blinkF || (blinks && BLINKY.includes(expr) && blinkAt(t, id));
   const lc = React.useContext(LightCtx), check = React.useContext(CheckCtx);
-  const v13 = kit.body === "v13", v11 = kit.body === "v11" || v13, v10 = kit.body === "v10" || v11, v9 = kit.body === "v9" || v10, v8 = kit.body === "v8" || v9, v7 = kit.body === "v7" || v8, v6 = kit.body === "v6" || v7, hh = hashId(id);
+  const v14 = kit.body === "v14", v13 = kit.body === "v13" || v14, v11 = kit.body === "v11" || v13, v10 = kit.body === "v10" || v11, v9 = kit.body === "v9" || v10, v8 = kit.body === "v8" || v9, v7 = kit.body === "v7" || v8, v6 = kit.body === "v6" || v7, hh = hashId(id);
   // v7 idle life: breathing (tiny vertical squash), a slow head tilt and arms that drift, each character on its own phase
   const life = (q: Pose, tt: number): Pose => v7 && !kit.still ? { ...q, tilt: q.tilt + Math.sin(tt * 0.07 + hh) * (v13 ? 1.4 : 2.2), armL: [q.armL[0] + Math.sin(tt * 0.09 + hh) * (v13 ? 2 : 3), q.armL[1] + Math.sin(tt * 0.11 + hh) * (v13 ? 3 : 4)],
     armR: [q.armR[0] + Math.sin(tt * 0.085 + hh + 1.3) * (v13 ? 2 : 3), q.armR[1] + Math.sin(tt * 0.1 + hh + 2) * (v13 ? 3 : 4)], sy: (q.sy ?? 1) * (1 + Math.sin(tt * 0.13 + hh) * 0.012) } : q;
@@ -551,9 +615,16 @@ export const Stick: React.FC<StickProps> = ({ trait, pose: p0, expr, id, x, y, s
       const f = bend(a, b, c), N = 16, wAt = (s: number) => (s < 0.5 ? w0 + (wm - w0) * s * 2 : wm + (w1 - wm) * (s - 0.5) * 2);
       const all = Array.from({ length: N + 1 }).map((_, i) => f(i / N));
       if (!cloth) return <Tube pts={all} w={wAt} fill={col} />;
-      const W = arm ? 1.3 : 1.22, cp = Array.from({ length: N + 1 }).map((_, i) => f((i / N) * cuff)), half = cp.slice(1, Math.round(N * 0.55));
+      const W = v14 ? (arm ? 1.42 : 1.3) : arm ? 1.3 : 1.22, cp = Array.from({ length: N + 1 }).map((_, i) => f((i / N) * cuff)), half = cp.slice(1, Math.round(N * 0.55));
+      // v14: the inside of the elbow / back of the knee gets a cloth fold when the limb bends; sleeves end in a cuff band,
+      // trousers in a slightly flared hem that sits on the shoe
+      const mid = mul(add(a, c), 0.5), q = f(0.5), bd = Math.hypot(q[0] - mid[0], q[1] - mid[1]), inn: P = bd > 1 ? mul(sub(mid, q), 1 / bd) : [0, 0];
+      const fold = v14 && bd > 6 ? (() => { const r = wAt(0.5) * W * 0.5, p1 = add(f(0.4), mul(inn, r * 0.55)), p2 = add(f(0.6), mul(inn, r * 0.55)), pc = add(q, mul(inn, r * 0.05));
+        return <path d={`M${p1[0].toFixed(1)} ${p1[1].toFixed(1)} Q ${pc[0].toFixed(1)} ${pc[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`} fill="none" stroke={shadeOf(cloth, 0.62)} strokeWidth={3.5} strokeLinecap="round" />; })() : null;
+      const band = v14 ? (() => { const k0 = arm ? cuff - 0.09 : cuff - 0.08, bp = [f(k0), f((k0 + cuff) / 2), f(cuff)], bw = wAt(cuff) * W * (arm ? 1.1 : 1.14);
+        return <g><Tube pts={bp} w={() => bw + 6} fill={INK} /><Tube pts={bp} w={() => bw} fill={arm && kit.cuffs && kit.cuffs !== kit.sleeve ? (cloth === kit.sleeve ? kit.cuffs : shadeOf(kit.cuffs, 0.74)) : shadeOf(cloth, arm ? 0.88 : 0.9)} /></g>; })() : null;
       return <g><Tube pts={all} w={(s) => wAt(s) * 0.82} fill={INK} />
-        <Tube pts={cp} w={(s) => wAt(s * cuff) * W + 6} fill={INK} /><Tube pts={cp} w={(s) => wAt(s * cuff) * W} fill={cloth} />
+        <Tube pts={cp} w={(s) => wAt(s * cuff) * W + 6} fill={INK} /><Tube pts={cp} w={(s) => wAt(s * cuff) * W} fill={cloth} />{fold}{band}
         {!arm && <path d={"M" + cp.slice(3).map((q) => q.map((v) => v.toFixed(1)).join(" ")).join(" L")} fill="none" stroke={shadeOf(cloth, 0.8)} strokeWidth={3} opacity={0.55} strokeLinecap="round" />}
         <path d={"M" + (v10 ? cp.slice(1, N - 1) : half).map((q) => `${(q[0] + 3).toFixed(1)} ${(q[1] + 1).toFixed(1)}`).join(" L")} fill="none" stroke="#ffffff" strokeWidth={v10 ? 4 : 3} opacity={v10 ? (lum(cloth) < 0.3 ? 0.32 : 0.22) : 0.17} strokeLinecap="round" /></g>;
     }
@@ -579,10 +650,15 @@ export const Stick: React.FC<StickProps> = ({ trait, pose: p0, expr, id, x, y, s
       <path d="M17 -4 Q 21 0 17 4" fill="none" stroke={INK} strokeWidth={2.5} opacity={0.45} strokeLinecap="round" />
       <path d="M0 -7 Q 8 -10 14 -6" fill="none" stroke="#fff" strokeWidth={3} opacity={0.45} strokeLinecap="round" /></g>; };
   const HandBall = ({ h, back }: { h: P; back?: boolean }) => v9 ? (() => { const sk = kit.skin ?? HEAD, a = back ? angL : angR;
-    return <g transform={`translate(${h[0]} ${h[1]}) rotate(${a})`}>{v10 && kit.cuffs && <rect x={-12} y={-11} width={11} height={22} rx={4} fill={back ? shadeOf(kit.cuffs, 0.86) : kit.cuffs} stroke={INK} strokeWidth={3.5} />}{v11 ? <Glove grip={(back ? gripL : gripR) ?? "rest"} c={back ? shadeOf(sk, 0.88) : sk} th={back ? 1 : -1} s={1.12} sw={3.8} /> : <Hand4 grip={(back ? gripL : gripR) ?? "rest"} c={back ? shadeOf(sk, 0.86) : sk} th={back ? 1 : -1} s={1.28} sw={3.6} />}</g>; })() : v8 ? <Mitt h={h} back={back} ang={back ? handDir(shoulder, aL.e, aL.h) : handDir(shoulder, aR.e, aR.h)} /> : kit.soft
+    return <g transform={`translate(${h[0]} ${h[1]}) rotate(${a})`}>{v10 && !v14 && kit.cuffs && <rect x={-12} y={-11} width={11} height={22} rx={4} fill={back ? shadeOf(kit.cuffs, 0.86) : kit.cuffs} stroke={INK} strokeWidth={3.5} />}{v14 ? <Glove14 grip={(back ? gripL : gripR) ?? "rest"} c={back ? shadeOf(sk, 0.88) : sk} th={back ? 1 : -1} s={1.14} sw={3.4} /> : v11 ? <Glove grip={(back ? gripL : gripR) ?? "rest"} c={back ? shadeOf(sk, 0.88) : sk} th={back ? 1 : -1} s={1.12} sw={3.8} /> : <Hand4 grip={(back ? gripL : gripR) ?? "rest"} c={back ? shadeOf(sk, 0.86) : sk} th={back ? 1 : -1} s={1.28} sw={3.6} />}</g>; })() : v8 ? <Mitt h={h} back={back} ang={back ? handDir(shoulder, aL.e, aL.h) : handDir(shoulder, aR.e, aR.h)} /> : kit.soft
     ? <g><circle cx={h[0]} cy={h[1]} r={v6 ? 13 : 15} fill={back ? shadeOf(kit.skin ?? HEAD, 0.85) : kit.skin ?? HEAD} stroke={INK} strokeWidth={5} /><circle cx={h[0] - 4} cy={h[1] - 5} r={4} fill="#fff" opacity={0.5} /></g>
     : <circle cx={h[0]} cy={h[1]} r={back ? 11 : 12} fill={back ? INK_BACK : INK} />;
-  const Shoe = ({ f, sa, c }: { f: P; sa: number; c: string }) => <g transform={`translate(${f[0]} ${f[1]}) rotate(${-sa})`}>
+  const Shoe = ({ f, sa, c }: { f: P; sa: number; c: string }) => v14 ? <g transform={`translate(${f[0]} ${f[1]}) rotate(${-sa}) scale(0.8) translate(2 -2)`}>
+    <path d="M-17 -15 Q 2 -23 22 -14 Q 44 -8 44 6 Q 44 10 40 10 L -18 10 Q -25 -2 -17 -15 Z" fill={c} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    <path d="M-18 10 L 41 10" stroke={shadeOf(c, 0.45)} strokeWidth={6} strokeLinecap="round" />
+    <path d="M18 -13 Q 30 -6 32 6" fill="none" stroke={shadeOf(c, 0.6)} strokeWidth={3} strokeLinecap="round" />
+    <path d="M-8 -15 L 2 -11 M-2 -17 L 8 -12" stroke={shadeOf(c, 1.6)} strokeWidth={2.5} strokeLinecap="round" opacity={0.55} />
+    <path d="M24 -10 Q 34 -7 38 -1" fill="none" stroke="#fff" strokeWidth={3.5} opacity={0.4} strokeLinecap="round" /></g> : <g transform={`translate(${f[0]} ${f[1]}) rotate(${-sa})`}>
     <path d="M-14 -14 Q 6 -20 22 -10 Q 40 -4 38 8 L -16 8 Q -22 -2 -14 -14 Z" fill={c} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
     <path d="M-4 -12 Q 10 -16 20 -10" fill="none" stroke="#fff" strokeWidth={3.5} opacity={0.35} strokeLinecap="round" />
     {v10 && <><path d="M-15 8 L 37 8" stroke={shadeOf(c, 0.45)} strokeWidth={5} strokeLinecap="round" /><rect x={-16} y={2} width={14} height={10} rx={2} fill={shadeOf(c, 0.6)} stroke={INK} strokeWidth={3} /></>}</g>;
@@ -606,11 +682,11 @@ export const Stick: React.FC<StickProps> = ({ trait, pose: p0, expr, id, x, y, s
           {[0, 1].map((k) => { const e = tail(k, k ? 16 : 12)[13]; return <g key={k} stroke={INK} strokeWidth={4} strokeLinecap="round">{[-7, 0, 7].map((o) => <line key={o} x1={e[0]} y1={e[1] + o} x2={e[0] - 14} y2={e[1] + o + 2} />)}</g>; })}
         </g>}
         {v6 && kit.pants && !kit.gown && <path d={`M${at(8, -32)} L${at(8, 32)} L${at(-18, 30)} Q${at(-38, 0)} ${at(-18, -30)} Z`} fill={kit.pants} stroke={INK} strokeWidth={5} strokeLinejoin="round" />}
-        {!kit.gown && <Limb a={lL.h} b={lL.k} c={lL.f} w0={19} wm={kit.knee ? 13 : 15} w1={kit.knee ? 10 : 12} col={kit.knee ? shadeOf(kit.knee, 0.72) : INK_BACK} cloth={backC(kit.pants)} cuff={kit.knee ? 0.56 : 0.92} />}
+        {!kit.gown && <Limb a={lL.h} b={lL.k} c={lL.f} w0={v14 ? 21 : 19} wm={kit.knee ? 13 : v14 ? 17 : 15} w1={kit.knee ? 10 : v14 ? 15 : 12} col={kit.knee ? shadeOf(kit.knee, 0.72) : INK_BACK} cloth={backC(kit.pants)} cuff={kit.knee ? 0.56 : v14 ? 0.97 : 0.92} />}
         {kit.shoe ? <Shoe f={lL.f} sa={lL.sa} c={shadeOf(kit.shoe, 0.75)} /> : <Boot f={lL.f} sa={lL.sa} c={INK_BACK} />}
-        {v6 && <>{!kit.gown && <Limb a={lR.h} b={lR.k} c={lR.f} w0={20} wm={kit.knee ? 14 : 16} w1={kit.knee ? 11 : 12} col={kit.knee ?? INK} cloth={kit.pants} cuff={kit.knee ? 0.56 : 0.92} />}
+        {v6 && <>{!kit.gown && <Limb a={lR.h} b={lR.k} c={lR.f} w0={v14 ? 22 : 20} wm={kit.knee ? 14 : v14 ? 18 : 16} w1={kit.knee ? 11 : v14 ? 15.5 : 12} col={kit.knee ?? INK} cloth={kit.pants} cuff={kit.knee ? 0.56 : v14 ? 0.97 : 0.92} />}
           {kit.shoe ? <Shoe f={lR.f} sa={lR.sa} c={kit.shoe} /> : <Boot f={lR.f} sa={lR.sa} c={INK} />}</>}
-        <Limb a={shB} b={aL.e} c={aL.h} w0={15} wm={12} w1={10} col={INK_BACK} cloth={backC(kit.sleeve)} cuff={v9 ? 0.86 : 0.8} arm />
+        <Limb a={shB} b={aL.e} c={aL.h} w0={v14 ? 17 : 15} wm={v14 ? 14 : 12} w1={v14 ? 12.5 : 10} col={INK_BACK} cloth={backC(kit.sleeve)} cuff={v14 ? 0.9 : v9 ? 0.86 : 0.8} arm />
         {v6 && kit.puff && kit.sleeve && (() => { const m = add(shoulder, dv(p.armL[0], 12)); return <ellipse cx={m[0]} cy={m[1]} rx={19} ry={23} fill={backC(kit.sleeve)} stroke={INK} strokeWidth={5} />; })()}
         {holdL && <g transform={holdTf(holdLAt, aL.h, angL, "L")}>{holdL}</g>}
         <HandBall h={aL.h} back />
@@ -692,7 +768,7 @@ export const Stick: React.FC<StickProps> = ({ trait, pose: p0, expr, id, x, y, s
           <path d="M-26 -8 Q 0 8 26 -8 L 20 10 Q 0 22 -20 10 Z" fill={acc} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
         </g>}
         {kit.bow && <g transform={`translate(${neck[0]} ${neck[1] + 6}) rotate(${p.lean})`}><path d="M0 0 L -18 -10 L -18 10 Z M0 0 L 18 -10 L 18 10 Z" fill={INK} /></g>}
-        <Limb a={shF} b={aR.e} c={aR.h} w0={16} wm={13} w1={10} col={INK} cloth={kit.sleeve} cuff={v9 ? 0.86 : 0.8} arm />
+        <Limb a={shF} b={aR.e} c={aR.h} w0={v14 ? 18 : 16} wm={v14 ? 15 : 13} w1={v14 ? 13 : 10} col={INK} cloth={kit.sleeve} cuff={v14 ? 0.9 : v9 ? 0.86 : 0.8} arm />
         {v6 && kit.puff && kit.sleeve && (() => { const m = add(shoulder, dv(p.armR[0], 12)); return <g><ellipse cx={m[0]} cy={m[1]} rx={19} ry={23} fill={kit.sleeve} stroke={INK} strokeWidth={5} /><path d={`M${m[0] - 10} ${m[1] - 18} q 8 -6 16 -2`} fill="none" stroke="#fff" strokeWidth={4} opacity={0.35} strokeLinecap="round" /></g>; })()}
         {hold && <g transform={holdTf(holdAt, aR.h, angR, "R")}>{hold}</g>}
         <HandBall h={aR.h} />

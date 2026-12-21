@@ -18,6 +18,7 @@ import { BENZ_SHOTS, BENZ_CAMS, BENZ_KEYS } from "./benz-shots";
 import { OTIS_SHOTS, OTIS_CAMS, OTIS_KEYS } from "./otis";
 import { SACC_SHOTS, SACC_CAMS, SACC_KEYS } from "./saccharin";
 import { SHEET_SHOTS, SHEET_CAMS, SHEET_KEYS } from "./char-sheet";
+import { DESIGN14_SHOTS, DESIGN14_CAMS, DESIGN14_KEYS } from "./design14";
 import { SLINKY_SHOTS, SLINKY_CAMS, SLINKY_KEYS } from "./slinky";
 import { DASSLER_SHOTS, DASSLER_CAMS, DASSLER_KEYS } from "./dassler";
 import { COFFEE_SHOTS, COFFEE_CAMS, COFFEE_KEYS } from "./coffee";
@@ -36,7 +37,7 @@ import { TEFLON_SHOTS, TEFLON_CAMS, TEFLON_KEYS } from "./teflon";
 import { CamCtx, Grade, Light } from "./cine";
 // lightTo/lightAt (Short #20 loop): the shot's colour grade cross-fades into another preset between u = lightAt[0]..[1]
 // (so a loop dissolve into shot 1 also takes on shot 1's grade). Opt-in; other videos unchanged.
-const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light; lightTo?: Light; lightAt?: [number, number] }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS, "safety-glass": BENE_SHOTS, goodyear: GOODYEAR_SHOTS, greatbatch: GREATBATCH_SHOTS, "bertha-benz": BENZ_SHOTS, otis: OTIS_SHOTS, saccharin: SACC_SHOTS, sheet: SHEET_SHOTS, slinky: SLINKY_SHOTS, dassler: DASSLER_SHOTS, coffee: COFFEE_SHOTS, tacoma: TACOMA_SHOTS, sullivan: SULLIVAN_SHOTS, larry: LARRY_SHOTS, jessop: JESSOP_SHOTS, "garbo-props": GARBO_PROPS, garbo: GARBO_SHOTS, "emu-props": EMU_PROPS, emu: EMU_SHOTS, "apollo-props": APOLLO_PROPS, apollo13: APOLLO_SHOTS, "teflon-props": TEFLON_PROPS, teflon: TEFLON_SHOTS };
+const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light; lightTo?: Light; lightAt?: [number, number] }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS, "safety-glass": BENE_SHOTS, goodyear: GOODYEAR_SHOTS, greatbatch: GREATBATCH_SHOTS, "bertha-benz": BENZ_SHOTS, otis: OTIS_SHOTS, saccharin: SACC_SHOTS, sheet: SHEET_SHOTS, design14: DESIGN14_SHOTS, slinky: SLINKY_SHOTS, dassler: DASSLER_SHOTS, coffee: COFFEE_SHOTS, tacoma: TACOMA_SHOTS, sullivan: SULLIVAN_SHOTS, larry: LARRY_SHOTS, jessop: JESSOP_SHOTS, "garbo-props": GARBO_PROPS, garbo: GARBO_SHOTS, "emu-props": EMU_PROPS, emu: EMU_SHOTS, "apollo-props": APOLLO_PROPS, apollo13: APOLLO_SHOTS, "teflon-props": TEFLON_PROPS, teflon: TEFLON_SHOTS };
 import { PaperBg } from "./Sheet";
 
 type Word = { w: string; s: number; e: number };
@@ -113,7 +114,7 @@ const CAMS: Record<string, Cam[]> = {
   dassler: DASSLER_CAMS,
   coffee: COFFEE_CAMS,
   tacoma: TACOMA_CAMS, sullivan: SULLIVAN_CAMS, larry: LARRY_CAMS, jessop: JESSOP_CAMS, garbo: GARBO_CAMS, emu: EMU_CAMS, apollo13: APOLLO_CAMS, teflon: TEFLON_CAMS,
-  sheet: SHEET_CAMS,
+  sheet: SHEET_CAMS, design14: DESIGN14_CAMS,
   "percy-spencer": SPENCER_CAMS,
   "josephine-cochrane": COCHRANE_CAMS,
   "garrett-morgan": [
@@ -192,7 +193,7 @@ const KEYS: Record<string, string[][]> = {
   dassler: DASSLER_KEYS,
   coffee: COFFEE_KEYS,
   tacoma: TACOMA_KEYS, sullivan: SULLIVAN_KEYS, larry: LARRY_KEYS, jessop: JESSOP_KEYS, garbo: GARBO_KEYS, emu: EMU_KEYS, apollo13: APOLLO_KEYS, teflon: TEFLON_KEYS,
-  sheet: SHEET_KEYS,
+  sheet: SHEET_KEYS, design14: DESIGN14_KEYS,
   "percy-spencer": SPENCER_KEYS,
   "josephine-cochrane": COCHRANE_KEYS,
   "garrett-morgan": [["exploded", "1916"], ["two", "rescue"], ["never"], ["gas", "head", "height"], ["nobody"], ["garrett", "morgan", "sixth"],

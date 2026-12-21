@@ -139,7 +139,16 @@ Cast kits use `body: "v13"`. Check reel: `RigLab` composition (`engine/stick/rig
   (`mixS`/`act`), never a key-to-key snap.
 - **Softer silhouettes.** Skirts, coats and props use curved edges (Q/C paths), not straight-edged polygons.
 
-## 5. Storyboard self-review (before handing over the voice text)
+## 4e. Character art v14 (owner 2026-12-22, applies from Short #24)
+Cast kits use `body: "v14"` (same physics as v13, new drawing). Sheet: `docs/stickbelievable/design-v14/now-vs-new.png`
+(`design14` slug, `engine/stick/design14.tsx`).
+- **Hands:** `Glove14`, classic cartoon glove with a rolled cuff, thin separate fingers, a clear thumb (wrapped over the knuckles
+  in a fist), three stitch lines, shadow side + highlight. Body hands at scale 1.14 (owner: thinner fingers, a little smaller).
+- **Arms:** fuller sleeves with a cuff band and a cloth fold inside the bent elbow. Close-up "your hands" shots use `PovArm`.
+- **Legs:** fuller trousers with a hem and a fold behind a bent knee; smaller rounded shoes with a sole, so the gap between the feet shows.
+- **Face:** eyes 12% bigger, cleaner outlined side-part hair. **No ears** (owner).
+
+ (before handing over the voice text)
 Render with `bash out/<slug>-board.sh` (StickBoard, 2-3 samples per shot), then check every frame:
 1. Is every face fully in frame, nothing cut off at the edges, and clear of the caption band?
 2. Is every face clear of other heads, props and stamps?
