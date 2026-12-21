@@ -854,3 +854,8 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   spacecraft with the tank blast, Mission Control, Earth/Moon, parachutes, ocean), prop sheet `apollo-props.tsx`; char.tsx: `snoopy`
   headset cap. Pixabay track "Space Suspense - Cinematic Orchestral" (Luis_Humanoide, owner-picked, not Content ID). 60 fps render:
   75.0 s, -14.7 LUFS, clean, loops.
+- Short #23 Teflon (the gas tank that was empty but still weighed full), the first playbook 2c Short (owner cap 60 s): voice 57.0 s,
+  `engine/stick/teflon.tsx` (14 shots) + `teflon-kit.tsx` (steel tank with valve/cut-open/powder, lab scale EMPTY-FULL, powder
+  trickle + pile, hacksaw, gas-to-solid molecule chain, white block, egg, acid drop, flame, frying pan with coat + TEFAL logo,
+  TOP SECRET stamp, Oak Ridge pipe plant, monitor-top fridge, modern kitchen), prop sheet `teflon-props.tsx`. Music: YouTube Audio
+  Library "Behold The Mystery" (Asher Fulero), re-downloaded from Studio with the owner's OK. 60 fps render: 57.1 s, -15.0 LUFS, clean, loops.

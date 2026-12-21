@@ -175,3 +175,4 @@ Render with `bash out/<slug>-board.sh` (StickBoard, 2-3 samples per shot), then 
 | 20 | Agent Garbo | 57 s | 1.0K | 63.5% | ~35% (20 s) | ? | "This spy got…" template; a posing figure with medals |
 | 21 | Emu War | 41 s | 106 (day 1; typical 894) | 43.4% | not enough data | ? | worst so far: line 1 gives the ending ("...and lost") on a meme-famous story; wide posing shot at frame 0, "1932" tag on screen at 0.5 s; title repeats the spoiler; posted with #inventions #viral #fyp |
 | 22 | Apollo 13 sock box | 75 s | | | | | first full 2b Short: hands + object question hook, arc, curious read |
+| 23 | Teflon empty tank | 57 s | | | | | first 2c Short: object does the impossible, hands + tank on a scale at frame 0, under 60 s |
