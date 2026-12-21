@@ -859,3 +859,10 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   trickle + pile, hacksaw, gas-to-solid molecule chain, white block, egg, acid drop, flame, frying pan with coat + TEFAL logo,
   TOP SECRET stamp, Oak Ridge pipe plant, monitor-top fridge, modern kitchen), prop sheet `teflon-props.tsx`. Music: YouTube Audio
   Library "Behold The Mystery" (Asher Fulero), re-downloaded from Studio with the owner's OK. 60 fps render: 57.1 s, -15.0 LUFS, clean, loops.
+- Character art v14 (owner-approved 2026-12-22 after one round: thinner fingers, smaller hands, no ears, smaller shoes): `Glove14`,
+  fuller sleeves/trousers with folds, smaller shoes, bigger eyes, cleaner hair, `PovArm`; sheet `docs/stickbelievable/design-v14/now-vs-new.png`.
+- Short #24 Forssmann (the tube he pushed into his own heart, 1929), playlist "Would you?" (owner: alternate playlists daily): voice 56.4 s,
+  `engine/stick/forssmann.tsx` (14 shots, v14 cast) + `forssmann-kit.tsx` (X-ray screen with a growing tube line, rubber tube coil,
+  1929 hospital, desk + heart chart, arm map, stamps, glass instrument cabinet + keys, operating table + strap, swab, elbow close-up,
+  staircase, X-ray room, surgeon's office, circus tent, calendar, medal, modern cath lab), prop sheet + designed cover in `forssmann-props.tsx`.
+  Music: Pixabay "Spy parody plucked strings" at half level.

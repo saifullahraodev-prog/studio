@@ -1,0 +1,762 @@
+[
+ {
+  "word": " This",
+  "start": 0.0,
+  "end": 0.3
+ },
+ {
+  "word": " rubber",
+  "start": 0.3,
+  "end": 0.6
+ },
+ {
+  "word": " tube",
+  "start": 0.6,
+  "end": 0.98
+ },
+ {
+  "word": " went",
+  "start": 0.98,
+  "end": 1.4
+ },
+ {
+  "word": " into",
+  "start": 1.4,
+  "end": 1.66
+ },
+ {
+  "word": " a",
+  "start": 1.66,
+  "end": 1.8
+ },
+ {
+  "word": " man's",
+  "start": 1.8,
+  "end": 2.12
+ },
+ {
+  "word": " arm...",
+  "start": 2.12,
+  "end": 2.4
+ },
+ {
+  "word": " and",
+  "start": 2.4,
+  "end": 2.84
+ },
+ {
+  "word": " came",
+  "start": 2.84,
+  "end": 3.1
+ },
+ {
+  "word": " out",
+  "start": 3.1,
+  "end": 3.48
+ },
+ {
+  "word": " inside",
+  "start": 3.48,
+  "end": 3.96
+ },
+ {
+  "word": " his",
+  "start": 3.96,
+  "end": 4.22
+ },
+ {
+  "word": " heart.",
+  "start": 4.22,
+  "end": 4.56
+ },
+ {
+  "word": " He",
+  "start": 5.0,
+  "end": 5.12
+ },
+ {
+  "word": " did",
+  "start": 5.12,
+  "end": 5.34
+ },
+ {
+  "word": " it",
+  "start": 5.34,
+  "end": 5.42
+ },
+ {
+  "word": " himself.",
+  "start": 5.42,
+  "end": 5.82
+ },
+ {
+  "word": " Germany.",
+  "start": 6.62,
+  "end": 6.98
+ },
+ {
+  "word": " Doctor",
+  "start": 6.98,
+  "end": 7.754
+ },
+ {
+  "word": " Werner",
+  "start": 7.84,
+  "end": 8.08
+ },
+ {
+  "word": " Forssmann",
+  "start": 8.08,
+  "end": 8.62
+ },
+ {
+  "word": " wants",
+  "start": 8.68,
+  "end": 9.08
+ },
+ {
+  "word": " medicine",
+  "start": 9.08,
+  "end": 9.52
+ },
+ {
+  "word": " to",
+  "start": 9.52,
+  "end": 9.82
+ },
+ {
+  "word": " reach",
+  "start": 9.82,
+  "end": 10.08
+ },
+ {
+  "word": " a",
+  "start": 10.08,
+  "end": 10.26
+ },
+ {
+  "word": " failing",
+  "start": 10.26,
+  "end": 10.56
+ },
+ {
+  "word": " heart.",
+  "start": 10.56,
+  "end": 10.88
+ },
+ {
+  "word": " His",
+  "start": 11.4,
+  "end": 11.54
+ },
+ {
+  "word": " idea:",
+  "start": 11.54,
+  "end": 11.88
+ },
+ {
+  "word": " slide",
+  "start": 11.88,
+  "end": 12.5
+ },
+ {
+  "word": " a",
+  "start": 12.5,
+  "end": 12.72
+ },
+ {
+  "word": " tube",
+  "start": 12.72,
+  "end": 13.04
+ },
+ {
+  "word": " up",
+  "start": 13.04,
+  "end": 13.256
+ },
+ {
+  "word": " a",
+  "start": 13.28,
+  "end": 13.36
+ },
+ {
+  "word": " vein,",
+  "start": 13.36,
+  "end": 13.72
+ },
+ {
+  "word": " into",
+  "start": 13.72,
+  "end": 14.18
+ },
+ {
+  "word": " the",
+  "start": 14.18,
+  "end": 14.38
+ },
+ {
+  "word": " heart.",
+  "start": 14.38,
+  "end": 14.64
+ },
+ {
+  "word": " His",
+  "start": 15.1,
+  "end": 15.22
+ },
+ {
+  "word": " boss",
+  "start": 15.22,
+  "end": 15.46
+ },
+ {
+  "word": " says",
+  "start": 15.46,
+  "end": 15.76
+ },
+ {
+  "word": " no.",
+  "start": 15.76,
+  "end": 16.06
+ },
+ {
+  "word": " Touching",
+  "start": 16.48,
+  "end": 16.8
+ },
+ {
+  "word": " a",
+  "start": 16.8,
+  "end": 16.94
+ },
+ {
+  "word": " beating",
+  "start": 16.94,
+  "end": 17.12
+ },
+ {
+  "word": " heart",
+  "start": 17.12,
+  "end": 17.48
+ },
+ {
+  "word": " could",
+  "start": 17.48,
+  "end": 17.8
+ },
+ {
+  "word": " kill.",
+  "start": 17.8,
+  "end": 18.1
+ },
+ {
+  "word": " So",
+  "start": 18.76,
+  "end": 18.92
+ },
+ {
+  "word": " he",
+  "start": 18.92,
+  "end": 19.1
+ },
+ {
+  "word": " needs",
+  "start": 19.1,
+  "end": 19.4
+ },
+ {
+  "word": " the",
+  "start": 19.4,
+  "end": 19.58
+ },
+ {
+  "word": " sterile",
+  "start": 19.58,
+  "end": 19.98
+ },
+ {
+  "word": " tools...",
+  "start": 19.98,
+  "end": 20.28
+ },
+ {
+  "word": " and",
+  "start": 20.28,
+  "end": 20.84
+ },
+ {
+  "word": " the",
+  "start": 20.84,
+  "end": 20.96
+ },
+ {
+  "word": " nurse",
+  "start": 20.96,
+  "end": 21.22
+ },
+ {
+  "word": " guarding",
+  "start": 21.22,
+  "end": 21.66
+ },
+ {
+  "word": " them.",
+  "start": 21.66,
+  "end": 21.92
+ },
+ {
+  "word": " Nurse",
+  "start": 22.42,
+  "end": 22.76
+ },
+ {
+  "word": " Gerda",
+  "start": 22.76,
+  "end": 23.14
+ },
+ {
+  "word": " says",
+  "start": 23.14,
+  "end": 23.42
+ },
+ {
+  "word": " yes.",
+  "start": 23.42,
+  "end": 23.76
+ },
+ {
+  "word": " One",
+  "start": 24.16,
+  "end": 24.44
+ },
+ {
+  "word": " condition:",
+  "start": 24.44,
+  "end": 24.76
+ },
+ {
+  "word": " try",
+  "start": 25.36,
+  "end": 25.54
+ },
+ {
+  "word": " it",
+  "start": 25.54,
+  "end": 25.7
+ },
+ {
+  "word": " on",
+  "start": 25.7,
+  "end": 25.9
+ },
+ {
+  "word": " her.",
+  "start": 25.9,
+  "end": 26.12
+ },
+ {
+  "word": " He",
+  "start": 26.68,
+  "end": 26.9
+ },
+ {
+  "word": " straps",
+  "start": 26.9,
+  "end": 27.24
+ },
+ {
+  "word": " her",
+  "start": 27.24,
+  "end": 27.44
+ },
+ {
+  "word": " down...",
+  "start": 27.44,
+  "end": 27.74
+ },
+ {
+  "word": " then",
+  "start": 28.0,
+  "end": 28.24
+ },
+ {
+  "word": " numbs",
+  "start": 28.24,
+  "end": 28.64
+ },
+ {
+  "word": " his",
+  "start": 28.64,
+  "end": 28.8
+ },
+ {
+  "word": " own",
+  "start": 28.8,
+  "end": 29.1
+ },
+ {
+  "word": " arm.",
+  "start": 29.1,
+  "end": 29.42
+ },
+ {
+  "word": " He",
+  "start": 29.76,
+  "end": 29.8
+ },
+ {
+  "word": " cuts",
+  "start": 29.8,
+  "end": 30.06
+ },
+ {
+  "word": " a",
+  "start": 30.06,
+  "end": 30.2
+ },
+ {
+  "word": " vein",
+  "start": 30.2,
+  "end": 30.42
+ },
+ {
+  "word": " and",
+  "start": 30.42,
+  "end": 30.72
+ },
+ {
+  "word": " pushes.",
+  "start": 30.72,
+  "end": 31.0
+ },
+ {
+  "word": " Deeper.",
+  "start": 31.72,
+  "end": 32.16
+ },
+ {
+  "word": " Deeper.",
+  "start": 32.6,
+  "end": 32.76
+ },
+ {
+  "word": " Then",
+  "start": 33.46,
+  "end": 33.66
+ },
+ {
+  "word": " he",
+  "start": 33.66,
+  "end": 33.8
+ },
+ {
+  "word": " walks",
+  "start": 33.8,
+  "end": 34.06
+ },
+ {
+  "word": " to",
+  "start": 34.06,
+  "end": 34.32
+ },
+ {
+  "word": " the",
+  "start": 34.32,
+  "end": 34.46
+ },
+ {
+  "word": " X-ray",
+  "start": 34.46,
+  "end": 34.748
+ },
+ {
+  "word": " room.",
+  "start": 34.78,
+  "end": 35.1
+ },
+ {
+  "word": " Tube",
+  "start": 35.44,
+  "end": 35.62
+ },
+ {
+  "word": " still",
+  "start": 35.62,
+  "end": 35.94
+ },
+ {
+  "word": " inside.",
+  "start": 35.94,
+  "end": 36.26
+ },
+ {
+  "word": " The",
+  "start": 36.94,
+  "end": 37.04
+ },
+ {
+  "word": " picture:",
+  "start": 37.04,
+  "end": 37.3
+ },
+ {
+  "word": " the",
+  "start": 37.7,
+  "end": 37.78
+ },
+ {
+  "word": " tip",
+  "start": 37.78,
+  "end": 38.06
+ },
+ {
+  "word": " is",
+  "start": 38.06,
+  "end": 38.3
+ },
+ {
+  "word": " in",
+  "start": 38.3,
+  "end": 38.44
+ },
+ {
+  "word": " his",
+  "start": 38.44,
+  "end": 38.6
+ },
+ {
+  "word": " heart.",
+  "start": 38.6,
+  "end": 38.96
+ },
+ {
+  "word": " And",
+  "start": 38.96,
+  "end": 39.52
+ },
+ {
+  "word": " he's",
+  "start": 39.52,
+  "end": 39.8
+ },
+ {
+  "word": " fine.",
+  "start": 39.8,
+  "end": 40.08
+ },
+ {
+  "word": " A",
+  "start": 40.68,
+  "end": 40.82
+ },
+ {
+  "word": " famous",
+  "start": 40.82,
+  "end": 41.12
+ },
+ {
+  "word": " surgeon",
+  "start": 41.12,
+  "end": 41.54
+ },
+ {
+  "word": " calls",
+  "start": 41.54,
+  "end": 41.92
+ },
+ {
+  "word": " it",
+  "start": 41.92,
+  "end": 42.1
+ },
+ {
+  "word": " a",
+  "start": 42.1,
+  "end": 42.24
+ },
+ {
+  "word": " circus",
+  "start": 42.24,
+  "end": 42.58
+ },
+ {
+  "word": " trick.",
+  "start": 42.58,
+  "end": 42.88
+ },
+ {
+  "word": " He's",
+  "start": 43.34,
+  "end": 43.5
+ },
+ {
+  "word": " fired.",
+  "start": 43.5,
+  "end": 43.76
+ },
+ {
+  "word": " Twenty-seven",
+  "start": 44.34,
+  "end": 44.82
+ },
+ {
+  "word": " years",
+  "start": 44.82,
+  "end": 45.18
+ },
+ {
+  "word": " later,",
+  "start": 45.18,
+  "end": 45.54
+ },
+ {
+  "word": " that",
+  "start": 45.94,
+  "end": 46.06
+ },
+ {
+  "word": " trick",
+  "start": 46.06,
+  "end": 46.42
+ },
+ {
+  "word": " wins",
+  "start": 46.42,
+  "end": 46.86
+ },
+ {
+  "word": " a",
+  "start": 46.86,
+  "end": 47.04
+ },
+ {
+  "word": " Nobel",
+  "start": 47.06,
+  "end": 47.28
+ },
+ {
+  "word": " Prize.",
+  "start": 47.28,
+  "end": 47.78
+ },
+ {
+  "word": " And",
+  "start": 48.24,
+  "end": 48.42
+ },
+ {
+  "word": " that's",
+  "start": 48.42,
+  "end": 48.76
+ },
+ {
+  "word": " why,",
+  "start": 48.76,
+  "end": 48.92
+ },
+ {
+  "word": " today,",
+  "start": 48.92,
+  "end": 49.24
+ },
+ {
+  "word": " doctors",
+  "start": 49.68,
+  "end": 49.96
+ },
+ {
+  "word": " reach",
+  "start": 49.96,
+  "end": 50.34
+ },
+ {
+  "word": " hearts",
+  "start": 50.34,
+  "end": 50.78
+ },
+ {
+  "word": " through",
+  "start": 50.78,
+  "end": 51.1
+ },
+ {
+  "word": " a",
+  "start": 51.1,
+  "end": 51.26
+ },
+ {
+  "word": " tube",
+  "start": 51.26,
+  "end": 51.6
+ },
+ {
+  "word": " in",
+  "start": 51.6,
+  "end": 51.84
+ },
+ {
+  "word": " your",
+  "start": 51.84,
+  "end": 51.96
+ },
+ {
+  "word": " arm.",
+  "start": 51.96,
+  "end": 52.34
+ },
+ {
+  "word": " All",
+  "start": 52.7,
+  "end": 53.02
+ },
+ {
+  "word": " because",
+  "start": 53.02,
+  "end": 53.3
+ },
+ {
+  "word": " he",
+  "start": 53.3,
+  "end": 53.54
+ },
+ {
+  "word": " pushed",
+  "start": 53.54,
+  "end": 53.78
+ },
+ {
+  "word": " a",
+  "start": 53.78,
+  "end": 54.02
+ },
+ {
+  "word": " rubber",
+  "start": 54.02,
+  "end": 54.28
+ },
+ {
+  "word": " tube...",
+  "start": 54.28,
+  "end": 54.74
+ },
+ {
+  "word": " into",
+  "start": 54.74,
+  "end": 55.22
+ },
+ {
+  "word": " his",
+  "start": 55.22,
+  "end": 55.5
+ },
+ {
+  "word": " own",
+  "start": 55.5,
+  "end": 55.84
+ },
+ {
+  "word": " heart.",
+  "start": 55.84,
+  "end": 56.08
+ }
+]
