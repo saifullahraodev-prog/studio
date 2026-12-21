@@ -46,8 +46,9 @@ teflon, teflon history, roy plunkett, ptfe, non stick pan, tefal, accidental inv
 - Hashtags don't change reach (Studio read 2026-12-21), so 3 is enough.
 
 ## Music
-"Behold The Mystery" by Asher Fulero (YouTube Audio Library; YouTube Audio Library licence, no attribution needed; downloaded
-2026-12-21 from the owner's Studio Audio Library with the owner's OK).
+"cool suspense pizzicato FULL" by MaherAlhilo (Pixabay Content License; marked AI-generated on Pixabay; already in `audio/music/`).
+Owner 2026-12-21: the first track ("Behold The Mystery") sounded like mourning and drowned the voice, so it was swapped for this
+light plucked-strings track at half level (about 17 dB under the voice, about 10 dB under it in the gaps).
 
 ## Cover (thumbnail frame)
 In the Shorts cover picker choose **0:05** (gloved hands on the steel tank, the scale needle at FULL, "AS A FULL") (`cover/cover-recommended.png`).
@@ -56,7 +57,7 @@ Second choice: **0:26**, Plunkett tipping the tank and white powder pouring out 
 ## QC
 - First Short built to playbook 2c (full Studio read): an object does the impossible; frame 0 = gloved hands turning the valve of
   a tank on a scale (no posing figure, no date: "1938" first appears at 6 s); line 1 leaves the "how?" open; under 60 s.
-- Length 57.1 s, 1080x1920, **60 fps** (3,423 frames). Loudness -15.0 LUFS (LRA 2.0). No black or frozen frames.
+- Length 57.1 s, 1080x1920, **60 fps** (3,423 frames). Loudness -15.6 LUFS (LRA 2.6). No black or frozen frames.
 - Playbook 4d: every new drawing checked alone on the `teflon-props` sheet first; clean cuts; camera glides.
 - **Loop:** the last shot returns to the tank on the scale and dissolves into the opening (tank lifted, needle at EMPTY);
   first and last frames match (`out/loop-check.png`).

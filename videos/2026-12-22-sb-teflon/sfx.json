@@ -1,9 +1,9 @@
 {
  "fps": 60,
  "loop": true,
- "track": "audio/library/howwe/curious-Behold The Mystery - Asher Fulero.mp3",
+ "track": "audio/music/maheralhilo-cool-suspense-pizzicato-full-206157.mp3",
  "track_start": 0.0,
- "track_gain": 1.0,
+ "track_gain": 0.5,
  "1": {
   "music": "curious",
   "fx": [
