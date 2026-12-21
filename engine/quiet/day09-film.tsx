@@ -11,7 +11,9 @@ import { BOLD, H, W, rng } from "./kit";
 import { HeroRimLight, MotivatedLight } from "./lighting";
 import { LooseBand, Walker, WalkerProps, ik9, toTorso9, toWorld9 } from "./day09-cast";
 import { Arch, FarCity, Fog, RED9, RedDot, SKY9, SPOT } from "./day09-sets";
-import { CYCLE, DOOR_X, HERO_STAND, HERO_X0, LEDGE_X, MACHINE_X, MEMBERS, Mode, Rig, S0, T, YG, ZMAX, heroX, lerp, memberAt, pMember, pTime, sm, timeAt, walkX } from "./day09-rig";
+import { CYCLE, DEATH_Y, DOOR_X, HERO_STAND, HERO_X0, LEDGE_X, MACHINE_X, MEMBERS, Mode, Rig, S0, T, YG, ZMAX, heroBrake, heroGlance, heroTau, heroX, lerp, memberAt, pMember, pTime, sm, suspicion, timeAt, walkX } from "./day09-rig";
+/** dev overlay: ledgeX, deathY, hero suspicion, mode dots, ripple front. Never on in the real render */
+export const DEBUG_OVERLAY = false;
 
 type P = [number, number];
 const c01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -22,15 +24,22 @@ export const FILM_FPS = 60, FILM_FRAMES = Math.round(T.end * FILM_FPS);
 const T_MACH = timeAt(HERO_X0, 0.15, 0, S0, MACHINE_X), T_DOOR = timeAt(HERO_X0, 0.15, 0, S0, DOOR_X);
 const PT = [0, 1, 2].map(pTime);
 const HERO_BAND_OFF = 14.25;
+/** the held breath: a 150 ms freeze with his fingers on the band, right before he pulls it off */
+const PAUSE_AT = HERO_BAND_OFF - 0.22, PAUSE = 0.15;
+const pauseClock = (t: number) => (t < PAUSE_AT ? t : t < PAUSE_AT + PAUSE ? PAUSE_AT : t - PAUSE);
 type HeroState = { p: WalkerProps; turn: number; hand?: P; holding: boolean };
 function heroAt(t: number): HeroState {
-  const x = heroX(t), ph = 0.15 + Math.min(t, T.heroStop) / CYCLE;
+  const x = heroX(t), ph = 0.15 + heroTau(t) / CYCLE, sus = suspicion(t), gl = heroGlance(t), brake = heroBrake(t);
   const still = sm((t - (T.heroStop - 0.25)) / 0.35);
   const up = sm((t - T.heroLift) / 0.4);
-  const p: WalkerProps = { x, y: YG, s: S0, t: ph, still, hero: true, band: t < HERO_BAND_OFF && sm((x - (MACHINE_X - 10)) / 30) > 0.5, bandUp: up, eyes: up > 0.6 ? 1 + 0.5 * sm((t - T.heroSees) / 0.3) : 0 };
-  // lifting his own band: hand up to the forehead, then he pulls it off
-  const liftK = sm((t - (T.heroLift - 0.2)) / 0.3) * (1 - sm((t - (HERO_BAND_OFF + 0.05)) / 0.35));
-  if (liftK > 0) { p.armF = ik9([52 + 30 * sm((t - HERO_BAND_OFF + 0.2) / 0.3), -446 - 30 * up], 1); p.armK = liftK; }
+  // suspicion: glances (up / back / toward us), counter-lean back while he brakes, a little lean back that grows as he doubts
+  const settle = 1 - sm((t - T.heroLift) / 0.4);
+  const p: WalkerProps = { x, y: YG, s: S0, t: ph, still, hero: true, band: t < HERO_BAND_OFF + PAUSE && sm((x - (MACHINE_X - 10)) / 30) > 0.5, bandUp: up, eyes: up > 0.6 ? 1 + 0.5 * sm((t - T.heroSees) / 0.3) : 0,
+    headAdd: gl.up * settle, headTurn: gl.turn * settle, leanAdd: (-2.2 * sus - 5 * brake + 0.15 * gl.up) * settle };
+  // lifting his own band: hand up to the forehead, a held breath, then he pulls it off (all on the pause clock)
+  const tp = pauseClock(t);
+  const liftK = sm((tp - (T.heroLift - 0.2)) / 0.3) * (1 - sm((tp - (HERO_BAND_OFF + 0.05)) / 0.35));
+  if (liftK > 0) { p.armF = ik9([52 + 30 * sm((tp - HERO_BAND_OFF + 0.2) / 0.3), -446 - 30 * up], 1); p.armK = liftK; }
   // turning to face the crowd coming at him
   const turn = sm((t - T.heroTurn) / 0.3);
   if (turn > 0.5) p.flip = true;
@@ -73,12 +82,19 @@ export function camAt(t: number): Cam {
   let i = 0; while (i < KEYS.length - 2 && t > KEYS[i + 1][0]) i++;
   const a = KEYS[i], b = KEYS[i + 1], k = ease((t - a[0]) / (b[0] - a[0]));
   // zoom eases in log space so push-ins and pull-backs feel even
-  return { x: lerp(a[1], b[1], k), y: lerp(a[2], b[2], k), z: Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), k)), tilt: lerp(a[4], b[4], k) };
+  const c = { x: lerp(a[1], b[1], k), y: lerp(a[2], b[2], k), z: Math.exp(lerp(Math.log(a[3]), Math.log(b[3]), k)), tilt: lerp(a[4], b[4], k) };
+  // cliff shots: zoom stays in [0.5, 0.8] and the ledge sits in the upper-middle band (33-42% down), leaving the lower half for the drop
+  const w = sm((t - (T_DOOR + 0.8)) / 0.7) * (1 - sm((t - (T.heroLift - 0.7)) / 0.6));
+  if (w > 0) {
+    const z = Math.min(0.8, Math.max(0.5, c.z)), yLo = YG + (0.08 * H) / z, yHi = YG + (0.17 * H) / z;
+    c.z = Math.exp(lerp(Math.log(c.z), Math.log(z), w)); c.y = lerp(c.y, Math.min(yHi, Math.max(yLo, c.y)), w);
+  }
+  return c;
 }
 /** 2.5D: depth z lifts a point up the screen (more as the camera tilts down) and shrinks it a little */
-const depthK = (tilt: number) => lerp(0.07, 1.7, tilt * tilt);
+const depthK = (tilt: number) => lerp(0.2, 1.7, tilt * tilt);
 const proj = (x: number, y: number, z: number, cam: Cam): P => [x + z * 1.1 * cam.tilt * cam.tilt, y - z * depthK(cam.tilt)];
-const zScale = (z: number, cam: Cam) => 1 - (z / ZMAX) * (0.1 + 0.32 * cam.tilt);
+const zScale = (z: number, cam: Cam) => 1 - (z / ZMAX) * (0.24 + 0.18 * cam.tilt);
 
 /* ---------------------------------------------------------------- world pieces ---------------------------------------------------------------- */
 const ROOF = YG - 1150;
@@ -148,8 +164,11 @@ export const FilmFrame: React.FC<{ t: number; f: number; debug?: boolean }> = ({
   const inView = (x: number, y: number) => x > cam.x - hw && x < cam.x + hw && y > cam.y - hh && y < cam.y + hh + 600;
   const hero = heroAt(t);
   const rigs = MEMBERS.map((m) => ({ m, r: memberAt(m, t) })).filter(({ r }) => r.vis && inView(r.x, r.y));
-  const yard = rigs.filter(({ m }) => m.lane === "yard").sort((a, b) => b.r.z - a.r.z);
-  const front = rigs.filter(({ m }) => m.lane === "line").sort((a, b) => b.r.z - a.r.z);
+  // per-instance z order (ties by id, so it never flickers); line members out of the door sort in with the yard
+  const out = ({ m, r }: { m: { lane: string }; r: Rig }) => m.lane === "yard" || r.x > DOOR_X + 60;
+  const byZ = (a: { m: { id: number }; r: Rig }, b: { m: { id: number }; r: Rig }) => b.r.z - a.r.z || a.m.id - b.m.id;
+  const yard = rigs.filter(out).sort(byZ);
+  const front = rigs.filter((e) => !out(e)).sort(byZ);
   // the machine: arms come down on whoever is under it
   let near = Infinity, headX = MACHINE_X;
   for (const { r } of [...front, { r: { x: hero.p.x } as Rig }]) { const dx = r.x - MACHINE_X; if (Math.abs(dx) < Math.abs(near)) { near = dx; headX = r.x + 6 * S0; } }
@@ -164,14 +183,14 @@ export const FilmFrame: React.FC<{ t: number; f: number; debug?: boolean }> = ({
   const bands: React.ReactNode[] = [];
   const dropBand = (key: string, t0: number, from: P, s: number) => { const d = t - t0; if (d < 0) return; const tl = Math.min(d, 0.5), land = d > 0.5; const [x, y] = proj(from[0] + 60 * tl, land ? YG - 4 : Math.min(YG - 4, from[1] + 0.5 * 2300 * tl * tl), 0, cam);
     bands.push(<LooseBand key={key} x={x} y={y} s={s} r={land ? 2 : 20 + 300 * tl} open={land ? 1.6 : 1} />); };
-  dropBand("h", HERO_BAND_OFF + 0.3, [HERO_STAND + 60, YG - 450 * S0], S0);
+  dropBand("h", HERO_BAND_OFF + PAUSE + 0.3, [HERO_STAND + 60, YG - 450 * S0], S0);
   [0, 1].forEach((k) => dropBand(`p${k}`, PT[k] + 0.6, [HERO_STAND - 110 - 40 * S0, YG - 470 * S0], S0));
   const heroHold = hero.holding && hero.hand ? <LooseBand x={hero.hand[0]} y={hero.hand[1]} s={S0} r={30} open={0.6} /> : null;
   const heroProps: WalkerProps = { ...hero.p, ...(() => { const [x, y] = proj(hero.p.x, YG, 0, cam); return { x, y }; })() };
   const turnSquash = hero.turn > 0 && hero.turn < 1 ? Math.max(0.15, Math.abs(Math.cos(hero.turn * Math.PI))) : 1;
   return (
     <g>
-      <defs><filter id="fbloom" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceGraphic" stdDeviation={9} result="b1" /><feGaussianBlur in="SourceGraphic" stdDeviation={26} result="b2" /><feMerge><feMergeNode in="b2" /><feMergeNode in="b1" /></feMerge></filter>
+      <defs><filter id="fhalo" x="-60%" y="-30%" width="220%" height="160%"><feMorphology operator="dilate" radius={10} /><feGaussianBlur stdDeviation={10} /></filter><filter id="fbloom" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceGraphic" stdDeviation={9} result="b1" /><feGaussianBlur in="SourceGraphic" stdDeviation={26} result="b2" /><feMerge><feMergeNode in="b2" /><feMergeNode in="b1" /></feMerge></filter>
         <linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#07080b" /><stop offset={c01(hz / H) * 0.8} stopColor="#1a1f26" /><stop offset={c01(hz / H)} stopColor="#46505a" /><stop offset={Math.min(1, c01(hz / H) + 0.04)} stopColor="#1b2026" /><stop offset="1" stopColor="#08090b" /></linearGradient></defs>
       <rect width={W} height={H} fill="url(#fsky)" />
       <Fog id="ff0" f={f} y0={hz - 420} y1={hz - 60} n={8} o={0.18} seed={3} />
@@ -195,11 +214,13 @@ export const FilmFrame: React.FC<{ t: number; f: number; debug?: boolean }> = ({
         {bands}
         <ellipse cx={heroProps.x + 8 * S0} cy={heroProps.y + 3} rx={70 * S0} ry={9 * S0} fill="#000" opacity={0.55} />
         <g transform={`translate(${heroProps.x} 0) scale(${turnSquash} 1) translate(${-heroProps.x} 0)`}>
+          <g opacity={0.75} filter="url(#fhalo)"><Walker {...heroProps} body="#000" head="#000" band={false} /></g>
           <HeroRimLight id="fhero" color={SPOT} dir={[0, -1]} strength={0.7} width={5} ink={4}><Glow k={1}><Walker {...heroProps} /></Glow></HeroRimLight>
         </g>
         {heroHold}
         <MotivatedLight id="fsky1" x={LEDGE_X - 600} y={YG - 900} color={SKY9} core={0.01} pool={900} intensity={0.16} />
         {debug && <g>
+          <line x1={cam.x - hw} y1={DEATH_Y} x2={cam.x + hw} y2={DEATH_Y} stroke="#ff4ad2" strokeWidth={4 / cam.z} strokeDasharray={`${30 / cam.z} ${14 / cam.z}`} />
           <line x1={LEDGE_X} y1={YG - 3000} x2={LEDGE_X} y2={YG + 3000} stroke="#4aa8ff" strokeWidth={4 / cam.z} strokeDasharray={`${20 / cam.z} ${12 / cam.z}`} />
           {t > T.wave && <ellipse cx={HERO_STAND} cy={YG - 0} rx={(t - T.wave) * T.waveSpeed} ry={(t - T.wave) * T.waveSpeed * depthK(cam.tilt) / 0.8} fill="none" stroke="#ffd23a" strokeWidth={4 / cam.z} />}
           {[...yard, ...front].map(({ m, r }) => { const [x, y] = proj(r.x, r.y, r.z, cam); return <circle key={`d${m.id}`} cx={x} cy={y - 470 * r.s} r={7 / cam.z + 4} fill={MODE_C[r.mode]} />; })}
@@ -213,12 +234,13 @@ export const FilmFrame: React.FC<{ t: number; f: number; debug?: boolean }> = ({
         <rect x={20} y={1700} width={1040} height={200} fill="#000" opacity={0.6} />
         <text x={40} y={1750}>{`t ${t.toFixed(2)}s  cam ${cam.x.toFixed(0)},${cam.y.toFixed(0)} z${cam.z.toFixed(2)} tilt ${cam.tilt.toFixed(2)}`}</text>
         <text x={40} y={1800}>{`machine ${T_MACH.toFixed(2)}  door ${T_DOOR.toFixed(2)}  heroStand ${HERO_STAND.toFixed(0)} (ledge ${LEDGE_X})`}</text>
+        <text x={600} y={1750}>{`sus ${suspicion(t).toFixed(2)}`}</text><rect x={760} y={1726} width={280 * suspicion(t)} height={26} fill="#ffd23a" />
         <text x={40} y={1850}>{`P1 ${PT[0].toFixed(2)}  P2 ${PT[1].toFixed(2)}  P3 ${PT[2].toFixed(2)}  wave ${T.wave}  drawn ${rigs.length}`}</text>
       </g>}
     </g>
   );
 };
-export const Day09Film: React.FC<{ debug?: boolean; from?: number }> = ({ debug = false, from = 0 }) => {
+export const Day09Film: React.FC<{ debug?: boolean; from?: number }> = ({ debug = DEBUG_OVERLAY, from = 0 }) => {
   const frame = useCurrentFrame(), t = from + frame / FILM_FPS;
   return <AbsoluteFill style={{ background: "#000" }}><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" shapeRendering="geometricPrecision" textRendering="geometricPrecision"><FilmFrame t={t} f={frame + from * 60} debug={debug} /></svg></AbsoluteFill>;
 };

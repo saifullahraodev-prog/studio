@@ -57,6 +57,7 @@ export type WalkerProps = {
   /** 0..1: band pushed up onto the forehead */ bandUp?: number;
   /** 0..1 white sweep (gray -> white from the head down); sweepUp = from the feet up (back to gray uses it with the colours swapped) */ whiteK?: number; sweepUp?: boolean;
   /** extra lean (deg, + = forward) and a fine tremble amount */ leanAdd?: number; tremble?: number;
+  /** head glance: headAdd = extra head tilt (deg, - = looks up); headTurn 0..1 = turns to look back over the shoulder */ headAdd?: number; headTurn?: number;
 };
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const lp = (a: P, b: P, k: number): P => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
@@ -76,6 +77,7 @@ export function poseOf(p: WalkerProps): Pose9 {
   if (p.armF) q.armF = la(q.armF, p.armF, p.armK ?? 1);
   if (p.armB) q.armB = la(q.armB, p.armB, p.armBK ?? p.armK ?? 1);
   q.lean += (p.leanAdd ?? 0) + (p.tremble ? p.tremble * Math.sin(t * 90) : 0);
+  q.tilt -= p.headAdd ?? 0;
   return q;
 }
 /** a torso-space point (shoulder 0,-368; head centre 6,-432) -> world */
@@ -101,6 +103,9 @@ export const Walker: React.FC<WalkerProps> = (p) => {
   const { x, y, s = 1, t = 0, flip, hero, band = true, body, head, fade = 0, fogC = "#2a3037", rot = 0, eyes = 0, bandUp = 0, whiteK = 0, sweepUp } = p;
   const q = poseOf(p);
   const hip: P = [0, -214], sh: P = [0, -368], lw = 15, tw = 20;
+  // looking back: the face side (eye, band knot) swings round the head; never squashed below 0.3 so it reads as a turn, not a sliver
+  const ht = p.headTurn ?? 0, hxs = Math.cos(Math.PI * ht), hx = Math.sign(hxs || 1) * Math.max(0.3, Math.abs(hxs));
+  const headT = ht > 0.001 ? ` translate(${HEAD_C[0]} 0) scale(${hx} 1) translate(${-HEAD_C[0]} 0)` : "";
   const id = `w${Math.round(x * 7 + y * 3)}`;
   const figure = (bodyC: string, headC: string) => {
     const bc = mix(bodyC, fogC, fade), hc = mix(headC, fogC, fade), back = mix(bc, "#000000", 0.22);
@@ -114,7 +119,7 @@ export const Walker: React.FC<WalkerProps> = (p) => {
           <g transform={`rotate(${q.tilt} 4 -392)`}>
             <circle cx={HEAD_C[0]} cy={HEAD_C[1]} r={HEAD_R} fill={hc} stroke={INK9} strokeWidth={5} />
             <path d={`M${HEAD_C[0] - 30},${HEAD_C[1] - 26} Q${HEAD_C[0] - 4},${HEAD_C[1] - 46} ${HEAD_C[0] + 24},${HEAD_C[1] - 34}`} stroke="#ffffff" strokeWidth={5} fill="none" opacity={0.35 * (1 - fade)} strokeLinecap="round" />
-            {eyes > 0 && <ellipse cx={HEAD_C[0] + 24} cy={HEAD_C[1] - 4} rx={5 * Math.min(eyes, 1.6)} ry={6.5 * Math.min(eyes, 1.6)} fill={INK9} />}
+            {eyes > 0 && <ellipse transform={headT.trim() || undefined} cx={HEAD_C[0] + 24} cy={HEAD_C[1] - 4} rx={5 * Math.min(eyes, 1.6)} ry={6.5 * Math.min(eyes, 1.6)} fill={INK9} />}
           </g>
           <Seg pts={[sh, q.armF[0], q.armF[1]]} w={lw} c={bc} />
         </g>
@@ -132,7 +137,7 @@ export const Walker: React.FC<WalkerProps> = (p) => {
         <g clipPath={`url(#${id}wc)`}>{figure(HERO_BODY, HERO_HEAD)}</g>
         {whiteK < 1 && <rect x={-120} y={lineY - 6} width={240} height={12} fill="#ffffff" opacity={0.5} style={{ filter: "blur(6px)" }} />}
       </g>}
-      {band && <g transform={`rotate(${q.lean} 0 -214) rotate(${q.tilt} 4 -392) translate(0 ${-34 * bandUp}) rotate(${-6 * bandUp} 6 -432)`}><Band fade={fade} fogC={fogC} sway={Math.sin(t * 6.28) * 3} /></g>}
+      {band && <g transform={`rotate(${q.lean} 0 -214) rotate(${q.tilt} 4 -392)${headT} translate(0 ${-34 * bandUp}) rotate(${-6 * bandUp} 6 -432)`}><Band fade={fade} fogC={fogC} sway={Math.sin(t * 6.28) * 3} /></g>}
     </g>
   );
 };
