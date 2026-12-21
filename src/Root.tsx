@@ -56,6 +56,7 @@ import { D8S1_FRAMES, D8S2_FRAMES, D8S3_FRAMES, D8S4_FRAMES, D8S5_FRAMES, D8S6_F
 import { Day08SetFull } from "../engine/quiet/day08-sets";
 import { Day09SetFull } from "../engine/quiet/day09-sets";
 import { D9M_FRAMES, Day09Motion } from "../engine/quiet/day09-motion";
+import { Day09Film, FILM_FRAMES } from "../engine/quiet/day09-film";
 import { Day07Grave, GRAVE_FRAMES } from "../engine/quiet/day07-grave";
 import { Day07Scene1, S1_FRAMES, Day07Scene2, S2_FRAMES, Day07Scene3, S3_FRAMES } from "../engine/quiet/day07-scenes";
 import { BT_FRAMES, BeatTest, BoxBeatTest, JumpBeatTest, RopeBeatTest, RunBeatTest, EXT_FRAMES, EXT_H, EXT_W, ExerciseTest } from "../engine/quiet/exercise-test";
@@ -288,6 +289,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Day08SetFull" component={Day08SetFull} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ i: 0 }} />
       <Composition id="Day09SetFull" component={Day09SetFull} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ i: 0, cast: true }} />
       <Composition id="Day09Motion" component={Day09Motion} durationInFrames={D9M_FRAMES} fps={60} width={1080} height={1920} defaultProps={{ only: -1 }} />
+      <Composition id="Day09Film" component={Day09Film} durationInFrames={FILM_FRAMES} fps={60} width={1080} height={1920} defaultProps={{ debug: false, from: 0 }} />
       <Composition id="Day07Grave" component={Day07Grave} durationInFrames={GRAVE_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="Day07Shot" component={Day07Shot} durationInFrames={1} fps={60} width={1080} height={1920} defaultProps={{ i: 1 }} />
       <Composition id="ComebackTest" component={ComebackTest} durationInFrames={CB_FRAMES} fps={60} width={1080} height={1920} />
