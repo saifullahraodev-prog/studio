@@ -12,8 +12,8 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import { rng, W, H } from "./kit";
 import { Light, Vignette, ink } from "./day01-sets";
-import { Stick, StickProps } from "./day01-cast";
-import { HeroRimLight, MotivatedLight, WallCastShadow } from "./lighting";
+import { HeroRimLight, MotivatedLight } from "./lighting";
+import { crowd, CrowdPerson, CrowdView, Walker } from "./day09-cast";
 
 type P = { f?: number; id?: string };
 type Pt = [number, number];
@@ -255,49 +255,51 @@ export const HighLight9: React.FC<{ f?: number }> = () => (
   <g><MotivatedLight id="hgs" x={460} y={1100} color={SKY9} core={0.01} pool={760} intensity={0.16} /><MotivatedLight id="hgr" x={420} y={120} color={RED9} core={0.01} pool={420} intensity={0.14} /></g>
 );
 
-/* ---------- placeholder figures, only to show scale + light (the real cast comes at the cast gate) ---------- */
-const GRAY: StickProps["look"] = { skin: "#7d848b", hair: "#7d848b", style: "bald", top: "#585e65", bottom: "#454a50", shoe: "#25292d" };
-const WHITE: StickProps["look"] = { skin: "#ffffff", hair: "#ffffff", style: "bald", top: "#eef1f4", bottom: "#c9ced3", shoe: "#5c6166" };
-const Fig: React.FC<{ x: number; y: number; s: number; hero?: boolean; flip?: boolean; light: Pt; rim: Pt; id: string; shadow?: boolean | "contact"; legs?: StickProps["legs"] }> = ({ x, y, s, hero, flip, light, rim, id, shadow = true, legs = "stand" }) => {
-  const draw = () => <Stick x={x} y={y} s={s} flip={flip} look={hero ? WHITE : GRAY} legs={legs} />;
-  return (
-    <g>
-      {shadow === "contact" && <ellipse cx={x + 8 * s} cy={y + 4} rx={80 * s} ry={9 * s} fill="#000" opacity={0.5} />}
-      {shadow === true && <WallCastShadow id={`${id}sh`} render={draw} light={light} anchor={[x, y]} mode="floor" opacity={0.5} blur={6} />}
-      <HeroRimLight id={`${id}rm`} color={SPOT} dir={rim} strength={hero ? 0.7 : 0.3} width={5} ink={4}>{draw()}</HeroRimLight>
-      <g style={{ mixBlendMode: "screen" }} opacity={hero ? 0.55 : 0.08} filter="url(#d9bloom)">{draw()}</g>
-    </g>
-  );
+/* ---------- the cast on each set (reference style, day09-cast.tsx) ---------- */
+const FOG9 = "#262c33";
+/** the hero drawn with his rim + glow */
+const HeroAt: React.FC<{ x: number; y: number; s: number; t: number; band?: boolean; rim: Pt; flip?: boolean }> = ({ x, y, s, t, band = true, rim, flip }) => {
+  const draw = () => <Walker x={x} y={y} s={s} t={t} hero band={band} flip={flip} />;
+  return <g><ellipse cx={x + 10 * s} cy={y + 3} rx={70 * s} ry={9 * s} fill="#000" opacity={0.55} />
+    <HeroRimLight id={`hero${Math.round(x)}`} color={SPOT} dir={rim} strength={0.7} width={5} ink={4}>{draw()}</HeroRimLight>
+    <g style={{ mixBlendMode: "screen" }} opacity={0.55} filter="url(#d9bloom)">{draw()}</g></g>;
 };
+/** a crowd with one soft rim light on its whole silhouette */
+const LitCrowd: React.FC<{ id: string; people: CrowdPerson[]; rim: Pt; fogC?: string }> = ({ id, people, rim, fogC = FOG9 }) => (
+  <HeroRimLight id={id} color={SPOT} dir={rim} strength={0.3} width={4} ink={3}><CrowdView people={people} fogC={fogC} /></HeroRimLight>
+);
 const BloomDef: React.FC = () => <defs><filter id="d9bloom" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceGraphic" stdDeviation={9} result="b1" /><feGaussianBlur in="SourceGraphic" stdDeviation={26} result="b2" /><feMerge><feMergeNode in="b2" /><feMergeNode in="b1" /></feMerge></filter></defs>;
-/** rows of a crowd between depth rows y0 (far) .. y1 (near), x limits per row; far rows get no shadow */
-const Crowd: React.FC<{ id: string; rows: number; y0: number; y1: number; s0: number; s1: number; xL: (y: number) => number; xR: (y: number) => number; light: Pt; rim: Pt; seed: number; hero?: [number, number]; flip?: boolean }> = ({ id, rows, y0, y1, s0, s1, xL, xR, light, rim, seed, hero, flip }) => {
-  const r = rng(seed), out: React.ReactNode[] = [];
-  for (let row = 0; row < rows; row++) {
-    const u = row / Math.max(1, rows - 1), y = y0 + (y1 - y0) * u * u, s = s0 + (s1 - s0) * u, a = xL(y), b = xR(y), step = 150 * s, n = Math.max(1, Math.floor((b - a) / step));
-    for (let i = 0; i < n; i++) { const x = a + step * (i + 0.5) + (r() - 0.5) * step * 0.5; const isHero = hero && hero[0] === row && hero[1] === i;
-      out.push(<Fig key={`${row}-${i}`} id={`${id}${row}x${i}`} x={x} y={y + (r() - 0.5) * 10 * s} s={s} hero={!!isHero} flip={flip} light={light} rim={rim} shadow={s > 0.3 ? true : false} />); }
-  }
-  return <g>{out}</g>;
+
+// hall: three queues in depth, all walking right toward the machine; bands only past the machine
+const HallCast: React.FC = () => {
+  const far = crowd({ seed: 3, rows: 4, yFar: 1380, yNear: 1530, sFar: 0.3, sNear: 0.55, xL: () => -40, xR: () => W + 40, gap: 120, fadeFar: 0.6, bandAt: (x) => x > ARCH_X + 40 });
+  const near = crowd({ seed: 4, rows: 1, yFar: STAND_HALL, yNear: STAND_HALL, sFar: 0.8, sNear: 0.8, xL: () => -40, xR: () => W + 40, gap: 170, bandAt: (x) => x > ARCH_X + 60,
+    skip: (x) => Math.abs(x - (ARCH_X - 150)) < 110 || Math.abs(x - ARCH_X) < 90 });
+  return <g><LitCrowd id="hlc0" people={far} rim={[0, -1]} /><LitCrowd id="hlc1" people={near} rim={[0, -1]} /><HeroAt x={ARCH_X - 150} y={STAND_HALL} s={0.8} t={0.3} band={false} rim={[0, -1]} /></g>;
 };
-const HallCast: React.FC = () => (
-  <g>
-    <Crowd id="hcb" rows={5} y0={1400} y1={1560} s0={0.32} s1={0.6} xL={() => -20} xR={() => 1000} light={[ARCH_X, 230]} rim={[0, -1]} seed={3} />
-    {[[150, 0.8], [360, 0.8], [880, 0.8]].map(([x, s], i) => <Fig key={i} id={`hcg${i}`} x={x} y={STAND_HALL} s={s} light={[x, 230]} rim={[0, -1]} />)}
-    <Fig id="hch" x={ARCH_X} y={STAND_HALL} s={0.8} hero light={[ARCH_X, 230]} rim={[0, -1]} />
-  </g>
-);
-const ExitCast: React.FC = () => <Crowd id="exc" rows={9} y0={HZ_EXIT + 40} y1={F_EXIT} s0={0.08} s1={0.62} xL={(y) => 380 - 300 * (y - HZ_EXIT) / (H - HZ_EXIT)} xR={() => W + 40} light={[150, 1300]} rim={[-1, -0.3]} seed={7} hero={[8, 0]} />;
-const PlateauCast: React.FC = () => <Crowd id="plc" rows={9} y0={HZ_PLAT + 30} y1={1760} s0={0.08} s1={0.66} xL={() => -40} xR={(y) => edgeX(y) - 40} light={[420, HZ_PLAT - 40]} rim={[0, -1]} seed={9} hero={[8, 1]} />;
-const SideCast: React.FC = () => (
-  <g>{Array.from({ length: 16 }).map((_, i) => <Fig key={i} id={`sdc${i}`} x={30 + i * 47} y={TOP_SIDE + 4} s={0.2} hero={i === 1} light={[520, 920]} rim={[0, -1]} shadow="contact" />)}</g>
-);
+// exit: the crowd pours out of the red gate and walks away to the right, packed
+const ExitCast: React.FC = () => {
+  const ppl = crowd({ seed: 7, rows: 17, yFar: HZ_EXIT + 30, yNear: F_EXIT + 60, sFar: 0.07, sNear: 0.64, xL: (y) => 380 - 300 * (y - HZ_EXIT) / (H - HZ_EXIT), xR: () => W + 40, gap: 64, skip: (x, y) => y > F_EXIT - 20 && Math.abs(x - 300) < 80 });
+  return <g><LitCrowd id="exc" people={ppl} rim={[-1, -0.3]} /><HeroAt x={300} y={F_EXIT + 50} s={0.66} t={0.55} rim={[-1, -0.3]} /></g>;
+};
+// on the block: everyone walking right toward the edge
+const PlateauCast: React.FC = () => {
+  const ppl = crowd({ seed: 9, rows: 17, yFar: HZ_PLAT + 20, yNear: 1800, sFar: 0.07, sNear: 0.68, xL: () => -60, xR: (y) => edgeX(y) - 30, gap: 64, skip: (x, y) => y > 1720 && Math.abs(x - 430) < 90 });
+  return <g><LitCrowd id="plc" people={ppl} rim={[0, -1]} /><HeroAt x={430} y={1790} s={0.68} t={0.2} rim={[0, -1]} /></g>;
+};
+// side: a packed line several deep on the thin top, walking right; a few falling down the face
+const SideCast: React.FC = () => {
+  const ppl = crowd({ seed: 13, rows: 4, yFar: TOP_SIDE + 2, yNear: TOP_SIDE + 30, sFar: 0.27, sNear: 0.31, xL: () => -30, xR: () => FACE_X - 30, gap: 62, fadeFar: 0.4, skip: (x, y) => y > TOP_SIDE + 22 && Math.abs(x - 80) < 40 });
+  const falling = [[835, 1130, 40], [870, 1330, 95], [850, 1560, 160], [900, 1780, 230]].map(([x, y, r], i) => <Walker key={i} x={x} y={y} s={0.3} pose="fall" rot={r} fade={0.25 + i * 0.12} fogC="#0c0e10" />);
+  return <g><LitCrowd id="sdc" people={ppl} rim={[0, -1]} />{falling}<HeroAt x={80} y={TOP_SIDE + 30} s={0.31} t={0.6} rim={[0, -1]} /></g>;
+};
+// high view: thousands of tiny heads, each with its red band
 const HighCast: React.FC = () => {
   const r = rng(11), dots: React.ReactNode[] = [];
-  for (let i = 0; i < 1400; i++) {
-    const v = r(), y = 90 + v * (H - 60), xr = (W - 20) + (640 - (W - 20)) * (y - 150) / (H + 30 - 150), x = -40 + r() * (xr - 40 + 40), k = 0.35 + 0.9 * v;
-    if (x > xr - 14) continue;
-    dots.push(<g key={i}><line x1={x} y1={y} x2={x} y2={y + 9 * k} stroke="#5d646c" strokeWidth={2 * k} /><circle cx={x} cy={y - 1} r={2.4 * k} fill={i % 23 === 0 ? RED9 : "#7d848b"} opacity={i % 23 === 0 ? 0.7 : 1} /></g>);
+  for (let i = 0; i < 2600; i++) {
+    const v = r(), y = 90 + v * (H - 60), xr = (W - 20) + (640 - (W - 20)) * (y - 150) / (H + 30 - 150), x = -40 + r() * (xr + 40), k = 0.3 + 0.9 * v;
+    if (x > xr - 12) continue;
+    dots.push(<g key={i}><line x1={x} y1={y} x2={x - 1} y2={y + 10 * k} stroke="#4f5763" strokeWidth={2.2 * k} /><circle cx={x} cy={y - 1} r={2.6 * k} fill="#8f97a2" /><line x1={x - 2.6 * k} y1={y - 1} x2={x + 2.6 * k} y2={y - 1} stroke={RED9} strokeWidth={1.6 * k} /></g>);
   }
   return <g>{dots}<circle cx={360} cy={1500} r={6} fill="#fff" /><circle cx={360} cy={1500} r={22} fill="#fff" opacity={0.3} /></g>;
 };
