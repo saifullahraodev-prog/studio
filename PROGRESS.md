@@ -866,3 +866,9 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   1929 hospital, desk + heart chart, arm map, stamps, glass instrument cabinet + keys, operating table + strap, swab, elbow close-up,
   staircase, X-ray room, surgeon's office, circus tent, calendar, medal, modern cath lab), prop sheet + designed cover in `forssmann-props.tsx`.
   Music: Pixabay "Spy parody plucked strings" at half level.
+- Short #25 Kamkwamba (the windmill from junk, Malawi 2001-2002), playlist "Inventions with a twist"; owner asked for famous stories
+  with a clear motive that helped people and that have a well-known movie (this one: Netflix's "The Boy Who Harnessed the Wind").
+  Voice 57.9 s (sped up 2.5% to stay under 60 s), `engine/stick/windmill.tsx` (14 shots, Malawian v14 cast) + `windmill-kit.tsx`
+  (bicycle wheel + dynamo + bulb, dry/green village with huts and maize, school, library + textbook, power chain, scrapyard, tractor fan,
+  pipes, poles, pole tower + windmill head, leaves, phones + charging plank, pipe + channel, tap + bucket), prop sheet + cover in
+  `windmill-props.tsx`. Music: Pixabay pizzicato at half level.

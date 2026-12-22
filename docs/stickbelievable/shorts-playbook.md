@@ -186,3 +186,4 @@ Render with `bash out/<slug>-board.sh` (StickBoard, 2-3 samples per shot), then 
 | 22 | Apollo 13 sock box | 75 s | | | | | first full 2b Short: hands + object question hook, arc, curious read |
 | 23 | Teflon empty tank | 57 s | | | | | first 2c Short: object does the impossible, hands + tank on a scale at frame 0, under 60 s |
 | 24 | Forssmann tube into his heart | 56.5 s | | | | | first v14 art Short; "Would you?" playlist; designed cover |
+| 25 | Kamkwamba windmill from junk | 57.9 s | | | | | "Inventions with a twist"; true story behind a Netflix film; designed cover |
