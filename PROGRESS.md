@@ -872,3 +872,4 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   (bicycle wheel + dynamo + bulb, dry/green village with huts and maize, school, library + textbook, power chain, scrapyard, tractor fan,
   pipes, poles, pole tower + windmill head, leaves, phones + charging plank, pipe + channel, tap + bucket), prop sheet + cover in
   `windmill-props.tsx`. Music: Pixabay pizzicato at half level.
+  Owner asked for a motivating trending track: main version now uses Pixabay "Uplifting Classical Orchestral" (MiroMaxMusic, from 0:53, lift on "The blades spin"); a no-music copy is made for adding a trending sound in the YouTube app.
