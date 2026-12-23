@@ -74,10 +74,10 @@ export const HeLies: React.FC<{ x: number; y: number; s?: number; mouth?: Mouth;
   </g>
 );
 /** she lies just behind him (a little higher in frame = a little farther away), head on his shoulder, arm over his chest */
-export const SheLies: React.FC<{ x: number; y: number; s?: number; mouth?: Mouth; eye?: SP["eye"] }> = ({ x, y, s = 1, mouth = "grin", eye = "shut" }) => (
+export const SheLies: React.FC<{ x: number; y: number; s?: number; mouth?: Mouth; eye?: SP["eye"]; tilt?: number; armF?: [P, P]; sway?: number }> = ({ x, y, s = 1, mouth = "grin", eye = "shut", tilt = 18, armF = [[-34, -360], [-50, -392]], sway = 0 }) => (
   <g transform={`translate(${x - 70 * s} ${y - 92 * s}) rotate(90) scale(${s})`}>
-    <Person10 x={0} y={0} flip look={HER10} hairBack drape={-8} lashes blush={1} skirt={SKIRT10} hairD={HAIR_TOP10} legsCustom={LYING10} eye={eye} happy={eye === "shut"} mouth={mouth} tilt={18}
-      armF={[[-34, -360], [-50, -392]]} armB={[[-2, -300], [8, -230]]} />
+    <Person10 x={0} y={0} flip look={HER10} hairBack drape={-8} lashes blush={1} skirt={SKIRT10} hairD={HAIR_TOP10} legsCustom={LYING10} eye={eye} happy={eye === "shut"} mouth={mouth} tilt={tilt} sway={sway}
+      armF={armF} armB={[[-2, -300], [8, -230]]} />
   </g>
 );
 
