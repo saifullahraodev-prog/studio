@@ -13,7 +13,7 @@ const INKC = "#121416";
 import { RibbonBow, Flower } from "./day10-props";
 
 type P = [number, number]; type SP = React.ComponentProps<typeof Stick>; type Look = SP["look"];
-export const HERO10: Look = { skin: "#ffffff", hair: "#d4d8dc", style: "bald", top: "#f2f3f4", bottom: "#e3e6e8", shoe: "#9aa0a6" };
+export const HERO10: Look = { skin: "#ffffff", hair: "#d4d8dc", style: "bald", top: "#9a9f92", bottom: "#7c8178", shoe: "#4a4d4f" };   // owner 2026-12-24: army uniform from the start (a soldier on leave)
 export const HER10: Look = { skin: "#f7e4d4", hair: "#7b4b35", style: "bald", top: "#fbf6ef", bottom: "#f0d9c8", shoe: "#a8665b" };
 export const SOLDIER10: Look = { skin: "#c9ccd0", hair: "#6c7074", style: "bald", top: "#7a7f76", bottom: "#62675f", shoe: "#3a3d3f" };
 /** the hero on the battlefield: same white skin, now in a muddy gray-olive uniform */

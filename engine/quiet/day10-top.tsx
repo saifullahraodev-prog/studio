@@ -165,7 +165,7 @@ const io = (v: number) => { const k = c01(v); return k < 0.5 ? 4 * k * k * k : 1
 export const nightCam = (T: number) => {
   const t = Math.min(T, 16) - 9, b = topCam(t);
   let z = b.z, r = b.r + 0.6 * Math.max(0, T - 16), fx = 540, fy = 960;
-  const k = io((T - 16) / 3); z = lerp(z, 3.3, k); fx = lerp(fx, 440, k); fy = lerp(fy, 600, k);
+  const k = 0;   // owner 2026-12-24: no zoom-in after the cut, the frame just holds
   const k2 = io((T - 19) / 6); z = lerp(z, 0.4, k2); fx = lerp(fx, 520, k2); fy = lerp(fy, 980, k2); r += 7 * k2;
   return { z, r, fx, fy, k, k2 };
 };

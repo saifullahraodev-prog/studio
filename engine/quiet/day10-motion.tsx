@@ -283,7 +283,7 @@ const SpinPov: React.FC<{ f: number; t: number }> = ({ f, t }) => {      // t = 
       {/* his arms, from the bottom of the frame up to her hands */}
       <Lit10 id="spm" dir={[-0.5, -1]} {...SUNSET} u={0.25} shadeO={0.3} bloom={0.3}><g>
         {[-1, 1].map((k) => { const [x, y] = hand(k), a: P = [540 + k * 300, 2080]; return <g key={k}>
-          <path d={`M${a[0]},${a[1]} L${x},${y + 40}`} stroke="#121416" strokeWidth={104} strokeLinecap="round" /><path d={`M${a[0]},${a[1]} L${x},${y + 40}`} stroke="#ffffff" strokeWidth={86} strokeLinecap="round" />
+          <path d={`M${a[0]},${a[1]} L${x},${y + 40}`} stroke="#121416" strokeWidth={104} strokeLinecap="round" /><path d={`M${a[0]},${a[1]} L${x},${y + 40}`} stroke="#9a9f92" strokeWidth={86} strokeLinecap="round" /><path d={`M${x + (a[0] - x) * 0.16},${y + 40 + (a[1] - y - 40) * 0.16} L${x + (a[0] - x) * 0.19},${y + 40 + (a[1] - y - 40) * 0.19}`} stroke="#7c8178" strokeWidth={88} />
           <circle cx={x} cy={y + 14} r={50} fill="#ffffff" stroke="#121416" strokeWidth={9} />{k === 1 && <RibbonBow x={(x + a[0]) / 2 - 40} y={(y + a[1]) / 2 - 80} r={-62} s={4} />}</g>; })}
       </g></Lit10>
       <MotivatedLight id="spk" x={260 - px * 0.2} y={360} color={SUN10} core={0.01} pool={900} intensity={0.45} /><Vignette id="spv" v={0.34} />
