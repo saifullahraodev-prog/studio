@@ -297,6 +297,8 @@ const LieDrop: React.FC<{ f: number; t: number }> = ({ f, t }) => {
 const Garden: React.FC<{ f: number }> = ({ f }) => {
   const t = f / 30;
   // run 0-4 · spin 4-9 · lie (from above) 9-13.3 · HARD CUT 13.3 to the same frame at night · face + tear 16-19 · rise 19-25 · fade to 27
+  // owner 2026-12-23: the ending pulls back SIDEWAYS over the battlefield (like the reference), not up from above
+  if (t >= 19) return <Pull f={(t - 19) * 30 * 0.85} />;
   return <Svg><Hand t={t} a={t < 4 ? 5 : t < 9 ? 0 : 2.5} seed={5}>{t < 4 ? <RunShot f={f} t={t} /> : t < 9 ? <SpinPov f={f} t={t - 4} /> : t < 13.3 ? <TopGarden f={f} t={t - 9} drop={1 - spr(t - 9, 0.55)} /> : <TopNight f={f} T={t} />}</Hand></Svg>;
 };
 
