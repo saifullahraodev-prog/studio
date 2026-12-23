@@ -171,7 +171,7 @@ export const BokehLight10: React.FC<{ f?: number }> = () => <MotivatedLight id="
 /** the blossom tree's trunk, shattered: same shape and place, the crown blown off */
 const DeadTree: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M-40,0 Q-28,-200 -36,-420 Q-90,-500 -150,-540 L-160,-580 L-126,-548 Q-80,-520 -22,-470 L-34,-560 L-10,-600 L-2,-540 L6,-640 L18,-560 Q60,-600 120,-610 L150,-640 L140,-596 Q90,-560 38,-430 Q28,-200 46,0 Z" fill="#2b2d30" {...ink(6)} />
+    <path d="M-40,0 Q-28,-200 -36,-420 Q-90,-500 -150,-540 L-160,-580 L-126,-548 Q-80,-520 -22,-470 L-34,-560 L-10,-600 L-2,-540 L6,-640 L18,-560 Q60,-600 120,-610 L150,-640 L140,-596 Q90,-560 38,-430 Q28,-200 46,0 Z" fill="#0e1117" {...ink(6)} />
     <path d="M-6,-40 Q2,-220 -8,-400" stroke="#4a4d51" strokeWidth={8} fill="none" opacity={0.7} />
     <path d="M-30,-300 l26,30 M10,-180 l20,-26" stroke="#141517" strokeWidth={4} />
   </g>
@@ -180,8 +180,8 @@ const Mound: React.FC<{ x: number; y: number; w: number; seed: number }> = ({ x,
   const r = rng(seed), h = w * 0.36;
   return (
     <g>
-      <path d={`M${x - w / 2 - 20},${y} Q${x - w * 0.4},${y - h} ${x},${y - h * 1.05} Q${x + w * 0.4},${y - h} ${x + w / 2 + 20},${y} Z`} fill="#3d3c3a" {...ink(5)} />
-      {Array.from({ length: 5 }).map((_, i) => <g key={i} transform={`translate(${x - w * 0.42 + i * w * 0.2} ${y - h * (0.25 + 0.5 * Math.sin(((i + 0.5) / 5) * Math.PI))})`}><path d={`M0,0 Q-6,-22 8,-34 Q40,-40 70,-34 Q82,-18 72,0 Q36,6 0,0 Z`} fill={i % 2 ? "#5d5c58" : "#55534f"} {...ink(3)} /></g>)}
+      <path d={`M${x - w / 2 - 20},${y} Q${x - w * 0.4},${y - h} ${x},${y - h * 1.05} Q${x + w * 0.4},${y - h} ${x + w / 2 + 20},${y} Z`} fill="#24272e" {...ink(5)} />
+      {Array.from({ length: 5 }).map((_, i) => <g key={i} transform={`translate(${x - w * 0.42 + i * w * 0.2} ${y - h * (0.25 + 0.5 * Math.sin(((i + 0.5) / 5) * Math.PI))})`}><path d={`M0,0 Q-6,-22 8,-34 Q40,-40 70,-34 Q82,-18 72,0 Q36,6 0,0 Z`} fill={i % 2 ? "#3c3f47" : "#353840"} {...ink(3)} /></g>)}
       {Array.from({ length: 10 }).map((_, i) => { const s = 6 + r() * 12; return <path key={`s${i}`} transform={`translate(${x - w / 2 + r() * w} ${y - r() * 8})`} d={blob(r, s, s * 0.7, 6, 0.3)} fill="#4c4a47" stroke="#1b1a19" strokeWidth={2} />; })}
     </g>
   );
@@ -195,7 +195,7 @@ export const SetField: React.FC<P> = ({ f = 0, id = "bf" }) => {
   return (
     <g>
       <defs>
-        <Grad id={`${id}sk`} stops={[[0, "#15181c"], [0.4, "#31363b"], [0.62, "#615d58"], [0.68, "#7a736b"]]} /><Grad id={`${id}gr`} stops={[[0, "#55524e"], [0.3, "#45423f"], [1, "#24221f"]]} />
+        <Grad id={`${id}sk`} stops={[[0, "#060a12"], [0.38, "#111a29"], [0.58, "#26304a"], [0.665, "#6a4a3c"]]} /><Grad id={`${id}gr`} stops={[[0, "#383b44"], [0.3, "#2a2d35"], [1, "#121419"]]} />
         <Blur id={`${id}b`} s={10} /><Blur id={`${id}b2`} s={24} />
         <filter id={`${id}mud`} x="0" y="0" width="1" height="1" colorInterpolationFilters="sRGB">
           <feTurbulence type="fractalNoise" baseFrequency="0.018 0.05" numOctaves={5} seed={4} result="n" />
@@ -203,15 +203,17 @@ export const SetField: React.FC<P> = ({ f = 0, id = "bf" }) => {
         </filter>
       </defs>
       <rect x={WX0} y={WY0} width={WX1 - WX0} height={WY1 - WY0} fill={`url(#${id}sk)`} />
-      {/* the sun is still there, a pale disc behind the smoke */}
-      <Light id={`${id}sun`} x={SUN_P[0]} y={SUN_P[1]} rx={620} ry={420} c="#cfc8bd" o={0.45} />
-      <circle cx={SUN_P[0]} cy={SUN_P[1]} r={78} fill="#d8d3ca" opacity={0.4} />
+      {/* night: a pale moon where the sunset sun was, half hidden by smoke */}
+      <Light id={`${id}sun`} x={SUN_P[0]} y={SUN_P[1] - 120} rx={520} ry={420} c="#b9c8de" o={0.3} />
+      <circle cx={SUN_P[0]} cy={SUN_P[1] - 120} r={62} fill="#dfe6ef" opacity={0.5} />
+      {/* fires burning beyond the ridge: the one warm light of the night */}
+      <Light id={`${id}fgT`} x={TREE_X - 40} y={1250} rx={620} ry={260} c="#ff8c3c" o={0.9} /><Light id={`${id}fgT2`} x={TREE_X - 40} y={1290} rx={300} ry={110} c="#ffb070" o={0.7} />
       {/* fires behind the ridges and their smoke columns */}
-      {[[-260, 1240], [820, 1170], [1500, 1220]].map(([x, y], i) => <g key={i}><Light id={`${id}fg${i}`} x={x} y={y} rx={340} ry={160} c="#e9c8a6" o={0.45} /><Smoke f={f + i * 30} x={x} y={y + 20} id={`${id}s${i}`} s={2.4} o={0.65} seed={3 + i * 5} /></g>)}
+      {[[-260, 1240], [820, 1170], [1500, 1220]].map(([x, y], i) => <g key={i}><Light id={`${id}fg${i}`} x={x} y={y} rx={420} ry={190} c="#ff9a4a" o={0.75} /><Smoke f={f + i * 30} x={x} y={y + 20} id={`${id}s${i}`} s={2.4} o={0.65} seed={3 + i * 5} /></g>)}
       <g filter={`url(#${id}b2)`} opacity={0.6}>{[[640, 520, 420], [100, 760, 360], [1100, 880, 380], [420, 980, 460]].map(([x, y, w], i) => <ellipse key={i} cx={x + f * 0.2 + Math.sin(i) * 20} cy={y} rx={w} ry={w * 0.22} fill="#4a4d50" />)}</g>
-      <path d={HILL_FAR} fill="#4b4c4d" />
-      {[-200, 120, 260, 640, 980, 1320].map((x, i) => <g key={x}><path d={`M${x - 5},${1258 - (i % 2) * 34} L${x - 3},${1196 - (i % 2) * 34} L${x + 4},${1214 - (i % 2) * 34} L${x + 5},${1258 - (i % 2) * 34} Z`} fill="#2e3033" /></g>)}
-      <path d={HILL_NEAR} fill="#3e3e3d" />
+      <path d={HILL_FAR} fill="#1b2130" /><path d={HILL_FAR.split(" L")[0]} stroke="#c8703a" strokeWidth={5} fill="none" opacity={0.45} />
+      {[-200, 120, 260, 640, 980, 1320].map((x, i) => <g key={x}><path d={`M${x - 5},${1258 - (i % 2) * 34} L${x - 3},${1196 - (i % 2) * 34} L${x + 4},${1214 - (i % 2) * 34} L${x + 5},${1258 - (i % 2) * 34} Z`} fill="#0c0f15" /></g>)}
+      <path d={HILL_NEAR} fill="#151a24" /><path d={HILL_NEAR.split(" L")[0]} stroke="#a85e34" strokeWidth={4} fill="none" opacity={0.35} />
       {/* the wire fence along the far edge */}
       {Array.from({ length: 12 }).map((_, i) => { const x = WX0 + 60 + i * 220; return <g key={`w${i}`}><path d={`M${x},${F_GARDEN + 6} L${x + (i % 3 - 1) * 8},${F_GARDEN - 80}`} stroke="#1c1d1f" strokeWidth={9} strokeLinecap="round" /></g>; })}
       {[0, 1, 2].map((k) => <path key={`l${k}`} d={Array.from({ length: 11 }).map((_, i) => { const x = WX0 + 60 + i * 220, y = F_GARDEN - 70 + k * 24; return `${i ? `Q${x - 110},${y + 18}` : "M"} ${x},${y}`; }).join(" ")} stroke="#232426" strokeWidth={3} fill="none" />)}
@@ -241,8 +243,8 @@ export const AshFall10: React.FC<{ f: number; n?: number }> = ({ f, n = 60 }) =>
 /** light of the field; pass the camera so the world-placed glows follow it */
 export const FieldLight10: React.FC<{ f?: number }> = ({ f = 0 }) => (
   <g>
-    <rect width={W} height={H} fill="#5f7590" opacity={0.14} style={{ mixBlendMode: "multiply" }} />
-    <MotivatedLight id="bf10" x={180} y={300} color={COLD10} core={0.01} pool={900} intensity={0.3} />
+    <rect width={W} height={H} fill="#34507a" opacity={0.42} style={{ mixBlendMode: "multiply" }} />
+    <MotivatedLight id="bf10" x={180} y={300} color={COLD10} core={0.01} pool={900} intensity={0.18} />
     <AshFall10 f={f} /><Vignette id="bf10v" v={0.6} />
   </g>
 );

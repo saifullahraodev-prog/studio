@@ -57,6 +57,7 @@ import { Day08SetFull } from "../engine/quiet/day08-sets";
 import { Day09SetFull } from "../engine/quiet/day09-sets";
 import { Day10SetFull } from "../engine/quiet/day10-sets";
 import { D10PB_H, D10PB_W, Day10PropsBoard } from "../engine/quiet/day10-props";
+import { D10CS_H, D10CS_W, Day10CastSheet } from "../engine/quiet/day10-cast";
 import { D9M_FRAMES, Day09Motion } from "../engine/quiet/day09-motion";
 import { DEBUG_OVERLAY, Day09Film, FILM_FRAMES } from "../engine/quiet/day09-film";
 import { Day07Grave, GRAVE_FRAMES } from "../engine/quiet/day07-grave";
@@ -292,6 +293,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Day09SetFull" component={Day09SetFull} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ i: 0, cast: true }} />
       <Composition id="Day10SetFull" component={Day10SetFull} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ i: 0 }} />
       <Composition id="Day10Props" component={Day10PropsBoard} durationInFrames={1} fps={30} width={D10PB_W} height={D10PB_H} />
+      <Composition id="Day10Cast" component={Day10CastSheet} durationInFrames={1} fps={30} width={D10CS_W} height={D10CS_H} />
       <Composition id="Day09Motion" component={Day09Motion} durationInFrames={D9M_FRAMES} fps={60} width={1080} height={1920} defaultProps={{ only: -1 }} />
       <Composition id="Day09Film" component={Day09Film} durationInFrames={FILM_FRAMES} fps={60} width={1080} height={1920} defaultProps={{ debug: DEBUG_OVERLAY, from: 0 }} />
       <Composition id="Day07Grave" component={Day07Grave} durationInFrames={GRAVE_FRAMES} fps={60} width={1080} height={1920} />
