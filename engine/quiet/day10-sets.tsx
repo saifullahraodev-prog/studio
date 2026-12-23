@@ -1,36 +1,44 @@
-// Day 10 ("LAST THOUGHT") background sets. 1080x1920, empty of people.
-// The garden is the ONLY coloured world in the channel (owner 2026-12-23): low gold sun, green grass, pink blossom.
-// The battlefield is our usual gray world (cold blue-gray light, smoke, ash); red is kept for the wound and the ribbon.
-// The lying shot and the hard cut are seen from straight ABOVE, so both overhead sets share one world plane:
-//   world = 4320 x 7680 (4 x the frame), the couple lies at the centre (CX, CY). TopCam s = 1 is the close shot,
-//   s = 0.25 shows the whole battlefield (the pull-back ends there). Same camera + same spot = the cut matches exactly.
-// Sets:
-//   GardenWide  side view, the spin: low sun up left, blossom tree right, meadow          + GardenLight10
-//   GardenBokeh the ribbon close-up: the same garden, out of focus, warm bokeh            + BokehLight10
-//   GardenTop   overhead grass: tufts, clover, daisies, petals, sun dapples under leaves   + TopSunLight10
-//   FieldTop    overhead mud: ruts, puddles, craters, wire, planks, drifting smoke, ash    + FieldTopLight10
+// Day 10 ("LAST THOUGHT") background sets, v2 (owner 2026-12-23: low side view for the lying shot and the cut; a sharper
+// sunset + blossom behind the ribbon close-up). 1080x1920, empty of people.
+// The garden is the ONLY coloured world in the channel: a low sunset sun, green meadow, pink blossom.
+// The battlefield is its gray TWIN: the same hills, the same tree (shattered, no blossom), the same sun spot (a pale disc
+// in the smoke), mounds where the bushes were. So at the hard cut the frame stays identical and only the world changes.
+// One world in screen units (SideCam s = 1 = the spin shot). The couple lies at SPOT; the close lying shot is
+// SideCam CLOSE; the battlefield pull-back zooms from CLOSE out to WIDE (whole field, sky and smoke).
+// Sets:  Garden (+ GardenLight10)   GardenBokeh (+ BokehLight10)   Field (+ FieldLight10)
+//        GrassFore / MudFore = blurred near-ground layer in front of the camera for the close shot (screen space)
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { rng, W, H } from "./kit";
 import { Light, Vignette, ink } from "./day01-sets";
 import { MotivatedLight } from "./lighting";
+import { Smoke as FireSmoke } from "./day05-sets";
 
 type P = { f?: number; id?: string };
 const Grad: React.FC<{ id: string; stops: [number, string, number?][]; x2?: number; y2?: number }> = ({ id, stops, x2 = 0, y2 = 1 }) => (
   <linearGradient id={id} x1="0" y1="0" x2={x2} y2={y2}>{stops.map(([o, c, a], i) => <stop key={i} offset={o} stopColor={c} stopOpacity={a ?? 1} />)}</linearGradient>
 );
 const Blur: React.FC<{ id: string; s: number }> = ({ id, s }) => <filter id={id} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={s} /></filter>;
+const blob = (r: () => number, rx: number, ry: number, n = 11, j = 0.28) => { const pts = Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2, k = 1 - j + r() * j * 2; return [Math.cos(a) * rx * k, Math.sin(a) * ry * k]; });
+  return pts.map((p, i) => { const q = pts[(i + 1) % n]; return `${i ? "" : `M${((p[0] + pts[n - 1][0]) / 2).toFixed(1)},${((p[1] + pts[n - 1][1]) / 2).toFixed(1)}`} Q${p[0].toFixed(1)},${p[1].toFixed(1)} ${((p[0] + q[0]) / 2).toFixed(1)},${((p[1] + q[1]) / 2).toFixed(1)}`; }).join(" ") + " Z"; };
 
-export const SUN10 = "#ffe7b0", COLD10 = "#c9d4e2", RIBBON = "#e0262f";
-export const WW = 4320, WH = 7680, CX = WW / 2, CY = WH / 2;
+export const SUN10 = "#ffd9a0", COLD10 = "#c9d4e2", RIBBON = "#e0262f";
+/** world layout shared by both twins */
+export const F_GARDEN = 1430;                         // the far edge of the meadow (ground line at the hills)
+export const SUN_P: [number, number] = [380, 1180];   // low sunset sun, just above the hills
+export const TREE_X = 1010, SPOT: [number, number] = [560, 1640];
+export const CLOSE = { s: 2.6, cx: 560, cy: 1518 }, WIDE = { s: 0.9, cx: 540, cy: 1060 };
+const WX0 = -700, WX1 = 1800, WY0 = -300, WY1 = 2500;   // drawn area (room for the pull-back)
+const HILL_FAR = "M-700,1290 Q-400,1200 -100,1250 Q160,1130 360,1200 Q560,1260 760,1150 Q920,1080 1100,1180 Q1400,1240 1800,1170 L1800,1500 L-700,1500 Z";
+const HILL_NEAR = "M-700,1380 Q-300,1300 0,1350 Q240,1270 480,1340 Q740,1410 1100,1300 Q1450,1250 1800,1330 L1800,1520 L-700,1520 Z";
+const BUSHES: [number, number, number][] = [[90, F_GARDEN + 40, 260], [720, F_GARDEN + 24, 200], [-280, F_GARDEN + 60, 300], [1400, F_GARDEN + 50, 280]];
 
-/** overhead camera: s = zoom (1 = close), centred on world point (cx, cy) */
-export const TopCam: React.FC<{ s: number; cx?: number; cy?: number; children: React.ReactNode }> = ({ s, cx = CX, cy = CY, children }) => (
+/** side camera: s = zoom, centred on world point (cx, cy) */
+export const SideCam: React.FC<{ s: number; cx: number; cy: number; children: React.ReactNode }> = ({ s, cx, cy, children }) => (
   <g transform={`translate(${W / 2} ${H / 2}) scale(${s}) translate(${-cx} ${-cy})`}>{children}</g>
 );
 
-/* ================= GARDEN, side view (the spin) ================= */
-export const F_GARDEN = 1500;
+/* ================= GARDEN (the spin, and low and close for the lying shot) ================= */
 const Petals: React.FC<{ f: number; n?: number; seed?: number; x0?: number; x1?: number; y0?: number; y1?: number; s?: number }> = ({ f, n = 26, seed = 7, x0 = 0, x1 = W, y0 = 0, y1 = H, s = 1 }) => {
   const r = rng(seed), w = x1 - x0, h = y1 - y0;
   return <g>{Array.from({ length: n }).map((_, i) => {
@@ -72,195 +80,189 @@ const GrassBlades: React.FC<{ y: number; n: number; seed: number; h: number; c: 
   const r = rng(seed);
   return <g>{Array.from({ length: n }).map((_, i) => { const x = x0 + r() * (x1 - x0), hh = h * (0.5 + r() * 0.7), lean = (r() - 0.5) * 30 + 8 * Math.sin(f * 0.04 + x * 0.01); return <path key={i} d={`M${x - 6},${y} Q${x + lean * 0.4},${y - hh * 0.6} ${x + lean},${y - hh} Q${x + lean * 0.3 + 3},${y - hh * 0.5} ${x + 6},${y} Z`} fill={c} />; })}</g>;
 };
-export const SetGardenWide: React.FC<P> = ({ f = 0, id = "gw" }) => (
+/** grass blades scattered over a depth band (each blade on its own baseline), sized by depth: no rows, no edges */
+const GrassScatter: React.FC<{ f: number; y0: number; y1: number; n: number; seed: number; x0?: number; x1?: number }> = ({ f, y0, y1, n, seed, x0 = WX0, x1 = WX1 }) => {
+  const r = rng(seed), cs = ["#5d9c48", "#4b8a3d", "#76b05a", "#3f7a35"];
+  const bl = Array.from({ length: n }, () => ({ x: x0 + r() * (x1 - x0), y: y0 + r() * (y1 - y0), k: r(), c: cs[Math.floor(r() * 4)], l: (r() - 0.5) * 26 })).sort((a, b) => a.y - b.y);
+  return <g>{bl.map((b, i) => { const d = Math.max(0.12, (b.y - F_GARDEN) / (H - F_GARDEN)), hh = (10 + b.k * 16) * d * 2.2, w = 2.6 * d * 2, lean = b.l * d + 4 * Math.sin(f * 0.04 + b.x * 0.02);
+    return <path key={i} d={`M${b.x - w},${b.y} Q${b.x + lean * 0.4},${b.y - hh * 0.6} ${b.x + lean},${b.y - hh} Q${b.x + lean * 0.3 + w * 0.5},${b.y - hh * 0.5} ${b.x + w},${b.y} Z`} fill={b.c} />; })}</g>;
+};
+/** depth scale on the meadow: 0 at the far edge, ~1 at the bottom of the spin frame */
+const depth = (y: number) => Math.max(0.12, (y - F_GARDEN) / (H - F_GARDEN));
+export const SetGarden: React.FC<P> = ({ f = 0, id = "gw" }) => (
   <g>
-    <defs><Grad id={`${id}sk`} stops={[[0, "#f4c98f"], [0.35, "#f9e2b8"], [0.7, "#eef0d6"]]} /><Grad id={`${id}gr`} stops={[[0, "#7fb865"], [1, "#3f7a3a"]]} /><Blur id={`${id}b`} s={6} /></defs>
-    <rect width={W} height={H} fill={`url(#${id}sk)`} />
-    <Light id={`${id}sun`} x={210} y={560} rx={760} ry={680} c="#fff4d2" o={0.95} />
-    <circle cx={210} cy={560} r={92} fill="#fff8e4" /><circle cx={210} cy={560} r={130} fill="#fff1c8" opacity={0.4} />
-    {/* soft clouds, lit gold from below-left */}
-    <g opacity={0.75} filter={`url(#${id}b)`}>{[[640, 380, 190], [900, 620, 150], [360, 860, 210]].map(([x, y, w], i) => <ellipse key={i} cx={x + Math.sin(f * 0.006 + i) * 16} cy={y} rx={w} ry={w * 0.22} fill="#fff6e6" />)}</g>
-    {/* far hills, hazy blue-green, then nearer green */}
-    <path d="M-20,1230 Q160,1110 360,1170 Q560,1230 760,1120 Q920,1040 1100,1150 L1100,1400 L-20,1400 Z" fill="#a9c9a4" opacity={0.85} />
-    <path d="M-20,1330 Q240,1220 480,1300 Q740,1380 1100,1260 L1100,1460 L-20,1460 Z" fill="#8ab67c" />
-    {/* a row of small trees on the far hill */}
-    {[120, 260, 640, 980].map((x, i) => <g key={x}><rect x={x - 5} y={1240 - (i % 2) * 30} width={10} height={44} fill="#6e6250" /><circle cx={x} cy={1226 - (i % 2) * 30} r={34} fill={i % 2 ? "#79a86a" : "#e9b6c2"} opacity={0.9} /></g>)}
-    <BlossomTree x={1010} y={F_GARDEN - 10} s={0.82} />
-    <rect y={F_GARDEN - 70} width={W} height={H - F_GARDEN + 70} fill={`url(#${id}gr)`} />
-    <path d={`M-20,${F_GARDEN - 70} Q300,${F_GARDEN - 110} 560,${F_GARDEN - 76} Q840,${F_GARDEN - 44} 1100,${F_GARDEN - 90}`} {...ink(5)} fill="none" />
-    <GrassBlades y={F_GARDEN - 66} n={90} seed={3} h={34} c="#6aa556" f={f} />
-    <Bush x={90} y={F_GARDEN - 30} w={260} seed={5} /><Bush x={720} y={F_GARDEN - 46} w={200} seed={9} fl="#ffd3dc" />
+    <defs><Grad id={`${id}sk`} stops={[[0, "#c98a86"], [0.35, "#efb08a"], [0.6, "#f8d39c"], [0.68, "#ffe6b6"]]} /><Grad id={`${id}gr`} stops={[[0, "#9cbd5f"], [0.25, "#6fa652"], [1, "#336a31"]]} /><Blur id={`${id}b`} s={6} /></defs>
+    <rect x={WX0} y={WY0} width={WX1 - WX0} height={WY1 - WY0} fill={`url(#${id}sk)`} />
+    <Light id={`${id}sun`} x={SUN_P[0]} y={SUN_P[1]} rx={900} ry={620} c="#fff0c8" o={0.95} />
+    <circle cx={SUN_P[0]} cy={SUN_P[1]} r={150} fill="#fff1c8" opacity={0.35} /><circle cx={SUN_P[0]} cy={SUN_P[1]} r={78} fill="#fffaea" />
+    {/* long sunset clouds, gold underneath */}
+    <g filter={`url(#${id}b)`}>{[[640, 520, 260], [100, 760, 230], [900, 880, 200], [420, 980, 300], [1300, 700, 260]].map(([x, y, w], i) => <g key={i}><ellipse cx={x + Math.sin(f * 0.006 + i) * 16} cy={y} rx={w} ry={w * 0.13} fill="#f7c7b0" opacity={0.8} /><ellipse cx={x + 10 + Math.sin(f * 0.006 + i) * 16} cy={y + w * 0.07} rx={w * 0.85} ry={w * 0.06} fill="#ffe5b4" opacity={0.9} /></g>)}</g>
+    <path d={HILL_FAR} fill="#c9a9a6" opacity={0.75} />
+    {[-200, 120, 260, 640, 980, 1320].map((x, i) => <g key={x}><rect x={x - 5} y={1214 - (i % 2) * 34} width={10} height={44} fill="#8a6f66" /><circle cx={x} cy={1200 - (i % 2) * 34} r={32} fill={i % 2 ? "#a2b07a" : "#eab3bd"} opacity={0.9} /></g>)}
+    <path d={HILL_NEAR} fill="#93b66e" />
+    <path d={HILL_NEAR.split(" L")[0]} stroke="#ffe2a6" strokeWidth={8} fill="none" opacity={0.7} />
+    <BlossomTree x={TREE_X} y={F_GARDEN + 60} s={0.82} />
+    <rect x={WX0} y={F_GARDEN} width={WX1 - WX0} height={WY1 - F_GARDEN} fill={`url(#${id}gr)`} />
+    <path d={`M${WX0},${F_GARDEN} Q300,${F_GARDEN - 30} 560,${F_GARDEN - 6} Q840,${F_GARDEN + 16} ${WX1},${F_GARDEN - 20}`} {...ink(5)} fill="none" />
+    <GrassBlades y={F_GARDEN + 4} n={160} seed={3} h={30} c="#7cb25a" f={f} x0={WX0} x1={WX1} />
+    {BUSHES.map(([x, y, w], i) => <Bush key={i} x={x} y={y} w={w} seed={5 + i * 4} fl={i % 2 ? "#ffd3dc" : "#f29bb5"} />)}
     {/* meadow flowers in depth: small far, big near */}
-    {Array.from({ length: 60 }).map((_, i) => { const r = rng(i * 13 + 5); const y = F_GARDEN - 40 + r() ** 1.6 * (H - F_GARDEN + 20), k = 0.5 + (y - F_GARDEN) / 400, x = r() * W, c = ["#f29bb5", "#fff7f2", "#ffd75e"][i % 3];
+    {Array.from({ length: 140 }).map((_, i) => { const r = rng(i * 13 + 5); const y = F_GARDEN + 10 + r() ** 1.5 * (WY1 - F_GARDEN), k = depth(y) * 1.3, x = WX0 + r() * (WX1 - WX0), c = ["#f29bb5", "#fff7f2", "#ffd75e"][i % 3];
       return <g key={i}><path d={`M${x},${y} l0,${-18 * k}`} stroke="#3e7a36" strokeWidth={3 * k} /><circle cx={x} cy={y - 20 * k} r={8 * k} fill={c} stroke="#7a5a4a" strokeWidth={1.5 * k} /><circle cx={x} cy={y - 20 * k} r={3 * k} fill={c === "#ffd75e" ? "#e39a3a" : "#ffd75e"} /></g>; })}
-    <GrassBlades y={H + 10} n={70} seed={8} h={120} c="#356c31" f={f} />
-    <Petals f={f} n={30} />
-    <Vignette id={id} v={0.28} />
+    {/* the patch where they lie: fine grass and a few flowers, small in the world, big in the close shot */}
+    <GrassScatter f={f} y0={SPOT[1] - 160} y1={SPOT[1] + 200} n={900} seed={44} />
+    {Array.from({ length: 18 }).map((_, i) => { const r = rng(i * 7 + 90); const x = SPOT[0] - 300 + r() * 600, y = SPOT[1] - 30 + r() * 120, c = ["#f29bb5", "#fff7f2", "#ffd75e"][i % 3]; return <g key={`n${i}`}><path d={`M${x},${y} q2,-8 0,-14`} stroke="#3e7a36" strokeWidth={2} fill="none" /><circle cx={x} cy={y - 15} r={4.5} fill={c} stroke="#7a5a4a" strokeWidth={1} /><circle cx={x} cy={y - 15} r={1.6} fill="#e39a3a" /></g>; })}
+    <GrassBlades y={WY1} n={140} seed={8} h={150} c="#2f622c" f={f} x0={WX0} x1={WX1} />
+    <Petals f={f} n={40} x0={WX0} x1={WX1} y0={WY0} y1={WY1} />
+    <Petals f={f} n={14} seed={61} x0={SPOT[0] - 260} x1={SPOT[0] + 260} y0={SPOT[1] - 400} y1={SPOT[1] + 200} s={0.4} />
   </g>
 );
 export const GardenLight10: React.FC<{ f?: number }> = ({ f = 0 }) => (
-  <g><MotivatedLight id="gw10" x={210} y={560} color={SUN10} core={0.01} pool={760} intensity={0.55} flicker={0.15 + 0.1 * Math.sin(f * 0.02)} />
-    <MotivatedLight id="gw10g" x={300} y={F_GARDEN - 40} color="#ffd9a0" core={0.01} pool={520} intensity={0.3} /></g>
+  <g><MotivatedLight id="gw10" x={SUN_P[0]} y={SUN_P[1]} color={SUN10} core={0.01} pool={760} intensity={0.55} flicker={0.15 + 0.1 * Math.sin(f * 0.02)} /></g>
+);
+/** close shot only: soft out-of-focus grass blades right in front of the camera */
+export const GrassFore: React.FC<{ f: number; o?: number }> = ({ f, o = 1 }) => (
+  <g opacity={o}><defs><Blur id="gfb" s={9} /></defs><g filter="url(#gfb)"><GrassBlades y={H + 40} n={46} seed={71} h={420} c="#2c5a28" f={f} /><GrassBlades y={H + 40} n={20} seed={72} h={300} c="#4f8c3c" f={f} /></g>
+    {[[90, 1720, "#f29bb5"], [980, 1660, "#fff7f2"]].map(([x, y, c], i) => <g key={i} filter="url(#gfb)"><path d={`M${x},${H} L${x},${y}`} stroke="#2c5a28" strokeWidth={14} /><circle cx={x as number} cy={y as number} r={46} fill={c as string} opacity={0.85} /></g>)}</g>
 );
 
-/* ================= GARDEN, out-of-focus background for the ribbon close-up ================= */
+/* ================= GARDEN behind the ribbon close-up: the sunset, blossom branches framing the top ================= */
+const Branch: React.FC<{ x: number; y: number; a: number; s: number; seed: number }> = ({ x, y, a, s, seed }) => {
+  const r = rng(seed);
+  const pts = Array.from({ length: 7 }, (_, i) => [i * 120, Math.sin(i * 0.9) * 30 + i * 18] as [number, number]);
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`}>
+      <path d={`M${pts.map((p) => p.join(",")).join(" L")}`} stroke="#3e2c26" strokeWidth={30} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={`M${pts.map((p) => p.join(",")).join(" L")}`} stroke="#6b5040" strokeWidth={20} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      {pts.slice(1).map((p, i) => <path key={`t${i}`} d={`M${p[0]},${p[1]} q40,${i % 2 ? 50 : -50} 90,${i % 2 ? 70 : -60}`} stroke="#5a4236" strokeWidth={10} fill="none" strokeLinecap="round" />)}
+      {Array.from({ length: 46 }).map((_, i) => { const p = pts[1 + Math.floor(r() * 6)], fx = p[0] + (r() - 0.4) * 140, fy = p[1] + (r() - 0.5) * 120, rr = 13 + r() * 9;
+        return <g key={i} transform={`translate(${fx} ${fy}) rotate(${r() * 72})`}>{[0, 72, 144, 216, 288].map((k) => <ellipse key={k} cx={0} cy={-rr * 0.75} rx={rr * 0.55} ry={rr * 0.8} fill={i % 4 ? "#f6b6c6" : "#fde3e9"} stroke="#c47a90" strokeWidth={2} transform={`rotate(${k})`} />)}<circle r={rr * 0.3} fill="#ffd36a" /></g>; })}
+    </g>
+  );
+};
 export const SetGardenBokeh: React.FC<P> = ({ f = 0, id = "gb" }) => {
   const r = rng(77);
   return (
     <g>
-      <defs><Grad id={`${id}bg`} stops={[[0, "#f3d29e"], [0.5, "#c9d79f"], [1, "#5f9550"]]} /><Blur id={`${id}b`} s={22} /><Blur id={`${id}b2`} s={5} /></defs>
+      <defs><Grad id={`${id}bg`} stops={[[0, "#d98f86"], [0.38, "#f4b98c"], [0.56, "#ffe1a8"], [0.6, "#c9b27c"], [1, "#4f8a45"]]} /><Blur id={`${id}b`} s={4} /><Blur id={`${id}b2`} s={10} /></defs>
       <rect width={W} height={H} fill={`url(#${id}bg)`} />
-      <g filter={`url(#${id}b)`}>
-        <ellipse cx={180} cy={420} rx={420} ry={380} fill="#fff1cc" opacity={0.9} />
-        <ellipse cx={900} cy={560} rx={360} ry={300} fill="#f2b3c2" opacity={0.85} />
-        <ellipse cx={760} cy={300} rx={260} ry={200} fill="#f7c6d1" opacity={0.8} />
-        <rect x={-50} y={1200} width={W + 100} height={800} fill="#4f8a45" />
-        <ellipse cx={300} cy={1320} rx={320} ry={160} fill="#7fb468" />
-      </g>
-      {/* bokeh discs: warm sun sparkles and pink blossom */}
-      <g filter={`url(#${id}b2)`}>{Array.from({ length: 34 }).map((_, i) => { const x = r() * W, y = r() * 1300, rr = 26 + r() * 60, c = r() < 0.55 ? "#fff6dc" : "#ffd0da"; return <circle key={i} cx={x + Math.sin(f * 0.01 + i) * 10} cy={y} r={rr} fill={c} opacity={0.22 + r() * 0.3} stroke="#ffffff" strokeOpacity={0.35} strokeWidth={3} />; })}</g>
-      <Petals f={f} n={12} s={1.8} seed={21} />
-      <Vignette id={id} v={0.35} />
+      {/* the big low sun right behind where the hands will be */}
+      <Light id={`${id}sun`} x={540} y={1030} rx={900} ry={760} c="#fff1c6" o={1} />
+      <circle cx={540} cy={1060} r={210} fill="#fff4d4" opacity={0.4} /><circle cx={540} cy={1060} r={130} fill="#fffbee" />
+      {/* soft hills on the horizon, lit gold on top */}
+      <g filter={`url(#${id}b)`}><path d="M-40,1110 Q180,1020 400,1080 Q620,1140 820,1050 Q960,1000 1120,1060 L1120,1300 L-40,1300 Z" fill="#c8a38f" opacity={0.85} /><path d="M-40,1180 Q300,1110 560,1170 Q820,1230 1120,1150 L1120,1400 L-40,1400 Z" fill="#8fae6a" /></g>
+      <rect y={1300} width={W} height={H - 1300} fill="#5e9a4c" filter={`url(#${id}b2)`} />
+      {/* sun rays through the branches */}
+      <g opacity={0.22}>{[-62, -38, -14, 12, 36, 58].map((a, i) => <path key={i} d={`M540,1060 L${540 + Math.sin(((a - 4) * Math.PI) / 180) * 1600},${1060 - Math.cos(((a - 4) * Math.PI) / 180) * 1600} L${540 + Math.sin(((a + 4) * Math.PI) / 180) * 1600},${1060 - Math.cos(((a + 4) * Math.PI) / 180) * 1600} Z`} fill="#fff3d0" opacity={0.6 + 0.4 * Math.sin(f * 0.03 + i)} />)}</g>
+      {/* blossom branches framing the top: sharp, the near one a little soft */}
+      <Branch x={1180} y={140} a={168} s={1.1} seed={3} />
+      <Branch x={-120} y={420} a={-18} s={0.9} seed={8} />
+      <g filter={`url(#${id}b)`}><Branch x={1240} y={560} a={196} s={1.3} seed={12} /></g>
+      {/* petals glowing in the light, and a few floating sparkles */}
+      <Petals f={f} n={22} s={1.7} seed={21} />
+      {Array.from({ length: 24 }).map((_, i) => { const x = r() * W, y = 300 + r() * 1300; return <circle key={i} cx={x + Math.sin(f * 0.02 + i) * 14} cy={y - (f * 0.3) % 60} r={3 + r() * 4} fill="#fff8e0" opacity={0.5 + 0.4 * Math.sin(f * 0.07 + i)} />; })}
+      <Vignette id={id} v={0.32} />
     </g>
   );
 };
-export const BokehLight10: React.FC<{ f?: number }> = () => <MotivatedLight id="gb10" x={160} y={400} color={SUN10} core={0.01} pool={820} intensity={0.45} />;
+export const BokehLight10: React.FC<{ f?: number }> = () => <MotivatedLight id="gb10" x={540} y={1060} color={SUN10} core={0.01} pool={860} intensity={0.45} />;
 
-/* ================= GARDEN, from above (they lie face to face here) ================= */
-const GX0 = CX - 900, GX1 = CX + 900, GY0 = CY - 1400, GY1 = CY + 1400;   // drawn area: room for a slow zoom
-export const SetGardenTop: React.FC<P> = ({ f = 0, id = "gt" }) => {
-  const r = rng(101);
-  const tufts = Array.from({ length: 2200 }, () => ({ x: GX0 + r() * (GX1 - GX0), y: GY0 + r() * (GY1 - GY0), k: r(), a: r() * 360 }));
-  return (
-    <g>
-      <defs><radialGradient id={`${id}g`} cx="0.35" cy="0.3" r="0.9"><stop offset="0" stopColor="#86c06a" /><stop offset="0.6" stopColor="#5f9c4c" /><stop offset="1" stopColor="#3f7836" /></radialGradient><Blur id={`${id}b`} s={30} /></defs>
-      <rect x={GX0} y={GY0} width={GX1 - GX0} height={GY1 - GY0} fill={`url(#${id}g)`} />
-      {/* big soft patches of lighter / darker grass */}
-      <g filter={`url(#${id}b)`} opacity={0.55}>{Array.from({ length: 26 }).map((_, i) => <ellipse key={i} cx={GX0 + r() * (GX1 - GX0)} cy={GY0 + r() * (GY1 - GY0)} rx={120 + r() * 220} ry={80 + r() * 140} fill={i % 2 ? "#97cc78" : "#4a8a40"} />)}</g>
-      {/* grass tufts seen from above: little stars of blades */}
-      {tufts.map((t, i) => { const s = 10 + t.k * 16, c = t.k < 0.33 ? "#4c8a3f" : t.k < 0.66 ? "#6eab57" : "#8cc46e";
-        return <path key={i} transform={`translate(${t.x} ${t.y}) rotate(${t.a + 6 * Math.sin(f * 0.03 + i)})`} d={`M0,0 L${-s * 0.5},${-s} M0,0 L${s * 0.15},${-s * 1.2} M0,0 L${s * 0.7},${-s * 0.8} M0,0 L${s * 0.9},${s * 0.1}`} stroke={c} strokeWidth={4} strokeLinecap="round" />; })}
-      {/* clover patches */}
-      {Array.from({ length: 40 }).map((_, i) => { const x = GX0 + r() * (GX1 - GX0), y = GY0 + r() * (GY1 - GY0), s = 9 + r() * 5; return <g key={`c${i}`} transform={`translate(${x} ${y}) rotate(${r() * 360})`}>{[0, 120, 240].map((a) => <circle key={a} cx={Math.cos((a * Math.PI) / 180) * s} cy={Math.sin((a * Math.PI) / 180) * s} r={s} fill="#4f9443" stroke="#2f6a2b" strokeWidth={2} />)}</g>; })}
-      {/* daisies and little pink flowers, open to the sky */}
-      {Array.from({ length: 70 }).map((_, i) => { const x = GX0 + r() * (GX1 - GX0), y = GY0 + r() * (GY1 - GY0), pink = r() < 0.35, s = 8 + r() * 6;
-        return <g key={`d${i}`} transform={`translate(${x} ${y})`}>{Array.from({ length: 8 }).map((_, k) => <ellipse key={k} cx={0} cy={-s} rx={s * 0.42} ry={s * 0.9} fill={pink ? "#f6a9be" : "#fffaf4"} stroke={pink ? "#c26f86" : "#b9b2a6"} strokeWidth={1.5} transform={`rotate(${k * 45})`} />)}<circle r={s * 0.5} fill="#ffcf4a" stroke="#c98b24" strokeWidth={1.5} /></g>; })}
-      {/* fallen blossom petals lying on the grass */}
-      {Array.from({ length: 90 }).map((_, i) => { const x = GX0 + r() * (GX1 - GX0), y = GY0 + r() * (GY1 - GY0), s = 9 + r() * 7; return <ellipse key={`p${i}`} cx={x} cy={y} rx={s} ry={s * 0.55} fill={r() < 0.6 ? "#f6b9c8" : "#fde2e8"} stroke="#c98597" strokeWidth={1.5} transform={`rotate(${r() * 360} ${x} ${y})`} />; })}
-      {/* leaf shadows from the blossom tree above (top right), slowly moving: the sun comes through between them */}
-      <g filter={`url(#${id}b)`} opacity={0.34}>{Array.from({ length: 14 }).map((_, i) => { const x = CX + 120 + r() * 800, y = GY0 + r() * 1300; return <ellipse key={`s${i}`} cx={x + 18 * Math.sin(f * 0.012 + i)} cy={y + 10 * Math.cos(f * 0.01 + i)} rx={110 + r() * 150} ry={70 + r() * 90} fill="#1d3b1a" />; })}</g>
-      {/* falling petals passing over (they are between the camera and the grass) */}
-      <Petals f={f} n={18} seed={33} x0={CX - 600} x1={CX + 600} y0={CY - 1000} y1={CY + 1000} s={1.6} />
-    </g>
-  );
-};
-export const TopSunLight10: React.FC<{ f?: number }> = ({ f = 0 }) => (
-  <g><MotivatedLight id="gt10" x={150} y={420} color={SUN10} core={0.01} pool={900} intensity={0.5} flicker={0.12 * Math.sin(f * 0.02)} /><Vignette id="gt10v" v={0.3} /></g>
-);
-
-/* ================= BATTLEFIELD, from above (the same spot after the cut, then the pull-back) ================= */
-const blob = (r: () => number, rx: number, ry: number, n = 11, j = 0.28) => { const pts = Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2, k = 1 - j + r() * j * 2; return [Math.cos(a) * rx * k, Math.sin(a) * ry * k]; });
-  return pts.map((p, i) => { const q = pts[(i + 1) % n]; return `${i ? "" : `M${((p[0] + pts[n - 1][0]) / 2).toFixed(1)},${((p[1] + pts[n - 1][1]) / 2).toFixed(1)}`} Q${p[0].toFixed(1)},${p[1].toFixed(1)} ${((p[0] + q[0]) / 2).toFixed(1)},${((p[1] + q[1]) / 2).toFixed(1)}`; }).join(" ") + " Z"; };
-const Crater: React.FC<{ x: number; y: number; w: number; id: string; seed: number }> = ({ x, y, w, id, seed }) => {
-  const r = rng(seed);
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${r() * 360})`}>
-      <path d={blob(r, w * 1.5, w * 1.35, 13, 0.3)} fill="#2a2928" opacity={0.45} filter={`url(#${id})`} />
-      {/* thrown-out clods around the hole */}
-      {Array.from({ length: 22 }).map((_, i) => { const a = r() * Math.PI * 2, d = w * (1.05 + r() * 0.8), s = 6 + r() * 16; return <path key={i} transform={`translate(${Math.cos(a) * d} ${Math.sin(a) * d}) rotate(${r() * 360})`} d={blob(r, s, s * 0.7, 6, 0.35)} fill={r() < 0.5 ? "#4b4845" : "#6c6762"} stroke="#1b1a19" strokeWidth={2.5} />; })}
-      <path d={blob(r, w, w * 0.92, 13, 0.16)} fill="#67625d" {...ink(5)} />
-      <path d={blob(r, w * 0.76, w * 0.7, 11, 0.18)} fill="#34312f" />
-      <path d={blob(r, w * 0.5, w * 0.4, 9, 0.25)} fill="#383d42" />
-      <path d={`M${-w * 0.36},${-w * 0.1} Q${-w * 0.1},${-w * 0.24} ${w * 0.2},${-w * 0.16}`} stroke="#9aa6b4" strokeWidth={5} fill="none" opacity={0.4} strokeLinecap="round" />
-    </g>
-  );
-};
-const Puddle: React.FC<{ x: number; y: number; rx: number; ry: number; a: number; seed: number }> = ({ x, y, rx, ry, a, seed }) => {
-  const r = rng(seed);
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${a})`}>
-      <path d={blob(r, rx, ry, 10, 0.3)} fill="#3b4046" stroke="#1d1d1d" strokeWidth={4} />
-      <path d={`M${-rx * 0.5},${-ry * 0.2} L${rx * 0.2},${-ry * 0.35}`} stroke="#9aa3ad" strokeWidth={Math.max(3, ry * 0.12)} strokeLinecap="round" opacity={0.25} />
-    </g>
-  );
-};
-const WireCoil: React.FC<{ x0: number; y0: number; x1: number; y1: number; n?: number }> = ({ x0, y0, x1, y1, n = 16 }) => {
-  const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, px = -uy, py = ux, r = 34;
-  let d = "";
-  for (let i = 0; i <= n * 8; i++) { const t = i / (n * 8), a = t * n * Math.PI * 2; const cx = x0 + dx * t + ux * Math.cos(a) * r * 0.6, cy = y0 + dy * t + uy * Math.cos(a) * r * 0.6; const ox = px * Math.sin(a) * r, oy = py * Math.sin(a) * r; d += `${i ? "L" : "M"}${(cx + ox).toFixed(1)},${(cy + oy).toFixed(1)}`; }
-  return <g><path d={d} stroke="#121212" strokeWidth={6} fill="none" /><path d={d} stroke="#6e6c6a" strokeWidth={2.5} fill="none" /></g>;
-};
-const Plank: React.FC<{ x: number; y: number; w: number; a: number; broken?: boolean }> = ({ x, y, w, a, broken }) => (
-  <g transform={`translate(${x} ${y}) rotate(${a})`}>
-    <path d={broken ? `M0,0 L${w},0 L${w - 16},14 L${w + 4},26 L${w - 10},34 L0,34 Z` : `M0,0 L${w},0 L${w},34 L0,34 Z`} fill="#6d6559" {...ink(4)} />
-    <path d={`M10,11 L${w - 20},11 M18,23 L${w * 0.6},23`} stroke="#4c463e" strokeWidth={3} />
+/* ================= BATTLEFIELD: the garden's gray twin ================= */
+/** the blossom tree's trunk, shattered: same shape and place, the crown blown off */
+const DeadTree: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M-40,0 Q-28,-200 -36,-420 Q-90,-500 -150,-540 L-160,-580 L-126,-548 Q-80,-520 -22,-470 L-34,-560 L-10,-600 L-2,-540 L6,-640 L18,-560 Q60,-600 120,-610 L150,-640 L140,-596 Q90,-560 38,-430 Q28,-200 46,0 Z" fill="#2b2d30" {...ink(6)} />
+    <path d="M-6,-40 Q2,-220 -8,-400" stroke="#4a4d51" strokeWidth={8} fill="none" opacity={0.7} />
+    <path d="M-30,-300 l26,30 M10,-180 l20,-26" stroke="#141517" strokeWidth={4} />
   </g>
 );
-const RX0 = 0, RX1 = WW, RY0 = 0, RY1 = WH;
-export const SetFieldTop: React.FC<P> = ({ f = 0, id = "ft" }) => {
+const Mound: React.FC<{ x: number; y: number; w: number; seed: number }> = ({ x, y, w, seed }) => {
+  const r = rng(seed), h = w * 0.36;
+  return (
+    <g>
+      <path d={`M${x - w / 2 - 20},${y} Q${x - w * 0.4},${y - h} ${x},${y - h * 1.05} Q${x + w * 0.4},${y - h} ${x + w / 2 + 20},${y} Z`} fill="#3d3c3a" {...ink(5)} />
+      {Array.from({ length: 5 }).map((_, i) => <g key={i} transform={`translate(${x - w * 0.42 + i * w * 0.2} ${y - h * (0.25 + 0.5 * Math.sin(((i + 0.5) / 5) * Math.PI))})`}><path d={`M0,0 Q-6,-22 8,-34 Q40,-40 70,-34 Q82,-18 72,0 Q36,6 0,0 Z`} fill={i % 2 ? "#5d5c58" : "#55534f"} {...ink(3)} /></g>)}
+      {Array.from({ length: 10 }).map((_, i) => { const s = 6 + r() * 12; return <path key={`s${i}`} transform={`translate(${x - w / 2 + r() * w} ${y - r() * 8})`} d={blob(r, s, s * 0.7, 6, 0.3)} fill="#4c4a47" stroke="#1b1a19" strokeWidth={2} />; })}
+    </g>
+  );
+};
+const Smoke: React.FC<React.ComponentProps<typeof FireSmoke>> = (p) => <g style={{ filter: "saturate(0.15)" }}><FireSmoke {...p} /></g>;
+export const SetField: React.FC<P> = ({ f = 0, id = "bf" }) => {
   const r = rng(202);
   const rand = (a: number, b: number) => a + r() * (b - a);
-  // keep the couple's spot (CX, CY) clear: plain trampled mud where she lay
-  const away = (x: number, y: number, d = 520) => Math.hypot(x - CX, (y - CY) * 0.7) > d;
-  const pick = (d = 520) => { for (let k = 0; k < 20; k++) { const x = rand(RX0, RX1), y = rand(RY0, RY1); if (away(x, y, d)) return [x, y]; } return [RX0, RY0]; };
+  const dk = (y: number) => Math.max(0.12, (y - F_GARDEN) / (H - F_GARDEN));
+  const nearSpot = (x: number, y: number) => Math.abs(x - SPOT[0]) < 360 && Math.abs(y - SPOT[1]) < 110;
   return (
     <g>
       <defs>
-        <radialGradient id={`${id}g`} cx="0.5" cy="0.5" r="0.75"><stop offset="0" stopColor="#5a5754" /><stop offset="1" stopColor="#3b3a38" /></radialGradient>
-        <Blur id={`${id}b`} s={40} /><Blur id={`${id}b2`} s={14} /><Blur id={`${id}sm`} s={70} />
-        {/* churned mud relief: noise lit from the upper left (the same side as the cold sky light) */}
+        <Grad id={`${id}sk`} stops={[[0, "#15181c"], [0.4, "#31363b"], [0.62, "#615d58"], [0.68, "#7a736b"]]} /><Grad id={`${id}gr`} stops={[[0, "#55524e"], [0.3, "#45423f"], [1, "#24221f"]]} />
+        <Blur id={`${id}b`} s={10} /><Blur id={`${id}b2`} s={24} />
         <filter id={`${id}mud`} x="0" y="0" width="1" height="1" colorInterpolationFilters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves={5} seed={4} result="n" />
-          <feDiffuseLighting in="n" surfaceScale={9} diffuseConstant={1.05} lightingColor="#ffffff" result="l"><feDistantLight azimuth={225} elevation={38} /></feDiffuseLighting>
+          <feTurbulence type="fractalNoise" baseFrequency="0.018 0.05" numOctaves={5} seed={4} result="n" />
+          <feDiffuseLighting in="n" surfaceScale={7} diffuseConstant={1.05} lightingColor="#ffffff"><feDistantLight azimuth={225} elevation={34} /></feDiffuseLighting>
         </filter>
       </defs>
-      <rect x={RX0} y={RY0} width={RX1 - RX0} height={RY1 - RY0} fill={`url(#${id}g)`} />
-      {/* churned mud: big soft dark / light blotches */}
-      <g filter={`url(#${id}b)`} opacity={0.6}>{Array.from({ length: 120 }).map((_, i) => <ellipse key={i} cx={rand(RX0, RX1)} cy={rand(RY0, RY1)} rx={rand(120, 420)} ry={rand(80, 260)} fill={i % 3 ? "#2e2d2c" : "#76726d"} />)}</g>
-      <rect x={RX0} y={RY0} width={RX1 - RX0} height={RY1 - RY0} filter={`url(#${id}mud)`} style={{ mixBlendMode: "overlay" }} opacity={0.75} />
-      {/* wet dark patches and dry pale crust, crisp enough to read in the close shot */}
-      {Array.from({ length: 260 }).map((_, i) => { const x = rand(RX0, RX1), y = rand(RY0, RY1), s = rand(30, 120); return <path key={`w${i}`} transform={`translate(${x} ${y}) rotate(${rand(0, 360)})`} d={blob(r, s, s * rand(0.4, 0.8), 9, 0.35)} fill={i % 3 ? "#363433" : "#77716b"} opacity={i % 3 ? 0.55 : 0.4} />; })}
-      {/* cart ruts: two parallel grooves that wander across the field */}
-      {Array.from({ length: 7 }).map((_, i) => { let x = rand(RX0, RX1), y = rand(RY0, RY1), a = rand(0, Math.PI * 2); const pts: [number, number][] = [[x, y]]; for (let k = 0; k < 9; k++) { a += rand(-0.18, 0.18); x += Math.cos(a) * 220; y += Math.sin(a) * 220; pts.push([x, y]); }
-        const off = (o: number) => pts.map((p, k) => { const q = pts[Math.min(k + 1, pts.length - 1)], pp = pts[Math.max(k - 1, 0)], dx = q[0] - pp[0], dy = q[1] - pp[1], L = Math.hypot(dx, dy) || 1; return `${k ? "L" : "M"}${(p[0] - (dy / L) * o).toFixed(0)},${(p[1] + (dx / L) * o).toFixed(0)}`; }).join(" ");
-        return <g key={`r${i}`}>{[-70, 70].map((o) => <g key={o}><path d={off(o)} stroke="#242322" strokeWidth={26} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={0.6} /><path d={off(o - 16)} stroke="#827c75" strokeWidth={5} fill="none" strokeLinejoin="round" opacity={0.4} /></g>)}</g>; })}
-      {/* shell craters */}
-      {Array.from({ length: 18 }).map((_, i) => { const [x, y] = pick(700); return <Crater key={`k${i}`} x={x} y={y} w={rand(110, 300)} id={`${id}b2`} seed={500 + i} />; })}
-      {/* rain puddles holding the gray sky */}
-      {Array.from({ length: 40 }).map((_, i) => { const [x, y] = pick(380); return <Puddle key={`p${i}`} x={x} y={y} rx={rand(50, 150)} ry={rand(34, 90)} a={rand(0, 180)} seed={700 + i} />; })}
-      {/* clods and stones */}
-      {Array.from({ length: 1400 }).map((_, i) => { const x = rand(RX0, RX1), y = rand(RY0, RY1), s = rand(5, 18), g = r(); return <g key={`s${i}`} transform={`translate(${x} ${y})`}><path d={blob(r, s, s * 0.75, 7, 0.3)} fill={g < 0.5 ? "#4a4846" : "#625e5a"} stroke="#1d1c1b" strokeWidth={2} /><circle cx={-s * 0.3} cy={-s * 0.3} r={s * 0.3} fill="#8a857f" opacity={0.5} /></g>; })}
-      {/* barbed wire coils and broken duckboards */}
-      <WireCoil x0={300} y0={2300} x1={1900} y1={2050} n={22} /><WireCoil x0={2700} y0={5600} x1={4100} y1={5900} n={20} /><WireCoil x0={3300} y0={1300} x1={4300} y1={1900} n={14} />
-      {Array.from({ length: 18 }).map((_, i) => { const [x, y] = pick(600); return <Plank key={`b${i}`} x={x} y={y} w={rand(140, 260)} a={rand(0, 180)} broken={i % 2 === 0} />; })}
-      {/* close to the couple: the mud where they lie, trampled, a few small stones, boot prints */}
-      {Array.from({ length: 10 }).map((_, i) => { const x = CX + rand(-520, 520), y = CY + rand(-760, 760); return <g key={`f${i}`} transform={`translate(${x} ${y}) rotate(${rand(0, 360)})`}><ellipse rx={18} ry={42} fill="#2f2e2d" opacity={0.6} /><ellipse cy={-50} rx={14} ry={16} fill="#2f2e2d" opacity={0.6} /></g>; })}
-      {/* ash lying on the mud */}
-      {Array.from({ length: 500 }).map((_, i) => <circle key={`a${i}`} cx={rand(RX0, RX1)} cy={rand(RY0, RY1)} r={rand(2, 5)} fill="#c2c3c4" opacity={0.35} />)}
-      {/* smoke drifting low over the field: its shadow on the mud, then the smoke itself */}
-      <g filter={`url(#${id}sm)`}>{Array.from({ length: 14 }).map((_, i) => { const x = rand(RX0, RX1), y = rand(RY0, RY1), w = rand(400, 900); return <g key={`m${i}`}><ellipse cx={x + f * 0.6 + 120} cy={y + 160} rx={w} ry={w * 0.45} fill="#141414" opacity={0.25} /><ellipse cx={x + f * 0.6} cy={y} rx={w} ry={w * 0.45} fill="#b7b9bb" opacity={0.3} /></g>; })}</g>
+      <rect x={WX0} y={WY0} width={WX1 - WX0} height={WY1 - WY0} fill={`url(#${id}sk)`} />
+      {/* the sun is still there, a pale disc behind the smoke */}
+      <Light id={`${id}sun`} x={SUN_P[0]} y={SUN_P[1]} rx={620} ry={420} c="#cfc8bd" o={0.45} />
+      <circle cx={SUN_P[0]} cy={SUN_P[1]} r={78} fill="#d8d3ca" opacity={0.4} />
+      {/* fires behind the ridges and their smoke columns */}
+      {[[-260, 1240], [820, 1170], [1500, 1220]].map(([x, y], i) => <g key={i}><Light id={`${id}fg${i}`} x={x} y={y} rx={340} ry={160} c="#e9c8a6" o={0.45} /><Smoke f={f + i * 30} x={x} y={y + 20} id={`${id}s${i}`} s={2.4} o={0.65} seed={3 + i * 5} /></g>)}
+      <g filter={`url(#${id}b2)`} opacity={0.6}>{[[640, 520, 420], [100, 760, 360], [1100, 880, 380], [420, 980, 460]].map(([x, y, w], i) => <ellipse key={i} cx={x + f * 0.2 + Math.sin(i) * 20} cy={y} rx={w} ry={w * 0.22} fill="#4a4d50" />)}</g>
+      <path d={HILL_FAR} fill="#4b4c4d" />
+      {[-200, 120, 260, 640, 980, 1320].map((x, i) => <g key={x}><path d={`M${x - 5},${1258 - (i % 2) * 34} L${x - 3},${1196 - (i % 2) * 34} L${x + 4},${1214 - (i % 2) * 34} L${x + 5},${1258 - (i % 2) * 34} Z`} fill="#2e3033" /></g>)}
+      <path d={HILL_NEAR} fill="#3e3e3d" />
+      {/* the wire fence along the far edge */}
+      {Array.from({ length: 12 }).map((_, i) => { const x = WX0 + 60 + i * 220; return <g key={`w${i}`}><path d={`M${x},${F_GARDEN + 6} L${x + (i % 3 - 1) * 8},${F_GARDEN - 80}`} stroke="#1c1d1f" strokeWidth={9} strokeLinecap="round" /></g>; })}
+      {[0, 1, 2].map((k) => <path key={`l${k}`} d={Array.from({ length: 11 }).map((_, i) => { const x = WX0 + 60 + i * 220, y = F_GARDEN - 70 + k * 24; return `${i ? `Q${x - 110},${y + 18}` : "M"} ${x},${y}`; }).join(" ")} stroke="#232426" strokeWidth={3} fill="none" />)}
+      <DeadTree x={TREE_X} y={F_GARDEN + 60} s={0.82} />
+      <rect x={WX0} y={F_GARDEN} width={WX1 - WX0} height={WY1 - F_GARDEN} fill={`url(#${id}gr)`} />
+      <rect x={WX0} y={F_GARDEN} width={WX1 - WX0} height={WY1 - F_GARDEN} filter={`url(#${id}mud)`} style={{ mixBlendMode: "overlay" }} opacity={0.7} />
+      <path d={`M${WX0},${F_GARDEN} Q300,${F_GARDEN - 30} 560,${F_GARDEN - 6} Q840,${F_GARDEN + 16} ${WX1},${F_GARDEN - 20}`} {...ink(5)} fill="none" />
+      {BUSHES.map(([x, y, w], i) => <Mound key={i} x={x} y={y} w={w} seed={9 + i} />)}
+      {/* shell holes in depth (flattened by the low camera), puddles holding the gray sky */}
+      {Array.from({ length: 14 }).map((_, i) => { const y = F_GARDEN + 40 + r() ** 1.3 * (WY1 - F_GARDEN - 40), k = dk(y), x = rand(WX0, WX1); if (nearSpot(x, y)) return null; const w = 170 * k + 40;
+        return <g key={`c${i}`}><ellipse cx={x} cy={y} rx={w * 1.2} ry={w * 0.22} fill="#5e5a55" {...ink(4)} /><ellipse cx={x} cy={y + w * 0.03} rx={w} ry={w * 0.16} fill="#1f1e1d" /><ellipse cx={x + w * 0.1} cy={y + w * 0.06} rx={w * 0.55} ry={w * 0.07} fill="#4b5157" /></g>; })}
+      {Array.from({ length: 22 }).map((_, i) => { const y = F_GARDEN + 30 + r() ** 1.4 * (WY1 - F_GARDEN), k = dk(y), x = rand(WX0, WX1); const w = 90 * k + 16; return <g key={`p${i}`}><ellipse cx={x} cy={y} rx={w} ry={w * 0.14} fill="#3f454b" stroke="#1c1c1c" strokeWidth={3} /><path d={`M${x - w * 0.5},${y - w * 0.03} L${x + w * 0.2},${y - w * 0.05}`} stroke="#9aa3ad" strokeWidth={Math.max(2, w * 0.03)} opacity={0.3} /></g>; })}
+      {/* clods, stones and broken planks: small far, big near */}
+      {Array.from({ length: 420 }).map((_, i) => { const y = F_GARDEN + 6 + r() ** 1.4 * (WY1 - F_GARDEN), k = dk(y), x = rand(WX0, WX1), s = (6 + r() * 14) * k * 1.6; return <g key={`s${i}`} transform={`translate(${x} ${y})`}><path d={blob(r, s, s * 0.6, 7, 0.3)} fill={r() < 0.5 ? "#4a4744" : "#605b56"} stroke="#1b1a19" strokeWidth={Math.max(1.2, 2.5 * k)} /><ellipse cx={-s * 0.3} cy={-s * 0.25} rx={s * 0.3} ry={s * 0.15} fill="#8a847d" opacity={0.45} /></g>; })}
+      {Array.from({ length: 9 }).map((_, i) => { const y = F_GARDEN + 60 + r() * (WY1 - F_GARDEN - 60), k = dk(y), x = rand(WX0, WX1); if (nearSpot(x, y)) return null; return <g key={`b${i}`} transform={`translate(${x} ${y}) rotate(${rand(-14, 14)}) scale(${k})`}><path d="M0,0 L180,0 L164,12 L186,24 L0,24 Z" fill="#5d564d" {...ink(3)} /></g>; })}
+      {/* the mud where they lie: trampled, wet, a few stones (small in the world, big in the close shot) */}
+      <ellipse cx={SPOT[0]} cy={SPOT[1] + 30} rx={340} ry={46} fill="#2f2d2b" opacity={0.55} />
+      <ellipse cx={SPOT[0] + 210} cy={SPOT[1] + 50} rx={70} ry={10} fill="#41474d" stroke="#1c1c1c" strokeWidth={2} />
+      {Array.from({ length: 40 }).map((_, i) => { const x = SPOT[0] - 330 + r() * 660, y = SPOT[1] - 10 + r() * 110, s = 2 + r() * 6; return <path key={`n${i}`} transform={`translate(${x} ${y})`} d={blob(r, s, s * 0.6, 6, 0.3)} fill={r() < 0.5 ? "#4a4744" : "#6a645e"} stroke="#1b1a19" strokeWidth={1.2} />; })}
+      {/* ash settled on everything near the camera */}
+      {Array.from({ length: 300 }).map((_, i) => { const y = F_GARDEN + r() * (WY1 - F_GARDEN), k = dk(y); return <circle key={`a${i}`} cx={rand(WX0, WX1)} cy={y} r={(1 + r() * 2.4) * k * 1.6} fill="#c2c3c4" opacity={0.35} />; })}
     </g>
   );
 };
-/** falling ash, drawn in SCREEN space over the overhead camera (it is between the camera and the ground) */
+/** falling ash in screen space (between the camera and everything) */
 export const AshFall10: React.FC<{ f: number; n?: number }> = ({ f, n = 60 }) => { const r = rng(909); return <g>{Array.from({ length: n }).map((_, i) => { const x0 = r() * W, y0 = r() * H, v = 0.6 + r() * 1.4, s = 2 + r() * 5; return <ellipse key={i} cx={(x0 + f * v * 0.7 + 24 * Math.sin(f * 0.03 + i)) % W} cy={(y0 + f * v * 0.9) % H} rx={s} ry={s * 0.6} fill="#e1e3e5" opacity={0.25 + 0.35 * r()} />; })}</g>; };
-export const FieldTopLight10: React.FC<{ f?: number }> = ({ f = 0 }) => (
+/** light of the field; pass the camera so the world-placed glows follow it */
+export const FieldLight10: React.FC<{ f?: number }> = ({ f = 0 }) => (
   <g>
-    <rect width={W} height={H} fill="#5f7590" opacity={0.16} style={{ mixBlendMode: "multiply" }} />
-    <MotivatedLight id="ft10" x={160} y={260} color={COLD10} core={0.01} pool={900} intensity={0.35} />
-    <MotivatedLight id="ft10f" x={1040} y={1820} color="#e8d2b8" core={0.01} pool={520} intensity={0.22} flicker={0.4 + 0.3 * Math.sin(f * 0.21)} />
-    <AshFall10 f={f} /><Vignette id="ft10v" v={0.62} />
+    <rect width={W} height={H} fill="#5f7590" opacity={0.14} style={{ mixBlendMode: "multiply" }} />
+    <MotivatedLight id="bf10" x={180} y={300} color={COLD10} core={0.01} pool={900} intensity={0.3} />
+    <AshFall10 f={f} /><Vignette id="bf10v" v={0.6} />
   </g>
 );
+/** close shot only: blurred mud clods right in front of the camera */
+export const MudFore: React.FC<{ f: number; o?: number }> = ({ o = 1 }) => {
+  const r = rng(515);
+  return <g opacity={o}><defs><Blur id="mfb" s={10} /></defs><g filter="url(#mfb)"><path d={`M-40,${H + 20} Q200,1760 420,1840 Q640,1900 860,1780 Q1000,1720 1120,1800 L1120,${H + 40} L-40,${H + 40} Z`} fill="#1d1c1a" />
+    {Array.from({ length: 9 }).map((_, i) => { const x = r() * W, s = 40 + r() * 70; return <path key={i} transform={`translate(${x} ${1800 + r() * 80})`} d={blob(r, s, s * 0.6, 7, 0.3)} fill={i % 2 ? "#2b2a28" : "#3a3835"} />; })}</g></g>;
+};
 
 /* ---------- boards ---------- */
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const cam = (t: number) => ({ s: lerp(CLOSE.s, WIDE.s, t), cx: lerp(CLOSE.cx, WIDE.cx, t), cy: lerp(CLOSE.cy, WIDE.cy, t) });
 const SETS: { el: React.FC<{ f: number; id: string }>; name: string }[] = [
-  { el: (p) => <g><SetGardenWide {...p} /><GardenLight10 f={p.f} /></g>, name: "1 · Garden (the spin)" },
-  { el: (p) => <g><SetGardenBokeh {...p} /><BokehLight10 /></g>, name: "2 · Garden blur (ribbon close-up)" },
-  { el: (p) => <g><TopCam s={1}><SetGardenTop {...p} /></TopCam><TopSunLight10 f={p.f} /></g>, name: "3 · Garden from above (lying)" },
-  { el: (p) => <g><TopCam s={1}><SetFieldTop {...p} /></TopCam><FieldTopLight10 f={p.f} /></g>, name: "4 · Battlefield from above (the cut)" },
-  { el: (p) => <g><TopCam s={0.5}><SetFieldTop {...p} /></TopCam><FieldTopLight10 f={p.f} /></g>, name: "5 · Pull-back, halfway" },
-  { el: (p) => <g><TopCam s={0.25}><SetFieldTop {...p} /></TopCam><FieldTopLight10 f={p.f} /></g>, name: "6 · Pull-back, the end" },
+  { el: (p) => <g><SideCam s={1} cx={540} cy={960}><SetGarden {...p} /></SideCam><GardenLight10 f={p.f} /><Vignette id="gwv" v={0.28} /></g>, name: "1 · Garden (the spin)" },
+  { el: (p) => <g><SetGardenBokeh {...p} /><BokehLight10 /></g>, name: "2 · Sunset + blossom (ribbon close-up)" },
+  { el: (p) => <g><SideCam {...CLOSE}><SetGarden {...p} /></SideCam><GardenLight10 f={p.f} /><GrassFore f={p.f} /><Vignette id="gcv" v={0.3} /></g>, name: "3 · Garden, low and close (lying)" },
+  { el: (p) => <g><SideCam {...CLOSE}><SetField {...p} /></SideCam><FieldLight10 f={p.f} /><MudFore f={p.f} /></g>, name: "4 · Battlefield, same frame (the cut)" },
+  { el: (p) => <g><SideCam {...cam(0.5)}><SetField {...p} /></SideCam><FieldLight10 f={p.f} /><MudFore f={p.f} o={0.3} /></g>, name: "5 · Pull-back, halfway" },
+  { el: (p) => <g><SideCam {...WIDE}><SetField {...p} /></SideCam><FieldLight10 f={p.f} /></g>, name: "6 · Pull-back, the end" },
 ];
 export const Day10SetFull: React.FC<{ i: number }> = ({ i }) => { const S = SETS[i]; return <AbsoluteFill style={{ background: "#000" }}><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" shapeRendering="geometricPrecision"><S.el f={30} id={`d10f${i}`} /></svg></AbsoluteFill>; };
 export const DAY10_SET_NAMES = SETS.map((s) => s.name);
