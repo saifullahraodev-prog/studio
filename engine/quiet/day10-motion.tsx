@@ -296,13 +296,13 @@ const LieDrop: React.FC<{ f: number; t: number }> = ({ f, t }) => {
 };
 const Garden: React.FC<{ f: number }> = ({ f }) => {
   const t = f / 30;
-  // run 0-4 · spin 4-9 · lie (from above) 9-13.3 · HARD CUT 13.3: the same frame at night, to 16 s
-  return <Svg><Hand t={t} a={t < 4 ? 5 : t < 9 ? 0 : 2.5} seed={5}>{t < 4 ? <RunShot f={f} t={t} /> : t < 9 ? <SpinPov f={f} t={t - 4} /> : t < 13.3 ? <TopGarden f={f} t={t - 9} drop={1 - spr(t - 9, 0.55)} /> : <TopNight f={f} t={t - 9} />}</Hand></Svg>;
+  // run 0-4 · spin 4-9 · lie (from above) 9-13.3 · HARD CUT 13.3 to the same frame at night · face + tear 16-19 · rise 19-25 · fade to 27
+  return <Svg><Hand t={t} a={t < 4 ? 5 : t < 9 ? 0 : 2.5} seed={5}>{t < 4 ? <RunShot f={f} t={t} /> : t < 9 ? <SpinPov f={f} t={t - 4} /> : t < 13.3 ? <TopGarden f={f} t={t - 9} drop={1 - spr(t - 9, 0.55)} /> : <TopNight f={f} T={t} />}</Hand></Svg>;
 };
 
 /* ---------- the tests ---------- */
 export const D10M: { id: string; frames: number; el: React.FC<{ f: number }> }[] = [
-  { id: "garden", frames: 480, el: Garden },
+  { id: "garden", frames: 810, el: Garden },
   { id: "spin", frames: 160, el: Spin },
   { id: "ribbon", frames: 105, el: Ribbon },
   { id: "lie", frames: 174, el: ({ f }) => <Svg><Hand t={f / 30} a={4} seed={2}>{f < 90 ? <Lying f={f} t={f / 30} /> : <Leaning f={f} t={(f - 90) / 30} />}</Hand></Svg> },   // 3.0 s + 2.8 s
