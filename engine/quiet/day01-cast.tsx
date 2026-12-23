@@ -57,7 +57,7 @@ const Trunk: React.FC<{ a: Pt; b: Pt; w: number; col: string; ink: number; k?: n
   );
 };
 
-export type Eye = "open" | "soft" | "down" | "shut" | "wide";
+export type Eye = "open" | "soft" | "down" | "shut" | "wide" | "none";   // none: the scene draws its own eyes (Day 10)
 export type StickProps = {
   x: number; y: number; s?: number; flip?: boolean; look: Look; legs?: "stand" | "walk" | "sit" | "lounge"; lean?: number; tilt?: number;
   armB?: Arm; armF?: Arm; holdF?: React.ReactNode; holdB?: React.ReactNode; dim?: number; shadow?: boolean; legsCustom?: LegSet;
@@ -143,6 +143,7 @@ export const Stick: React.FC<StickProps> = ({ x, y, s = 1, flip, look, legs = "s
     );
     const drop = tear && tear > 0 ? (() => { const ty = e1[1] + 10 + tear * 42; return (
       <path d={`M${e1[0]},${ty - 10} Q${e1[0] + 7},${ty + 2} ${e1[0]},${ty + 5} Q${e1[0] - 7},${ty + 2} ${e1[0]},${ty - 10} Z`} fill="#bfe0ff" stroke={INKC} strokeWidth={2} opacity={tear > 0.85 ? (1 - tear) / 0.15 : 1} />); })() : null;
+    if (eye === "none") return <g>{brows}</g>;
     if (eye === "shut" || shut > 0.8) return <g>{brows}<g fill="none" stroke={INKC} strokeWidth={3.5} strokeLinecap="round"><path d={`M${e1[0] - 6},${e1[1]} q6,5 12,0`} /><path d={`M${e2[0] - 5},${e2[1]} q5,5 10,0`} /></g>{drop}</g>;
     const dy = eye === "down" ? 7 : eye === "soft" ? 3 : 0, ry = (eye === "wide" ? 8 : eye === "down" ? 4.5 : eye === "soft" ? 5.5 : 6.5) * (1 - 0.75 * shut);
     return (

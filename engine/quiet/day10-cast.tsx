@@ -15,6 +15,9 @@ import { RibbonBow, Flower } from "./day10-props";
 type P = [number, number]; type SP = React.ComponentProps<typeof Stick>; type Look = SP["look"];
 export const HERO10: Look = { skin: "#ffffff", hair: "#d4d8dc", style: "bald", top: "#f2f3f4", bottom: "#e3e6e8", shoe: "#9aa0a6" };
 export const HER10: Look = { skin: "#f7e4d4", hair: "#7b4b35", style: "bald", top: "#fbf6ef", bottom: "#f0d9c8", shoe: "#a8665b" };
+export const SOLDIER10: Look = { skin: "#c9ccd0", hair: "#6c7074", style: "bald", top: "#7a7f76", bottom: "#62675f", shoe: "#3a3d3f" };
+/** the hero on the battlefield: same white skin, now in a muddy gray-olive uniform */
+export const HERO10N: Look = { skin: "#ffffff", hair: "#d4d8dc", style: "bald", top: "#8d9287", bottom: "#71766e", shoe: "#3e4143" };
 export const SKIRT10 = "#d98fa2", HAIR10 = "#7b4b35", HAIR10_HI = "#a8714f", HAIR10_D = "#55311f";
 
 /** crown + side-swept bangs: one soft shape over the top of the head, bangs sweeping toward the face (+x) */
@@ -35,10 +38,12 @@ export const HairBack10: React.FC<{ drape?: number; sway?: number }> = ({ drape 
 };
 export type Mouth = "smile" | "grin" | "soft" | "flat" | "open";
 /** face extras in the head frame */
-export const Face10: React.FC<{ mouth?: Mouth; blush?: number; lashes?: boolean; strands?: boolean }> = ({ mouth = "soft", blush = 0, lashes, strands }) => (
+export const Face10: React.FC<{ mouth?: Mouth; blush?: number; lashes?: boolean; strands?: boolean; dirt?: number; happy?: boolean }> = ({ mouth = "soft", blush = 0, lashes, strands, dirt = 0, happy }) => (
   <g>
+    {happy && <g stroke={INKC} strokeWidth={4} fill="none" strokeLinecap="round"><path d="M17,-441 q7,-9 14,0" /><path d="M38,-439 q6,-8 12,0" /></g>}
+    {dirt > 0 && <g opacity={dirt} fill="#5b4f45"><ellipse cx={-14} cy={-418} rx={11} ry={6} opacity={0.55} transform="rotate(-20 -14 -418)" /><ellipse cx={20} cy={-470} rx={7} ry={4} opacity={0.45} /><circle cx={-22} cy={-452} r={3.5} opacity={0.6} /><circle cx={46} cy={-408} r={2.6} opacity={0.6} /></g>}
     {blush > 0 && <g opacity={blush}><ellipse cx={14} cy={-428} rx={7} ry={4} fill="#f08f9f" opacity={0.55} /><ellipse cx={41} cy={-427} rx={5} ry={3.6} fill="#f08f9f" opacity={0.5} /></g>}
-    {lashes && <g stroke={INKC} strokeWidth={2.2} strokeLinecap="round"><path d="M19,-449 l-6,-3 M49,-447 l6,-3" /></g>}
+    {lashes && !happy && <g stroke={INKC} strokeWidth={2.2} strokeLinecap="round"><path d="M19,-449 l-6,-3 M49,-447 l6,-3" /></g>}
     {mouth === "smile" && <path d="M22,-421 Q32,-410 42,-421" stroke={INKC} strokeWidth={3.6} fill="none" strokeLinecap="round" />}
     {mouth === "grin" && <path d="M21,-422 Q32,-421 43,-422 Q39,-408 32,-408 Q24,-409 21,-422 Z" fill="#ffffff" stroke={INKC} strokeWidth={3.2} strokeLinejoin="round" />}
     {mouth === "soft" && <path d="M26,-418 Q32,-414 39,-418" stroke={INKC} strokeWidth={3.2} fill="none" strokeLinecap="round" />}
@@ -47,14 +52,14 @@ export const Face10: React.FC<{ mouth?: Mouth; blush?: number; lashes?: boolean;
     {strands && <path d="M6,-470 C14,-464 22,-458 26,-446 M-8,-466 C-2,-458 2,-450 4,-438" stroke={HAIR10_HI} strokeWidth={2.6} fill="none" strokeLinecap="round" opacity={0.8} />}
   </g>
 );
-export const Person10: React.FC<SP & { hairBack?: boolean; drape?: number; sway?: number; mouth?: Mouth; blush?: number; lashes?: boolean }> = (p) => {
-  const { hairBack, drape, sway, mouth, blush, lashes, ...st } = p;
+export const Person10: React.FC<SP & { hairBack?: boolean; drape?: number; sway?: number; mouth?: Mouth; blush?: number; lashes?: boolean; dirt?: number; happy?: boolean }> = (p) => {
+  const { hairBack, drape, sway, mouth, blush, lashes, dirt, happy, ...st } = p;
   const T = head(st.s ?? 1, st.flip, st.x, st.y, st.lean ?? 0, st.tilt ?? 0);
   return (
     <g>
       {hairBack && <g transform={T}><HairBack10 drape={drape} sway={sway} /></g>}
-      <Stick {...st} />
-      <g transform={T}><Face10 mouth={mouth} blush={blush} lashes={lashes} /></g>
+      <Stick {...st} eye={happy ? "none" : st.eye} />
+      <g transform={T}><Face10 mouth={mouth} blush={blush} lashes={lashes} dirt={dirt} happy={happy} /></g>
     </g>
   );
 };
@@ -62,16 +67,16 @@ export const Person10: React.FC<SP & { hairBack?: boolean; drape?: number; sway?
 /* ---------- poses ---------- */
 export const LYING10: NonNullable<SP["legsCustom"]> = { F: [[16, -106], [22, 4]], B: [[-10, -106], [-20, 4]], off: 0 };
 /** he lies on his back, head to the right, face up (flip + rotate 90). (x, y) = his feet on the ground line. */
-export const HeLies: React.FC<{ x: number; y: number; s?: number; mouth?: Mouth; eye?: SP["eye"]; tilt?: number; mud?: number; holdM?: React.ReactNode; ribbon?: boolean; armF?: [P, P] }> = ({ x, y, s = 1, mouth = "smile", eye = "soft", tilt = -14, mud = 0, holdM, ribbon = true, armF = [[22, -300], [28, -226]] }) => (
+export const HeLies: React.FC<{ x: number; y: number; s?: number; mouth?: Mouth; eye?: SP["eye"]; tilt?: number; mud?: number; holdM?: React.ReactNode; ribbon?: boolean; armF?: [P, P]; look?: Look; dirt?: number; brow?: number }> = ({ x, y, s = 1, mouth = "smile", eye = "soft", tilt = -14, mud = 0, holdM, ribbon = true, armF = [[22, -300], [28, -226]], look = HERO10, dirt = 0, brow }) => (
   <g transform={`translate(${x} ${y - 34 * s}) rotate(90) scale(${s})`}>
-    <Person10 x={0} y={0} flip look={HERO10} legsCustom={LYING10} armF={armF} armB={[[-4, -296], [10, -226]]} eye={eye} mouth={mouth} tilt={tilt} holdM={holdM} />
+    <Person10 x={0} y={0} flip look={look} legsCustom={LYING10} armF={armF} armB={[[-4, -296], [10, -226]]} eye={eye} mouth={mouth} tilt={tilt} holdM={holdM} dirt={dirt} brow={brow} />
     {ribbon && <g transform="scale(-1 1)"><RibbonBow x={armF[1][0]} y={armF[1][1] + 4} r={-80} mud={mud} /></g>}
   </g>
 );
 /** she lies just behind him (a little higher in frame = a little farther away), head on his shoulder, arm over his chest */
-export const SheLies: React.FC<{ x: number; y: number; s?: number; mouth?: Mouth; eye?: SP["eye"] }> = ({ x, y, s = 1, mouth = "smile", eye = "shut" }) => (
+export const SheLies: React.FC<{ x: number; y: number; s?: number; mouth?: Mouth; eye?: SP["eye"] }> = ({ x, y, s = 1, mouth = "grin", eye = "shut" }) => (
   <g transform={`translate(${x - 70 * s} ${y - 92 * s}) rotate(90) scale(${s})`}>
-    <Person10 x={0} y={0} flip look={HER10} hairBack drape={-8} lashes blush={1} skirt={SKIRT10} hairD={HAIR_TOP10} legsCustom={LYING10} eye={eye} mouth={mouth} tilt={18}
+    <Person10 x={0} y={0} flip look={HER10} hairBack drape={-8} lashes blush={1} skirt={SKIRT10} hairD={HAIR_TOP10} legsCustom={LYING10} eye={eye} happy={eye === "shut"} mouth={mouth} tilt={18}
       armF={[[-34, -360], [-50, -392]]} armB={[[-2, -300], [8, -230]]} />
   </g>
 );
