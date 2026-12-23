@@ -13,11 +13,11 @@ import { Vignette } from "./day01-sets";
 import { MotivatedLight } from "./lighting";
 import { reach } from "./day08-motion";
 import { runCycle, runStride } from "./day04-cast";
-import { TopGarden, TopNight } from "./day10-top";
+import { TopGarden, TopNight, NightPremium, HERO10DEAD } from "./day10-top";
 import { SetGarden, SetGardenBokeh, SetField, SideCam, FieldLight10, MudFore, GrassFore, SUN10 } from "./day10-sets";
 import { RibbonBow, ChestWound, BloodPool, HelmetDown, Flower } from "./day10-props";
 import { Person10, HeLies, SheLies, HER10, HERO10, HERO10N, SOLDIER10, SKIRT10, HAIR10 } from "./day10-cast";
-import { Lit10, LieShadow, Dof, SunGlow, FireGlow, Caption, LX, LY, C_LIE, C_FACE, C_OTS, C_SPIN, C_WIDE, SUNSET, NIGHT, herProps } from "./day10-keys";
+import { scr, Lit10, LieShadow, Dof, SunGlow, FireGlow, Caption, LX, LY, C_LIE, C_FACE, C_OTS, C_SPIN, C_WIDE, SUNSET, NIGHT, herProps } from "./day10-keys";
 
 type P = [number, number]; type Cam = { s: number; cx: number; cy: number };
 const c01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -202,11 +202,12 @@ const Pull: React.FC<{ f: number }> = ({ f }) => {
             <HelmetDown x={x + 560 * s} y={y + 10} r={20} s={s} />
           </g>))}
         <LieShadow id="mpa" x={LX} y={LY} o={0.5} /><BloodPool x={LX + 320} y={LY + 4} k={1} w={110} />
-        <Breathe t={t} y={LY} k={0.5}><Lit10 id="mpm" dir={[1, -0.4]} {...NIGHT} u={1 / cam.s} shadeO={0.5} bloom={0.25}><HeLies x={LX} y={LY} look={HERO10N} tilt={-14} mouth="flat" eye={t > 2.2 && t < 2.45 ? "shut" : "open"} mud={1} holdM={<ChestWound k={1} />} /></Lit10></Breathe>
+        <Lit10 id="mpm" dir={[1, -0.4]} {...NIGHT} u={1 / cam.s} shadeO={0.5} bloom={0.25}><HeLies x={LX} y={LY} look={HERO10DEAD} tilt={-14} mouth="flat" eye="open" mud={1} holdM={<ChestWound k={1} />} /></Lit10>
         <HelmetDown x={LX + 120} y={LY + 30} r={-12} s={1} />
       </SideCam>
       <Fore cam={cam} ref0={C_LIE} k={0.5}><MudFore f={f} o={0.6 * (1 - k)} /></Fore>
       <FireGlow id="mp" c={cam} k={1 + 0.15 * Math.sin(t * 5) + 0.05 * Math.sin(t * 13)} /><FieldLight10 f={f} />
+      <NightPremium id="mpp" f={f} t={t} ground={scr(cam, [0, LY])[1]} />
     </Hand><rect width={W} height={H} fill="#000" opacity={fade} /></Svg>
   );
 };

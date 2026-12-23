@@ -20,7 +20,7 @@ const limb = (pts: P[], c: string, w = 14, k = "") => (
 );
 const hand = (p: P, c: string) => <circle cx={p[0]} cy={p[1]} r={11} fill={c} stroke={INK} strokeWidth={3.2} />;
 const shoe = (p: P, a: number, c: string) => <ellipse cx={p[0]} cy={p[1]} rx={12} ry={17} fill={c} stroke={INK} strokeWidth={3.2} transform={`rotate(${a} ${p[0]} ${p[1]})`} />;
-export type Face = "smile" | "flat"; export type Eyes = "happy" | "soft" | "open" | "shut";
+export type Face = "smile" | "flat" | "dead"; export type Eyes = "happy" | "soft" | "open" | "shut" | "dead";
 const FaceTop: React.FC<{ eyes: Eyes; mouth: Face; blush?: boolean; dirt?: boolean; tear?: number }> = ({ eyes, mouth, blush, dirt, tear = 0 }) => (
   <g>
     {tear > 0 && (() => { const k = Math.min(1, tear), x = -16 - 30 * k, y = 8 + 26 * k * k; return <g opacity={tear > 1.6 ? Math.max(0, 2.2 - tear) / 0.6 : 1}><path d={`M-16,8 Q${-16 - 18 * k},${8 + 6 * k} ${x},${y}`} stroke="#bfe0ff" strokeWidth={2.4} fill="none" opacity={0.6} strokeLinecap="round" /><path d={`M${x},${y - 7} Q${x + 5},${y + 1} ${x},${y + 4} Q${x - 5},${y + 1} ${x},${y - 7} Z`} fill="#bfe0ff" stroke={INK} strokeWidth={1.6} /></g>; })()}
@@ -28,8 +28,11 @@ const FaceTop: React.FC<{ eyes: Eyes; mouth: Face; blush?: boolean; dirt?: boole
     {eyes === "happy" && <g stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round"><path d="M-23,2 q8,-9 16,0" /><path d="M7,2 q8,-9 16,0" /></g>}
     {eyes === "shut" && <g stroke={INK} strokeWidth={3.6} fill="none" strokeLinecap="round"><path d="M-22,0 q7,5 14,0" /><path d="M8,0 q7,5 14,0" /></g>}
     {(eyes === "soft" || eyes === "open") && <g fill={INK}><ellipse cx={-14} cy={eyes === "soft" ? 2 : -1} rx={4.6} ry={eyes === "soft" ? 5.5 : 6.8} /><ellipse cx={14} cy={eyes === "soft" ? 2 : -1} rx={4.6} ry={eyes === "soft" ? 5.5 : 6.8} /></g>}
+    {eyes === "dead" && <g>
+      <ellipse cx={-14} cy={2} rx={11} ry={10} fill="#8b95a3" opacity={0.28} /><ellipse cx={14} cy={2} rx={11} ry={10} fill="#8b95a3" opacity={0.28} />
+      <ellipse cx={-14} cy={0} rx={5} ry={6.4} fill="#2a2e34" /><ellipse cx={14} cy={0} rx={5} ry={6.4} fill="#2a2e34" /></g>}
     {blush && <g><ellipse cx={-26} cy={14} rx={7} ry={4} fill="#f08f9f" opacity={0.55} /><ellipse cx={26} cy={14} rx={7} ry={4} fill="#f08f9f" opacity={0.55} /></g>}
-    {mouth === "smile" ? <path d="M-11,16 Q0,25 11,16" stroke={INK} strokeWidth={3.6} fill="none" strokeLinecap="round" /> : <path d="M-8,19 L8,19" stroke={INK} strokeWidth={3.2} strokeLinecap="round" />}
+    {mouth === "dead" ? <path d="M-7,21 L7,21" stroke={INK} strokeWidth={3} strokeLinecap="round" /> : mouth === "smile" ? <path d="M-11,16 Q0,25 11,16" stroke={INK} strokeWidth={3.6} fill="none" strokeLinecap="round" /> : <path d="M-8,19 L8,19" stroke={INK} strokeWidth={3.2} strokeLinecap="round" />}
   </g>
 );
 /** him, on his back, head at (0,0). armL / armR = [elbow, hand] in his own frame (screen-left / screen-right) */
@@ -166,9 +169,37 @@ export const nightCam = (T: number) => {
   const k2 = io((T - 19) / 6); z = lerp(z, 0.4, k2); fx = lerp(fx, 520, k2); fy = lerp(fy, 980, k2); r += 7 * k2;
   return { z, r, fx, fy, k, k2 };
 };
+/** pale, cold, drained: the colour grade that tells us he is gone */
+export const DeadGrade: React.FC<{ id: string; k?: number; children: React.ReactNode }> = ({ id, k = 1, children }) => (
+  <g><defs><filter id={`dg-${id}`} colorInterpolationFilters="sRGB"><feColorMatrix type="saturate" values={`${1 - 0.75 * k}`} />
+    <feColorMatrix type="matrix" values={`${1 - 0.14 * k} 0 0 0 0  0 ${1 - 0.08 * k} 0 0 0  0 0 ${1 + 0.02 * k} 0 ${0.03 * k}  0 0 0 1 0`} /></filter></defs>
+    <g filter={`url(#dg-${id})`}>{children}</g></g>
+);
+/** the small things that make the night look expensive: soft rain (matches the sound), splashes, moonlight, low fog, fire flicker, film grain */
+export const NightPremium: React.FC<{ id: string; f: number; t: number; ground?: number; top?: boolean }> = ({ id, f, t, ground = 1700, top }) => {
+  const r = rng(616), drops = Array.from({ length: 150 }).map(() => [r() * 1400 - 160, r() * H, 0.6 + r() * 0.8, r()] as const);
+  const sp = Array.from({ length: 26 }).map(() => [r() * W, top ? r() * H : ground - 80 + r() * 260, r()] as const);
+  const flick = 0.5 + 0.5 * Math.sin(t * 6.1) * Math.sin(t * 2.3 + 1) + 0.15 * Math.sin(t * 17);
+  return (
+    <g>
+      <defs>
+        <radialGradient id={`${id}moon`} cx="0.12" cy="0.06" r="0.85"><stop offset="0" stopColor="#9fbbe6" stopOpacity={0.36} /><stop offset="0.5" stopColor="#5a77a8" stopOpacity={0.1} /><stop offset="1" stopColor="#000" stopOpacity={0} /></radialGradient>
+        <radialGradient id={`${id}fire`} cx="0.95" cy="0.98" r="0.7"><stop offset="0" stopColor="#ff8a3d" stopOpacity={0.3 + 0.12 * flick} /><stop offset="1" stopColor="#ff8a3d" stopOpacity={0} /></radialGradient>
+        <filter id={`${id}fog`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation={50} /></filter>
+        <filter id={`${id}gr`} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={1} seed={Math.floor(f) % 97} /><feColorMatrix type="saturate" values="0" /></filter>
+      </defs>
+      <rect width={W} height={H} fill={`url(#${id}moon)`} style={{ mixBlendMode: "screen" }} />
+      <rect width={W} height={H} fill={`url(#${id}fire)`} style={{ mixBlendMode: "screen" }} />
+      <g filter={`url(#${id}fog)`} opacity={0.16}>{[0, 1, 2].map((i) => <ellipse key={i} cx={((i * 420 + t * 22) % 1500) - 200} cy={top ? 500 + i * 520 : ground - 120 + i * 40} rx={420} ry={top ? 160 : 70} fill="#9aa6b8" />)}</g>
+      <g stroke="#b9c8dc" strokeLinecap="round">{drops.map(([x0, y0, v, o], i) => { const y = (y0 + f * 26 * v) % (H + 120) - 60, x = x0 + (y - y0) * 0.14; return <line key={i} x1={x} y1={y} x2={x - 6 * v} y2={y - 42 * v} strokeWidth={1.6 + v} opacity={0.12 + 0.18 * o} />; })}</g>
+      <g fill="none" stroke="#c9d6e6">{sp.map(([x, y, ph], i) => { const k = ((t * 1.3 + ph) % 1); return <ellipse key={i} cx={x} cy={y} rx={4 + 16 * k} ry={(4 + 16 * k) * (top ? 1 : 0.35)} strokeWidth={1.6} opacity={0.4 * (1 - k)} />; })}</g>
+      <rect width={W} height={H} filter={`url(#${id}gr)`} opacity={0.07} style={{ mixBlendMode: "overlay" }} />
+    </g>
+  );
+};
+export const HERO10DEAD = { ...HERO10N, skin: "#c6ced8", top: "#7f847c", bottom: "#676b64" };   // pale cold skin, drained uniform (blood stays red)
 export const TopNight: React.FC<{ f: number; T: number }> = ({ f, T }) => {
-  const t = T - 9, c = nightCam(T), shut = (t > 1.6 && t < 1.85) || (T > 17.9 && T < 18.15);
-  const tear = T > 16.6 ? (T - 16.6) / 1.4 : 0, fade = c01((T - 25.2) / 1.8);
+  const t = T - 9, c = nightCam(T), fade = c01((T - 25.2) / 1.8);   // owner: no tear, no blinking, no breathing: he is gone, eyes open
   return (
     <g>
       <g transform={`translate(540 960) rotate(${c.r}) scale(${c.z}) translate(${-c.fx} ${-c.fy})`}><Mud id="tn" f={f} />
@@ -179,7 +210,7 @@ export const TopNight: React.FC<{ f: number; T: number }> = ({ f, T }) => {
         <g transform={`translate(${HIM[0]} ${HIM[1]}) scale(${S})`}>
           <Drop id="tdn" o={0.5}>
             <Lit10 id="tnm" dir={[1, 0.6]} {...NIGHT} u={0.5} shadeO={0.5} bloom={0.15}>
-              <g transform={`scale(1 ${breathe(t, 0.5)})`}><HimTop look={HERO10N} armL={[[-64, 140], [-86, 222]]} armR={[[96, 64], [150, 40]]} eyes={shut ? "shut" : "open"} mouth="flat" dirt wound={1} ribbonMud={1} headTurn={8} tear={tear} /></g>
+              <HimTop look={HERO10DEAD} armL={[[-64, 140], [-86, 222]]} armR={[[96, 64], [150, 40]]} eyes="dead" mouth="dead" dirt wound={1} ribbonMud={1} headTurn={8} />
             </Lit10>
           </Drop>
         </g>
@@ -192,6 +223,7 @@ export const TopNight: React.FC<{ f: number; T: number }> = ({ f, T }) => {
       <g filter="url(#tns)" opacity={0.15 + 0.35 * c.k2}>{[[200, 400, 380], [880, 900, 420], [300, 1500, 360], [900, 1750, 300]].map(([x, y, s], i) => <ellipse key={i} cx={x + 40 * Math.sin(T * 0.3 + i)} cy={y - 20 * T} rx={s} ry={s * 0.6} fill="#8a8f99" />)}</g>
       <MotivatedLight id="tnl" x={1080} y={1920} color="#ff8a3d" core={0.01} pool={1200} intensity={0.75 + 0.1 * Math.sin(t * 7)} />
       <MotivatedLight id="tnl2" x={0} y={120} color="#ff8a3d" core={0.01} pool={900} intensity={0.45 * c.k2 + 0.05 * Math.sin(T * 5)} />
+      <NightPremium id="tnp" f={f} t={T} top />
       <Vignette id="tnv" v={0.6} />
       <rect width={W} height={H} fill="#000" opacity={fade} />
     </g>
