@@ -12,10 +12,11 @@ import { W, H } from "./kit";
 import { Vignette } from "./day01-sets";
 import { MotivatedLight } from "./lighting";
 import { reach } from "./day08-motion";
+import { runCycle, runStride } from "./day04-cast";
 import { SetGarden, SetGardenBokeh, SetField, SideCam, FieldLight10, MudFore, GrassFore, SUN10 } from "./day10-sets";
 import { RibbonBow, ChestWound, BloodPool, HelmetDown, Flower } from "./day10-props";
-import { Person10, HeLies, SheLies, HER10, HERO10, HERO10N, SOLDIER10, SKIRT10 } from "./day10-cast";
-import { Lit10, LieShadow, Dof, SunGlow, FireGlow, LX, LY, C_LIE, C_FACE, C_OTS, C_SPIN, C_WIDE, SUNSET, NIGHT, herProps } from "./day10-keys";
+import { Person10, HeLies, SheLies, HER10, HERO10, HERO10N, SOLDIER10, SKIRT10, HAIR10 } from "./day10-cast";
+import { Lit10, LieShadow, Dof, SunGlow, FireGlow, Caption, LX, LY, C_LIE, C_FACE, C_OTS, C_SPIN, C_WIDE, SUNSET, NIGHT, herProps } from "./day10-keys";
 
 type P = [number, number]; type Cam = { s: number; cx: number; cy: number };
 const c01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -209,8 +210,98 @@ const Pull: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
+
+/* ================= GARDEN v3 (owner 2026-12-23: simple, natural): RUN 0-4 s · SPIN through his eyes 4-9 s · LIE 9-13 s ================= */
+const RUN_E = 0.45, RUN_V = 360, RY = 1700;
+/** A · hand in hand across the meadow, she leads; the camera tracks them a little late */
+const RunShot: React.FC<{ f: number; t: number }> = ({ f, t }) => {
+  const st = runStride(RUN_E), base = -260 + RUN_V * t;
+  const hisX = base, herX = base + 215;
+  const rh = runCycle((RUN_V * t) / st, RUN_E), rw = runCycle((RUN_V * t) / st + 0.5, RUN_E);
+  const join: P = [base + 108, RY - 300 + 6 * Math.sin(t * 9)];
+  const him = { x: hisX, y: RY, s: 1, flip: false, lean: rh.lean };
+  const her = { x: herX, y: RY, s: 1, flip: false, lean: rw.lean };
+  const camX = base + 60 - 30 * Math.sin(t * 0.8), cam0: Cam = { s: 1.45, cx: -200, cy: 1480 }, cam: Cam = { s: 1.45, cx: camX, cy: 1480 };
+  const skirt = 10 * Math.sin(t * 9);
+  return (
+    <g>
+      <SideCam {...cam}><SetGarden f={f} id="gr" />
+        <ellipse cx={hisX + 30} cy={RY + 30} rx={110} ry={22} fill="#2a1a0e" opacity={0.28} /><ellipse cx={herX + 30} cy={RY + 30} rx={100} ry={22} fill="#2a1a0e" opacity={0.28} />
+        <Lit10 id="grm" dir={[-0.5, -1]} {...SUNSET} u={1 / cam.s}><Person10 x={hisX} y={RY} look={HERO10} eye="shut" happy mouth="grin" lean={rh.lean} tilt={-6} legsCustom={rh.legs as never} armF={reach(him, join, 1)} armB={rh.armB} /></Lit10>
+        <Lit10 id="grw" dir={[-0.5, -1]} {...SUNSET} u={1 / cam.s}><g>
+          <Person10 x={herX} y={RY} {...herProps} sway={0.8 + 0.4 * Math.sin(t * 9)} drape={22 + 5 * Math.sin(t * 9)} eye="shut" happy mouth="grin" lean={rw.lean} tilt={-10} legsCustom={rw.legs as never} armB={reach(her, join, -1)} armF={rw.armF} />
+          <g transform={`translate(${herX} ${RY}) rotate(${rw.lean} 0 -214)`}><path d={`M-24,-240 L22,-240 Q40,-150 ${40 + skirt},-62 Q0,-52 ${-60 + skirt},-64 Q-46,-150 -24,-240 Z`} fill={SKIRT10} stroke="#121416" strokeWidth={3.2} strokeLinejoin="round" opacity={0.95} /></g>
+        </g></Lit10>
+        <circle cx={join[0]} cy={join[1]} r={12} fill="#ffffff" stroke="#121416" strokeWidth={3.2} />
+      </SideCam>
+      <Fore cam={cam} ref0={cam0} k={0.6}><g transform={`translate(${((cam.cx - cam0.cx) * cam.s * 0.6) % 1080} 0)`}><GrassFore f={f} o={0.55} /><g transform="translate(-1080 0)"><GrassFore f={f} o={0.55} /></g></g></Fore>
+      <SunGlow id="gr" c={cam} k={1.1} /><Vignette id="grv" v={0.3} />
+      {t < 3 && <g opacity={sm(t / 0.4) * (1 - sm((t - 2.6) / 0.4))}><Caption id="grc" text="Everything was perfect." /></g>}
+    </g>
+  );
+};
+/** her, seen straight on from his eyes, drawn in the cast's own units (head r 46) and scaled up */
+const HerFront: React.FC<{ wind: number; t: number }> = ({ wind, t }) => {
+  const w = wind, INK = "#121416";
+  return (
+    <g>
+      {/* long hair behind, blown to one side by the spin */}
+      <path d={`M-40,-30 C-56,20 ${-60 + 30 * w},90 ${-50 + 60 * w},150 Q${-38 + 60 * w},140 ${-30 + 58 * w},154 Q${-20 + 56 * w},140 ${-14 + 52 * w},150 C-20,90 -24,40 -20,0 Z`} fill={HAIR10} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <path d={`M40,-30 C56,20 ${60 + 40 * w},80 ${54 + 80 * w},136 Q${44 + 78 * w},128 ${36 + 76 * w},142 Q${28 + 72 * w},128 ${18 + 70 * w},136 C22,90 24,40 20,0 Z`} fill={HAIR10} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      {/* body: blouse, arms down to his hands */}
+      <path d={`M-28,136 L28,136 Q${52 + 22 * w},210 ${64 + 34 * w},${280 - 12 * w} Q${4 + 14 * w},${292} ${-58 + 18 * w},${280 + 8 * w} Q-50,210 -28,136 Z`} fill={SKIRT10} stroke={INK} strokeWidth={3.2} strokeLinejoin="round" />
+      <path d="M-26,44 L26,44 Q30,100 27,150 L-27,150 Q-30,100 -26,44 Z" fill={HER10.top} stroke={INK} strokeWidth={3.2} strokeLinejoin="round" />
+      {[-1, 1].map((k) => <g key={k}><polyline points={`${k * 22},56 ${k * 46},100 ${k * 62},146`} stroke={INK} strokeWidth={20.4} fill="none" strokeLinecap="round" strokeLinejoin="round" /><polyline points={`${k * 22},56 ${k * 46},100 ${k * 62},146`} stroke={HER10.top} strokeWidth={14} fill="none" strokeLinecap="round" strokeLinejoin="round" /></g>)}
+      <circle cx={0} cy={0} r={46} fill={HER10.skin} stroke={INK} strokeWidth={4.8} />
+      {/* side-swept fringe, blown a little */}
+      <path d={`M-46,-4 C-52,-42 -22,-56 2,-55 C30,-54 52,-38 ${47 + 3 * w},-2 C40,-20 30,-29 16,-30 C6,-21 -10,-20 -22,-26 C-32,-19 -40,-12 -46,-4 Z`} fill={HAIR10} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <g stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round"><path d="M-23,4 q8,-9 16,0" /><path d="M7,4 q8,-9 16,0" /></g>
+      <ellipse cx={-25} cy={15} rx={7} ry={4} fill="#f08f9f" opacity={0.55} /><ellipse cx={25} cy={15} rx={7} ry={4} fill="#f08f9f" opacity={0.55} />
+      <path d={`M-12,${17 + 0.6 * Math.sin(t * 8)} Q0,19 12,17 Q9,31 0,31 Q-9,31 -12,17 Z`} fill="#ffffff" stroke={INK} strokeWidth={3.2} strokeLinejoin="round" />
+      <path d="M-5,27 Q0,24 5,27 Q0,30 -5,27 Z" fill="#e9858f" />
+    </g>
+  );
+};
+/** B · the spin through his eyes: his hands hold hers, she laughs, the meadow whips round behind her */
+const SpinPov: React.FC<{ f: number; t: number }> = ({ f, t }) => {      // t = seconds into the shot (0..5)
+  const vel = Math.sin(Math.PI * c01(t / 5)) ** 1.4;                       // 0 -> fast -> 0
+  let pan = 0; for (let k = 0; k < 40; k++) { const u = (t * k) / 40; pan += Math.sin(Math.PI * c01(u / 5)) ** 1.4 * (t / 40); }
+  const px = (pan * 1900) % 1080, blur = 2 + 26 * vel, roll = 4 * vel * Math.sin(t * 1.3), bob = 14 * Math.sin(t * 5.5) * vel;
+  const S = 3.7, hx = 540, hy = 700 + bob;
+  const hand = (k: number): P => [hx + k * 62 * S, hy + 146 * S];
+  return (
+    <g transform={`rotate(${roll} 540 960)`}>
+      <defs><filter id="spb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation={`${blur} ${blur * 0.08}`} /></filter></defs>
+      <g filter="url(#spb)" transform="scale(1.1) translate(-50 -90)">
+        <g transform={`translate(${-px} 0)`}><SetGardenBokeh f={f} id="sp1" /></g>
+        <g transform={`translate(${1080 - px} 0)`}><SetGardenBokeh f={f} id="sp2" /></g>
+      </g>
+      <Lit10 id="spw" dir={[-0.5, -1]} {...SUNSET} u={0.25} shadeO={0.3} bloom={0.3}>
+        <g transform={`translate(${hx} ${hy}) rotate(${-3 * vel}) scale(${S})`}><HerFront wind={0.3 + 0.9 * vel} t={t} /></g>
+      </Lit10>
+      {/* his arms, from the bottom of the frame up to her hands */}
+      <Lit10 id="spm" dir={[-0.5, -1]} {...SUNSET} u={0.25} shadeO={0.3} bloom={0.3}><g>
+        {[-1, 1].map((k) => { const [x, y] = hand(k), a: P = [540 + k * 300, 2080]; return <g key={k}>
+          <path d={`M${a[0]},${a[1]} L${x},${y + 40}`} stroke="#121416" strokeWidth={104} strokeLinecap="round" /><path d={`M${a[0]},${a[1]} L${x},${y + 40}`} stroke="#ffffff" strokeWidth={86} strokeLinecap="round" />
+          <circle cx={x} cy={y + 14} r={50} fill="#ffffff" stroke="#121416" strokeWidth={9} />{k === 1 && <RibbonBow x={(x + a[0]) / 2 - 40} y={(y + a[1]) / 2 - 80} r={-62} s={4} />}</g>; })}
+      </g></Lit10>
+      <MotivatedLight id="spk" x={260 - px * 0.2} y={360} color={SUN10} core={0.01} pool={900} intensity={0.45} /><Vignette id="spv" v={0.34} />
+    </g>
+  );
+};
+/** C · they drop into the grass, laughing; the lying shot settles */
+const LieDrop: React.FC<{ f: number; t: number }> = ({ f, t }) => {
+  const drop = 1 - spr(t, 0.55);                                            // bodies fall the last few px and settle
+  return <g transform={`translate(0 ${-60 * drop})`}><Lying f={f} t={t + 0.2} /></g>;
+};
+const Garden: React.FC<{ f: number }> = ({ f }) => {
+  const t = f / 30;
+  return <Svg><Hand t={t} a={t < 4 ? 5 : t < 9 ? 0 : 4} seed={5}>{t < 4 ? <RunShot f={f} t={t} /> : t < 9 ? <SpinPov f={f} t={t - 4} /> : <LieDrop f={f} t={t - 9} />}</Hand></Svg>;
+};
+
 /* ---------- the tests ---------- */
 export const D10M: { id: string; frames: number; el: React.FC<{ f: number }> }[] = [
+  { id: "garden", frames: 390, el: Garden },
   { id: "spin", frames: 160, el: Spin },
   { id: "ribbon", frames: 105, el: Ribbon },
   { id: "lie", frames: 174, el: ({ f }) => <Svg><Hand t={f / 30} a={4} seed={2}>{f < 90 ? <Lying f={f} t={f / 30} /> : <Leaning f={f} t={(f - 90) / 30} />}</Hand></Svg> },   // 3.0 s + 2.8 s
