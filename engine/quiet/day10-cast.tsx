@@ -22,7 +22,7 @@ export const SKIRT10 = "#d98fa2", HAIR10 = "#7b4b35", HAIR10_HI = "#a8714f", HAI
 
 /** crown + side-swept bangs: one soft shape over the top of the head, bangs sweeping toward the face (+x) */
 export const HAIR_TOP10 = "M-44,-420 C-58,-470 -22,-500 12,-495 C42,-491 58,-472 55,-449 C47,-461 35,-466 22,-462 C10,-471 -6,-469 -16,-459 C-25,-448 -31,-432 -36,-414 Z";
-const head = (s: number, flip: boolean | undefined, x: number, y: number, lean: number, tilt: number) => `translate(${x} ${y}) scale(${flip ? -s : s} ${s}) rotate(${lean} 0 -214) rotate(${tilt} 4 -400)`;
+const head = (s: number, flip: boolean | undefined, x: number, y: number, lean: number, tilt: number, off = 0) => `translate(${x} ${y}) scale(${flip ? -s : s} ${s}) translate(0 ${off}) rotate(${lean} 0 -214) rotate(${tilt} 4 -400)`;
 
 /** long layered hair hanging behind: from the crown down past the shoulders. drape = degrees it swings toward the ground */
 export const HairBack10: React.FC<{ drape?: number; sway?: number }> = ({ drape = 0, sway = 0 }) => {
@@ -54,7 +54,7 @@ export const Face10: React.FC<{ mouth?: Mouth; blush?: number; lashes?: boolean;
 );
 export const Person10: React.FC<SP & { hairBack?: boolean; drape?: number; sway?: number; mouth?: Mouth; blush?: number; lashes?: boolean; dirt?: number; happy?: boolean }> = (p) => {
   const { hairBack, drape, sway, mouth, blush, lashes, dirt, happy, ...st } = p;
-  const T = head(st.s ?? 1, st.flip, st.x, st.y, st.lean ?? 0, st.tilt ?? 0);
+  const T = head(st.s ?? 1, st.flip, st.x, st.y, st.lean ?? 0, st.tilt ?? 0, (st.legsCustom as { off?: number } | undefined)?.off ?? 0);   // follow the hip bob
   return (
     <g>
       {hairBack && <g transform={T}><HairBack10 drape={drape} sway={sway} /></g>}
@@ -74,7 +74,7 @@ export const HeLies: React.FC<{ x: number; y: number; s?: number; mouth?: Mouth;
   </g>
 );
 /** she lies just behind him (a little higher in frame = a little farther away), head on his shoulder, arm over his chest */
-export const SheLies: React.FC<{ x: number; y: number; s?: number; mouth?: Mouth; eye?: SP["eye"]; tilt?: number; armF?: [P, P]; sway?: number }> = ({ x, y, s = 1, mouth = "grin", eye = "shut", tilt = 18, armF = [[-34, -360], [-50, -392]], sway = 0 }) => (
+export const SheLies: React.FC<{ x: number; y: number; s?: number; mouth?: Mouth; eye?: SP["eye"]; tilt?: number; armF?: [P, P]; sway?: number }> = ({ x, y, s = 1, mouth = "smile", eye = "shut", tilt = 18, armF = [[-34, -360], [-50, -392]], sway = 0 }) => (
   <g transform={`translate(${x - 70 * s} ${y - 92 * s}) rotate(90) scale(${s})`}>
     <Person10 x={0} y={0} flip look={HER10} hairBack drape={-8} lashes blush={1} skirt={SKIRT10} hairD={HAIR_TOP10} legsCustom={LYING10} eye={eye} happy={eye === "shut"} mouth={mouth} tilt={tilt} sway={sway}
       armF={armF} armB={[[-2, -300], [8, -230]]} />

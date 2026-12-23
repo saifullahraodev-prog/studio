@@ -13,6 +13,7 @@ import { Vignette } from "./day01-sets";
 import { MotivatedLight } from "./lighting";
 import { reach } from "./day08-motion";
 import { runCycle, runStride } from "./day04-cast";
+import { TopGarden, TopNight } from "./day10-top";
 import { SetGarden, SetGardenBokeh, SetField, SideCam, FieldLight10, MudFore, GrassFore, SUN10 } from "./day10-sets";
 import { RibbonBow, ChestWound, BloodPool, HelmetDown, Flower } from "./day10-props";
 import { Person10, HeLies, SheLies, HER10, HERO10, HERO10N, SOLDIER10, SKIRT10, HAIR10 } from "./day10-cast";
@@ -212,7 +213,7 @@ const Pull: React.FC<{ f: number }> = ({ f }) => {
 
 
 /* ================= GARDEN v3 (owner 2026-12-23: simple, natural): RUN 0-4 s · SPIN through his eyes 4-9 s · LIE 9-13 s ================= */
-const RUN_E = 0.45, RUN_V = 360, RY = 1700;
+const RUN_E = 0.38, RUN_V = 340, RY = 1700;
 /** A · hand in hand across the meadow, she leads; the camera tracks them a little late */
 const RunShot: React.FC<{ f: number; t: number }> = ({ f, t }) => {
   const st = runStride(RUN_E), base = -260 + RUN_V * t;
@@ -226,11 +227,11 @@ const RunShot: React.FC<{ f: number; t: number }> = ({ f, t }) => {
   return (
     <g>
       <SideCam {...cam}><SetGarden f={f} id="gr" />
-        <ellipse cx={hisX + 30} cy={RY + 30} rx={110} ry={22} fill="#2a1a0e" opacity={0.28} /><ellipse cx={herX + 30} cy={RY + 30} rx={100} ry={22} fill="#2a1a0e" opacity={0.28} />
-        <Lit10 id="grm" dir={[-0.5, -1]} {...SUNSET} u={1 / cam.s}><Person10 x={hisX} y={RY} look={HERO10} eye="shut" happy mouth="grin" lean={rh.lean} tilt={-6} legsCustom={rh.legs as never} armF={reach(him, join, 1)} armB={rh.armB} /></Lit10>
+        <ellipse cx={hisX + 24} cy={RY + 6} rx={92} ry={15} fill="#2a1a0e" opacity={0.32} /><ellipse cx={herX + 24} cy={RY + 6} rx={88} ry={15} fill="#2a1a0e" opacity={0.32} />
+        <Lit10 id="grm" dir={[-0.5, -1]} {...SUNSET} u={1 / cam.s}><Person10 x={hisX} y={RY} look={HERO10} eye="shut" happy mouth="smile" lean={rh.lean} tilt={-6} footRoll legsCustom={rh.legs as never} armF={reach(him, join, 1)} armB={rh.armB} /></Lit10>
         <Lit10 id="grw" dir={[-0.5, -1]} {...SUNSET} u={1 / cam.s}><g>
-          <Person10 x={herX} y={RY} {...herProps} sway={0.8 + 0.4 * Math.sin(t * 9)} drape={22 + 5 * Math.sin(t * 9)} eye="shut" happy mouth="grin" lean={rw.lean} tilt={-10} legsCustom={rw.legs as never} armB={reach(her, join, -1)} armF={rw.armF} />
-          <g transform={`translate(${herX} ${RY}) rotate(${rw.lean} 0 -214)`}><path d={`M-24,-240 L22,-240 Q40,-150 ${40 + skirt},-62 Q0,-52 ${-60 + skirt},-64 Q-46,-150 -24,-240 Z`} fill={SKIRT10} stroke="#121416" strokeWidth={3.2} strokeLinejoin="round" opacity={0.95} /></g>
+          <Person10 x={herX} y={RY} {...herProps} sway={0.8 + 0.4 * Math.sin(t * 9)} drape={22 + 5 * Math.sin(t * 9)} eye="shut" happy mouth="smile" lean={rw.lean} tilt={-10} footRoll legsCustom={rw.legs as never} armB={reach(her, join, -1)} armF={rw.armF} />
+          <g transform={`translate(${herX} ${RY + ((rw.legs as { off?: number }).off ?? 0)}) rotate(${rw.lean} 0 -214)`}><path d={`M-24,-240 L22,-240 Q40,-150 ${40 + skirt},-62 Q0,-52 ${-60 + skirt},-64 Q-46,-150 -24,-240 Z`} fill={SKIRT10} stroke="#121416" strokeWidth={3.2} strokeLinejoin="round" opacity={0.95} /></g>
         </g></Lit10>
         <circle cx={join[0]} cy={join[1]} r={12} fill="#ffffff" stroke="#121416" strokeWidth={3.2} />
       </SideCam>
@@ -257,8 +258,7 @@ const HerFront: React.FC<{ wind: number; t: number }> = ({ wind, t }) => {
       <path d={`M-46,-4 C-52,-42 -22,-56 2,-55 C30,-54 52,-38 ${47 + 3 * w},-2 C40,-20 30,-29 16,-30 C6,-21 -10,-20 -22,-26 C-32,-19 -40,-12 -46,-4 Z`} fill={HAIR10} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
       <g stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round"><path d="M-23,4 q8,-9 16,0" /><path d="M7,4 q8,-9 16,0" /></g>
       <ellipse cx={-25} cy={15} rx={7} ry={4} fill="#f08f9f" opacity={0.55} /><ellipse cx={25} cy={15} rx={7} ry={4} fill="#f08f9f" opacity={0.55} />
-      <path d={`M-12,${17 + 0.6 * Math.sin(t * 8)} Q0,19 12,17 Q9,31 0,31 Q-9,31 -12,17 Z`} fill="#ffffff" stroke={INK} strokeWidth={3.2} strokeLinejoin="round" />
-      <path d="M-5,27 Q0,24 5,27 Q0,30 -5,27 Z" fill="#e9858f" />
+      <path d={`M-12,17 Q0,${27 + 0.6 * Math.sin(t * 8)} 12,17`} stroke={INK} strokeWidth={3.6} fill="none" strokeLinecap="round" />
     </g>
   );
 };
@@ -296,12 +296,13 @@ const LieDrop: React.FC<{ f: number; t: number }> = ({ f, t }) => {
 };
 const Garden: React.FC<{ f: number }> = ({ f }) => {
   const t = f / 30;
-  return <Svg><Hand t={t} a={t < 4 ? 5 : t < 9 ? 0 : 4} seed={5}>{t < 4 ? <RunShot f={f} t={t} /> : t < 9 ? <SpinPov f={f} t={t - 4} /> : <LieDrop f={f} t={t - 9} />}</Hand></Svg>;
+  // run 0-4 · spin 4-9 · lie (from above) 9-13.3 · HARD CUT 13.3: the same frame at night, to 16 s
+  return <Svg><Hand t={t} a={t < 4 ? 5 : t < 9 ? 0 : 2.5} seed={5}>{t < 4 ? <RunShot f={f} t={t} /> : t < 9 ? <SpinPov f={f} t={t - 4} /> : t < 13.3 ? <TopGarden f={f} t={t - 9} drop={1 - spr(t - 9, 0.55)} /> : <TopNight f={f} t={t - 9} />}</Hand></Svg>;
 };
 
 /* ---------- the tests ---------- */
 export const D10M: { id: string; frames: number; el: React.FC<{ f: number }> }[] = [
-  { id: "garden", frames: 390, el: Garden },
+  { id: "garden", frames: 480, el: Garden },
   { id: "spin", frames: 160, el: Spin },
   { id: "ribbon", frames: 105, el: Ribbon },
   { id: "lie", frames: 174, el: ({ f }) => <Svg><Hand t={f / 30} a={4} seed={2}>{f < 90 ? <Lying f={f} t={f / 30} /> : <Leaning f={f} t={(f - 90) / 30} />}</Hand></Svg> },   // 3.0 s + 2.8 s

@@ -1,0 +1,172 @@
+// Day 10 ("LAST THOUGHT") TOP-DOWN lying shot (owner 2026-12-23: "instead of side by side angle do a top one with both
+// laying"; this is where the transition happens). Seen from straight above, a body lying on its back shows its FRONT, so
+// the cast is drawn front-on here, in the cast's own units (head r 46, ink 3.2, limbs 14 wide) and scaled up.
+//   TopGarden  both lie in the meadow: her head on his shoulder, her arm over his chest, his arm under her
+//   TopNight   the same frame on the battlefield: she is gone, his arm lies open on the mud, ribbon on the other wrist
+import React from "react";
+import { rng, W, H } from "./kit";
+import { Vignette } from "./day01-sets";
+import { MotivatedLight } from "./lighting";
+import { RibbonBow, Flower } from "./day10-props";
+import { HER10, HERO10, HERO10N, HAIR10, SKIRT10 } from "./day10-cast";
+import { AshFall10 } from "./day10-sets";
+import { Lit10, SUNSET, NIGHT } from "./day10-keys";
+
+type P = [number, number]; type Look = typeof HERO10;
+const INK = "#121416", HAIR_HI = "#a8714f";
+const limb = (pts: P[], c: string, w = 14, k = "") => (
+  <g key={k}><polyline points={pts.map((p) => p.join(",")).join(" ")} stroke={INK} strokeWidth={w + 6.4} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    <polyline points={pts.map((p) => p.join(",")).join(" ")} stroke={c} strokeWidth={w} fill="none" strokeLinecap="round" strokeLinejoin="round" /></g>
+);
+const hand = (p: P, c: string) => <circle cx={p[0]} cy={p[1]} r={11} fill={c} stroke={INK} strokeWidth={3.2} />;
+const shoe = (p: P, a: number, c: string) => <ellipse cx={p[0]} cy={p[1]} rx={12} ry={17} fill={c} stroke={INK} strokeWidth={3.2} transform={`rotate(${a} ${p[0]} ${p[1]})`} />;
+export type Face = "smile" | "flat"; export type Eyes = "happy" | "soft" | "open" | "shut";
+const FaceTop: React.FC<{ eyes: Eyes; mouth: Face; blush?: boolean; dirt?: boolean }> = ({ eyes, mouth, blush, dirt }) => (
+  <g>
+    {dirt && <g fill="#5b4f45"><ellipse cx={-26} cy={10} rx={10} ry={6} opacity={0.5} /><ellipse cx={18} cy={-26} rx={7} ry={4} opacity={0.45} /><circle cx={30} cy={20} r={3} opacity={0.6} /></g>}
+    {eyes === "happy" && <g stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round"><path d="M-23,2 q8,-9 16,0" /><path d="M7,2 q8,-9 16,0" /></g>}
+    {eyes === "shut" && <g stroke={INK} strokeWidth={3.6} fill="none" strokeLinecap="round"><path d="M-22,0 q7,5 14,0" /><path d="M8,0 q7,5 14,0" /></g>}
+    {(eyes === "soft" || eyes === "open") && <g fill={INK}><ellipse cx={-14} cy={eyes === "soft" ? 2 : -1} rx={4.6} ry={eyes === "soft" ? 5.5 : 6.8} /><ellipse cx={14} cy={eyes === "soft" ? 2 : -1} rx={4.6} ry={eyes === "soft" ? 5.5 : 6.8} /></g>}
+    {blush && <g><ellipse cx={-26} cy={14} rx={7} ry={4} fill="#f08f9f" opacity={0.55} /><ellipse cx={26} cy={14} rx={7} ry={4} fill="#f08f9f" opacity={0.55} /></g>}
+    {mouth === "smile" ? <path d="M-11,16 Q0,25 11,16" stroke={INK} strokeWidth={3.6} fill="none" strokeLinecap="round" /> : <path d="M-8,19 L8,19" stroke={INK} strokeWidth={3.2} strokeLinecap="round" />}
+  </g>
+);
+/** him, on his back, head at (0,0). armL / armR = [elbow, hand] in his own frame (screen-left / screen-right) */
+export const HimTop: React.FC<{ look?: Look; armL: [P, P]; armR: [P, P]; eyes: Eyes; mouth: Face; dirt?: boolean; wound?: number; ribbonMud?: number; headTurn?: number }> = ({ look = HERO10, armL, armR, eyes, mouth, dirt, wound = 0, ribbonMud = 0, headTurn = 0 }) => (
+  <g>
+    {limb([[-14, 196], [-19, 300], [-22, 392]], look.bottom, 20, "l")}{limb([[14, 196], [19, 300], [22, 392]], look.bottom, 20, "r")}
+    {shoe([-26, 404], -16, look.shoe)}{shoe([26, 404], 16, look.shoe)}
+    {limb([[-28, 58], ...armR.map(() => [0, 0] as P).slice(0, 0), armL[0], armL[1]], look.top, 14, "al")}{hand(armL[1], look.skin)}
+    {limb([[28, 58], armR[0], armR[1]], look.top, 14, "ar")}{hand(armR[1], look.skin)}
+    <path d="M-30,44 L30,44 Q34,120 28,200 L-28,200 Q-34,120 -30,44 Z" fill={look.top} stroke={INK} strokeWidth={3.2} strokeLinejoin="round" />
+    {wound > 0 && <g opacity={wound}><path d="M-6,92 C10,80 30,92 26,112 C22,132 2,138 -10,126 C-22,114 -20,98 -6,92 Z" fill="#c4161f" /><circle cx={6} cy={108} r={7} fill="#7d0b11" /></g>}
+    <g transform={`rotate(${headTurn})`}><circle cx={0} cy={0} r={46} fill={look.skin} stroke={INK} strokeWidth={4.8} /><FaceTop eyes={eyes} mouth={mouth} dirt={dirt} /></g>
+    <g transform={`translate(${armL[1][0] * 0.82 + (-28) * 0.18} ${armL[1][1] * 0.82 + 58 * 0.18}) rotate(${Math.atan2(armL[1][1] - armL[0][1], armL[1][0] - armL[0][0]) * 57.3 - 90})`}><RibbonBow x={0} y={0} r={0} s={1} mud={ribbonMud} /></g>
+  </g>
+);
+/** hair fanned out on the grass around her head (drawn behind the head) */
+const HairFan: React.FC<{ t: number }> = ({ t }) => {
+  const pts: P[] = []; for (let i = 0; i < 36; i++) { const a = (i / 36) * Math.PI * 2, side = Math.max(0, Math.cos(a - 0.5)), r = 62 + 46 * side + 7 * Math.sin(4 * a + 0.6 + 0.2 * Math.sin(t * 1.3)) + (Math.sin(a) > 0.55 ? 30 * Math.sin(a) : 0); pts.push([Math.cos(a) * r + 10, Math.sin(a) * r * 1.05 + 4]); }
+  const n = pts.length, mid = (i: number) => [(pts[i % n][0] + pts[(i + 1) % n][0]) / 2, (pts[i % n][1] + pts[(i + 1) % n][1]) / 2];
+  const d = `M${mid(0).join(",")} ` + pts.map((_, i) => `Q${pts[(i + 1) % n].join(",")} ${mid(i + 1).join(",")}`).join(" ") + " Z";
+  return <g><path d={d} fill={HAIR10} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    {[-60, -25, 15, 50, 160, 200].map((a, i) => { const r = (a * Math.PI) / 180; return <path key={i} d={`M${Math.cos(r) * 48},${Math.sin(r) * 48 - 10} Q${Math.cos(r + 0.15) * 62},${Math.sin(r + 0.15) * 62 - 10} ${Math.cos(r + 0.05) * 76},${Math.sin(r + 0.05) * 76 - 10}`} stroke={HAIR_HI} strokeWidth={3.2} fill="none" strokeLinecap="round" opacity={0.75} />; })}</g>;
+};
+export const HerTop: React.FC<{ t: number; armL: [P, P]; armR: [P, P]; eyes?: Eyes }> = ({ t, armL, armR, eyes = "happy" }) => (
+  <g>
+    <HairFan t={t} />
+    {limb([[-11, 320], [-14, 392]], HER10.skin, 13, "l")}{limb([[11, 320], [14, 392]], HER10.skin, 13, "r")}
+    {shoe([-17, 402], -14, HER10.shoe)}{shoe([17, 402], 14, HER10.shoe)}
+    <path d="M-30,166 L30,166 L54,330 Q0,344 -54,330 Z" fill={SKIRT10} stroke={INK} strokeWidth={3.2} strokeLinejoin="round" />
+    {limb([[28, 58], armR[0], armR[1]], HER10.top, 14, "ar")}{hand(armR[1], HER10.skin)}
+    <path d="M-28,44 L28,44 Q31,110 28,178 L-28,178 Q-31,110 -28,44 Z" fill={HER10.top} stroke={INK} strokeWidth={3.2} strokeLinejoin="round" />
+    {limb([[-28, 58], armL[0], armL[1]], HER10.top, 14, "al")}{hand(armL[1], HER10.skin)}
+    <circle cx={0} cy={0} r={46} fill={HER10.skin} stroke={INK} strokeWidth={4.8} />
+    <path d="M-46,-4 C-52,-42 -22,-56 2,-55 C30,-54 52,-38 47,-2 C40,-20 30,-29 16,-30 C6,-21 -10,-20 -22,-26 C-32,-19 -40,-12 -46,-4 Z" fill={HAIR10} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    <FaceTop eyes={eyes} mouth="smile" blush />
+  </g>
+);
+/** soft shadow of whatever is inside, cast down-right onto the ground */
+const Drop: React.FC<{ id: string; dx?: number; dy?: number; o?: number; children: React.ReactNode }> = ({ id, dx = 16, dy = 22, o = 0.32, children }) => (
+  <g><defs><filter id={`dr-${id}`} x="-20%" y="-20%" width="140%" height="140%"><feOffset in="SourceAlpha" dx={dx} dy={dy} /><feGaussianBlur stdDeviation={9} /><feComponentTransfer><feFuncA type="linear" slope={o} /></feComponentTransfer></filter></defs>
+    <g filter={`url(#dr-${id})`}>{children}</g>{children}</g>
+);
+
+/* ---------- the ground, seen from above ---------- */
+const Meadow: React.FC<{ id: string; f: number }> = ({ id, f }) => {
+  const r = rng(404);
+  const tufts = Array.from({ length: 1300 }).map(() => [r() * 1300 - 110, r() * 2200 - 140, r() * 360, 10 + r() * 16, r()] as const);
+  const flowers = Array.from({ length: 140 }).map(() => [r() * 1300 - 110, r() * 2200 - 140, 6 + r() * 8, Math.floor(r() * 3)] as const);
+  const petals = Array.from({ length: 50 }).map(() => [r() * 1200 - 60, r() * 2100 - 90, r() * 360] as const);
+  return (
+    <g>
+      <defs>
+        <radialGradient id={`${id}g`} cx="0.42" cy="0.4" r="0.8"><stop offset="0" stopColor="#8cc15f" /><stop offset="0.6" stopColor="#5f9c48" /><stop offset="1" stopColor="#3f7535" /></radialGradient>
+        <filter id={`${id}t`} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves={3} seed={8} /><feDiffuseLighting lightingColor="#ffffff" surfaceScale={3}><feDistantLight azimuth={225} elevation={55} /></feDiffuseLighting></filter>
+      </defs>
+      <rect x={-200} y={-200} width={W + 400} height={H + 400} fill={`url(#${id}g)`} />
+      <rect x={-200} y={-200} width={W + 400} height={H + 400} filter={`url(#${id}t)`} opacity={0.22} style={{ mixBlendMode: "multiply" }} />
+      <ellipse cx={520} cy={860} rx={380} ry={560} fill="#a9d27a" opacity={0.25} />
+      {tufts.map(([x, y, a, l, c], i) => <path key={i} d={`M${x},${y} l${l * Math.sin((a * Math.PI) / 180)},${-l * Math.cos((a * Math.PI) / 180)}`} stroke={c < 0.5 ? "#3f7a34" : c < 0.85 ? "#7fb85a" : "#a8d884"} strokeWidth={3} strokeLinecap="round" />)}
+      {flowers.map(([x, y, s, c], i) => <g key={i} transform={`translate(${x} ${y})`}>{[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cx={0} cy={-s * 0.7} rx={s * 0.42} ry={s * 0.62} fill={["#fff7f2", "#f6b9c8", "#ffd75e"][c]} stroke="#7a5a4a" strokeWidth={1.2} transform={`rotate(${a})`} />)}<circle r={s * 0.32} fill={c === 2 ? "#e39a3a" : "#ffd75e"} /></g>)}
+      {petals.map(([x, y, a], i) => <ellipse key={i} cx={x + Math.sin(f * 0.02 + i) * 6} cy={y + ((f * 0.4 + i * 37) % 30)} rx={9} ry={5} fill="#f6b9c8" opacity={0.85} transform={`rotate(${a + f * 0.3} ${x} ${y})`} />)}
+    </g>
+  );
+};
+const Mud: React.FC<{ id: string; f: number }> = ({ id, f }) => {
+  const r = rng(505);
+  const clods = Array.from({ length: 260 }).map(() => [r() * 1300 - 110, r() * 2200 - 140, 3 + r() * 9, r()] as const);
+  return (
+    <g>
+      <defs>
+        <radialGradient id={`${id}g`} cx="0.45" cy="0.42" r="0.8"><stop offset="0" stopColor="#3b3e46" /><stop offset="1" stopColor="#1b1d23" /></radialGradient>
+        <filter id={`${id}c`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={10} /></filter>
+        <filter id={`${id}t`} x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves={4} seed={3} /><feDiffuseLighting lightingColor="#ffffff" surfaceScale={5}><feDistantLight azimuth={45} elevation={40} /></feDiffuseLighting></filter>
+      </defs>
+      <rect x={-200} y={-200} width={W + 400} height={H + 400} fill={`url(#${id}g)`} />
+      <rect x={-200} y={-200} width={W + 400} height={H + 400} filter={`url(#${id}t)`} opacity={0.4} style={{ mixBlendMode: "multiply" }} />
+      {[[150, 300, 150], [880, 1500, 190], [180, 1650, 120], [930, 380, 110]].map(([x, y, s], i) => { const q = rng(77 + i); const pp = Array.from({ length: 14 }).map((_, k) => { const a = (k / 14) * Math.PI * 2, rr = s * (0.75 + 0.35 * q()); return [x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.8]; }); const dd = "M" + pp.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" L") + " Z";
+        return <g key={i}><path d={dd} fill="#15171c" opacity={0.75} filter={`url(#${id}c)`} /><path d={dd} fill="none" stroke="#5a5d64" strokeWidth={6} opacity={0.35} transform={`translate(-6 -6)`} filter={`url(#${id}c)`} /></g>; })}
+      {clods.map(([x, y, s, c], i) => <ellipse key={i} cx={x} cy={y} rx={s} ry={s * 0.75} fill={c < 0.5 ? "#2a2c32" : "#4b4d54"} stroke="#121318" strokeWidth={1.5} />)}
+      {[[700, 260, 30], [260, 1180, -20], [820, 1080, 70]].map(([x, y, a], i) => <rect key={i} x={x} y={y} width={120} height={12} rx={4} fill="#3a2e26" stroke="#121318" strokeWidth={2} transform={`rotate(${a} ${x} ${y})`} />)}
+      <AshFall10 f={f} n={70} />
+    </g>
+  );
+};
+
+/* ---------- the shot ---------- */
+const S = 1.75, HIM: P = [430, 560];
+/** camera seen from above: the drone sinks slowly and turns a little (same move carries across the cut) */
+export const topCam = (t: number) => ({ z: 1 + 0.035 * t, r: -3 + 1.1 * t });
+const Cam: React.FC<{ t: number; children: React.ReactNode }> = ({ t, children }) => { const c = topCam(t); return <g transform={`translate(540 960) rotate(${c.r}) scale(${c.z}) translate(-540 -960)`}>{children}</g>; };
+const breathe = (t: number, k = 1) => 1 + 0.012 * k * (0.5 - 0.5 * Math.cos((t / 3.4) * Math.PI * 2));
+
+/** t = seconds since the shot began; drop = 0..1 still falling into the grass (seen from above: a touch bigger) */
+export const TopGarden: React.FC<{ f: number; t: number; drop?: number }> = ({ f, t, drop = 0 }) => {
+  const nuz = 3 * Math.sin(t * 1.4), fl = 10 * Math.sin(t * 2.2);
+  const sc = S * (1 + 0.06 * drop), blink = t > 2.2 && t < 2.33;
+  return (
+    <g>
+      <Cam t={t}><Meadow id="tm" f={f} />
+        <g transform={`translate(${HIM[0]} ${HIM[1]}) scale(${sc})`}>
+          <Drop id="tdg">
+            <Lit10 id="tgm" dir={[-1, -1]} {...SUNSET} u={0.5} shadeO={0.28} bloom={0.25}>
+              <g transform={`scale(1 ${breathe(t)})`}><HimTop armL={[[-64, 140], [-86, 222]]} armR={[[96, 64], [150, 40]]} eyes={blink ? "shut" : "soft"} mouth="smile" headTurn={8} /></g>
+            </Lit10>
+            <g transform={`translate(${100 + 0.4 * nuz} ${54}) rotate(${-12 + 0.5 * nuz})`}>
+              <Lit10 id="tgw" dir={[-1, -1]} {...SUNSET} u={0.5} shadeO={0.28} bloom={0.25}>
+                <g transform={`scale(1 ${breathe(t + 1.1)})`}><HerTop t={t} armL={[[-66, 118], [-104 + 3 * Math.sin(t * 2.2), 140]]} armR={[[40, 140], [46, 220]]} /></g>
+              </Lit10>
+              <Flower x={-112} y={128} r={-40 + fl} s={0.9} />
+            </g>
+          </Drop>
+        </g>
+      </Cam>
+      <MotivatedLight id="tgl" x={120} y={140} color="#ffe2a6" core={0.01} pool={1100} intensity={0.55} />
+      <Vignette id="tgv" v={0.34} />
+    </g>
+  );
+};
+/** the same frame on the battlefield: his arm that held her now lies open on the mud */
+export const TopNight: React.FC<{ f: number; t: number }> = ({ f, t }) => {
+  const shut = t > 1.6 && t < 1.85;
+  return (
+    <g>
+      <Cam t={t}><Mud id="tn" f={f} />
+        <defs><filter id="tnb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation={6} /></filter></defs><path d={`M${HIM[0] + 20},${HIM[1] + 170} C${HIM[0] + 90},${HIM[1] + 150} ${HIM[0] + 150},${HIM[1] + 210} ${HIM[0] + 128},${HIM[1] + 280} C${HIM[0] + 110},${HIM[1] + 330} ${HIM[0] + 60},${HIM[1] + 316} ${HIM[0] + 40},${HIM[1] + 290} C${HIM[0] + 10},${HIM[1] + 250} ${HIM[0] - 20},${HIM[1] + 200} ${HIM[0] + 20},${HIM[1] + 170} Z`} fill="#6e0b12" opacity={0.85} filter="url(#tnb)" />
+        <g transform={`translate(${HIM[0]} ${HIM[1]}) scale(${S})`}>
+          <Drop id="tdn" o={0.5}>
+            <Lit10 id="tnm" dir={[1, 0.6]} {...NIGHT} u={0.5} shadeO={0.5} bloom={0.15}>
+              <g transform={`scale(1 ${breathe(t, 0.5)})`}><HimTop look={HERO10N} armL={[[-64, 140], [-86, 222]]} armR={[[96, 64], [150, 40]]} eyes={shut ? "shut" : "open"} mouth="flat" dirt wound={1} ribbonMud={1} headTurn={8} /></g>
+            </Lit10>
+          </Drop>
+        </g>
+        {/* a helmet in the mud beside him, seen from above */}
+        <g transform="translate(780 1240)"><ellipse rx={74} ry={68} fill="#4a4f47" stroke={INK} strokeWidth={5} /><ellipse rx={50} ry={46} fill="#5d6359" /><ellipse cx={-14} cy={-14} rx={18} ry={10} fill="#8d9287" opacity={0.6} /></g>
+      </Cam>
+      <rect width={W} height={H} fill="#34507a" opacity={0.35} style={{ mixBlendMode: "multiply" }} />
+      <MotivatedLight id="tnl" x={1080} y={1920} color="#ff8a3d" core={0.01} pool={1200} intensity={0.75 + 0.1 * Math.sin(t * 7)} />
+      <Vignette id="tnv" v={0.6} />
+    </g>
+  );
+};
