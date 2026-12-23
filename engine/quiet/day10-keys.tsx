@@ -16,9 +16,9 @@ import { RibbonBow, Flower, ChestWound, BloodPool, HelmetDown } from "./day10-pr
 import { Person10, HeLies, SheLies, HER10, HERO10, HERO10N, SOLDIER10, HAIR_TOP10, SKIRT10, HAIR10 } from "./day10-cast";
 
 type P = [number, number]; type Cam = { s: number; cx: number; cy: number };
-const scr = (c: Cam, p: P): P => [W / 2 + c.s * (p[0] - c.cx), H / 2 + c.s * (p[1] - c.cy)];
-const FIRE: P = [TREE_X - 40, 1250];
-const SUNSET = { rim: "#ffd79a", shade: "#7a3f2c" }, NIGHT = { rim: "#ffa45a", shade: "#1d2c4a" };
+export const scr = (c: Cam, p: P): P => [W / 2 + c.s * (p[0] - c.cx), H / 2 + c.s * (p[1] - c.cy)];
+export const FIRE: P = [TREE_X - 40, 1250];
+export const SUNSET = { rim: "#ffd79a", shade: "#7a3f2c" }, NIGHT = { rim: "#ffa45a", shade: "#1d2c4a" };
 
 /** light on a figure; u = 1 / camera zoom so edges stay the same width on screen */
 export const Lit10: React.FC<{ id: string; dir: P; rim: string; shade: string; u?: number; rimS?: number; shadeO?: number; bloom?: number; children: React.ReactNode }> = ({ id, dir, rim, shade, u = 1, rimS = 0.75, shadeO = 0.4, bloom = 0.35, children }) => {
@@ -43,34 +43,34 @@ export const Lit10: React.FC<{ id: string; dir: P; rim: string; shade: string; u
   );
 };
 /** soft contact shadow under a body lying on the ground (world units) */
-const LieShadow: React.FC<{ id: string; x: number; y: number; len?: number; dx?: number; o?: number }> = ({ id, x, y, len = 500, dx = 30, o = 0.42 }) => (
+export const LieShadow: React.FC<{ id: string; x: number; y: number; len?: number; dx?: number; o?: number }> = ({ id, x, y, len = 500, dx = 30, o = 0.42 }) => (
   <g><defs><filter id={`ls-${id}`} x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation={9} /></filter></defs>
     <ellipse cx={x + len / 2 + dx} cy={y + 4} rx={len * 0.55} ry={20} fill="#1a0f08" opacity={o} filter={`url(#ls-${id})`} /></g>
 );
-const Dof: React.FC<{ id: string; s: number; children: React.ReactNode }> = ({ id, s, children }) => s <= 0 ? <>{children}</> : (
+export const Dof: React.FC<{ id: string; s: number; children: React.ReactNode }> = ({ id, s, children }) => s <= 0 ? <>{children}</> : (
   <g><defs><filter id={`dof-${id}`} x="0" y="0" width="100%" height="100%"><feGaussianBlur stdDeviation={s} /></filter></defs><g filter={`url(#dof-${id})`}>{children}</g></g>
 );
-const SunGlow: React.FC<{ id: string; c: Cam; k?: number }> = ({ id, c, k = 1 }) => { const [x, y] = scr(c, SUN_P); return <MotivatedLight id={`sg-${id}`} x={x} y={y} color={SUN10} core={0.01} pool={520 * Math.sqrt(c.s)} intensity={0.55 * k} />; };
-const FireGlow: React.FC<{ id: string; c: Cam; k?: number }> = ({ id, c, k = 1 }) => { const [x, y] = scr(c, FIRE); return <MotivatedLight id={`fg-${id}`} x={x} y={y} color="#ff8a3d" core={0.01} pool={560 * Math.sqrt(c.s)} intensity={0.5 * k} />; };
-const Caption: React.FC<{ id: string; text: string }> = ({ id, text }) => (
+export const SunGlow: React.FC<{ id: string; c: Cam; k?: number }> = ({ id, c, k = 1 }) => { const [x, y] = scr(c, SUN_P); return <MotivatedLight id={`sg-${id}`} x={x} y={y} color={SUN10} core={0.01} pool={520 * Math.sqrt(c.s)} intensity={0.55 * k} />; };
+export const FireGlow: React.FC<{ id: string; c: Cam; k?: number }> = ({ id, c, k = 1 }) => { const [x, y] = scr(c, FIRE); return <MotivatedLight id={`fg-${id}`} x={x} y={y} color="#ff8a3d" core={0.01} pool={560 * Math.sqrt(c.s)} intensity={0.5 * k} />; };
+export const Caption: React.FC<{ id: string; text: string }> = ({ id, text }) => (
   <g><defs><filter id={`cs-${id}`} x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation={7} /></filter></defs>
     <text x={540} y={330} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={74} fill="#000" opacity={0.55} filter={`url(#cs-${id})`}>{text}</text>
     <text x={540} y={330} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={74} fill="#fffaf2">{text}</text></g>
 );
 
 /* the couple, placed once in the world so the garden and the battlefield frames match exactly */
-const LX = 315, LY = 1660;                                     // his feet; his head lands at (LX + 440, LY - 38)
-const C_LIE: Cam = { s: 2.3, cx: 600, cy: 1560 }, C_FACE: Cam = { s: 5, cx: 728, cy: 1596 };
-const C_HOOK: Cam = { s: 4, cx: 470, cy: 1250 }, C_SPIN: Cam = { s: 1.65, cx: 410, cy: 1450 }, C_WIDE: Cam = { s: 0.9, cx: 540, cy: 1060 };
+export const LX = 315, LY = 1660;                                     // his feet; his head lands at (LX + 440, LY - 38)
+export const C_LIE: Cam = { s: 2.3, cx: 600, cy: 1560 }, C_FACE: Cam = { s: 5, cx: 728, cy: 1596 };
+export const C_HOOK: Cam = { s: 4, cx: 470, cy: 1250 }, C_SPIN: Cam = { s: 1.65, cx: 410, cy: 1450 }, C_WIDE: Cam = { s: 0.9, cx: 540, cy: 1060 };
 
-const herProps = { look: HER10, hairBack: true, lashes: true, blush: 1, skirt: SKIRT10, hairD: HAIR_TOP10 } as const;
+export const herProps = { look: HER10, hairBack: true, lashes: true, blush: 1, skirt: SKIRT10, hairD: HAIR_TOP10 } as const;
 
 
 /* ================= OVER HIS SHOULDER: camera on the grass by his head, she leans over him ================= */
-const C_OTS: Cam = { s: 4.2, cx: 760, cy: 1540 };
+export const C_OTS: Cam = { s: 4.2, cx: 760, cy: 1540 };
 const SITLEGS = { F: [[-110, -250], [-220, -214]] as P[], B: [[-90, -240], [-200, -208]] as P[], off: 0 };
 /** she props herself up beside him and leans over his face; (x, y) = her feet frame, hip on the ground at y - 214 */
-const HerLeaning: React.FC<{ x: number; y: number; eye?: "soft" | "open" }> = ({ x, y, eye = "soft" }) => (
+export const HerLeaning: React.FC<{ x: number; y: number; eye?: "soft" | "open" }> = ({ x, y, eye = "soft" }) => (
   <Person10 x={x} y={y} {...herProps} lean={50} tilt={40} drape={-92} sway={0.3} eye={eye} mouth="grin"
     legsCustom={SITLEGS as never} armF={[[44, -236], [66, -178]]} armB={[[-12, -292], [-30, -214]]} />
 );
