@@ -11,7 +11,8 @@ import { AbsoluteFill } from "remotion";
 import { BOLD, W, H } from "./kit";
 import { Vignette } from "./day01-sets";
 import { HeroRimLight, MotivatedLight } from "./lighting";
-import { SetGarden, SetGardenBokeh, SetField, SideCam, FieldLight10, MudFore, GrassFore, SUN_P, SUN10, TREE_X } from "./day10-sets";
+import { SetGarden, SetGardenBokeh, SetField, SideCam, FieldLight10, MudFore, GrassFore, SUN_P, SUN10, TREE_X, Petals, GrassBlades, Branch, AshFall10 } from "./day10-sets";
+import { Smoke as FireSmoke } from "./day05-sets";
 import { RibbonBow, Flower, ChestWound, BloodPool, HelmetDown } from "./day10-props";
 import { Person10, HeLies, SheLies, HER10, HERO10, HERO10N, SOLDIER10, HAIR_TOP10, SKIRT10, HAIR10 } from "./day10-cast";
 
@@ -65,6 +66,85 @@ const C_HOOK: Cam = { s: 4, cx: 470, cy: 1250 }, C_SPIN: Cam = { s: 1.65, cx: 41
 
 const herProps = { look: HER10, hairBack: true, lashes: true, blush: 1, skirt: SKIRT10, hairD: HAIR_TOP10 } as const;
 
+
+/* ================= POV: through his eyes, lying on his back, looking up ================= */
+const INK = "#121416";
+/** grass blades leaning in from the bottom and both sides of the frame, out of focus (we lie IN the grass) */
+const PovEdges: React.FC<{ id: string; night?: boolean; f?: number }> = ({ id, night, f = 0 }) => {
+  const c1 = night ? "#151a22" : "#2c5a28", c2 = night ? "#232a35" : "#4f8c3c";
+  const row = (k: number) => <g key={k}><GrassBlades y={H + 40} n={40} seed={71 + k} h={440} c={c1} f={f} /><GrassBlades y={H + 40} n={18} seed={81 + k} h={300} c={c2} f={f} /></g>;
+  return (
+    <g><defs><filter id={`pe-${id}`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={12} /></filter></defs>
+      <g filter={`url(#pe-${id})`}>
+        {row(0)}
+        <g transform={`translate(0 ${H}) rotate(-90) scale(1.78 1)`}>{row(1)}</g>
+        <g transform={`translate(${W} 0) rotate(90) scale(1.78 1)`}>{row(2)}</g>
+      </g></g>
+  );
+};
+/** her face seen from below, leaning over him: front view, hair falling toward us around her face */
+const HerAbove: React.FC<{ id: string }> = ({ id }) => {
+  const cx = 520, cy = 860, R = 300;
+  return (
+    <g transform={`rotate(-10 ${cx} ${cy})`}>
+      {/* her shoulder and blouse going off the left edge */}
+      <path d="M-120,1500 C40,1240 220,1120 380,1130 L420,1300 C300,1340 160,1500 60,1760 Z" fill={HER10.top} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+      {/* hair hanging down toward us on both sides: behind the face */}
+      <path d={`M${cx - 250},${cy - 230} C${cx - 400},${cy} ${cx - 380},${cy + 380} ${cx - 300},${cy + 640} Q${cx - 250},${cy + 600} ${cx - 220},${cy + 650} Q${cx - 190},${cy + 590} ${cx - 160},${cy + 630} C${cx - 190},${cy + 380} ${cx - 220},${cy + 150} ${cx - 160},${cy - 100} Z`} fill={HAIR10} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+      <path d={`M${cx + 250},${cy - 230} C${cx + 400},${cy} ${cx + 390},${cy + 360} ${cx + 320},${cy + 620} Q${cx + 270},${cy + 580} ${cx + 240},${cy + 630} Q${cx + 205},${cy + 570} ${cx + 175},${cy + 610} C${cx + 210},${cy + 360} ${cx + 230},${cy + 150} ${cx + 160},${cy - 100} Z`} fill={HAIR10} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+      <circle cx={cx} cy={cy} r={R} fill={HER10.skin} stroke={INK} strokeWidth={10} />
+      {/* soft side-swept fringe */}
+      <path d={`M${cx - 296},${cy - 40} C${cx - 330},${cy - 300} ${cx - 120},${cy - 380} ${cx + 40},${cy - 360} C${cx + 220},${cy - 340} ${cx + 330},${cy - 200} ${cx + 296},${cy - 20} C${cx + 250},${cy - 150} ${cx + 160},${cy - 210} ${cx + 60},${cy - 220} C${cx - 20},${cy - 150} ${cx - 140},${cy - 120} ${cx - 220},${cy - 160} C${cx - 250},${cy - 120} ${cx - 280},${cy - 80} ${cx - 296},${cy - 40} Z`} fill={HAIR10} stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+      <path d={`M${cx - 200},${cy - 290} C${cx - 120},${cy - 330} ${cx},${cy - 330} ${cx + 80},${cy - 300} M${cx + 120},${cy - 300} C${cx + 200},${cy - 270} ${cx + 250},${cy - 200} ${cx + 260},${cy - 130}`} stroke="#a8714f" strokeWidth={9} fill="none" strokeLinecap="round" opacity={0.8} />
+      {/* face: laughing closed eyes, blush, open smile */}
+      <g stroke={INK} strokeWidth={13} fill="none" strokeLinecap="round"><path d={`M${cx - 150},${cy + 10} q50,-60 100,0`} /><path d={`M${cx + 50},${cy + 10} q50,-60 100,0`} />
+        <path d={`M${cx - 150},${cy + 6} l-20,-12 M${cx + 150},${cy + 6} l20,-12`} strokeWidth={8} /></g>
+      <ellipse cx={cx - 175} cy={cy + 85} rx={52} ry={28} fill="#f08f9f" opacity={0.5} /><ellipse cx={cx + 175} cy={cy + 85} rx={52} ry={28} fill="#f08f9f" opacity={0.5} />
+      <path d={`M${cx - 85},${cy + 110} Q${cx},${cy + 128} ${cx + 85},${cy + 110} Q${cx + 66},${cy + 205} ${cx},${cy + 208} Q${cx - 66},${cy + 205} ${cx - 85},${cy + 110} Z`} fill="#ffffff" stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+      <path d={`M${cx - 40},${cy + 182} Q${cx},${cy + 168} ${cx + 40},${cy + 182} Q${cx},${cy + 206} ${cx - 40},${cy + 182} Z`} fill="#e9858f" />
+    </g>
+  );
+};
+/** his own arm reaching up into the frame from the bottom right, ribbon on the wrist */
+const MyHand: React.FC<{ night?: boolean }> = ({ night }) => (
+  <g>
+    <path d="M1240,2040 L860,1230" stroke={INK} strokeWidth={196} strokeLinecap="round" />
+    <path d="M1240,2040 L860,1230" stroke="#ffffff" strokeWidth={176} strokeLinecap="round" />
+    <path d="M1240,2040 L1010,1560" stroke={INK} strokeWidth={232} strokeLinecap="round" />
+    <path d="M1240,2040 L1010,1560" stroke={night ? HERO10N.top : "#e3e6e8"} strokeWidth={212} strokeLinecap="round" />
+    <circle cx={822} cy={1130} r={104} fill="#ffffff" stroke={INK} strokeWidth={10} />
+    {night && <g><ellipse cx={800} cy={1150} rx={60} ry={34} fill="#b3121c" opacity={0.85} transform="rotate(-30 800 1150)" /><circle cx={862} cy={1080} r={16} fill="#b3121c" /><ellipse cx={960} cy={1420} rx={40} ry={22} fill="#5b4f45" opacity={0.6} /></g>}
+    <RibbonBow x={900} y={1300} r={-64} s={6} mud={night ? 1 : 0} />
+  </g>
+);
+const PovGarden: React.FC<{ id: string }> = ({ id }) => (
+  <g>
+    <defs><linearGradient id={`ps-${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c58fa6" /><stop offset="0.5" stopColor="#f3b48e" /><stop offset="1" stopColor="#ffdca2" /></linearGradient>
+      <filter id={`pb-${id}`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={5} /></filter></defs>
+    <rect width={W} height={H} fill={`url(#ps-${id})`} />
+    <MotivatedLight id={`${id}sun`} x={330} y={330} color="#fff1c6" core={0.01} pool={900} intensity={0.9} />
+    <g filter={`url(#pb-${id})`}><Branch x={1180} y={120} a={160} s={1.3} seed={3} /><Branch x={-140} y={260} a={-10} s={1.1} seed={8} /></g>
+    <Petals f={40} n={26} s={2} seed={23} />
+    <Lit10 id={`${id}h`} dir={[-0.6, -1]} {...SUNSET} u={1} shadeO={0.32} bloom={0.25}><HerAbove id={id} /></Lit10>
+    <Lit10 id={`${id}m`} dir={[-0.6, -1]} {...SUNSET} u={1} shadeO={0.32} bloom={0.25}><MyHand /></Lit10>
+    <PovEdges id={id} f={40} /><Vignette id={`${id}v`} v={0.35} />
+  </g>
+);
+const PovNight: React.FC<{ id: string }> = ({ id }) => (
+  <g>
+    <defs><linearGradient id={`ps-${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#05080f" /><stop offset="0.6" stopColor="#111a29" /><stop offset="1" stopColor="#2a2633" /></linearGradient>
+      <radialGradient id={`pf-${id}`}><stop offset="0" stopColor="#ff8a3d" stopOpacity={0.75} /><stop offset="0.5" stopColor="#c4502a" stopOpacity={0.3} /><stop offset="1" stopColor="#c4502a" stopOpacity={0} /></radialGradient></defs>
+    <rect width={W} height={H} fill={`url(#ps-${id})`} />
+    <ellipse cx={0} cy={1920} rx={950} ry={760} fill={`url(#pf-${id})`} style={{ mixBlendMode: "screen" }} />
+    <MotivatedLight id={`${id}fire`} x={40} y={1760} color="#ff8a3d" core={0.01} pool={1300} intensity={1} /><MotivatedLight id={`${id}fire2`} x={1080} y={300} color="#ff9a4a" core={0.01} pool={700} intensity={0.35} />
+    <g opacity={1} style={{ mixBlendMode: "screen" }}><FireSmoke id={`${id}s1`} x={300} y={1500} s={2.2} f={20} /><FireSmoke id={`${id}s2`} x={820} y={900} s={2.6} f={50} /></g>
+    <AshFall10 f={30} n={80} />
+    <Lit10 id={`${id}m`} dir={[-1, 0.6]} {...NIGHT} u={1} shadeO={0.55} bloom={0.15}><MyHand night /></Lit10>
+    <PovEdges id={id} night f={0} />
+    <rect width={W} height={H} fill="#34507a" opacity={0.2} style={{ mixBlendMode: "multiply" }} /><Vignette id={`${id}v`} v={0.5} />
+  </g>
+);
+
 export type Key = { name: string; t: string; cam: string; el: React.FC<{ id: string }> };
 export const KEYS: Key[] = [
   { name: "1 · Hook: her laugh", t: "0.0–3.0 s", cam: "low, close, sun behind her; slow push-in", el: ({ id }) => (
@@ -103,7 +183,7 @@ export const KEYS: Key[] = [
       </Lit10>
       <MotivatedLight id={`${id}k`} x={260} y={420} color={SUN10} core={0.01} pool={900} intensity={0.5} /><Vignette id={`${id}v`} v={0.35} />
     </g>) },
-  { name: "4 · Lying in the grass", t: "8.0–11.0 s", cam: "low side view at grass height; slow push-in", el: ({ id }) => (
+  { name: "4 · Lying in the grass", t: "8.0–10.5 s", cam: "low side view at grass height; slow push-in", el: ({ id }) => (
     <g>
       <Dof id={id} s={1.5}><SideCam {...C_LIE}><SetGarden f={90} id={`${id}g`} /></SideCam></Dof>
       <SideCam {...C_LIE}>
@@ -114,16 +194,9 @@ export const KEYS: Key[] = [
       </SideCam>
       <SunGlow id={id} c={C_LIE} /><GrassFore f={90} /><Vignette id={`${id}v`} v={0.32} />
     </g>) },
-  { name: "5 · He turns to her", t: "11.0–13.3 s", cam: "very close on his face, her face soft at the edge; holds still", el: ({ id }) => (
-    <g>
-      <Dof id={id} s={6}><SideCam {...C_FACE}><SetGarden f={120} id={`${id}g`} /></SideCam></Dof>
-      <SideCam {...C_FACE}>
-        <Lit10 id={`${id}w`} dir={[-1, -0.6]} {...SUNSET} u={1 / C_FACE.s}><SheLies x={LX + 10} y={LY - 26} /></Lit10>
-        <Lit10 id={`${id}m`} dir={[-1, -0.6]} {...SUNSET} u={1 / C_FACE.s}><HeLies x={LX} y={LY} tilt={-34} mouth="grin" /></Lit10>
-      </SideCam>
-      <SunGlow id={id} c={C_FACE} k={0.8} /><GrassFore f={120} o={0.5} /><Vignette id={`${id}v`} v={0.32} />
-    </g>) },
-  { name: "6 · HARD CUT (music stops)", t: "13.3 s", cam: "the same frame to the pixel; night, she is gone", el: ({ id }) => (
+  { name: "5 · Through his eyes", t: "10.5–13.3 s", cam: "his POV lying in the grass: she leans over and laughs; his hand reaches for her cheek", el: ({ id }) => <PovGarden id={id} /> },
+  { name: "6 · HARD CUT (music stops)", t: "13.3–16.0 s", cam: "the same POV to the pixel: night sky, smoke, his bloody hand, nobody there", el: ({ id }) => <PovNight id={id} /> },
+  { name: "7 · He understands", t: "16.0–19.0 s", cam: "close on his face, the same angle as the garden; he stares up", el: ({ id }) => (
     <g>
       <Dof id={id} s={6}><SideCam {...C_FACE}><SetField f={0} id={`${id}f`} /></SideCam></Dof>
       <SideCam {...C_FACE}>
@@ -131,7 +204,7 @@ export const KEYS: Key[] = [
       </SideCam>
       <FireGlow id={id} c={C_FACE} k={0.7} /><FieldLight10 f={0} /><MudFore f={0} o={0.5} />
     </g>) },
-  { name: "7 · Her place is empty", t: "14–19 s", cam: "the lying frame again, night; slow drift down to the ribbon", el: ({ id }) => (
+  { name: "8 · Her place is empty", t: "19–23 s", cam: "the lying frame again, night; slow drift down to the ribbon", el: ({ id }) => (
     <g>
       <Dof id={id} s={1.5}><SideCam {...C_LIE}><SetField f={40} id={`${id}f`} /></SideCam></Dof>
       <SideCam {...C_LIE}>
@@ -142,7 +215,7 @@ export const KEYS: Key[] = [
       </SideCam>
       <FireGlow id={id} c={C_LIE} /><FieldLight10 f={40} /><MudFore f={40} />
     </g>) },
-  { name: "8 · Pull-back over the fallen", t: "19–27 s", cam: "rises and pulls back to the wide; fades to black", el: ({ id }) => (
+  { name: "9 · Pull-back over the fallen", t: "23–29 s", cam: "rises and pulls back to the wide; fades to black", el: ({ id }) => (
     <g>
       <SideCam {...C_WIDE}><SetField f={80} id={`${id}f`} />
         {([[-260, 1820, 1, false], [760, 1770, 1.05, true], [880, 2080, 1.15, false], [-60, 2130, 1.2, true]] as [number, number, number, boolean][]).map(([x, y, s, fl], i) => (
@@ -161,12 +234,12 @@ export const KEYS: Key[] = [
 void HAIR10;
 
 export const Day10Key: React.FC<{ i: number }> = ({ i }) => { const K = KEYS[i]; return <AbsoluteFill style={{ background: "#000" }}><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" shapeRendering="geometricPrecision"><K.el id={`k${i}`} /></svg></AbsoluteFill>; };
-export const D10KS_W = 2280, D10KS_H = 2300;
+export const D10KS_W = 2840, D10KS_H = 2300;
 /** all key frames on one sheet, 4 across, with time + camera notes */
 export const Day10KeysSheet: React.FC = () => (
   <AbsoluteFill style={{ background: "#1c1f22" }}><svg viewBox={`0 0 ${D10KS_W} ${D10KS_H}`} width="100%" height="100%" shapeRendering="geometricPrecision">
     <text x={40} y={64} fontFamily={BOLD} fontWeight={800} fontSize={40} fill="#f1f3f4">Day 10 · LAST THOUGHT · lit key frames (one per shot)</text>
-    {KEYS.map((K, i) => { const x = 40 + (i % 4) * 560, y = 100 + Math.floor(i / 4) * 1100; return (
+    {KEYS.map((K, i) => { const x = 40 + (i % 5) * 560, y = 100 + Math.floor(i / 5) * 1100; return (
       <g key={i}>
         <svg x={x} y={y} width={540} height={960} viewBox={`0 0 ${W} ${H}`}><rect width={W} height={H} fill="#000" /><K.el id={`s${i}`} /></svg>
         <text x={x} y={y + 1000} fontFamily={BOLD} fontWeight={800} fontSize={27} fill="#f1f3f4">{K.name} <tspan fill="#ffb36b">{K.t}</tspan></text>

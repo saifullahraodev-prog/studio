@@ -39,7 +39,7 @@ export const SideCam: React.FC<{ s: number; cx: number; cy: number; children: Re
 );
 
 /* ================= GARDEN (the spin, and low and close for the lying shot) ================= */
-const Petals: React.FC<{ f: number; n?: number; seed?: number; x0?: number; x1?: number; y0?: number; y1?: number; s?: number }> = ({ f, n = 26, seed = 7, x0 = 0, x1 = W, y0 = 0, y1 = H, s = 1 }) => {
+export const Petals: React.FC<{ f: number; n?: number; seed?: number; x0?: number; x1?: number; y0?: number; y1?: number; s?: number }> = ({ f, n = 26, seed = 7, x0 = 0, x1 = W, y0 = 0, y1 = H, s = 1 }) => {
   const r = rng(seed), w = x1 - x0, h = y1 - y0;
   return <g>{Array.from({ length: n }).map((_, i) => {
     const px = r() * w, py = r() * h, v = 0.6 + r() * 0.9, sz = (9 + r() * 9) * s, c = r() < 0.7 ? "#f6b9c8" : "#fbd8df";
@@ -76,7 +76,7 @@ const BlossomTree: React.FC<{ x: number; y: number; s?: number; seed?: number }>
     </g>
   );
 };
-const GrassBlades: React.FC<{ y: number; n: number; seed: number; h: number; c: string; f?: number; x0?: number; x1?: number }> = ({ y, n, seed, h, c, f = 0, x0 = -20, x1 = W + 20 }) => {
+export const GrassBlades: React.FC<{ y: number; n: number; seed: number; h: number; c: string; f?: number; x0?: number; x1?: number }> = ({ y, n, seed, h, c, f = 0, x0 = -20, x1 = W + 20 }) => {
   const r = rng(seed);
   return <g>{Array.from({ length: n }).map((_, i) => { const x = x0 + r() * (x1 - x0), hh = h * (0.5 + r() * 0.7), lean = (r() - 0.5) * 30 + 8 * Math.sin(f * 0.04 + x * 0.01); return <path key={i} d={`M${x - 6},${y} Q${x + lean * 0.4},${y - hh * 0.6} ${x + lean},${y - hh} Q${x + lean * 0.3 + 3},${y - hh * 0.5} ${x + 6},${y} Z`} fill={c} />; })}</g>;
 };
@@ -127,7 +127,7 @@ export const GrassFore: React.FC<{ f: number; o?: number }> = ({ f, o = 1 }) => 
 );
 
 /* ================= GARDEN behind the ribbon close-up: the sunset, blossom branches framing the top ================= */
-const Branch: React.FC<{ x: number; y: number; a: number; s: number; seed: number }> = ({ x, y, a, s, seed }) => {
+export const Branch: React.FC<{ x: number; y: number; a: number; s: number; seed: number }> = ({ x, y, a, s, seed }) => {
   const r = rng(seed);
   const pts = Array.from({ length: 7 }, (_, i) => [i * 120, Math.sin(i * 0.9) * 30 + i * 18] as [number, number]);
   return (
