@@ -873,3 +873,8 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   pipes, poles, pole tower + windmill head, leaves, phones + charging plank, pipe + channel, tap + bucket), prop sheet + cover in
   `windmill-props.tsx`. Music: Pixabay pizzicato at half level.
   Owner asked for a motivating trending track: main version now uses Pixabay "Uplifting Classical Orchestral" (MiroMaxMusic, from 0:53, lift on "The blades spin"); a no-music copy is made for adding a trending sound in the YouTube app.
+- Playbook 2d (owner-shared viral reference, 2026-12-24): refused rule, live on-screen counter with tick sounds, one accent colour,
+  a silent climax beat, "do you know his name?" ending. Applies from Short #26.
+- Short #26 Flight 1549 ("208 seconds", New York 2009, film *Sully*), playlist "Would you?": owner picked it from 3 pitches.
+  Script + fact check (Wikipedia, NTSB, FAA, Newsweek, CBS, AIN) in `videos/2026-12-25-sb-sully/`; 14 beats, 149 words + 2 s silence.
+  Red seconds counter 208 -> 0, then people 0 -> 155; the captain is never named, the last line asks for his name. Waiting for the voice.
