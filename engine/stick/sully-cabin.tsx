@@ -89,26 +89,34 @@ export const SeatLap: React.FC<{ dim?: number; leg?: string | null; shoe?: strin
   const C = mixC("#2E4670", "#101824", dim), CD = mixC("#1E2E4A", "#0A1018", dim), hw = SEAT_W / 2 - 4;
   const yb = loc(H.cushion, 1), yf = loc(H.cushion, 1.12), yff = loc(26, 1.12);
   // the lap is drawn strongly foreshortened (short thighs) so it reads as sitting from the front; knees round and lit, shins down
-  const fk = 1.22, ky = yb + 34, ay = ky + 74 + 4 * brace;  // knees, ankles
+  const fk = 1.22, ky = yb + 50, ay = ky + 62 + 4 * brace;  // knees, ankles
   const tap = 2.5 * Math.max(0, sn(t * 0.09 + ph)) * (1 - brace);               // a restless foot (heel lifts a little)
   const lc = leg ? mixC(leg, "#101824", dim * 0.6) : null;
   return <g>
     {/* cushion: top surface (we look down onto it) and front face */}
     <path d={`M${-hw} ${yb} L ${hw} ${yb} L ${hw * 1.12} ${yf} L ${-hw * 1.12} ${yf} Z`} fill={C} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
     <path d={`M${-hw * 1.12} ${yf} L ${hw * 1.12} ${yf} L ${hw * 1.1} ${yff} Q 0 ${yff + 8} ${-hw * 1.1} ${yff} Z`} fill={CD} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-    {lc && <g>
-      {/* shins (drawn first, the knees overlap their tops) and shoes on the floor */}
-      {[-1, 1].map((sd) => { const x = sd * 30 * fk, ty = sd < 0 ? tap : 0;
-        return <g key={sd}><path d={`M${x - 17 * fk} ${ky + 6} L ${x - 15 * fk} ${ay - ty} L ${x + 15 * fk} ${ay - ty} L ${x + 17 * fk} ${ky + 6} Z`} fill={lc} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-          <path d={`M${x - 20 * fk} ${ay + 12 - ty} Q ${x - 22 * fk} ${ay - 6 - ty} ${x} ${ay - 8 - ty} Q ${x + 22 * fk} ${ay - 6 - ty} ${x + 20 * fk} ${ay + 12 - ty} Q ${x} ${ay + 18 - ty} ${x - 20 * fk} ${ay + 12 - ty} Z`} fill={shoe} stroke={INK} strokeWidth={4} /></g>; })}
-      {/* thighs on the cushion, coming toward us; rounded knees at the front */}
-      {[-1, 1].map((sd) => <path key={sd} d={`M${sd * 4} ${yb - 6} L ${sd * 52} ${yb - 6} Q ${sd * 58 * fk} ${ky - 6} ${sd * 50 * fk} ${ky + 8} Q ${sd * 30 * fk} ${ky + 24} ${sd * 9 * fk} ${ky + 8} Q ${sd * 4} ${ky - 8} ${sd * 4} ${yb - 6} Z`}
-        fill={lc} stroke={INK} strokeWidth={5} strokeLinejoin="round" />)}
-      {[-1, 1].map((sd) => <ellipse key={`k${sd}`} cx={sd * 30 * fk} cy={ky + 4} rx={13} ry={7} fill="#FFFFFF" opacity={0.16} />)}
-      
-      {belt && <g><path d={`M${-hw + 6} ${yb + 2} Q 0 ${yb + 20} ${hw - 6} ${yb + 2}`} fill="none" stroke="#5A5E66" strokeWidth={9} strokeLinecap="round" />
-        <rect x={-14} y={yb + 4} width={28} height={17} rx={3} fill="#C9CDD2" stroke={INK} strokeWidth={3} /></g>}
-    </g>}
+    {lc && (() => {
+      // slim legs in the characters' own trouser style (same width as their standing legs), a gap between them, knees bent and
+      // turned a little to one side (dir), so the thigh -> knee -> shin angle shows even from the front; shoes on the floor.
+      const dir = sn(ph * 3.1) > 0 ? 1 : -1, tube = (x0: number, y0: number, w0: number, x1: number, y1: number, w1: number) => {
+        const a = Math.atan2(y1 - y0, x1 - x0) + Math.PI / 2, c = Math.cos(a), d = Math.sin(a);
+        return `M${x0 + c * w0} ${y0 + d * w0} L ${x1 + c * w1} ${y1 + d * w1} L ${x1 - c * w1} ${y1 - d * w1} L ${x0 - c * w0} ${y0 - d * w0} Z`; };
+      const legs = [-1, 1].map((sd) => { const hx = sd * 21, kx = sd * 25 + dir * 13, ax = sd * 20 + dir * 5 + (sd < 0 ? 0 : 3 * sn(t * 0.02 + ph)), ty = sd < 0 ? tap : 0;
+        return { sd, hx, kx, ax, ty, kyy: ky + 6, ayy: ay - ty }; });
+      return <g>
+        {legs.map((L) => <g key={`s${L.sd}`}>
+          <path d={tube(L.kx, L.kyy, 14, L.ax, L.ayy, 11)} fill={lc} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
+          <path d={`M${L.ax - 15} ${L.ayy + 12} Q ${L.ax - 16} ${L.ayy - 2} ${L.ax} ${L.ayy - 3} Q ${L.ax + 16} ${L.ayy - 2} ${L.ax + 15} ${L.ayy + 12} Q ${L.ax} ${L.ayy + 17} ${L.ax - 15} ${L.ayy + 12} Z`}
+            fill={shoe} stroke={INK} strokeWidth={4} /></g>)}
+        {legs.map((L) => <g key={`t${L.sd}`}>
+          <path d={tube(L.hx, yb - 4, 17, L.kx, L.kyy, 15)} fill={lc} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
+          <circle cx={L.kx} cy={L.kyy} r={15} fill={lc} stroke={INK} strokeWidth={4.5} />
+          <path d={tube(L.hx, yb - 4, 12.5, L.kx, L.kyy, 10.5)} fill={lc} />
+          <ellipse cx={L.kx - 3} cy={L.kyy - 4} rx={7} ry={4} fill="#FFFFFF" opacity={0.18} /></g>)}
+        {belt && <g><path d={`M${-hw + 6} ${yb + 2} Q 0 ${yb + 16} ${hw - 6} ${yb + 2}`} fill="none" stroke="#5A5E66" strokeWidth={7} strokeLinecap="round" />
+          <rect x={-12} y={yb + 3} width={24} height={14} rx={3} fill="#C9CDD2" stroke={INK} strokeWidth={3} /></g>}
+      </g>; })()}
     {/* armrests: from the seat back toward us, on both sides */}
     {[-1, 1].map((sd) => <path key={`a${sd}`} d={`M${sd * hw} ${loc(H.arm, 1)} L ${sd * hw * 1.1} ${loc(H.arm, 1.1)}`} stroke={CD} strokeWidth={16} strokeLinecap="round" />)}
   </g>;

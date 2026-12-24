@@ -260,7 +260,7 @@ const S12: ShotFn = ({ t, d }) => {
       <g transform="translate(860 1300)"><Jet s={0.5} t={t} doors={1} id="s12j" /></g><RiverFront y={1318} t={t} amp={5} h={120} /></Lyr>
     <Lyr id="s12m" z={0}>
       <rect x={-400} y={1820} width={1880} height={600} fill="#3A5068" /><path d="M-400 1700 H 1480 M-400 1820 H 1480" stroke="#F2F3F0" strokeWidth={14} />
-      {xs.map((x, i) => { const yy = 1960 - (i % 2) * 30; return <g key={i}><g transform={`translate(${x} ${yy - 262})`}><Blanket s={1.15} /></g>
+      {xs.map((x, i) => { const yy = 1960 - (i % 2) * 30; return <g key={i}>
         {ST({ t, x, y: yy, s: 1.0, id: `s12p${i}`, kit: kits[i], ...feel(t, [[-1e3, "worried"], [m(44) + i * 2, i % 2 ? "laugh" : "happy"]]), fx: (t > m(48) && i % 2 === 0 ? ["tears"] : undefined) as never,
           look: 0, pose: up(i)(t), motion: up(i), gr: "fist", gl: "fist" })}
         <g transform={`translate(${x} ${yy - 268})`}><LifeJacket s={0.92} /></g></g>; })}

@@ -922,3 +922,6 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   each shout. Captain walks the aisle with distance-driven steps (`aisleWalk`, feet planted), slows into the turn and walks away
   showing his back (`BackOfHead`). Wing evacuees walk out step by step (gait by distance) and settle into a shiver. Geese bob with
   each wing beat. Sheets: `videos/2026-12-25-sb-sully/storyboard-realism-1.png` / `-2.png`. Final re-render waits for owner OK.
+- 2026-12-24 Short #26 owner notes: grey blankets behind the ferry-deck passengers read as a "thick thing" -> removed; seated legs read
+  as thick blobs -> redrawn slim in the characters' own trouser width, gap between the legs, round knees turned a little to one side
+  (thigh -> knee -> shin angle shows from the front), shins to shoes on the floor, slimmer seat belt.
