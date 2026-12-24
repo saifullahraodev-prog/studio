@@ -895,3 +895,7 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   lift + head nods on open syllables, mouth shut between words; v15 blinks on all open-eyed faces. Shadow centred under the feet and
   shrinking when both feet leave the ground. Test sheet: `videos/2026-12-26-sb-kingfisher/storyboard/element-0..4.png`.
   (A v16 "grounded human" rig was tried first in `engine/stick/human.tsx`; owner chose to keep the design, so it stays opt-in only.)
+- 2026-12-24 Short #27 storyboard (owner approved the character patch): kit `engine/stick/kingfisher-kit.tsx` (old blunt and new
+  long-nose trains, hill tunnel + cutaway, shock burst, red NOISE meter, village, office gauges, kingfisher, owl + feather, owl-edge
+  pantograph, lab tank + test pipe + scope, hand-held 500 nose model), shots `engine/stick/kingfisher.tsx` (14 beats, placeholder beat
+  lengths until the voice), POV hand now takes a skin colour + a wrapped prop. Sheets: `videos/2026-12-26-sb-kingfisher/storyboard/storyboard-1-7.png`, `-8-14.png`.

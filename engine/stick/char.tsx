@@ -117,8 +117,8 @@ export const Glove14: React.FC<{ grip?: Grip; c?: string; th?: number; s?: numbe
 };
 // v14 point-of-view arm (hands entering the frame from below): coat sleeve with a shadow side and highlight, an elbow fold,
 // a cuff band, a big Glove14. (x0, y0) = where the arm enters the frame, (x, y) = wrist; s = glove scale; a = hand angle
-export const PovArm: React.FC<{ x0: number; y0: number; x: number; y: number; grip?: Grip; s?: number; a?: number; th?: number; sleeve?: string; cuff?: string; bend?: number }> =
-  ({ x0, y0, x, y, grip = "hold", s = 4, a, th = -1, sleeve = "#F3F1EA", cuff, bend = 1 }) => {
+export const PovArm: React.FC<{ x0: number; y0: number; x: number; y: number; grip?: Grip; s?: number; a?: number; th?: number; sleeve?: string; cuff?: string; bend?: number; skin?: string; prop?: React.ReactNode }> =
+  ({ x0, y0, x, y, grip = "hold", s = 4, a, th = -1, sleeve = "#F3F1EA", cuff, bend = 1, skin, prop }) => {
   const ang = a ?? Math.atan2(y - y0, x - x0) * 180 / Math.PI, dx = x - x0, dy = y - y0, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
   const nx = -uy, ny = ux, mx = (x0 + x) / 2 + nx * 40 * bend, my = (y0 + y) / 2 + ny * 40 * bend;
   const W = 30 * s, ex = x - ux * 6 * s, ey = y - uy * 6 * s, cx = x - ux * 20 * s, cy = y - uy * 20 * s;
@@ -132,7 +132,9 @@ export const PovArm: React.FC<{ x0: number; y0: number; x: number; y: number; gr
     <path d={`M${mx - ux * 30 + nx * W * 0.05} ${my - uy * 30 + ny * W * 0.05} Q ${mx + nx * W * 0.32} ${my + ny * W * 0.32} ${mx + ux * 30 + nx * W * 0.05} ${my + uy * 30 + ny * W * 0.05}`} stroke={shadeOf(sleeve, 0.7)} strokeWidth={5} fill="none" strokeLinecap="round" />
     <line x1={cx} y1={cy} x2={ex} y2={ey} stroke={INK} strokeWidth={W * 1.1 + 12} strokeLinecap="round" />
     <line x1={cx} y1={cy} x2={ex} y2={ey} stroke={cuff ?? sh} strokeWidth={W * 1.1} strokeLinecap="round" />
-    <g transform={`translate(${x} ${y}) rotate(${ang})`}><Glove14 grip={grip} s={s} th={th} up={-90 - ang} /></g>
+    {/* prop (in hand space, glove units x s) sits between the palm and the wrapped fingers */}
+    <g transform={`translate(${x} ${y}) rotate(${ang})`}>{prop ? <><Glove14 grip={grip} s={s} th={th} up={-90 - ang} c={skin} part="back" />{prop}<Glove14 grip={grip} s={s} th={th} up={-90 - ang} c={skin} part="front" /></>
+      : <Glove14 grip={grip} s={s} th={th} up={-90 - ang} c={skin} />}</g>
   </g>;
 };
 export type Kit = { hat?: Hat; stache?: boolean; shirt?: string; stripes?: boolean; bow?: boolean; lamp?: number; medal?: boolean; skin?: string;

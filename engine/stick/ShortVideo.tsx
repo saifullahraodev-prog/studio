@@ -40,11 +40,12 @@ import { WINDMILL_SHOTS, WINDMILL_CAMS, WINDMILL_KEYS } from "./windmill";
 import { SULLY_PROPS } from "./sully-props";
 import { KINGFISHER_PROPS } from "./kingfisher-props";
 import { SULLY_SHOTS, SULLY_CAMS, SULLY_KEYS } from "./sully";
+import { KINGFISHER_SHOTS, KINGFISHER_CAMS, KINGFISHER_KEYS } from "./kingfisher";
 import { TEFLON_SHOTS, TEFLON_CAMS, TEFLON_KEYS } from "./teflon";
 import { CamCtx, Grade, Light } from "./cine";
 // lightTo/lightAt (Short #20 loop): the shot's colour grade cross-fades into another preset between u = lightAt[0]..[1]
 // (so a loop dissolve into shot 1 also takes on shot 1's grade). Opt-in; other videos unchanged.
-const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light; lightTo?: Light; lightAt?: [number, number] }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS, "safety-glass": BENE_SHOTS, goodyear: GOODYEAR_SHOTS, greatbatch: GREATBATCH_SHOTS, "bertha-benz": BENZ_SHOTS, otis: OTIS_SHOTS, saccharin: SACC_SHOTS, sheet: SHEET_SHOTS, design14: DESIGN14_SHOTS, slinky: SLINKY_SHOTS, dassler: DASSLER_SHOTS, coffee: COFFEE_SHOTS, tacoma: TACOMA_SHOTS, sullivan: SULLIVAN_SHOTS, larry: LARRY_SHOTS, jessop: JESSOP_SHOTS, "garbo-props": GARBO_PROPS, garbo: GARBO_SHOTS, "emu-props": EMU_PROPS, emu: EMU_SHOTS, "apollo-props": APOLLO_PROPS, apollo13: APOLLO_SHOTS, "teflon-props": TEFLON_PROPS, teflon: TEFLON_SHOTS, "forssmann-props": FORSSMANN_PROPS, forssmann: FORSSMANN_SHOTS, "windmill-props": WINDMILL_PROPS, windmill: WINDMILL_SHOTS, "sully-props": SULLY_PROPS, sully: SULLY_SHOTS, "kingfisher-props": KINGFISHER_PROPS };
+const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light; lightTo?: Light; lightAt?: [number, number] }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS, "safety-glass": BENE_SHOTS, goodyear: GOODYEAR_SHOTS, greatbatch: GREATBATCH_SHOTS, "bertha-benz": BENZ_SHOTS, otis: OTIS_SHOTS, saccharin: SACC_SHOTS, sheet: SHEET_SHOTS, design14: DESIGN14_SHOTS, slinky: SLINKY_SHOTS, dassler: DASSLER_SHOTS, coffee: COFFEE_SHOTS, tacoma: TACOMA_SHOTS, sullivan: SULLIVAN_SHOTS, larry: LARRY_SHOTS, jessop: JESSOP_SHOTS, "garbo-props": GARBO_PROPS, garbo: GARBO_SHOTS, "emu-props": EMU_PROPS, emu: EMU_SHOTS, "apollo-props": APOLLO_PROPS, apollo13: APOLLO_SHOTS, "teflon-props": TEFLON_PROPS, teflon: TEFLON_SHOTS, "forssmann-props": FORSSMANN_PROPS, forssmann: FORSSMANN_SHOTS, "windmill-props": WINDMILL_PROPS, windmill: WINDMILL_SHOTS, "sully-props": SULLY_PROPS, sully: SULLY_SHOTS, "kingfisher-props": KINGFISHER_PROPS, kingfisher: KINGFISHER_SHOTS };
 import { PaperBg } from "./Sheet";
 
 type Word = { w: string; s: number; e: number };
@@ -120,7 +121,7 @@ const CAMS: Record<string, Cam[]> = {
   slinky: SLINKY_CAMS,
   dassler: DASSLER_CAMS,
   coffee: COFFEE_CAMS,
-  tacoma: TACOMA_CAMS, sullivan: SULLIVAN_CAMS, larry: LARRY_CAMS, jessop: JESSOP_CAMS, garbo: GARBO_CAMS, emu: EMU_CAMS, apollo13: APOLLO_CAMS, teflon: TEFLON_CAMS, forssmann: FORSSMANN_CAMS, windmill: WINDMILL_CAMS, sully: SULLY_CAMS,
+  tacoma: TACOMA_CAMS, sullivan: SULLIVAN_CAMS, larry: LARRY_CAMS, jessop: JESSOP_CAMS, garbo: GARBO_CAMS, emu: EMU_CAMS, apollo13: APOLLO_CAMS, teflon: TEFLON_CAMS, forssmann: FORSSMANN_CAMS, windmill: WINDMILL_CAMS, sully: SULLY_CAMS, kingfisher: KINGFISHER_CAMS,
   sheet: SHEET_CAMS, design14: DESIGN14_CAMS,
   "percy-spencer": SPENCER_CAMS,
   "josephine-cochrane": COCHRANE_CAMS,
@@ -199,7 +200,7 @@ const KEYS: Record<string, string[][]> = {
   slinky: SLINKY_KEYS,
   dassler: DASSLER_KEYS,
   coffee: COFFEE_KEYS,
-  tacoma: TACOMA_KEYS, sullivan: SULLIVAN_KEYS, larry: LARRY_KEYS, jessop: JESSOP_KEYS, garbo: GARBO_KEYS, emu: EMU_KEYS, apollo13: APOLLO_KEYS, teflon: TEFLON_KEYS, forssmann: FORSSMANN_KEYS, windmill: WINDMILL_KEYS, sully: SULLY_KEYS,
+  tacoma: TACOMA_KEYS, sullivan: SULLIVAN_KEYS, larry: LARRY_KEYS, jessop: JESSOP_KEYS, garbo: GARBO_KEYS, emu: EMU_KEYS, apollo13: APOLLO_KEYS, teflon: TEFLON_KEYS, forssmann: FORSSMANN_KEYS, windmill: WINDMILL_KEYS, sully: SULLY_KEYS, kingfisher: KINGFISHER_KEYS,
   sheet: SHEET_KEYS, design14: DESIGN14_KEYS,
   "percy-spencer": SPENCER_KEYS,
   "josephine-cochrane": COCHRANE_KEYS,
