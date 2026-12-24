@@ -56,6 +56,7 @@ import { D8S1_FRAMES, D8S2_FRAMES, D8S3_FRAMES, D8S4_FRAMES, D8S5_FRAMES, D8S6_F
 import { Day08SetFull } from "../engine/quiet/day08-sets";
 import { Day09SetFull } from "../engine/quiet/day09-sets";
 import { Day10SetFull } from "../engine/quiet/day10-sets";
+import { Day11SetFull } from "../engine/quiet/day11-sets";
 import { D10PB_H, D10PB_W, Day10PropsBoard } from "../engine/quiet/day10-props";
 import { D10CS_H, D10CS_W, Day10CastSheet } from "../engine/quiet/day10-cast";
 import { D10KS_H, D10KS_W, Day10Key, Day10KeysSheet } from "../engine/quiet/day10-keys";
@@ -294,6 +295,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Day08SetFull" component={Day08SetFull} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ i: 0 }} />
       <Composition id="Day09SetFull" component={Day09SetFull} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ i: 0, cast: true }} />
       <Composition id="Day10SetFull" component={Day10SetFull} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ i: 0 }} />
+      <Composition id="Day11SetFull" component={Day11SetFull} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ i: 0 }} />
       <Composition id="Day10Props" component={Day10PropsBoard} durationInFrames={1} fps={30} width={D10PB_W} height={D10PB_H} />
       <Composition id="Day10Cast" component={Day10CastSheet} durationInFrames={1} fps={30} width={D10CS_W} height={D10CS_H} />
       <Composition id="Day10Key" component={Day10Key} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ i: 0 }} />
