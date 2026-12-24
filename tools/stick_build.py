@@ -4,7 +4,8 @@ Usage: python -I tools/stick_build.py videos/<date>-<slug> <slug>
 Needs: narration-for-voice.txt (one beat per line after the 2-line header + blank), voice.wav, words.json,
        sfx.json (optional: per beat list of [offset_s, name, gain] and a "music" mood per beat;
        "track": "audio/music/<file>" uses a real (licensed) music track instead of the procedural moods,
-       "track_start": seconds into the track, "track_gain": level multiplier (default 1)).
+       "track_start": seconds into the track, "track_gain": level multiplier (default 1),
+ "music_holes": [[t0, t1]] seconds where the music is muted for a silent beat).
 Writes public/stick/<slug>/{timeline.json, voice.wav, mix.wav}.
 Music: sfx.music_bed moods, kept low and ducked under the voice (sidechain from the voice level).
 SFX: softened (gentle low-pass), placed in a small room (short reverb) and dipped under speech so they blend.
@@ -123,6 +124,12 @@ def main(vdir: str, slug: str):
     else:
         music = sfx.music_bed(segs, dur)[:n]
     music = np.pad(music, (0, max(0, n - len(music))))
+    # "music_holes": [[t0, t1], ...] seconds: the music drops out (fast 0.12 s fades) for a planned silent beat
+    for h0, h1 in plan.get("music_holes", []):
+        a0, a1, fd = int(h0 * SR), int(h1 * SR), int(0.12 * SR)
+        env = np.ones(n, np.float32); env[a0:a1] = 0
+        env[max(0, a0 - fd):a0] = np.linspace(1, 0, a0 - max(0, a0 - fd)); env[a1:a1 + fd] = np.linspace(0, 1, len(env[a1:a1 + fd]))
+        music = music * env
     # duck: music drops under speech, comes back up in the gaps (60 ms window, 250 ms smoothing)
     win = int(0.06 * SR)
     lvl = np.sqrt(np.convolve(voice ** 2, np.ones(win) / win, mode="same"))

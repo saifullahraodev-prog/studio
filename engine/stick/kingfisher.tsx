@@ -22,8 +22,8 @@ import { ENGINEER, NAKATSU } from "./kingfisher-props";
 
 type PP = Partial<Pose>;
 const sn = Math.sin;
-// beat lengths (30-fps units): placeholders from the word counts until the owner's voice arrives (then the real ones from the build)
-const D = [150, 135, 165, 90, 100, 165, 120, 105, 145, 108, 180, 120, 120, 165];
+// real beat lengths (30-fps units) from the owner's voice (2026-12-24, 50.9 s; 1 s silence inserted before "No boom.")
+const D = [122, 94, 122.5, 67, 99, 138, 85.5, 89, 127, 109, 145, 94.5, 96.5, 138];
 const mk = (i: number, d: number) => (f: number) => (f / D[i]) * d;
 
 // cast (v15, same design as the approved sheet)
@@ -49,7 +49,7 @@ const Hook: React.FC<{ t: number; d: number }> = ({ t, d }) => {
       <g transform={`translate(690 ${985 + bob * 0.2})`}><Kingfisher s={2.0} t={t} blink={(t % 70) < 3} /></g>
       <PovArm x0={-200} y0={2160} x={250} y={1500 + bob} grip="hold" s={2.6} a={-10} sleeve="#F3F1EA" skin={NAKATSU.skin}
         prop={<g transform="translate(58 -30) rotate(10) scale(2.4)"><NoseModel500 /></g>} />
-      <g transform={`translate(590 ${1453 + bob}) scale(2.3) translate(-120 0)`}><BeakOutline k={kk(t, m(84), m(104))} /></g>
+      <g transform={`translate(590 ${1453 + bob}) scale(2.3) translate(-120 0)`}><BeakOutline k={kk(t, m(74), m(92))} /></g>
     </Lyr>
   </g>;
 };
@@ -72,7 +72,7 @@ const TunnelScene: React.FC<{ id: string; t: number; kind: "old" | "new"; nx: nu
 
 // 2. Every time these trains shot out of a tunnel... BOOM.   The old blunt-nose train races into the hill; the far end bursts.
 const S2: ShotFn = ({ t, d }) => {
-  const m = mk(1, d), nx = lerp(-150, 1500, kk(t, m(4), m(126)) * 0.35 + (t / d) * 0.65), hit = m(96);
+  const m = mk(1, d), hit = m(72), nx = -250 + (t / hit) * 1070;   // the nose reaches the far portal on "boom"
   return <Lit l="noon">
     <TunnelScene id="s2" t={t} kind="old" nx={nx} boom={kk(t, hit, hit + 30)} />
     <Screen><Burst x={760} y={1100} s={popS(t, hit) * 0.75} text="BOOM!" size={120} rot={-8} />
@@ -83,8 +83,8 @@ const S2: ShotFn = ({ t, d }) => {
 // 3. The train shoved air ahead, and it burst out of the tunnel like a cannon.   Cutaway of the hill: blue air arrows bunch up in front
 // of the nose like a squeezed spring, then shoot out of the far end.
 const S3: ShotFn = ({ t, d }) => {
-  const m = mk(2, d), L = 120, R = 960, nx = lerp(L - 60, R - 160, kk(t, m(6), m(110))), out = kk(t, m(108), m(140));
-  const gap = lerp(70, 26, kk(t, m(10), m(104)));
+  const m = mk(2, d), L = 120, R = 960, nx = lerp(L - 60, R - 160, kk(t, m(4), m(96))), out = kk(t, m(96), m(118));
+  const gap = lerp(70, 26, kk(t, m(8), m(94)));
   return <Lit l="noon">
     <Lyr id="s3b" z={0.6}><DaySky id="s3" /><Mountains y={1300} /></Lyr>
     <Lyr id="s3m" z={0}>
@@ -99,16 +99,16 @@ const S3: ShotFn = ({ t, d }) => {
           <path d="M-20 0 H 18 M8 -12 L 22 0 L 8 12" fill="none" stroke="#2E7FD0" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" /></g>; })}
       <ShockBurst x={R - 40} y={1500} k={out} s={0.9} />
     </Lyr>
-    <Screen><Tag x={70} y={1640} k={kk(t, m(20), m(30)) * (1 - kk(t, m(100), m(108)))} text="AIR SQUEEZED IN FRONT" size={40} />
-      <Burst x={700} y={960} s={popS(t, m(112)) * 0.6} text="LIKE A CANNON!" size={84} rot={-6} />
-      <MeterAt v={lerp(0.3, 1, kk(t, m(20), m(110)))} shake={t > m(112) && t < m(130) ? m(130) - t : 0} /></Screen>
+    <Screen><Tag x={70} y={1640} k={kk(t, m(12), m(20)) * (1 - kk(t, m(88), m(95)))} text="AIR SQUEEZED IN FRONT" size={40} />
+      <Burst x={700} y={960} s={popS(t, m(99)) * 0.6} text="LIKE A CANNON!" size={84} rot={-6} />
+      <MeterAt v={lerp(0.3, 1, kk(t, m(15), m(96)))} shake={t > m(99) && t < m(115) ? m(115) - t : 0} /></Screen>
   </Lit>;
 };
 
 // 4. People living nearby heard it like thunder.   A village beside the tunnel: windows rattle, the cat jumps, grandma drops her cup,
 // a farmer covers his ears; the meter slams to BOOM again.
 const S4: ShotFn = ({ t, d }) => {
-  const m = mk(3, d), hit = m(14), r = t > hit ? Math.max(0, 1 - (t - hit) / 50) : 0;
+  const m = mk(3, d), hit = m(52),   // on "thunder" r = t > hit ? Math.max(0, 1 - (t - hit) / 50) : 0;
   const G = (tt: number) => act(stand(tt, 0.2, { armR: [40, 50], armL: [10, 10] }), stand(tt, 0.2, { armR: [70, 30], armL: [-30, 40], lean: -6 }), tt, hit, 0.15);
   const F = (tt: number): PP => { const a = stand(tt, 0.6, { armR: [-10, 10], armL: [10, 10] }), k = spr(tt, hit + 2); return { ...a, lean: 5 * k, hR: [-80, 46], hL: [82, 44], hk: Math.min(1, k) }; };
   const cupY = t < hit + 4 ? 0 : Math.min(260, 0.5 * (t - hit - 4) * (t - hit - 4) * 0.5);
@@ -131,25 +131,25 @@ const S4: ShotFn = ({ t, d }) => {
 // 5. And the engineers had to make the trains even faster.   The office: the boss taps the speed gauge, "FASTER!"; the speed needle
 // rises... and the noise needle rises with it. The engineer is worried.
 const S5: ShotFn = ({ t, d }) => {
-  const m = mk(4, d), up = kk(t, m(30), m(80));
-  const B = (tt: number) => act(stand(tt, 0.3, { armR: [-10, 10], armL: [10, 10] }), stand(tt, 0.3, { armR: [-110, -20], armL: [10, 10], lean: -4 }), tt, m(10), 0.2);
+  const m = mk(4, d), up = kk(t, m(30), m(85));
+  const B = (tt: number) => act(stand(tt, 0.3, { armR: [-10, 10], armL: [10, 10] }), stand(tt, 0.3, { armR: [-110, -20], armL: [10, 10], lean: -4 }), tt, m(20), 0.2);
   const E = (tt: number) => stand(tt, 0.8, { armR: [30, 70], armL: [20, 60] });
   return <Lit l="inside">
     <Lyr id="s5b" z={0.3}><rect x={-900} y={-600} width={2900} height={3200} fill="#D9D2C2" /><rect x={-900} y={1640} width={2900} height={900} fill="#9C8466" />
       <rect x={110} y={820} width={860} height={420} rx={16} fill="#F6F3EA" stroke="#2A2A2A" strokeWidth={8} />
       <g transform="translate(330 1020)"><Gauge v={lerp(0.5, 0.82, up)} label="SPEED" s={1.15} /></g>
-      <g transform="translate(750 1020)"><Gauge v={lerp(0.5, 0.95, kk(t, m(44), m(96)))} label="NOISE" s={1.15} hot /></g></Lyr>
+      <g transform="translate(750 1020)"><Gauge v={lerp(0.5, 0.95, kk(t, m(44), m(95)))} label="NOISE" s={1.15} hot /></g></Lyr>
     <Lyr id="s5m" z={0}>
-      {ST({ t, x: 250, y: 1880, s: 1.0, id: "s5b", kit: BOSS, ...feel(t, [[-1e3, "determined"], [m(10), "angry"]]), talk: (tt: number) => (tt > m(14) && tt < m(40) ? 0.5 + 0.4 * Math.abs(sn(tt * 0.5)) : 0), pose: B(t), motion: B, gr: "point" })}
-      {ST({ t, x: 800, y: 1880, s: 1.0, id: "s5e", kit: ENGINEER, ...feel(t, [[-1e3, "calm"], [m(50), "worried"]]), look: -4, pose: E(t), motion: E, gr: "rest", gl: "rest", flip: true, fx: t > m(60) ? ["sweat"] : undefined })}
+      {ST({ t, x: 250, y: 1880, s: 1.0, id: "s5b", kit: BOSS, ...feel(t, [[-1e3, "determined"], [m(20), "angry"]]), talk: (tt: number) => (tt > m(68) && tt < m(84) ? 0.5 + 0.4 * Math.abs(sn(tt * 0.5)) : 0), pose: B(t), motion: B, gr: "point" })}
+      {ST({ t, x: 800, y: 1880, s: 1.0, id: "s5e", kit: ENGINEER, ...feel(t, [[-1e3, "calm"], [m(60), "worried"]]), look: -4, pose: E(t), motion: E, gr: "rest", gl: "rest", flip: true, fx: t > m(72) ? ["sweat"] : undefined })}
     </Lyr>
-    <Screen><Bubble x={420} y={1330} k={popS(t, m(14)) * 0.7 * (1 - kk(t, m(64), m(72)))} tx={-140} ty={140}><Tx x={0} y={20} size={84} w={900}>FASTER!</Tx></Bubble></Screen>
+    <Screen><Bubble x={420} y={1330} k={popS(t, m(70)) * 0.7 * (1 - kk(t, m(92), m(98)))} tx={-140} ty={140}><Tx x={0} y={20} size={84} w={900}>FASTER!</Tx></Bubble></Screen>
   </Lit>;
 };
 
 // 6. The man in charge, Eiji Nakatsu, had a strange hobby. He watched birds.   At his desk (blueprint, binoculars next to it), then a
 // whip to a weekend riverbank: binoculars up, smiling. Tag "EIJI NAKATSU · ENGINEER + BIRDWATCHER".
-const S6_CUT = 0.62;
+const S6_CUT = 0.71;   // "He watched birds."
 const S6: ShotFn = ({ t, d }) => {
   const m = mk(5, d), u = t / d;
   const A = (tt: number) => stand(tt, 0.3, { armR: [40, 70], armL: [30, 80] });
@@ -159,10 +159,10 @@ const S6: ShotFn = ({ t, d }) => {
       <rect x={640} y={760} width={360} height={300} fill="#BFD8E6" stroke="#2A2A2A" strokeWidth={8} /><path d="M820 760 V 1060 M640 910 H 1000" stroke="#2A2A2A" strokeWidth={6} />
       <g transform="translate(830 1000)"><Kingfisher s={0.6} /></g></Lyr>
     <Lyr id="s6m" z={0}>
-      {ST({ t, x: 300, y: 1880, s: 1.05, id: "s6n", kit: NAKATSU, ...feel(t, [[-1e3, "focused"], [m(60), "curious"]]), look: 3, pose: A(t), motion: A, gr: "rest", gl: "rest" })}
+      {ST({ t, x: 300, y: 1880, s: 1.05, id: "s6n", kit: NAKATSU, ...feel(t, [[-1e3, "focused"], [m(65), "curious"]]), look: 3, pose: A(t), motion: A, gr: "rest", gl: "rest" })}
       <g transform="translate(700 1880)"><Desk w={520} /><g transform="translate(-40 -214)"><Blueprint s={0.9} /></g><g transform="translate(180 -214) rotate(-10)"><Binoculars s={1.4} /></g></g>
     </Lyr>
-    <Screen><Tag x={60} y={1640} k={kk(t, m(14), m(24))} text="EIJI NAKATSU · ENGINEER" size={40} /></Screen>
+    <Screen><Tag x={60} y={1640} k={kk(t, m(30), m(40))} text="EIJI NAKATSU · ENGINEER" size={40} /></Screen>
   </Lit> : <Lit l="morning">
     <Lyr id="s6c" z={0.6}><DaySky id="s6s" /><Mountains y={1300} /><RiverBank id="s6r" y={1300} t={t} /></Lyr>
     <Lyr id="s6d" z={0}><Ground y={1640} c="#9DB879" /><Reeds x={40} y={1660} t={t} /><Reeds x={860} y={1680} t={t} n={6} />
@@ -175,7 +175,7 @@ const S6: ShotFn = ({ t, d }) => {
 
 // 7. He remembered one bird that dives from air into water...   Slow motion: the kingfisher drops off its branch and dives.
 const S7: ShotFn = ({ t, d }) => {
-  const m = mk(6, d), k = kk(t, m(28), m(118)), x = lerp(300, 700, k), y = lerp(820, 1640, k * k), ang = k > 0.02 ? lerp(10, 62, Math.min(1, k * 1.6)) : 0;
+  const m = mk(6, d), k = kk(t, m(30), m(85)), x = lerp(300, 700, k), y = lerp(820, 1640, k * k), ang = k > 0.02 ? lerp(10, 62, Math.min(1, k * 1.6)) : 0;
   return <Lit l="morning">
     <Lyr id="s7b" z={0.6}><DaySky id="s7" /><RiverBank id="s7r" y={1640} t={t * 0.3} /></Lyr>
     <Lyr id="s7m" z={0}>
@@ -184,7 +184,7 @@ const S7: ShotFn = ({ t, d }) => {
       <g transform={`translate(${x} ${y}) rotate(${ang})`}><Kingfisher s={1.5} pose={k > 0.03 ? "dive" : "perch"} t={t} /></g>
       <Reeds x={-30} y={1700} t={t * 0.3} n={8} />
     </Lyr>
-    <Screen><Tag x={60} y={1640} k={kk(t, m(30), m(40))} text="SLOW MOTION" size={36} /></Screen>
+    <Screen><Tag x={60} y={1640} k={kk(t, m(32), m(42))} text="SLOW MOTION" size={36} /></Screen>
   </Lit>;
 };
 
@@ -197,7 +197,7 @@ const S8: ShotFn = ({ t, d }) => {
       <g transform={`translate(${x} ${y}) rotate(58)`}><Kingfisher s={1.6} pose="dive" t={t} /></g>
       <rect x={-900} y={WL} width={2900} height={1400} fill="#3D7A9A" opacity={0.62} />
       <path d={`M-900 ${WL} H 2000`} stroke="#FFFFFF" strokeWidth={5} opacity={0.7} />
-      <Ring x={lerp(420, 640, (WL - 900) / 660)} y={WL} k={kk(t, m(14), m(60))} s={0.7} />
+      <Ring x={lerp(420, 640, (WL - 900) / 660)} y={WL} k={kk(t, m(20), m(60))} s={0.7} />
       {t > m(16) && Array.from({ length: 6 }).map((_, i) => <circle key={i} cx={x - 60 - i * 14 + 8 * sn(t * 0.3 + i)} cy={y - 60 - i * 40 - (t - m(16)) * 1.5} r={5 + (i % 3) * 3} fill="none" stroke="#FFFFFF" strokeWidth={3} opacity={0.7} />)}
     </Lyr>
     <Screen><Tag x={70} y={1040} k={kk(t, m(18), m(28)) * (1 - kk(t, m(52), m(58)))} text="ALMOST NO SPLASH" size={40} />
@@ -208,7 +208,7 @@ const S8: ShotFn = ({ t, d }) => {
 // 9. So his team copied its beak, and tested shapes in water and pipes.   The lab: a blunt model drops into the tank (big splash), the
 // beak model slices in (a small ring); then shapes fire through the long pipe while the screen draws the pressure.
 const S9: ShotFn = ({ t, d }) => {
-  const m = mk(8, d), d1 = kk(t, m(6), m(24)), d2 = kk(t, m(40), m(58)), WL = 933, p1 = kk(t, m(78), m(102)), p2 = kk(t, m(108), m(132));
+  const m = mk(8, d), d1 = kk(t, m(6), m(24)), d2 = kk(t, m(40), m(58)), WL = 933, p1 = kk(t, m(78), m(96)), p2 = kk(t, m(100), m(120));
   const N = (tt: number) => stand(tt, 0.3, { armR: [118, 18], armL: [10, 10] });
   return <Lit l="inside">
     <Lyr id="s9b" z={0.3}><rect x={-900} y={-600} width={2900} height={3200} fill="#D6DCDE" /><rect x={-900} y={1700} width={2900} height={900} fill="#8A9094" /></Lyr>
@@ -226,11 +226,10 @@ const S9: ShotFn = ({ t, d }) => {
       <Ring x={680} y={WL} k={kk(t, m(56), m(80))} s={0.6} />
       <Tag x={380} y={1290} k={kk(t, m(4), m(12)) * (1 - kk(t, m(70), m(76)))} text="WATER TEST" size={40} />
       <Tag x={400} y={1580} k={kk(t, m(78), m(86))} text="PIPE TEST" size={40} />
-      <g transform="translate(540 1480)"><TestPipe w={920} k={t < m(106) ? p1 : p2} kind={t < m(106) ? "old" : "new"} /></g>
-      <g transform="translate(800 1760) scale(0.8)"><Scope spike={t > m(84) && t < m(106) ? 1 : 0} flat={t > m(114) ? 1 : 0} /></g>
-      {ST({ t, x: 210, y: 1960, s: 0.85, id: "s9n", kit: NAKATSU, ...feel(t, [[-1e3, "focused"], [m(60), "curious"], [m(118), "aha"]]), look: 4, pose: N(t), motion: N, gr: "point" })}
+      <g transform="translate(540 1480)"><TestPipe w={920} k={t < m(98) ? p1 : p2} kind={t < m(98) ? "old" : "new"} /></g>
+      <g transform="translate(800 1760) scale(0.8)"><Scope spike={t > m(82) && t < m(98) ? 1 : 0} flat={t > m(104) ? 1 : 0} /></g>
+      {ST({ t, x: 210, y: 1960, s: 0.85, id: "s9n", kit: NAKATSU, ...feel(t, [[-1e3, "focused"], [m(60), "curious"], [m(112), "aha"]]), look: 4, pose: N(t), motion: N, gr: "point" })}
     </Lyr>
-    <Screen></Screen>
   </Lit>;
 };
 
@@ -246,43 +245,43 @@ const S10: ShotFn = ({ t, d }) => {
       <g transform="translate(140 842)"><Branch w={620} /></g>
       <g transform="translate(250 790)"><Kingfisher s={1.3} t={t} /></g>
     </Lyr>
-    <Screen><Burst x={540} y={1760} s={popS(t, m(4)) * 0.7} text="THE BEAK WON!" size={96} rot={-4} />
-      <Tag x={60} y={1640} k={kk(t, m(52), m(60))} text="LONG · THIN · SHARP" size={44} /></Screen>
+    <Screen><Burst x={540} y={1760} s={popS(t, m(14)) * 0.7} text="THE BEAK WON!" size={96} rot={-4} />
+      <Tag x={60} y={1640} k={kk(t, m(45), m(52))} text="LONG · THIN · SHARP" size={44} /></Screen>
   </Lit>;
 };
 
 // 11. The new train raced into the tunnel... out of the tunnel... No boom.   Same hill; the long-nose train goes in and out; one second
 // of silence (the meter does not move); grandma and the farmer look up, surprised.
 const S11: ShotFn = ({ t, d }) => {
-  const m = mk(10, d), nx = lerp(-300, 1700, (t / d) * 1.05);
+  const m = mk(10, d), nx = -130 + 15 * t;   // in on "into the tunnel", out on "out of the tunnel", then the silence
   const G = (tt: number) => stand(tt, 0.2, { armR: [60, 60], armL: [10, 10] });
   return <Lit l="noon">
     <TunnelScene id="s11" t={t} kind="new" nx={nx} boom={0} front={<Lyr id="s11f" z={-0.1}>
-      {ST({ t, x: 170, y: 1960, s: 0.9, id: "s11g", kit: GRANNY, ...feel(t, [[-1e3, "calm"], [m(110), "curious"], [m(150), "happy"]]), look: 3, pose: G(t), motion: G, gr: "pinch",
+      {ST({ t, x: 170, y: 1960, s: 0.9, id: "s11g", kit: GRANNY, ...feel(t, [[-1e3, "calm"], [m(95), "curious"], [m(124), "happy"]]), look: 3, pose: G(t), motion: G, gr: "pinch",
         hold: <g transform="translate(30 2)"><TeaCup /></g>, holdAt: "hand" })}
-      {ST({ t, x: 900, y: 1980, s: 0.9, id: "s11f", kit: FARMER, ...feel(t, [[-1e3, "worried"], [m(112), "puzzled"], [m(150), "happy"]]), look: -3, pose: stand(t, 0.5, { armR: [20, 40], armL: [10, 20] }), flip: true })}
+      {ST({ t, x: 900, y: 1980, s: 0.9, id: "s11f", kit: FARMER, ...feel(t, [[-1e3, "worried"], [m(97), "puzzled"], [m(126), "happy"]]), look: -3, pose: stand(t, 0.5, { armR: [20, 40], armL: [10, 20] }), flip: true })}
     </Lyr>} />
-    <Screen><Burst x={560} y={1120} s={popS(t, m(150)) * 0.6} text="NO BOOM." size={100} rot={-4} fill="#FFFFFF" />
+    <Screen><Burst x={560} y={1120} s={popS(t, m(120)) * 0.6} text="NO BOOM." size={100} rot={-4} fill="#FFFFFF" />
       <MeterAt v={0.12 + 0.02 * sn(t * 0.2)} /></Screen>
   </Lit>;
 };
 
 // 12. It was ten percent faster, and it used less power.   Two counters: +10% speed (counts up), power goes down; the team cheers.
 const S12: ShotFn = ({ t, d }) => {
-  const m = mk(11, d), up = Math.round(10 * kk(t, m(4), m(40)));
-  const N = (tt: number) => act(stand(tt, 0.3, { armR: [-10, 10], armL: [10, 10] }), stand(tt, 0.3, { armR: [-40, -96], armL: [10, 10] }), tt, m(60), 0.15);
-  const E = (tt: number) => act(stand(tt, 0.6, {}), stand(tt, 0.6, { armR: [-160, -10], armL: [160, 10] }), tt, m(20), 0.2);
+  const m = mk(11, d), up = Math.round(10 * kk(t, m(8), m(26)));
+  const N = (tt: number) => act(stand(tt, 0.3, { armR: [-10, 10], armL: [10, 10] }), stand(tt, 0.3, { armR: [-40, -96], armL: [10, 10] }), tt, m(64), 0.15);
+  const E = (tt: number) => act(stand(tt, 0.6, {}), stand(tt, 0.6, { armR: [-160, -10], armL: [160, 10] }), tt, m(30), 0.2);
   const B = (tt: number) => stand(tt, 0.9, { armR: [40, 70], armL: [20, 40] });
   return <Lit l="inside">
     <Lyr id="s12b" z={0.3}><rect x={-900} y={-600} width={2900} height={3200} fill="#D9D2C2" /><rect x={-900} y={1640} width={2900} height={900} fill="#9C8466" /></Lyr>
     <Lyr id="s12m" z={0}>
-      {ST({ t, x: 210, y: 1880, s: 0.9, id: "s12e", kit: ENGINEER, ...feel(t, [[-1e3, "happy"], [m(24), "laugh"]]), pose: E(t), motion: E, gr: "open", gl: "open" })}
-      {ST({ t, x: 540, y: 1900, s: 0.95, id: "s12n", kit: NAKATSU, ...feel(t, [[-1e3, "happy"], [m(62), "proud"]]), pose: N(t), motion: N, gr: t > m(60) ? "thumb" : "rest" })}
+      {ST({ t, x: 210, y: 1880, s: 0.9, id: "s12e", kit: ENGINEER, ...feel(t, [[-1e3, "happy"], [m(32), "laugh"]]), pose: E(t), motion: E, gr: "open", gl: "open" })}
+      {ST({ t, x: 540, y: 1900, s: 0.95, id: "s12n", kit: NAKATSU, ...feel(t, [[-1e3, "happy"], [m(66), "proud"]]), pose: N(t), motion: N, gr: t > m(64) ? "thumb" : "rest" })}
       {ST({ t, x: 870, y: 1880, s: 0.9, id: "s12b", kit: BOSS, ...feel(t, [[-1e3, "calm"], [m(50), "happy"]]), pose: B(t), motion: B, flip: true })}
     </Lyr>
     <Screen>
-      <g transform="translate(300 860)"><Counter v={`+${up}%`} label="SPEED" s={1.05} pulse={kick(t, m(40))} k={spr(t, m(2))} /></g>
-      <g transform="translate(780 860)"><Counter v="LESS" label="POWER" s={1.05} k={spr(t, m(60))} /></g>
+      <g transform="translate(300 860)"><Counter v={`+${up}%`} label="SPEED" s={1.05} pulse={kick(t, m(26))} k={spr(t, m(2))} /></g>
+      <g transform="translate(780 860)"><Counter v="LESS" label="POWER" s={1.05} k={spr(t, m(64))} /></g>
     </Screen>
   </Lit>;
 };
@@ -315,7 +314,7 @@ const S13: ShotFn = ({ t, d }) => {
 // kingfisher dives in the foreground; the camera follows it down... dissolve back into shot 1 (loop).
 const LOOP_AT = 0.86;
 const S14: ShotFn = ({ t, d }) => {
-  const m = mk(13, d), u = t / d, mix = kk(u, LOOP_AT, 0.99), k = kk(t, m(60), m(140));
+  const m = mk(13, d), u = t / d, mix = kk(u, LOOP_AT, 0.99), k = kk(t, m(70), m(118));
   return <Lit l="morning">
     <Lyr id="s14b" z={0.6}><DaySky id="s14" /><Mountains y={1080} /><Ground y={1080} c="#8DAF6A" h={200} /><RiverBank id="s14r" y={1240} t={t} /></Lyr>
     <Lyr id="s14m" z={0.3}><g transform="translate(0 1080) scale(0.6)"><Track y={0} x0={-1500} x1={3400} /></g>
@@ -341,17 +340,17 @@ const C = (kr: K5[], whips: number[] = [], hits: number[] = [], glide = false): 
 const S1K: K5 = [0, 520, 1220, 1.1, 0];
 export const KINGFISHER_CAMS: Cam[] = [
   C([S1K, [1, 600, 1200, 1.18, 0]], [], [], true),
-  C([[0, 420, 1300, 1.0, 0], [0.7, 640, 1300, 1.05, 0], [1, 700, 1300, 1.1, 0]], [], [0.72]),
-  C([[0, 520, 1380, 1.0, 0], [0.65, 640, 1380, 1.08, 0], [1, 760, 1380, 1.1, 0]], [], [0.68]),
-  C([[0, 520, 1450, 1.0, 0], [1, 540, 1480, 1.1, 0]], [], [0.16]),
-  C([[0, 540, 1300, 1.0, 0], [1, 560, 1340, 1.1, 0]], [], [0.14]),
+  C([[0, 420, 1300, 1.0, 0], [0.7, 640, 1300, 1.05, 0], [1, 700, 1300, 1.1, 0]], [], [0.77]),
+  C([[0, 520, 1380, 1.0, 0], [0.65, 640, 1380, 1.08, 0], [1, 760, 1380, 1.1, 0]], [], [0.81]),
+  C([[0, 520, 1450, 1.0, 0], [1, 540, 1480, 1.1, 0]], [], [0.45]),
+  C([[0, 540, 1300, 1.0, 0], [1, 560, 1340, 1.1, 0]], [], [0.71]),
   C([[0, 480, 1420, 1.0, 0], [S6_CUT - 0.004, 500, 1440, 1.08, 0], [S6_CUT, 520, 1480, 1.0, 0], [1, 520, 1440, 1.12, 0]], [S6_CUT], []),
   C([[0, 360, 1000, 1.05, 0], [0.5, 500, 1250, 1.05, 0], [1, 660, 1500, 1.12, 0]], [], [], true),
-  C([[0, 520, 1200, 1.08, 0], [1, 560, 1260, 1.14, 0]], [], [0.4]),
+  C([[0, 520, 1200, 1.08, 0], [1, 560, 1260, 1.14, 0]], [], [0.69]),
   C([[0, 520, 1150, 1.0, 0], [0.5, 540, 1250, 1.04, 0], [1, 560, 1450, 1.08, 0]], [], [0.17]),
-  C([[0, 600, 1300, 1.0, 0], [1, 640, 1300, 1.1, 0]], [], [0.04]),
+  C([[0, 600, 1300, 1.0, 0], [1, 640, 1300, 1.1, 0]], [], [0.13]),
   C([[0, 420, 1350, 1.0, 0], [0.45, 600, 1350, 1.03, 0], [1, 560, 1450, 1.08, 0]], [], [0.83]),
-  C([[0, 540, 1350, 1.0, 0], [1, 540, 1380, 1.08, 0]], [], [0.34]),
+  C([[0, 540, 1350, 1.0, 0], [1, 540, 1380, 1.08, 0]], [], [0.25]),
   C([[0, 540, 1250, 1.0, 0], [S13_CUT - 0.004, 560, 1300, 1.08, 0], [S13_CUT, 540, 1150, 1.0, 0], [1, 540, 1100, 1.12, 0]], [S13_CUT], []),
   C([[0, 760, 1250, 1.05, 0], [0.5, 640, 1500, 1.08, 0], [LOOP_AT, 560, 1500, 1.1, 0], [1, ...S1K.slice(1)] as K5], [], [], false),
 ];

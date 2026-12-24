@@ -1,0 +1,762 @@
+[
+ {
+  "word": "Why",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "word": "does",
+  "start": 0.16,
+  "end": 0.34
+ },
+ {
+  "word": "Japan's",
+  "start": 0.34,
+  "end": 0.86
+ },
+ {
+  "word": "fastest",
+  "start": 0.86,
+  "end": 1.2
+ },
+ {
+  "word": "train",
+  "start": 1.2,
+  "end": 1.68
+ },
+ {
+  "word": "have",
+  "start": 1.68,
+  "end": 1.92
+ },
+ {
+  "word": "a",
+  "start": 1.92,
+  "end": 2.1
+ },
+ {
+  "word": "bird's",
+  "start": 2.1,
+  "end": 2.44
+ },
+ {
+  "word": "beak?",
+  "start": 2.44,
+  "end": 2.62
+ },
+ {
+  "word": "It's",
+  "start": 2.92,
+  "end": 3.14
+ },
+ {
+  "word": "not",
+  "start": 3.14,
+  "end": 3.28
+ },
+ {
+  "word": "for",
+  "start": 3.28,
+  "end": 3.44
+ },
+ {
+  "word": "looks.",
+  "start": 3.44,
+  "end": 3.7
+ },
+ {
+  "word": "Every",
+  "start": 4.18,
+  "end": 4.44
+ },
+ {
+  "word": "time",
+  "start": 4.44,
+  "end": 4.7
+ },
+ {
+  "word": "these",
+  "start": 4.7,
+  "end": 4.9
+ },
+ {
+  "word": "trains",
+  "start": 4.9,
+  "end": 5.14
+ },
+ {
+  "word": "shot",
+  "start": 5.14,
+  "end": 5.5
+ },
+ {
+  "word": "out",
+  "start": 5.5,
+  "end": 5.66
+ },
+ {
+  "word": "of",
+  "start": 5.66,
+  "end": 5.74
+ },
+ {
+  "word": "a",
+  "start": 5.74,
+  "end": 5.82
+ },
+ {
+  "word": "tunnel,",
+  "start": 5.82,
+  "end": 6.08
+ },
+ {
+  "word": "boom!",
+  "start": 6.46,
+  "end": 6.74
+ },
+ {
+  "word": "The",
+  "start": 7.32,
+  "end": 7.4
+ },
+ {
+  "word": "train",
+  "start": 7.4,
+  "end": 7.74
+ },
+ {
+  "word": "shoved",
+  "start": 7.74,
+  "end": 8.08
+ },
+ {
+  "word": "air",
+  "start": 8.08,
+  "end": 8.4
+ },
+ {
+  "word": "ahead",
+  "start": 8.4,
+  "end": 8.72
+ },
+ {
+  "word": "and",
+  "start": 8.72,
+  "end": 9.0
+ },
+ {
+  "word": "it",
+  "start": 9.0,
+  "end": 9.1
+ },
+ {
+  "word": "burst",
+  "start": 9.1,
+  "end": 9.4
+ },
+ {
+  "word": "out",
+  "start": 9.4,
+  "end": 9.64
+ },
+ {
+  "word": "of",
+  "start": 9.64,
+  "end": 9.74
+ },
+ {
+  "word": "the",
+  "start": 9.74,
+  "end": 9.84
+ },
+ {
+  "word": "tunnel",
+  "start": 9.84,
+  "end": 10.14
+ },
+ {
+  "word": "like",
+  "start": 10.14,
+  "end": 10.36
+ },
+ {
+  "word": "a",
+  "start": 10.36,
+  "end": 10.5
+ },
+ {
+  "word": "cannon.",
+  "start": 10.5,
+  "end": 10.92
+ },
+ {
+  "word": "People",
+  "start": 11.4,
+  "end": 11.74
+ },
+ {
+  "word": "living",
+  "start": 11.74,
+  "end": 11.96
+ },
+ {
+  "word": "nearby",
+  "start": 11.96,
+  "end": 12.36
+ },
+ {
+  "word": "heard",
+  "start": 12.36,
+  "end": 12.82
+ },
+ {
+  "word": "it",
+  "start": 12.82,
+  "end": 12.98
+ },
+ {
+  "word": "like",
+  "start": 12.98,
+  "end": 13.16
+ },
+ {
+  "word": "thunder",
+  "start": 13.16,
+  "end": 13.64
+ },
+ {
+  "word": "and",
+  "start": 13.64,
+  "end": 14.28
+ },
+ {
+  "word": "the",
+  "start": 14.28,
+  "end": 14.4
+ },
+ {
+  "word": "engineers",
+  "start": 14.4,
+  "end": 14.74
+ },
+ {
+  "word": "had",
+  "start": 14.74,
+  "end": 14.98
+ },
+ {
+  "word": "to",
+  "start": 14.98,
+  "end": 15.1
+ },
+ {
+  "word": "make",
+  "start": 15.1,
+  "end": 15.22
+ },
+ {
+  "word": "the",
+  "start": 15.22,
+  "end": 15.32
+ },
+ {
+  "word": "trains",
+  "start": 15.32,
+  "end": 15.58
+ },
+ {
+  "word": "even",
+  "start": 15.58,
+  "end": 15.9
+ },
+ {
+  "word": "faster.",
+  "start": 15.9,
+  "end": 16.44
+ },
+ {
+  "word": "The",
+  "start": 16.94,
+  "end": 17.12
+ },
+ {
+  "word": "man",
+  "start": 17.12,
+  "end": 17.28
+ },
+ {
+  "word": "in",
+  "start": 17.28,
+  "end": 17.38
+ },
+ {
+  "word": "charge,",
+  "start": 17.38,
+  "end": 17.64
+ },
+ {
+  "word": "Eiji",
+  "start": 17.96,
+  "end": 18.14
+ },
+ {
+  "word": "Nakatsu,",
+  "start": 18.14,
+  "end": 18.6
+ },
+ {
+  "word": "had",
+  "start": 18.78,
+  "end": 18.9
+ },
+ {
+  "word": "a",
+  "start": 18.9,
+  "end": 18.98
+ },
+ {
+  "word": "strange",
+  "start": 18.98,
+  "end": 19.36
+ },
+ {
+  "word": "hobby.",
+  "start": 19.36,
+  "end": 19.7
+ },
+ {
+  "word": "He",
+  "start": 20.08,
+  "end": 20.26
+ },
+ {
+  "word": "watched",
+  "start": 20.26,
+  "end": 20.62
+ },
+ {
+  "word": "birds.",
+  "start": 20.62,
+  "end": 21.0
+ },
+ {
+  "word": "He",
+  "start": 21.54,
+  "end": 21.7
+ },
+ {
+  "word": "remembered",
+  "start": 21.7,
+  "end": 22.06
+ },
+ {
+  "word": "one",
+  "start": 22.06,
+  "end": 22.4
+ },
+ {
+  "word": "bird",
+  "start": 22.4,
+  "end": 22.66
+ },
+ {
+  "word": "that",
+  "start": 22.66,
+  "end": 22.84
+ },
+ {
+  "word": "dives",
+  "start": 22.84,
+  "end": 23.2
+ },
+ {
+  "word": "from",
+  "start": 23.2,
+  "end": 23.4
+ },
+ {
+  "word": "air",
+  "start": 23.4,
+  "end": 23.68
+ },
+ {
+  "word": "into",
+  "start": 23.68,
+  "end": 23.98
+ },
+ {
+  "word": "water",
+  "start": 23.98,
+  "end": 24.38
+ },
+ {
+  "word": "with",
+  "start": 24.38,
+  "end": 24.68
+ },
+ {
+  "word": "almost",
+  "start": 24.68,
+  "end": 25.04
+ },
+ {
+  "word": "no",
+  "start": 25.04,
+  "end": 25.3
+ },
+ {
+  "word": "splash,",
+  "start": 25.3,
+  "end": 25.56
+ },
+ {
+  "word": "the",
+  "start": 26.18,
+  "end": 26.3
+ },
+ {
+  "word": "kingfisher.",
+  "start": 26.3,
+  "end": 26.82
+ },
+ {
+  "word": "So",
+  "start": 27.36,
+  "end": 27.62
+ },
+ {
+  "word": "his",
+  "start": 27.62,
+  "end": 27.78
+ },
+ {
+  "word": "team",
+  "start": 27.78,
+  "end": 28.02
+ },
+ {
+  "word": "copied",
+  "start": 28.02,
+  "end": 28.46
+ },
+ {
+  "word": "its",
+  "start": 28.46,
+  "end": 28.66
+ },
+ {
+  "word": "beak",
+  "start": 28.66,
+  "end": 28.92
+ },
+ {
+  "word": "and",
+  "start": 28.92,
+  "end": 29.18
+ },
+ {
+  "word": "tested",
+  "start": 29.18,
+  "end": 29.44
+ },
+ {
+  "word": "shapes",
+  "start": 29.44,
+  "end": 29.78
+ },
+ {
+  "word": "in",
+  "start": 29.78,
+  "end": 30.0
+ },
+ {
+  "word": "water",
+  "start": 30.0,
+  "end": 30.32
+ },
+ {
+  "word": "and",
+  "start": 30.32,
+  "end": 30.64
+ },
+ {
+  "word": "pipes.",
+  "start": 30.64,
+  "end": 30.92
+ },
+ {
+  "word": "The",
+  "start": 31.58,
+  "end": 31.64
+ },
+ {
+  "word": "beak",
+  "start": 31.64,
+  "end": 31.92
+ },
+ {
+  "word": "won.",
+  "start": 31.92,
+  "end": 32.4
+ },
+ {
+  "word": "A",
+  "start": 32.86,
+  "end": 32.98
+ },
+ {
+  "word": "long,",
+  "start": 32.98,
+  "end": 33.32
+ },
+ {
+  "word": "thin,",
+  "start": 33.5,
+  "end": 33.9
+ },
+ {
+  "word": "sharp",
+  "start": 33.98,
+  "end": 34.34
+ },
+ {
+  "word": "nose.",
+  "start": 34.34,
+  "end": 34.68
+ },
+ {
+  "word": "The",
+  "start": 35.22,
+  "end": 35.32
+ },
+ {
+  "word": "new",
+  "start": 35.32,
+  "end": 35.48
+ },
+ {
+  "word": "train",
+  "start": 35.48,
+  "end": 35.74
+ },
+ {
+  "word": "raced",
+  "start": 35.74,
+  "end": 36.1
+ },
+ {
+  "word": "into",
+  "start": 36.1,
+  "end": 36.3
+ },
+ {
+  "word": "the",
+  "start": 36.3,
+  "end": 36.4
+ },
+ {
+  "word": "tunnel,",
+  "start": 36.4,
+  "end": 36.7
+ },
+ {
+  "word": "out",
+  "start": 37.02,
+  "end": 37.26
+ },
+ {
+  "word": "of",
+  "start": 37.26,
+  "end": 37.38
+ },
+ {
+  "word": "the",
+  "start": 37.38,
+  "end": 37.48
+ },
+ {
+  "word": "tunnel,",
+  "start": 37.48,
+  "end": 37.78
+ },
+ {
+  "word": "no",
+  "start": 39.06,
+  "end": 39.24
+ },
+ {
+  "word": "boom.",
+  "start": 39.24,
+  "end": 39.56
+ },
+ {
+  "word": "It",
+  "start": 40.06,
+  "end": 40.18
+ },
+ {
+  "word": "was",
+  "start": 40.18,
+  "end": 40.34
+ },
+ {
+  "word": "10",
+  "start": 40.34,
+  "end": 40.6
+ },
+ {
+  "word": "%",
+  "start": 40.6,
+  "end": 40.92
+ },
+ {
+  "word": "faster",
+  "start": 40.92,
+  "end": 41.36
+ },
+ {
+  "word": "and",
+  "start": 41.36,
+  "end": 41.66
+ },
+ {
+  "word": "it",
+  "start": 41.66,
+  "end": 41.76
+ },
+ {
+  "word": "used",
+  "start": 41.76,
+  "end": 42.06
+ },
+ {
+  "word": "less",
+  "start": 42.06,
+  "end": 42.3
+ },
+ {
+  "word": "power.",
+  "start": 42.3,
+  "end": 42.7
+ },
+ {
+  "word": "He",
+  "start": 43.2,
+  "end": 43.3
+ },
+ {
+  "word": "even",
+  "start": 43.3,
+  "end": 43.56
+ },
+ {
+  "word": "copied",
+  "start": 43.56,
+  "end": 43.92
+ },
+ {
+  "word": "an",
+  "start": 43.92,
+  "end": 44.08
+ },
+ {
+  "word": "owl's",
+  "start": 44.08,
+  "end": 44.56
+ },
+ {
+  "word": "feathers",
+  "start": 44.56,
+  "end": 44.82
+ },
+ {
+  "word": "to",
+  "start": 44.82,
+  "end": 45.1
+ },
+ {
+  "word": "make",
+  "start": 45.1,
+  "end": 45.3
+ },
+ {
+  "word": "it",
+  "start": 45.3,
+  "end": 45.42
+ },
+ {
+  "word": "quieter.",
+  "start": 45.42,
+  "end": 45.86
+ },
+ {
+  "word": "Japan's",
+  "start": 46.42,
+  "end": 46.88
+ },
+ {
+  "word": "fastest",
+  "start": 46.88,
+  "end": 47.18
+ },
+ {
+  "word": "train",
+  "start": 47.18,
+  "end": 47.62
+ },
+ {
+  "word": "is",
+  "start": 47.62,
+  "end": 47.78
+ },
+ {
+  "word": "quiet",
+  "start": 47.78,
+  "end": 48.18
+ },
+ {
+  "word": "because",
+  "start": 48.18,
+  "end": 48.7
+ },
+ {
+  "word": "of",
+  "start": 48.7,
+  "end": 48.9
+ },
+ {
+  "word": "a",
+  "start": 48.9,
+  "end": 49.0
+ },
+ {
+  "word": "bird",
+  "start": 49.0,
+  "end": 49.28
+ },
+ {
+  "word": "that",
+  "start": 49.28,
+  "end": 49.54
+ },
+ {
+  "word": "dives",
+  "start": 49.54,
+  "end": 49.9
+ },
+ {
+  "word": "into",
+  "start": 49.9,
+  "end": 50.06
+ },
+ {
+  "word": "a",
+  "start": 50.06,
+  "end": 50.22
+ },
+ {
+  "word": "river.",
+  "start": 50.22,
+  "end": 50.46
+ }
+]
