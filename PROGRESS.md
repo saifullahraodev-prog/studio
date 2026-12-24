@@ -909,3 +909,6 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   1 s silence inserted before "no boom" (50.9 s). Music: Quirky (MaksymMalko, already licensed) at 0.5, muted for the silent beat
   (new `music_holes` option in `stick_build.py`). Every shot retimed to the real words (boom on "boom", outline on "beak?", bubble on
   "faster", farmer jumps on "thunder", counters on "10 percent"/"less power"). 30 key-moment stills in `storyboard/stills-a.png` / `stills-b.png`.
+- 2026-12-24 Short #27 rendered (owner OK on the timed stills): `out/kingfisher-short.mp4`, 50.9 s, 1080x1920, 60 fps; QC: 0 black,
+  0 frozen, -15.8 LUFS (same as #26). Fixed after QC: caption "%" -> "percent". Designed cover `cover/cover-designed.png`
+  ("WHY DOES THIS TRAIN HAVE A BEAK?", red "?" = the one accent), `upload.md` (question title, no hashtags, playlist "Inventions with a twist").

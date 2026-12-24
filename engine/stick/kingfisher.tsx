@@ -19,6 +19,7 @@ import { Counter } from "./sully-kit";
 import { BeakOutline, BinoAtEyes, Binoculars, NoseModel500, Blueprint, Branch, Cat, DaySky, Desk, Feather, Gauge, Ground, House, Kingfisher, Mountains, NoiseMeter, NoseShape,
   Owl, Pantograph, Reeds, Ring, RiverBank, Scope, ShockBurst, Streaks, Tank, TeaCup, TestPipe, Track, Train, TunnelHill } from "./kingfisher-kit";
 import { ENGINEER, NAKATSU } from "./kingfisher-props";
+import { fontFamily } from "../shipguy/scenes";
 
 type PP = Partial<Pose>;
 const sn = Math.sin;
@@ -107,8 +108,8 @@ const S3: ShotFn = ({ t, d }) => {
 
 // 4. People living nearby heard it like thunder.   A village beside the tunnel: windows rattle, the cat jumps, grandma drops her cup,
 // a farmer covers his ears; the meter slams to BOOM again.
-const S4: ShotFn = ({ t, d }) => {
-  const m = mk(3, d), hit = m(52),   // on "thunder" r = t > hit ? Math.max(0, 1 - (t - hit) / 50) : 0;
+const S4: ShotFn = ({ t, d }) => {   // the village jumps on "thunder"
+  const m = mk(3, d), hit = m(52), r = t > hit ? Math.max(0, 1 - (t - hit) / 50) : 0;
   const G = (tt: number) => act(stand(tt, 0.2, { armR: [40, 50], armL: [10, 10] }), stand(tt, 0.2, { armR: [70, 30], armL: [-30, 40], lean: -6 }), tt, hit, 0.15);
   const F = (tt: number): PP => { const a = stand(tt, 0.6, { armR: [-10, 10], armL: [10, 10] }), k = spr(tt, hit + 2); return { ...a, lean: 5 * k, hR: [-80, 46], hL: [82, 44], hk: Math.min(1, k) }; };
   const cupY = t < hit + 4 ? 0 : Math.min(260, 0.5 * (t - hit - 4) * (t - hit - 4) * 0.5);
@@ -360,3 +361,15 @@ export const KINGFISHER_KEYS: string[][] = [
   ["tunnel", "out", "no"], ["ten", "faster", "power"], ["owl", "quieter"], ["quiet", "bird", "river"],
 ];
 void PovArm;
+
+// the designed cover: the hook picture (nose model beside the kingfisher, red outline drawn) + a two-line question headline
+const CoverHead: React.FC<{ y: number; size: number; c: string; children: string }> = ({ y, size, c, children }) =>
+  <text x={540} y={y} fontFamily={fontFamily} fontWeight={700} fontSize={size} textAnchor="middle" fill={c} stroke="#1E1E1E"
+    strokeWidth={size * 0.17} paintOrder="stroke fill" strokeLinejoin="round" letterSpacing={2}>{children}</text>;
+export const KINGFISHER_COVER: { fn: ShotFn }[] = [{ fn: () => <Lit l="morning"><g>
+  <g transform="translate(-150 -250) scale(1.18)"><Hook t={110} d={D[0]} /></g>
+  <rect x={-400} y={230} width={1880} height={420} fill="#0E1A2A" opacity={0.4} />
+  <CoverHead y={395} size={90} c="#FFFFFF">WHY DOES THIS TRAIN</CoverHead>
+  <text x={540} y={570} fontFamily={fontFamily} fontWeight={700} fontSize={130} textAnchor="middle" fill="#FFFFFF" stroke="#1E1E1E"
+    strokeWidth={22} paintOrder="stroke fill" strokeLinejoin="round" letterSpacing={2}>HAVE A BEAK<tspan fill="#E0352B">?</tspan></text>
+</g></Lit> }];
