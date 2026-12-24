@@ -38,12 +38,12 @@ export const LADY = (c: string): Kit => ({ ...V9, gown: c, shirt: c, sleeve: c, 
 
 export const ST = (o: { kit: Kit; t: number; x: number; y: number; s: number; id: string; pose?: Partial<Pose> | Pose; expr?: any; fx?: any[]; look?: number; hold?: React.ReactNode; holdL?: React.ReactNode;
   flip?: boolean; talk?: number | ((tt: number) => number); shadow?: boolean; gr?: Grip; gl?: Grip; both?: boolean;
-  motion?: (tt: number) => Partial<Pose>; path?: (tt: number) => [number, number]; holdAt?: "fixed" | "hand" | "hang"; holdLAt?: "fixed" | "hand" | "hang"; blink?: boolean; mo?: number; browY?: number }) =>
+  motion?: (tt: number) => Partial<Pose>; path?: (tt: number) => [number, number]; holdAt?: "fixed" | "hand" | "hang"; holdLAt?: "fixed" | "hand" | "hang"; blink?: boolean; mo?: number; browY?: number; headProp?: React.ReactNode; armsFront?: boolean }) =>
   o.kit.body === "v16" ? <Human pose={P(o.pose ?? {})} expr={o.expr ?? "calm"} fx={o.fx} id={o.id} x={o.x} y={o.y} s={o.s} t={o.t} kit={o.kit} look={o.look} hold={o.hold} holdL={o.holdL}
     flip={o.flip} talk={typeof o.talk === "function" ? o.talk(o.t) : o.talk} shadow={o.shadow} gripR={o.gr} gripL={o.gl} motion={o.motion ? (tt: number) => P(o.motion!(tt)) : undefined} path={o.path} holdAt={o.holdAt} holdLAt={o.holdLAt} blink={o.blink} /> :
   <Stick trait="none" pose={P(o.pose ?? {})} expr={o.expr ?? "calm"} fx={o.fx} id={o.id} x={o.x} y={o.y} s={o.s} t={o.t} kit={o.kit} look={o.look} hold={o.hold} holdL={o.holdL}
     flip={o.flip} talk={o.talk} shadow={o.shadow} gripR={o.gr} gripL={o.gl} both={o.both}
-    motion={o.motion ? (tt: number) => P(o.motion!(tt)) : undefined} path={o.path} holdAt={o.holdAt} holdLAt={o.holdLAt} blink={o.blink} mo={o.mo} browY={o.browY} />;
+    motion={o.motion ? (tt: number) => P(o.motion!(tt)) : undefined} path={o.path} holdAt={o.holdAt} holdLAt={o.holdLAt} blink={o.blink} mo={o.mo} browY={o.browY} headProp={o.headProp} armsFront={o.armsFront} />;
 // v9 poses: far arm (L) angled forward (+), near arm (R) angled back (-) -> one hand on each side of the body
 export const REST: Partial<Pose> = { armL: [14, 8], armR: [-16, -6] };
 export const WAVE: Partial<Pose> = { armL: [16, 6], armR: [-150, -30] };

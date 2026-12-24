@@ -899,3 +899,9 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   long-nose trains, hill tunnel + cutaway, shock burst, red NOISE meter, village, office gauges, kingfisher, owl + feather, owl-edge
   pantograph, lab tank + test pipe + scope, hand-held 500 nose model), shots `engine/stick/kingfisher.tsx` (14 beats, placeholder beat
   lengths until the voice), POV hand now takes a skin colour + a wrapped prop. Sheets: `videos/2026-12-26-sb-kingfisher/storyboard/storyboard-1-7.png`, `-8-14.png`.
+- 2026-12-24 Short #27 storyboard fixes (owner: cat had no legs, binoculars not held realistically; check for anything else unrealistic):
+  rig gets head-relative hand IK (`hR`/`hL` + `hk` blend in the pose, elbows hang below the reach line), `headProp` (drawn on the face)
+  and `armsFront` (far arm drawn in front for two-hand jobs). Nakatsu now holds the binoculars at his eyes with both hands, eyepieces on
+  his glasses; the cat stands on four legs and jumps with them stretched; the farmer covers his ears with flat hands (not his eyes);
+  the kingfisher in beat 10 sits on a branch (was floating); lab models hang from release clamps before they drop; Nakatsu points at
+  the tank; lab labels pinned next to the tank and pipe.

@@ -26,6 +26,9 @@ export const blend = (a: PP, b: PP, e: number): PP => {
   const out: PP = { lean: n(a.lean, b.lean), tilt: n(a.tilt, b.tilt), hipY: n(a.hipY, b.hipY), hipX: u(a.hipX, b.hipX),
     armL: v(a.armL, b.armL, [14, 8]), armR: v(a.armR, b.armR, [-16, -6]), legL: v(a.legL, b.legL, [-6, 2]), legR: v(a.legR, b.legR, [6, -2]),
     wrL: u(a.wrL, b.wrL), wrR: u(a.wrR, b.wrR) };
+  // hand targets (hR / hL, head frame): the arm eases from its angle pose into the target and back (hk weight)
+  if (a.hR || b.hR || a.hL || b.hL) Object.assign(out, { hR: b.hR ?? a.hR, hL: b.hL ?? a.hL,
+    hk: n(a.hR || a.hL ? a.hk ?? 1 : 0, b.hR || b.hL ? b.hk ?? 1 : 0) });
   if (a.footL || b.footL || a.footR || b.footR) { const A = feetOf(a), B = feetOf(b);
     Object.assign(out, { footL: v(A.footL, B.footL), footR: v(A.footR, B.footR), ftL: n(A.ftL, B.ftL), ftR: n(A.ftR, B.ftR) }); }
   return out;

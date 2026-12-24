@@ -144,13 +144,36 @@ export const House: React.FC<{ w?: number; c?: string; roof?: string; rattle?: n
     <rect x={-26} y={-90} width={52} height={90} fill="#7B5A3E" stroke={INK} strokeWidth={4} />
   </g>;
 };
-export const Cat: React.FC<{ jump?: number }> = ({ jump = 0 }) => <g transform={`translate(0 ${-jump * 120}) rotate(${-jump * 10})`}>
-  <path d="M-40 0 Q -46 -36 -10 -40 L 26 -40 Q 44 -40 44 -20 L 40 0 Z" fill="#E0954A" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
-  <circle cx={40} cy={-52} r={20} fill="#E0954A" stroke={INK} strokeWidth={4} />
-  <path d="M26 -66 L 30 -84 L 40 -70 M44 -70 L 54 -84 L 56 -64" fill="#E0954A" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
-  <circle cx={46} cy={-54} r={jump > 0.2 ? 5 : 3} fill={INK} /><path d={`M-40 -20 Q -70 ${-40 - jump * 40} -60 ${-70 - jump * 30}`} fill="none" stroke={INK} strokeWidth={10} strokeLinecap="round" />
-  <path d={`M-40 -20 Q -70 ${-40 - jump * 40} -60 ${-70 - jump * 30}`} fill="none" stroke="#E0954A" strokeWidth={5} strokeLinecap="round" />
-  {jump > 0.2 && <path d="M10 -40 l -4 -14 M24 -42 l 0 -14 M-2 -38 l -8 -10" stroke={INK} strokeWidth={3} strokeLinecap="round" />}
+// cat standing on four legs (paws on the ground at y = 0); jump = 0..1 leaps up with the legs stretched out, tail up, fur on end
+export const Cat: React.FC<{ jump?: number }> = ({ jump = 0 }) => {
+  const C = "#E0954A", Cd = "#C27A36", j = jump, spread = j * 14;
+  const leg = (x: number, back: boolean, k: number) => <g key={`${x}`}>
+    <path d={`M${x} -30 L ${x + k * spread} ${-4 + j * 6}`} stroke={INK} strokeWidth={12} strokeLinecap="round" />
+    <path d={`M${x} -30 L ${x + k * spread} ${-4 + j * 6}`} stroke={back ? Cd : C} strokeWidth={7} strokeLinecap="round" />
+    <ellipse cx={x + k * spread + 2} cy={-1 + j * 6} rx={6} ry={4} fill={back ? Cd : C} stroke={INK} strokeWidth={2.5} /></g>;
+  return <g transform={`translate(0 ${-j * 120}) rotate(${-j * 10})`}>
+    {leg(-30, true, -1)}{leg(22, true, 1)}
+    <path d={`M-40 -28 Q -70 ${-46 - j * 40} -60 ${-76 - j * 30}`} fill="none" stroke={INK} strokeWidth={10} strokeLinecap="round" />
+    <path d={`M-40 -28 Q -70 ${-46 - j * 40} -60 ${-76 - j * 30}`} fill="none" stroke={C} strokeWidth={5} strokeLinecap="round" />
+    <path d="M-42 -26 Q -46 -58 -10 -60 L 24 -60 Q 44 -60 42 -36 Q 40 -24 30 -24 L -34 -22 Q -42 -22 -42 -26 Z" fill={C} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+    {[-22, -6, 10].map((x) => <path key={x} d={`M${x} -60 q 3 6 0 12`} stroke={Cd} strokeWidth={3} fill="none" strokeLinecap="round" />)}
+    {leg(-20, false, -1)}{leg(30, false, 1)}
+    <circle cx={42} cy={-70} r={19} fill={C} stroke={INK} strokeWidth={4} />
+    <path d="M28 -84 L 31 -102 L 42 -88 M46 -88 L 56 -102 L 58 -82" fill={C} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+    <circle cx={48} cy={-72} r={j > 0.2 ? 5 : 3} fill={INK} /><path d="M58 -64 l 10 -2 M58 -61 l 10 2" stroke={INK} strokeWidth={1.6} />
+    {j > 0.2 && <path d="M8 -60 l -4 -14 M22 -62 l 0 -14 M-6 -58 l -8 -10" stroke={INK} strokeWidth={3} strokeLinecap="round" />}
+  </g>;
+};
+// binoculars at the eyes, seen from the side (head frame of the v14/v15 head: eyes at y ~ -2, face toward +x): eyepieces on the
+// glasses, barrels pointing forward past the face, far barrel a little higher behind the near one
+export const BinoAtEyes: React.FC = () => <g>
+  <g transform="translate(16 -16)"><rect x={6} y={-15} width={88} height={30} rx={11} fill="#22262C" stroke={INK} strokeWidth={4} />
+    <ellipse cx={94} cy={0} rx={6} ry={14} fill="#4E6E8E" stroke={INK} strokeWidth={3} /></g>
+  <rect x={30} y={-14} width={14} height={20} fill="#3A3F46" stroke={INK} strokeWidth={3} />
+  <g transform="translate(-2 4)"><rect x={0} y={-17} width={100} height={34} rx={12} fill="#2E3238" stroke={INK} strokeWidth={4.5} />
+    <rect x={-6} y={-12} width={14} height={24} rx={4} fill="#1A1C20" stroke={INK} strokeWidth={3} />
+    <ellipse cx={100} cy={0} rx={7} ry={16} fill="#6A8FB0" stroke={INK} strokeWidth={3.5} /><ellipse cx={102} cy={-5} rx={2.5} ry={5} fill="#FFFFFF" opacity={0.7} />
+    <path d="M14 -10 H 80" stroke="#FFFFFF" strokeWidth={3} opacity={0.25} strokeLinecap="round" /></g>
 </g>;
 export const TeaCup: React.FC<{ spill?: number }> = ({ spill = 0 }) => <g>
   <path d="M-16 -18 L 16 -18 L 12 6 Q 0 12 -12 6 Z" fill="#F4F2EC" stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
@@ -282,7 +305,7 @@ export const TestPipe: React.FC<{ w?: number; k: number; kind: TrainKind }> = ({
   return <g>
     <rect x={-w / 2} y={-46} width={w} height={92} rx={46} fill="#E8EEF2" opacity={0.5} stroke={INK} strokeWidth={6} />
     {kind === "old" && k > 0.15 && Array.from({ length: 5 }).map((_, i) => <path key={i} d={`M${x + 70 + i * 22 - i * i * 2} -30 Q ${x + 80 + i * 22} 0 ${x + 70 + i * 22 - i * i * 2} 30`} fill="none" stroke={RED} strokeWidth={5} opacity={0.8 - i * 0.12} />)}
-    <g transform={`translate(${x} 0)`}><NoseShape kind={kind} s={0.62} /></g>
+    <g transform={`translate(${x} 0)`}><NoseShape kind={kind} s={0.9} /></g>
     <rect x={-w / 2} y={-46} width={w} height={92} rx={46} fill="none" stroke={INK} strokeWidth={6} />
   </g>;
 };

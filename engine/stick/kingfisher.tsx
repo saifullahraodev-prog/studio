@@ -16,7 +16,7 @@ import { Bubble } from "./emu-kit";
 import { Tx } from "./saccharin-kit";
 import { Splash } from "./jessop-kit";
 import { Counter } from "./sully-kit";
-import { BeakOutline, Binoculars, NoseModel500, Blueprint, Branch, Cat, DaySky, Desk, Feather, Gauge, Ground, House, Kingfisher, Mountains, NoiseMeter, NoseShape,
+import { BeakOutline, BinoAtEyes, Binoculars, NoseModel500, Blueprint, Branch, Cat, DaySky, Desk, Feather, Gauge, Ground, House, Kingfisher, Mountains, NoiseMeter, NoseShape,
   Owl, Pantograph, Reeds, Ring, RiverBank, Scope, ShockBurst, Streaks, Tank, TeaCup, TestPipe, Track, Train, TunnelHill } from "./kingfisher-kit";
 import { ENGINEER, NAKATSU } from "./kingfisher-props";
 
@@ -110,7 +110,7 @@ const S3: ShotFn = ({ t, d }) => {
 const S4: ShotFn = ({ t, d }) => {
   const m = mk(3, d), hit = m(14), r = t > hit ? Math.max(0, 1 - (t - hit) / 50) : 0;
   const G = (tt: number) => act(stand(tt, 0.2, { armR: [40, 50], armL: [10, 10] }), stand(tt, 0.2, { armR: [70, 30], armL: [-30, 40], lean: -6 }), tt, hit, 0.15);
-  const F = (tt: number) => act(stand(tt, 0.6, { armR: [-10, 10], armL: [10, 10] }), stand(tt, 0.6, { armR: [150, 110], armL: [150, 110], lean: 6 }), tt, hit + 2, 0.15);
+  const F = (tt: number): PP => { const a = stand(tt, 0.6, { armR: [-10, 10], armL: [10, 10] }), k = spr(tt, hit + 2); return { ...a, lean: 5 * k, hR: [-80, 46], hL: [82, 44], hk: Math.min(1, k) }; };
   const cupY = t < hit + 4 ? 0 : Math.min(260, 0.5 * (t - hit - 4) * (t - hit - 4) * 0.5);
   return <Lit l="noon">
     <Lyr id="s4b" z={0.6}><DaySky id="s4" /><Mountains y={1350} /></Lyr>
@@ -121,7 +121,7 @@ const S4: ShotFn = ({ t, d }) => {
       {ST({ t, x: 300, y: 1830, s: 0.95, id: "s4g", kit: GRANNY, ...feel(t, [[-1e3, "happy"], [hit + 1, "shocked"], [hit + 30, "scared"]]), pose: G(t), motion: G, gr: "pinch",
         hold: t < hit + 4 ? <g transform="translate(30 2)"><TeaCup /></g> : undefined, holdAt: "hand" })}
       {t >= hit + 4 && <g transform={`translate(${372} ${1650 + cupY}) rotate(${(t - hit) * 9})`}><TeaCup spill={Math.min(1, (t - hit - 4) / 12)} /></g>}
-      {ST({ t, x: 790, y: 1860, s: 0.95, id: "s4f", kit: FARMER, ...feel(t, [[-1e3, "calm"], [hit + 2, "shocked"], [hit + 22, "angry"]]), pose: F(t), motion: F, gr: "open", gl: "open", flip: true })}
+      {ST({ t, x: 790, y: 1860, s: 0.95, id: "s4f", kit: FARMER, ...feel(t, [[-1e3, "calm"], [hit + 2, "shocked"], [hit + 22, "angry"]]), pose: F(t), motion: F, gr: "open", gl: "open", flip: true, both: true })}
     </Lyr>
     <Screen><Burst x={560} y={930} s={popS(t, hit) * 0.6} text="BOOM!" size={110} rot={6} />
       <MeterAt v={t < hit ? 0.15 : 1} shake={t > hit && t < hit + 20 ? hit + 20 - t : 0} /></Screen>
@@ -153,7 +153,7 @@ const S6_CUT = 0.62;
 const S6: ShotFn = ({ t, d }) => {
   const m = mk(5, d), u = t / d;
   const A = (tt: number) => stand(tt, 0.3, { armR: [40, 70], armL: [30, 80] });
-  const B = (tt: number) => act(stand(tt, 0.4, { armR: [30, 60], armL: [30, 60] }), stand(tt, 0.4, { armR: [100, 120], armL: [96, 124] }), tt, d * S6_CUT + 6, 0.12);
+  const B = (tt: number): PP => ({ ...stand(tt, 0.4, { armR: [60, 90], armL: [60, 90] }), hR: [62, 30], hL: [84, 6], hk: 1 });
   return u < S6_CUT ? <Lit l="inside">
     <Lyr id="s6b" z={0.3}><rect x={-900} y={-600} width={2900} height={3200} fill="#D9D2C2" /><rect x={-900} y={1640} width={2900} height={900} fill="#9C8466" />
       <rect x={640} y={760} width={360} height={300} fill="#BFD8E6" stroke="#2A2A2A" strokeWidth={8} /><path d="M820 760 V 1060 M640 910 H 1000" stroke="#2A2A2A" strokeWidth={6} />
@@ -166,8 +166,8 @@ const S6: ShotFn = ({ t, d }) => {
   </Lit> : <Lit l="morning">
     <Lyr id="s6c" z={0.6}><DaySky id="s6s" /><Mountains y={1300} /><RiverBank id="s6r" y={1300} t={t} /></Lyr>
     <Lyr id="s6d" z={0}><Ground y={1640} c="#9DB879" /><Reeds x={40} y={1660} t={t} /><Reeds x={860} y={1680} t={t} n={6} />
-      {ST({ t, x: 520, y: 1880, s: 1.05, id: "s6n", kit: NAKATSU, ...feel(t, [[-1e3, "happy"], [d * S6_CUT + 24, "proud"]]), pose: B(t), motion: B, gr: "hold", gl: "hold", both: true,
-        hold: <g transform="translate(16 -6) rotate(-80)"><Binoculars s={1.3} /></g>, holdAt: "hand" })}
+      {ST({ t, x: 520, y: 1880, s: 1.05, id: "s6n", kit: NAKATSU, ...feel(t, [[-1e3, "happy"]]), pose: B(t), motion: B, gr: "fist", gl: "fist", both: true,
+        headProp: <BinoAtEyes />, armsFront: true })}
     </Lyr>
     <Screen><Tag x={60} y={1640} k={kk(t, d * S6_CUT + 8, d * S6_CUT + 18)} text="ENGINEER + BIRDWATCHER" size={40} /></Screen>
   </Lit>;
@@ -209,21 +209,28 @@ const S8: ShotFn = ({ t, d }) => {
 // beak model slices in (a small ring); then shapes fire through the long pipe while the screen draws the pressure.
 const S9: ShotFn = ({ t, d }) => {
   const m = mk(8, d), d1 = kk(t, m(6), m(24)), d2 = kk(t, m(40), m(58)), WL = 933, p1 = kk(t, m(78), m(102)), p2 = kk(t, m(108), m(132));
-  const N = (tt: number) => stand(tt, 0.3, { armR: [-60, -40], armL: [10, 10] });
+  const N = (tt: number) => stand(tt, 0.3, { armR: [118, 18], armL: [10, 10] });
   return <Lit l="inside">
     <Lyr id="s9b" z={0.3}><rect x={-900} y={-600} width={2900} height={3200} fill="#D6DCDE" /><rect x={-900} y={1700} width={2900} height={900} fill="#8A9094" /></Lyr>
     <Lyr id="s9m" z={0}>
+      {/* release clamps on cords from the lab ceiling: each model hangs until it is let go (the clamp jaws open) */}
+      {[[400, d1, m(6)], [680, d2, m(40)]].map(([x, k, t0], i) => { const open = t > (t0 as number) ? 1 : 0;
+        return <g key={i}><path d={`M${x} 300 V 590`} stroke="#3A3F46" strokeWidth={4} />
+          <rect x={(x as number) - 18} y={586} width={36} height={16} rx={4} fill="#5E6670" stroke="#1A1A1A" strokeWidth={3} />
+          <path d={`M${(x as number) - 12} 602 l ${-6 * open} 16 M${(x as number) + 12} 602 l ${6 * open} 16`} stroke="#1A1A1A" strokeWidth={4} strokeLinecap="round" />
+          {(k as number) <= 0 && null}</g>; })}
       <g transform="translate(540 1200)"><Tank w={620} h={430} t={t} /></g>
-      {d1 < 1 && <g transform={`translate(400 ${lerp(640, WL + 40, d1)}) rotate(90)`}><NoseShape kind="old" s={1.1} /></g>}
+      {d1 < 1 && <g transform={`translate(400 ${lerp(660, WL + 40, d1)}) rotate(90)`}><NoseShape kind="old" s={1.1} /></g>}
       <Splash x={400} y={WL} k={kk(t, m(23), m(50))} s={0.55} />
-      {d2 < 1 && <g transform={`translate(680 ${lerp(640, WL + 120, d2)}) rotate(90)`}><NoseShape kind="new" s={1.1} /></g>}
+      {d2 < 1 && <g transform={`translate(680 ${lerp(660, WL + 120, d2)}) rotate(90)`}><NoseShape kind="new" s={1.1} /></g>}
       <Ring x={680} y={WL} k={kk(t, m(56), m(80))} s={0.6} />
+      <Tag x={380} y={1290} k={kk(t, m(4), m(12)) * (1 - kk(t, m(70), m(76)))} text="WATER TEST" size={40} />
+      <Tag x={400} y={1580} k={kk(t, m(78), m(86))} text="PIPE TEST" size={40} />
       <g transform="translate(540 1480)"><TestPipe w={920} k={t < m(106) ? p1 : p2} kind={t < m(106) ? "old" : "new"} /></g>
       <g transform="translate(800 1760) scale(0.8)"><Scope spike={t > m(84) && t < m(106) ? 1 : 0} flat={t > m(114) ? 1 : 0} /></g>
       {ST({ t, x: 210, y: 1960, s: 0.85, id: "s9n", kit: NAKATSU, ...feel(t, [[-1e3, "focused"], [m(60), "curious"], [m(118), "aha"]]), look: 4, pose: N(t), motion: N, gr: "point" })}
     </Lyr>
-    <Screen><Tag x={60} y={1640} k={kk(t, m(4), m(12)) * (1 - kk(t, m(70), m(76)))} text="WATER TEST" size={40} />
-      <Tag x={60} y={1640} k={kk(t, m(78), m(86))} text="PIPE TEST" size={40} /></Screen>
+    <Screen></Screen>
   </Lit>;
 };
 
@@ -236,7 +243,8 @@ const S10: ShotFn = ({ t, d }) => {
     <Lyr id="s10m" z={0}>
       <g transform="translate(1020 1400) scale(1.55)"><Train kind="new" t={0} cars={0} panto={false} /></g>
       <g transform={`translate(${lerp(1300, 1029, k)} ${1310}) rotate(15.7) scale(4.1) translate(-120 6)`}><BeakOutline k={Math.min(1, k * 1.4)} /></g>
-      <g transform={`translate(${lerp(-200, 260, kk(t, 0, m(20)))} 980)`}><Kingfisher s={1.3} /></g>
+      <g transform="translate(140 842)"><Branch w={620} /></g>
+      <g transform="translate(250 790)"><Kingfisher s={1.3} t={t} /></g>
     </Lyr>
     <Screen><Burst x={540} y={1760} s={popS(t, m(4)) * 0.7} text="THE BEAK WON!" size={96} rot={-4} />
       <Tag x={60} y={1640} k={kk(t, m(52), m(60))} text="LONG · THIN · SHARP" size={44} /></Screen>
