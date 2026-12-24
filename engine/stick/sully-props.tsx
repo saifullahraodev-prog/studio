@@ -1,30 +1,17 @@
 // Short #26 (Flight 1549, "208 seconds") cast + prop check sheet (playbook 4d: every new drawing checked alone before any shot uses it).
 // Cast in character art v14. The captain is never named on screen (playbook 2d.5: the last line asks for his name).
 import React from "react";
-import type { Kit } from "./char";
 import { PovArm } from "./char";
 import type { ShotFn } from "./benz";
 import { ST } from "./benz";
-import { stand } from "./motion";
+import { feel, stand } from "./motion";
+import { Cabin, Pilots, WingEvac } from "./sully-scenes";
 import { fontFamily } from "../shipguy/scenes";
 import { ACC, ATCTower, Arrow, BigButton, Blanket, CabinBack, Checklist, ChoiceMap, Cinema, Clapper, Clipboard, Cockpit, Counter, Feather, Ferry, Goose,
   Jet, JetIcon, QMark, River, RiverFront, SeatRow, SideStick, Simulator, Skyline, Throttle, Vest, WinterSky } from "./sully-kit";
 
-const V = { soft: true, body: "v14" as const, face: "v12" as const, shoe: "#1E1E22" };
-const WHITE = "#F3F1EA", PNAVY = "#24375A";
-export const CAPTAIN: Kit = { ...V, skin: "#E8B996", shirt: WHITE, sleeve: WHITE, cuffs: WHITE, pants: PNAVY, tie: PNAVY, hat: "pilot", hair: "side", hairC: "#D4D2CC", stache: true };
-export const COPILOT: Kit = { ...V, skin: "#E2B08C", shirt: WHITE, sleeve: WHITE, cuffs: WHITE, pants: PNAVY, tie: PNAVY, hat: "pilot", hair: "side", hairC: "#7A5A3A" };
-export const CONTROLLER: Kit = { ...V, skin: "#C98E62", shirt: "#6A8AAE", sleeve: "#6A8AAE", cuffs: "#6A8AAE", pants: "#3A3A44", hair: "crew", hairC: "#2A2220", glasses: true };
-export const FA1: Kit = { ...V, skin: "#D9A47E", dress: PNAVY, shirt: PNAVY, sleeve: PNAVY, cuffs: WHITE, hair: "bun", hairC: "#3A2A20", lips: true, lashes: true };
-export const FA2: Kit = { ...V, skin: "#8E5A3E", dress: PNAVY, shirt: PNAVY, sleeve: PNAVY, cuffs: WHITE, hair: "bun", hairC: "#1A1410", lips: true, lashes: true };
-export const PAX: Kit[] = [
-  { ...V, skin: "#E8B996", shirt: "#4A6A9A", sleeve: "#4A6A9A", cuffs: "#4A6A9A", pants: "#3E3A34", hair: "side", hairC: "#5A3A22" },
-  { ...V, skin: "#7A4E34", dress: "#9A3A5A", shirt: "#9A3A5A", sleeve: "#9A3A5A", cuffs: "#9A3A5A", hair: "curls", hairC: "#1A1410", lips: true, lashes: true },
-  { ...V, skin: "#D9A47E", shirt: "#3E6A4E", sleeve: "#3E6A4E", cuffs: "#3E6A4E", pants: "#3A3A44", hair: "bald", hairC: "#5A4A3A", glasses: true },
-  { ...V, skin: "#C98E62", dress: "#C9A040", shirt: "#C9A040", sleeve: "#C9A040", cuffs: "#C9A040", hair: "bun", hairC: "#2A2220", lips: true, lashes: true },
-  { ...V, skin: "#5E3A28", shirt: "#7A6A9A", sleeve: "#7A6A9A", cuffs: "#7A6A9A", pants: "#3E3A34", hair: "crew", hairC: "#1A1410" },
-  { ...V, skin: "#F0C8A8", shirt: "#B8603A", sleeve: "#B8603A", cuffs: "#B8603A", pants: "#4A4A54", hair: "side", hairC: "#C9A060", tie: "#2A2A44", coat: "suit" },
-];
+import { CAPTAIN, CONTROLLER, COPILOT, FA1, FA2, PAX, WHITE } from "./sully-cast";
+export { CAPTAIN, CONTROLLER, COPILOT, FA1, FA2, PAX };
 
 const PAPER = <rect x={-300} y={-300} width={1700} height={2600} fill="#ECE6D8" />;
 const P1: ShotFn = ({ t }) => <g>{PAPER}
@@ -60,27 +47,20 @@ const Head2: React.FC<{ y: number; size: number; c: string; children: string }> 
 // the designed cover: the jet floating level on the grey river in front of the skyline, people on the wing in yellow vests, the captain
 // big in the foreground looking back at it; the red counter "208" and a two-line headline
 const COVER: ShotFn = () => <g>
-  <WinterSky id="cv" />
-  <Skyline y={1180} s={1} c="#8E9CAA" win={0.4} seed={5} />
-  <River id="cv" y={1180} t={0} />
-  <g transform="translate(600 1250)"><Jet s={1.05} doors={1} /></g>
-  {[0, 1, 2, 3].map((i) => <g key={i}>{ST({ t: 0, x: 380 + i * 82, y: 1318, s: 0.42, id: `cvp${i}`, kit: PAX[i], expr: (["worried", "shocked", "worried", "scared"] as const)[i], pose: stand(0, 0.3, {}) })}
-    <g transform={`translate(${380 + i * 82} ${1318 - 0.42 * 262}) scale(0.42)`}><Vest /></g></g>)}
-  <RiverFront y={1318} t={0} amp={8} h={800} />
-  <rect x={-400} y={1760} width={1880} height={600} fill="#3A5068" /><path d="M-400 1640 H 1480 M-400 1760 H 1480" stroke="#F2F3F0" strokeWidth={14} />
-  {ST({ t: 0, x: 270, y: 1900, s: 1.5, id: "cvc", kit: CAPTAIN, expr: "determined", look: 6, pose: { ...stand(0, 0.2, {}), armR: [14, 20], armL: [30, 30] } })}
-  <g transform="translate(860 700)"><Counter v={208} label="SECONDS" s={1.2} pulse={0.6} /></g>
-  <Head2 y={300} size={124} c="#FFFFFF">NO ENGINES.</Head2>
-  <Head2 y={440} size={124} c={ACC}>ONE RIVER.</Head2>
+  <WingEvac t={0} id="cv" ex={(i) => feel(0, [[-1e3, (["scared", "worried", "shocked", "scared", "worried"] as const)[i]]])} />
+  <g transform="translate(860 760)"><Counter v={208} label="SECONDS" s={1.2} pulse={0.6} /></g>
+  <rect x={-400} y={180} width={1880} height={380} fill="#0E1A2A" opacity={0.35} />
+  <Head2 y={330} size={124} c="#FFFFFF">NO ENGINES.</Head2>
+  <Head2 y={470} size={124} c={ACC}>ONE RIVER.</Head2>
 </g>;
 const bg = (B: (t: number) => React.ReactNode): ShotFn => ({ t }) => <g>{B(t)}</g>;
 export const SULLY_PROPS: { fn: ShotFn }[] = [
   { fn: P1 }, { fn: P2 }, { fn: P3 },
+  { fn: ({ t }) => <Pilots t={t} id="pp" reach={0.9} flip={0.4} talkC={0.5} exC={feel(t, [[-1e3, "determined"]])} exF={feel(t, [[-1e3, "worried"]])} /> },
+  { fn: ({ t }) => <Cabin t={t} id="pc1" ex={(i) => feel(t, [[-1e3, (["calm", "worried", "happy", "worried", "calm", "shocked"] as const)[i % 6]]])} /> },
+  { fn: ({ t }) => <Cabin t={t} id="pc2" brace={1} ex={() => feel(t, [[-1e3, "scared"]])} fx={(i) => (i % 3 === 0 ? ["sweat"] : i % 3 === 1 ? ["tears"] : undefined)} /> },
+  { fn: ({ t }) => <WingEvac t={t} id="pw" /> },
   { fn: bg((t) => <Cockpit id="pc" t={t} n1={0.1} warn={1} />) },
-  { fn: bg((t) => <g><CabinBack t={t} /><SeatRow y={1500} s={0.75} /><SeatRow y={1800} s={1} /></g>) },
-  { fn: bg((t) => <ChoiceMap t={t} />) },
-  { fn: bg((t) => <g><WinterSky id="pr" /><Skyline y={1100} /><River id="pr" y={1100} t={t} /><RiverFront y={1500} t={t} /></g>) },
-  { fn: bg((t) => <Cinema t={t}><WinterSky id="pci" /><River id="pci" y={400} t={t} /></Cinema>) },
   { fn: COVER },
 ];
 export { fontFamily };

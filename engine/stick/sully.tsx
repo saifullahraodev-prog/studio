@@ -18,7 +18,9 @@ import { Tx } from "./saccharin-kit";
 import { Splash } from "./jessop-kit";
 import { ATCTower, Arrow, BigButton, Blanket, CabinBack, Checklist, ChoiceMap, Cinema, Clapper, Clipboard, Cockpit, Counter, Feather, Ferry, Goose,
   Jet, JetIcon, QMark, River, RiverFront, Runway, SeatRow, SideStick, Simulator, Skyline, Throttle, Vest, WinterSky } from "./sully-kit";
-import { CAPTAIN, CONTROLLER, COPILOT, FA1, FA2, PAX } from "./sully-props";
+import { CAPTAIN, CONTROLLER, COPILOT, FA1, FA2, PAX } from "./sully-cast";
+import { Cabin, Pilots, WingEvac } from "./sully-scenes";
+import { CabinAft, Harness, Jumpseat, LifeJacket } from "./sully-kit2";
 
 type PP = Partial<Pose>;
 const sn = Math.sin;
@@ -93,39 +95,25 @@ const S2: ShotFn = ({ t, d }) => {
   </Lit>;
 };
 
-// passengers sitting behind two rows of seat backs (the seats are drawn after them, so only heads and shoulders show)
-const Rows: React.FC<{ t: number; id: string; look: (i: number) => number; ex: (i: number) => ReturnType<typeof feel>; brace?: number; dim?: number }> = ({ t, id, look, ex, brace = 0, dim = 0 }) => {
-  const P = (k: number) => (tt: number): PP => ({ ...stand(tt + k * 7, 0.3, { armR: [14 + 40 * brace, 20], armL: [14 + 40 * brace, 20] }), lean: 34 * brace, tilt: 8 * brace });
-  const far = [[230, 0], [380, 1], [700, 2], [850, 3]] as const, near = [[150, 4], [900, 5]] as const;
-  return <g>
-    {far.map(([x, k], i) => <g key={i}>{ST({ t, x, y: 1590, s: 0.78, id: `${id}f${i}`, kit: PAX[k], ...ex(i), look: look(i), pose: P(i)(t), motion: P(i) })}</g>)}
-    <SeatRow y={1520} s={0.72} dim={dim} />
-    {near.map(([x, k], i) => <g key={i}>{ST({ t, x, y: 1990, s: 1.05, id: `${id}n${i}`, kit: PAX[k], ...ex(i + 4), look: look(i + 4), pose: P(i + 4)(t), motion: P(i + 4) })}</g>)}
-    <SeatRow y={1900} s={1} dim={dim} />
-  </g>;
-};
-// 3. A hundred and fifty-five people on board. Silence.   The cabin: heads turn; on "Silence." the hum stops and the light drops.
+// 3. A hundred and fifty-five people on board. Silence.   The cabin seen down the aisle, everyone in their seats; heads turn to the
+// windows as the engine hum dies; on "Silence." the light drops and the faces go from worried to scared.
 const S3: ShotFn = ({ t, d }) => {
   const m = mk(2, d), q = kk(t, m(62), m(70));
   return <Lit l="inside">
-    <Lyr id="s3b" z={0.4}><CabinBack t={t} dim={0.25 * q} /></Lyr>
-    <Lyr id="s3m" z={0}><Rows t={t} id="s3" look={(i) => (t > m(20) ? [4, -4, 6, -6, 5, -5][i] : 0)} ex={(i) => feel(t, [[-1e3, "calm"], [m(16 + i * 3), "worried"], [m(64), "scared"]])} dim={0.25 * q} /></Lyr>
-    <Screen><Dim o={0.18 * q} /><Tag x={60} y={1640} k={kk(t, m(6), m(14))} text="155 ON BOARD" size={44} />{Cnt(2, t, d)}</Screen>
+    <Lyr id="s3b" z={0.15}><Cabin t={t} id="s3" dim={0.22 * q} ex={(i) => feel(t, [[-1e3, i % 3 ? "calm" : "happy"], [m(14 + (i % 6) * 3), "worried"], [m(64 + (i % 4) * 2), "scared"]])}
+      look={(i) => (t > m(16) ? [5, -5, 4, -4, 6, -6][i % 6] * kk(t, m(16), m(26)) : 0)} fx={(i) => (t > m(64) && i % 4 === 1 ? ["sweat"] : undefined)} /></Lyr>
+    <Screen><Dim o={0.15 * q} /><Tag x={60} y={1640} k={kk(t, m(6), m(14))} text="155 ON BOARD" size={44} />{Cnt(2, t, d)}</Screen>
   </Lit>;
 };
 
-// 4. The co-pilot tries a restart. Nothing.   He holds the checklist, punches RESTART; the dials stay dead; "NOTHING".
+// 4. The co-pilot tries a restart. Nothing.   Both pilots in their seats: the co-pilot reads the engine-failure checklist (QRH) and
+// reaches up to the overhead panel; the captain flies; on "Nothing." the co-pilot freezes, the amber faults keep flashing.
 const S4: ShotFn = ({ t, d }) => {
-  const m = mk(3, d), pr = kk(t, m(36), m(40)) * (1 - kk(t, m(44), m(50)));
-  const P = (tt: number): PP => act(stand(tt, 0.3, { armR: [40, 30], armL: [70, 50] }), stand(tt, 0.3, { armR: [96, 0], armL: [70, 50], lean: 8 }), tt, m(30), 0.12);
+  const m = mk(3, d), reach = kk(t, m(18), m(32)) * (1 - 0.15 * kk(t, m(40), m(48)));
   return <Lit l="inside">
-    <Lyr id="s4b" z={0.6}><Cockpit id="s4" t={t} n1={0} warn={1} dim={0.2} /></Lyr>
-    <Lyr id="s4m" z={0}>
-      <g transform="translate(800 1560)"><BigButton s={1.1} label="RESTART" press={pr} /></g>
-      {ST({ t, x: 380, y: 2000, s: 1.45, id: "s4c", kit: COPILOT, ...feel(t, [[-1e3, "determined"], [m(56), "shocked"], [m(70), "worried"]]), look: 6, pose: P(t), motion: P,
-        gr: "point", gl: "hold", holdL: <g transform="translate(10 -10) scale(0.5)"><Checklist k={kk(t, m(6), m(20))} /></g>, holdLAt: "hand" })}
-    </Lyr>
-    <Screen><Burst x={600} y={860} s={popS(t, m(59)) * 0.55} text="NOTHING." size={96} rot={-4} />{Cnt(3, t, d)}</Screen>
+    <Lyr id="s4b" z={0.1}><Pilots t={t} id="s4" reach={reach} flip={kk(t, m(2), m(14))} exF={feel(t, [[-1e3, "determined"], [m(56), "shocked"], [m(70), "worried"]])}
+      exC={feel(t, [[-1e3, "determined"], [m(60), "worried"]])} lookF={t < m(18) ? 6 : 2} lookC={-3} /></Lyr>
+    <Screen><Burst x={560} y={720} s={popS(t, m(59)) * 0.55} text="NOTHING." size={96} rot={-4} />{Cnt(3, t, d)}</Screen>
   </Lit>;
 };
 
@@ -146,18 +134,14 @@ const S5: ShotFn = ({ t, d }) => {
   </Lit>;
 };
 
-// 6. The captain looks at the city... and says one word. "Unable."   Close on the captain in front of the windscreen; he looks out at
-// the towers, thinks; on "Unable." he turns to camera, certain; big burst word.
+// 6. The captain looks at the city... and says one word. "Unable."   Close on the captain in his seat: he looks out of his side window
+// at the towers, thinks... then turns and says it into his headset mic, certain. The co-pilot looks across at him.
 const S6: ShotFn = ({ t, d }) => {
-  const m = mk(5, d);
-  const P = (tt: number): PP => act(stand(tt, 0.2, { armR: [40, 40], armL: [40, 40] }), stand(tt, 0.2, { armR: [50, 30], armL: [40, 40], tilt: -3 }), tt, m(90), 0.12);
+  const m = mk(5, d), talk = t > m(94) && t < m(112) ? 0.5 + 0.5 * Math.abs(sn((t - m(94)) * 0.5)) : 0;
   return <Lit l="inside">
-    <Lyr id="s6b" z={0.6}><Cockpit id="s6" t={t} n1={0} warn={1} bank={-3 + 2 * sn(t * 0.04)} river={0.4} /></Lyr>
-    <Lyr id="s6m" z={0}>
-      {ST({ t, x: 540, y: 2230, s: 1.85, id: "s6c", kit: CAPTAIN, ...feel(t, [[-1e3, "determined"], [m(30), "calm"], [m(60), "worried"], [m(92), "determined"]]),
-        look: t < m(88) ? -7 : 0, pose: P(t), motion: P, gr: "fist", gl: "fist" })}
-    </Lyr>
-    <Screen><Burst x={520} y={800} s={popS(t, m(97)) * 0.62} text="UNABLE." size={110} rot={-3} fill="#F4F1E6" color="#24375A" />{Cnt(5, t, d)}</Screen>
+    <Lyr id="s6b" z={0.1}><Pilots t={t} id="s6" talkC={talk} exC={feel(t, [[-1e3, "determined"], [m(30), "calm"], [m(58), "worried"], [m(92), "determined"]])}
+      exF={feel(t, [[-1e3, "worried"], [m(96), "shocked"]])} lookC={t < m(88) ? 7 : -2} lookF={6} /></Lyr>
+    <Screen><Burst x={420} y={720} s={popS(t, m(97)) * 0.62} text="UNABLE." size={110} rot={-3} fill="#F4F1E6" color="#24375A" />{Cnt(5, t, d)}</Screen>
   </Lit>;
 };
 
@@ -177,19 +161,27 @@ const S7: ShotFn = ({ t, d }) => {
   </Lit>;
 };
 
-// 8. Ninety seconds left. "Brace for impact."   The flight attendant in the aisle shouts "BRACE!"; every head goes down; then the
-// silence: the cabin goes dark blue, the counter slides to the centre and counts 3, 2, 1 with a heartbeat.
+// 8. Ninety seconds left. "Brace for impact."   The rows, tense; on "Brace" cut to the flight attendant strapped in her jumpseat,
+// shouting the brace command; then back to the cabin as every passenger takes the brace position; then the silence: the light
+// sinks to dark blue, the counter slides to the centre and counts 3, 2, 1 with a heartbeat.
 const S8: ShotFn = ({ t, d }) => {
-  const m = mk(7, d), br = kk(t, m(62), m(72)), q = kk(t, m(78), m(90));
-  const F = (tt: number): PP => act(stand(tt, 0.3, { armR: [14, 20], armL: [14, 20] }), stand(tt, 0.3, { armR: [-120, -40], armL: [120, 40] }), tt, m(54), 0.12);
+  const m = mk(7, d), c1 = m(52), c2 = m(74), br = kk(t, c2, c2 + 10), q = kk(t, m(80), m(92));
+  if (t >= c1 && t < c2) {
+    const F = (tt: number): PP => ({ ...stand(tt, 0.3, { armL: [18, 8], armR: [-12, 8] }), hipY: -20 });
+    return <Lit l="inside">
+      <Lyr id="s8fb" z={0.4}><CabinAft t={t} dim={0.25} /></Lyr>
+      <Lyr id="s8fm" z={0}>
+        <g transform="translate(540 2120)"><Jumpseat s={1.5} /></g>
+        {ST({ t, x: 540, y: 2080, s: 1.55, id: "s8fa", kit: FA1, ...feel(t, [[-1e3, "angry"]]), talk: 0.6 + 0.4 * Math.abs(sn(t * 0.55)), look: 0, pose: F(t), motion: F, gr: "fist", gl: "fist" })}
+        <g transform={`translate(540 ${2080 - 300 * 1.55})`}><Harness s={1.55} /></g>
+      </Lyr>
+      <Screen><Bubble x={300} y={760} k={popS(t, c1 + 2) * 0.72} tx={-60} ty={300}><Tx x={0} y={0} size={86} w={900}>BRACE!</Tx><Tx x={0} y={90} size={60} w={900}>HEADS DOWN!</Tx></Bubble>{Cnt(7, t, d)}</Screen>
+    </Lit>;
+  }
   return <Lit l="inside">
-    <Lyr id="s8b" z={0.4}><CabinBack t={t} dim={0.2 + 0.6 * q} lights={1 - q} /></Lyr>
-    <Lyr id="s8m" z={0}>
-      {ST({ t, x: 540, y: 1700, s: 0.95, id: "s8a", kit: FA1, ...feel(t, [[-1e3, "worried"], [m(54), "angry"], [m(80), "determined"]]), look: 0, pose: F(t), motion: F, gr: "open", gl: "open" })}
-      <Rows t={t} id="s8" look={() => 0} ex={(i) => feel(t, [[-1e3, "scared"], [m(66 + i), "worried"]])} brace={br} dim={0.6 * q} />
-    </Lyr>
-    <Screen><Bubble x={300} y={760} k={popS(t, m(56)) * 0.7 * (1 - kk(t, m(76), m(82)))} tx={-60} ty={300}><Tx x={0} y={20} size={96} w={900}>BRACE!</Tx></Bubble>
-      <Dim o={0.45 * q} c="#0A1222" />{Cnt(7, t, d)}</Screen>
+    <Lyr id="s8b" z={0.15}><Cabin t={t} id="s8" brace={br} dim={0.15 + 0.65 * q} ex={(i) => feel(t, [[-1e3, "worried"], [m(10 + (i % 5) * 4), "scared"]])}
+      look={(i) => (t < c1 ? 4 * sn(t * 0.05 + i) : 0)} fx={(i) => (t > c2 ? (i % 3 === 0 ? ["sweat"] : i % 3 === 1 ? ["tears"] : undefined) : undefined)} /></Lyr>
+    <Screen><Dim o={0.45 * q} c="#0A1222" />{Cnt(7, t, d)}</Screen>
   </Lit>;
 };
 
@@ -209,67 +201,59 @@ const S9: ShotFn = ({ t, d }) => {
   </Lit>;
 };
 
-// 10. Icy water pours in. People climb out onto the wings.   Close on the floating jet: icy water slops at the back; the doors open and
-// passengers in yellow vests step out onto the wing one by one; the counter now counts people.
+// 10. Icy water pours in. People climb out onto the wings.   The jet floats; the near wing lies flat on the river with icy water
+// washing over its tip; passengers in inflated life jackets climb out of the over-wing exit and edge along it, feet in the water,
+// shivering and holding on to each other; the counter now counts people.
 const S10: ShotFn = ({ t, d }) => {
-  const m = mk(9, d), J = [600, 1270] as const, JS = 1.5;
-  const P = (tt: number): PP => stand(tt, 0.4, { armR: [30, 30], armL: [60, 40] });
+  const m = mk(9, d);
   return <Lit l="noon">
-    <Lyr id="s10b" z={0.45}><WinterSky id="s10" /><Skyline y={1120} s={0.8} c="#9AA6B2" win={0.3} seed={6} /><River id="s10" y={1120} t={t} /></Lyr>
-    <Lyr id="s10m" z={0}>
-      <g transform={`translate(${J[0]} ${J[1] + 4 * sn(t * 0.08)})`}><Jet s={JS} t={t} doors={kk(t, m(40), m(50))} /></g>
-      {[0, 1, 2, 3, 4].map((i) => { const at = m(57) + i * 9, k = kk(t, at, at + 14); return k > 0 && <g key={i} opacity={k}>
-        {ST({ t, x: lerp(560, 330 + i * 85, k), y: 1350, s: 0.5, id: `s10p${i}`, kit: PAX[i], ...feel(t, [[-1e3, "scared"], [at + 30, "worried"]]), look: 3, pose: P(t + i * 5), motion: P })}
-        <g transform={`translate(${lerp(560, 330 + i * 85, k)} ${1350 - 0.5 * 262}) scale(0.5)`}><Vest /></g></g>; })}
-      <RiverFront y={1352} t={t} amp={8} h={900} />
-      <Splash x={140} y={1400} k={kk(t, m(6), m(30))} s={1.1} /><Splash x={200} y={1410} k={kk(t, m(18), m(44))} s={0.8} />
-    </Lyr>
+    <Lyr id="s10b" z={0.2}><WingEvac t={t} id="s10" out={(i) => kk(t, m(52) + (4 - i) * 10, m(52) + (4 - i) * 10 + 26)}
+      ex={(i) => feel(t, [[-1e3, "scared"], [m(80) + i * 4, i % 2 ? "worried" : "scared"]])} /></Lyr>
+    <Lyr id="s10m" z={0}><Splash x={760} y={1250} k={kk(t, m(4), m(30))} s={1.0} /><Splash x={640} y={1260} k={kk(t, m(16), m(44))} s={0.8} /></Lyr>
     <Screen><Tag x={60} y={1680} k={kk(t, m(4), m(12)) * (1 - kk(t, m(50), m(56)))} text="WATER 41°F · AIR 19°F" size={40} />{Cnt(9, t, d)}</Screen>
   </Lit>;
 };
 
-// 11. Ferries race in. The captain checks the sinking cabin twice.   Ferries pull alongside the wing; then inside, the empty aisle with
-// water on the floor: the captain walks it toward us, turns, and walks it again ("TWICE").
+// 11. Ferries race in. The captain checks the sinking cabin twice.   A ferry pushes in beside the wing; then inside, the empty cabin
+// with water on the floor: the captain walks the aisle toward us checking every row, turns, and walks it again ("TWICE").
+const CAP_WALK = { ...CAPTAIN, hat: "none" as const };
 const S11: ShotFn = ({ t, d }) => {
   const m = mk(10, d), cut = m(48);
   if (t < cut) {
-    const fx = lerp(1500, 860, kk(t, 0, m(34)));
+    const fx = lerp(1500, 1010, kk(t, 0, m(36)));
     return <Lit l="noon">
-      <Lyr id="s11b" z={0.45}><WinterSky id="s11" /><Skyline y={1120} s={0.8} c="#9AA6B2" win={0.3} seed={6} /><River id="s11" y={1120} t={t} /></Lyr>
-      <Lyr id="s11m" z={0}>
-        <g transform="translate(160 1270)"><Jet s={1.2} t={t} doors={1} /></g>
-        <g transform={`translate(${fx} 1330)`}><Ferry s={0.95} t={t} /></g>
-        <g transform={`translate(${fx + 300} 1360)`}><Ferry s={0.6} t={t + 20} /></g>
-        <RiverFront y={1360} t={t} amp={10} h={900} />
-      </Lyr>
+      <Lyr id="s11b" z={0.2}><WingEvac t={t} id="s11" ex={(i) => feel(t, [[-1e3, "worried"], [m(20) + i * 3, "happy"]])}
+        extra={<g transform={`translate(${fx} 1250)`}><Ferry s={0.8} t={t} /></g>} /></Lyr>
       <Screen>{Cnt(10, t, d)}</Screen>
     </Lit>;
   }
   const u = t - cut, w1 = kk(u, 0, m(44)), turn = u > m(46), w2 = kk(u, m(48), m(76));
-  const y = turn ? lerp(1950, 1500, w2) : lerp(1360, 1950, w1), s = turn ? lerp(1.3, 0.85, w2) : lerp(0.7, 1.3, w1);
-  const W = (tt: number): PP => ({ ...gait(tt * 1.4), lean: 4 });
+  const y = turn ? lerp(2000, 1380, w2) : lerp(1300, 2000, w1), sc = turn ? lerp(1.15, 0.6, w2) : lerp(0.55, 1.15, w1);
+  const W = (tt: number): PP => ({ ...gait(tt * 1.3), lean: 3 });
   return <Lit l="inside">
-    <Lyr id="s11cb" z={0.4}><CabinBack t={t} dim={0.35} /><path d="M-400 2320 L 380 1060 L 700 1060 L 1480 2320 Z" fill="#4E7484" opacity={0.6} /></Lyr>
+    <Lyr id="s11cb" z={0.15}><Cabin t={t} id="s11c" empty water={1} dim={0.3} ex={() => feel(t, [[-1e3, "calm"]])} /></Lyr>
     <Lyr id="s11cm" z={0}>
-      {ST({ t, x: 540, y, s, id: "s11c", kit: CAPTAIN, flip: turn, ...feel(t, [[-1e3, "determined"], [cut + m(40), "worried"], [cut + m(60), "determined"]]), look: turn ? 0 : 4 * sn(t * 0.1), pose: W(t), motion: W })}
-      <SeatRow y={1900} s={1} dim={0.35} />
+      {ST({ t, x: 540 + 30 * sn(t * 0.05), y, s: sc, id: "s11c", kit: CAP_WALK, flip: turn, ...feel(t, [[-1e3, "determined"], [cut + m(30), "worried"], [cut + m(52), "determined"]]), look: turn ? 0 : 6 * sn(t * 0.12), pose: W(t), motion: W })}
     </Lyr>
-    <Screen><Burst x={760} y={1060} s={popS(t, m(97)) * 0.5} text="TWICE." size={96} rot={6} />{Cnt(10, t, d)}</Screen>
+    <Screen><Burst x={760} y={860} s={popS(t, m(97)) * 0.5} text="TWICE." size={96} rot={6} />{Cnt(10, t, d)}</Screen>
   </Lit>;
 };
 
-// 12. All one hundred and fifty-five survive.   On the ferry deck under blankets, the passengers cheer; the counter lands on 155/155.
+// 12. All one hundred and fifty-five survive.   On the ferry deck, wrapped in blankets over their life jackets, the passengers
+// shiver... then it sinks in: they cheer and cry with relief; the counter lands on 155/155.
 const S12: ShotFn = ({ t, d }) => {
-  const m = mk(11, d), up = (i: number) => (tt: number): PP => act(stand(tt, 0.3, { armR: [14, 20], armL: [14, 20] }), stand(tt, 0.3, { armR: [-100, -40], armL: [14, 20] }), tt, m(46) + i * 3, 0.12);
-  const xs = [150, 360, 560, 760, 950];
+  const m = mk(11, d);
+  const up = (i: number) => (tt: number): PP => act(stand(tt + i * 9, 0.3, { armL: [40, 90], armR: [-30, 70] }), stand(tt, 0.3, i % 2 ? { armR: [-100, -40], armL: [40, 80] } : { armL: [120, 40], armR: [-120, -40] }), tt, m(44) + i * 3, 0.12);
+  const xs = [150, 350, 550, 750, 950], kits = [PAX[0], PAX[1], PAX[2], PAX[3], PAX[4]];
   return <Lit l="noon">
     <Lyr id="s12b" z={0.45}><WinterSky id="s12" /><Skyline y={1260} s={0.85} c="#9AA6B2" win={0.3} seed={8} /><River id="s12" y={1260} t={t} />
-      <g transform="translate(860 1310)"><Jet s={0.55} t={t} doors={1} /></g></Lyr>
+      <g transform="translate(860 1300)"><Jet s={0.5} t={t} doors={1} id="s12j" /></g><RiverFront y={1318} t={t} amp={5} h={120} /></Lyr>
     <Lyr id="s12m" z={0}>
       <rect x={-400} y={1820} width={1880} height={600} fill="#3A5068" /><path d="M-400 1700 H 1480 M-400 1820 H 1480" stroke="#F2F3F0" strokeWidth={14} />
-      {xs.map((x, i) => <g key={i}>{i !== 2 && <g transform={`translate(${x} ${1960 - (i % 2) * 30 - 262})`}><Blanket s={1.15} /></g>}{ST({ t, x, y: 1960 - (i % 2) * 30, s: 1.0, id: `s12p${i}`, kit: [PAX[0], PAX[1], CAPTAIN, PAX[3], PAX[4]][i], ...feel(t, [[-1e3, "worried"], [m(44) + i * 2, "laugh"]]), look: 0, pose: up(i)(t), motion: up(i), gr: "fist", gl: "fist" })}
-</g>)}
-      <path d="M-400 1760 H 1480" stroke="#F2F3F0" strokeWidth={10} />
+      {xs.map((x, i) => { const yy = 1960 - (i % 2) * 30; return <g key={i}><g transform={`translate(${x} ${yy - 262})`}><Blanket s={1.15} /></g>
+        {ST({ t, x, y: yy, s: 1.0, id: `s12p${i}`, kit: kits[i], ...feel(t, [[-1e3, "worried"], [m(44) + i * 2, i % 2 ? "laugh" : "happy"]]), fx: (t > m(48) && i % 2 === 0 ? ["tears"] : undefined) as never,
+          look: 0, pose: up(i)(t), motion: up(i), gr: "fist", gl: "fist" })}
+        <g transform={`translate(${x} ${yy - 268})`}><LifeJacket s={0.92} /></g></g>; })}
     </Lyr>
     <Screen><Burst x={540} y={1000} s={popS(t, m(47)) * 0.55} text="ALL ALIVE!" size={104} rot={-4} />{Cnt(11, t, d)}</Screen>
   </Lit>;

@@ -883,3 +883,9 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   levers, side-stick, cabin + seat rows, control tower, red arrow, runway, choice map, ferry, blanket, vest, checklist, restart button,
   simulator, clipboard, cinema, clapper, "?"), prop sheet + cover in `sully-props.tsx`. Music bed `audio/music/sully-mix-tension-to-orchestral.mp3`
   (Pixabay tension -> silence -> orchestral lift on "floats") at half level; a no-music copy for a trending sound.
+- Short #26 revision (owner 2026-12-24, "make it realistic"): real A320 profile (swept fin, slim wing + fence, engine on a pylon,
+  cockpit windows, doors); cockpit seen from the glareshield with BOTH pilots seated in headsets (co-pilot reads the QRH and reaches the
+  overhead panel, captain flies and talks, amber ENG DUAL FAILURE); cabin seen down the aisle with passengers seated and belted in rows,
+  faces calm -> worried -> scared, two real brace positions; flight attendant shouting from her jumpseat; wing lying flat on the river
+  with water at their feet, inflated horse-collar life jackets, shivering; one soundtrack from the first second (Pixabay "Rescuer",
+  owner-picked). New code: `engine/stick/sully-kit2.tsx`, `sully-scenes.tsx`, `sully-cast.tsx`; char kit hat "headset".

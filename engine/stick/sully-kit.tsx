@@ -51,36 +51,51 @@ export const River: React.FC<{ id: string; y: number; t: number; dim?: number }>
 export const RiverFront: React.FC<{ y: number; t: number; x0?: number; x1?: number; amp?: number; h?: number }> = ({ y, t, x0 = -900, x1 = 2000, amp = 9, h = 900 }) => {
   const d = crest(x0, x1, y, t, amp); return <g><path d={`${d} L ${x1} ${y + h} L ${x0} ${y + h} Z`} fill={RIVER} opacity={0.95} /><path d={d} fill="none" stroke="#E6EEF0" strokeWidth={5} strokeLinecap="round" opacity={0.85} /></g>; };
 
-// ---------- the jet, side view facing right (origin = centre of the fuselage); smoke = engine smoke 0..1; vest = people on the wing ----------
-export const Jet: React.FC<{ s?: number; t?: number; smoke?: number; fire?: number; doors?: number; dim?: number }> = ({ s = 1, t = 0, smoke = 0, fire = 0, doors = 0, dim = 0 }) => {
-  const W = mixC(JETW, "#9AA2AA", dim), WD = mixC(JETW_D, "#6E767E", dim);
+// ---------- the jet: an A320-shaped airliner, side view facing right (origin = centre of the fuselage). Real proportions (about 9:1),
+// rounded nose with the cockpit windows, upswept tail cone, tall swept fin, slim swept wing with a wingtip fence, a CFM-style engine
+// hanging forward of the wing on a pylon, belly fairing, doors. No airline livery. smoke/fire = engine; doors = exits open. ----------
+let JID = 0;
+export const Jet: React.FC<{ s?: number; t?: number; smoke?: number; fire?: number; doors?: number; dim?: number; id?: string; noWing?: boolean }> = ({ s = 1, t = 0, smoke = 0, fire = 0, doors = 0, dim = 0, id, noWing }) => {
+  const gid = id ?? `jet${(JID = (JID + 1) % 1000)}`;
+  const d = (c: string) => mixC(c, "#5E666E", dim * 0.6);
+  const body = "M482 6 C 480 -22 452 -46 380 -50 L -300 -50 C -380 -50 -448 -40 -484 -22 L -488 -12 C -440 -2 -300 30 -180 50 L 380 50 C 440 48 478 30 482 6 Z";
   return <g transform={`scale(${s})`}>
-    {/* far wing */}
-    <path d="M-40 10 L 70 -40 L 130 -40 L 60 14 Z" fill={WD} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-    {/* tail fin + stabiliser */}
-    <path d="M-330 -30 L -420 -210 L -370 -212 L -260 -36 Z" fill={NAVY} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
-    <path d="M-380 -170 L -360 -200" stroke="#E8ECEF" strokeWidth={6} strokeLinecap="round" opacity={0.6} />
-    <path d="M-330 6 L -430 -10 L -400 24 L -310 22 Z" fill={WD} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+    <defs><linearGradient id={`${gid}-f`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor={d("#FFFFFF")} /><stop offset="0.45" stopColor={d("#F1F2EF")} /><stop offset="1" stopColor={d("#BFC4C8")} /></linearGradient>
+      <linearGradient id={`${gid}-n`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor={d("#E9ECEE")} /><stop offset="1" stopColor={d("#9AA1A8")} /></linearGradient>
+      <linearGradient id={`${gid}-t`} x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor={d("#2E4670")} /><stop offset="1" stopColor={d("#1A2A48")} /></linearGradient></defs>
+    {/* horizontal stabiliser (far side peeks above), fin */}
+    <path d="M-392 -14 L -470 -34 L -492 -28 L -446 2 Z" fill={d("#C9CDD0")} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+    <path d="M-296 -50 L -404 -238 L -452 -240 L -474 -30 Z" fill={`url(#${gid}-t)`} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+    <path d="M-410 -226 L -446 -228 L -462 -60" fill="none" stroke="#FFFFFF" strokeWidth={4} opacity={0.25} />
+    <path d="M-330 -84 Q -380 -150 -400 -210" fill="none" stroke="#E8ECEF" strokeWidth={10} strokeLinecap="round" opacity={0.85} />
     {/* fuselage */}
-    <path d="M-400 -10 C -380 -46 -300 -58 -200 -58 L 300 -58 C 380 -58 430 -30 446 0 C 430 34 380 52 300 54 L -220 54 C -320 54 -380 40 -400 -10 Z" fill={W} stroke={INK} strokeWidth={9} strokeLinejoin="round" />
-    <path d="M-390 14 C -340 40 -300 46 -220 46 L 300 46 C 360 46 410 30 436 10" fill="none" stroke={NAVY} strokeWidth={16} strokeLinecap="round" />
-    <path d="M-300 -40 L 300 -40" stroke="#FFFFFF" strokeWidth={6} opacity={0.6} strokeLinecap="round" />
-    {Array.from({ length: 15 }).map((_, i) => <rect key={i} x={-260 + i * 34} y={-30} width={16} height={20} rx={7} fill={mixC("#3A4A5E", "#1E2632", dim)} />)}
-    <path d="M370 -36 Q 404 -34 424 -14 L 392 -12 Q 380 -28 366 -28 Z" fill="#2E3A4C" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
-    {/* doors: front + over-wing open (doors 0..1) */}
-    <rect x={318} y={-38} width={28} height={70} rx={8} fill={doors > 0 ? "#1A222C" : "none"} stroke={INK} strokeWidth={4} />
-    <rect x={-20} y={-34} width={24} height={34} rx={6} fill={doors > 0 ? "#1A222C" : "none"} stroke={INK} strokeWidth={4} />
-    {/* near wing + engine */}
-    <path d="M-110 30 L 110 30 Q 120 44 100 52 L -40 66 Q -150 70 -170 60 Q -160 40 -110 30 Z" fill={W} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
-    <path d="M-150 58 L 80 46" stroke={WD} strokeWidth={6} strokeLinecap="round" />
-    <path d="M60 50 L 70 64 L 100 64 L 96 50 Z" fill={WD} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-    <g transform="translate(110 92)">
-      <path d="M-70 -26 L 50 -30 Q 70 -28 70 0 Q 70 28 50 30 L -70 26 Q -84 0 -70 -26 Z" fill={mixC("#D6DADE", "#8A9096", dim)} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
-      <ellipse cx={64} cy={0} rx={10} ry={26} fill="#2A3038" stroke={INK} strokeWidth={5} />
-      <path d="M-60 -22 L -30 -24" stroke="#FFFFFF" strokeWidth={5} opacity={0.6} strokeLinecap="round" />
+    <path d={body} fill={`url(#${gid}-f)`} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+    <path d="M-300 -40 L 370 -40" stroke="#FFFFFF" strokeWidth={5} opacity={0.7} strokeLinecap="round" />
+    <path d="M-440 2 L 470 2" stroke={d("#2E4670")} strokeWidth={7} opacity={0.9} />
+    <path d="M-150 46 Q 10 72 190 46" fill={d("#C9CDD0")} stroke={INK} strokeWidth={5} />
+    {Array.from({ length: 24 }).map((_, i) => <rect key={i} x={-282 + i * 26} y={-27} width={12} height={17} rx={6} fill={d("#2A3546")} />)}
+    <path d="M404 -30 L 444 -30 Q 458 -24 464 -12 L 410 -12 Z" fill={d("#1E2838")} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+    <path d="M424 -30 L 426 -12 M444 -30 L 446 -12" stroke={d("#C9CDD0")} strokeWidth={3} />
+    {/* doors: front, two over-wing exits, rear */}
+    <rect x={354} y={-40} width={26} height={74} rx={8} fill={doors > 0 ? "#141A22" : "none"} stroke={d("#7E868E")} strokeWidth={4} />
+    <rect x={-12} y={-32} width={18} height={30} rx={5} fill={doors > 0 ? "#141A22" : "none"} stroke={d("#7E868E")} strokeWidth={3} />
+    <rect x={18} y={-32} width={18} height={30} rx={5} fill={doors > 0 ? "#141A22" : "none"} stroke={d("#7E868E")} strokeWidth={3} />
+    <rect x={-302} y={-40} width={24} height={70} rx={8} fill="none" stroke={d("#7E868E")} strokeWidth={4} />
+    {!noWing && <g>
+    {/* wing (slim, swept) with a wingtip fence */}
+    <path d="M150 40 L -110 46 L -236 68 L -206 74 L 170 52 Z" fill={d("#D9DDE0")} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+    <path d="M-238 50 L -232 96 L -222 94 L -226 52 Z" fill={d("#C9CDD0")} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+    {/* pylon + engine */}
+    <path d="M118 48 L 176 50 L 196 70 L 130 72 Z" fill={d("#C9CDD0")} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    <g transform="translate(0 0)">
+      <path d="M96 72 L 238 68 Q 264 68 266 100 Q 264 132 238 132 L 96 128 Q 80 100 96 72 Z" fill={`url(#${gid}-n)`} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+      <path d="M104 80 L 236 76" stroke="#FFFFFF" strokeWidth={5} opacity={0.65} strokeLinecap="round" />
+      <ellipse cx={264} cy={100} rx={9} ry={30} fill="#20262E" stroke={INK} strokeWidth={5} />
+      <path d="M96 84 Q 70 100 96 118" fill={d("#7E868E")} stroke={INK} strokeWidth={5} />
     </g>
-    {smoke > 0 && Array.from({ length: 7 }).map((_, i) => { const q = (t * 0.04 + i / 7) % 1; return <circle key={i} cx={40 - 300 * q} cy={92 - 40 * q + 10 * sn(i * 2 + t * 0.2)} r={(20 + 50 * q) * smoke} fill="#6E7278" opacity={smoke * (1 - q) * 0.7} />; })}
-    {fire > 0 && <path d={`M50 92 Q 10 ${82 + 8 * sn(t * 1.3)} -10 92 Q 10 ${102 - 8 * sn(t * 1.7)} 50 92 Z`} fill={AMBER} opacity={fire} />}
+    </g>}
+    {smoke > 0 && Array.from({ length: 8 }).map((_, i) => { const q = (t * 0.04 + i / 8) % 1; return <circle key={i} cx={80 - 340 * q} cy={100 - 50 * q + 10 * sn(i * 2 + t * 0.2)} r={(18 + 56 * q) * smoke} fill="#6E7278" opacity={smoke * (1 - q) * 0.7} />; })}
+    {fire > 0 && <path d={`M96 100 Q 60 ${88 + 8 * sn(t * 1.3)} 40 100 Q 60 ${112 - 8 * sn(t * 1.7)} 96 100 Z`} fill={AMBER} opacity={fire} />}
   </g>;
 };
 // small top-down jet icon for the map (pointing up)
@@ -121,7 +136,9 @@ export const Cockpit: React.FC<{ id: string; t: number; n1?: number; warn?: numb
     <rect x={x - 110} y={y} width={220} height={210} rx={16} fill="#10161E" stroke={INK} strokeWidth={7} />
     <rect x={x - 96} y={y + 14} width={192} height={182} rx={10} fill={i % 2 ? "#1A2A3E" : "#1E3A4E"} />
     {i === 0 && <g><rect x={x - 96} y={y + 14} width={192} height={91} fill="#4A7AB0" /><rect x={x - 96} y={y + 105} width={192} height={91} fill="#8A6A44" /><path d={`M${x - 60} ${y + 105} H ${x + 60}`} stroke={AMBER} strokeWidth={6} /></g>}
-    {i === 3 && Array.from({ length: 4 }).map((_, r) => <path key={r} d={`M${x - 80} ${y + 46 + r * 36} H ${x + 40 * (r % 2 ? 1 : 0.3)}`} stroke={r < 2 && warn > 0 ? AMBER : "#9AD0A8"} strokeWidth={8} opacity={r < 2 && warn > 0 ? 0.4 + 0.6 * (Math.cos(t * 0.9) > 0 ? 1 : 0) : 0.8} />)}
+    {i === 3 && warn > 0 && <g><text x={x} y={y + 60} fontFamily={fontFamily} fontWeight={700} fontSize={22} textAnchor="middle" fill={AMBER} opacity={Math.cos(t * 0.9) > -0.6 ? 1 : 0.4}>ENG DUAL</text>
+      <text x={x} y={y + 88} fontFamily={fontFamily} fontWeight={700} fontSize={22} textAnchor="middle" fill={AMBER} opacity={Math.cos(t * 0.9) > -0.6 ? 1 : 0.4}>FAILURE</text></g>}
+    {i === 3 && warn <= 0 && Array.from({ length: 4 }).map((_, r) => <path key={r} d={`M${x - 80} ${y + 46 + r * 36} H ${x + 40 * (r % 2 ? 1 : 0.3)}`} stroke={r < 2 && warn > 0 ? AMBER : "#9AD0A8"} strokeWidth={8} opacity={r < 2 && warn > 0 ? 0.4 + 0.6 * (Math.cos(t * 0.9) > 0 ? 1 : 0) : 0.8} />)}
   </g>)}
   {/* two engine dials (the story's object): needle angle from n1 */}
   {[430, 650].map((x, i) => { const a = (-200 + 240 * n1 + 4 * sn(t * 0.6 + i) * n1) * Math.PI / 180; return <g key={i} transform={`translate(${x} 1285)`}>

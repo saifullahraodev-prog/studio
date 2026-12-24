@@ -36,7 +36,7 @@ Sources:
 • CBS News / 60 Minutes: "When Sully met the passengers"
 
 Note: faces, pictures and timings are dramatised; the on-screen counter is a story device. All drawings are our own; not affiliated with the film, Warner Bros. or any airline.
-Music: "Cinematic Tension" by Kulakovka and "Uplifting Classical Orchestral" by MiroMaxMusic (Pixabay).
+Music: "Rescuer - Inspiring Cinematic" by BlenderTimer (Pixabay).
 
 #shorts #history #aviation
 ```
@@ -59,11 +59,8 @@ miracle on the hudson, sully true story, sully movie, flight 1549, us airways 15
 - Altered or synthetic content: **No** (an obviously animated cartoon; no real person's voice or likeness is imitated).
 
 ## Music and the two versions
-- **`out/sully-short.mp4` (main, music built in):** one bed made from two Pixabay tracks (Pixabay Content License).
-  - Kulakovka's "Cinematic Tension" runs from the engine failure to "Brace for impact", then fades out.
-  - The 2-second silence (3, 2, 1) has no music.
-  - MiroMaxMusic's "Uplifting Classical Orchestral" comes in at the splash, with its big lift on "and floats" (0:32).
-  - The bed sits at half level under the voice.
+- **`out/sully-short.mp4` (main, music built in):** one cinematic rescue track from the very first second: "Rescuer - Inspiring Cinematic" by BlenderTimer (Pixabay Content License, not Content ID registered), at half level under the voice.
+  - It builds from the engine failure to "Brace for impact", stops for the 2-second silence (3, 2, 1), then carries on after the splash into the rescue.
 - **`out/sully-short-no-music.mp4` (for a trending sound):** voice and sound effects only.
   - Upload it in the **YouTube phone app** and tap **Add sound** in the Shorts editor.
   - Pick a tense track that builds, then keep it at about 20-30% so the voice and the counter ticks stay clear.
@@ -74,7 +71,7 @@ miracle on the hudson, sully true story, sully movie, flight 1549, us airways 15
   - The captain stands on the ferry deck in front.
   - The red counter reads "208 SECONDS", and the headline "NO ENGINES. / ONE RIVER." sits inside the Shorts safe area.
   - Use it if Studio or the YouTube app offers "Add cover image".
-- **If only a frame can be picked:** choose **0:33** (the jet floating, "IT FLOATS!") (`cover/cover-frame.png`).
+- **If only a frame can be picked:** choose **0:36** (passengers in life jackets on the wing) (`cover/cover-frame.png`).
 
 ## QC
 - Playbook 2c + 2d, the first counter Short:

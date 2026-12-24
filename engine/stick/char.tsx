@@ -9,7 +9,7 @@ export type Trait = "scarf" | "aviator" | "professor" | "none";
 export const ACCENT: Record<Trait, string> = { scarf: "#D7263D", aviator: "#F2A007", professor: "#1F8A8A", none: "#D7263D" };
 export const TRAIT_NAME: Record<Trait, string> = { scarf: "THE SCARF", aviator: "THE AVIATOR", professor: "THE PROFESSOR", none: "" };
 // costume kit for the story cast (the star keeps his scarf; everyone else is told apart by hat + shirt)
-export type Hat = "none" | "bowler" | "top" | "miner" | "cap" | "hood" | "army" | "medic" | "lady" | "driver" | "navy" | "newsboy" | "chef" | "victorian" | "flat" | "ranger" | "veil" | "fedora" | "peaked" | "crown" | "slouch" | "farmer" | "snoopy" | "pilot";
+export type Hat = "none" | "bowler" | "top" | "miner" | "cap" | "hood" | "army" | "medic" | "lady" | "driver" | "navy" | "newsboy" | "chef" | "victorian" | "flat" | "ranger" | "veil" | "fedora" | "peaked" | "crown" | "slouch" | "farmer" | "snoopy" | "pilot" | "headset";
 // v9 scene light: dir = +1 light from screen right, -1 from screen left; rim = rim-light colour; long = cast shadow length (0..1)
 export const LightCtx = React.createContext<{ dir: number; rim: string; op: number; long: number } | null>(null);
 // v9 storyboard hand check: characters with both hands on the same side of the body get a red ring (unless twoHands)
@@ -385,6 +385,14 @@ export const HatArt: React.FC<{ hat: Hat; lamp: number; id: string }> = ({ hat, 
       <path d="M-62 -50 Q -70 -112 -24 -118 Q 0 -104 22 -118 Q 70 -112 66 -52 Z" fill="#5A4E44" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
       <path d="M-63 -66 Q 2 -74 67 -66 L 66 -52 Q 2 -60 -62 -50 Z" fill="#2A2420" />
       <path d="M-40 -100 Q -26 -110 -12 -108" fill="none" stroke="#ffffff" strokeWidth={4} opacity={0.3} strokeLinecap="round" /></g>;
+    // Short #26: pilot's headset (no cap in the cockpit): band over the head, two ear cups, a boom mic curving to the mouth
+    case "headset": return <g>
+      <path d="M-78 -6 Q -86 -96 0 -98 Q 86 -96 78 -6" fill="none" stroke="#2A2E34" strokeWidth={12} strokeLinecap="round" />
+      <path d="M-70 -40 Q -60 -84 0 -88" fill="none" stroke="#ffffff" strokeWidth={3} opacity={0.25} strokeLinecap="round" />
+      <rect x={-96} y={-30} width={30} height={56} rx={14} fill="#33383F" stroke={INK} strokeWidth={5} />
+      <rect x={66} y={-30} width={30} height={56} rx={14} fill="#33383F" stroke={INK} strokeWidth={5} />
+      <path d="M-84 18 Q -76 52 -30 54" fill="none" stroke="#1E2228" strokeWidth={6} strokeLinecap="round" />
+      <ellipse cx={-26} cy={54} rx={10} ry={8} fill="#1E2228" /></g>;
     // Short #26 (Flight 1549): airline pilot's cap, navy crown, black band, gold wing badge, black visor
     case "pilot": return <g>
       <path d="M-78 -56 Q -98 -106 0 -112 Q 98 -106 82 -58 Q 0 -70 -78 -56 Z" fill="#24375A" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
