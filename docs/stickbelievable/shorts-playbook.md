@@ -119,6 +119,43 @@ What stays: 2c (the object or the act doing the impossible, hands at frame 0, no
 - **Category:** test Film & Animation instead of Education.
 - **Ending:** drop the "And that's why, today…" lecture line from Shorts and end on one quiet line plus the name question.
 
+### 2e-2. Studio read (owner signed in, 2026-12-24, last 28 days, 26 Shorts)
+**Not bots:**
+- 95.9% of views come from the Shorts feed and 2.0% from search.
+- Viewers are spread over 40+ countries (US 32.5%, India 6.8%, UK 6.2%, Philippines 6.1%, Canada 3.8%), each with a similar 62-78% stayed rate.
+- Totals: 31.7K views, 18.9K engaged views, 1,024 likes, +26 subscribers.
+
+**The real problems:**
+- **Shares: 12 in total, across all 26 Shorts.** Comments: 22.
+  - Shares are the strongest signal for reaching more people, and we get almost none. Nobody feels "I have to send this to someone".
+- **Stayed to watch:** 70.1% on average.
+  - The best were pacemaker 82.2%, rubber 83.7% and flask 79.1%, and even those stopped at 2.0-2.5K.
+  - Lowest: emus 44.4%, lawn chair 59.0%, bridge 61.9%.
+- **Average % viewed:** 65.1%. Shorts that break out usually go past 100%, because people rewatch the loop.
+- **Titles all end in 4-7 hashtags** ("#animation #inventions #funny #shorts #fyp #viral #foryou").
+
+**What Studio's Research tab says our viewers watch** ("Shorts getting more views than usual"): almost all are a **"Why did someone do this odd thing?" question with a clever trick behind it**, from small channels:
+- "Why New Yorkers Open Their Windows in the Middle of Winter" (16.5K subs, 8.4M views)
+- "He scribbled on his CPU with a pencil… and it got 50% faster" (26K subs, 20M)
+- "Why Britain's power grid fears half-time" (8.5M)
+- "How The Roman Odometer Worked" (4.6M)
+- "Why Straight Pipelines Dont Work" (4.3M)
+- "The Prisoner Who Watered His Wall…" (4M)
+- "Russia Guarded an Empty Lawn for 60 Years" (3.6M)
+- "Why He Started the Olympic Sprint on His Knees" (2M)
+- "His Soap Box Car Hid A Secret MAGNET" (2.2M)
+- "She Went to War Disguised as Her Brother" (7.2M)
+- The closest to us is SlowMo Med (1.4K subs): "Why He Filled a Perfectly Flat Road With Curves" (342K) and "She Left Her Tank Half Empty… and Won" (32K).
+
+**Rules from this (they combine with the 2e list above):**
+1. **Title:** a plain question or claim of 5-9 words about an odd choice or object ("Why he…", "How a… worked", "He did X… and Y"), with **no hashtags in the title**.
+2. **The story:** the payoff is a trick the viewer can repeat to a friend in one sentence. That's what gets shares. Test every pitch against "would someone send this to a friend?"
+3. **The loop:** the last frame leads back into the first question, so people rewatch (aim for more than 100% average viewed).
+4. **Two kinds of story to test side by side:**
+   - (a) clever-trick "why" stories, which match what our current audience watches;
+   - (b) a silent counted hero, like the Doss reference.
+   - Both keep the object close-up hook from 2c.
+
 ## 3. Length and pacing
 - ⚙ **(relaxed by 2b) 9-10 beats, 100-122 words, about 42 s, read fast** was the old rule; now 40-90 s if the story has an arc. One idea per beat; cut any line that only explains.
   Short #15 read at 2.3 words/s and felt slow: the aim is 2.6+. If the voice comes in slower, speed it up to at most 1.1x
