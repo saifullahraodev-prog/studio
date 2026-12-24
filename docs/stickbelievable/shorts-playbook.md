@@ -92,6 +92,33 @@ It uses five mechanics. We already have the cold-open stakes (2) and the payoff 
    - The pinned comment says the same.
 What stays: 2c (the object or the act doing the impossible, hands at frame 0, no date in the first 3 s, line 1 leaves the "how?" open) and the 60 s cap.
 
+## 2e. Breakout read (public numbers checked 2026-12-24, applies from Short #27)
+**What the numbers show:**
+- **Our channel:** 25 subscribers, and every Short sits at 1.0-1.35K views (the Emus Short got 115).
+- **The reference channel, Unsaid Stories:** it started 2026-12-14 and its other 9 Shorts also sit at 1-4K. Only the Doss Short broke out, with 808K views in 3 days.
+- **Another stick channel, CaveMore:** about 4 Shorts a day, most around 1K, with outliers at 10K ("He Sold His Best Friend for $40") and 31K (Bradbury, "Why Was He Last On Purpose?").
+- **24 animated "invention" or "true story" Shorts from Dec 22-24:** 2 to 6K views, median about 900. The niche is flooded with new channels, and "accidental invention" topics (microwave, Slinky, vending machine) are already being made every day.
+
+**What it means:**
+- The flat ~1.1K is YouTube's first test batch for each Short, not bots. It is the same for every new channel.
+- A Short only leaves that batch when the test viewers don't swipe away and watch to the end.
+- Breakouts are rare outliers. More good uploads mean more chances.
+
+**What the breakouts share (the Doss video, read frame by frame):**
+1. **A human hero making a moral choice, counted:** 75 men saved, or staying last on purpose. Not clever-invention trivia.
+2. **No narrator.** It's music plus 4-5 tiny speech bubbles ("MEDIC!", "I won't touch a gun.", "One more, God. Just one more.", "Leave me."), so it plays in every language with the sound off.
+3. **It opens in the middle of the action** (battlefield, "MEDIC!"), then flashes back to why (he refused a gun, was bullied, signed up anyway), then the long rescue with the counter.
+4. **The look:** a near-grey world, the hero glowing white, and red used only for blood, the rope and the counter. Plain stick bodies, but smoke, depth and lighting make it feel like a film.
+5. **The ending:** one quiet line of text ("He never fired a shot."). The name is held for the comments ("Do you know who he was?").
+6. **Packaging:** the title is the whole story in one line with a number, and has no hashtags. The description reads like a short poem, with the hashtags at the end. Category: Film & Animation.
+
+**What we change:**
+- **Topics:** pitch human hero or underdog stories with a big counted result first (lives saved, impossible comeback). Use invention stories only when the twist is huge and not already flooding the feed.
+- **Test a silent cut:** for each Short, also make a no-narration cut (the real track, 4-6 speech bubbles, the counter, one end line), and compare stayed % and views.
+- **Hashtags:** none in titles, 3-5 at the end of the description.
+- **Category:** test Film & Animation instead of Education.
+- **Ending:** drop the "And that's why, today…" lecture line from Shorts and end on one quiet line plus the name question.
+
 ## 3. Length and pacing
 - ⚙ **(relaxed by 2b) 9-10 beats, 100-122 words, about 42 s, read fast** was the old rule; now 40-90 s if the story has an arc. One idea per beat; cut any line that only explains.
   Short #15 read at 2.3 words/s and felt slow: the aim is 2.6+. If the voice comes in slower, speed it up to at most 1.1x
