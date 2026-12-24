@@ -63,32 +63,43 @@ export const Truck: React.FC<{ x: number; y: number; s?: number; burnt?: boolean
     </g>
   );
 };
-/** a shot-up jeep from the side, facing right, nose dipped into a rut: (x, y) = ground centre. ~3.4 m long */
-export const Jeep: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => {
-  const body = "#4f554d", dark = "#262a27", wheel = (cx: number, flat = false) => <g><ellipse cx={cx} cy={flat ? -92 : -104} rx={104} ry={flat ? 92 : 104} fill="#1b1c1d" {...ink(6)} /><circle cx={cx} cy={flat ? -92 : -104} r={44} fill="#4a4f47" {...ink(4)} /><circle cx={cx} cy={flat ? -92 : -104} r={12} fill={dark} /></g>;
+/** a knocked-out tank from the side (~6.5 m long, ~2.7 m tall), burnt dark, the gun drooping toward the tower side.
+ *  (x, y) = ground centre. He hides on its LEFT (crater) side, so the hull is between him and the gun. */
+export const Tank: React.FC<{ x: number; y: number; s?: number; f?: number }> = ({ x, y, s = 1, f = 0 }) => {
+  const hull = "#3e423f", hullL = "#4b4f4b", dark = "#1b1d1c", track = "#242626";
   return (
-    <g transform={`translate(${x} ${y}) scale(${s}) rotate(4)`}>
-      {wheel(-300)}{wheel(330, true)}
-      {/* tub: low body with the cut-out door, flat bonnet, the grille */}
-      <path d="M-480,-120 L-480,-400 L-130,-400 Q-110,-330 -50,-330 L50,-330 L70,-420 L470,-430 L490,-130 L440,-130 Q440,-230 330,-230 Q220,-230 220,-130 L-190,-130 Q-190,-230 -300,-230 Q-410,-230 -410,-120 Z" fill={body} {...ink(6)} />
-      <path d="M-480,-260 L490,-280" stroke={dark} strokeWidth={5} opacity={0.6} />
-      <path d="M470,-400 L480,-170" stroke={dark} strokeWidth={12} /><path d="M410,-390 L414,-190 M440,-390 L444,-190" stroke={dark} strokeWidth={6} />
-      {/* windshield frame folded up, glass shot out; steering wheel; spare tyre on the back */}
-      <path d="M66,-420 L36,-640 L76,-640 L106,-420" fill="none" stroke={INK} strokeWidth={22} strokeLinejoin="round" /><path d="M66,-420 L36,-640 L76,-640 L106,-420" fill="none" stroke={dark} strokeWidth={12} strokeLinejoin="round" />
-      <path d="M30,-560 L70,-520 M40,-600 L64,-580" stroke="#8a97a6" strokeWidth={4} opacity={0.6} />
-      
-      <rect x={-540} y={-390} width={60} height={200} rx={26} fill="#1b1c1d" {...ink(5)} />
-      {/* damage */}
-      {[[-380, -260], [-340, -300], [180, -340], [240, -360], [120, -330], [300, -370]].map(([hx, hy], i) => <circle key={i} cx={hx} cy={hy} r={9} fill="#101112" />)}
-      <ellipse cx={260} cy={-350} rx={190} ry={60} fill="#121314" opacity={0.5} />
-      <path d="M-200,-310 L-230,-180 L-170,-200 Z" fill="#121314" opacity={0.5} />
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      {/* tracks: the long rounded belt with road wheels inside */}
+      <path d="M-900,-60 Q-940,-160 -860,-250 L860,-250 Q940,-160 900,-60 Q880,0 800,0 L-800,0 Q-880,0 -900,-60 Z" fill={track} {...ink(7)} />
+      {[-720, -480, -240, 0, 240, 480, 720].map((wx) => <g key={wx}><circle cx={wx} cy={-110} r={92} fill="#323534" {...ink(5)} /><circle cx={wx} cy={-110} r={30} fill={dark} /></g>)}
+      <path d="M-860,-250 L860,-250" stroke="#3a3c3b" strokeWidth={10} strokeDasharray="34 18" />
+      {/* hull: sloped front (right), side skirt, engine deck */}
+      <path d="M-960,-250 L-930,-470 L640,-470 L960,-300 L960,-250 Z" fill={hull} {...ink(7)} />
+      <path d="M-930,-420 L700,-420" stroke={dark} strokeWidth={6} opacity={0.6} /><path d="M-880,-470 L-860,-520 L-540,-520 L-520,-470 Z" fill={hullL} {...ink(5)} />
+      {/* turret, turned a little, hatch blown open */}
+      <path d="M-420,-470 Q-440,-700 -260,-740 L240,-740 Q380,-720 400,-600 L420,-470 Z" fill={hullL} {...ink(7)} />
+      <path d="M-200,-740 L-120,-860 L-40,-840 L-110,-740 Z" fill={hull} {...ink(5)} /><rect x={-230} y={-760} width={160} height={24} rx={6} fill={dark} />
+      {/* the gun, drooping, its end burst */}
+      <path d="M400,-620 L1000,-380" stroke={INK} strokeWidth={56} strokeLinecap="round" /><path d="M400,-620 L1000,-380" stroke="#454946" strokeWidth={38} strokeLinecap="round" />
+      <path d="M975,-410 L1040,-400 L1010,-330 L960,-356 Z" fill={dark} {...ink(4)} />
+      <rect x={340} y={-660} width={110} height={90} rx={14} fill={hull} {...ink(5)} />
+      {/* scorch, holes, one track link broken and hanging */}
+      <ellipse cx={-80} cy={-560} rx={360} ry={120} fill="#0f1010" opacity={0.55} /><ellipse cx={600} cy={-380} rx={220} ry={70} fill="#0f1010" opacity={0.5} />
+      {[[-520, -370], [-480, -340], [160, -640], [520, -380]].map(([hx, hy], i) => <circle key={i} cx={hx} cy={hy} r={14} fill="#0b0c0c" />)}
+      <path d="M880,-40 L960,40 L1010,30" stroke={track} strokeWidth={34} fill="none" strokeLinecap="round" /><path d="M880,-40 L960,40 L1010,30" stroke={INK} strokeWidth={4} fill="none" />
+      {/* a thin smoke wisp from the open hatch */}
+      <Smoke f={f} x={-120} y={-860} id="tks" s={1.1} o={0.4} seed={12} />
     </g>
   );
 };
-/** the machine-gun tower: four log legs, a sandbagged platform, a tin roof; the gun pokes out to the LEFT. (x, y) = ground centre */
-export const MGTower: React.FC<{ x: number; y: number; s?: number; f?: number; firing?: boolean; ruined?: boolean }> = ({ x, y, s = 1, f = 0, firing = true, ruined }) => {
-  const log = "#4a4038", logD = "#2c2621", PH = 1100;   // platform height ~3.9 m
-  const flash = firing && Math.floor(f / 2) % 2 === 0;
+const PH = 1100, PIV: Pt = [-150, -PH - 170], BARREL = 420;   // platform height ~3.9 m; the gun's pivot and barrel length (tower units)
+const aimLocal = (x: number, y: number, s: number, aim: Pt) => Math.atan2((aim[1] - y) / s - PIV[1], (aim[0] - x) / s - PIV[0]);
+/** where the rounds leave the barrel, in the tower's parent units, when the gun is aimed at `aim` */
+export const muzzleOf = (x: number, y: number, s: number, aim: Pt): Pt => { const a = aimLocal(x, y, s, aim); return [x + s * (PIV[0] + BARREL * Math.cos(a)), y + s * (PIV[1] + BARREL * Math.sin(a))]; };
+export const MGTower: React.FC<{ x: number; y: number; s?: number; f?: number; firing?: boolean; ruined?: boolean; aim?: Pt }> = ({ x, y, s = 1, f = 0, firing = true, ruined, aim }) => {
+  const log = "#4a4038", logD = "#2c2621";
+  const flash = firing && Math.floor(f / 2) % 2 === 1;   // on in the board frame (f = 30)
+  const ang = aim ? aimLocal(x, y, s, aim) : Math.PI + 0.07, deg = (ang * 180) / Math.PI, tip: Pt = [PIV[0] + BARREL * Math.cos(ang), PIV[1] + BARREL * Math.sin(ang)];
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       {ruined ? <g>
@@ -109,9 +120,9 @@ export const MGTower: React.FC<{ x: number; y: number; s?: number; f?: number; f
         <path d={`M-400,-${PH + 400} L0,-${PH + 520} L400,-${PH + 400} L380,-${PH + 370} L0,-${PH + 480} L-380,-${PH + 370} Z`} fill="#55595b" {...ink(6)} />
         {/* the gun: barrel out to the left over the sandbags, a dark slit behind */}
         <rect x={-260} y={-PH - 260} width={520} height={140} fill="#0d0f11" />
-        <path d={`M-150,-${PH + 170} L-560,-${PH + 200}`} stroke={INK} strokeWidth={30} strokeLinecap="round" /><path d={`M-150,-${PH + 170} L-560,-${PH + 200}`} stroke="#3a3e40" strokeWidth={16} strokeLinecap="round" />
-        <rect x={-210} y={-PH - 205} width={120} height={60} rx={8} fill="#2d3133" {...ink(4)} />
-        {flash && <g transform={`translate(-580 -${PH + 202})`}><path d="M0,0 L-120,-46 L-70,-6 L-170,6 L-70,18 L-110,60 Z" fill="#ffd27a" /><circle r={36} fill="#fff3c8" /></g>}
+        <path d={`M${PIV[0]},${PIV[1]} L${tip[0]},${tip[1]}`} stroke={INK} strokeWidth={30} strokeLinecap="round" /><path d={`M${PIV[0]},${PIV[1]} L${tip[0]},${tip[1]}`} stroke="#3a3e40" strokeWidth={16} strokeLinecap="round" />
+        <g transform={`translate(${PIV[0]} ${PIV[1]}) rotate(${deg - 180})`}><rect x={-50} y={-26} width={130} height={52} rx={8} fill="#2d3133" {...ink(4)} /><rect x={70} y={-14} width={50} height={28} rx={4} fill="#3a3e40" {...ink(3)} /></g>
+        {flash && <g transform={`translate(${tip[0]} ${tip[1]}) rotate(${deg})`}><path d="M0,0 L60,-40 L40,-8 L150,0 L40,8 L60,40 Z" fill="#ffd27a" /><circle r={34} fill="#fff3c8" /></g>}
       </g>}
     </g>
   );
@@ -136,11 +147,22 @@ const Stump: React.FC<{ x: number; y: number; h: number; w?: number; c?: string;
     <path d={`M${-w * 0.7},6 Q${-w * 0.45},-30 ${-w * 0.4},${-h * 0.5} L${-w * 0.42},${-h + 30} L${-w * 0.2},${-h - 16} L${-w * 0.06},${-h + 24} L${w * 0.12},${-h - 44} L${w * 0.24},${-h + 12} L${w * 0.4},${-h + 4} L${w * 0.42},${-h * 0.5} Q${w * 0.5},-30 ${w * 0.8},6 Z`} fill={c} {...ink(5)} />
   </g>
 );
-/** tracer rounds: bright dashes along the line from a to b, moving with f */
-export const Tracers: React.FC<{ a: Pt; b: Pt; f: number; n?: number; w?: number; seed?: number }> = ({ a, b, f, n = 5, w = 7, seed = 3 }) => {
-  const r = rng(seed), L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L;
-  return <g strokeLinecap="round">{Array.from({ length: n }).map((_, i) => { const sp = (r() - 0.5) * 0.08, u = ((f * 0.06 + i / n + r() * 0.1) % 1) * L, px = -uy * sp * u, py = ux * sp * u; const x = a[0] + ux * u + px, y = a[1] + uy * u + py, len = 70 + r() * 50;
-    return <g key={i}><path d={`M${x},${y} L${x - ux * len},${y - uy * len}`} stroke="#ffb35a" strokeWidth={w * 2.4} opacity={0.25} /><path d={`M${x},${y} L${x - ux * len},${y - uy * len}`} stroke="#fff0c0" strokeWidth={w} /></g>; })}</g>;
+/** a burst of tracer rounds: every dash flies from the muzzle `a` along the line to `b` (no stray angles); grow = how much
+ *  longer the dashes get toward b (perspective: rounds coming at the camera); hits at b = sparks + kicked dirt */
+export const Tracers: React.FC<{ a: Pt; b: Pt; f: number; n?: number; w?: number; seed?: number; grow?: number; hit?: "dirt" | "metal" | "none"; spread?: number }> = ({ a, b, f, n = 4, w = 7, seed = 3, grow = 0, hit = "dirt", spread = 0.015 }) => {
+  const r = rng(seed), L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L, ph = r();
+  const dashes = Array.from({ length: n }).map((_, i) => { const u = (f * 0.07 + ph + i / n) % 1, j = (r() - 0.5) * 2 * spread * L * u; return { u, j, len: (w * 14) * (1 + grow * u) }; });
+  const fl = Math.floor(f / 2) % 3;
+  return (
+    <g strokeLinecap="round">
+      {dashes.map(({ u, j, len }, i) => { const x = a[0] + ux * L * u - uy * j, y = a[1] + uy * L * u + ux * j, ww = w * (1 + grow * u * 0.6);
+        return <g key={i}><path d={`M${x},${y} L${x - ux * len},${y - uy * len}`} stroke="#ffb35a" strokeWidth={ww * 2.6} opacity={0.28} /><path d={`M${x},${y} L${x - ux * len},${y - uy * len}`} stroke="#fff0c0" strokeWidth={ww} /></g>; })}
+      {hit !== "none" && <g transform={`translate(${b[0]} ${b[1]})`}>
+        {hit === "metal" ? [0, 1, 2, 3].map((k) => { const an = -Math.PI / 2 + (k - 1.5) * 0.6 + fl * 0.2, l = w * (6 + 4 * ((k + fl) % 2)); return <path key={k} d={`M0,0 L${Math.cos(an) * l},${Math.sin(an) * l}`} stroke="#ffe3a0" strokeWidth={w * 0.5} />; })
+          : [0, 1, 2].map((k) => <circle key={k} cx={(k - 1) * w * 2.4} cy={-w * (2 + ((k + fl) % 3) * 2.4)} r={w * (1.3 + (k % 2) * 0.6)} fill="#55575b" opacity={0.75} />)}
+        <circle r={w * 1.2} fill="#ffd27a" opacity={fl === 0 ? 0.9 : 0.3} /></g>}
+    </g>
+  );
 };
 const Rubble: React.FC<{ seed: number; x0: number; x1: number; y0: number; y1: number; n: number; s?: number }> = ({ seed, x0, x1, y0, y1, n, s = 1 }) => {
   const r = rng(seed);
@@ -149,7 +171,7 @@ const Rubble: React.FC<{ seed: number; x0: number; x1: number; y0: number; y1: n
 const Stars: React.FC<{ seed: number; y1: number }> = ({ seed, y1 }) => { const r = rng(seed); return <g>{Array.from({ length: 50 }).map((_, i) => <circle key={i} cx={r() * W} cy={r() * y1} r={1 + r() * 1.8} fill="#dfe7f2" opacity={0.25 + 0.4 * r()} />)}</g>; };
 
 /* ================= 1) HOOK: the convoy road (screen units) ================= */
-export const HOOK_TOWER: Pt = [880, 1060], HOOK_GUN: Pt = [880 - 0.16 * 580, 1060 - 0.16 * 1302];
+export const HOOK_TOWER: Pt = [880, 1080], HOOK_AIM: Pt = [330, 1420], HOOK_GUN: Pt = muzzleOf(880, 1080, 0.16, [330, 1420]);
 export const SetHook: React.FC<P> = ({ f = 0, id = "hk" }) => (
   <g>
     <defs><Grad id={`${id}sk`} stops={[[0, "#070b12"], [0.4, "#141c29"], [0.56, "#2c3242"], [0.62, "#55443f"]]} /><Grad id={`${id}rd`} stops={[[0, "#2b2e33"], [1, "#16181b"]]} /><Blur id={`${id}b`} s={3} /></defs>
@@ -158,7 +180,7 @@ export const SetHook: React.FC<P> = ({ f = 0, id = "hk" }) => (
     <Smoke f={f} x={340} y={1180} id={`${id}s1`} s={3.2} o={0.6} seed={4} /><Smoke f={f + 50} x={720} y={1080} id={`${id}s2`} s={2} o={0.45} seed={9} />
     {/* the far ridge with the tower on it */}
     <path d="M-20,1150 Q200,1110 420,1130 Q640,1080 820,1078 Q980,1080 1100,1110 L1100,1260 L-20,1260 Z" fill="#191e28" />
-    <g filter={`url(#${id}b)`}><MGTower x={HOOK_TOWER[0]} y={HOOK_TOWER[1] + 20} s={0.16} f={f} /></g>
+    <g filter={`url(#${id}b)`}><MGTower x={HOOK_TOWER[0]} y={HOOK_TOWER[1]} s={0.16} f={f} aim={HOOK_AIM} /></g>
     {/* the road running away from us toward the ridge */}
     <path d={`M-20,1260 L1100,1250 L1100,${H} L-20,${H} Z`} fill="#34373c" />
     <path d={`M-20,${H} L330,1262 L520,1262 L1000,${H} Z`} fill={`url(#${id}rd)`} {...ink(4)} />
@@ -170,7 +192,7 @@ export const SetHook: React.FC<P> = ({ f = 0, id = "hk" }) => (
     <path d="M110,1310 Q180,1290 260,1300 Q340,1296 420,1312 L420,1330 L110,1330 Z" fill="#141516" opacity={0.7} />
     <Light id={`${id}fl`} x={220} y={1320} rx={320} ry={220} c="#ffb070" o={0.55} />
     {/* tracers raking down from the tower onto the road */}
-    <Tracers a={HOOK_GUN} b={[220, 1520]} f={f} n={4} w={4} seed={2} /><Tracers a={HOOK_GUN} b={[620, 1700]} f={f + 9} n={3} w={5} seed={6} />
+    <Tracers a={HOOK_GUN} b={[300, 1440]} f={f} n={4} w={2.4} grow={2.2} hit="metal" seed={2} /><Tracers a={HOOK_GUN} b={[470, 1620]} f={f + 9} n={3} w={2.4} grow={2.6} seed={6} /><Tracers a={HOOK_GUN} b={[130, 1580]} f={f + 4} n={3} w={2.4} grow={2.6} seed={8} />
     {/* rubble and a crater edge right in front of the camera */}
     <Rubble seed={31} x0={-20} x1={1100} y0={1560} y1={1900} n={50} />
     <path d={`M-20,1760 Q260,1700 560,1740 Q860,1780 1100,1720 L1100,${H} L-20,${H} Z`} fill="#1d1f23" {...ink(5)} />
@@ -194,7 +216,7 @@ export const SetCrater: React.FC<P> = ({ f = 0, id = "cr" }) => {
       <Light id={`${id}fg`} x={980} y={1080} rx={620} ry={300} c={FIRE11} o={0.55} />
       <Smoke f={f} x={860} y={1040} id={`${id}s`} s={2.4} o={0.5} seed={6} />
       {/* tracers flying just over the lip, right to left */}
-      <Tracers a={[1300, 860]} b={[-200, 980]} f={f} n={5} w={6} seed={4} /><Tracers a={[1300, 760]} b={[-200, 840]} f={f + 13} n={3} w={5} seed={8} />
+      <Tracers a={[1400, 880]} b={[-300, 1010]} f={f} n={5} w={5} seed={4} hit="none" spread={0.01} /><Tracers a={[1400, 900]} b={[1010, CRATER_LIP - 20]} f={f + 13} n={2} w={5} seed={8} />
       {/* the bowl seen from inside: the far (right) wall they lean on is steep and lit by the fire, the near (left) wall in shadow */}
       <path d={`M-20,${CRATER_LIP + 140} L60,${CRATER_LIP + 110} L140,${CRATER_LIP + 160} Q300,${CRATER_LIP + 280} 380,${CRATER_FLOOR - 120} Q520,${CRATER_FLOOR + 10} 700,${CRATER_FLOOR - 10} Q800,${CRATER_FLOOR - 60} 840,${CRATER_FLOOR - 260} Q880,${CRATER_LIP + 160} 940,${CRATER_LIP + 10} L990,${CRATER_LIP - 30} L1040,${CRATER_LIP + 4} L1100,${CRATER_LIP - 20} L1100,${H} L-20,${H} Z`} fill="#3c3f45" {...ink(6)} />
       <path d={`M840,${CRATER_FLOOR - 260} Q880,${CRATER_LIP + 160} 940,${CRATER_LIP + 10} L990,${CRATER_LIP - 30} L1040,${CRATER_LIP + 4} L1100,${CRATER_LIP - 20} L1100,${H} L700,${H} L700,${CRATER_FLOOR - 10} Q800,${CRATER_FLOOR - 60} 840,${CRATER_FLOOR - 260} Z`} fill="#565960" />
@@ -223,7 +245,7 @@ export const CraterLight11: React.FC<{ f?: number }> = ({ f = 0 }) => (
 
 /* ================= 3) FIELD: one long side-on world for the charge (world units, SideCam) ================= */
 export const F11 = 1500;                                         // ground line
-export const CRATER_X = 200, JEEP_X = 1900, WIRE_X0 = 2700, BAGS_X = 3500, TOWER_X = 4050, MOUND = 170;
+export const CRATER_X = 200, JEEP_X = 1900, TANK_X = 1900, WIRE_X0 = 2700, BAGS_X = 3500, TOWER_X = 4050, MOUND = 170;
 const FX0 = -1400, FX1 = 5400, FY0 = -1800, FY1 = 3900;
 const groundY = (x: number) => {
   const dip = Math.abs(x - CRATER_X) < 420 ? Math.cos(((x - CRATER_X) / 420) * Math.PI / 2) ** 2 * 300 : 0;      // the crater bowl
@@ -231,6 +253,8 @@ const groundY = (x: number) => {
   return F11 + dip - rise + 14 * Math.sin(x * 0.004);
 };
 export const groundAt = groundY;
+/** the gun sweeps the crater lip (where they hide); in shots it can be re-aimed at him */
+export const FIELD_AIM: Pt = [CRATER_X + 380, F11 - 20], FIELD_GUN: Pt = muzzleOf(TOWER_X, groundY(TOWER_X) + 4, 1, FIELD_AIM);
 export const SetFieldCharge: React.FC<P> = ({ f = 0, id = "fc" }) => {
   const r = rng(303), xs = Array.from({ length: 136 }, (_, i) => FX0 + (i / 135) * (FX1 - FX0));
   const gd = `M${FX0},${FY1} ` + xs.map((x) => `L${x.toFixed(0)},${groundY(x).toFixed(1)}`).join(" ") + ` L${FX1},${FY1} Z`;
@@ -251,16 +275,15 @@ export const SetFieldCharge: React.FC<P> = ({ f = 0, id = "fc" }) => {
       <path d={gd} fill={`url(#${id}gr)`} {...ink(6)} /><path d={gd} filter={`url(#${id}mud)`} style={{ mixBlendMode: "overlay" }} opacity={0.3} />
       {/* small shell holes along the surface */}
       {[700, 1250, 2400, 3050].map((x, i) => <g key={i}><ellipse cx={x} cy={groundY(x) + 10} rx={130 + i * 10} ry={22} fill="#1c1e21" stroke={INK} strokeWidth={4} /></g>)}
-      {/* the wrecked jeep: first cover */}
-      <Jeep x={JEEP_X} y={groundY(JEEP_X) + 8} s={0.98} />
+      {/* the knocked-out tank: first cover (owner 2026-12-24: reads better than the jeep) */}
+      <Tank x={TANK_X} y={groundY(TANK_X) + 10} s={0.82} f={f} />
       {/* wire, then the sandbag wall at the foot of the tower */}
       <Wire x0={WIRE_X0} x1={WIRE_X0 + 520} y={groundY(WIRE_X0 + 260) + 6} n={3} />
       <Sandbags x={BAGS_X - 240} y={groundY(BAGS_X) + 6} rows={3} n={5} s={1.05} />
-      <MGTower x={TOWER_X} y={groundY(TOWER_X) + 4} s={1} f={f} />
+      <MGTower x={TOWER_X} y={groundY(TOWER_X) + 4} s={1} f={f} aim={FIELD_AIM} />
       <Rubble seed={51} x0={FX0} x1={FX1} y0={F11 + 20} y1={F11 + 520} n={160} s={1.2} />
       {/* rounds from the tower raking the field toward the crater */}
-      <Tracers a={[TOWER_X - 580, groundY(TOWER_X) - 1302]} b={[CRATER_X + 300, F11 - 120]} f={f} n={5} w={7} seed={9} />
-      <Tracers a={[TOWER_X - 580, groundY(TOWER_X) - 1302]} b={[JEEP_X + 200, F11 - 60]} f={f + 17} n={3} w={6} seed={13} />
+      <Tracers a={FIELD_GUN} b={FIELD_AIM} f={f} n={6} w={7} seed={9} />
     </g>
   );
 };
@@ -271,14 +294,14 @@ export const FieldLight11: React.FC<{ f?: number }> = ({ f = 0 }) => (
     <Vignette id="fc11v" v={0.58} /></g>
 );
 /* the charge framings (also the motion tests' cameras) */
-export const C11_ALL = { s: 0.2, cx: 1900, cy: 1150 }, C11_CRATER = { s: 0.62, cx: 420, cy: 1380 }, C11_JEEP = { s: 0.62, cx: 1900, cy: 1320 }, C11_TOWER = { s: 0.42, cx: 3750, cy: 1100 };
+export const C11_ALL = { s: 0.2, cx: 1900, cy: 1150 }, C11_CRATER = { s: 0.62, cx: 420, cy: 1380 }, C11_JEEP = { s: 0.5, cx: 1950, cy: 1220 }, C11_TOWER = { s: 0.42, cx: 3750, cy: 1100 };
 
 /* ================= board ================= */
 const SETS: { el: React.FC<{ f: number; id: string }>; name: string }[] = [
   { el: (p) => <g><SetHook {...p} /><HookLight11 f={p.f} /></g>, name: "1 · Hook: the convoy road" },
   { el: (p) => <g><SetCrater {...p} /><CraterLight11 f={p.f} /></g>, name: "2 · The crater (inside)" },
   { el: (p) => <g><SideCam {...C11_CRATER}><SetFieldCharge {...p} /></SideCam><FieldLight11 f={p.f} /></g>, name: "3a · Field: climbing out of the crater" },
-  { el: (p) => <g><SideCam {...C11_JEEP}><SetFieldCharge {...p} /></SideCam><FieldLight11 f={p.f} /></g>, name: "3b · Field: the wrecked jeep" },
+  { el: (p) => <g><SideCam {...C11_JEEP}><SetFieldCharge {...p} /></SideCam><FieldLight11 f={p.f} /></g>, name: "3b · Field: the burnt-out tank (cover)" },
   { el: (p) => <g><SideCam {...C11_TOWER}><SetFieldCharge {...p} /></SideCam><FieldLight11 f={p.f} /></g>, name: "3c · Field: sandbags + MG tower" },
 ];
 export const Day11SetFull: React.FC<{ i: number }> = ({ i }) => { const S = SETS[i]; return <AbsoluteFill style={{ background: "#000" }}><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" shapeRendering="geometricPrecision"><S.el f={30} id={`d11f${i}`} /></svg></AbsoluteFill>; };
