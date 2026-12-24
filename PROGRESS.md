@@ -912,3 +912,13 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
 - 2026-12-24 Short #27 rendered (owner OK on the timed stills): `out/kingfisher-short.mp4`, 50.9 s, 1080x1920, 60 fps; QC: 0 black,
   0 frozen, -15.8 LUFS (same as #26). Fixed after QC: caption "%" -> "percent". Designed cover `cover/cover-designed.png`
   ("WHY DOES THIS TRAIN HAVE A BEAK?", red "?" = the one accent), `upload.md` (question title, no hashtags, playlist "Inventions with a twist").
+- 2026-12-24 Short #26 Sully realism pass 2 (owner: passengers sit wrongly, the cabin is far too big, windows far above the heads,
+  arms/legs and every human/animal movement must be really animated, no sliding cut-outs). New `engine/stick/sully-cabin.tsx`:
+  a true-perspective cabin sized for our characters (low ceiling, bins just above a standing head, windows beside the SEATED heads,
+  4 rows at an even seat pitch so far rows hide behind nearer seat backs, ceiling light strip + passenger service units).
+  `Seated`: seat back -> lap (cushion, foreshortened thighs, knees, shins, shoes, belt, armrests) -> upper body clipped at the hip;
+  hands rest on the lap by IK, breathing, small shifts, a restless foot. Brace: hands travel from lap to the crown, or fold over the
+  knees, one person a beat after another, then trembling. Flight attendant seated in her jumpseat gripping the harness, leaning into
+  each shout. Captain walks the aisle with distance-driven steps (`aisleWalk`, feet planted), slows into the turn and walks away
+  showing his back (`BackOfHead`). Wing evacuees walk out step by step (gait by distance) and settle into a shiver. Geese bob with
+  each wing beat. Sheets: `videos/2026-12-25-sb-sully/storyboard-realism-1.png` / `-2.png`. Final re-render waits for owner OK.

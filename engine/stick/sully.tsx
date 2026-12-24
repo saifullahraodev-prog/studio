@@ -20,6 +20,7 @@ import { ATCTower, Arrow, BigButton, Blanket, CabinBack, Checklist, ChoiceMap, C
   Jet, JetIcon, QMark, River, RiverFront, Runway, SeatRow, SideStick, Simulator, Skyline, Throttle, Vest, WinterSky } from "./sully-kit";
 import { CAPTAIN, CONTROLLER, COPILOT, FA1, FA2, PAX } from "./sully-cast";
 import { Cabin, Pilots, WingEvac } from "./sully-scenes";
+import { aisleWalk, BackOfHead, CabinShell, DEPTH_U, E, Seated, VY } from "./sully-cabin";
 import { CabinAft, Harness, Jumpseat, LifeJacket } from "./sully-kit2";
 
 type PP = Partial<Pose>;
@@ -167,13 +168,17 @@ const S7: ShotFn = ({ t, d }) => {
 const S8: ShotFn = ({ t, d }) => {
   const m = mk(7, d), c1 = m(52), c2 = m(74), br = kk(t, c2, c2 + 10), q = kk(t, m(80), m(92));
   if (t >= c1 && t < c2) {
-    const F = (tt: number): PP => ({ ...stand(tt, 0.3, { armL: [18, 8], armR: [-12, 8] }), hipY: -20 });
+    // strapped into her jumpseat against the aft wall, shouting the command: hands grip the harness straps at her chest, she leans
+    // into each shout (head forward on the stressed word, back between them)
+    const FS = 1.75, FY = 2010, sh = Math.abs(sn((t - c1) * 0.55));
+    const F = (tt: number): PP => { const q = Math.abs(sn((tt - c1) * 0.55)); return { ...stand(tt, 0.3, {}), hipY: -4 * q, tilt: 3 * q, lean: 0, legL: [0, 0], legR: [0, 0],
+      armL: [30, 60], armR: [-30, -60], hR: [-30, 120], hL: [30, 122], hk: 1 }; };
     return <Lit l="inside">
-      <Lyr id="s8fb" z={0.4}><CabinAft t={t} dim={0.25} /></Lyr>
+      <Lyr id="s8fb" z={0.4}><CabinShell t={t} dim={0.25} /></Lyr>
       <Lyr id="s8fm" z={0}>
-        <g transform="translate(540 2120)"><Jumpseat s={1.5} /></g>
-        {ST({ t, x: 540, y: 2080, s: 1.55, id: "s8fa", kit: FA1, ...feel(t, [[-1e3, "angry"]]), talk: 0.6 + 0.4 * Math.abs(sn(t * 0.55)), look: 0, pose: F(t), motion: F, gr: "fist", gl: "fist" })}
-        <g transform={`translate(540 ${2080 - 300 * 1.55})`}><Harness s={1.55} /></g>
+        <g transform={`translate(540 ${FY + 10})`}><Jumpseat s={1.6} /></g>
+        <Seated t={t} id="s8fa" x={540} y={FY} s={FS} kit={FA1} pose={F} ex={feel(t, [[-1e3, "angry"]])} talk={0.55 + 0.45 * sh} noSeat gr="fist" gl="fist"
+          extra={<g transform={`translate(0 ${-200 * FS})`}><Harness s={FS} /></g>} />
       </Lyr>
       <Screen><Bubble x={300} y={760} k={popS(t, c1 + 2) * 0.72} tx={-60} ty={300}><Tx x={0} y={0} size={86} w={900}>BRACE!</Tx><Tx x={0} y={90} size={60} w={900}>HEADS DOWN!</Tx></Bubble>{Cnt(7, t, d)}</Screen>
     </Lit>;
@@ -227,13 +232,18 @@ const S11: ShotFn = ({ t, d }) => {
       <Screen>{Cnt(10, t, d)}</Screen>
     </Lit>;
   }
-  const u = t - cut, w1 = kk(u, 0, m(44)), turn = u > m(46), w2 = kk(u, m(48), m(76));
-  const y = turn ? lerp(2000, 1380, w2) : lerp(1300, 2000, w1), sc = turn ? lerp(1.15, 0.6, w2) : lerp(0.55, 1.15, w1);
-  const W = (tt: number): PP => ({ ...gait(tt * 1.3), lean: 3 });
+  // he walks the aisle toward us checking each row, turns, and walks it again: depth z from far to near and back; the feet are
+  // planted while he travels (distance-driven steps), he slows into the turn and pauses a beat before going back
+  const zAt = (uu: number) => { const a = kk(uu, 0, m(44)), b = kk(uu, m(50), m(78)), e = (k: number) => k * k * (3 - 2 * k);
+    return uu < m(47) ? lerp(1.9, 0.82, e(a)) : lerp(0.82, 1.7, e(b)); };
+  const u = t - cut, turn = u > m(47), z = zAt(u), sc = 1 / z, y = VY + E * sc;
+  const distAt = (uu: number) => { const a = zAt(Math.min(uu, m(47))), b = uu > m(47) ? zAt(uu) : 0.82; return DEPTH_U * ((1.9 - a) + Math.abs(b - 0.82)); };
+  const W = (tt: number): PP => aisleWalk(distAt(tt - cut));
   return <Lit l="inside">
     <Lyr id="s11cb" z={0.15}><Cabin t={t} id="s11c" empty water={1} dim={0.3} ex={() => feel(t, [[-1e3, "calm"]])} /></Lyr>
     <Lyr id="s11cm" z={0}>
-      {ST({ t, x: 540 + 30 * sn(t * 0.05), y, s: sc, id: "s11c", kit: CAP_WALK, flip: turn, ...feel(t, [[-1e3, "determined"], [cut + m(30), "worried"], [cut + m(52), "determined"]]), look: turn ? 0 : 6 * sn(t * 0.12), pose: W(t), motion: W })}
+      {ST({ t, x: 540 + 10 * sn(t * 0.05), y, s: sc * 0.98, id: "s11c", kit: turn ? { ...CAP_WALK, tie: undefined } : CAP_WALK, flip: turn,
+        headProp: turn ? <BackOfHead hair={CAP_WALK.hairC ?? "#D4D2CC"} skin={CAP_WALK.skin ?? "#E8B996"} /> : undefined, ...feel(t, [[-1e3, "determined"], [cut + m(30), "worried"], [cut + m(52), "determined"]]), look: turn ? 0 : 6 * sn(t * 0.12), pose: W(t), motion: W })}
     </Lyr>
     <Screen><Burst x={760} y={860} s={popS(t, m(97)) * 0.5} text="TWICE." size={96} rot={6} />{Cnt(10, t, d)}</Screen>
   </Lit>;

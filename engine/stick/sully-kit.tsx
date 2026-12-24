@@ -103,7 +103,8 @@ export const JetIcon: React.FC<{ s?: number }> = ({ s = 1 }) => <g transform={`s
   <path d="M0 -80 C 10 -80 12 -60 12 -40 L 12 -14 L 76 16 L 76 30 L 12 14 L 10 56 L 30 70 L 30 80 L 0 74 L -30 80 L -30 70 L -10 56 L -12 14 L -76 30 L -76 16 L -12 -14 L -12 -40 C -12 -60 -10 -80 0 -80 Z" fill={JETW} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
 </g>;
 // a goose in flight (origin = body), flap phase ph
-export const Goose: React.FC<{ s?: number; ph: number }> = ({ s = 1, ph }) => { const w = 30 * sn(ph); return <g transform={`scale(${s})`}>
+// the body rises on each downstroke and sinks on the upstroke, the neck reaches forward: a flying goose, not a sliding cut-out
+export const Goose: React.FC<{ s?: number; ph: number }> = ({ s = 1, ph }) => { const w = 30 * sn(ph); return <g transform={`scale(${s}) translate(0 ${-7 * Math.cos(ph)}) rotate(${-3 * Math.cos(ph)})`}>
   <path d={`M-20 -4 Q -40 ${-40 - w} -76 ${-70 - w * 1.6} Q -20 ${-40 - w * 0.5} 16 -6 Z`} fill="#5A5048" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
   <ellipse cx={0} cy={0} rx={44} ry={16} fill="#8A7E70" stroke={INK} strokeWidth={5} />
   <path d="M36 -4 Q 70 -16 86 -12" fill="none" stroke="#1E1E1E" strokeWidth={10} strokeLinecap="round" /><circle cx={88} cy={-12} r={9} fill="#1E1E1E" />
