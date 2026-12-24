@@ -13,7 +13,7 @@ import { runCycle, runStride } from "./day04-cast";
 import { Tracer, ShellBurst } from "./day08-props";
 import { SetCrater, CraterLight11, SetFieldCharge, FieldLight11, Flames, Tracers, groundAt, TOWER_X, BAGS_X, CRATER_X, TANK_X, FIRE11 } from "./day11-sets";
 import { Envelope, Letter, Ultrasound, Rifle11, Magazine, Grenade, GrenadePin } from "./day11-props";
-import { Hero11, Enemy11, CROUCH, AIM_F, AIM_B, THROW_F, THROW_B, RifleReversed, type Face11 } from "./day11-cast";
+import { Hero11, Mate11, Enemy11, CROUCH, AIM_F, AIM_B, THROW_F, THROW_B, RifleReversed, type Face11 } from "./day11-cast";
 
 type P = [number, number]; type Arm = [P, P]; type Legs = { F: [P, P]; B: [P, P]; off: number }; type Cam = { s: number; cx: number; cy: number };
 const INK = "#121416";
@@ -57,12 +57,13 @@ const InsertBg: React.FC<{ f: number; flick: number }> = ({ f, flick }) => (
     <Light id="i1fl" x={1000} y={760} rx={900} ry={900} c={FIRE11} o={0.18 + 0.05 * Math.sin(f * 0.6) + 0.25 * flick} />
   </g>
 );
-const LetterShot: React.FC<{ f: number }> = ({ f }) => {
-  const t = f / 30;
+/** the close insert, tau = its own clock (0.9 = envelope up, 1.3 = torn open, 1.6-3.1 photo out into the palm, 3.7 = cut to the letter) */
+const InsertPart: React.FC<{ f: number; tau: number }> = ({ f, tau }) => {
+  const t = tau;
   if (t >= 3.7) {
-    // cut: the letter in both hands, her line writes itself on; the photo pinned under his left thumb
+    // cut: the letter in both hands, her line already written (owner: no write-on); the photo pinned under his left thumb
     const u = t - 3.7, k = io(seg(u, 0, 0.5)), tr = Tremble(t, 3, 2), s = lerp(15.5, 16.5, sm(u / 2.6));
-    const line = seg(u, 0.5, 1.9), cx = 540 + tr[0], cy = 980 + tr[1] + (1 - k) * 60;
+    const line = 1, cx = 540 + tr[0], cy = 980 + tr[1] + (1 - k) * 60;
     return (
       <Svg><InsertBg f={f} flick={flash(t, 5.6, 0.25)} />
         <g transform={`translate(${cx} ${cy}) rotate(-2)`}>
@@ -85,7 +86,7 @@ const LetterShot: React.FC<{ f: number }> = ({ f }) => {
   const ecd: P = [ec[0] + 160 * envDrop, ec[1] + 900 * envDrop];
   const lh = add(ecd, rot([-300, 90], er)), rhTear: P = add(ec, rot([250, -210], er));
   const rh: P = t < 0.9 ? add(ec, rot([300, 100], er)) : t < 1.6 ? lp(add(ec, rot([300, 100], er)), rhTear, io(seg(t, 0.9, 1.2))) : lp(rhTear, add(pin, [40, -120]), io(seg(t, 1.6, 1.8)));
-  const strip = seg(t, 1.3, 2.2);
+  const strip = 0;
   return (
     <Svg><InsertBg f={f} flick={flash(t, 1.95, 0.3)} />
       {t < 3.5 && <g>
@@ -101,6 +102,52 @@ const LetterShot: React.FC<{ f: number }> = ({ f }) => {
     </Svg>
   );
 };
+
+/** crater floor height under x (screen units), for feet */
+const crY = (x: number) => x < 380 ? 1560 - (380 - x) * 1.3 : x < 700 ? (() => { const u = (x - 380) / 320; return (1 - u) * (1 - u) * 1560 + 2 * u * (1 - u) * 1690 + u * u * 1670; })() : 1670;
+const HERO_AT: P = [640, crY(640) - 4], MATE_AT: P = [330, crY(330) - 4], S1 = 1.25;
+const HITS = [0.35, 1.25, 2.1, 3.3, 4.9];                                           // rounds and dirt slamming the lip above them
+const HEAD_F: Arm = [[66, -404], [52, -478]], HEAD_B: Arm = [[30, -410], [-12, -486]];  // hands pressed on the helmet
+const HOLD_ENV_F: Arm = [[30, -306], [52, -330]], HOLD_ENV_B: Arm = [[40, -314], [64, -336]];
+const PinnedSide: React.FC<{ f: number }> = ({ f }) => {
+  const t = f / 30;
+  // him: head down under his hands, then (2.4) hands down, (2.8) into the chest pocket, (3.3) the envelope out, (3.8) held in both hands,
+  // he reads the front (her handwriting), (4.7) tears the flap, (5.3) the photo's corner shows
+  const lower = io(seg(t, 2.4, 2.8)), reach = io(seg(t, 2.8, 3.1)), pullOut = io(seg(t, 3.2, 3.6)), hold = io(seg(t, 3.6, 3.95));
+  const pocket: P = [22, -350];
+  const fH: P = t < 2.8 ? lp(HEAD_F[1], [40, -300], lower) : t < 3.2 ? lp([40, -300], pocket, reach) : t < 3.6 ? lp(pocket, [44, -322], pullOut) : lp([44, -322], HOLD_ENV_F[1], hold);
+  const tear = io(seg(t, 4.55, 4.8)), back = io(seg(t, 4.85, 5.1));
+  const bH: P = t < 2.8 ? lp(HEAD_B[1], [20, -250], lower) : t < 3.6 ? [20, -250] : t < 4.55 ? lp([20, -250], HOLD_ENV_B[1], hold) : lp(lp(HOLD_ENV_B[1], [74, -356], tear), HOLD_ENV_B[1], back);
+  const aF: Arm = t < 2.4 ? HEAD_F : arm(fH, [10, -372], 30), aB: Arm = t < 2.4 ? HEAD_B : arm(bH, [0, -372], 34);
+  const envOut = t >= 3.2, envAt: P = t < 3.6 ? fH : lp(fH, [58, -338], hold);
+  const tilt = lerp(16, 6, lower) + (t > 3.9 ? 4 : 0), lean = lerp(14, -4, lower);
+  const face: Face11 = t < 2.4 ? "fear" : t < 3.9 ? "locked" : "read";
+  const eye = t < 2.4 ? "shut" as const : undefined;
+  // his teammate stays down, rifle across his chest, flinching at each hit
+  const flinch = Math.max(0, ...HITS.map((h) => (t >= h && t < h + 0.35 ? 1 - (t - h) / 0.35 : 0)));
+  const cam = lc({ s: 1.45, cx: 520, cy: 1270 }, { s: 2.3, cx: 700, cy: 1290 }, io(seg(t, 2.3, 3.6)));
+  const sk = HITS.reduce<P>((acc, h) => add(acc, shake(t, h, 10, 0.3)), [0, 0]);
+  return (
+    <Svg><g transform={`translate(${sk[0]} ${sk[1]}) translate(540 960) scale(1.04) translate(-540 -960)`}><SideCam {...cam}><SetCrater f={f} id="p1" />
+      {/* his rifle leaning on the wall beside him */}
+      <g transform={`translate(820 ${crY(820) - 10}) rotate(-78)`}><Rifle11 x={0} y={0} /></g>
+      <Contact x={MATE_AT[0] + 20} y={MATE_AT[1]} w={120 * S1} /><Contact x={HERO_AT[0] + 20} y={HERO_AT[1]} w={120 * S1} />
+      <Lit id="p1m" s={cam.s / S1}><g transform={`translate(${MATE_AT[0]} ${MATE_AT[1]}) scale(${S1}) translate(${-MATE_AT[0]} ${-MATE_AT[1]})`}>
+        <Mate11 x={MATE_AT[0]} y={MATE_AT[1]} face="fear" eye="shut" t={t} legsCustom={CROUCH} lean={16 + 6 * flinch} tilt={18 + 6 * flinch} armF={[[60, -300], [80, -330]]} armB={[[40, -312], [100, -350]]}
+          holdF={<Rifle11 x={80} y={-330} r={-38} />} />
+      </g></Lit>
+      <Lit id="p1h" s={cam.s / S1}><g transform={`translate(${HERO_AT[0]} ${HERO_AT[1]}) scale(${S1}) translate(${-HERO_AT[0]} ${-HERO_AT[1]})`}>
+        <Hero11 x={HERO_AT[0]} y={HERO_AT[1]} face={face} eye={eye} t={t} legsCustom={CROUCH} lean={lean} tilt={tilt} armF={aF} armB={aB}
+          holdF={envOut ? <Envelope x={envAt[0]} y={envAt[1]} s={1.15} r={-6} open={t > 4.72 ? 1 : 0} peek={t > 5.2} /> : undefined} />
+      </g></Lit>
+      {/* the hits: dirt bursts on the lip above them, clods raining down */}
+      {HITS.map((h, i) => <g key={i}><ShellBurst x={[180, 960, 260, 1000, 140][i]} y={[1215, 1075, 1200, 1070, 1230][i]} t={t - h} s={0.42} seed={10 + i} />
+        {t > h && t < h + 1.2 && Array.from({ length: 7 }).map((_, k) => { const u = t - h, x0 = [180, 960, 260, 1000, 140][i] + (k - 3) * 40; return <circle key={k} cx={x0 + (i % 2 ? -1 : 1) * 160 * u} cy={1200 - 200 * u + 900 * u * u + k * 8} r={5 + (k % 3) * 3} fill="#3e4045" stroke={INK} strokeWidth={2} />; })}</g>)}
+    </SideCam><CraterLight11 f={f} /></g></Svg>
+  );
+};
+const INSERT_AT = 6.0;
+const LetterShot: React.FC<{ f: number }> = ({ f }) => { const t = f / 30; return t < INSERT_AT ? <PinnedSide f={f} /> : <InsertPart f={f} tau={t - INSERT_AT + 1.4} />; };
 
 /* ================= 2 · lock in + climb out (crater, screen units) ================= */
 const PORT_R = -50;                                    // rifle across the chest, muzzle up-right
@@ -253,7 +300,7 @@ const GrenadeShot: React.FC<{ f: number }> = ({ f }) => {
 };
 
 export const D11M: { id: string; frames: number; el: React.FC<{ f: number }> }[] = [
-  { id: "letter", frames: 186, el: LetterShot },
+  { id: "letter", frames: 306, el: LetterShot },
   { id: "lockin", frames: 132, el: LockIn },
   { id: "charge", frames: 165, el: Charge },
   { id: "grenade", frames: 165, el: GrenadeShot },
