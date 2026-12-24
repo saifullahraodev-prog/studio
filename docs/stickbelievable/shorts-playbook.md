@@ -244,6 +244,20 @@ Render with `bash out/<slug>-board.sh` (StickBoard, 2-3 samples per shot), then 
 5. Are the tags (typed labels) not on top of faces or each other?
 6. Does each cut show something new?
 
+## 4f. GLOBAL PATCH RULES (owner 2026-12-24, permanent, every video; replaces the same day's v16 redesign request)
+**Keep the exact same character design. No redesign.** Do not change the identity, face style, head-to-body ratio, glasses,
+white top, grey far arm, trousers, shoes or the overall 2D look (rig v14/v15). Fix only these defects:
+1. **Hands and cuffs:** keep the hand style. No flat horizontal THUMB bar, no broken or overlapping PINCH, no boxy or misaligned
+   cuffs, and the fingers must close around held props (real grip contact).
+2. **Mouth and face sync:** keep the eyes, glasses and head shape. No static or random mouths: the mouth shape goes with the brows,
+   a blink and a head tilt on the beat.
+3. **Feet and grounding:** keep the legs and shoes. Feet never slide on the floor unless the character is slipping; the contact
+   shadow stays locked to the ground.
+4. **Movement and follow-through:** keep the silhouette. Slight anticipation, arcs and lag on limbs and props, instead of rigid
+   whole-body tilts or frozen arms.
+5. **Self-check before showing anything:** hands and grips, feet on the ground, faces in sync, continuity frame to frame.
+(The v16 "grounded human" rig in `engine/stick/human.tsx` stays opt-in only, `body: "v16"`; do not use it unless the owner asks.)
+
 ## 6. After the voice arrives
 - Trim the silences → transcribe the words → fix the word list until its count matches the narration (whisper slips: "study"/"steady", split numbers).
 - Move the cuts, the camera keys and the sounds onto the words they belong to.

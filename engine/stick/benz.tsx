@@ -3,6 +3,7 @@
 // buildings (benz-kit), light per beat, foreground blur, focus pulls. Hands rule: one hand each side of the body unless both hands do
 // one job (steering, pushing, carrying) -> `both`.
 // Loop: "...because a mother took the car without asking. / Before sunrise, a mother rolls her husband's car out of the workshop..."
+import { Human } from "./human";
 import React from "react";
 import { CheckCtx, Grip, INK, Kit, LightCtx, Pose, Stick } from "./char";
 import { Glow, Light, Lyr, Rays, Screen, Sky } from "./cine";
@@ -36,8 +37,10 @@ export const MAN = (c: string, hat: "bowler" | "top" | "none" = "bowler"): Kit =
 export const LADY = (c: string): Kit => ({ ...V9, gown: c, shirt: c, sleeve: c, puff: true, hair: "bun", hairC: "#3A2A20", lips: true, lashes: true, hat: "victorian" });
 
 export const ST = (o: { kit: Kit; t: number; x: number; y: number; s: number; id: string; pose?: Partial<Pose> | Pose; expr?: any; fx?: any[]; look?: number; hold?: React.ReactNode; holdL?: React.ReactNode;
-  flip?: boolean; talk?: number; shadow?: boolean; gr?: Grip; gl?: Grip; both?: boolean;
+  flip?: boolean; talk?: number | ((tt: number) => number); shadow?: boolean; gr?: Grip; gl?: Grip; both?: boolean;
   motion?: (tt: number) => Partial<Pose>; path?: (tt: number) => [number, number]; holdAt?: "fixed" | "hand" | "hang"; holdLAt?: "fixed" | "hand" | "hang"; blink?: boolean; mo?: number; browY?: number }) =>
+  o.kit.body === "v16" ? <Human pose={P(o.pose ?? {})} expr={o.expr ?? "calm"} fx={o.fx} id={o.id} x={o.x} y={o.y} s={o.s} t={o.t} kit={o.kit} look={o.look} hold={o.hold} holdL={o.holdL}
+    flip={o.flip} talk={typeof o.talk === "function" ? o.talk(o.t) : o.talk} shadow={o.shadow} gripR={o.gr} gripL={o.gl} motion={o.motion ? (tt: number) => P(o.motion!(tt)) : undefined} path={o.path} holdAt={o.holdAt} holdLAt={o.holdLAt} blink={o.blink} /> :
   <Stick trait="none" pose={P(o.pose ?? {})} expr={o.expr ?? "calm"} fx={o.fx} id={o.id} x={o.x} y={o.y} s={o.s} t={o.t} kit={o.kit} look={o.look} hold={o.hold} holdL={o.holdL}
     flip={o.flip} talk={o.talk} shadow={o.shadow} gripR={o.gr} gripL={o.gl} both={o.both}
     motion={o.motion ? (tt: number) => P(o.motion!(tt)) : undefined} path={o.path} holdAt={o.holdAt} holdLAt={o.holdLAt} blink={o.blink} mo={o.mo} browY={o.browY} />;

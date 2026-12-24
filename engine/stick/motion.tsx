@@ -181,3 +181,14 @@ export const feel = (t: number, keys: [number, Expr][]) => {
   const browY = jump * (changed ? Math.max(0, 1 - spr(t, t0 + 1)) * 1.6 - 0.15 * kick(t, t0) : 0) + 1.2 * sn(t * 0.09 + i);
   return { expr, blink: changed && since > 0.2 && since < 2.2, mo, browY };
 };
+
+// patch 2026-12-24: speech for a character's line from frame t0 to t1. Syllables open and close the mouth, words are separated by short
+// closed-mouth gaps (no random flapping), ramps in and out over 4 frames. Pass the function itself as `talk` so the rig can blink on each
+// new phrase and nod / lift the brows on the beat.
+export const say = (t0: number, t1: number, ph = 0, rate = 0.42) => (t: number): number => {
+  if (t < t0 || t > t1) return 0;
+  const u = t - t0, w = u / 21 + ph, inWord = w % 1 < 0.8, env = Math.min(1, u / 4, (t1 - t) / 4);
+  if (!inWord) return 0;
+  const syl = Math.abs(Math.sin(u * rate + ph * 3)), stress = 0.75 + 0.25 * Math.sin(Math.floor(w) * 2.3 + ph);
+  return Math.max(0, env * stress * (0.2 + 0.8 * syl));
+};

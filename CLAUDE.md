@@ -160,3 +160,7 @@ Commit and push at every gate. Private repo: https://github.com/saifullahraodev-
   `stand`, automatic wrists + `holdAt` grips, `feel()` face timelines, anticipation -> action -> reaction (`ant`/`kick`/`fly`).
 - Every new Short starts with a **creative pitch** (2-3 true-story options, hook line, why it travels) and the owner picks one
   before any script, art or sound is made.
+- **GLOBAL PATCH RULES (owner 2026-12-24, permanent):** playbook 4f. KEEP the exact same character design (v14/v15: face style, head-to-body
+  ratio, glasses, white top, grey far arm, trousers, shoes, 2D look); no redesign. Only fix: clean thumb / pinch / cuffs and real grip contact,
+  mouths that move with brows + blink + head tilt on the beat, no foot sliding + ground-locked shadows, anticipation + arcs + lag on limbs and props.
+  Self-check hands, feet, sync and continuity before showing anything.

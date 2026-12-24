@@ -889,3 +889,9 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   faces calm -> worried -> scared, two real brace positions; flight attendant shouting from her jumpseat; wing lying flat on the river
   with water at their feet, inflated horse-collar life jackets, shivering; one soundtrack from the first second (Pixabay "Rescuer",
   owner-picked). New code: `engine/stick/sully-kit2.tsx`, `sully-scenes.tsx`, `sully-cast.tsx`; char kit hat "headset".
+- 2026-12-24 Character PATCH (owner GLOBAL PATCH RULES, playbook 4f): same v15 design, defects fixed only. Glove: tapered wrist instead
+  of the boxy cuff, thumbs-up grows from the top of the fist and always points to the sky, pinch = curled index resting on the thumb tip,
+  held props drawn between palm and fingers (fingers wrap in front). Face: `talk` can be `say(t0, t1)` -> blink on each new phrase, brows
+  lift + head nods on open syllables, mouth shut between words; v15 blinks on all open-eyed faces. Shadow centred under the feet and
+  shrinking when both feet leave the ground. Test sheet: `videos/2026-12-26-sb-kingfisher/storyboard/element-0..4.png`.
+  (A v16 "grounded human" rig was tried first in `engine/stick/human.tsx`; owner chose to keep the design, so it stays opt-in only.)
