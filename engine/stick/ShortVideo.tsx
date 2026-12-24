@@ -38,12 +38,13 @@ import { FORSSMANN_SHOTS, FORSSMANN_CAMS, FORSSMANN_KEYS } from "./forssmann";
 import { WINDMILL_PROPS } from "./windmill-props";
 import { WINDMILL_SHOTS, WINDMILL_CAMS, WINDMILL_KEYS } from "./windmill";
 import { SULLY_PROPS } from "./sully-props";
+import { KINGFISHER_PROPS } from "./kingfisher-props";
 import { SULLY_SHOTS, SULLY_CAMS, SULLY_KEYS } from "./sully";
 import { TEFLON_SHOTS, TEFLON_CAMS, TEFLON_KEYS } from "./teflon";
 import { CamCtx, Grade, Light } from "./cine";
 // lightTo/lightAt (Short #20 loop): the shot's colour grade cross-fades into another preset between u = lightAt[0]..[1]
 // (so a loop dissolve into shot 1 also takes on shot 1's grade). Opt-in; other videos unchanged.
-const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light; lightTo?: Light; lightAt?: [number, number] }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS, "safety-glass": BENE_SHOTS, goodyear: GOODYEAR_SHOTS, greatbatch: GREATBATCH_SHOTS, "bertha-benz": BENZ_SHOTS, otis: OTIS_SHOTS, saccharin: SACC_SHOTS, sheet: SHEET_SHOTS, design14: DESIGN14_SHOTS, slinky: SLINKY_SHOTS, dassler: DASSLER_SHOTS, coffee: COFFEE_SHOTS, tacoma: TACOMA_SHOTS, sullivan: SULLIVAN_SHOTS, larry: LARRY_SHOTS, jessop: JESSOP_SHOTS, "garbo-props": GARBO_PROPS, garbo: GARBO_SHOTS, "emu-props": EMU_PROPS, emu: EMU_SHOTS, "apollo-props": APOLLO_PROPS, apollo13: APOLLO_SHOTS, "teflon-props": TEFLON_PROPS, teflon: TEFLON_SHOTS, "forssmann-props": FORSSMANN_PROPS, forssmann: FORSSMANN_SHOTS, "windmill-props": WINDMILL_PROPS, windmill: WINDMILL_SHOTS, "sully-props": SULLY_PROPS, sully: SULLY_SHOTS };
+const SHOTS: Record<string, { fn: React.FC<{ t: number; d: number }>; light?: Light; lightTo?: Light; lightAt?: [number, number] }[]> = { "garrett-morgan": MORGAN_SHOTS, "harry-coover": COOVER_SHOTS, "mary-anderson": ANDERSON_SHOTS, "bette-graham": GRAHAM_SHOTS, "percy-spencer": SPENCER_SHOTS, "josephine-cochrane": COCHRANE_SHOTS, "safety-glass": BENE_SHOTS, goodyear: GOODYEAR_SHOTS, greatbatch: GREATBATCH_SHOTS, "bertha-benz": BENZ_SHOTS, otis: OTIS_SHOTS, saccharin: SACC_SHOTS, sheet: SHEET_SHOTS, design14: DESIGN14_SHOTS, slinky: SLINKY_SHOTS, dassler: DASSLER_SHOTS, coffee: COFFEE_SHOTS, tacoma: TACOMA_SHOTS, sullivan: SULLIVAN_SHOTS, larry: LARRY_SHOTS, jessop: JESSOP_SHOTS, "garbo-props": GARBO_PROPS, garbo: GARBO_SHOTS, "emu-props": EMU_PROPS, emu: EMU_SHOTS, "apollo-props": APOLLO_PROPS, apollo13: APOLLO_SHOTS, "teflon-props": TEFLON_PROPS, teflon: TEFLON_SHOTS, "forssmann-props": FORSSMANN_PROPS, forssmann: FORSSMANN_SHOTS, "windmill-props": WINDMILL_PROPS, windmill: WINDMILL_SHOTS, "sully-props": SULLY_PROPS, sully: SULLY_SHOTS, "kingfisher-props": KINGFISHER_PROPS };
 import { PaperBg } from "./Sheet";
 
 type Word = { w: string; s: number; e: number };
