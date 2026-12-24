@@ -210,3 +210,4 @@ Render with `bash out/<slug>-board.sh` (StickBoard, 2-3 samples per shot), then 
 | 23 | Teflon empty tank | 57 s | | | | | first 2c Short: object does the impossible, hands + tank on a scale at frame 0, under 60 s |
 | 24 | Forssmann tube into his heart | 56.5 s | | | | | first v14 art Short; "Would you?" playlist; designed cover |
 | 25 | Kamkwamba windmill from junk | 57.9 s | | | | | "Inventions with a twist"; true story behind a Netflix film; designed cover |
+| 26 | Flight 1549, 208 seconds | 54.4 s | | | | | first 2d counter Short; "Would you?"; name-guess ending (test: comments) |

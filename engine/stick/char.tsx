@@ -9,7 +9,7 @@ export type Trait = "scarf" | "aviator" | "professor" | "none";
 export const ACCENT: Record<Trait, string> = { scarf: "#D7263D", aviator: "#F2A007", professor: "#1F8A8A", none: "#D7263D" };
 export const TRAIT_NAME: Record<Trait, string> = { scarf: "THE SCARF", aviator: "THE AVIATOR", professor: "THE PROFESSOR", none: "" };
 // costume kit for the story cast (the star keeps his scarf; everyone else is told apart by hat + shirt)
-export type Hat = "none" | "bowler" | "top" | "miner" | "cap" | "hood" | "army" | "medic" | "lady" | "driver" | "navy" | "newsboy" | "chef" | "victorian" | "flat" | "ranger" | "veil" | "fedora" | "peaked" | "crown" | "slouch" | "farmer" | "snoopy";
+export type Hat = "none" | "bowler" | "top" | "miner" | "cap" | "hood" | "army" | "medic" | "lady" | "driver" | "navy" | "newsboy" | "chef" | "victorian" | "flat" | "ranger" | "veil" | "fedora" | "peaked" | "crown" | "slouch" | "farmer" | "snoopy" | "pilot";
 // v9 scene light: dir = +1 light from screen right, -1 from screen left; rim = rim-light colour; long = cast shadow length (0..1)
 export const LightCtx = React.createContext<{ dir: number; rim: string; op: number; long: number } | null>(null);
 // v9 storyboard hand check: characters with both hands on the same side of the body get a red ring (unless twoHands)
@@ -385,6 +385,14 @@ export const HatArt: React.FC<{ hat: Hat; lamp: number; id: string }> = ({ hat, 
       <path d="M-62 -50 Q -70 -112 -24 -118 Q 0 -104 22 -118 Q 70 -112 66 -52 Z" fill="#5A4E44" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
       <path d="M-63 -66 Q 2 -74 67 -66 L 66 -52 Q 2 -60 -62 -50 Z" fill="#2A2420" />
       <path d="M-40 -100 Q -26 -110 -12 -108" fill="none" stroke="#ffffff" strokeWidth={4} opacity={0.3} strokeLinecap="round" /></g>;
+    // Short #26 (Flight 1549): airline pilot's cap, navy crown, black band, gold wing badge, black visor
+    case "pilot": return <g>
+      <path d="M-78 -56 Q -98 -106 0 -112 Q 98 -106 82 -58 Q 0 -70 -78 -56 Z" fill="#24375A" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M-50 -96 Q -10 -106 30 -102" fill="none" stroke="#ffffff" strokeWidth={4} opacity={0.25} strokeLinecap="round" />
+      <path d="M-72 -58 Q 0 -70 76 -60 L 74 -42 Q 0 -54 -70 -40 Z" fill="#141820" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M-6 -44 Q 50 -46 104 -30 Q 96 -18 40 -24 Q 10 -28 -6 -34 Z" fill={INK} />
+      <path d="M-22 -82 Q -10 -76 4 -80 Q 18 -76 30 -82 Q 18 -70 4 -72 Q -10 -70 -22 -82 Z" fill="#D9B44A" stroke={INK} strokeWidth={3} />
+      <circle cx={4} cy={-80} r={7} fill="#E8C860" stroke={INK} strokeWidth={3} /></g>;
     case "peaked": return <g>
       <path d="M-76 -56 Q -96 -104 0 -110 Q 96 -104 80 -58 Q 0 -70 -76 -56 Z" fill="#6E747A" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
       <path d="M-70 -58 Q 0 -70 74 -60 L 72 -42 Q 0 -54 -68 -40 Z" fill="#3A3E42" stroke={INK} strokeWidth={5} strokeLinejoin="round" />

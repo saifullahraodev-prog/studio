@@ -13,7 +13,7 @@ Character art v14 (playbook 4e). Written to **playbook 2c + the new 2d counter r
 - **Live counter (2d.2):** red seconds counter, top right, under the caption band, from line 1 to line 9.
   - It ticks down with a soft click on every second; the clicks get louder and faster from "Ninety seconds left".
   - It swaps to a **people counter** for lines 10-12 (0 → 155 as they climb out) and ends on **155 / 155**.
-- **Accent colour (2d.3):** counter red `#E0392B`, also used only on the tower's "RUNWAY" arrow and the life vests. Nothing else in the frame is red.
+- **Accent colour (2d.3):** counter red `#E0392B`, also used only on the tower's runway arrow and the final "?". Nothing else in the frame is red (life vests are yellow, as on the real A320).
 - **Silent beat (2d.4):** after "Brace for impact." comes 2 s of no voice: the counter goes 3, 2, 1, the cabin goes quiet, a heartbeat thump, then the splash.
 - **Name ending (2d.5):** the narration never says "Sully"; it only says "the captain". The last line asks for his name. The pinned comment asks the same.
 - **Second hook:** at about 60%, "The jet hits the water... and floats."
@@ -38,7 +38,7 @@ See `narration-for-voice.txt`.
 8. Cabin: the flight attendants shout "BRACE!"; passengers bend forward, heads down. The counter turns to 90 and the clicks get faster.
    - Then the silent beat: 3, 2, 1, black-blue hush, a heartbeat.
 9. A wide shot of the river: the jet skims in, a huge splash fan... and it floats, level on the water. Burst "IT FLOATS!"
-10. Icy water around the doors. Passengers in red life vests step onto the wings in a line. The counter is now people: 0 → 120.
+10. Icy water around the doors. Passengers in yellow life vests step onto the wings in a line. The counter is now people: 0 → 120.
 11. Ferries pull alongside with ropes and a rescue cradle. Inside, the captain walks down the empty aisle, looks left and right, and walks it again.
 12. All the passengers on a ferry deck under blankets. The counter lands on **155 / 155** with a bell. Burst "ALL ALIVE!"
 13. Today: a pilot in a training simulator; a clipboard "35 SAFETY RECOMMENDATIONS"; an engine on a test stand. Tag "TODAY".

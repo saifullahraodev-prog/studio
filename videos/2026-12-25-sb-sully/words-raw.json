@@ -1,0 +1,677 @@
+[
+ {
+  "word": "Both",
+  "start": 0.0,
+  "end": 0.28
+ },
+ {
+  "word": "engines",
+  "start": 0.28,
+  "end": 0.54
+ },
+ {
+  "word": "just",
+  "start": 0.54,
+  "end": 0.82
+ },
+ {
+  "word": "died.",
+  "start": 0.82,
+  "end": 1.16
+ },
+ {
+  "word": "You",
+  "start": 1.4,
+  "end": 1.46
+ },
+ {
+  "word": "have",
+  "start": 1.46,
+  "end": 1.64
+ },
+ {
+  "word": "208",
+  "start": 1.64,
+  "end": 2.46
+ },
+ {
+  "word": "seconds",
+  "start": 2.46,
+  "end": 2.74
+ },
+ {
+  "word": "and",
+  "start": 2.74,
+  "end": 3.08
+ },
+ {
+  "word": "a",
+  "start": 3.08,
+  "end": 3.2
+ },
+ {
+  "word": "city",
+  "start": 3.2,
+  "end": 3.46
+ },
+ {
+  "word": "below",
+  "start": 3.46,
+  "end": 3.78
+ },
+ {
+  "word": "you.",
+  "start": 3.78,
+  "end": 4.08
+ },
+ {
+  "word": "Two",
+  "start": 4.56,
+  "end": 4.7
+ },
+ {
+  "word": "minutes",
+  "start": 4.7,
+  "end": 4.92
+ },
+ {
+  "word": "after",
+  "start": 4.92,
+  "end": 5.28
+ },
+ {
+  "word": "takeoff,",
+  "start": 5.28,
+  "end": 5.74
+ },
+ {
+  "word": "Geese",
+  "start": 6.02,
+  "end": 6.24
+ },
+ {
+  "word": "smashed",
+  "start": 6.24,
+  "end": 6.64
+ },
+ {
+  "word": "into",
+  "start": 6.64,
+  "end": 7.02
+ },
+ {
+  "word": "both",
+  "start": 7.02,
+  "end": 7.4
+ },
+ {
+  "word": "engines.",
+  "start": 7.4,
+  "end": 7.8
+ },
+ {
+  "word": "155",
+  "start": 8.66,
+  "end": 9.22
+ },
+ {
+  "word": "people",
+  "start": 9.22,
+  "end": 9.52
+ },
+ {
+  "word": "on",
+  "start": 9.52,
+  "end": 9.72
+ },
+ {
+  "word": "board.",
+  "start": 9.72,
+  "end": 9.96
+ },
+ {
+  "word": "Silence.",
+  "start": 10.48,
+  "end": 10.8
+ },
+ {
+  "word": "The",
+  "start": 11.4,
+  "end": 11.5
+ },
+ {
+  "word": "co",
+  "start": 11.5,
+  "end": 11.7
+ },
+ {
+  "word": "-pilot",
+  "start": 11.7,
+  "end": 12.0
+ },
+ {
+  "word": "tries",
+  "start": 12.0,
+  "end": 12.28
+ },
+ {
+  "word": "a",
+  "start": 12.28,
+  "end": 12.54
+ },
+ {
+  "word": "restart.",
+  "start": 12.54,
+  "end": 12.78
+ },
+ {
+  "word": "Nothing.",
+  "start": 13.26,
+  "end": 13.52
+ },
+ {
+  "word": "The",
+  "start": 14.1,
+  "end": 14.2
+ },
+ {
+  "word": "tower",
+  "start": 14.2,
+  "end": 14.48
+ },
+ {
+  "word": "says,",
+  "start": 14.48,
+  "end": 14.84
+ },
+ {
+  "word": "turn",
+  "start": 15.02,
+  "end": 15.2
+ },
+ {
+  "word": "back.",
+  "start": 15.2,
+  "end": 15.46
+ },
+ {
+  "word": "Every",
+  "start": 15.82,
+  "end": 16.02
+ },
+ {
+  "word": "pilot's",
+  "start": 16.02,
+  "end": 16.46
+ },
+ {
+  "word": "rule,",
+  "start": 16.46,
+  "end": 16.62
+ },
+ {
+  "word": "get",
+  "start": 16.94,
+  "end": 17.08
+ },
+ {
+  "word": "to",
+  "start": 17.08,
+  "end": 17.26
+ },
+ {
+  "word": "a",
+  "start": 17.26,
+  "end": 17.38
+ },
+ {
+  "word": "runway.",
+  "start": 17.38,
+  "end": 17.6
+ },
+ {
+  "word": "The",
+  "start": 18.1,
+  "end": 18.22
+ },
+ {
+  "word": "captain",
+  "start": 18.22,
+  "end": 18.56
+ },
+ {
+  "word": "looks",
+  "start": 18.56,
+  "end": 18.9
+ },
+ {
+  "word": "at",
+  "start": 18.9,
+  "end": 19.14
+ },
+ {
+  "word": "the",
+  "start": 19.14,
+  "end": 19.24
+ },
+ {
+  "word": "city",
+  "start": 19.24,
+  "end": 19.48
+ },
+ {
+  "word": "and",
+  "start": 19.48,
+  "end": 19.88
+ },
+ {
+  "word": "says",
+  "start": 19.88,
+  "end": 20.06
+ },
+ {
+  "word": "one",
+  "start": 20.06,
+  "end": 20.34
+ },
+ {
+  "word": "word.",
+  "start": 20.34,
+  "end": 20.64
+ },
+ {
+  "word": "Unable.",
+  "start": 21.2,
+  "end": 21.6
+ },
+ {
+  "word": "Would",
+  "start": 22.12,
+  "end": 22.32
+ },
+ {
+  "word": "you",
+  "start": 22.32,
+  "end": 22.46
+ },
+ {
+  "word": "turn",
+  "start": 22.46,
+  "end": 22.66
+ },
+ {
+  "word": "back",
+  "start": 22.66,
+  "end": 22.9
+ },
+ {
+  "word": "or",
+  "start": 22.9,
+  "end": 23.16
+ },
+ {
+  "word": "land",
+  "start": 23.16,
+  "end": 23.46
+ },
+ {
+  "word": "the",
+  "start": 23.46,
+  "end": 23.64
+ },
+ {
+  "word": "jet",
+  "start": 23.64,
+  "end": 23.88
+ },
+ {
+  "word": "on",
+  "start": 23.88,
+  "end": 24.08
+ },
+ {
+  "word": "the",
+  "start": 24.08,
+  "end": 24.2
+ },
+ {
+  "word": "freezing",
+  "start": 24.2,
+  "end": 24.56
+ },
+ {
+  "word": "Hudson",
+  "start": 24.56,
+  "end": 24.88
+ },
+ {
+  "word": "River?",
+  "start": 24.88,
+  "end": 25.2
+ },
+ {
+  "word": "90",
+  "start": 25.78,
+  "end": 26.26
+ },
+ {
+  "word": "seconds",
+  "start": 26.26,
+  "end": 26.66
+ },
+ {
+  "word": "left.",
+  "start": 26.66,
+  "end": 26.98
+ },
+ {
+  "word": "Brace",
+  "start": 27.5,
+  "end": 27.8
+ },
+ {
+  "word": "for",
+  "start": 27.8,
+  "end": 28.04
+ },
+ {
+  "word": "impact.",
+  "start": 28.04,
+  "end": 28.32
+ },
+ {
+  "word": "The",
+  "start": 30.38,
+  "end": 30.98
+ },
+ {
+  "word": "jet",
+  "start": 30.98,
+  "end": 31.24
+ },
+ {
+  "word": "hits",
+  "start": 31.24,
+  "end": 31.54
+ },
+ {
+  "word": "the",
+  "start": 31.54,
+  "end": 31.78
+ },
+ {
+  "word": "water",
+  "start": 31.78,
+  "end": 32.06
+ },
+ {
+  "word": "and",
+  "start": 32.06,
+  "end": 32.34
+ },
+ {
+  "word": "floats.",
+  "start": 32.34,
+  "end": 32.62
+ },
+ {
+  "word": "Icy",
+  "start": 33.04,
+  "end": 33.44
+ },
+ {
+  "word": "water",
+  "start": 33.44,
+  "end": 33.74
+ },
+ {
+  "word": "pours",
+  "start": 33.74,
+  "end": 34.24
+ },
+ {
+  "word": "in.",
+  "start": 34.24,
+  "end": 34.4
+ },
+ {
+  "word": "People",
+  "start": 34.82,
+  "end": 35.02
+ },
+ {
+  "word": "climb",
+  "start": 35.02,
+  "end": 35.34
+ },
+ {
+  "word": "out",
+  "start": 35.34,
+  "end": 35.58
+ },
+ {
+  "word": "onto",
+  "start": 35.58,
+  "end": 35.74
+ },
+ {
+  "word": "the",
+  "start": 35.74,
+  "end": 35.88
+ },
+ {
+  "word": "wings.",
+  "start": 35.88,
+  "end": 36.16
+ },
+ {
+  "word": "Ferries",
+  "start": 36.56,
+  "end": 37.08
+ },
+ {
+  "word": "race",
+  "start": 37.08,
+  "end": 37.4
+ },
+ {
+  "word": "in.",
+  "start": 37.4,
+  "end": 37.7
+ },
+ {
+  "word": "The",
+  "start": 38.12,
+  "end": 38.16
+ },
+ {
+  "word": "captain",
+  "start": 38.16,
+  "end": 38.5
+ },
+ {
+  "word": "checks",
+  "start": 38.5,
+  "end": 38.8
+ },
+ {
+  "word": "a",
+  "start": 38.8,
+  "end": 39.02
+ },
+ {
+  "word": "sinking",
+  "start": 39.02,
+  "end": 39.3
+ },
+ {
+  "word": "cabin",
+  "start": 39.3,
+  "end": 39.68
+ },
+ {
+  "word": "twice.",
+  "start": 39.68,
+  "end": 40.02
+ },
+ {
+  "word": "All",
+  "start": 40.74,
+  "end": 40.96
+ },
+ {
+  "word": "155",
+  "start": 40.96,
+  "end": 42.18
+ },
+ {
+  "word": "survive.",
+  "start": 42.18,
+  "end": 42.56
+ },
+ {
+  "word": "And",
+  "start": 43.12,
+  "end": 43.34
+ },
+ {
+  "word": "that's",
+  "start": 43.34,
+  "end": 43.58
+ },
+ {
+  "word": "why",
+  "start": 43.58,
+  "end": 43.74
+ },
+ {
+  "word": "today,",
+  "start": 43.74,
+  "end": 44.04
+ },
+ {
+  "word": "flying",
+  "start": 44.34,
+  "end": 44.62
+ },
+ {
+  "word": "is",
+  "start": 44.62,
+  "end": 44.94
+ },
+ {
+  "word": "safer.",
+  "start": 44.94,
+  "end": 45.24
+ },
+ {
+  "word": "Those",
+  "start": 45.8,
+  "end": 45.96
+ },
+ {
+  "word": "208",
+  "start": 45.96,
+  "end": 46.8
+ },
+ {
+  "word": "seconds",
+  "start": 46.8,
+  "end": 47.14
+ },
+ {
+  "word": "led",
+  "start": 47.14,
+  "end": 47.46
+ },
+ {
+  "word": "to",
+  "start": 47.46,
+  "end": 47.64
+ },
+ {
+  "word": "35",
+  "start": 47.64,
+  "end": 48.14
+ },
+ {
+  "word": "safety",
+  "start": 48.14,
+  "end": 48.6
+ },
+ {
+  "word": "recommendations.",
+  "start": 48.6,
+  "end": 49.28
+ },
+ {
+  "word": "Hollywood",
+  "start": 49.8,
+  "end": 50.22
+ },
+ {
+  "word": "made",
+  "start": 50.22,
+  "end": 50.5
+ },
+ {
+  "word": "a",
+  "start": 50.5,
+  "end": 50.58
+ },
+ {
+  "word": "movie",
+  "start": 50.58,
+  "end": 50.82
+ },
+ {
+  "word": "about",
+  "start": 50.82,
+  "end": 51.04
+ },
+ {
+  "word": "those",
+  "start": 51.04,
+  "end": 51.28
+ },
+ {
+  "word": "208",
+  "start": 51.28,
+  "end": 52.0
+ },
+ {
+  "word": "seconds.",
+  "start": 52.0,
+  "end": 52.34
+ },
+ {
+  "word": "Do",
+  "start": 52.72,
+  "end": 52.86
+ },
+ {
+  "word": "you",
+  "start": 52.86,
+  "end": 53.06
+ },
+ {
+  "word": "know",
+  "start": 53.06,
+  "end": 53.22
+ },
+ {
+  "word": "the",
+  "start": 53.22,
+  "end": 53.34
+ },
+ {
+  "word": "captain's",
+  "start": 53.34,
+  "end": 53.78
+ },
+ {
+  "word": "name?",
+  "start": 53.78,
+  "end": 53.94
+ }
+]

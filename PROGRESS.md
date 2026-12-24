@@ -877,4 +877,9 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
   a silent climax beat, "do you know his name?" ending. Applies from Short #26.
 - Short #26 Flight 1549 ("208 seconds", New York 2009, film *Sully*), playlist "Would you?": owner picked it from 3 pitches.
   Script + fact check (Wikipedia, NTSB, FAA, Newsweek, CBS, AIN) in `videos/2026-12-25-sb-sully/`; 14 beats, 149 words + 2 s silence.
-  Red seconds counter 208 -> 0, then people 0 -> 155; the captain is never named, the last line asks for his name. Waiting for the voice.
+  Red seconds counter 208 -> 0, then people 0 -> 155; the captain is never named, the last line asks for his name.
+  Voice 52.1 s + a 2 s silence inserted after "Brace for impact." (54.4 s). `engine/stick/sully.tsx` (14 shots, v14 cast, new "pilot" cap in
+  `char.tsx`) + `sully-kit.tsx` (counter, winter sky, skyline, Hudson, generic jet, geese, feathers, cockpit with engine dials, thrust
+  levers, side-stick, cabin + seat rows, control tower, red arrow, runway, choice map, ferry, blanket, vest, checklist, restart button,
+  simulator, clipboard, cinema, clapper, "?"), prop sheet + cover in `sully-props.tsx`. Music bed `audio/music/sully-mix-tension-to-orchestral.mp3`
+  (Pixabay tension -> silence -> orchestral lift on "floats") at half level; a no-music copy for a trending sound.
