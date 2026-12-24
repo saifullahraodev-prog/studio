@@ -255,7 +255,8 @@ const groundY = (x: number) => {
 export const groundAt = groundY;
 /** the gun sweeps the crater lip (where they hide); in shots it can be re-aimed at him */
 export const FIELD_AIM: Pt = [CRATER_X + 380, F11 - 20], FIELD_GUN: Pt = muzzleOf(TOWER_X, groundY(TOWER_X) + 4, 1, FIELD_AIM);
-export const SetFieldCharge: React.FC<P> = ({ f = 0, id = "fc" }) => {
+/** aim = where the tower gun points this frame; ruined = after the grenade; guns = tower tracers on/off */
+export const SetFieldCharge: React.FC<P & { aim?: Pt; ruined?: boolean; guns?: boolean }> = ({ f = 0, id = "fc", aim = FIELD_AIM, ruined, guns = true }) => {
   const r = rng(303), xs = Array.from({ length: 136 }, (_, i) => FX0 + (i / 135) * (FX1 - FX0));
   const gd = `M${FX0},${FY1} ` + xs.map((x) => `L${x.toFixed(0)},${groundY(x).toFixed(1)}`).join(" ") + ` L${FX1},${FY1} Z`;
   return (
@@ -279,11 +280,11 @@ export const SetFieldCharge: React.FC<P> = ({ f = 0, id = "fc" }) => {
       <Tank x={TANK_X} y={groundY(TANK_X) + 10} s={0.82} f={f} />
       {/* wire, then the sandbag wall at the foot of the tower */}
       <Wire x0={WIRE_X0} x1={WIRE_X0 + 520} y={groundY(WIRE_X0 + 260) + 6} n={3} />
-      <Sandbags x={BAGS_X - 240} y={groundY(BAGS_X) + 6} rows={3} n={5} s={1.05} />
-      <MGTower x={TOWER_X} y={groundY(TOWER_X) + 4} s={1} f={f} aim={FIELD_AIM} />
+      <Sandbags x={BAGS_X - 300} y={groundY(BAGS_X) + 6} rows={5} n={7} s={1.05} />
+      <MGTower x={TOWER_X} y={groundY(TOWER_X) + 4} s={1} f={f} aim={aim} ruined={ruined} firing={guns} />
       <Rubble seed={51} x0={FX0} x1={FX1} y0={F11 + 20} y1={F11 + 520} n={160} s={1.2} />
       {/* rounds from the tower raking the field toward the crater */}
-      <Tracers a={FIELD_GUN} b={FIELD_AIM} f={f} n={6} w={7} seed={9} />
+      {guns && !ruined && <Tracers a={muzzleOf(TOWER_X, groundY(TOWER_X) + 4, 1, aim)} b={aim} f={f} n={6} w={7} seed={9} />}
     </g>
   );
 };

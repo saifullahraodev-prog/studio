@@ -16,11 +16,11 @@ export const LETTER_LINE = "You're going to be a dad.";
 
 /* ---------- the envelope (~16 x 11 cm = 45 x 31 px) ---------- */
 /** origin = its centre. open 0..1 = the flap torn open (and the photo's corner showing at 1) */
-export const Envelope: React.FC<{ x?: number; y?: number; r?: number; s?: number; open?: number; worn?: boolean }> = ({ x = 0, y = 0, r = 0, s = 1, open = 0, worn }) => (
+export const Envelope: React.FC<{ x?: number; y?: number; r?: number; s?: number; open?: number; worn?: boolean; peek?: boolean }> = ({ x = 0, y = 0, r = 0, s = 1, open = 0, worn, peek = true }) => (
   <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
     <rect x={-23} y={-15.5} width={46} height={31} rx={1.5} fill={worn ? "#e2d6bd" : PAPER} {...ink(1.6)} />
     {open < 0.5 ? <path d="M-23,-15.5 L0,2 L23,-15.5" fill="none" stroke={PAPER_D} strokeWidth={1.4} />
-      : <g><path d="M-23,-15.5 L-14,-17 L-8,-15 L-2,-18 L5,-15.5 L12,-17.5 L23,-15.5" fill="none" stroke={INK} strokeWidth={1.2} /><rect x={-17} y={-21} width={22} height={14} fill="#16181b" stroke="#e8e8e8" strokeWidth={1.4} transform="rotate(-8)" /></g>}
+      : <g><path d="M-23,-15.5 L-14,-17 L-8,-15 L-2,-18 L5,-15.5 L12,-17.5 L23,-15.5" fill="none" stroke={INK} strokeWidth={1.2} />{peek && <rect x={-17} y={-21} width={22} height={14} fill="#16181b" stroke="#e8e8e8" strokeWidth={1.4} transform="rotate(-8)" />}</g>}
     <path d="M-23,15.5 L-4,0 M23,15.5 L4,0" stroke={PAPER_D} strokeWidth={1} />
     {/* her writing on the front + a stamp */}
     <path d="M-12,4 q3,-2 6,0 t6,0 t6,0 M-10,9 q3,-2 6,0 t6,0" stroke={PEN} strokeWidth={0.9} fill="none" />

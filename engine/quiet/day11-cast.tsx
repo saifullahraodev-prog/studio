@@ -40,12 +40,12 @@ export const FaceBits: React.FC<{ face: Face11; t?: number }> = ({ face, t = 0 }
 );
 
 /* ---------- a figure: look + helmet + face + optional pocket photo ---------- */
-type FigP = { x: number; y: number; s?: number; flip?: boolean; lean?: number; tilt?: number; face?: Face11; t?: number; armF?: Arm; armB?: Arm; holdF?: React.ReactNode; holdB?: React.ReactNode; legsCustom?: React.ComponentProps<typeof Stick>["legsCustom"]; legs?: React.ComponentProps<typeof Stick>["legs"]; photo?: boolean; footRoll?: boolean };
+type FigP = { x: number; y: number; s?: number; flip?: boolean; lean?: number; tilt?: number; face?: Face11; t?: number; armF?: Arm; armB?: Arm; holdF?: React.ReactNode; holdB?: React.ReactNode; legsCustom?: React.ComponentProps<typeof Stick>["legsCustom"]; legs?: React.ComponentProps<typeof Stick>["legs"]; photo?: boolean; footRoll?: boolean; holdM?: React.ReactNode; eye?: Eye };
 const Fig: React.FC<FigP & { look: Look; helmet: string; helmetC: string; net?: boolean; faceless?: boolean }> = ({ look, helmet, helmetC, net, faceless, face = "calm", t = 0, photo, ...p }) => {
   const f = FACE[face], off = (p.legsCustom as { off?: number } | undefined)?.off ?? 0;
   return (
     <g>
-      <Stick {...p} look={{ ...look, hair: helmetC }} hairD={helmet} eye={faceless ? "none" : f.eye} brow={faceless ? undefined : f.brow} holdM={photo ? <PocketPhoto /> : undefined} />
+      <Stick {...p} look={{ ...look, hair: helmetC }} hairD={helmet} eye={faceless ? "none" : (p.eye ?? f.eye)} brow={faceless ? undefined : f.brow} holdM={<g>{p.holdM}{photo && <PocketPhoto />}</g>} />
       <OnHead x={p.x} y={p.y} s={p.s} flip={p.flip} lean={p.lean} tilt={p.tilt} off={off}>
         {net && <g stroke="#3a3f37" strokeWidth={2} opacity={0.8}>{[-30, -10, 10, 30].map((xx) => <path key={xx} d={`M${xx},-516 L${xx + 14},-446`} />)}<path d="M-50,-470 Q8,-490 62,-470 M-56,-490 Q8,-510 56,-492" fill="none" /></g>}
         {net && <path d="M-40,-438 Q-6,-392 40,-396" stroke="#2a2d29" strokeWidth={4} fill="none" />}
