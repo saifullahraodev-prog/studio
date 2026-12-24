@@ -69,6 +69,29 @@ spy, Titanic nurse, emus: 43-66%) whose top viewers were 13-17. Hashtags made no
 6. ⚙ **Lint:** 8-14 beats, 110-155 words (fails above 155 ≈ 58 s at the owner's ~2.65 words/s), hook ≤ 20 words,
    warns if the hook ends on an outcome word (lost / won / died / survived / saved / failed).
 
+## 2d. The counter recipe (owner-shared viral reference 2026-12-24, applies from Short #26)
+Reference: "He went to war without a gun. He saved about 75 men." (Unsaid Stories, `youtube.com/watch?v=6kWH96p2z8o`).
+We could only confirm the title, not its numbers, so these are rules to test, not proven ones.
+It uses five mechanics. We already have the cold-open stakes (2) and the payoff line (2c.4). We now add:
+1. **A rule the hero refuses to break, said by beat 2.** Example: "I won't touch a gun."
+   - It gives the story its motive and the viewer a side to take. For "Would you?" Shorts, the rule is the dilemma.
+2. **A live on-screen counter for the whole middle.** It shows lives saved, seconds left, altitude, attempts or money.
+   - Each tick gets its own sound (a click, a thud or a bell) and a small pop.
+   - It turns the story into a progress bar, so the viewer stays to see the final number.
+   - The counter speeds up into the climax.
+   - The final number is the "second hook" from section 3.
+3. **One accent colour.** The counter and the one key object share a single strong colour (red or yellow) that nothing else uses.
+   - The v14 art and the light presets stay as they are. A full black-and-white look would be a look change, so it needs the owner's OK first.
+4. **One beat with no voice at the climax**, 1.5-2.5 s long. Only sound effects and the counter play.
+   - Words stay at 110-155 (2c), so trim one explaining line to make room.
+5. **End on a "do you know who?" question instead of pick-a-side.**
+   - The famous name, or the film, is held back until the last line or left for the comments.
+   - Example: "Do you know his name? 👇"
+   - This tests the comment problem in section 8: pick-a-side and "would you" endings got about 0 comments.
+   - People comment a name they know quickly, because it shows they knew it.
+   - The pinned comment says the same.
+What stays: 2c (the object or the act doing the impossible, hands at frame 0, no date in the first 3 s, line 1 leaves the "how?" open) and the 60 s cap.
+
 ## 3. Length and pacing
 - ⚙ **(relaxed by 2b) 9-10 beats, 100-122 words, about 42 s, read fast** was the old rule; now 40-90 s if the story has an arc. One idea per beat; cut any line that only explains.
   Short #15 read at 2.3 words/s and felt slow: the aim is 2.6+. If the voice comes in slower, speed it up to at most 1.1x
