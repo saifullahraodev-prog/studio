@@ -15,6 +15,7 @@ import { Stick } from "./day01-cast";
 import { SetHook, HookLight11, HOOK_GUN, NestWall, NEST_X, Tank, SetCrater, CraterLight11, Truck, MGTower, muzzleOf, SetFieldCharge, FieldLight11, Flames, Tracers, groundAt, TOWER_X, BAGS_X, CRATER_X, TANK_X, FIRE11 } from "./day11-sets";
 import { Envelope, Letter, Ultrasound, Rifle11, Magazine, Grenade, GrenadePin } from "./day11-props";
 import { EndingShot } from "./day11-end";
+import { FlashShot, FLASH_S } from "./day11-flash";
 import { Hero11, Mate11, Enemy11, CROUCH, KNEEL, AIM_F, AIM_B, THROW_F, THROW_B, RifleReversed, type Face11 } from "./day11-cast";
 
 type P = [number, number]; type Arm = [P, P]; type Legs = { F: [P, P]; B: [P, P]; off: number }; type Cam = { s: number; cx: number; cy: number };
@@ -811,6 +812,18 @@ const FakeDeath: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
+/** part 1 with the flashback cut in (owner 2026-12-25): his letter comes up (to 7.4) -> SHE WRITES IT (3.6 s) -> back on him
+ *  reading it close (letter time 8.0-9.2; the last second of the old clip dropped to keep the film under 60 s) */
+const FL_IN = 7.4, FL_BACK = 8.0, LET_END = 9.2;
+export const LETTER2_S = FL_IN + FLASH_S + (LET_END - FL_BACK);
+const LetterCut: React.FC<{ f: number }> = ({ f }) => {
+  const T = f / 30;
+  if (T < FL_IN) return <LetterShot f={f} />;
+  if (T < FL_IN + FLASH_S) return <FlashShot f={(T - FL_IN) * 30} />;
+  const lt = FL_BACK + (T - FL_IN - FLASH_S);
+  return <AbsoluteFill><LetterShot f={lt * 30} /><AbsoluteFill style={{ background: "#fff8ec", opacity: Math.max(0, 1 - (T - FL_IN - FLASH_S) / 0.25) * 0.6 }} /></AbsoluteFill>;
+};
+
 /* ================= hook options (owner 2026-12-25: "a starting image for all the hooks so I can decide") ================= */
 const HookCap: React.FC = () => <text x={540} y={330} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={66} fill="#ffffff" stroke={INK} strokeWidth={9} paintOrder="stroke">Pinned down. No way out.</text>;
 /** A: the convoy road under fire, his squad crouched behind the burning lead truck */
@@ -872,6 +885,7 @@ const HookB: React.FC<{ f: number }> = ({ f }) => { const T = f / 30, capO = Mat
 
 export const D11M: { id: string; frames: number; el: React.FC<{ f: number }> }[] = [
   { id: "letter", frames: 306, el: LetterShot },
+  { id: "letter2", frames: 366, el: LetterCut },
   { id: "lockin", frames: 171, el: LockIn },
   { id: "charge", frames: 165, el: Charge },
   { id: "grenade", frames: 228, el: GrenadeShot },

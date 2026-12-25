@@ -150,7 +150,7 @@ ring = ring[:, None] * env(N, [(0, 0), (SHELL + .15, 0), (SHELL + .7, 1), (O_FD 
 bus(HERO); cry = snd("baby_cry")[:int(4.2 * SR)]; put(low(cry, 2500) * env(len(cry), [(0, 0), (.6, .6), (2.6, 1), (3.6, .6), (4.2, 0)]), O_FD + 7.25, .55); bus(BG)
 # ---------------- 7 hospital (45.27-57.77): room tone, the doors, the chair, his cane, the cane drop, the hug
 E = O_END
-bed("office_room", E + .1, TOTAL - .2, .16, 1.4, 1.6)
+# no room tone: office_room.wav has people talking in it (owner v2)
 clip("door_open", E + 1.25, .9, .38)
 clip("door_close", E + 6.0, .9, .25)
 clip("cloth", E + 4.3, .5, .25)
@@ -182,7 +182,7 @@ if has:
     S0 = 39.36 - O_LOCK
     lay(0, S0, SHELL + .03, .05, .04)                   # cut dead on the shell
     # the hospital: the soft part again (song 30.10), one bar repeated so it ends before the next drop
-    lay(E + .7, 30.10, E + .7 + 3.37 + .06, .6, .12); lay(E + .7 + 3.37 - .06, 31.595 - .06, TOTAL, .12, 0)
+    # no music after the white flash (owner v2)
     full = env(N, [(0, .8), (2.4, .8), (3.2, .5), (L + 4.6, .48), (L + 5.2, .40), (O_LOCK - .5, .36), (O_LOCK - .02, .3), (O_LOCK, 1.3), (SHELL, 1.25), (SHELL + .01, 0),
                    (E + .7, 0), (E + 2.0, 1.0), (E + 8.3, 1.05), (E + 9.0, 1.4), (E + 10.6, 1.4), (TOTAL - .25, 0), (TOTAL, 0)])
     dull = env(N, [(0, .0), (2.4, .0), (3.2, .35), (L + 5.2, .65), (O_LOCK - .02, .65), (O_LOCK, 0), (E + .7, 0), (E + .71, .6), (E + 8.3, .45), (E + 9.0, .2), (TOTAL, .2)])
