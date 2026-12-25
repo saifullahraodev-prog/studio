@@ -731,11 +731,11 @@ const Assault: React.FC<{ f: number }> = ({ f }) => {
 const FakeDeath: React.FC<{ f: number }> = ({ f }) => {
   const t = f / 30;
   const fin = collapseAt(9), deck = towerXf(PLAT4, fin.rotD, fin.skD);
-  const B0 = 0.75;                                                                  // the shell lands
+  const B0 = 0.75;                                                                  // v3 (owner): a late enemy's shot hits him (was a shell)
   const HX = 4250, HY = groundAt(HX) + NL;
   // him: kneeling (end of part 5) -> rises (0.3-0.65) -> thrown on his back (B0..B0+0.45) -> still
   const thr = io(seg(t, B0, B0 + 0.45)), down = t >= B0 + 0.45;
-  const rotD = -82 * thr, dx = -150 * sm(seg(t, B0, B0 + 0.5)), lift = -70 * Math.sin(Math.PI * Math.min(1, thr)) * (down ? 0 : 1);
+  const rotD = -82 * thr, dx = -70 * sm(seg(t, B0, B0 + 0.5)), lift = 0 * (down ? 0 : 1);   // knocked back by the round, falls on his back
   const LIEH: Legs = { F: [[18, -110], [40, 0]], B: [[-6, -108], [-4, 2]], off: 0 };
   const legs = t < 0.3 ? (KNEEL as Legs) : t < B0 ? ll(KNEEL as Legs, STAND, sm(seg(t, 0.3, 0.65))) : ll(STAND, LIEH, thr);
   // his near arm: rifle grip -> flung -> at his side -> to the pocket -> draws the photo up over his chest -> falls open
@@ -764,8 +764,15 @@ const FakeDeath: React.FC<{ f: number }> = ({ f }) => {
   const ph: P = t < 5.85 ? add(handW, [6, -6]) : lp(add(world(OPEN[1]), [6, -6]), mud, io(slip));
   const phR = t < 5.85 ? -8 + rotD * 0.1 + trem[0] * 0.6 : lerp(-8 + rotD * 0.1, 14, slip);
   // the rifle flies out of his hands
-  const rk = seg(t, B0, B0 + 0.7);
-  const rifle = t < B0 ? null : <Rifle11 x={HX + 60 + 300 * rk} y={HY - 330 + 316 * rk - 260 * Math.sin(Math.PI * rk)} r={-18 + 198 * sm(rk)} />;
+  const rk = seg(t, B0, B0 + 0.55);
+  const rifle = t < B0 ? null : <Rifle11 x={HX + 40 + 130 * rk} y={HY - 330 + 316 * rk - 70 * Math.sin(Math.PI * rk)} r={-18 + 198 * sm(rk)} />;
+  // the late enemy: runs in from the right (0-0.5), stops, shoulders his rifle (0.5-0.68), fires (B0); the teammate's burst (1.05-1.23) drops him (1.25)
+  const LX0 = HX + 1150, LXS = HX + 560, lRunE = 0.5, lx = t < lRunE ? LX0 + (LXS - LX0) * (t / lRunE) : LXS, ly = groundAt(lx) + NL * 0.45;
+  const lrc = runCycle(((Math.min(t, lRunE)) * (LX0 - LXS) / lRunE) / runStride(0.85), 0.85), lAim = sm(seg(t, 0.5, 0.66)), EH = 1.25, lFall = 88 * io(seg(t, EH, EH + 0.4));
+  const lFire = t >= B0 && t < B0 + 0.07 ? 1 : 0, lMz: P = [lx - 150, ly - 300], hitPt: P = [HX + 20, HY - 280];
+  const MB = [1.05, 1.14, 1.23], mMz: P = [3060 + 150, groundAt(3060) - 305];
+  const mFire = MB.some((q) => t >= q && t < q + 0.06) ? 1 : 0;
+
   // blood: a small patch spreading on his side (no wound shown)
   const bl = sm(seg(t, 1.6, 5.5));
   // the teammate: kneeling by the tank line (end of part 5) -> runs to him (3.2-5.0) -> drops to his knees, hand on his chest
@@ -780,9 +787,9 @@ const FakeDeath: React.FC<{ f: number }> = ({ f }) => {
   const wide: Cam = { s: 0.48, cx: 4060, cy: 1150 }, close: Cam = { s: 1.2, cx: HX + dx - 340, cy: HY - 120 };
   const cam = lc(wide, close, io(seg(t, 1.3, 3.5)));   // close in time to see the struggle
   const camFar: Cam = { s: lerp(cam.s, 0.5, 0.6), cx: 3000 + (cam.cx - 3000) * 0.88, cy: 1100 + (cam.cy - 1100) * 0.9 };
-  const sk = shake(t, B0, 26, 0.7);
+  const sk = add(shake(t, B0, 9, 0.3), shake(t, EH, 4, 0.2));
   const ring = c01(seg(t, B0, B0 + 0.3)) * (1 - 0.4 * seg(t, 6.0, 6.8));        // the ringing silence: the world drains
-  const white = Math.max(flash(t, B0, 0.35), sm(seg(t, 7.2, 8.3)));
+  const white = sm(seg(t, 7.2, 8.3));
   const EN = [{ x0: 5000, th: 2.0, tIn: 0.9 }, { x0: 4470, th: 2.75, tIn: 99 }, { x0: 5150, th: 3.5, tIn: 2.4 }];
   const wvk = { willChange: "transform" } as const;
   return (
@@ -804,11 +811,19 @@ const FakeDeath: React.FC<{ f: number }> = ({ f }) => {
         <Contact x={mx + 10} y={my} o={0.45} />
         <LitA id="c6m" s={cam.s}><g style={wvk}><Mate11 x={mx} y={my} face={t < mGo ? "locked" : t < mEnd ? "shout" : "fear"} t={t} lean={mRun ? mrc.lean + 6 : lerp(-4, 22, mKn)} legsCustom={mLegs as never} footRoll={mRun}
           armF={t < mEnd ? AIM_F : la(AIM_F, [[110, -300], [190, -262]], mReach)} armB={t < mEnd ? AIM_B : la(AIM_B, [[60, -300], [150, -250]], mReach)}
-          holdF={t < mEnd + 0.1 ? <Rifle11 x={64} y={-318} r={mRun ? -34 : -6} /> : undefined} /></g></LitA>
+          holdF={t < mEnd + 0.1 ? <Rifle11 x={64} y={-318} r={mRun ? -34 : -6} fire={mFire} /> : undefined} /></g></LitA>
         {t >= mEnd + 0.1 && <Rifle11 x={mx - 60} y={my - 14} r={176} />}
-        {/* the shell */}
-        <ShellBurst x={HX + 230} y={HY - 4} t={t - B0} s={1.0} seed={23} />
-        {t >= B0 && t < B0 + 0.3 && <Light id="c6b" x={HX + 230} y={HY - 120} rx={900} ry={700} c="#fff0c8" o={0.6 * (1 - seg(t, B0, B0 + 0.3))} />}
+        {/* the late enemy: in, aim, the shot; then the teammate's burst takes him down */}
+        {t < EH + 3 && <LitA id="c6l" s={cam.s}><g transform={`rotate(${lFall} ${lx} ${ly})`}>
+          <Enemy11 x={lx} y={ly} flip lean={t < lRunE ? lrc.lean : lFall > 0 ? 0 : 4} legsCustom={(t < lRunE ? lrc.legs : STAND) as never} footRoll={t < lRunE}
+            armF={lAim > 0 && lFall < 20 ? AIM_F : [[20, -330], [50, -400]]} armB={lAim > 0 && lFall < 20 ? AIM_B : [[-20, -340], [-60, -400]]}
+            holdF={lFall < 20 ? <Rifle11 x={64} y={-318} r={lerp(-40, -4, lAim)} fire={lFire} /> : undefined} /></g></LitA>}
+        {lFall >= 20 && <Rifle11 x={lx - 120} y={ly - 10} r={170} />}
+        {t >= B0 && t < B0 + 0.09 && <g><path d={`M${lMz[0]},${lMz[1]} L${hitPt[0]},${hitPt[1]}`} stroke="#ffe7a8" strokeWidth={7} strokeLinecap="round" opacity={0.9} />
+          <circle cx={lMz[0]} cy={lMz[1]} r={26} fill="#ffd27a" opacity={0.9} /><Light id="c6mf" x={lMz[0]} y={lMz[1]} rx={420} ry={360} c={FIRE11} o={0.5} /></g>}
+        {MB.map((q, k) => t >= q && t < q + 0.08 ? <g key={k}><path d={`M${mMz[0]},${mMz[1]} L${lx - 20},${ly - 300 + 20 * k}`} stroke="#ffe7a8" strokeWidth={6} strokeLinecap="round" opacity={0.85} />
+          <circle cx={mMz[0]} cy={mMz[1]} r={22} fill="#ffd27a" opacity={0.9} /></g> : null)}
+        {t >= EH && t < EH + 0.25 && <g opacity={1 - seg(t, EH, EH + 0.25)}>{[0, 1, 2, 3].map((k) => <circle key={k} cx={lx - 10 + 14 * k} cy={ly - 300 - 10 * k} r={6 + 3 * k} fill="#d8d2c6" />)}</g>}
         {rifle}
         {/* him */}
         <Contact x={HX + dx + (down ? -180 : 20)} y={HY} w={down ? 260 : 110} o={0.45} />
@@ -819,7 +834,7 @@ const FakeDeath: React.FC<{ f: number }> = ({ f }) => {
         </g></LitA>
         {photoOut && <Ultrasound x={ph[0]} y={ph[1]} r={phR} s={1.6} />}
         {/* settling dust over him */}
-        {t >= B0 && t < B0 + 3 && <g opacity={0.7 * (1 - seg(t, B0 + 0.6, B0 + 3))}>{[0, 1, 2, 3, 4].map((k) => <circle key={k} cx={HX + 120 - k * 120} cy={HY - 40 - 90 * seg(t, B0, B0 + 3) - 20 * k} r={50 + 80 * seg(t, B0, B0 + 3)} fill="#5a5856" />)}</g>}
+        {t >= B0 && t < B0 + 0.25 && <g opacity={1 - seg(t, B0, B0 + 0.25)}>{[0, 1, 2].map((k) => <circle key={k} cx={hitPt[0] - 20 - 16 * k} cy={hitPt[1] + 6 * k} r={5 + 3 * k} fill={BLOOD} />)}</g>}
       </SideCam><FieldLight11 f={f} />
       <Vignette id="c6v" v={0.42 + 0.2 * ring} />
       {/* ringing silence: colour drains a little */}
