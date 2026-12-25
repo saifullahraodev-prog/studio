@@ -119,7 +119,7 @@ const LetterShot: React.FC<{ f: number }> = ({ f }) => {
   const envAt: P = t < 3.6 ? fH : lp(fH, [58, -338], hold);
   // what is in his hands: envelope (3.2-4.9) -> photo in the front hand, envelope in the back hand (4.9-6.9) -> the letter (6.9-)
   const photoAt: P = lp(add(HOLD_ENV_B[1], [-2, -20]), PHOTO_H, photoOut);
-  const holdF = t < 3.2 ? undefined : t < 4.9 ? <Envelope x={envAt[0]} y={envAt[1]} s={1.15} r={-6} open={t > 4.72 ? 1 : 0} peek={t > 4.75} />
+  const holdF = t < 3.2 ? undefined : t < 4.9 ? <Envelope x={envAt[0]} y={envAt[1]} s={1.15} r={-3} open={t > 4.72 ? 1 : 0} peek={t > 4.75} />
     : t < 6.9 ? <Ultrasound x={photoAt[0]} y={photoAt[1] - 6} s={1.1} r={lerp(-6, -12, photoOut)} />
     : <Letter x={lerp(LETTER_F[0], 62, 1) - 4} y={lerp(-330, -352, letterUp)} s={1.12} r={-4} />;
   const holdB = t >= 4.9 && t < 6.8 ? <Envelope x={bH[0] - 2} y={bH[1] + 4} s={1.15} r={-20} open={1} peek={false} /> : undefined;
@@ -131,7 +131,9 @@ const LetterShot: React.FC<{ f: number }> = ({ f }) => {
   const W0: Cam = { s: 1.02, cx: 540, cy: 1330 }, C1: Cam = { s: 2.2, cx: HERO_AT[0] + 40, cy: HERO_AT[1] - 260 };
   const heroPt = (v: P): P => [HERO_AT[0] + v[0] * S1, HERO_AT[1] + v[1] * S1];
   const C2: Cam = { s: 4.6, cx: heroPt([46, -396])[0], cy: heroPt([46, -396])[1] }, C3: Cam = { s: 5.2, cx: heroPt([56, -366])[0], cy: heroPt([56, -366])[1] };
-  const cam = lc(lc(lc(W0, C1, io(seg(t, 2.3, 3.6))), C2, io(seg(t, 4.8, 5.8))), C3, io(seg(t, 7.0, 8.0)));
+  // CE: close on the envelope while he reads the front, so "From your wife" reads clearly (owner 2026-12-25)
+  const CE: Cam = { s: 6.0, cx: heroPt([38, -292])[0], cy: heroPt([38, -292])[1] };
+  const cam = lc(lc(lc(lc(W0, C1, io(seg(t, 2.3, 3.5))), CE, io(seg(t, 3.5, 3.95))), C2, io(seg(t, 4.5, 5.3))), C3, io(seg(t, 7.0, 8.0)));
   const sk = HITS.reduce<P>((acc, h) => add(acc, shake(t, h, 10, 0.3)), [0, 0]);
   return (
     <Svg><g transform={`translate(${sk[0]} ${sk[1]}) translate(540 960) scale(1.04) translate(-540 -960)`}><SideCam {...cam}><PitSection f={f} id="p1" />

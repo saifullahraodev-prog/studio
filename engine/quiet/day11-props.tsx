@@ -23,7 +23,7 @@ export const Envelope: React.FC<{ x?: number; y?: number; r?: number; s?: number
       : <g><path d="M-23,-15.5 L-14,-17 L-8,-15 L-2,-18 L5,-15.5 L12,-17.5 L23,-15.5" fill="none" stroke={INK} strokeWidth={1.2} />{peek && <rect x={-17} y={-21} width={22} height={14} fill="#16181b" stroke="#e8e8e8" strokeWidth={1.4} transform="rotate(-8)" />}</g>}
     <path d="M-23,15.5 L-4,0 M23,15.5 L4,0" stroke={PAPER_D} strokeWidth={1} />
     {/* her writing on the front + a stamp */}
-    <text x={-2} y={7} textAnchor="middle" fontFamily={HAND} fontWeight={600} fontSize={6.4} fill={PEN} transform="rotate(-3)">From your wife</text>
+    <text x={-2} y={7} textAnchor="middle" fontFamily={HAND} fontWeight={600} fontSize={7.6} fill={PEN} transform="rotate(-3)">From your wife</text>
     <rect x={13} y={-12} width={7} height={8} fill="#9aa3ad" stroke="#59616a" strokeWidth={0.6} />
     {worn && <g stroke="#b9ab90" strokeWidth={0.8} fill="none"><path d="M-23,0 L23,1" /><path d="M-2,-15.5 L-1,15.5" /></g>}
   </g>
