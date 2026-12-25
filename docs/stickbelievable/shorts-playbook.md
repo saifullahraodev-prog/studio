@@ -156,6 +156,51 @@ What stays: 2c (the object or the act doing the impossible, hands at frame 0, no
    - (b) a silent counted hero, like the Doss reference.
    - Both keep the object close-up hook from 2c.
 
+## 2f. Two owner-shared references, frame by frame (2026-12-25, PROPOSED: owner has not approved the look changes yet)
+Techniques only. We never copy their characters, drawings, scripts or topics, and our v14/v15 character design stays as it is (4f).
+- **A: "Why Straight Pipelines Dont Work"**, What If history (11.5K subs), 75 s, 4.4M views, 61.6K likes. `youtube.com/watch?v=pW9a7QB9Vls`
+- **B: "The First Spacewalk Didn't Happen the Way You Heard"**, Seon (1.28K subs), 68 s, 125K views in 5 days. `youtube.com/watch?v=NS4127MrYT4`
+
+**Both are outliers.** The other 40 listed Shorts on channel A have 1.4K-69K views (median about 9K); the other 22 on channel B have 22-25K (median about 2K).
+So the style alone does not make a hit. The audio was not heard: script notes come from YouTube's automatic transcript, music and sound effects are unchecked.
+
+**Movement, measured the same way on all four** (average picture change between samples 0.3 s apart; higher = more happening):
+| Short | Median change | Frozen samples |
+|---|---|---|
+| B Spacewalk | 34.5 | 0 of 228 |
+| A Pipelines | 12.5 | 3 of 248 |
+| Our Sully | 4.7 | 0 of 180 |
+| Our Kingfisher | 4.0 | 11 of 169 |
+A busy background raises this number, so read it as a rough guide, not a score.
+
+**Script (A is the model):**
+1. **Line 1 is an odd action, not a question about a fact:** "She welded her pipeline crooked." The reason stays hidden until about 0:29.
+2. **Two people, two ways, one test.** Right-but-mocked against wrong-but-popular. The viewer picks a side and waits for the proof.
+   In A the twins are invented (its description says so). Ours must be real rivals, or clearly labelled as made up.
+3. **One comic detail per person** (he irons his socks, he plays her accordion), and the detail returns in the climax (the pipe squeezes like the accordion).
+4. **Escalation ladder:** June it kinks, July the mail truck jumps, August cows walk under it. Same problem, bigger each time, one picture each.
+5. **The real fact comes about two-thirds in** (Alaska, 2002), in its own sepia look, so true and invented parts never mix.
+6. **The payoff is a picture, not a lecture:** the bragging line comes back as he is launched on the geyser.
+7. **B's version:** the famous story first, then "the footage showed something else", then the true one, ending on a five-word line.
+8. Short spoken sentences, one new picture each.
+
+**Picture:**
+1. **Bright and clean.** Saturated sky and grass. Our dark vignette and grey-blue wash look dull beside them.
+2. **The hero fills the frame.** Faces are often a quarter to a third of the frame width. Ours are often under a sixth, with an empty half below.
+3. **Depth in three layers:** blurred flowers or a prop in front, the hero in the middle, a landmark behind (the orange factory is in most outdoor shots, so you always know where you are).
+4. **One bold colour per side,** on clothes, clamps and labels.
+5. **Camera variety:** close-up, top-down map, along-the-pipe perspective, crowd, single object on a sunburst.
+
+**Movement and faces:**
+1. **The object acts too:** it kinks, humps, squeezes and bursts. Not only the people move.
+2. **Contact and consequence:** the truck hits the bump, tilts, sheds letters, lands, and the letters keep falling.
+3. **Face changes on the key word** (B: worried, shocked mouth, eyes squeezed shut for the dive, smug at the end), about one clear expression per phrase.
+4. **B's camera travels through one connected place** instead of cutting; the pose changes during the move.
+5. Small word pops tied to the action (ZIG!, BOING!, WHEE!).
+
+**Not adopted:** their character designs, B's AI-painted backgrounds, their 68-75 s length (owner cap is 60 s), invented people shown as real.
+**Conflict to settle:** 4d asks for a gliding camera. We keep the glide and get the energy from more cuts, bigger poses and moving objects, not from camera jerks.
+
 ## 3. Length and pacing
 - ⚙ **(relaxed by 2b) 9-10 beats, 100-122 words, about 42 s, read fast** was the old rule; now 40-90 s if the story has an arc. One idea per beat; cut any line that only explains.
   Short #15 read at 2.3 words/s and felt slow: the aim is 2.6+. If the voice comes in slower, speed it up to at most 1.1x

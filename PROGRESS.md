@@ -1,5 +1,11 @@
 # PROGRESS
 
+## Stickbelievable: two reference Shorts analysed (2026-12-25)
+- Owner shared "Why Straight Pipelines Dont Work" (4.4M) and "The First Spacewalk Didn't Happen the Way You Heard" (125K). Findings: playbook 2f.
+- Main gaps: our frames are darker, emptier and much calmer. PROPOSED, waiting for the owner: a still test of 3 Kingfisher shots with the
+  brighter, closer, layered framing (same characters). No engine or look change made.
+- Sully (#26) re-rendered after the cabin fixes: 54.4 s, 1080p60, no black or frozen frames, -15.6 LUFS, with and without music.
+
 ## New: "How We Ended Up" channel (2026-11-15): look APPROVED, "The Gallery"
 - Plan: `../How-We-Ended-Up-Channel-Plan.md`. Style bible draft: `docs/howwe-style-bible.md`.
 - Stills: `docs/howwe/board.png` (all three side by side + feed-size check), `docs/howwe/look-{A,B,C}-{frame,thumb}.png`.
