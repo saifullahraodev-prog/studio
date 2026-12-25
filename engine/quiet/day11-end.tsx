@@ -16,6 +16,7 @@ import { HAIR_LONG } from "./day05-cast";
 import { Newborn } from "./day05-props";
 import { Ultrasound } from "./day11-props";
 import { HERO11 } from "./day11-cast";
+import { walk } from "./people";
 
 type P = [number, number]; type Arm = [P, P]; type Look = React.ComponentProps<typeof Stick>["look"];
 const INK = "#121416";
@@ -194,5 +195,94 @@ export const FamilyWide: React.FC<{ f: number }> = ({ f }) => {
       <HallLight11 /></g>
   );
 };
+
+/* ================= 7 · the ending, motion (owner 2026-12-25). White from the fake death fades into the hallway, "7 months
+   later". He waits on the bench, head down. The doors swing open and the nurse wheels her out, the baby snug on her chest.
+   He looks up and freezes; a tear; a slow smile. He rises with the cane and limps to them; she looks up and smiles. He
+   limps round behind her chair and lays a hand on her shoulder; she snuggles the baby again. Hold, fade to black. ======= */
+type LegSetE = { F: [P, P]; B: [P, P]; off: number };
+const c01e = (v: number) => Math.max(0, Math.min(1, v)), seg = (t: number, a: number, b: number) => c01e((t - a) / (b - a));
+const sm = (v: number) => { const k = c01e(v); return k * k * (3 - 2 * k); };
+const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+const lpE = (a: P, b: P, k: number): P => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+const llE = (a: LegSetE, b: LegSetE, k: number): LegSetE => ({ F: [lpE(a.F[0], b.F[0], k), lpE(a.F[1], b.F[1], k)], B: [lpE(a.B[0], b.B[0], k), lpE(a.B[1], b.B[1], k)], off: lerp(a.off, b.off, k) });
+const laE = (a: Arm, b: Arm, k: number): Arm => [lpE(a[0], b[0], k), lpE(a[1], b[1], k)];
+const SITL: LegSetE = { B: [[98, -214], [96, -105]], F: [[106, -214], [112, -105]], off: 105 };
+const STANDL: LegSetE = { F: [[16, -106], [22, 4]], B: [[-10, -106], [-20, 4]], off: 0 };
+const STRIDE_PX = 215;   // walk(ph, 0.6): ground covered per cycle
+export const EndingShot: React.FC<{ f: number }> = ({ f }) => <AbsoluteFill style={{ background: "#000" }}><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" shapeRendering="geometricPrecision"><EndingG f={f} /></svg></AbsoluteFill>;
+const EndingG: React.FC<{ f: number }> = ({ f }) => {
+  const t = f / 30, F0 = HALL_F;
+  const CX0 = 330, CXE = 470, CY = F0 + 30;   // starts in the doorway
+  // the chair: through the doors (1.7) to its stop (4.2)
+  const appear = sm(seg(t, 1.55, 1.95)), cK = sm(seg(t, 1.7, 4.2)), CX = lerp(CX0, CXE, cK), roll = CX - CX0;
+  const [wx, wy] = seatIn(CX, CY);
+  const door = sm(seg(t, 1.3, 1.9)) * (1 - sm(seg(t, 6.2, 7.0)));
+  // the nurse: pushes, lets go (4.3), turns back through the doors and is gone by 6.0
+  const nPush = t < 4.3, nx = nPush ? CX - 190 : lerp(CXE - 190, 230, sm(seg(t, 4.5, 5.9))), nOp = (1 - seg(t, 5.4, 6.0)) * appear;
+  const nW = walk((nPush ? roll : 270 + (CXE - 190 - nx)) / STRIDE_PX * Math.PI * 2, 0.6);
+  const nWalking = (t > 1.7 && t < 4.2) || (t > 4.5 && t < 5.9);
+  // her: snug (head down) -> looks up at him (5.2) -> snug again as his hand lands (11.0)
+  const up = sm(seg(t, 5.2, 5.8)) * (1 - sm(seg(t, 11.0, 11.8)));
+  // him: on the bench facing the doors, head down -> looks up (2.6) -> tear -> smile -> rises (4.4-5.4) -> limps to her (5.6-6.4)
+  //      -> holds her look -> limps round behind the chair (7.6-10.6) -> turns, hand on her shoulder (10.8-11.4)
+  const BX = 760, rise = sm(seg(t, 4.4, 5.4));
+  const X1 = 690, X2 = 640, X3 = 220;
+  const w1 = seg(t, 5.6, 6.4), w2 = seg(t, 7.6, 10.6);
+  const hx = t < 4.4 ? BX : t < 5.6 ? lerp(BX, X1, rise) : t < 7.6 ? lerp(X1, X2, sm(w1)) : lerp(X2, X3, w2);
+  const walking = (t > 5.6 && t < 6.4) || (t > 7.6 && t < 10.6);
+  const dist = t < 7.6 ? (X1 - hx) : (X1 - X2) + (X2 - hx);
+  const phB = (dist / STRIDE_PX) * Math.PI * 2, ph = phB + 0.35 * Math.sin(phB);            // uneven: the limp
+  const hW = walk(ph, 0.6), bob = walking ? 8 * Math.abs(Math.sin(ph)) : 0;
+  const lane = -18 * sm(seg(t, 7.6, 8.4)) * (1 - 0) ;                                         // passes behind her chair
+  const hy = (t < 4.4 ? F0 + 10 : lerp(F0 + 10, F0 + 22, rise)) + lane + bob;
+  const flip = t < 10.6;
+  const legs: LegSetE = t < 4.4 ? SITL : t < 5.6 ? llE(SITL, STANDL, rise) : walking ? llE(STANDL, hW.legs as LegSetE, sm(seg(t, 5.6, 5.8)) * (t > 6.2 && t < 7.6 ? 1 - seg(t, 6.2, 6.4) : 1) * (t > 10.4 ? 1 - seg(t, 10.4, 10.6) : 1)) : STANDL;
+  const look = sm(seg(t, 2.6, 3.0));
+  const tilt = lerp(16, -2, look) + (t > 7.6 ? 6 : 0) * (1 - seg(t, 10.6, 11)) + 10 * sm(seg(t, 10.8, 11.6));
+  const tear = seg(t, 2.95, 4.6), smile = 0.85 * sm(seg(t, 3.4, 4.6));
+  const sitArm: Arm = [[54, -300], [96, -248]], caneHold = <Cane x={0} y={0} len={1} />;
+  void caneHold;
+  const handOn = sm(seg(t, 10.8, 11.4));
+  const armF: Arm = t < 4.4 ? sitArm : walking ? hW.armF : t < 10.6 ? laE(sitArm, [[30, -300], [60, -250]], rise) : laE([[30, -300], [60, -250]], [[118, -352], [224, -306]], handOn);
+  const caneArm: Arm = t < 10.6 ? armF : [[40, -320], [56, -250]];
+  const caneTo = caneArm[1];
+  const caneLen = t < 4.4 ? 140 : lerp(140, 244, rise);
+  const heroArms = t < 10.6 ? { armF, armB: walking ? hW.armB : ([[ -6, -290], [-4, -212]] as Arm), holdF: <Cane x={caneTo[0]} y={caneTo[1]} len={Math.max(100, -(caneTo[1] + legs.off) - 2)} /> }
+    : { armF, armB: caneArm, holdB: <Cane x={caneTo[0]} y={caneTo[1]} len={-caneTo[1] - 6} /> };
+  void caneLen;
+  // camera: a very slow push across the whole shot
+  const push = 1 + 0.07 * sm(seg(t, 0, 14)), PX = 470, PY = 1260;
+  const white = 1 - sm(seg(t, 0, 1.1)), black = sm(seg(t, 13.0, 14.4));
+  const cap = sm(seg(t, 0.7, 1.3)) * (1 - sm(seg(t, 3.4, 4.0)));
+  const wvk = { willChange: "transform" } as const;
+  const him = (
+    <g key="him"><ellipse cx={hx - (flip ? 20 : -20)} cy={F0 + 26 + lane} rx={70} ry={9} fill="#000" opacity={0.18} />
+      <LitE id="enh"><g style={wvk}><Hero7 x={hx} y={hy} flip={flip} lean={t < 4.4 ? 6 : walking ? 6 : lerp(6, 12, handOn)} tilt={tilt} legsCustom={legs as never}
+        eye={look < 0.5 ? "down" : "soft"} brow={t < 7 ? 1 : 0} tear={tear > 0 && tear < 1 ? tear : undefined} smile={smile} {...heroArms} /></g></LitE></g>
+  );
+  return (
+    <g transform={`translate(${PX} ${PY}) scale(${push}) translate(${-PX} ${-PY})`} style={wvk}>
+      <SetHallway11 f={f} doorOpen={door} />
+      {t < 4.4 && <Bench11 x={790} y={F0 + 10} />}
+      {t >= 4.4 && <Bench11 x={790} y={F0 + 10} />}
+      {/* the nurse (behind the chair) */}
+      {nOp > 0 && <g opacity={nOp}><LitE id="enn"><Nurse11 x={nx} y={F0 + 40} flip={!nPush} lean={nPush ? 8 : 2} legsCustom={(nWalking ? nW.legs : STANDL) as never}
+        armF={nPush ? [[60, -330], [74, -296]] : nW.armF} armB={nPush ? [[40, -330], [60, -300]] : nW.armB} /></LitE></g>}
+      {/* him: behind the chair once he walks round it */}
+      {t >= 7.6 && him}
+      <g opacity={appear}><Wheelchair11 x={CX} y={CY} roll={roll} part="frame" />
+      <LitE id="enw"><Wife11 x={wx} y={wy} legs="sit" lean={lerp(SNUG.lean, -2, up)} tilt={lerp(SNUG.tilt, -6, up)} eye={up > 0.5 ? "open" : SNUG.eye} smile={lerp(SNUG.smile, 0.9, up)}
+        armF={CRADLE_F} armB={CRADLE_B} holdF={<Cradled f={f} />} /></LitE>
+      <Wheelchair11 x={CX} y={CY} roll={roll} part="wheel" /></g>
+      {t < 7.6 && him}
+      <HallLight11 />
+      {cap > 0 && <text x={540} y={300} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={58} fill="#ffffff" stroke={INK} strokeWidth={8} paintOrder="stroke" opacity={cap}>7 months later</text>}
+      {white > 0 && <rect x={-200} y={-200} width={W + 400} height={H + 400} fill="#ffffff" opacity={white} />}
+      {black > 0 && <rect x={-200} y={-200} width={W + 400} height={H + 400} fill="#000000" opacity={black} />}
+    </g>
+  );
+};
+
 export const D11E_NAMES = ["Hallway (empty)", "7 months later: cast in place", "Last shot: the family, wide"];
 export const Day11End: React.FC<{ i: number }> = ({ i }) => <AbsoluteFill style={{ background: "#000" }}><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" shapeRendering="geometricPrecision"><Board i={i} /></svg></AbsoluteFill>;

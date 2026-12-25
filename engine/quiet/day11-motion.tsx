@@ -14,6 +14,7 @@ import { Tracer, ShellBurst, HELMET, BLOOD } from "./day08-props";
 import { Stick } from "./day01-cast";
 import { NestWall, NEST_X, Tank, SetCrater, CraterLight11, Truck, MGTower, muzzleOf, SetFieldCharge, FieldLight11, Flames, Tracers, groundAt, TOWER_X, BAGS_X, CRATER_X, TANK_X, FIRE11 } from "./day11-sets";
 import { Envelope, Letter, Ultrasound, Rifle11, Magazine, Grenade, GrenadePin } from "./day11-props";
+import { EndingShot } from "./day11-end";
 import { Hero11, Mate11, Enemy11, CROUCH, KNEEL, AIM_F, AIM_B, THROW_F, THROW_B, RifleReversed, type Face11 } from "./day11-cast";
 
 type P = [number, number]; type Arm = [P, P]; type Legs = { F: [P, P]; B: [P, P]; off: number }; type Cam = { s: number; cx: number; cy: number };
@@ -813,6 +814,7 @@ export const D11M: { id: string; frames: number; el: React.FC<{ f: number }> }[]
   { id: "grenade", frames: 228, el: GrenadeShot },
   { id: "assault", frames: 180, el: Assault },
   { id: "fakedeath", frames: 255, el: FakeDeath },
+  { id: "ending", frames: 435, el: EndingShot },
 ];
 export const Day11Motion: React.FC<{ i: number }> = ({ i }) => { const f = useCurrentFrame() / 2; const M = D11M[i]; return <M.el f={f} />; };
 // keep the unused-import checker quiet for helpers kept for the storyboard
