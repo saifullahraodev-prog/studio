@@ -701,12 +701,106 @@ const Assault: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
+/* ================= 6 · the fake death (owner 2026-12-25): straight on from the assault. He rises at the wreck, a last shell
+   lands beside him: white flash, he is thrown on his back, ringing silence. A little red spreads on his side. Wide, then a
+   slow push to his hand: he draws the photo from his pocket, holds it over his chest, the hand falls open and the photo slips
+   into the mud. His teammate runs in, drops to his knees, a hand on his chest. Fade to white. ================= */
+const FakeDeath: React.FC<{ f: number }> = ({ f }) => {
+  const t = f / 30;
+  const fin = collapseAt(9), deck = towerXf(PLAT4, fin.rotD, fin.skD);
+  const B0 = 0.75;                                                                  // the shell lands
+  const HX = 4250, HY = groundAt(HX) + NL;
+  // him: kneeling (end of part 5) -> rises (0.3-0.65) -> thrown on his back (B0..B0+0.45) -> still
+  const thr = io(seg(t, B0, B0 + 0.45)), down = t >= B0 + 0.45;
+  const rotD = -82 * thr, dx = -150 * sm(seg(t, B0, B0 + 0.5)), lift = -70 * Math.sin(Math.PI * Math.min(1, thr)) * (down ? 0 : 1);
+  const LIEH: Legs = { F: [[18, -110], [40, 0]], B: [[-6, -108], [-4, 2]], off: 0 };
+  const legs = t < 0.3 ? (KNEEL as Legs) : t < B0 ? ll(KNEEL as Legs, STAND, sm(seg(t, 0.3, 0.65))) : ll(STAND, LIEH, thr);
+  // his near arm: rifle grip -> flung -> at his side -> to the pocket -> draws the photo up over his chest -> falls open
+  const GRIPF: Arm = arm([70, -322]), FLUNG: Arm = [[30, -420], [56, -500]], SIDE: Arm = [[-4, -300], [-6, -224]];
+  const POCK: Arm = [[46, -300], [26, -346]], UP: Arm = [[66, -318], [112, -352]], OPEN: Arm = [[-2, -330], [-14, -392]];
+  const kP = seg(t, 2.5, 2.95), kU = seg(t, 2.95, 3.45), kO = seg(t, 4.2, 4.7);
+  const armF: Arm = t < B0 ? GRIPF : t < B0 + 0.5 ? la(GRIPF, FLUNG, sm(seg(t, B0, B0 + 0.25))) : t < 2.5 ? la(FLUNG, SIDE, sm(seg(t, B0 + 0.4, B0 + 0.9))) : t < 2.95 ? la(SIDE, POCK, io(kP)) : t < 4.2 ? la(POCK, UP, io(kU)) : la(UP, OPEN, io(kO));
+  const armB: Arm = t < B0 ? arm([36, -300]) : la([[-20, -400], [-50, -480]], [[-10, -300], [-20, -222]], sm(seg(t, B0 + 0.4, B0 + 1.0)));
+  const W0: P = [HX + dx, HY + lift], world = (v: P): P => add(W0, rot(v, rotD));
+  const photoOut = t >= 2.95;
+  // the photo: in his hand (2.95-4.45), then it slips off his open fingers into the mud
+  const handW = world(armF[1]);
+  const slip = seg(t, 4.45, 5.05), mud: P = [handW[0] + 40, HY + 14];
+  const ph: P = t < 4.45 ? add(handW, [6, -6]) : lp(add(world(OPEN[1]), [6, -6]), mud, io(slip));
+  const phR = t < 4.45 ? -8 + rotD * 0.1 : lerp(-8 + rotD * 0.1, 14, slip);
+  // the rifle flies out of his hands
+  const rk = seg(t, B0, B0 + 0.7);
+  const rifle = t < B0 ? null : <Rifle11 x={HX + 60 + 300 * rk} y={HY - 330 + 316 * rk - 260 * Math.sin(Math.PI * rk)} r={-18 + 198 * sm(rk)} />;
+  // blood: a small patch spreading on his side (no wound shown)
+  const bl = sm(seg(t, 1.6, 4.5));
+  // the teammate: kneeling by the tank line (end of part 5) -> runs to him (3.2-5.0) -> drops to his knees, hand on his chest
+  const MX0 = 3060, MXE = W0[0] - 560, mGo = 3.2, mV = 340, mEnd = mGo + (MXE - MX0) / mV;
+  const mRun = t >= mGo && t < mEnd, mx = t < mGo ? MX0 : t < mEnd ? MX0 + mV * (t - mGo) : MXE;
+  const mLaneK = sm(seg(t, mGo, mEnd)), my = groundAt(mx) + NL * 0.8 + (HY - 18 - groundAt(MXE) - NL * 0.8) * mLaneK;   // ends just behind him
+  const mrc = runCycle((Math.max(0, Math.min(t, mEnd) - mGo) * mV) / runStride(0.9), 0.9);
+  const mKn = sm(seg(t, mEnd, mEnd + 0.35));
+  const mLegs = t < mGo ? (KNEEL as Legs) : mRun ? ll(KNEEL as Legs, mrc.legs as Legs, sm(seg(t, mGo, mGo + 0.15))) : ll(mrc.legs as Legs, KNEEL as Legs, mKn);
+  const mReach = sm(seg(t, mEnd + 0.2, mEnd + 0.7));
+  // camera: the wide frame of part 5 -> a slow push to his hand
+  const wide: Cam = { s: 0.48, cx: 4060, cy: 1150 }, close: Cam = { s: 1.2, cx: W0[0] - 340, cy: HY - 120 };
+  const cam = lc(wide, close, io(seg(t, 2.1, 4.6)));
+  const camFar: Cam = { s: lerp(cam.s, 0.5, 0.6), cx: 3000 + (cam.cx - 3000) * 0.88, cy: 1100 + (cam.cy - 1100) * 0.9 };
+  const sk = shake(t, B0, 26, 0.7);
+  const ring = c01(seg(t, B0, B0 + 0.3)) * (1 - 0.4 * seg(t, 4.6, 5.4));        // the ringing silence: the world drains
+  const white = Math.max(flash(t, B0, 0.35), sm(seg(t, 5.6, 6.7)));
+  const EN = [{ x0: 5000, th: 2.0, tIn: 0.9 }, { x0: 4470, th: 2.75, tIn: 99 }, { x0: 5150, th: 3.5, tIn: 2.4 }];
+  const wvk = { willChange: "transform" } as const;
+  return (
+    <Svg><FxDefs /><g style={wvk} transform={`translate(${sk[0]} ${sk[1]}) translate(540 960) scale(1.04) translate(-540 -960)`}>
+      <g style={wvk}><SideCam {...camFar}><g filter="url(#c4soft)"><SetFieldCharge f={f} id="c6f" layer="far" /></g></SideCam></g>
+      <rect width={W} height={H} fill="#070b12" opacity={0.28} />
+      <SideCam {...cam}>
+        <g filter="url(#c4hz)" transform={`translate(${TB4[0]} ${TB4[1]}) rotate(${fin.rotD}) skewX(${fin.skD}) translate(${-TB4[0]} ${-TB4[1]})`}><MGTower x={TX4} y={TB4[1]} s={TS4} f={f} aim={[TX4 + 120, TB4[1] + 600]} firing={false} /></g>
+        <SetFieldCharge f={f} id="c6" layer="near" noTank noTower noTracers />
+        <SmokePlume x={deck[0]} y={deck[1]} t={t + 9} o={0.9} /><FireL x={deck[0] + 6} y={deck[1] + 30} w={190} h={150} t={t} /><Embers x={deck[0]} y={deck[1] + 10} t={t} o={1} />
+        <Light id="c6d" x={deck[0]} y={deck[1]} rx={760} ry={680} c={FIRE11} o={0.24 + 0.04 * Math.sin(t * 13)} />
+        <NestWall y={groundAt(NEST_X) + 6} />
+        {[[3990, 8], [4120, -6], [4260, 14]].map(([px, rr], k) => <rect key={k} x={px - 60} y={groundAt(px) - 20} width={120 + k * 10} height={18} rx={4} fill="#4a3a2a" stroke="#141414" strokeWidth={3} transform={`rotate(${rr} ${px} ${groundAt(px) - 11})`} />)}
+        {/* the three enemies, down where part 5 left them */}
+        {EN.map((e, n) => { const ex = n === 1 ? e.x0 : e.x0 - 360 * (e.th - e.tIn), ey = groundAt(ex);
+          return <LitA key={n} id={`c6e${n}`} s={cam.s}><g transform={`translate(80 0) rotate(88 ${ex} ${ey})`}><Enemy11 x={ex} y={ey} flip legsCustom={{ F: [[14, -112], [28, 0]], B: [[-12, -110], [-26, 0]], off: 0 } as never} armF={[[30, -420], [60, -500]]} armB={[[-20, -300], [-30, -220]]} /></g></LitA>; })}
+        {/* the tank far left, the teammate */}
+        <LitA id="c6tk" s={cam.s}><Tank x={TANK_X} y={groundAt(TANK_X) + 10} s={0.82} f={f} /></LitA>
+        <Contact x={mx + 10} y={my} o={0.45} />
+        <LitA id="c6m" s={cam.s}><g style={wvk}><Mate11 x={mx} y={my} face={t < mGo ? "locked" : t < mEnd ? "shout" : "fear"} t={t} lean={mRun ? mrc.lean + 6 : lerp(-4, 22, mKn)} legsCustom={mLegs as never} footRoll={mRun}
+          armF={t < mEnd ? AIM_F : la(AIM_F, [[110, -300], [190, -262]], mReach)} armB={t < mEnd ? AIM_B : la(AIM_B, [[60, -300], [150, -250]], mReach)}
+          holdF={t < mEnd + 0.1 ? <Rifle11 x={64} y={-318} r={mRun ? -34 : -6} /> : undefined} /></g></LitA>
+        {t >= mEnd + 0.1 && <Rifle11 x={mx - 60} y={my - 14} r={176} />}
+        {/* the shell */}
+        <ShellBurst x={HX + 230} y={HY - 4} t={t - B0} s={1.0} seed={23} />
+        {t >= B0 && t < B0 + 0.3 && <Light id="c6b" x={HX + 230} y={HY - 120} rx={900} ry={700} c="#fff0c8" o={0.6 * (1 - seg(t, B0, B0 + 0.3))} />}
+        {rifle}
+        {/* him */}
+        <Contact x={W0[0] + (down ? -180 : 20)} y={HY} w={down ? 260 : 110} o={0.45} />
+        <LitA id="c6h" s={cam.s}><g style={wvk} transform={`translate(${dx} ${lift}) rotate(${rotD} ${HX} ${HY})`}>
+          <Hero11 x={HX} y={HY} face={t < B0 ? "locked" : "pain"} eye={t > 4.9 ? "shut" : t > B0 ? "soft" : undefined} t={t} photo={!photoOut} lean={t < B0 ? 10 : 0}
+            legsCustom={legs as never} armF={armF} armB={armB} holdF={t < B0 ? <Rifle11 x={70} y={-322} r={-18} /> : undefined} />
+          {bl > 0 && <g transform={`translate(${HX} ${HY})`}><ellipse cx={12} cy={-262} rx={4 + 22 * bl} ry={3 + 14 * bl} fill={BLOOD} opacity={0.85} /><ellipse cx={8} cy={-258} rx={2 + 10 * bl} ry={2 + 7 * bl} fill="#7d0f15" opacity={0.7} /></g>}
+        </g></LitA>
+        {photoOut && <Ultrasound x={ph[0]} y={ph[1]} r={phR} s={1.6} />}
+        {/* settling dust over him */}
+        {t >= B0 && t < B0 + 3 && <g opacity={0.7 * (1 - seg(t, B0 + 0.6, B0 + 3))}>{[0, 1, 2, 3, 4].map((k) => <circle key={k} cx={HX + 120 - k * 120} cy={HY - 40 - 90 * seg(t, B0, B0 + 3) - 20 * k} r={50 + 80 * seg(t, B0, B0 + 3)} fill="#5a5856" />)}</g>}
+      </SideCam><FieldLight11 f={f} />
+      <Vignette id="c6v" v={0.42 + 0.2 * ring} />
+      {/* ringing silence: colour drains a little */}
+      <rect width={W} height={H} fill="#8a8c90" opacity={0.16 * ring} style={{ mixBlendMode: "saturation" }} />
+      {white > 0 && <rect width={W} height={H} fill="#ffffff" opacity={white} />}
+    </g></Svg>
+  );
+};
+
 export const D11M: { id: string; frames: number; el: React.FC<{ f: number }> }[] = [
   { id: "letter", frames: 306, el: LetterShot },
   { id: "lockin", frames: 171, el: LockIn },
   { id: "charge", frames: 165, el: Charge },
   { id: "grenade", frames: 228, el: GrenadeShot },
   { id: "assault", frames: 180, el: Assault },
+  { id: "fakedeath", frames: 210, el: FakeDeath },
 ];
 export const Day11Motion: React.FC<{ i: number }> = ({ i }) => { const f = useCurrentFrame() / 2; const M = D11M[i]; return <M.el f={f} />; };
 // keep the unused-import checker quiet for helpers kept for the storyboard
