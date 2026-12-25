@@ -167,10 +167,20 @@ const LockIn: React.FC<{ f: number }> = ({ f }) => {
   const pocket: P = [22, -350];
   // where he is: scoots right to the rifle (0.7-1.2), crouched; rises a little (2.6), then climbs (3.8-)
   const scoot = io(seg(t, 0.7, 1.2)), hx0 = lerp(HERO_AT[0], 870, scoot);
-  const cu = seg(t, 3.8, 5.0), path: P[] = [...[870, 920, 960, 985, 1002, 1012, 1018].map((x, i): P => [x - 60 * sm(i / 2), crY(x) - 4]), [990, PIT_G - 4], [1220, PIT_G - 4]];   // hips sit behind the leading foot on the slope   // feet ride the wall surface
-  const nS = path.length - 1, sg = Math.min(nS - 0.001, cu * nS), si = Math.floor(sg);
-  const climbPos = lp(path[si], path[si + 1], sg - si);
-  const hx = cu > 0 ? climbPos[0] : hx0, hy = cu > 0 ? climbPos[1] : crY(hx0) - 4;
+  // the climb out (owner: make it natural). The hole is ~1.4 m deep at the wall, so he STEPS up and over, using his hands on the rim:
+  // A walk to the wall, hands onto the rim · B lift the front foot onto the wall · C push up, back foot onto the wall
+  // · C2 front foot onto the ground past the rim, back foot onto the rim edge · D up into a crouch, rifle off his back · E run
+  const cA = io(seg(t, 3.75, 4.05)), cB = io(seg(t, 4.05, 4.4)), cC = io(seg(t, 4.4, 4.75)), cC2 = io(seg(t, 4.75, 5.05)), cD = io(seg(t, 5.05, 5.3)), runT = Math.max(0, t - 5.3);
+  const climbing = t >= 3.75;
+  const R1: P = [1018, PIT_G - 2], R2: P = [1040, PIT_G - 2];
+  const xA = lerp(870, 930, cA), pA: P = [xA, crY(xA) - 4], pC: P = [955, 1340], pC2: P = [1050, PIT_G - 4], pD: P = [1075, PIT_G - 4];
+  const cpos: P = t < 4.4 ? pA : t < 4.75 ? lp(pA, pC, cC) : t < 5.05 ? lp(pC, pC2, cC2) : t < 5.3 ? lp(pC2, pD, cD) : [pD[0] + 620 * runT, PIT_G - 4];
+  // the feet in the world: W1 a step on the wall, W2 the back foot's step, then the ground and the rim
+  const floorF: P = [950, crY(950)], floorB: P = [915, crY(915)], W1: P = [990, crY(990) + 2], W2: P = [1010, 1290], GF: P = [1085, PIT_G], RIM: P = [1030, PIT_G];
+  const arc = (a: P, b: P, k: number, h = 40): P => [lerp(a[0], b[0], k), lerp(a[1], b[1], k) - h * Math.sin(Math.PI * k)];
+  const footFW: P = t < 4.05 ? floorF : t < 4.4 ? arc(floorF, W1, cB, 60) : t < 4.75 ? W1 : arc(W1, GF, cC2, 50);
+  const footBW: P = t < 4.4 ? floorB : t < 4.75 ? arc(floorB, W2, cC, 40) : arc(W2, RIM, cC2, 30);
+  const hx = climbing ? cpos[0] : hx0, hy = climbing ? cpos[1] : crY(hx0) - 4;
   const toLocal = (w: P): P => [(w[0] - hx) / S1, (w[1] - hy) / S1];
   // hands
   const stow = io(seg(t, 0.1, 0.6)), grabbed = t >= 1.25, toPort = io(seg(t, 1.25, 1.6));
@@ -187,11 +197,26 @@ const LockIn: React.FC<{ f: number }> = ({ f }) => {
   // body: crouched; leans to the rifle; rises to go (2.6); the grab holds him back (2.95-3.6), he jerks free (3.6)
   const rise = io(seg(t, 2.6, 3.0)), free = io(seg(t, 3.55, 3.75));
   const half: Legs = { F: [[70, -170], [40, -50]], B: [[50, -168], [10, -48]], off: 50 };
-  const rc = runCycle(cu * 5.6, 0.65);
-  const legs = cu > 0 ? ll(half, rc.legs as Legs, sm(cu * 5)) : ll(CROUCH as Legs, half, rise);
+  const TUCK: Legs = { F: [[44, -192], [52, -100]], B: [[20, -180], [30, -70]], off: 0 };        // knees up, toes on the wall face
+  const MANTLE: Legs = { F: [[96, -196], [72, -100]], B: [[-30, -120], [-46, 20]], off: 100 };      // front knee on the ground, back leg still down in the hole
+  const rc = runCycle((runT * 620) / runStride(0.85), 0.85);
+  const base = ll(CROUCH as Legs, half, rise);
+  const ik = (footW: P, fwd = 1): [P, P] => {      // a knee for a foot placed in the world (hip at (0,-214), thigh/shin ~110 each)
+    const hip: P = [0, -214], ft: P = [(footW[0] - hx) / S1, (footW[1] - hy) / S1], d: P = [ft[0] - hip[0], ft[1] - hip[1]];
+    let len = Math.hypot(d[0], d[1]); const u: P = [d[0] / (len || 1), d[1] / (len || 1)]; len = Math.min(len, 216);
+    const f2: P = [hip[0] + u[0] * len, hip[1] + u[1] * len], m = lp(hip, f2, 0.5), b = Math.sqrt(Math.max(0, 110 * 110 - (len / 2) ** 2));
+    return [[m[0] + u[1] * b * fwd, m[1] - u[0] * b * fwd], f2];                                    // knee bends forward
+  };
+  const legs = !climbing ? base : t < 4.05 ? ll(base, STAND, cA) : t < 5.3 ? { F: ik(footFW), B: ik(footBW), off: 0 } : ll(half, rc.legs as Legs, sm(runT / 0.15));
   const held = t >= 2.95 && t < 3.6;
-  const lean = cu > 0 ? lerp(20, 28, sm(cu * 3)) : lerp(-6, 18, scoot) * (1 - toPort) - 6 * toPort + 16 * rise - (held ? 8 : 0) + 10 * free;
-  const tilt = held ? -14 * sm(seg(t, 2.95, 3.15)) : t > 3.6 && cu === 0 ? -14 * (1 - free) : 0;
+  const lean0 = lerp(-6, 18, scoot) * (1 - toPort) - 6 * toPort + 16 * rise - (held ? 8 : 0) + 10 * free;
+  const lean = !climbing ? lean0 : t < 4.05 ? lerp(lean0, 4, cA) : t < 4.4 ? lerp(4, 6, cB) : t < 4.75 ? lerp(6, 8, cC) : t < 5.05 ? lerp(8, 26, cC2) : t < 5.3 ? lerp(26, 18, cD) : rc.lean + 8;
+  const tilt = held ? -14 * sm(seg(t, 2.95, 3.15)) : !climbing && t > 3.6 ? -14 * (1 - free) : t < 4.1 && climbing ? -12 * cA : 0;
+  // arms on the climb: hands on the rim, then planted ahead on the ground, then back on the rifle
+  const L = (w: P): P => [(w[0] - hx) / S1, (w[1] - hy) / S1];
+  const cF: P = !climbing ? fH : t < 4.05 ? lp(GRIP, L(R1), cA) : t < 4.75 ? L(R1) : t < 5.05 ? lp(L(R1), [70, -300], cC2) : t < 5.3 ? lp([70, -300], GRIP, cD) : GRIP;
+  const cB2: P = !climbing ? bH : t < 4.05 ? lp(guard, L(R2), cA) : t < 4.75 ? L(R2) : t < 5.05 ? lp(L(R2), [40, -290], cC2) : t < 5.3 ? lp([40, -290], guard, cD) : guard;
+  const sling = !climbing ? 0 : t < 5.05 ? io(seg(t, 3.75, 3.95)) : 1 - cD;   // rifle across his back while he climbs
   const face: Face11 = "locked";
   const tw = (k: number): P => [2 * Math.sin(t * 23 + k), 2 * Math.sin(t * 19 + 2 * k)];
   // teammate: lunges right (2.6-2.95) and grabs his arm; shakes his head; his hand drops when he pulls free
@@ -205,14 +230,14 @@ const LockIn: React.FC<{ f: number }> = ({ f }) => {
   // camera: on him (pocket), wider for the rifle + reload, both of them for the grab, then follows him up and out
   const heroPt2 = (v: P): P => [hx + v[0] * S1, hy + v[1] * S1];
   const C0: Cam = { s: 3.0, cx: heroPt2([40, -330])[0], cy: heroPt2([40, -330])[1] };
-  const CR: Cam = { s: 2.3, cx: 900, cy: 1420 }, CG: Cam = { s: 1.9, cx: 820, cy: 1400 }, CU: Cam = { s: 1.35, cx: 860, cy: 1300 };
-  const cam = lc(lc(lc(C0, CR, io(seg(t, 0.6, 1.3))), CG, io(seg(t, 2.6, 3.0))), CU, io(seg(t, 3.7, 4.6)));
+  const CR: Cam = { s: 2.3, cx: 900, cy: 1420 }, CG: Cam = { s: 1.9, cx: 820, cy: 1400 }, CU: Cam = { s: 1.7, cx: 960, cy: 1290 }, CO: Cam = { s: 1.45, cx: 1100, cy: 1170 };
+  const cam = lc(lc(lc(lc(C0, CR, io(seg(t, 0.6, 1.3))), CG, io(seg(t, 2.6, 3.0))), CU, io(seg(t, 3.6, 4.2))), CO, io(seg(t, 4.6, 5.4)));
   const sk = HITS2.reduce<P>((acc, h) => add(acc, shake(t, h, 10, 0.3)), [0, 0]);
   return (
     <Svg><g transform={`translate(${sk[0]} ${sk[1]}) translate(540 960) scale(1.04) translate(-540 -960)`}><SideCam {...cam}><PitSection f={f + 300} id="p2" />
       {!grabbed && <g transform={`translate(${RIFLE_WALL[0]} ${RIFLE_WALL[1]}) rotate(${RIFLE_WALL_R})`}><Rifle11 x={0} y={0} /></g>}
       <Extras t={t + 10} flinch={flinch} camS={cam.s} />
-      <Contact x={mx + 20} y={my} w={120 * S1} />{cu < 0.3 && <Contact x={hx + 20} y={hy} w={120 * S1} o={0.45 * (1 - cu / 0.3)} />}
+      <Contact x={mx + 20} y={my} w={120 * S1} />{(!climbing || t > 5.0 || t < 4.4) && <Contact x={hx + 20} y={hy} w={120 * S1} o={0.45} />}
       {!(t > 2.6 && t < 3.75) && <>
       <Lit id="p2m" s={cam.s / S1}><g transform={`translate(${mx} ${my}) scale(${S1}) translate(${-mx} ${-my})`}>
         <Mate11 x={mx} y={my} face={t > 2.6 ? "shout" : "fear"} eye={t < 2.6 ? "shut" : undefined} t={t} legsCustom={(lunge > 0 ? ll(CROUCH as Legs, KNEEL as Legs, lunge) : CROUCH) as never}
@@ -220,10 +245,10 @@ const LockIn: React.FC<{ f: number }> = ({ f }) => {
       </g></Lit>
       </>}
       <Lit id="p2h" s={cam.s / S1}><g transform={`translate(${hx} ${hy}) scale(${S1}) translate(${-hx} ${-hy})`}>
-        <Hero11 x={hx} y={hy} face={face} t={t} lean={lean} tilt={tilt} photo={t >= 0.6} legsCustom={legs as never} footRoll={cu > 0}
-          armF={arm(add(fH, tw(1)), [10, -372], 30)} armB={arm(add(bH, tw(2)), [0, -372], 34)}
+        <Hero11 x={hx} y={hy} face={face} t={t} lean={lean} tilt={tilt} photo={t >= 0.6} legsCustom={legs as never} footRoll={runT > 0}
+          armF={arm(add(cF, tw(1)), [10, -372], 30)} armB={arm(add(cB2, tw(2)), [0, -372], 34)}
           holdF={t < 0.6 ? <Letter x={fH[0]} y={fH[1] - 4} s={lerp(1.12, 0.45, stow)} r={-4} /> : undefined}
-          holdM={grabbed ? <g><Rifle11 x={lerp(wallGrip[0], GRIP[0], toPort)} y={lerp(wallGrip[1], GRIP[1], toPort)} r={lerp(RIFLE_WALL_R, PORT_R, toPort)} mag={seated} empty={boltOpen} />{!seated && t > 1.6 && <Magazine x={magAt[0]} y={magAt[1]} r={PORT_R} />}</g> : undefined} />
+          holdM={grabbed ? <g><Rifle11 x={lerp(lerp(wallGrip[0], GRIP[0], toPort), -40, sling)} y={lerp(lerp(wallGrip[1], GRIP[1], toPort), -250, sling)} r={lerp(lerp(RIFLE_WALL_R, PORT_R, toPort), -145, sling)} mag={seated} empty={boltOpen} />{!seated && t > 1.6 && <Magazine x={magAt[0]} y={magAt[1]} r={PORT_R} />}</g> : undefined} />
       </g></Lit>
       {/* the teammate's hand gripping his arm, drawn over him so the grab reads */}
       {t > 2.6 && t < 3.75 && <>
@@ -350,7 +375,7 @@ const GrenadeShot: React.FC<{ f: number }> = ({ f }) => {
 
 export const D11M: { id: string; frames: number; el: React.FC<{ f: number }> }[] = [
   { id: "letter", frames: 306, el: LetterShot },
-  { id: "lockin", frames: 162, el: LockIn },
+  { id: "lockin", frames: 171, el: LockIn },
   { id: "charge", frames: 165, el: Charge },
   { id: "grenade", frames: 165, el: GrenadeShot },
 ];
