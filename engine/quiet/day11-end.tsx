@@ -155,8 +155,10 @@ export const BabyUp: React.FC<{ x?: number; y?: number; s?: number; r?: number; 
   );
 };
 /** the baby held upright to her chest (in the Stick frame of the one holding it): its cheek just under her chin */
-export const Cradled: React.FC<{ f: number }> = ({ f }) => <BabyUp x={40} y={-318} s={1} r={-8} f={f} line={4.5} />;
-export const CRADLE_F: Arm = [[54, -262], [70, -268]], CRADLE_B: Arm = [[46, -318], [74, -330]];   // one under the bundle, one on its back
+export const Cradled: React.FC<{ f: number }> = ({ f }) => <BabyUp x={56} y={-334} s={1} r={-10} f={f} line={4.5} />;
+export const CRADLE_F: Arm = [[46, -262], [92, -292]], CRADLE_B: Arm = [[34, -306], [82, -350]];   // both arms wrapped round it: one across the bundle, one on its back
+/** her snuggle (owner 2026-12-25): leaning in, head tilted down, her cheek resting on top of the baby's head, eyes closed */
+export const SNUG = { lean: 8, tilt: 20, eye: "shut" as const, smile: 0.55 };
 
 /* ---------------- board: 0 the empty hallway, 1 the cast in place, 2 the closing frame (photo + finger) ---------------- */
 const Board: React.FC<{ i: number }> = ({ i }) => {
@@ -167,7 +169,7 @@ const Board: React.FC<{ i: number }> = ({ i }) => {
       <Bench11 x={790} y={HALL_F + 10} />
       <LitE id="b1h"><Hero7 x={700} y={HALL_F + 10} legs="sit" lean={6} eye="soft" brow={1} armF={[[54, -300], [96, -248]]} armB={[[30, -300], [60, -250]]} holdF={<Cane x={96} y={-248} len={140} />} /></LitE>
       <Wheelchair11 x={330} y={HALL_F + 30} part="frame" />
-      <LitE id="b1w"><Wife11 x={seatIn(330, HALL_F + 30)[0]} y={seatIn(330, HALL_F + 30)[1]} legs="sit" lean={-4} armF={CRADLE_F} armB={CRADLE_B} holdF={<Cradled f={f} />} /></LitE>
+      <LitE id="b1w"><Wife11 x={seatIn(330, HALL_F + 30)[0]} y={seatIn(330, HALL_F + 30)[1]} legs="sit" lean={SNUG.lean} tilt={SNUG.tilt} eye={SNUG.eye} smile={SNUG.smile} armF={CRADLE_F} armB={CRADLE_B} holdF={<Cradled f={f} />} /></LitE>
       <Wheelchair11 x={330} y={HALL_F + 30} part="wheel" />
       <LitE id="b1n"><Nurse11 x={140} y={HALL_F + 40} lean={8} armF={[[60, -330], [210 - 140 + 4, -296]]} armB={[[40, -330], [200 - 140, -300]]} /></LitE>
       <text x={540} y={260} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={58} fill="#ffffff" stroke={INK} strokeWidth={8} paintOrder="stroke">7 months later</text>
@@ -185,9 +187,9 @@ export const FamilyWide: React.FC<{ f: number }> = ({ f }) => {
       {/* him: standing behind her chair, facing her, a hand on her shoulder, the cane in the other */}
       <ellipse cx={CX - 250} cy={HALL_F + 26} rx={80} ry={10} fill="#000" opacity={0.2} />
       <LitE id="fwh"><Hero7 x={CX - 250} y={HALL_F + 22} lean={12} tilt={14} smile={0.7} eye="soft"
-        armF={[[96, -360], [184, -300]]} armB={[[40, -320], [56, -250]]} holdB={<Cane x={56} y={-250} len={244} />} /></LitE>
+        armF={[[118, -352], [224, -306]]} armB={[[40, -320], [56, -250]]} holdB={<Cane x={56} y={-250} len={244} />} /></LitE>
       <Wheelchair11 x={CX} y={CY} part="frame" />
-      <LitE id="fww"><Wife11 x={wx} y={wy} legs="sit" lean={-4} tilt={-6} armF={CRADLE_F} armB={CRADLE_B} holdF={<Cradled f={f} />} /></LitE>
+      <LitE id="fww"><Wife11 x={wx} y={wy} legs="sit" lean={SNUG.lean} tilt={SNUG.tilt} eye={SNUG.eye} smile={SNUG.smile} armF={CRADLE_F} armB={CRADLE_B} holdF={<Cradled f={f} />} /></LitE>
       <Wheelchair11 x={CX} y={CY} part="wheel" />
       <HallLight11 /></g>
   );
