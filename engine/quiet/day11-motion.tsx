@@ -5,14 +5,14 @@
 //   4 grenade  sprint to the sandbags under the tower (teammate's rounds hit the tower), pin, throw, the tower blows
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { W, H } from "./kit";
+import { W, H, BOLD } from "./kit";
 import { Light, Vignette, ink } from "./day01-sets";
 import { SideCam } from "./day10-sets";
 import { Lit10 } from "./day10-keys";
 import { runCycle, runStride } from "./day04-cast";
 import { Tracer, ShellBurst, HELMET, BLOOD } from "./day08-props";
 import { Stick } from "./day01-cast";
-import { NestWall, NEST_X, Tank, SetCrater, CraterLight11, Truck, MGTower, muzzleOf, SetFieldCharge, FieldLight11, Flames, Tracers, groundAt, TOWER_X, BAGS_X, CRATER_X, TANK_X, FIRE11 } from "./day11-sets";
+import { SetHook, HookLight11, HOOK_GUN, NestWall, NEST_X, Tank, SetCrater, CraterLight11, Truck, MGTower, muzzleOf, SetFieldCharge, FieldLight11, Flames, Tracers, groundAt, TOWER_X, BAGS_X, CRATER_X, TANK_X, FIRE11 } from "./day11-sets";
 import { Envelope, Letter, Ultrasound, Rifle11, Magazine, Grenade, GrenadePin } from "./day11-props";
 import { EndingShot } from "./day11-end";
 import { Hero11, Mate11, Enemy11, CROUCH, KNEEL, AIM_F, AIM_B, THROW_F, THROW_B, RifleReversed, type Face11 } from "./day11-cast";
@@ -77,6 +77,9 @@ const HERO_AT: P = [790, crY(790) - 4], MATE_AT: P = [610, crY(610) - 4], S1 = 1
 const HITS = [0.35, 1.25, 2.1, 3.3, 4.9, 6.6, 8.4];                                 // rounds and dirt slamming the lip above them
 // all OUTSIDE the hole: on the ground just past each rim, or out on the field behind it
 const HIT_X = [20, 1060, 300, 1040, 30, 700, 1050], HIT_Y = [PIT_G, PIT_G, PIT_G - 80, PIT_G, PIT_G, PIT_G - 90, PIT_G], HIT_S = [0.85, 0.85, 0.45, 0.85, 0.85, 0.42, 0.85];
+// the hook's extra hits (t < 0): rim blasts both sides, dirt raining into the hole, one far shell
+const HOOK_HITS = [-3.35, -2.6, -1.75, -0.95], HOOK_X = [1060, 20, 1040, 640], HOOK_Y = [PIT_G, PIT_G, PIT_G, PIT_G - 90], HOOK_S = [0.95, 0.95, 0.85, 0.45];
+const HITS_P = [...HOOK_HITS, ...HITS], HIT_XP = [...HOOK_X, ...HIT_X], HIT_YP = [...HOOK_Y, ...HIT_Y], HIT_SP = [...HOOK_S, ...HIT_S];
 const HEAD_F: Arm = [[66, -404], [52, -478]], HEAD_B: Arm = [[30, -410], [-12, -486]];  // hands pressed on the helmet
 const HOLD_ENV_F: Arm = [[30, -306], [52, -330]], HOLD_ENV_B: Arm = [[40, -314], [64, -336]];
 /* the other three in the hole: one wounded (holding his arm), one praying, one curled under his helmet. They barely move. */
@@ -99,11 +102,12 @@ const Extras: React.FC<{ t: number; flinch: number; camS: number }> = ({ t, flin
     </g>
   );
 };
-const LetterShot: React.FC<{ f: number }> = ({ f }) => {
-  const t = f / 30;
+const LetterShot: React.FC<{ f: number; pre?: number }> = ({ f: fIn, pre = 0 }) => {
+  // pre > 0: the hook (owner chose B 2026-12-25). Same shot, run 'pre' seconds BEFORE part 1: t < 0, he stays head-down, rim blasts.
+  const t = fIn / 30 - pre, f = pre > 0 ? fIn : fIn + 113;   // f only drives fire/tracer loops; kept continuous across the cut
   // him: 0 head down under his hands · 2.4 hands down · 2.8 into the chest pocket · 3.2 the envelope out · 3.6 held, he reads the
   // front · 4.55 tears the flap · 4.9 the photo slides out into his palm · 7.0 the letter out, held up close · ends 10.2
-  const flinch = Math.max(0, ...HITS.map((h) => (t >= h && t < h + 0.35 ? 1 - (t - h) / 0.35 : 0)));
+  const flinch = Math.max(0, ...HITS_P.map((h) => (t >= h && t < h + 0.35 ? 1 - (t - h) / 0.35 : 0)));
   const lower = io(seg(t, 2.4, 2.8)), reach = io(seg(t, 2.8, 3.1)), pullOut = io(seg(t, 3.2, 3.6)), hold = io(seg(t, 3.6, 3.95));
   const pocket: P = [22, -350];
   const photoOut = io(seg(t, 4.9, 5.5)), letterUp = io(seg(t, 6.9, 7.5));
@@ -129,13 +133,13 @@ const LetterShot: React.FC<{ f: number }> = ({ f }) => {
   const face: Face11 = t < 2.4 ? "fear" : t < 3.9 ? "locked" : "read";
   const eye = t < 2.4 ? "shut" as const : undefined;
   // camera: wide on all five, in on him for the envelope, close on his face + hands for the photo, closest for her line
-  const W0: Cam = { s: 1.02, cx: 540, cy: 1330 }, C1: Cam = { s: 2.2, cx: HERO_AT[0] + 40, cy: HERO_AT[1] - 260 };
+  const W0: Cam = { s: 1.02, cx: 540, cy: 1330 }, PRE: Cam = { s: 0.86, cx: 540, cy: 1180 }, C1: Cam = { s: 2.2, cx: HERO_AT[0] + 40, cy: HERO_AT[1] - 260 };
   const heroPt = (v: P): P => [HERO_AT[0] + v[0] * S1, HERO_AT[1] + v[1] * S1];
   const C2: Cam = { s: 4.6, cx: heroPt([46, -396])[0], cy: heroPt([46, -396])[1] }, C3: Cam = { s: 5.2, cx: heroPt([56, -366])[0], cy: heroPt([56, -366])[1] };
   // CE: close on the envelope while he reads the front, so "From your wife" reads clearly (owner 2026-12-25)
   const CE: Cam = { s: 6.0, cx: heroPt([38, -292])[0], cy: heroPt([38, -292])[1] };
-  const cam = lc(lc(lc(lc(W0, C1, io(seg(t, 2.3, 3.5))), CE, io(seg(t, 3.5, 3.95))), C2, io(seg(t, 4.5, 5.3))), C3, io(seg(t, 7.0, 8.0)));
-  const sk = HITS.reduce<P>((acc, h) => add(acc, shake(t, h, 10, 0.3)), [0, 0]);
+  const cam = lc(lc(lc(lc(lc(PRE, W0, io(seg(t, -3.75, -0.1))), C1, io(seg(t, 2.3, 3.5))), CE, io(seg(t, 3.5, 3.95))), C2, io(seg(t, 4.5, 5.3))), C3, io(seg(t, 7.0, 8.0)));
+  const sk = HITS_P.reduce<P>((acc, h) => add(acc, shake(t, h, 10, 0.3)), [0, 0]);
   return (
     <Svg><g transform={`translate(${sk[0]} ${sk[1]}) translate(540 960) scale(1.04) translate(-540 -960)`}><SideCam {...cam}><PitSection f={f} id="p1" />
       <g transform={`translate(985 ${crY(985) + 10}) rotate(-64)`}><Rifle11 x={0} y={0} /></g>
@@ -148,9 +152,9 @@ const LetterShot: React.FC<{ f: number }> = ({ f }) => {
       <Lit id="p1h" s={cam.s / S1}><g transform={`translate(${HERO_AT[0]} ${HERO_AT[1]}) scale(${S1}) translate(${-HERO_AT[0]} ${-HERO_AT[1]})`}>
         <Hero11 x={HERO_AT[0]} y={HERO_AT[1]} face={face} eye={eye} t={t} legsCustom={CROUCH} lean={lean} tilt={tilt} armF={aF} armB={aB} holdF={holdF} holdB={holdB} />
       </g></Lit>
-      {HITS.map((h, i) => t > h && t < h + 0.5 ? <Light key={`l${i}`} id={`p1bl${i}`} x={HIT_X[i]} y={HIT_Y[i] - 60} rx={520} ry={420} c={FIRE11} o={0.8 * (1 - (t - h) / 0.5)} /> : null)}
-      {HITS.map((h, i) => <g key={i}><ShellBurst x={HIT_X[i]} y={HIT_Y[i]} t={t - h} s={HIT_S[i]} seed={10 + i} />
-        {t > h && t < h + 1.2 && Array.from({ length: 7 }).map((_, k) => { const u = t - h, x0 = HIT_X[i] + (k - 3) * 40; if (HIT_S[i] < 0.5) return null; const dir = HIT_X[i] < PIT_C ? 1 : -1, cx = x0 + dir * (180 + 30 * k) * u, cy = PIT_G - 60 - 380 * u + 1100 * u * u + k * 6; if (cy > crY(cx) - 6) return null; return <circle key={k} cx={cx} cy={cy} r={5 + (k % 3) * 3} fill="#3e4045" stroke={INK} strokeWidth={2} />; })}</g>)}
+      {HITS_P.map((h, i) => t > h && t < h + 0.5 ? <Light key={`l${i}`} id={`p1bl${i}`} x={HIT_XP[i]} y={HIT_YP[i] - 60} rx={520} ry={420} c={FIRE11} o={0.8 * (1 - (t - h) / 0.5)} /> : null)}
+      {HITS_P.map((h, i) => <g key={i}><ShellBurst x={HIT_XP[i]} y={HIT_YP[i]} t={t - h} s={HIT_SP[i]} seed={10 + i} />
+        {t > h && t < h + 1.2 && Array.from({ length: 7 }).map((_, k) => { const u = t - h, x0 = HIT_XP[i] + (k - 3) * 40; if (HIT_SP[i] < 0.5) return null; const dir = HIT_XP[i] < PIT_C ? 1 : -1, cx = x0 + dir * (180 + 30 * k) * u, cy = PIT_G - 60 - 380 * u + 1100 * u * u + k * 6; if (cy > crY(cx) - 6) return null; return <circle key={k} cx={cx} cy={cy} r={5 + (k % 3) * 3} fill="#3e4045" stroke={INK} strokeWidth={2} />; })}</g>)}
     </SideCam><CraterLight11 f={f} /></g></Svg>
   );
 };
@@ -807,6 +811,65 @@ const FakeDeath: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
+/* ================= hook options (owner 2026-12-25: "a starting image for all the hooks so I can decide") ================= */
+const HookCap: React.FC = () => <text x={540} y={330} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={66} fill="#ffffff" stroke={INK} strokeWidth={9} paintOrder="stroke">Pinned down. No way out.</text>;
+/** A: the convoy road under fire, his squad crouched behind the burning lead truck */
+const HookA: React.FC<{ f: number }> = ({ f }) => {
+  const G = 1590, s = 0.3;
+  return (
+    <Svg><g transform="translate(330 1500) scale(1.12) translate(-330 -1500)">
+      <SetHook f={f} />
+      {/* three of them pressed to the near side of the lead truck; one more diving in */}
+      <Lit id="hka1" s={1 / s}><Hero11 x={175} y={G} s={s} face="fear" t={1} legsCustom={CROUCH} lean={18} armF={[[66, -404], [52, -478]]} armB={[[30, -410], [-12, -486]]} /></Lit>
+      <Lit id="hka2" s={1 / s}><Mate11 x={265} y={G + 6} s={s} face="fear" t={1} legsCustom={CROUCH} lean={24} armF={AIM_F} armB={AIM_B} holdF={<Rifle11 x={64} y={-318} r={-30} />} /></Lit>
+      <Lit id="hka3" s={1 / s}><Hero11 x={385} y={G + 4} s={s} face="shout" t={1} legsCustom={KNEEL} lean={10} armF={AIM_F} armB={AIM_B} holdF={<Rifle11 x={64} y={-318} r={-14} />} /></Lit>
+      <g transform={`rotate(-58 640 ${G + 30})`}><Lit id="hka4" s={1 / s}><Mate11 x={640} y={G + 30} s={s} face="fear" t={1} armF={[[40, -420], [80, -500]]} armB={[[-10, -420], [-30, -500]]} /></Lit></g>
+      {/* a round kicking up the road right beside them, a shell landing behind */}
+      <g opacity={0.8}>{[0, 1, 2].map((k) => <circle key={k} cx={470 + k * 16} cy={G + 20 - k * 22} r={10 + k * 7} fill="#6d6a62" />)}</g>
+      <ShellBurst x={820} y={1520} t={0.12} s={0.45} seed={4} />
+    </g><HookLight11 f={f} /><HookCap /></Svg>
+  );
+};
+/** C: from behind the MG on the tower, looking down the barrel at the trapped convoy */
+const HookC: React.FC<{ f: number }> = ({ f }) => (
+  <Svg>
+    {/* the convoy far below (the hook set, small and hazed) */}
+    <g transform="translate(540 1300) scale(1.16) translate(-470 -1380)"><SetHook f={f} /></g>
+    {/* we ARE the tower here: hide the set's distant tower and its tracers */}
+    <defs><filter id="hkcm2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation={18} /></filter></defs>
+    <ellipse cx={985} cy={830} rx={150} ry={230} fill="#121824" filter="url(#hkcm2)" />
+    <rect width={W} height={H} fill="#0a1020" opacity={0.35} />
+    {/* the tower deck right under us: planks, the sandbag rim, the gun and its gunner */}
+    <g transform="translate(560 2060) scale(1.5) translate(-560 -2060)">
+      <path d="M200,1640 L1180,1600 L1180,2100 L120,2100 Z" fill="#3a3129" stroke={INK} strokeWidth={5} />
+      {[0, 1, 2, 3, 4].map((k) => <path key={k} d={`M${200 - k * 16},${1660 + k * 90} L1180,${1630 + k * 92}`} stroke="#2a231d" strokeWidth={4} />)}
+      {Array.from({ length: 6 }, (_, k) => <ellipse key={k} cx={240 + k * 150} cy={1622 - k * 4} rx={90} ry={44} fill="#5b5448" stroke={INK} strokeWidth={5} />)}
+    </g>
+    {/* the gun: a long barrel pointing down-left at the road, the flash at the muzzle */}
+    <g>
+      <path d="M560,1470 L210,1290" stroke={INK} strokeWidth={34} strokeLinecap="round" /><path d="M560,1470 L210,1290" stroke="#2c3034" strokeWidth={24} strokeLinecap="round" />
+      <rect x={520} y={1430} width={190} height={90} rx={12} fill="#2c3034" stroke={INK} strokeWidth={6} transform="rotate(27 615 1475)" />
+      <path d="M600,1520 L540,1700 M640,1520 L700,1700" stroke={INK} strokeWidth={14} strokeLinecap="round" />
+      <circle cx={200} cy={1284} r={46} fill="#ffd27a" opacity={0.9} /><circle cx={200} cy={1284} r={22} fill="#fff6dc" />
+      <Light id="hkcm" x={200} y={1284} rx={360} ry={300} c={FIRE11} o={0.45} />
+    </g>
+    {/* the gunner from behind: back, shoulders, helmet */}
+    <g transform="translate(760 1880)">
+      <path d="M-170,120 C-180,-40 -120,-150 0,-160 C120,-150 180,-40 170,120 Z" fill="#2e3134" stroke={INK} strokeWidth={6} />
+      <circle cx={0} cy={-210} r={78} fill="#3a3d41" stroke={INK} strokeWidth={6} />
+      <path d="M-92,-226 C-96,-320 -40,-336 0,-336 C46,-336 98,-318 92,-226 L112,-218 Q114,-204 100,-202 L-104,-202 Q-118,-204 -112,-218 Z" fill="#222427" stroke={INK} strokeWidth={6} />
+      <path d="M-150,-60 L-330,-330" stroke={INK} strokeWidth={46} strokeLinecap="round" /><path d="M-150,-60 L-330,-330" stroke="#2e3134" strokeWidth={34} strokeLinecap="round" />
+    </g>
+    {/* his rounds raking down onto the road */}
+    <Tracers a={[200, 1284]} b={[240, 1440]} f={f} n={3} w={3} seed={3} />
+    <Tracers a={[200, 1284]} b={[150, 1500]} f={f + 5} n={3} w={3} seed={7} />
+    <FieldLight11 f={f} /><Vignette id="hkcv" v={0.55} /><HookCap />
+  </Svg>
+);
+/** B: straight into the pit (the first frame of the letter clip) */
+const HookB: React.FC<{ f: number }> = ({ f }) => { const T = f / 30, capO = Math.min(1, Math.max(0, (T - 0.5) / 0.4)) * (1 - Math.min(1, Math.max(0, (T - 3.3) / 0.4)));
+  return <AbsoluteFill><LetterShot f={f} pre={3.75} /><AbsoluteFill><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%"><g opacity={capO}><HookCap /></g></svg></AbsoluteFill></AbsoluteFill>; };
+
 export const D11M: { id: string; frames: number; el: React.FC<{ f: number }> }[] = [
   { id: "letter", frames: 306, el: LetterShot },
   { id: "lockin", frames: 171, el: LockIn },
@@ -815,6 +878,9 @@ export const D11M: { id: string; frames: number; el: React.FC<{ f: number }> }[]
   { id: "assault", frames: 180, el: Assault },
   { id: "fakedeath", frames: 255, el: FakeDeath },
   { id: "ending", frames: 375, el: EndingShot },
+  { id: "hookA", frames: 1, el: HookA },
+  { id: "hookB", frames: 113, el: HookB },
+  { id: "hookC", frames: 1, el: HookC },
 ];
 export const Day11Motion: React.FC<{ i: number }> = ({ i }) => { const f = useCurrentFrame() / 2; const M = D11M[i]; return <M.el f={f} />; };
 // keep the unused-import checker quiet for helpers kept for the storyboard
