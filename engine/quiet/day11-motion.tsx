@@ -158,38 +158,82 @@ const LetterShot: React.FC<{ f: number }> = ({ f }) => {
 const PORT_R = -50;                                    // rifle across the chest, muzzle up-right
 const GRIP: P = [60, -305];
 const onRifle = (v: P): P => add(GRIP, rot(v, PORT_R));
+/** part 2, same cut-through pit as part 1: letter into the pocket, rifle off the wall, magazine, bolt; his teammate grabs his
+ *  arm to stop him; he pulls free and climbs out over the right rim. Hero local frame = Stick units (x S1 on screen). */
+const RIFLE_WALL: P = [985, crY(985) + 10], RIFLE_WALL_R = -64;
+const HITS2 = [0.5, 1.7, 3.1, 4.4], HIT2_X = [1050, 30, 1060, 20];
 const LockIn: React.FC<{ f: number }> = ({ f }) => {
-  const t = f / 30, S = 1.25;
-  // photo into the pocket, a tap, magazine, bolt, a nod
-  const toPocket = io(seg(t, 0.15, 0.7)), tucked = t > 0.7;
-  const tap = t > 0.8 && t < 1.1 ? Math.sin(seg(t, 0.8, 1.1) * Math.PI * 2) * 6 : 0;
-  const fHand: P = t < 0.15 ? [56, -326] : t < 1.15 ? (t < 0.75 ? lp([56, -326], [22, -350], toPocket) : [22, -348 + tap]) : lp([22, -348], GRIP, io(seg(t, 1.15, 1.35)));
-  const magD = t < 1.55 ? 70 : t < 1.65 ? lerp(70, 0, seg(t, 1.55, 1.65)) : 0, seated = t >= 1.65;
+  const t = f / 30;
+  const pocket: P = [22, -350];
+  // where he is: scoots right to the rifle (0.7-1.2), crouched; rises a little (2.6), then climbs (3.8-)
+  const scoot = io(seg(t, 0.7, 1.2)), hx0 = lerp(HERO_AT[0], 870, scoot);
+  const cu = seg(t, 3.8, 5.0), path: P[] = [...[870, 920, 960, 985, 1002, 1012, 1018].map((x, i): P => [x - 60 * sm(i / 2), crY(x) - 4]), [990, PIT_G - 4], [1220, PIT_G - 4]];   // hips sit behind the leading foot on the slope   // feet ride the wall surface
+  const nS = path.length - 1, sg = Math.min(nS - 0.001, cu * nS), si = Math.floor(sg);
+  const climbPos = lp(path[si], path[si + 1], sg - si);
+  const hx = cu > 0 ? climbPos[0] : hx0, hy = cu > 0 ? climbPos[1] : crY(hx0) - 4;
+  const toLocal = (w: P): P => [(w[0] - hx) / S1, (w[1] - hy) / S1];
+  // hands
+  const stow = io(seg(t, 0.1, 0.6)), grabbed = t >= 1.25, toPort = io(seg(t, 1.25, 1.6));
+  const wallGrip = toLocal(add(RIFLE_WALL, rot([60, 0], RIFLE_WALL_R)));
+  let fH: P = lp([74, -346], pocket, stow);
+  if (t >= 0.6) fH = lp(pocket, wallGrip, io(seg(t, 0.75, 1.2)));
+  if (grabbed) fH = lp(wallGrip, GRIP, toPort);
+  const magD = t < 1.95 ? 70 : t < 2.05 ? lerp(70, 0, seg(t, 1.95, 2.05)) : 0, seated = t >= 2.05;
   const magAt = add(onRifle([29, 0]), rot([0, magD], PORT_R));
-  const rest: P = [30, -236];
-  const bolt0 = onRifle([-10, -36]), boltBack = add(bolt0, rot([-22, 0], PORT_R)), guard = onRifle([100, -10]);
-  const bHand: P = t < 1.2 ? rest : t < 1.55 ? lp(rest, add(magAt, rot([0, 30], PORT_R)), io(seg(t, 1.2, 1.5))) : t < 1.8 ? add(magAt, rot([0, 30], PORT_R))
-    : t < 1.95 ? lp(add(onRifle([29, 30]), [0, 0]), bolt0, io(seg(t, 1.8, 1.95))) : t < 2.1 ? lp(bolt0, boltBack, seg(t, 1.95, 2.05)) : t < 2.3 ? lp(boltBack, bolt0, seg(t, 2.15, 2.22)) : lp(bolt0, guard, io(seg(t, 2.3, 2.6)));
-  const boltOpen = t > 2.0 && t < 2.2;
-  const nod = t > 2.55 && t < 3.0 ? Math.sin(seg(t, 2.55, 3.0) * Math.PI) * 9 : 0;
-  // climb: up the lit far wall and over the lip
-  const cu = seg(t, 2.95, 4.2), path: P[] = [[560, 1655], [740, 1655], [822, 1500], [868, 1300], [930, 1110], [1000, 1062], [1120, 1040]];
-  const nS = path.length - 1, seg4 = Math.min(nS - 0.001, cu * nS), i = Math.floor(seg4), pos = lp(path[i], path[i + 1], seg4 - i);
-  const climbing = cu > 0, rc = runCycle(cu * 5.2, 0.6);
-  const legs = climbing ? ll(CROUCH as Legs, rc.legs as Legs, sm(cu * 4)) : (CROUCH as Legs);
-  const lean = climbing ? lerp(-8, 26, sm(cu * 3)) : -8;
-  const cam = lc(lc(lc({ s: 1.9, cx: 640, cy: 1360 }, { s: 1.75, cx: 690, cy: 1330 }, sm(t / 2.5)), { s: 1.2, cx: 640, cy: 1260 }, io(seg(t, 2.7, 3.5))), { s: 1.2, cx: 640, cy: 1060 }, io(seg(t, 3.5, 4.3)));
-  const sk = shake(t, 1.62, 6, 0.25);
+  const rest: P = [30, -236], bolt0 = onRifle([-10, -36]), boltBack = add(bolt0, rot([-22, 0], PORT_R)), guard = onRifle([100, -10]);
+  const bH: P = t < 1.6 ? lp([50, -348], rest, io(seg(t, 0.1, 0.6))) : t < 1.95 ? lp(rest, add(magAt, rot([0, 30], PORT_R)), io(seg(t, 1.6, 1.9))) : t < 2.15 ? add(magAt, rot([0, 30], PORT_R))
+    : t < 2.3 ? lp(add(magAt, rot([0, 30], PORT_R)), bolt0, io(seg(t, 2.15, 2.3))) : t < 2.45 ? lp(bolt0, boltBack, seg(t, 2.3, 2.38)) : t < 2.6 ? lp(boltBack, bolt0, seg(t, 2.48, 2.54)) : lp(bolt0, guard, io(seg(t, 2.6, 2.85)));
+  const boltOpen = t > 2.36 && t < 2.52;
+  // body: crouched; leans to the rifle; rises to go (2.6); the grab holds him back (2.95-3.6), he jerks free (3.6)
+  const rise = io(seg(t, 2.6, 3.0)), free = io(seg(t, 3.55, 3.75));
+  const half: Legs = { F: [[70, -170], [40, -50]], B: [[50, -168], [10, -48]], off: 50 };
+  const rc = runCycle(cu * 5.6, 0.65);
+  const legs = cu > 0 ? ll(half, rc.legs as Legs, sm(cu * 5)) : ll(CROUCH as Legs, half, rise);
+  const held = t >= 2.95 && t < 3.6;
+  const lean = cu > 0 ? lerp(20, 28, sm(cu * 3)) : lerp(-6, 18, scoot) * (1 - toPort) - 6 * toPort + 16 * rise - (held ? 8 : 0) + 10 * free;
+  const tilt = held ? -14 * sm(seg(t, 2.95, 3.15)) : t > 3.6 && cu === 0 ? -14 * (1 - free) : 0;
   const face: Face11 = "locked";
+  const tw = (k: number): P => [2 * Math.sin(t * 23 + k), 2 * Math.sin(t * 19 + 2 * k)];
+  // teammate: lunges right (2.6-2.95) and grabs his arm; shakes his head; his hand drops when he pulls free
+  const lunge = io(seg(t, 2.6, 2.95)), mx = lerp(MATE_AT[0], 660, lunge), my = crY(mx) - 4;
+  const heroArmW: P = [hx + 30 * S1, hy - 320 * S1];
+  const mGrab: P = [(heroArmW[0] - mx) / S1 - 85, (heroArmW[1] - my) / S1 - 130];   // (offset: his lean carries the hand down)
+  const mHand: P = t < 2.6 ? [80, -330] : t < 3.6 ? lp([80, -330], mGrab, io(seg(t, 2.6, 2.95))) : lp(lp([80, -330], mGrab, 1), [90, -300], io(seg(t, 3.6, 3.9)));
+  const mLean = lerp(16, 24, lunge), mShL = add([0, -214], rot([6, -96], mLean)), mSh: P = [mx + mShL[0] * S1, my + mShL[1] * S1];
+  const mShake = held ? 7 * Math.sin((t - 2.95) * 22) : 0;
+  const flinch = Math.max(0, ...HITS2.map((h) => (t >= h && t < h + 0.35 ? 1 - (t - h) / 0.35 : 0)));
+  // camera: on him (pocket), wider for the rifle + reload, both of them for the grab, then follows him up and out
+  const heroPt2 = (v: P): P => [hx + v[0] * S1, hy + v[1] * S1];
+  const C0: Cam = { s: 3.0, cx: heroPt2([40, -330])[0], cy: heroPt2([40, -330])[1] };
+  const CR: Cam = { s: 2.3, cx: 900, cy: 1420 }, CG: Cam = { s: 1.9, cx: 820, cy: 1400 }, CU: Cam = { s: 1.35, cx: 860, cy: 1300 };
+  const cam = lc(lc(lc(C0, CR, io(seg(t, 0.6, 1.3))), CG, io(seg(t, 2.6, 3.0))), CU, io(seg(t, 3.7, 4.6)));
+  const sk = HITS2.reduce<P>((acc, h) => add(acc, shake(t, h, 10, 0.3)), [0, 0]);
   return (
-    <Svg><g transform={`translate(${sk[0]} ${sk[1]}) translate(540 960) scale(1.04) translate(-540 -960)`}><SideCam {...cam}><SetCrater f={f} id="c2" />
-      <Contact x={pos[0] + 20} y={pos[1]} w={120 * S} o={climbing ? 0.45 * (1 - sm(cu * 6)) : 0.45} />
-      <Lit id="c2h" s={cam.s / S}><g transform={`translate(${pos[0]} ${pos[1]}) scale(${S}) translate(${-pos[0]} ${-pos[1]})`}>
-        <Hero11 x={pos[0]} y={pos[1]} face={face} t={t} lean={lean} tilt={nod} photo={tucked} legsCustom={legs} footRoll={climbing}
-          armF={arm(fHand, [10, -372], 30)} armB={arm(bHand, [0, -372], 36)}
-          holdF={t < 0.7 ? <Ultrasound x={fHand[0]} y={fHand[1] - 8} s={1} r={-8} /> : undefined}
-          holdM={<g><Rifle11 x={GRIP[0]} y={GRIP[1]} r={PORT_R} mag={seated} empty={boltOpen} />{!seated && t > 1.2 && <Magazine x={magAt[0]} y={magAt[1]} r={PORT_R} />}</g>} />
+    <Svg><g transform={`translate(${sk[0]} ${sk[1]}) translate(540 960) scale(1.04) translate(-540 -960)`}><SideCam {...cam}><PitSection f={f + 300} id="p2" />
+      {!grabbed && <g transform={`translate(${RIFLE_WALL[0]} ${RIFLE_WALL[1]}) rotate(${RIFLE_WALL_R})`}><Rifle11 x={0} y={0} /></g>}
+      <Extras t={t + 10} flinch={flinch} camS={cam.s} />
+      <Contact x={mx + 20} y={my} w={120 * S1} />{cu < 0.3 && <Contact x={hx + 20} y={hy} w={120 * S1} o={0.45 * (1 - cu / 0.3)} />}
+      {!(t > 2.6 && t < 3.75) && <>
+      <Lit id="p2m" s={cam.s / S1}><g transform={`translate(${mx} ${my}) scale(${S1}) translate(${-mx} ${-my})`}>
+        <Mate11 x={mx} y={my} face={t > 2.6 ? "shout" : "fear"} eye={t < 2.6 ? "shut" : undefined} t={t} legsCustom={(lunge > 0 ? ll(CROUCH as Legs, KNEEL as Legs, lunge) : CROUCH) as never}
+          lean={lerp(16 + 6 * flinch, 24, lunge)} tilt={lerp(18, 4, lunge) + mShake} armF={arm(mHand, [10, -372], 30)} armB={[[40, -312], [100, -350]]} holdB={<Rifle11 x={100} y={-350} r={-72} />} />
       </g></Lit>
+      </>}
+      <Lit id="p2h" s={cam.s / S1}><g transform={`translate(${hx} ${hy}) scale(${S1}) translate(${-hx} ${-hy})`}>
+        <Hero11 x={hx} y={hy} face={face} t={t} lean={lean} tilt={tilt} photo={t >= 0.6} legsCustom={legs as never} footRoll={cu > 0}
+          armF={arm(add(fH, tw(1)), [10, -372], 30)} armB={arm(add(bH, tw(2)), [0, -372], 34)}
+          holdF={t < 0.6 ? <Letter x={fH[0]} y={fH[1] - 4} s={lerp(1.12, 0.45, stow)} r={-4} /> : undefined}
+          holdM={grabbed ? <g><Rifle11 x={lerp(wallGrip[0], GRIP[0], toPort)} y={lerp(wallGrip[1], GRIP[1], toPort)} r={lerp(RIFLE_WALL_R, PORT_R, toPort)} mag={seated} empty={boltOpen} />{!seated && t > 1.6 && <Magazine x={magAt[0]} y={magAt[1]} r={PORT_R} />}</g> : undefined} />
+      </g></Lit>
+      {/* the teammate's hand gripping his arm, drawn over him so the grab reads */}
+      {t > 2.6 && t < 3.75 && <>
+      <Lit id="p2m" s={cam.s / S1}><g transform={`translate(${mx} ${my}) scale(${S1}) translate(${-mx} ${-my})`}>
+        <Mate11 x={mx} y={my} face={t > 2.6 ? "shout" : "fear"} eye={t < 2.6 ? "shut" : undefined} t={t} legsCustom={(lunge > 0 ? ll(CROUCH as Legs, KNEEL as Legs, lunge) : CROUCH) as never}
+          lean={lerp(16 + 6 * flinch, 24, lunge)} tilt={lerp(18, 4, lunge) + mShake} armF={arm(mHand, [10, -372], 30)} armB={[[40, -312], [100, -350]]} holdB={<Rifle11 x={100} y={-350} r={-72} />} />
+      </g></Lit>
+      </>}
+      {HITS2.map((h, i) => t > h && t < h + 0.5 ? <Light key={`l${i}`} id={`p2bl${i}`} x={HIT2_X[i]} y={PIT_G - 60} rx={520} ry={420} c={FIRE11} o={0.8 * (1 - (t - h) / 0.5)} /> : null)}
+      {HITS2.map((h, i) => <ShellBurst key={i} x={HIT2_X[i]} y={PIT_G} t={t - h} s={0.85} seed={30 + i} />)}
     </SideCam><CraterLight11 f={f} /></g></Svg>
   );
 };
@@ -306,7 +350,7 @@ const GrenadeShot: React.FC<{ f: number }> = ({ f }) => {
 
 export const D11M: { id: string; frames: number; el: React.FC<{ f: number }> }[] = [
   { id: "letter", frames: 306, el: LetterShot },
-  { id: "lockin", frames: 132, el: LockIn },
+  { id: "lockin", frames: 162, el: LockIn },
   { id: "charge", frames: 165, el: Charge },
   { id: "grenade", frames: 165, el: GrenadeShot },
 ];
