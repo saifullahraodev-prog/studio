@@ -147,7 +147,7 @@ clip("drag_dirt", A + 3.5, .4, .55, .3)
 heart(A + 4.0, 1.2, .55, .3, .2)
 # ---------------- 6 fake death (36.77-45.27): the shell; then a clean ringing tone over a muffled world
 bus(HERO)
-clip("run_steps", O_FD, .55, .35, 1.0, .5)            # the late enemy running in
+clip("cloth", O_FD + .25, .4, .3, p=.5)               # the wounded enemy props himself up (v4)
 put(snd("rifle_shot"), SHELL, 1.25, .35); put(BOOM, SHELL, .5); put(SUB, SHELL, .3); EV.append(SHELL)
 bus(MUF)                                              # everything after the shot is heard through the ringing (low-passed)
 clip("body_fall", SHELL + .3, .7, 1.0); clip("tool_clank", SHELL + .55, .3, .4)

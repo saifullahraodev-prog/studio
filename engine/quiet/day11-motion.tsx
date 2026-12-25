@@ -728,6 +728,8 @@ const Assault: React.FC<{ f: number }> = ({ f }) => {
    lands beside him: white flash, he is thrown on his back, ringing silence. A little red spreads on his side. Wide, then a
    slow push to his hand: he draws the photo from his pocket, holds it over his chest, the hand falls open and the photo slips
    into the mud. His teammate runs in, drops to his knees, a hand on his chest. Fade to white. ================= */
+const rotP = (p: P, deg: number, c: P): P => { const a = (deg * Math.PI) / 180, dx = p[0] - c[0], dy = p[1] - c[1]; return [c[0] + dx * Math.cos(a) - dy * Math.sin(a), c[1] + dx * Math.sin(a) + dy * Math.cos(a)]; };
+const norm = (v: P): P => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
 const FakeDeath: React.FC<{ f: number }> = ({ f }) => {
   const t = f / 30;
   const fin = collapseAt(9), deck = towerXf(PLAT4, fin.rotD, fin.skD);
@@ -766,10 +768,19 @@ const FakeDeath: React.FC<{ f: number }> = ({ f }) => {
   // the rifle flies out of his hands
   const rk = seg(t, B0, B0 + 0.55);
   const rifle = t < B0 ? null : <Rifle11 x={HX + 40 + 130 * rk} y={HY - 330 + 316 * rk - 70 * Math.sin(Math.PI * rk)} r={-18 + 198 * sm(rk)} />;
-  // the late enemy: runs in from the right (0-0.5), stops, shoulders his rifle (0.5-0.68), fires (B0); the teammate's burst (1.05-1.23) drops him (1.25)
-  const LX0 = HX + 1150, LXS = HX + 560, lRunE = 0.5, lx = t < lRunE ? LX0 + (LXS - LX0) * (t / lRunE) : LXS, ly = groundAt(lx) + NL * 0.45;
-  const lrc = runCycle(((Math.min(t, lRunE)) * (LX0 - LXS) / lRunE) / runStride(0.85), 0.85), lAim = sm(seg(t, 0.5, 0.66)), EH = 1.25, lFall = 88 * io(seg(t, EH, EH + 0.4));
-  const lFire = t >= B0 && t < B0 + 0.07 ? 1 : 0, lMz: P = [lx - 150, ly - 300], hitPt: P = [HX + 20, HY - 280];
+  // v4 (owner): the shooter is one of the three the teammate dropped in part 5 - wounded on his back, he props himself up
+  // (0.2-0.55), aims along his body at the hero, fires (B0); the teammate's burst (1.05-1.23) finishes him, he falls back (1.25-)
+  const SXE = 5000 - 360 * 1.1, SYE = groundAt(SXE), EH = 1.25, SROT = 88, SOFF: P = [80, 0];
+  const up = sm(seg(t, 0.2, 0.55)) * (1 - sm(seg(t, EH, EH + 0.35)));
+  const sW = (v: P, ln: number): P => { const q = rotP(v, ln, [0, -214]); return add(SOFF, rotP([SXE - q[0], SYE + q[1]], SROT, [SXE, SYE])); };
+  const sB = (w: P, ln: number): P => { const q = rotP(add(w, [-SOFF[0], -SOFF[1]]), -SROT, [SXE, SYE]); return rotP([SXE - q[0], q[1] - SYE], -ln, [0, -214]); };
+  const LIFT = sW([0, -368], 40)[1] < sW([0, -368], -40)[1] ? 40 : -40, sLean = LIFT * up;
+  const hitPt: P = [HX + 20, HY - 280], sSh = sW([0, -368], sLean), sDir = norm(add(hitPt, [-sSh[0], -sSh[1]]));
+  const sHand: P = add(sSh, [sDir[0] * 95, sDir[1] * 95 + 10]), sElb: P = add(sSh, [sDir[0] * 45, sDir[1] * 45 + 34]);
+  const sHand2: P = add(sHand, [sDir[0] * 50, sDir[1] * 50 - 4]), sElb2: P = add(sSh, [sDir[0] * 70, sDir[1] * 70 + 40]);
+  const sArmF: Arm = up > 0.05 ? [sB(sElb2, sLean), sB(sHand2, sLean)] : [[30, -420], [60, -500]], sArmB: Arm = up > 0.05 ? [sB(sElb, sLean), sB(sHand, sLean)] : [[-20, -300], [-30, -220]];
+  const sAng = (Math.atan2(sDir[1], -sDir[0]) * 180) / Math.PI, lFire = t >= B0 && t < B0 + 0.07 ? 1 : 0;
+  const lMz: P = add(sHand, [sDir[0] * 175, sDir[1] * 175]), lx = sSh[0], ly = sSh[1] + 300;
   const MB = [1.05, 1.14, 1.23], mMz: P = [3060 + 150, groundAt(3060) - 305];
   const mFire = MB.some((q) => t >= q && t < q + 0.06) ? 1 : 0;
 
@@ -784,7 +795,7 @@ const FakeDeath: React.FC<{ f: number }> = ({ f }) => {
   const mLegs = t < mGo ? (KNEEL as Legs) : mRun ? ll(KNEEL as Legs, mrc.legs as Legs, sm(seg(t, mGo, mGo + 0.15))) : ll(mrc.legs as Legs, KNEEL as Legs, mKn);
   const mReach = sm(seg(t, mEnd + 0.2, mEnd + 0.7));
   // camera: the wide frame of part 5 -> a slow push to his hand
-  const wide: Cam = { s: 0.48, cx: 4060, cy: 1150 }, close: Cam = { s: 1.2, cx: HX + dx - 340, cy: HY - 120 };
+  const wide: Cam = { s: 0.48, cx: 4200, cy: 1150 }, close: Cam = { s: 1.2, cx: HX + dx - 340, cy: HY - 120 };
   const cam = lc(wide, close, io(seg(t, 1.3, 3.5)));   // close in time to see the struggle
   const camFar: Cam = { s: lerp(cam.s, 0.5, 0.6), cx: 3000 + (cam.cx - 3000) * 0.88, cy: 1100 + (cam.cy - 1100) * 0.9 };
   const sk = add(shake(t, B0, 9, 0.3), shake(t, EH, 4, 0.2));
@@ -804,7 +815,7 @@ const FakeDeath: React.FC<{ f: number }> = ({ f }) => {
         <NestWall y={groundAt(NEST_X) + 6} />
         {[[3990, 8], [4120, -6], [4260, 14]].map(([px, rr], k) => <rect key={k} x={px - 60} y={groundAt(px) - 20} width={120 + k * 10} height={18} rx={4} fill="#4a3a2a" stroke="#141414" strokeWidth={3} transform={`rotate(${rr} ${px} ${groundAt(px) - 11})`} />)}
         {/* the three enemies, down where part 5 left them */}
-        {EN.map((e, n) => { const ex = n === 1 ? e.x0 : e.x0 - 360 * (e.th - e.tIn), ey = groundAt(ex);
+        {EN.map((e, n) => { if (n === 0) return null; const ex = n === 1 ? e.x0 : e.x0 - 360 * (e.th - e.tIn), ey = groundAt(ex);
           return <LitA key={n} id={`c6e${n}`} s={cam.s}><g transform={`translate(80 0) rotate(88 ${ex} ${ey})`}><Enemy11 x={ex} y={ey} flip legsCustom={{ F: [[14, -112], [28, 0]], B: [[-12, -110], [-26, 0]], off: 0 } as never} armF={[[30, -420], [60, -500]]} armB={[[-20, -300], [-30, -220]]} /></g></LitA>; })}
         {/* the tank far left, the teammate */}
         <LitA id="c6tk" s={cam.s}><Tank x={TANK_X} y={groundAt(TANK_X) + 10} s={0.82} f={f} /></LitA>
@@ -813,12 +824,9 @@ const FakeDeath: React.FC<{ f: number }> = ({ f }) => {
           armF={t < mEnd ? AIM_F : la(AIM_F, [[110, -300], [190, -262]], mReach)} armB={t < mEnd ? AIM_B : la(AIM_B, [[60, -300], [150, -250]], mReach)}
           holdF={t < mEnd + 0.1 ? <Rifle11 x={64} y={-318} r={mRun ? -34 : -6} fire={mFire} /> : undefined} /></g></LitA>
         {t >= mEnd + 0.1 && <Rifle11 x={mx - 60} y={my - 14} r={176} />}
-        {/* the late enemy: in, aim, the shot; then the teammate's burst takes him down */}
-        {t < EH + 3 && <LitA id="c6l" s={cam.s}><g transform={`rotate(${lFall} ${lx} ${ly})`}>
-          <Enemy11 x={lx} y={ly} flip lean={t < lRunE ? lrc.lean : lFall > 0 ? 0 : 4} legsCustom={(t < lRunE ? lrc.legs : STAND) as never} footRoll={t < lRunE}
-            armF={lAim > 0 && lFall < 20 ? AIM_F : [[20, -330], [50, -400]]} armB={lAim > 0 && lFall < 20 ? AIM_B : [[-20, -340], [-60, -400]]}
-            holdF={lFall < 20 ? <Rifle11 x={64} y={-318} r={lerp(-40, -4, lAim)} fire={lFire} /> : undefined} /></g></LitA>}
-        {lFall >= 20 && <Rifle11 x={lx - 120} y={ly - 10} r={170} />}
+        {/* the shooter: enemy 0, propped up off the ground, firing along his body */}
+        <LitA id="c6l" s={cam.s}><g transform={`translate(${SOFF[0]} ${SOFF[1]}) rotate(${SROT} ${SXE} ${SYE})`}><Enemy11 x={SXE} y={SYE} flip lean={sLean} legsCustom={{ F: [[14, -112], [28, 0]], B: [[-12, -110], [-26, 0]], off: 0 } as never} armF={sArmF} armB={sArmB} /></g></LitA>
+        {up > 0.05 ? <g transform={`translate(${sHand[0]} ${sHand[1]}) scale(-1 1)`}><Rifle11 x={0} y={0} r={sAng} fire={lFire} /></g> : t > EH ? <Rifle11 x={SXE - 160} y={SYE - 8} r={172} /> : null}
         {t >= B0 && t < B0 + 0.09 && <g><path d={`M${lMz[0]},${lMz[1]} L${hitPt[0]},${hitPt[1]}`} stroke="#ffe7a8" strokeWidth={7} strokeLinecap="round" opacity={0.9} />
           <circle cx={lMz[0]} cy={lMz[1]} r={26} fill="#ffd27a" opacity={0.9} /><Light id="c6mf" x={lMz[0]} y={lMz[1]} rx={420} ry={360} c={FIRE11} o={0.5} /></g>}
         {MB.map((q, k) => t >= q && t < q + 0.08 ? <g key={k}><path d={`M${mMz[0]},${mMz[1]} L${lx - 20},${ly - 300 + 20 * k}`} stroke="#ffe7a8" strokeWidth={6} strokeLinecap="round" opacity={0.85} />
