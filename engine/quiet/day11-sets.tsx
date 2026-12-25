@@ -267,19 +267,30 @@ export const groundAt = groundY;
 /** the gun sweeps the crater lip (where they hide); in shots it can be re-aimed at him */
 export const FIELD_AIM: Pt = [CRATER_X + 380, F11 - 20], FIELD_GUN: Pt = muzzleOf(TOWER_X, groundY(TOWER_X) + 4, 1, FIELD_AIM);
 /** aim = where the tower gun points this frame; ruined = after the grenade; guns = tower tracers on/off */
-export const SetFieldCharge: React.FC<P & { aim?: Pt; ruined?: boolean; guns?: boolean }> = ({ f = 0, id = "fc", aim = FIELD_AIM, ruined, guns = true }) => {
+/** perspective scatter: near the bottom (close to camera) stones are big and sparse, toward the horizon small, dense, faint */
+const RubbleP: React.FC<{ seed: number; x0: number; x1: number; y0: number; y1: number; n: number }> = ({ seed, x0, x1, y0, y1, n }) => {
+  const r = rng(seed);
+  return <g>{Array.from({ length: n }).map((_, i) => { const v = r() ** 2.2, x = x0 + r() * (x1 - x0), y = y0 + v * (y1 - y0), k = 6 + 64 * v ** 1.2, o = 0.3 + 0.7 * v;
+    return r() < 0.35 + 0.6 * (1 - v) || v > 0.2 ? <path key={i} transform={`translate(${x} ${y})`} d={blob(r, k, k * (0.45 + 0.2 * v))} fill={r() < 0.5 ? "#3d4045" : "#51555a"} stroke={INK} strokeWidth={1 + 3 * v} opacity={o} /> : null; })}</g>;
+};
+/** layer: "far" = sky, glows, smoke, ridge, stumps, burning truck (gets parallax) · "near" = ground and everything on it ·
+ *  noTank / noTower / noTracers let a shot redraw those on its own planes */
+export const SetFieldCharge: React.FC<P & { aim?: Pt; ruined?: boolean; guns?: boolean; layer?: "far" | "near" | "all"; noTank?: boolean; noTower?: boolean; noTracers?: boolean }> = ({ f = 0, id = "fc", aim = FIELD_AIM, ruined, guns = true, layer = "all", noTank, noTower, noTracers }) => {
+  const far = layer !== "near", near = layer !== "far";
   const r = rng(303), xs = Array.from({ length: 136 }, (_, i) => FX0 + (i / 135) * (FX1 - FX0));
   const gd = `M${FX0},${FY1} ` + xs.map((x) => `L${x.toFixed(0)},${groundY(x).toFixed(1)}`).join(" ") + ` L${FX1},${FY1} Z`;
   return (
     <g>
       <defs><Grad id={`${id}sk`} stops={[[0, "#0b111b"], [0.42, "#1d2738"], [0.58, "#3b4356"], [0.66, "#6a5450"]]} /><Grad id={`${id}gr`} stops={[[0, "#3f4247"], [0.15, "#33363a"], [1, "#16181b"]]} />
         <filter id={`${id}mud`} x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves={3} seed={5} /><feDiffuseLighting surfaceScale={6} lightingColor="#ffffff"><feDistantLight azimuth={225} elevation={36} /></feDiffuseLighting></filter></defs>
+      {far && <g>
       <rect x={FX0} y={FY0} width={FX1 - FX0} height={FY1 - FY0} fill={`url(#${id}sk)`} />
       {/* fire glows beyond the ridge + smoke columns; the burning convoy far left behind them */}
       {[[-600, 1250, 700], [1500, 1220, 520], [4300, 1200, 640]].map(([x, y, w], i) => <g key={i}><Light id={`${id}fg${i}`} x={x} y={y} rx={w} ry={w * 0.45} c={FIRE11} o={0.7} /><Smoke f={f + i * 40} x={x} y={y} id={`${id}s${i}`} s={3} o={0.55} seed={2 + i * 4} /></g>)}
-      <path d={`M${FX0},1320 Q-600,1230 200,1280 Q900,1200 1600,1260 Q2400,1190 3100,1250 Q3900,1170 4600,1230 Q5000,1260 ${FX1},1220 L${FX1},1520 L${FX0},1520 Z`} fill="#181d27" />
+      <path d={`M${FX0},1320 Q-600,1230 200,1280 Q900,1200 1600,1260 Q2400,1190 3100,1250 Q3900,1170 4600,1230 Q5000,1260 ${FX1},1220 L${FX1},2600 L${FX0},2600 Z`} fill="#181d27" />
       {[-900, -200, 700, 1300, 2300, 2900, 4700].map((x, i) => <Stump key={x} x={x} y={1300 - (i % 3) * 12} h={150 + (i % 3) * 60} w={26} lean={(i % 2 ? 1 : -1) * 6} />)}
-      <Truck x={-800} y={1390} s={0.3} burnt /><Flames x={-760} y={1310} w={180} h={150} f={f} seed={7} />
+      <Truck x={-800} y={1390} s={0.3} burnt /><Flames x={-760} y={1310} w={180} h={150} f={f} seed={7} /></g>}
+      {near && <g>
       {/* the crater's back wall, seen across the hole */}
       <path d={`M${CRATER_X - 430},${F11} Q${CRATER_X - 300},${F11 - 40} ${CRATER_X},${F11 - 30} Q${CRATER_X + 300},${F11 - 40} ${CRATER_X + 430},${F11} L${CRATER_X + 430},${F11 + 320} L${CRATER_X - 430},${F11 + 320} Z`} fill="#1d1f23" {...ink(5)} />
       <path d={`M${CRATER_X - 360},${F11 + 40} Q${CRATER_X},${F11 + 10} ${CRATER_X + 360},${F11 + 40}`} stroke="#3a3d42" strokeWidth={8} fill="none" />
@@ -288,14 +299,15 @@ export const SetFieldCharge: React.FC<P & { aim?: Pt; ruined?: boolean; guns?: b
       {/* small shell holes along the surface */}
       {[700, 1250, 2400, 3050].map((x, i) => <g key={i}><ellipse cx={x} cy={groundY(x) + 10} rx={130 + i * 10} ry={22} fill="#1c1e21" stroke={INK} strokeWidth={4} /></g>)}
       {/* the knocked-out tank: first cover (owner 2026-12-24: reads better than the jeep) */}
-      <Tank x={TANK_X} y={groundY(TANK_X) + 10} s={0.82} f={f} />
+      {!noTank && <Tank x={TANK_X} y={groundY(TANK_X) + 10} s={0.82} f={f} />}
       {/* wire, then the sandbag wall at the foot of the tower */}
       <Wire x0={WIRE_X0} x1={WIRE_X0 + 520} y={groundY(WIRE_X0 + 260) + 6} n={3} />
       <NestWall y={groundY(NEST_X) + 6} />
-      <MGTower x={TOWER_X} y={groundY(TOWER_X) + 4} s={1} f={f} aim={aim} ruined={ruined} firing={guns} />
-      <Rubble seed={51} x0={FX0} x1={FX1} y0={F11 + 20} y1={F11 + 520} n={160} s={1.2} />
+      {!noTower && <MGTower x={TOWER_X} y={groundY(TOWER_X) + 4} s={1} f={f} aim={aim} ruined={ruined} firing={guns} />}
+      <RubbleP seed={51} x0={FX0} x1={FX1} y0={F11 + 20} y1={F11 + 1700} n={760} />
       {/* rounds from the tower raking the field toward the crater */}
-      {guns && !ruined && <Tracers a={muzzleOf(TOWER_X, groundY(TOWER_X) + 4, 1, aim)} b={aim} f={f} n={6} w={7} seed={9} />}
+      {guns && !ruined && !noTracers && <Tracers a={muzzleOf(TOWER_X, groundY(TOWER_X) + 4, 1, aim)} b={aim} f={f} n={6} w={7} seed={9} />}
+      </g>}
     </g>
   );
 };
