@@ -144,11 +144,16 @@ export const Day11Flash: React.FC<{ i?: number }> = ({ i = 0 }) => (
 /* ---------------- the flashback in motion (3.6 s, cut into part 1 as he opens the letter) ----------------
    0-1.0 she smiles at the photo · 1.0-2.0 she writes · 2.0-2.75 she kisses the envelope ·
    2.75-3.6 close: the line writes on, left to right ... "dad." -> match-cut to his hands holding it */
+const lerp2 = (a: number, b: number, u: number) => a + (b - a) * u;
 const c01f = (v: number) => Math.max(0, Math.min(1, v));
 const segf = (t: number, a: number, b: number) => c01f((t - a) / (b - a));
 const smf = (u: number) => u * u * (3 - 2 * u);
 const lpf = (a: P, b: P, u: number): P => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
 const laf = (a: Arm, b: Arm, u: number): Arm => [lpf(a[0], b[0], u), lpf(a[1], b[1], u)];
+/** seated Stick frame <-> world: upper body leans about (0,-214), the figure drops 105 for "sit" */
+const rotA = (p: P, deg: number, c: P): P => { const a = (deg * Math.PI) / 180, dx = p[0] - c[0], dy = p[1] - c[1]; return [c[0] + dx * Math.cos(a) - dy * Math.sin(a), c[1] + dx * Math.sin(a) + dy * Math.cos(a)]; };
+const toWorldS = (p: P, x: number, y: number, lean: number): P => { const q = rotA(p, lean, [0, -214]); return [x + q[0], y + q[1] + 105]; };
+const toBodyS = (w: P, x: number, y: number, lean: number): P => rotA([w[0] - x, w[1] - y - 105], -lean, [0, -214]);
 export const FLASH_S = 5.4;   // v2 (owner: too fast to read): photo 1.4 · write 1.4 · kiss 1.0 · the line 1.6
 export const FlashShot: React.FC<{ f: number }> = ({ f }) => {
   const t = f / 30, F = KIT_F, top = F - 212, x = SX + 40;
@@ -170,10 +175,14 @@ export const FlashShot: React.FC<{ f: number }> = ({ f }) => {
   }
   const kA = smf(segf(t, 1.25, 1.6)), kB = smf(segf(t, 2.7, 3.0));
   const write = t >= 1.6 && t < 2.7 ? Math.sin(t * 22) * 5 : 0;
-  const armF: Arm = laf(laf(HOLD_PH, WRITE_F, kA), KISS_F, kB), armB: Arm = laf(laf(HOLD_PHB, WRITE_B, kA), KISS_B, kB);
-  const aF: Arm = [armF[0], [armF[1][0] + write, armF[1][1] + 0.5 * write]];
   const lean = 2 + 12 * kA - 16 * kB, tilt = -6 + 24 * kA - 8 * kB + 2 * Math.sin(t * 2);
-  const holdF = t < 1.4 ? <Ultrasound x={74} y={-404} s={2.1} r={-6} /> : t < 2.8 ? <Pen x={aF[1][0]} y={aF[1][1]} /> : <Envelope x={armF[1][0] - 4} y={armF[1][1]} s={1.0} r={-8} open={0} peek={false} />;
+  // writing (owner: "the wife writing is off"): both hands ON the paper on the table top, solved in the world
+  const shW = toWorldS([0, -368], x, F, lean), penW: P = [TX - 118 + write * 0.6, top - 5], padW: P = [TX - 178, top - 7];
+  const elbF: P = [lerp2(shW[0], penW[0], 0.5) - 10, Math.max(shW[1], penW[1]) + 34], elbB: P = [lerp2(shW[0], padW[0], 0.5) - 16, Math.max(shW[1], padW[1]) + 30];
+  const WR_F: Arm = [toBodyS(elbF, x, F, lean), toBodyS(penW, x, F, lean)], WR_B: Arm = [toBodyS(elbB, x, F, lean), toBodyS(padW, x, F, lean)];
+  const armF: Arm = laf(laf(HOLD_PH, WR_F, kA), KISS_F, kB), armB: Arm = laf(laf(HOLD_PHB, WR_B, kA), KISS_B, kB);
+  const aF: Arm = armF;
+  const holdF = t < 1.4 ? <Ultrasound x={74} y={-404} s={2.1} r={-6} /> : t < 2.8 ? <Pen x={aF[1][0] + 4} y={aF[1][1] + 4} r={-50 - lean} /> : <Envelope x={armF[1][0] - 4} y={armF[1][1]} s={1.0} r={-8} open={0} peek={false} />;
   const cx = x + 150 + 20 * smf(segf(t, 0, 3.8)), cy = F - 300 - 30 * smf(segf(t, 2.7, 3.8)), cs = 2.3 + 0.25 * smf(segf(t, 0, 3.8));
   const fromWhite = 1 - segf(t, 0, 0.45);
   return (
@@ -183,7 +192,7 @@ export const FlashShot: React.FC<{ f: number }> = ({ f }) => {
         <Light id="fkl" x={WX + 120} y={top - 120} rx={720} ry={520} c="#ffcf8a" o={0.45} />
         <ellipse cx={TX} cy={F + 6} rx={300} ry={22} fill="#3a2c22" opacity={0.25} />
         <Chair11 x={SX} /><Table11 x={TX} />
-        {t < 2.8 && <path d={`M${TX - 200},${top + 1} L${TX - 50},${top + 1} L${TX - 64},${top - 9} L${TX - 186},${top - 9} Z`} fill="#f7f3ea" {...ink(3)} />}
+        {t < 2.8 && <path d={`M${TX - 215},${top + 1} L${TX - 75},${top + 1} L${TX - 89},${top - 9} L${TX - 201},${top - 9} Z`} fill="#f7f3ea" {...ink(3)} />}
         {t < 2.7 && <path d={`M${TX - 20},${top + 1} L${TX + 90},${top + 1} L${TX + 80},${top - 7} L${TX - 12},${top - 7} Z`} fill="#efe6d4" {...ink(3)} />}
         {t >= 1.4 && <g transform={`translate(${TX + 122} ${top - 30}) rotate(-12)`}><Ultrasound x={0} y={-18} s={0.55} /></g>}
         <LitK id="fkw"><WifeHome x={x} y={F} legs="sit" lean={lean} tilt={tilt}
