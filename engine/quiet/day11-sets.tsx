@@ -257,7 +257,7 @@ export const CraterLight11: React.FC<{ f?: number }> = ({ f = 0 }) => (
 /* ================= 3) FIELD: one long side-on world for the charge (world units, SideCam) ================= */
 export const F11 = 1500;                                         // ground line
 export const CRATER_X = 200, JEEP_X = 1900, TANK_X = 1900, WIRE_X0 = 2700, BAGS_X = 3500, TOWER_X = 4050, MOUND = 170;
-const FX0 = -1400, FX1 = 5400, FY0 = -1800, FY1 = 3900;
+const FX0 = -1400, FX1 = 5400, FY0 = -1800, FY1 = 4600;
 const groundY = (x: number) => {
   const dip = Math.abs(x - CRATER_X) < 420 ? Math.cos(((x - CRATER_X) / 420) * Math.PI / 2) ** 2 * 300 : 0;      // the crater bowl
   const rise = x > 3200 ? Math.min(1, (x - 3200) / 500) * MOUND : 0;                                               // the tower's mound

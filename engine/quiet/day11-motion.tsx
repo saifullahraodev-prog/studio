@@ -264,7 +264,7 @@ const LockIn: React.FC<{ f: number }> = ({ f }) => {
 };
 
 /* ================= 3 · the charge (field world, SideCam) ================= */
-const TOWER_AIMPT: P = [TOWER_X - 150, groundAt(TOWER_X) - 1270];
+const TOWER_AIMPT: P = [4350 - 150 * 0.72, groundAt(4350) - 6 - 1270 * 0.72];   // the farther tower of parts 4-5
 const aimDeg = (x: number, y: number, hand: P) => (Math.atan2(TOWER_AIMPT[1] - (y + hand[1]), TOWER_AIMPT[0] - (x + hand[0])) * 180) / Math.PI;
 /** his rifle with its own shot: the tracer rides the barrel line (drawn in the rifle's frame) */
 const Gun: React.FC<{ at: P; r: number; fire: number; shotK: number; empty?: boolean }> = ({ at, r, fire, shotK, empty }) => (
@@ -307,15 +307,17 @@ const Charge: React.FC<{ f: number }> = ({ f }) => {
   // the tower gun follows him; once he is in cover it chews the tank
   const towerAim: P = t < 1.75 ? [hx - 60, hy - 30] : [TANK_X - 300, groundAt(TANK_X) - 420];
   const camX = lerp(hx + 200, hx + 230, deck), cam0: Cam = { s: 0.92, cx: lerp(camX, Math.max(camX, 1300), sm(seg(t, 3.2, 3.9))), cy: 1230 };
-  const WIDEC: Cam = { s: 0.33, cx: 2400, cy: 1150 };
+  const WIDEC: Cam = { s: 0.3, cx: 2680, cy: 1300 };   // the whole line, tank to the (farther) tower
   const cam = lc(cam0, WIDEC, io(seg(t, 1.85, 2.3)) * (1 - io(seg(t, 3.15, 3.6))));
   const aDown = sm(seg(t, 3.1, 3.5));   // A is hit by his 2nd shot
   const eFire = (k: number, x0: number) => (t > 1.9 && t < 3.7 ? Math.max(0, ...[0, 0.42, 0.84, 1.26].map((d) => flash(t, x0 + d, 0.08))) : 0) * k;
   const sk = add(shake(t, 4.22, 22, 0.4), add(shake(t, SHOTS_COVER[0], 4, 0.15), shake(t, SHOTS_COVER[1], 4, 0.15)));
   const face: Face11 = t < 3.5 || t > 3.85 ? "shout" : "locked";
   return (
-    <Svg><g transform={`translate(${sk[0]} ${sk[1]}) translate(540 960) scale(1.04) translate(-540 -960)`}><SideCam {...cam}><SetFieldCharge f={f} id="c3" aim={towerAim} />
-      {t > 2.0 && t < 3.6 && <Tracers a={[TOWER_X - 400, groundAt(TOWER_X) - 1300]} b={[TANK_X - 500, groundAt(TANK_X) - 400]} f={f} n={3} w={7} seed={21} hit="metal" />}
+    <Svg><FxDefs /><g transform={`translate(${sk[0]} ${sk[1]}) translate(540 960) scale(1.04) translate(-540 -960)`}><SideCam {...cam}><SetFieldCharge f={f} id="c3" noTower noTracers />
+      <TowerAt f={f} t={t} c={0} aim={towerAim} boomT={0} />
+      <Tracers a={muzzleOf(TX4, TB4[1], TS4, towerAim)} b={towerAim} f={f} n={6} w={7} seed={9} />
+      {t > 2.0 && t < 3.6 && <Tracers a={muzzleOf(TX4, TB4[1], TS4, [TANK_X - 500, groundAt(TANK_X) - 400])} b={[TANK_X - 500, groundAt(TANK_X) - 400]} f={f} n={3} w={7} seed={21} hit="metal" />}
       {/* the enemy line behind the wall; the bags are drawn again on top so they stand BEHIND them */}
       <Light id="c3bg" x={3560} y={1150} rx={620} ry={300} c={FIRE11} o={0.55} />
       <Lit id="c3l" s={cam.s}>
