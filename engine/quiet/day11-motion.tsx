@@ -814,7 +814,7 @@ const FakeDeath: React.FC<{ f: number }> = ({ f }) => {
 
 /** part 1 with the flashback cut in (owner 2026-12-25): his letter comes up (to 7.4) -> SHE WRITES IT (3.6 s) -> back on him
  *  reading it close (letter time 8.0-9.2; the last second of the old clip dropped to keep the film under 60 s) */
-const FL_IN = 7.4, FL_BACK = 8.0, LET_END = 9.2;
+const FL_IN = 7.4, FL_BACK = 8.0, LET_END = 9.0;
 export const LETTER2_S = FL_IN + FLASH_S + (LET_END - FL_BACK);
 const LetterCut: React.FC<{ f: number }> = ({ f }) => {
   const T = f / 30;
@@ -885,7 +885,7 @@ const HookB: React.FC<{ f: number }> = ({ f }) => { const T = f / 30, capO = Mat
 
 export const D11M: { id: string; frames: number; el: React.FC<{ f: number }> }[] = [
   { id: "letter", frames: 306, el: LetterShot },
-  { id: "letter2", frames: 366, el: LetterCut },
+  { id: "letter2", frames: 414, el: LetterCut },
   { id: "lockin", frames: 171, el: LockIn },
   { id: "charge", frames: 165, el: Charge },
   { id: "grenade", frames: 228, el: GrenadeShot },

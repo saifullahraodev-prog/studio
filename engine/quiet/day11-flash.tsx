@@ -149,33 +149,33 @@ const segf = (t: number, a: number, b: number) => c01f((t - a) / (b - a));
 const smf = (u: number) => u * u * (3 - 2 * u);
 const lpf = (a: P, b: P, u: number): P => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
 const laf = (a: Arm, b: Arm, u: number): Arm => [lpf(a[0], b[0], u), lpf(a[1], b[1], u)];
-export const FLASH_S = 3.6;
+export const FLASH_S = 5.4;   // v2 (owner: too fast to read): photo 1.4 · write 1.4 · kiss 1.0 · the line 1.6
 export const FlashShot: React.FC<{ f: number }> = ({ f }) => {
   const t = f / 30, F = KIT_F, top = F - 212, x = SX + 40;
-  if (t >= 2.75) {                                         // the insert
-    const u = smf(segf(t, 2.8, 3.45)), rv = -19 + 38 * (0.35 + 0.65 * u);
+  if (t >= 3.8) {                                         // the insert
+    const u = smf(segf(t, 3.85, 4.85)), rv = -19 + 45 * (0.3 + 0.7 * u);
     return (
       <AbsoluteFill style={{ background: "#000" }}><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
         <rect width={W} height={H} fill="#9a7658" />{Array.from({ length: 9 }).map((_, k) => <path key={k} d={`M0,${200 + k * 210} Q540,${170 + k * 210} 1080,${215 + k * 210}`} stroke="#86664c" strokeWidth={5} fill="none" opacity={0.6} />)}
-        <g transform={`translate(540 900) scale(${9 + 0.5 * segf(t, 2.75, 3.6)}) rotate(-4)`}>
-          <defs><clipPath id="flrv"><rect x={-21} y={-4} width={rv + 21} height={8} /></clipPath></defs>
+        <g transform={`translate(540 900) scale(${9 + 0.6 * segf(t, 3.8, 5.4)}) rotate(-4)`}>
+          <defs><clipPath id="flrv"><rect x={-24} y={-6} width={rv + 24} height={11} /></clipPath></defs>
           <Letter x={0} y={0} s={1} line={0} />
           <g clipPath="url(#flrv)"><Letter x={0} y={0} s={1} line={1} /></g>
-          <Pen x={rv} y={-1 + 0.8 * Math.sin(t * 40)} r={38} />
+          <Pen x={rv + 9 * smf(segf(t, 4.85, 5.15))} y={-1 + (t < 4.85 ? 0.8 * Math.sin(t * 40) : -9 * smf(segf(t, 4.85, 5.15)))} r={38} />
         </g>
         <Light id="fkc" x={760} y={600} rx={900} ry={700} c="#ffcf8a" o={0.35} />
-        <FlashLook id="flc" /><rect width={W} height={H} fill="#fff8ec" opacity={1 - segf(t, 2.75, 2.9)} />
+        <FlashLook id="flc" /><rect width={W} height={H} fill="#fff8ec" opacity={1 - segf(t, 3.8, 3.95)} />
       </svg></AbsoluteFill>
     );
   }
-  const kA = smf(segf(t, 0.85, 1.15)), kB = smf(segf(t, 1.9, 2.15));
-  const write = t >= 1.0 && t < 2.0 ? Math.sin(t * 26) * 5 : 0;
+  const kA = smf(segf(t, 1.25, 1.6)), kB = smf(segf(t, 2.7, 3.0));
+  const write = t >= 1.6 && t < 2.7 ? Math.sin(t * 22) * 5 : 0;
   const armF: Arm = laf(laf(HOLD_PH, WRITE_F, kA), KISS_F, kB), armB: Arm = laf(laf(HOLD_PHB, WRITE_B, kA), KISS_B, kB);
   const aF: Arm = [armF[0], [armF[1][0] + write, armF[1][1] + 0.5 * write]];
   const lean = 2 + 12 * kA - 16 * kB, tilt = -6 + 24 * kA - 8 * kB + 2 * Math.sin(t * 2);
-  const holdF = t < 1.0 ? <Ultrasound x={74} y={-404} s={2.1} r={-6} /> : t < 2.0 ? <Pen x={aF[1][0]} y={aF[1][1]} /> : <Envelope x={armF[1][0] - 4} y={armF[1][1]} s={1.0} r={-8} open={0} peek={false} />;
-  const cx = x + 150 + 20 * smf(segf(t, 0, 2.75)), cy = F - 300 - 30 * smf(segf(t, 1.9, 2.75)), cs = 2.3 + 0.25 * smf(segf(t, 0, 2.75));
-  const fromWhite = 1 - segf(t, 0, 0.35);
+  const holdF = t < 1.4 ? <Ultrasound x={74} y={-404} s={2.1} r={-6} /> : t < 2.8 ? <Pen x={aF[1][0]} y={aF[1][1]} /> : <Envelope x={armF[1][0] - 4} y={armF[1][1]} s={1.0} r={-8} open={0} peek={false} />;
+  const cx = x + 150 + 20 * smf(segf(t, 0, 3.8)), cy = F - 300 - 30 * smf(segf(t, 2.7, 3.8)), cs = 2.3 + 0.25 * smf(segf(t, 0, 3.8));
+  const fromWhite = 1 - segf(t, 0, 0.45);
   return (
     <AbsoluteFill style={{ background: "#000" }}><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%">
       <g transform={`translate(540 980) scale(${cs}) translate(${-cx} ${-cy})`}>
@@ -183,11 +183,11 @@ export const FlashShot: React.FC<{ f: number }> = ({ f }) => {
         <Light id="fkl" x={WX + 120} y={top - 120} rx={720} ry={520} c="#ffcf8a" o={0.45} />
         <ellipse cx={TX} cy={F + 6} rx={300} ry={22} fill="#3a2c22" opacity={0.25} />
         <Chair11 x={SX} /><Table11 x={TX} />
-        {t < 2.0 && <path d={`M${TX - 200},${top + 1} L${TX - 50},${top + 1} L${TX - 64},${top - 9} L${TX - 186},${top - 9} Z`} fill="#f7f3ea" {...ink(3)} />}
-        {t < 1.9 && <path d={`M${TX - 20},${top + 1} L${TX + 90},${top + 1} L${TX + 80},${top - 7} L${TX - 12},${top - 7} Z`} fill="#efe6d4" {...ink(3)} />}
-        {t >= 1.0 && <g transform={`translate(${TX + 122} ${top - 30}) rotate(-12)`}><Ultrasound x={0} y={-18} s={0.55} /></g>}
+        {t < 2.8 && <path d={`M${TX - 200},${top + 1} L${TX - 50},${top + 1} L${TX - 64},${top - 9} L${TX - 186},${top - 9} Z`} fill="#f7f3ea" {...ink(3)} />}
+        {t < 2.7 && <path d={`M${TX - 20},${top + 1} L${TX + 90},${top + 1} L${TX + 80},${top - 7} L${TX - 12},${top - 7} Z`} fill="#efe6d4" {...ink(3)} />}
+        {t >= 1.4 && <g transform={`translate(${TX + 122} ${top - 30}) rotate(-12)`}><Ultrasound x={0} y={-18} s={0.55} /></g>}
         <LitK id="fkw"><WifeHome x={x} y={F} legs="sit" lean={lean} tilt={tilt}
-          eye={t >= 2.15 ? "shut" : t >= 1.0 ? "down" : "soft"} smile={t < 0.3 ? 0.55 + segf(t, 0, 0.3) * 0.3 : t >= 2.15 ? 0.5 : 0.85} blush={t >= 2.15 ? 0.5 : 0.35}
+          eye={t >= 3.0 ? "shut" : t >= 1.5 ? "down" : "soft"} smile={t < 0.8 ? 0.45 + segf(t, 0.2, 0.8) * 0.4 : t >= 3.0 ? 0.5 : 0.85} blush={t >= 3.0 ? 0.5 : 0.25 + 0.15 * segf(t, 0.2, 0.8)}
           armF={aF} armB={armB} holdF={holdF} /></LitK>
         <Chair11 x={SX} front />
       </g>
