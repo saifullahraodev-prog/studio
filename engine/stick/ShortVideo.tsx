@@ -79,7 +79,11 @@ export type Cam = { f0: [number, number]; f1?: [number, number]; z0: number; z1:
   glide?: boolean;
   // cleanCuts (Short #20, owner: smoother): a hard cut inside a shot (keys < 0.006 apart) gets NO motion blur; before, the blur read
   // the cut as a huge camera move and smeared 2-3 frames. Old videos leave it off and render unchanged.
-  cleanCuts?: boolean };
+  cleanCuts?: boolean;
+  // Short #28 (owner: "natural, realistic camera"): hand = handheld strength (default 0.55 smooth / 1), jolts = beat fractions
+  // of a real camera bump (a blast nearby): damped shake + small zoom kick + roll, also on smooth cameras. Opt-in.
+  // mb = motion-blur strength (default 1; a tracking shot that follows its subject wants little)
+  hand?: number; jolts?: number[]; mb?: number };
 const GLIDE = Easing.bezier(0.25, 0.1, 0.25, 1.0);
 // monotone cubic (PCHIP) through the keys of one cut segment; slopes 0 at the segment ends (ease in/out there only)
 const pchip = (ks: number[][], u: number): number[] => {
@@ -277,11 +281,13 @@ const camV7 = (cam: Cam, t: number, d: number, f: number, N: number) => {
   const focus = cam.foc ? keyAt5(cam.foc, u)[0] : 0;
   let dx = 0, dy = 0;
   if (N > 0) { const per = (w: number) => (2 * Math.PI * Math.max(1, Math.round((N * w) / (2 * Math.PI)))) / N;
-    const hh = cam.smooth ? 0.55 : 1;
+    const hh = cam.hand ?? (cam.smooth ? 0.55 : 1);
     dx = (Math.sin(f * per(0.05)) * 6 + Math.sin(f * per(0.13)) * 2.5) * hh; dy = (Math.cos(f * per(0.043)) * 5 - 5) * hh; roll += Math.sin(f * per(0.031)) * 0.35 * hh; }
   if (cam.smooth) (cam.hits ?? []).forEach((h) => { const q = (t - h * d + 4) / 36; if (q >= 0 && q < 1) z += 0.045 * Math.sin(Math.PI * Math.pow(q, 0.6)); });
   else (cam.hits ?? []).forEach((h) => { const q = (t - h * d) / 30; if (q >= 0 && q < 1) { const e = Math.exp(-q * 5);
     z += 0.075 * e; dx += Math.sin(q * 46) * 30 * e; dy += Math.cos(q * 53) * 22 * e; roll += Math.sin(q * 38) * 1.6 * e; } });
+  (cam.jolts ?? []).forEach((h) => { const q = (t - h * d) / 26; if (q >= 0 && q < 1) { const e = Math.exp(-q * 4.2) * (1 - q);
+    z += 0.028 * e; dx += Math.sin(q * 36) * 15 * e; dy += Math.cos(q * 43) * 12 * e; roll += Math.sin(q * 29) * 0.8 * e; } });
   (cam.punch ?? []).forEach((p) => { const q = (t - p * d) / 10; if (q >= 0 && q < 1) z += 0.06 * Math.sin(q * Math.PI) * (1 - q * 0.4); });
   const shk = cam.shakeU ? [cam.shakeU[0] * d, cam.shakeU[1] * d] : undefined;
   if (shk && t >= shk[0] && t <= shk[1]) { const a = 1 - (t - shk[0]) / (shk[1] - shk[0]); dx += Math.sin(t * 2.7) * 16 * a; dy += Math.cos(t * 3.1) * 12 * a; }
@@ -335,7 +341,7 @@ export const StickShort: React.FC<StickShortProps> = ({ slug, beats = [], fps = 
   const cs = camAt(slug, bi, t, d, f * k, N * k), { fx, fy, z, wk, focus } = cs;
   const camPrev = cs.v7 && t >= 1 ? camAt(slug, bi, t - 1, d, (f - 1 / k) * k, N * k) : null;
   const cutNow = !!(CAMS[slug]?.[bi] as Cam | undefined)?.cleanCuts && !!camPrev && (Math.abs(cs.fx - camPrev.fx) + Math.abs(cs.fy - camPrev.fy) > 60 || Math.abs(cs.z - camPrev.z) > 0.06);
-  const mb = camPrev && !cutNow ? blurOf(cs, camPrev) : [0, 0], mbOn = mb[0] + mb[1] > 1.2;
+  const mbK = (CAMS[slug]?.[bi] as Cam | undefined)?.mb ?? 1, mb = camPrev && !cutNow ? blurOf(cs, camPrev).map((v) => v * mbK) : [0, 0], mbOn = mb[0] + mb[1] > 1.2;
   const cap = chunks(beats).filter((c) => c.s <= f / fps + 0.02).pop();
   const capT = cap ? (f - Math.round(cap.s * fps)) * k : 0;
   const keys = (KEYS[slug] ?? [])[cap?.beat ?? 0] ?? [];

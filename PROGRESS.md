@@ -13,6 +13,14 @@
 - Storyboard v3 (owner 2026-12-25: "add the scene where all 75 are saved, make colours bright, natural"): shot 11 opens on a wide
   aid station at first light with 75 rescued men (sitting, lying on litters, bandaged) + "ALL 75 SAVED"; clear blue skies, green hills
   with trees, grassy ground, soft blurred smoke, brighter barracks; shots 11-13 at dawn. Stills: `videos/2026-12-27-sb-doss/storyboard/storyboard.png` (`bash tools/doss-board.sh`). Next: owner approval + voice.
+- 2026-12-25 owner sent the voice (57.5 s, 24 kHz; kept as `voice-source.wav`) -> `voice.wav` 48 kHz with the planned 1.0 s silence after the
+  prayer (58.45 s; `voice-nopause.wav` kept). `words.json`: all 137 words match the script ("Save two" fixed to "Saved too"). Every shot key moved
+  onto its word (`DOSS_D` = real beat lengths). Soundtrack `audio/music/doss-tension-to-rescuer.mp3` (Cinematic Tension under the war, silence
+  for the prayer, Rescuer's heroic part from "For twelve hours"), half level, 46 sound events (blasts, rifle drop, boots, rope creaks, heartbeat,
+  impact on "75 men"). New camera (owner: "perfect, natural, professional"): one designed move per shot (reveal pull-back, rack focus, slow
+  push-ins on emotion words, tilts along the rope, tracking walk, crane down onto the 75, zoom-through loop); new opt-in camera options in
+  ShortVideo.tsx: `hand` (handheld strength), `jolts` (damped bump on blasts), `mb` (motion-blur strength). Stills: `bash tools/doss-timed.sh`,
+  full render `bash tools/doss-render.sh videos/2026-12-27-sb-doss/out/doss-short.mp4`.
 
 ## Stickbelievable: Kingfisher (#27) rebuilt with the Ink stickman (2026-12-25), RENDERED, READY FOR OWNER REVIEW
 - Owner approved the dressed look ("Rebuild Kingfisher"). All 14 shots redrawn in `engine/stick/kingfisher-ink.tsx`; same voice, same script, same length.
