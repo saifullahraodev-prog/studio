@@ -135,42 +135,28 @@ export const Nurse11: React.FC<FP> = (p) => (
   <g><Stick {...p} look={NURSE11} hairD={NURSE_CAP} />
     <OnHead x={p.x} y={p.y} s={p.s} flip={p.flip} lean={p.lean} tilt={p.tilt} off={0}><Smile k={0.4} /></OnHead></g>
 );
-/** The baby, drawn from scratch (owner 2026-12-25: "soft and real"). Origin = the middle of the bundle; head to the LEFT,
- *  ~120 x 70 at s 1 (a newborn ~50 cm next to a 490 px adult). A round head in a knit cap with a folded brim, peeking out
- *  of a soft pear-shaped swaddle; a blanket flap across the chest; closed sleepy eyes, a tiny nose, pink cheeks, a small
- *  mouth; one tiny hand free by the chin. f = frames (slow breathing). hand: "free" | "none" (the close-up draws its own). */
-export const Baby11: React.FC<{ x?: number; y?: number; s?: number; r?: number; f?: number; hand?: "free" | "none"; line?: number }> = ({ x = 0, y = 0, s = 1, r = 0, f = 0, hand = "free", line = 3 }) => {
-  const br = 1 + 0.02 * Math.sin(f * 0.11), w = line / s;
-  const BL = "#f3efe8", BL2 = "#e2dbd0", SKIN = "#f6ebe6", CAP = "#c9d7df", CAP2 = "#b3c4ce";
+/** The baby (owner 2026-12-25, concept B): held UPRIGHT against her chest, cheek on her, a plain face like the cast
+ *  (a round head and one closed-eye line, nothing else) in a small soft pale-yellow blanket. Origin = the middle of the
+ *  bundle; it faces LEFT (into her). ~64 x 110 at s 1 (a newborn ~50 cm, legs tucked). f = frames (slow breathing). */
+export const BabyUp: React.FC<{ x?: number; y?: number; s?: number; r?: number; f?: number; line?: number }> = ({ x = 0, y = 0, s = 1, r = 0, f = 0, line = 4 }) => {
+  const br = 1 + 0.025 * Math.sin(f * 0.1), w = line / s;
   return (
     <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
-      {/* the swaddle: a soft pear, wide at the shoulders, tapering to the feet */}
-      <g transform={`scale(1 ${br})`}>
-        <path d="M-30,-30 C6,-40 46,-30 62,-10 C72,4 66,24 44,30 C18,36 -16,34 -38,26 C-52,18 -56,-14 -30,-30 Z" fill={BL} stroke={INK} strokeWidth={w} strokeLinejoin="round" />
-        <path d="M-6,-34 C14,-22 24,4 14,32" fill="none" stroke={BL2} strokeWidth={w * 1.2} strokeLinecap="round" />
-        <path d="M24,-32 C38,-16 44,8 36,30" fill="none" stroke={BL2} strokeWidth={w} strokeLinecap="round" />
-        {/* the blanket flap folded across the chest */}
-        <path d="M-40,-8 C-20,-22 8,-20 20,-6 C10,8 -14,14 -36,12 Z" fill="#fbf8f3" stroke={INK} strokeWidth={w * 0.9} strokeLinejoin="round" />
+      {/* the blanket: a small rounded bundle, a soft hood edge round the neck */}
+      <g transform={`translate(0 10) scale(${br} 1) translate(0 -10)`}>
+        <path d="M-26,-30 C-34,-6 -32,30 -16,46 C0,58 22,56 30,40 C38,20 34,-14 22,-30 C10,-40 -14,-40 -26,-30 Z" fill="#f4e8bf" stroke={INK} strokeWidth={w} strokeLinejoin="round" />
+        <path d="M-20,-28 C-6,-18 12,-18 24,-28" fill="none" stroke="#e3d29f" strokeWidth={w * 1.6} strokeLinecap="round" />
+        <path d="M4,-14 C14,6 16,26 8,44" fill="none" stroke="#e3d29f" strokeWidth={w} strokeLinecap="round" />
       </g>
-      {/* the head, tucked into the blanket */}
-      <circle cx={-40} cy={-16} r={22} fill={SKIN} stroke={INK} strokeWidth={w} />
-      {/* knit cap with a folded brim and a small knot */}
-      <path d="M-62,-14 C-66,-38 -46,-46 -30,-40 C-22,-36 -18,-30 -18,-24 C-30,-30 -50,-28 -62,-14 Z" fill={CAP} stroke={INK} strokeWidth={w} strokeLinejoin="round" />
-      <path d="M-62,-15 C-50,-29 -30,-31 -18,-25" fill="none" stroke={CAP2} strokeWidth={w * 2.2} strokeLinecap="round" />
-      <circle cx={-56} cy={-42} r={4.5} fill={CAP} stroke={INK} strokeWidth={w * 0.8} />
-      {/* the face: closed sleepy eyes, tiny nose, cheeks, small mouth */}
-      <path d="M-44,-15 q3.5,3 7,0 M-32,-15 q3.5,3 7,0" fill="none" stroke={INK} strokeWidth={w * 0.75} strokeLinecap="round" />
-      <path d="M-30,-10 q2,2 0,3.5" fill="none" stroke={INK} strokeWidth={w * 0.55} strokeLinecap="round" />
-      <ellipse cx={-46} cy={-7} rx={4.5} ry={3} fill="#f2a9a6" opacity={0.55} /><ellipse cx={-25} cy={-7} rx={4} ry={2.6} fill="#f2a9a6" opacity={0.55} />
-      <path d="M-37,-3 q2.5,1.6 5,0" fill="none" stroke={INK} strokeWidth={w * 0.6} strokeLinecap="round" />
-      {/* one tiny hand free by the chin */}
-      {hand === "free" && <g><circle cx={-18} cy={-2} r={5.5} fill={SKIN} stroke={INK} strokeWidth={w * 0.8} /><path d="M-21,-6 l-1.5,-2.5 M-18,-7.5 l0,-2.8 M-15,-6.5 l1.5,-2.3" stroke={INK} strokeWidth={w * 0.55} strokeLinecap="round" /></g>}
+      {/* the head, resting on her: plain like the cast */}
+      <circle cx={-4} cy={-52} r={24} fill="#ffffff" stroke={INK} strokeWidth={w} />
+      <path d="M-20,-52 q4,3.5 8,0" fill="none" stroke={INK} strokeWidth={w * 0.8} strokeLinecap="round" />
     </g>
   );
 };
-/** the baby cradled in her arms (in the Stick frame of the one holding it): head in the crook of her elbow, against her chest */
-export const Cradled: React.FC<{ f: number }> = ({ f }) => <Baby11 x={70} y={-292} s={0.95} r={-12} f={f} line={4.5} />;
-export const CRADLE_F: Arm = [[56, -262], [118, -276]], CRADLE_B: Arm = [[34, -300], [40, -318]];   // under the bundle / behind the head
+/** the baby held upright to her chest (in the Stick frame of the one holding it): its cheek just under her chin */
+export const Cradled: React.FC<{ f: number }> = ({ f }) => <BabyUp x={40} y={-318} s={1} r={-8} f={f} line={4.5} />;
+export const CRADLE_F: Arm = [[54, -262], [70, -268]], CRADLE_B: Arm = [[46, -318], [74, -330]];   // one under the bundle, one on its back
 
 /* ---------------- board: 0 the empty hallway, 1 the cast in place, 2 the closing frame (photo + finger) ---------------- */
 const Board: React.FC<{ i: number }> = ({ i }) => {
@@ -187,52 +173,24 @@ const Board: React.FC<{ i: number }> = ({ i }) => {
       <text x={540} y={260} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={58} fill="#ffffff" stroke={INK} strokeWidth={8} paintOrder="stroke">7 months later</text>
       <HallLight11 /></g>
   );
-  // the closing frame (close, shallow focus): the baby in her gowned arm; his hand comes in, one finger out, and the baby's
-  // tiny fist closes round it; his other hand holds the creased ultrasound photo beside the real face
-  return <ClosingFrame f={f} grip={1} />;
+  if (i === 3) return <g transform="translate(540 960) scale(2.6) translate(-400 -1260)"><FamilyWide f={f} /></g>;
+  // the last shot (owner: "family wide"): the three of them in the window light; he stands by her chair, his hand on her shoulder
+  return <FamilyWide f={f} />;
 };
-/** grip 0..1 = the tiny fingers closing round his finger; photo 0..1 = his other hand bringing the photo in */
-export const ClosingFrame: React.FC<{ f: number; grip?: number; photo?: number }> = ({ f, grip = 1, photo = 1 }) => {
-  const SK = "#ffffff", BSK = "#f6ebe6", SLV = "#8a8f9a", GOWN = "#cfdde4";
-  const g = Math.max(0, Math.min(1, grip)), ph = Math.max(0, Math.min(1, photo));
-  const fx = 432, fy = 1004;                                                         // his fingertip
+export const FamilyWide: React.FC<{ f: number }> = ({ f }) => {
+  const CX = 470, CY = HALL_F + 30, [wx, wy] = seatIn(CX, CY);
   return (
-    <g><defs><filter id="cfbl" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation={20} /></filter>
-        <radialGradient id="cfwarm" cx="0.6" cy="0.4" r="0.7"><stop offset={0} stopColor="#fff2d6" stopOpacity={0.16} /><stop offset={1} stopColor="#fff2d6" stopOpacity={0} /></radialGradient></defs>
-      <g filter="url(#cfbl)"><SetHallway11 f={f} /></g>
-      <rect width={W} height={H} fill="#1a1f24" opacity={0.42} />
-      {/* her gowned arm, cradling from below-left */}
-      <path d="M-40,1250 C120,1150 380,1130 620,1150 C700,1158 760,1190 770,1230 L770,1330 C600,1290 300,1300 -40,1400 Z" fill={GOWN} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-      <path d="M60,1270 C240,1220 460,1210 640,1230" fill="none" stroke="#b6c8d1" strokeWidth={8} strokeLinecap="round" />
-      <Baby11 x={470} y={1040} s={4.2} r={-6} f={f} hand="none" line={7} />
-      {/* his hand from the right: sweater cuff, the back of the hand, curled fingers, the index finger out */}
-      <g>
-        <path d="M1120,1180 L720,1090 L700,1160 L1120,1290 Z" fill={SLV} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-        <path d="M722,1088 L704,1160" stroke="#767b86" strokeWidth={14} strokeLinecap="round" />
-        <path d="M712,1100 C680,1060 600,1046 560,1060 C530,1072 528,1112 556,1124 C600,1142 670,1150 706,1150 Z" fill={SK} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-        {[0, 1, 2].map((k) => <path key={k} d={`M${590 + k * 26},${1128 + k * 4} q-14,22 6,30 q18,4 22,-16`} fill={SK} stroke={INK} strokeWidth={6} strokeLinejoin="round" />)}
-        <path d="M600,1050 C560,1030 520,1030 506,1046" fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" />
-        <path d={`M566,1066 C520,1046 470,1024 ${fx},${fy}`} fill="none" stroke={INK} strokeWidth={40} strokeLinecap="round" />
-        <path d={`M566,1066 C520,1046 470,1024 ${fx},${fy}`} fill="none" stroke={SK} strokeWidth={28} strokeLinecap="round" />
-        <path d={`M${fx + 6},${fy - 9} q-8,2 -9,10`} fill="none" stroke="#d9d4d0" strokeWidth={4} strokeLinecap="round" />
-      </g>
-      {/* the baby's tiny fist closing round his finger: palm under, fingers wrapping over the top */}
-      <g>
-        <path d="M478,1052 C470,1036 452,1030 440,1034 C428,1040 432,1056 446,1060 Z" fill={BSK} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-        {[0, 1, 2, 3].map((k) => { const x0 = 444 + k * 11, lift = 18 * g; return <path key={k} d={`M${x0},${1040 - 4} q${-2},${-lift - 6} ${6},${-lift - 10} q8,${2} 6,${lift + 8}`} fill={BSK} stroke={INK} strokeWidth={4} strokeLinejoin="round" />; })}
-        <path d="M454,1056 q-10,-2 -14,-10" fill="none" stroke={INK} strokeWidth={4} strokeLinecap="round" />
-      </g>
-      {/* his other hand holding the creased photo beside the real face */}
-      <g transform={`translate(${(1 - ph) * 520} ${(1 - ph) * 60})`} opacity={ph}>
-        <path d="M1120,720 L840,780 L860,850 L1120,830 Z" fill={SLV} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-        <path d="M850,780 C800,770 760,790 752,820 C746,846 780,860 820,856 L860,850 Z" fill={SK} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-        <Ultrasound x={668} y={806} r={-6} s={6.2} worn />
-        <path d="M766,800 C742,792 720,796 712,810 C708,826 732,830 760,826" fill={SK} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-      </g>
-      <rect width={W} height={H} fill="url(#cfwarm)" />
-      <Light id="cfl" x={600} y={900} rx={760} ry={760} c="#fff0d0" o={0.1} />
+    <g><SetHallway11 f={f} />
+      <Light id="fwl" x={640} y={1100} rx={760} ry={760} c="#fff0d0" o={0.2} />
+      {/* him: standing behind her chair, facing her, a hand on her shoulder, the cane in the other */}
+      <ellipse cx={CX - 250} cy={HALL_F + 26} rx={80} ry={10} fill="#000" opacity={0.2} />
+      <LitE id="fwh"><Hero7 x={CX - 250} y={HALL_F + 22} lean={12} tilt={14} smile={0.7} eye="soft"
+        armF={[[96, -360], [184, -300]]} armB={[[40, -320], [56, -250]]} holdB={<Cane x={56} y={-250} len={244} />} /></LitE>
+      <Wheelchair11 x={CX} y={CY} part="frame" />
+      <LitE id="fww"><Wife11 x={wx} y={wy} legs="sit" lean={-4} tilt={-6} armF={CRADLE_F} armB={CRADLE_B} holdF={<Cradled f={f} />} /></LitE>
+      <Wheelchair11 x={CX} y={CY} part="wheel" />
       <HallLight11 /></g>
   );
 };
-export const D11E_NAMES = ["Hallway (empty)", "7 months later: cast in place", "Closing frame: photo + finger"];
+export const D11E_NAMES = ["Hallway (empty)", "7 months later: cast in place", "Last shot: the family, wide"];
 export const Day11End: React.FC<{ i: number }> = ({ i }) => <AbsoluteFill style={{ background: "#000" }}><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" shapeRendering="geometricPrecision"><Board i={i} /></svg></AbsoluteFill>;
