@@ -374,10 +374,22 @@ const GrenadeShot: React.FC<{ f: number }> = ({ f }) => {
   const sk = shake(t, BOOM, 40, 0.7);
   const towerAim: P = t < runEnd ? [x - 260, y + 10] : [BAGS_X - 120, groundAt(BAGS_X) - 230];
   const face: Face11 = "locked";
+  // the last rifleman (B) behind the bags (owner: "blast takes him too"): fires at the teammate, ducks as the grenade flies,
+  // then the blast throws him out of the nest and he lands still on the mound
+  const bx = EB_X, by = groundAt(bx), bFire = t < 2.8 ? Math.max(0, ...[0.2, 0.62, 1.04, 1.46, 1.88, 2.3].map((d) => flash(t, d, 0.08))) : 0;
+  const bDuck = io(seg(t, 2.8, 3.1)), flyT = Math.max(0, t - (BOOM + 0.08)), flyK = Math.min(1, flyT / 0.7);
+  const bPos: P = flyT > 0 ? [bx + 520 * flyK, by - 60 - 520 * Math.sin(Math.PI * flyK) + (groundAt(bx + 520) - by + 60) * flyK] : [bx, by + 150 * bDuck];
+  const bRot = flyT > 0 ? 100 * sm(flyK) : 0;
   return (
     <Svg><g transform={`translate(${sk[0]} ${sk[1]}) translate(540 960) scale(1.04) translate(-540 -960)`}><SideCam {...cam}><SetFieldCharge f={f} id="c4" aim={towerAim} ruined={ruined} guns={t < BOOM} />
       {/* his teammate's covering fire from off-screen left, sparking on the tower's sandbags */}
       {t < BOOM && <Tracers a={[1900, groundAt(1900) - 340]} b={[TOWER_X - 280, groundAt(TOWER_X) - 1180]} f={f + 7} n={4} w={6} seed={31} hit="dirt" />}
+      <Light id="c4bg" x={3560} y={1150} rx={620} ry={300} c={FIRE11} o={0.5} />
+      {flyT === 0 && <Lit id="c4b1" s={cam.s}><Enemy11 x={bPos[0]} y={bPos[1]} flip lean={-4 + 3 * bFire + 20 * bDuck} legsCustom={HALF_E as never} armF={bDuck > 0.3 ? [[30, -340], [60, -420]] : AIM_F} armB={bDuck > 0.3 ? [[-10, -350], [-30, -420]] : AIM_B} holdF={bDuck > 0.3 ? undefined : <Rifle11 x={64} y={-318} r={-3} fire={bFire} />} /></Lit>}
+      <Sandbags x={BAGS_X - 300} y={BAG_Y} rows={5} n={7} s={1.05} />
+      {t < 2.8 && <Tracers a={eMuzzle(EB_X)} b={[2300, groundAt(2300) - 300]} f={f} n={3} w={6} seed={41} hit="dirt" />}
+      {flyT > 0 && <Lit id="c4b2" s={cam.s}><g transform={`rotate(${bRot} ${bPos[0]} ${bPos[1]})`}><Enemy11 x={bPos[0]} y={bPos[1]} flip lean={0} legsCustom={STAND as never} armF={[[30, -330], [80, -400]]} armB={[[-20, -340], [-70, -400]]} /></g></Lit>}
+      {boomT > 0.08 && <ShellBurst x={bx - 40} y={by - 120} t={(boomT - 0.08) * 0.9} s={2.2} seed={13} />}
       <Contact x={x + 20} y={y} o={0.45} />
       <Lit id="c4h" s={cam.s}>
         <Hero11 x={x} y={y} face={face} t={t} photo lean={lean} legsCustom={legs as never} footRoll={t < runEnd} armF={aF} armB={aB}
