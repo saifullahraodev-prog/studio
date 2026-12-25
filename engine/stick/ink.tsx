@@ -162,14 +162,17 @@ export const InkHead: React.FC<{ face: FaceN; id: string; kit?: InkKit; look?: P
 export const inkStand = (t: number, ph = 0, base: InkPose = {}): InkPose => stand(t, ph, { ...base, hipY: (base.hipY ?? 0) + 3 }, 1, 0.62) as InkPose;
 export type InkPose = Partial<Pose> & { tR?: P; tL?: P }; // tR / tL = hand targets in body space (0,0 = ground under the hips)
 export type InkProps = { id: string; x: number; y: number; s?: number; t?: number; flip?: boolean; pose: InkPose; face: FaceN | InkExpr; blink?: number; look?: P; talk?: number;
-  kit?: InkKit; wind?: number; gripR?: InkGrip; gripL?: InkGrip; hold?: React.ReactNode; mid?: React.ReactNode; shadow?: boolean; halo?: string; air?: number; headProp?: React.ReactNode };
+  kit?: InkKit; wind?: number; gripR?: InkGrip; gripL?: InkGrip; hold?: React.ReactNode; mid?: React.ReactNode; shadow?: boolean; halo?: string; air?: number; headProp?: React.ReactNode;
+  // war wounds (Short #28, opt-in): field bandages wrapped round the real limb, a chest wrap, an arm sling, torn cloth; stain = dark blood spot
+  wound?: InkWound };
+export type InkWound = { legR?: number; legL?: number; armR?: number; armL?: number; chest?: boolean; sling?: boolean; tear?: boolean; dirt?: number; stain?: string | null };
 const bone2 = (a: P, tg: P, l1: number, l2: number, side: number) => {
   const dx = tg[0] - a[0], dy = tg[1] - a[1], d0 = Math.hypot(dx, dy) || 1, d = cl(d0, 22, l1 + l2 - 0.5), e: P = d0 > l1 + l2 - 0.5 ? add(a, mul([dx, dy], d / d0)) : tg;
   const phi = Math.atan2(dx, dy) / D, al = Math.acos(cl((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)) / D; return { b: add(a, dv(phi + side * al, l1)), c: e };
 };
 // where the ankles really end up (leg length included): used by the foot-slide check, tools/ink-feet.mjs
 export const inkAnkles = (p: InkPose): [P, P] => { const h: P = [p.hipX ?? 0, -HIP - (p.hipY ?? 0)]; return [bone2(add(h, [-2.5, 0]), p.footL ?? [0, 0], THIGH, SHIN, 1).c, bone2(add(h, [2.5, 0]), p.footR ?? [0, 0], THIGH, SHIN, 1).c]; };
-export const Ink: React.FC<InkProps> = ({ id, x, y, s = 1, t = 0, flip, pose: p, face, blink = 0, look, talk = 0, kit = {}, wind = 0.1, gripR = "rest", gripL = "rest", hold, mid, shadow = true, halo, air = 0, headProp }) => {
+export const Ink: React.FC<InkProps> = ({ id, x, y, s = 1, t = 0, flip, pose: p, face, blink = 0, look, talk = 0, kit = {}, wind = 0.1, gripR = "rest", gripL = "rest", hold, mid, shadow = true, halo, air = 0, headProp, wound }) => {
   const F = typeof face === "string" ? FACES[face] : face, h0 = hash(id), lean = p.lean ?? 0, tilt = (p.tilt ?? 0) + F.tilt * 0.7 + talk * 2 + Math.sin(t * 0.07 + h0) * 1.1;
   const br = Math.sin(t * 0.11 + h0) * 1.2, hip: P = [p.hipX ?? 0, -HIP - (p.hipY ?? 0)], u: P = [Math.sin(lean * D), -Math.cos(lean * D)], r: P = [-u[1], u[0]];
   const neck = add(hip, mul(u, TORSO + br)), sh = add(hip, mul(u, TORSO - 17 + br)), ha = lean * 0.45 + tilt, hu: P = [Math.sin(ha * D), -Math.cos(ha * D)], hc = add(neck, mul(hu, HR + 3));
@@ -198,6 +201,17 @@ export const Ink: React.FC<InkProps> = ({ id, x, y, s = 1, t = 0, flip, pose: p,
     return <g><g transform={`translate(${f1(pts[16][0])} ${f1(pts[16][1])}) rotate(${f1(dir)})`} stroke={INKC.ink} strokeWidth={3} strokeLinecap="round">{[-6, 0, 6].map((v) => <path key={v} d={`M0 ${v} l11 ${v * 0.25}`} />)}</g>
       <path d={stroke(pts, (v) => w * (0.8 + 0.25 * v), true)} fill={col} stroke={INKC.ink} strokeWidth={4} strokeLinejoin="round" />
       <path d={"M" + pts.slice(2, 13).map((v) => `${f1(v[0])} ${f1(v[1] + 2)}`).join("L")} fill="none" stroke={INKC.ink} strokeWidth={1.8} strokeLinecap="round" opacity={0.28} /></g>; };
+  // a field bandage round limb segment a->b at k (0..1): white wrap across the limb, two wrap lines, an optional dark stain
+  const BandAt = ({ a, b, k, w = 30, st }: { a: P; b: P; k: number; w?: number; st?: string | null }) => { const c = add(a, mul(add(b, mul(a, -1)), k)), ang = Math.atan2(b[1] - a[1], b[0] - a[0]) / D;
+    return <g transform={`translate(${f1(c[0])} ${f1(c[1])}) rotate(${f1(ang)})`}><rect x={-15} y={-w / 2} width={30} height={w} rx={5} fill="#F4F1E8" stroke={INKC.ink} strokeWidth={3.2} />
+      <path d={`M-6 ${-w / 2 + 2} L-2 ${w / 2 - 2} M6 ${-w / 2 + 2} L10 ${w / 2 - 2}`} stroke="#BDB6A6" strokeWidth={2.2} />{st && <ellipse cx={2} cy={2} rx={7} ry={5.5} fill={st} opacity={0.85} />}</g>; };
+  const WN = wound, wst = WN?.stain === undefined ? "#7A2A20" : WN.stain;
+  const legW = WN && <g>{WN.legR !== undefined && <BandAt a={lR.a} b={lR.b} k={WN.legR} w={34} st={wst} />}{WN.legL !== undefined && <BandAt a={lL.a} b={lL.b} k={WN.legL} w={34} st={null} />}
+    {WN.tear && <path d={`M${f1(lR.b[0] - 12)} ${f1(lR.b[1] + 4)} l 6 10 l 5 -7 l 6 9 l 6 -8`} fill="#3A3A2A" stroke={INKC.ink} strokeWidth={2.4} strokeLinejoin="round" />}</g>;
+  const torsoW = WN && <g transform={local}>{WN.dirt && <g fill="#3A2E22" opacity={0.22 * WN.dirt}><ellipse cx={-6} cy={-40} rx={14} ry={9} /><ellipse cx={8} cy={-76} rx={10} ry={6} /><ellipse cx={-10} cy={-12} rx={9} ry={6} /></g>}
+    {WN.chest && <g><path d="M-22 -62 L22 -78 L24 -60 L-20 -44 Z" fill="#F4F1E8" stroke={INKC.ink} strokeWidth={3.2} strokeLinejoin="round" /><path d="M-8 -66 L-6 -50 M8 -71 L10 -56" stroke="#BDB6A6" strokeWidth={2.2} />{wst && <ellipse cx={4} cy={-62} rx={8} ry={6} fill={wst} opacity={0.85} />}</g>}
+    {WN.sling && <path d="M-16 -98 L16 -36 L-14 -30 Z" fill="#F4F1E8" stroke={INKC.ink} strokeWidth={3.2} strokeLinejoin="round" opacity={0.95} />}</g>;
+  const armW = WN && <g>{WN.armR !== undefined && <BandAt a={aR.a} b={aR.b} k={WN.armR} w={27} st={wst} />}{WN.armL !== undefined && <BandAt a={aL.a} b={aL.b} k={WN.armL} w={27} st={null} />}</g>;
   const raised = !headProp && aR.c[1] < neck[1] - 12;
   const lift = Math.max(0, air), fx = (lL.c[0] + lR.c[0]) / 2 + 6;
   return <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
@@ -216,6 +230,7 @@ export const Ink: React.FC<InkProps> = ({ id, x, y, s = 1, t = 0, flip, pose: p,
         return <g><path d={`M${f1(w[0] - 12)} ${f1(w[1])} Q ${f1(hip[0] - 22)} ${f1(hip[1])} ${f1(a)} ${f1(hy)} Q ${f1(k)} ${f1(hy + 10)} ${f1(b)} ${f1(hy)} Q ${f1(hip[0] + 24)} ${f1(hip[1])} ${f1(w[0] + 12)} ${f1(w[1])} Z`} fill={kit.skirt} stroke={INKC.ink} strokeWidth={4.5} strokeLinejoin="round" />
           <path d={`M${f1(hip[0] - 4)} ${f1(hip[1] - 4)} L${f1(k - 12)} ${f1(hy - 4)} M${f1(hip[0] + 8)} ${f1(hip[1] + 4)} L${f1(k + 12)} ${f1(hy - 6)}`} stroke={INKC.ink} strokeWidth={2.4} opacity={0.35} strokeLinecap="round" /></g>; })()}
       {kit.tie && <path d={`M0 0 L7 7 L4 12 L9 46 L0 56 L-9 46 L-4 12 L-7 7 Z`} transform={`translate(${f1(neck[0] + 5)} ${f1(neck[1] + 4)}) rotate(${f1(lean)})`} fill={kit.tie} stroke={INKC.ink} strokeWidth={3.4} strokeLinejoin="round" />}
+      {legW}{torsoW}
       {raised && <><path d={stroke(cut(aR), AW)} fill={INKC.ink} />{W && <Sleeve w={W} q={aR} id={id} />}</>}
       <g transform={`translate(${f1(hc[0])} ${f1(hc[1])}) rotate(${f1(ha)})`}><InkHead face={F} id={id} kit={kit} look={look} blink={blink} talk={talk} sway={-7 * wind + 2.5 * Math.sin(t * 0.13 + h0) - lean * 0.15} />{headProp}</g>
       {sc && <g transform={`translate(${f1(neck[0] + hu[0] * 2)} ${f1(neck[1] + hu[1] * 2)}) rotate(${f1(ha * 0.6)})`}>
@@ -224,7 +239,7 @@ export const Ink: React.FC<InkProps> = ({ id, x, y, s = 1, t = 0, flip, pose: p,
       {wrapG(gripR) && handF(aR, gripR, false, "back", p.wrR)}
       {hold && <g transform={`translate(${f1(aR.c[0])} ${f1(aR.c[1])}) rotate(${f1(hAng(aR, gripR, p.wrR))})`}>{hold}</g>}
       {mid}{wrapG(gripL) && handF(aL, gripL, true, "front", p.wrL)}
-      {!raised && <><path d={stroke(cut(aR), AW)} fill={INKC.ink} />{W && <Sleeve w={W} q={aR} id={id} />}</>}{handF(aR, gripR, false, wrapG(gripR) ? "front" : "all", p.wrR)}
+      {!raised && <><path d={stroke(cut(aR), AW)} fill={INKC.ink} />{W && <Sleeve w={W} q={aR} id={id} />}</>}{handF(aR, gripR, false, wrapG(gripR) ? "front" : "all", p.wrR)}{armW}
     </g>
   </g>;
 };

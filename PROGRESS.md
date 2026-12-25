@@ -21,6 +21,14 @@
   push-ins on emotion words, tilts along the rope, tracking walk, crane down onto the 75, zoom-through loop); new opt-in camera options in
   ShortVideo.tsx: `hand` (handheld strength), `jolts` (damped bump on blasts), `mb` (motion-blur strength). Stills: `bash tools/doss-timed.sh`,
   full render `bash tools/doss-render.sh videos/2026-12-27-sb-doss/out/doss-short.mp4`.
+- 2026-12-25 v4 (owner: "soundtrack not captivating; guns and bombing more realistic and continuous; war at night; wounded should look
+  wounded, Doss too; the Bible looks sloppy; the not-one-bullet scene doesn't look good"): new track "Cinematic Epic" (Pixabay, not Content-ID
+  registered; real trending songs would be claimed), edited so the full theme hits on the cliff. Shots 6-10 at NIGHT (moon, flares, far
+  bursts behind the ridge, enemy muzzle flashes, two-way tracer crossfire, big close shell bursts with dirt + smoke + a light flash, list
+  `DOSS_SHELLS` drives picture, camera bumps and sounds). Sounds: `warbed` (continuous rifle + MG + artillery) and `shell` in sfx.py.
+  Wounds: opt-in `wound` on the Ink rig (field bandages on legs/arms/chest, slings, torn cloth, dirt, dark stains) + `Hurt` (head bandage,
+  cut, soot); casualties writhe. Doss: dirty, torn trousers, cut cheek, bandaged forearm. Bible: `Bible2` held in both hands at the chest.
+  Ending: sunrise with rays, Doss at the edge with only the rope, rifles in the mud; then his raw hands gripping the rope (loop kept).
 
 ## Stickbelievable: Kingfisher (#27) rebuilt with the Ink stickman (2026-12-25), RENDERED, READY FOR OWNER REVIEW
 - Owner approved the dressed look ("Rebuild Kingfisher"). All 14 shots redrawn in `engine/stick/kingfisher-ink.tsx`; same voice, same script, same length.

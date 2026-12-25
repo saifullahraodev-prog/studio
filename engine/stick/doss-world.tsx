@@ -86,3 +86,48 @@ export const Bible: React.FC<{ s?: number }> = ({ s = 1 }) => <g transform={`sca
 export const Lantern: React.FC<{ t: number }> = ({ t }) => <g><circle cx={0} cy={-40} r={200} fill="#FFC070" opacity={0.18 + 0.02 * sn(t * 0.4)} /><path d="M-20 0 h40 l -4 -60 h-32 Z" fill="#3A3530" stroke={ink} strokeWidth={4} strokeLinejoin="round" /><rect x={-14} y={-56} width={28} height={44} fill="#FFD890" opacity={0.95} /><path d="M-10 -60 Q 0 -80 10 -60" fill="none" stroke={ink} strokeWidth={4} /></g>;
 export const Crate: React.FC<{ w?: number; h?: number }> = ({ w = 220, h = 150 }) => <g><rect x={-w / 2} y={-h} width={w} height={h} fill="#7A5A3A" stroke={ink} strokeWidth={6} /><path d={`M${-w / 2} ${-h} L${w / 2} 0 M${-w / 2} 0 L${w / 2} ${-h}`} stroke="#5E4428" strokeWidth={8} /><rect x={-w / 2} y={-h} width={w} height={h} fill="none" stroke={ink} strokeWidth={6} /></g>;
 export const Poncho: React.FC<{ w?: number }> = ({ w = 520 }) => <path d={`M0 0 Q ${w * 0.5} 14 ${w} 0 L${w + 20} 22 Q ${w * 0.5} 40 -14 24 Z`} fill="#55603A" stroke={ink} strokeWidth={5} strokeLinejoin="round" />;
+
+// ---------------------------------------------------------------- v4 night battle (owner 2026-12-25: "war scene at night; guns fire and bombing
+// realistic and continuous; wounded should look more wounded; the Bible looks sloppy")
+// a close shell burst at night: white flash, orange fireball, dark dirt column + flying clods, smoke that climbs and drifts; t0 in 30-fps units
+export const NightBlast: React.FC<{ x: number; y: number; t: number; t0: number; s?: number }> = ({ x, y, t, t0, s = 1 }) => { const q = t - t0; if (q < 0 || q > 120) return null;
+  const f = Math.max(0, 1 - q / 5), b = Math.min(1, q / 3) * Math.max(0, 1 - q / 22), sm = Math.min(1, q / 10) * Math.max(0, 1 - (q - 40) / 80);
+  return <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <circle r={520} fill="#FFE6B0" opacity={0.28 * f} /><circle r={260 * (1 + q / 30)} fill="#FFB050" opacity={0.35 * b} />
+    {Array.from({ length: 7 }).map((_, i) => { const a = -150 + i * 20 + ((i * 37) % 11), L = (120 + (i % 3) * 60) * Math.min(1, q / 6);
+      return <path key={i} d={`M0 0 L${Math.cos((a * Math.PI) / 180) * L} ${Math.sin((a * Math.PI) / 180) * L}`} stroke="#3A2A1C" strokeWidth={26 - i * 2} strokeLinecap="round" opacity={Math.max(0, 1 - q / 26)} />; })}
+    <circle r={90 * (0.5 + q / 10)} fill="#FFD27A" opacity={b} /><circle r={55 * (0.5 + q / 12)} fill="#FFF6DA" opacity={b} />
+    {Array.from({ length: 12 }).map((_, i) => { const vx = Math.cos(i * 2.4) * (4 + (i % 4) * 2.2), vy = -9 - (i % 5) * 2.4, px = vx * q * 2.2, py = vy * q * 2.2 + 0.22 * q * q * 2.2;
+      return py < 60 ? <rect key={i} x={px - 6} y={py - 6} width={12 + (i % 3) * 4} height={10} fill="#2E241A" transform={`rotate(${q * 20 + i * 30} ${px} ${py})`} opacity={Math.max(0, 1 - q / 60)} /> : null; })}
+    <g opacity={sm * 0.85} filter="url(#wb18)">{[0, 1, 2, 3].map((i) => <circle key={i} cx={(i - 1.5) * 50 + q * 0.6} cy={-60 - q * (1.6 + i * 0.3)} r={70 + q * 1.4} fill="#4E4C52" />)}</g></g>; };
+// enemy machine guns along the far ridge: short flickering muzzle flashes (deterministic), and their tracers come at us
+export const MuzzleRow: React.FC<{ y: number; t: number; xs?: number[] }> = ({ y, t, xs = [80, 300, 560, 820, 1000] }) => <g>{xs.map((x, i) => { const on = (Math.floor(t * 1.6 + i * 7) % 9) < 4 && ((Math.floor(t * 4 + i) % 2) === 0);
+  return on ? <g key={i}><circle cx={x} cy={y} r={34} fill="#FFD890" opacity={0.35} /><path d={`M${x - 16} ${y} L${x} ${y - 6} L${x + 18} ${y} L${x} ${y + 6} Z`} fill="#FFF4D0" /></g> : null; })}</g>;
+// tracer fire both ways: ours (orange-yellow) going right-to-left up the ridge, theirs (pale green-white) coming down
+export const Crossfire: React.FC<{ t: number; y?: number; n?: number }> = ({ t, y = 760, n = 9 }) => <g strokeLinecap="round">{Array.from({ length: n }).map((_, i) => { const ours = i % 2 === 0, sp = ours ? 34 : 30, p = ((t * sp + i * 431) % 2600) - 800;
+  const x = ours ? 1500 - p : -400 + p, yy = y + ((i * 73) % 260) + (ours ? -p * 0.16 : p * 0.12), dx = ours ? -150 : 150, dy = ours ? -24 : 18;
+  return <g key={i}><path d={`M${x} ${yy} l ${dx} ${dy}`} stroke={ours ? "#FFC05A" : "#E6FFD8"} strokeWidth={12} opacity={0.25} /><path d={`M${x} ${yy} l ${dx} ${dy}`} stroke={ours ? "#FFE2A0" : "#F4FFEE"} strokeWidth={5} opacity={0.95} /></g>; })}</g>;
+// distant shell bursts on the far hills every ~0.7 s (orange flash behind the ridge line)
+export const FarBursts: React.FC<{ t: number; y: number }> = ({ t, y }) => <g>{Array.from({ length: 5 }).map((_, i) => { const per = 34 + i * 7, q = (t + i * 13) % per, x = 60 + ((i * 263 + Math.floor((t + i * 13) / per) * 397) % 980);
+  return q < 14 ? <g key={i} opacity={1 - q / 14}><circle cx={x} cy={y} r={160} fill="#FF9A40" opacity={0.3} /><circle cx={x} cy={y} r={50 + q * 3} fill="#FFD890" opacity={0.6} /></g> : null; })}</g>;
+// the whole picture lights up for a few frames when a shell lands close
+export const BlastLight: React.FC<{ t: number; at: number[] }> = ({ t, at }) => { const k = at.reduce((a, t0) => { const q = t - t0; return q >= 0 && q < 14 ? Math.max(a, (1 - q / 14) ** 2) : a; }, 0);
+  return k > 0 ? <rect x={-900} y={-700} width={2900} height={3400} fill="#FFD9A0" opacity={0.3 * k} style={{ mixBlendMode: "screen" }} pointerEvents="none" /> : null; };
+// head wounds: a bandage round the head with a stain, a cut on the cheek, soot (head space; look = the head's look)
+export const Hurt: React.FC<{ look?: V2; band?: boolean; cut?: boolean; soot?: number; sweat?: number; tear?: number }> = ({ look = [4, 1], band, cut, soot = 1, sweat = 0, tear = 0 }) => <g>
+  <Grime k={1.2 * soot} sweat={sweat} tear={tear} look={look} band={band} />
+  {soot > 0 && <g fill="#2E2A28" opacity={0.2 * soot}><ellipse cx={-40} cy={8} rx={16} ry={10} /><ellipse cx={30} cy={40} rx={18} ry={8} /></g>}
+  {cut && <g><path d="M30 14 l 14 6" stroke="#7A2A20" strokeWidth={4} strokeLinecap="round" /><path d="M33 13 l -2 4 M38 15 l -2 4 M43 17 l -2 4" stroke="#7A2A20" strokeWidth={2} /></g>}
+  {band && <ellipse cx={-30} cy={-14} rx={9} ry={7} fill="#7A2A20" opacity={0.8} />}</g>;
+// a real pocket Bible, open, seen a little from above: leather cover showing round the edges, curved pages, gutter shadow, gold ribbon
+export const Bible2: React.FC<{ s?: number; t?: number }> = ({ s = 1, t = 0 }) => <g transform={`scale(${s})`} strokeLinejoin="round">
+  <path d="M-62 -30 Q -30 -40 0 -30 Q 30 -40 62 -30 L66 30 Q 32 22 0 32 Q -32 22 -66 30 Z" fill="#3A2418" stroke={ink} strokeWidth={4} />
+  <path d="M-58 -34 Q -28 -44 0 -32 L0 26 Q -28 16 -60 24 Z" fill="#F6EEDA" stroke={ink} strokeWidth={3} /><path d="M58 -34 Q 28 -44 0 -32 L0 26 Q 28 16 60 24 Z" fill="#FBF4E2" stroke={ink} strokeWidth={3} />
+  <path d="M-4 -32 L0 26 L4 -32" fill="#D8CCB0" opacity={0.7} />
+  {[-20, -10, 0, 10].map((y, i) => <g key={y}><path d={`M-50 ${y + i * 0.5} Q -28 ${y - 6} -8 ${y + 2}`} fill="none" stroke="#8E846E" strokeWidth={2.4} /><path d={`M8 ${y + 2} Q 28 ${y - 6} 50 ${y + i * 0.5}`} fill="none" stroke="#8E846E" strokeWidth={2.4} /></g>)}
+  <path d="M2 26 Q 6 40 2 52" fill="none" stroke="#D8A93E" strokeWidth={4} strokeLinecap="round" />
+  <path d={`M58 -34 Q ${40 + 2 * Math.sin(t * 0.05)} -46 24 -40`} fill="none" stroke={ink} strokeWidth={2} opacity={0.4} /></g>;
+// golden sunrise rays fanning from a point
+export const SunRays: React.FC<{ x: number; y: number; t: number; o?: number }> = ({ x, y, t, o = 1 }) => <g opacity={o} style={{ mixBlendMode: "screen" }}>{Array.from({ length: 9 }).map((_, i) => { const a = -170 + i * 20 + 2 * Math.sin(t * 0.01 + i);
+  const r = (a * Math.PI) / 180, w = 0.05; return <path key={i} d={`M${x} ${y} L${x + Math.cos(r - w) * 2200} ${y + Math.sin(r - w) * 2200} L${x + Math.cos(r + w) * 2200} ${y + Math.sin(r + w) * 2200} Z`} fill="#FFE2A8" opacity={0.14} />; })}
+  <circle cx={x} cy={y} r={260} fill="#FFE7B0" opacity={0.45} /><circle cx={x} cy={y} r={90} fill="#FFF4D8" /></g>;

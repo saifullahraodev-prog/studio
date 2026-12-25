@@ -140,7 +140,7 @@ def mgburst(sec=1.8, rate=11.0):
     x = np.zeros(n)
     k = 0
     while True:
-        p = int((k / rate + _rng.uniform(-0.006, 0.006)) * SR)
+        p = max(0, int((k / rate + _rng.uniform(-0.006, 0.006)) * SR))
         if p + int(0.12 * SR) >= n:
             break
         L = int(0.12 * SR)
@@ -1030,3 +1030,73 @@ def snap(sec=0.5):
 
 SOUNDS.update({"wind": wind, "jet": jet, "pellet": pellet, "siren": siren, "snap": snap})
 GAINS.update({"wind": 0.3, "jet": 0.5, "pellet": 0.6, "siren": 0.3, "snap": 0.8})
+
+
+# ---- Short #28 Doss v4 (owner 2026-12-25: "guns fire and bombing more realistic and continuous")
+def _crack(L=0.09, bright=6500, k=70):
+    """one rifle shot: supersonic crack + body thump + a short slap-back off the cliff"""
+    c = _lp(_noise(int(L * SR)), bright) * np.exp(-_t(L) * k)
+    b = _sine_sweep(140, 55, L, 0.6) * np.exp(-_t(L) * 34) * 0.8
+    x = c + b
+    e = np.zeros(int(0.14 * SR) + len(x))
+    e[: len(x)] += x
+    d = int(0.09 * SR)
+    e[d : d + len(x)] += _lp(x, 2500) * 0.25
+    return e
+
+
+def warbed(sec=10.0):
+    """continuous battlefield: scattered rifle fire left/right of near-far, machine-gun bursts every ~1.5 s,
+    distant artillery thuds and a low war rumble; no gaps longer than ~0.4 s"""
+    n = int(sec * SR)
+    x = np.zeros(n + int(2 * SR))
+    tt = 0.0
+    while tt < sec:  # rifle fire
+        far = _rng.uniform() < 0.6
+        c = _crack(bright=3000 if far else 6500) * (_rng.uniform(0.15, 0.35) if far else _rng.uniform(0.4, 0.7))
+        p = int(tt * SR)
+        x[p : p + len(c)] += c
+        tt += _rng.uniform(0.08, 0.45)
+    tt = _rng.uniform(0.2, 0.8)
+    while tt < sec:  # machine-gun bursts
+        L = _rng.uniform(0.6, 1.6)
+        b = mgburst(L, rate=_rng.uniform(9, 13)) * _rng.uniform(0.25, 0.55)
+        if _rng.uniform() < 0.5:
+            b = _lp(b, 2600)
+        p = int(tt * SR)
+        x[p : p + len(b)] += b
+        tt += L + _rng.uniform(0.3, 1.4)
+    tt = _rng.uniform(0.5, 1.5)
+    while tt < sec:  # distant artillery
+        b = _lp(boom(1.8), 400) * _rng.uniform(0.35, 0.6)
+        p = int(tt * SR)
+        x[p : p + len(b)] += b
+        tt += _rng.uniform(1.4, 3.0)
+    x = x[:n] + _lp(_noise(n), 120) * 0.5  # rumble
+    e = np.ones(n)
+    f = int(0.25 * SR)
+    e[:f] = np.linspace(0, 1, f)
+    e[-f:] = np.linspace(1, 0, f)
+    return norm(x * e, 0.9)
+
+
+def shell(sec=2.4):
+    """a shell landing close: incoming whistle tail, sharp crack, deep boom, dirt raining down, ringing reverb"""
+    n = int(sec * SR)
+    x = np.zeros(n)
+    c = _crack(0.06, 9000, 50) * 1.2
+    x[: len(c)] += c
+    x += _sine_sweep(90, 28, sec, 0.4) * np.exp(-_t(sec) * 2.4) * 1.3
+    x += _lp(_noise(n), 300) * np.exp(-_t(sec) * 2.0) * 2.6
+    debris = np.zeros(n)  # clods and stones falling 0.3-1.4 s
+    for _ in range(60):
+        p = int(_rng.uniform(0.25, 1.4) * SR)
+        L = int(0.03 * SR)
+        if p + L < n:
+            debris[p : p + L] += _lp(_noise(L), 3500) * np.exp(-_t(0.03) * 120) * _rng.uniform(0.1, 0.4)
+    x += debris
+    return norm(_reverb(x, 1.2, 0.3)[:n], 0.95)
+
+
+SOUNDS.update({"warbed": warbed, "shell": shell})
+GAINS.update({"warbed": 0.42, "shell": 1.0})
