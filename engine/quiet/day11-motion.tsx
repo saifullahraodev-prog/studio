@@ -12,7 +12,7 @@ import { Lit10 } from "./day10-keys";
 import { runCycle, runStride } from "./day04-cast";
 import { Tracer, ShellBurst, HELMET, BLOOD } from "./day08-props";
 import { Stick } from "./day01-cast";
-import { SetCrater, CraterLight11, Truck, MGTower, muzzleOf, SetFieldCharge, FieldLight11, Flames, Tracers, groundAt, TOWER_X, BAGS_X, CRATER_X, TANK_X, FIRE11 } from "./day11-sets";
+import { Sandbags, SetCrater, CraterLight11, Truck, MGTower, muzzleOf, SetFieldCharge, FieldLight11, Flames, Tracers, groundAt, TOWER_X, BAGS_X, CRATER_X, TANK_X, FIRE11 } from "./day11-sets";
 import { Envelope, Letter, Ultrasound, Rifle11, Magazine, Grenade, GrenadePin } from "./day11-props";
 import { Hero11, Mate11, Enemy11, CROUCH, KNEEL, AIM_F, AIM_B, THROW_F, THROW_B, RifleReversed, type Face11 } from "./day11-cast";
 
@@ -271,6 +271,11 @@ const Gun: React.FC<{ at: P; r: number; fire: number; shotK: number; empty?: boo
   <g><Rifle11 x={at[0]} y={at[1]} r={r} fire={fire} empty={empty} mag={!empty} />
     <g transform={`translate(${at[0]} ${at[1]}) rotate(${r})`}><Tracer a={[214, -13]} b={[3400, -13]} k={shotK} len={0.1} /></g></g>
 );
+/* the enemy line behind the sandbag wall (owner: "add more enemies"): A + B fire from behind the tall middle, C at the low left
+   end vaults it and rushes him. A drops to his second shot from the tank. */
+const EA_X = 3530, EB_X = 3700, EC_X = 3330;
+const BAG_Y = groundAt(BAGS_X) + 6, HALF_E = { F: [[70, -170], [40, -50]], B: [[50, -168], [10, -48]], off: 50 };
+const eMuzzle = (x: number): P => [x - 272, groundAt(x) - 296];
 const SHOTS_RUN = [0.12, 0.59, 1.06], SHOTS_COVER = [2.55, 3.02], CLICK = 3.5;
 const shotK = (t: number, list: number[]) => { for (const a of list) if (t >= a && t < a + 0.32) return (t - a) / 0.32 + 0.02; return 0; };
 const fireK = (t: number, list: number[]) => Math.max(0, ...list.map((a) => flash(t, a, 0.08)));
@@ -284,27 +289,47 @@ const Charge: React.FC<{ f: number }> = ({ f }) => {
   const lean = running ? lerp(rc.lean, 14, sm(seg(t, 1.45, 1.75))) : t < 3.85 ? 14 : lerp(14, 22, stepOut);
   // arms: rifle at the shoulder while running; on the tank deck it is raised; then reversed for the butt
   const deck = io(seg(t, 1.7, 2.1)), hand: P = lp([64, -318], [70, -392], deck);
-  const r = aimDeg(hx, hy, hand) - lean * 0.6;
+  const aimAt: P = [EA_X - 20, groundAt(EA_X) - 330];
+  const r = t < 1.7 ? aimDeg(hx, hy, hand) - lean * 0.6 : (Math.atan2(aimAt[1] - (hy + hand[1]), aimAt[0] - (hx + hand[0])) * 180) / Math.PI - lean * 0.3;
   const aF: Arm = la(AIM_F, [[44, -360], [70, -392]], deck), aB: Arm = la(AIM_B, [[60, -380], [140, -410]], deck);
   const empty = t >= CLICK;
   const flip = t >= 3.85;                                                            // he spins the rifle round
   const jab = t < 4.1 ? 0 : t < 4.22 ? seg(t, 4.1, 4.22) : 1 - 0.6 * seg(t, 4.3, 4.7);
   const buttF: Arm = [[50, -300], [lerp(60, 120, jab), -330]], buttB: Arm = [[20, -310], [lerp(-10, 40, jab), -320]];
   // the enemy: runs in from the right on the near side of the tank, takes the butt at 4.22, goes down backwards
-  const ex = t < 3.45 ? 2500 : t < 4.15 ? lerp(2500, hx + 230, io(seg(t, 3.45, 4.15))) : hx + 230 + 120 * sm(seg(t, 4.22, 4.7)), ey = groundAt(ex);
-  const erc = runCycle(t * 2.6, 0.85), fall = sm(seg(t, 4.22, 4.75)) * 86;
+  const vault = seg(t, 2.6, 2.85), rushK = seg(t, 2.85, 4.15);
+  const ex = t < 2.6 ? EC_X : t < 2.85 ? lerp(EC_X, 3120, vault) : t < 4.15 ? lerp(3120, hx + 230, rushK) : hx + 230 + 120 * sm(seg(t, 4.22, 4.7));
+  const hop = t < 2.6 ? 0 : t < 2.85 ? 170 * Math.sin(Math.PI * vault) * 0.9 + 0 : ex > 2700 && ex < 3120 ? 60 * Math.sin(Math.PI * (3120 - ex) / 420) : 0;
+  const ey = (t < 2.6 ? BAG_Y + 2 : groundAt(ex)) - hop;
+  const crouchC = t < 2.6;
+  const erc = runCycle(Math.max(0, t - 2.85) * 2.6, 0.85), fall = sm(seg(t, 4.22, 4.75)) * 86;
   const eAim = t < 4.22;
   // the tower gun follows him; once he is in cover it chews the tank
   const towerAim: P = t < 1.75 ? [hx - 60, hy - 30] : [TANK_X - 300, groundAt(TANK_X) - 420];
-  const camX = lerp(hx + 200, hx + 230, deck), cam: Cam = { s: 0.92, cx: lerp(camX, Math.max(camX, 1300), sm(seg(t, 3.2, 3.9))), cy: 1230 };
+  const camX = lerp(hx + 200, hx + 230, deck), cam0: Cam = { s: 0.92, cx: lerp(camX, Math.max(camX, 1300), sm(seg(t, 3.2, 3.9))), cy: 1230 };
+  const WIDEC: Cam = { s: 0.33, cx: 2400, cy: 1150 };
+  const cam = lc(cam0, WIDEC, io(seg(t, 1.85, 2.3)) * (1 - io(seg(t, 3.15, 3.6))));
+  const aDown = sm(seg(t, 3.1, 3.5));   // A is hit by his 2nd shot
+  const eFire = (k: number, x0: number) => (t > 1.9 && t < 3.7 ? Math.max(0, ...[0, 0.42, 0.84, 1.26].map((d) => flash(t, x0 + d, 0.08))) : 0) * k;
   const sk = add(shake(t, 4.22, 22, 0.4), add(shake(t, SHOTS_COVER[0], 4, 0.15), shake(t, SHOTS_COVER[1], 4, 0.15)));
   const face: Face11 = t < 3.5 || t > 3.85 ? "shout" : "locked";
   return (
     <Svg><g transform={`translate(${sk[0]} ${sk[1]}) translate(540 960) scale(1.04) translate(-540 -960)`}><SideCam {...cam}><SetFieldCharge f={f} id="c3" aim={towerAim} />
       {t > 2.0 && t < 3.6 && <Tracers a={[TOWER_X - 400, groundAt(TOWER_X) - 1300]} b={[TANK_X - 500, groundAt(TANK_X) - 400]} f={f} n={3} w={7} seed={21} hit="metal" />}
-      <Contact x={hx + 20} y={hy} /><Contact x={ex - 20} y={ey} o={0.4} />
+      {/* the enemy line behind the wall; the bags are drawn again on top so they stand BEHIND them */}
+      <Light id="c3bg" x={3560} y={1150} rx={620} ry={300} c={FIRE11} o={0.55} />
+      <Lit id="c3l" s={cam.s}>
+        {[{ x: EB_X, d: 2.05, down: 0 }, { x: EA_X, d: 1.92, down: aDown }].map(({ x, d, down }) => { const gy = groundAt(x); const fk = down > 0 ? 0 : eFire(1, d); return (
+          <g key={x} transform={`translate(0 ${down * 220}) rotate(${down * 40} ${x} ${gy})`}>
+            <Enemy11 x={x} y={gy} flip lean={-4 + 3 * fk} legsCustom={HALF_E as never} armF={AIM_F} armB={AIM_B} holdF={<Rifle11 x={64} y={-318} r={-3} fire={fk} />} /></g>); })}
+        {crouchC && <Enemy11 x={EC_X} y={BAG_Y + 2} flip lean={10} legsCustom={HALF_E as never} armF={AIM_F} armB={AIM_B} holdF={<Rifle11 x={64} y={-318} r={-3} />} />}
+      </Lit>
+      <Sandbags x={BAGS_X - 300} y={BAG_Y} rows={5} n={7} s={1.05} />
+      {t > 1.9 && t < 3.7 && <><Tracers a={eMuzzle(EB_X)} b={[1300, groundAt(1300) - 420]} f={f} n={3} w={6} seed={31} hit="metal" />{aDown === 0 && <Tracers a={eMuzzle(EA_X)} b={[1180, groundAt(1180) - 380]} f={f + 7} n={3} w={6} seed={37} hit="metal" />}</>}
+      {t > 3.1 && t < 3.6 && <g opacity={1 - seg(t, 3.1, 3.6)}><circle cx={EA_X - 10} cy={groundAt(EA_X) - 360} r={40 + 50 * seg(t, 3.1, 3.6)} fill="#5a5c60" /></g>}
+      <Contact x={hx + 20} y={hy} />{!crouchC && hop < 10 && <Contact x={ex - 20} y={ey} o={0.4} />}
       {/* the enemy */}
-      {t > 3.45 && <Lit id="c3e" s={cam.s}><g transform={`rotate(${fall} ${ex} ${ey})`}>
+      {!crouchC && <Lit id="c3e" s={cam.s}><g transform={`rotate(${fall} ${ex} ${ey})`}>
         <Enemy11 x={ex} y={ey} flip lean={fall > 0 ? 0 : erc.lean} legsCustom={(fall > 0 ? STAND : erc.legs) as never} footRoll={fall === 0}
           armF={eAim ? AIM_F : [[20, -330], [50, -400]]} armB={eAim ? AIM_B : [[-20, -340], [-60, -400]]} holdF={eAim ? <Rifle11 x={64} y={-318} r={-7} /> : undefined} />
       </g>{t > 4.6 && <g opacity={0.6 * (1 - seg(t, 4.6, 5.4))}>{[0, 1, 2, 3].map((k) => <circle key={k} cx={ex + 160 + k * 70} cy={ey - 20 - 60 * seg(t, 4.6, 5.4) - k * 6} r={30 + 40 * seg(t, 4.6, 5.4)} fill="#4a4c50" />)}</g>}</Lit>}
