@@ -79,7 +79,23 @@ const HITS = [0.35, 1.25, 2.1, 3.3, 4.9, 6.6, 8.4];                             
 // all OUTSIDE the hole: on the ground just past each rim, or out on the field behind it
 const HIT_X = [20, 1060, 300, 1040, 30, 700, 1050], HIT_Y = [PIT_G, PIT_G, PIT_G - 80, PIT_G, PIT_G, PIT_G - 90, PIT_G], HIT_S = [0.85, 0.85, 0.45, 0.85, 0.85, 0.42, 0.85];
 // the hook's extra hits (t < 0): rim blasts both sides, dirt raining into the hole, one far shell
-const HOOK_HITS = [-2.45, -1.7, -0.95], HOOK_X = [1060, 20, 640], HOOK_Y = [PIT_G, PIT_G, PIT_G - 90], HOOK_S = [0.95, 0.95, 0.45];   // hook = 2.75 s
+/** the blast reaching the lens: a white-orange flash, then clods of dirt hitting the glass and sliding off */
+const LensHit: React.FC<{ t: number }> = ({ t }) => {
+  if (t < 0 || t > 1.6) return null;
+  const fl = t < 0.06 ? t / 0.06 : Math.max(0, 1 - (t - 0.06) / 0.3);
+  return (
+    <g>
+      <rect width={W} height={H} fill="#fff1d6" opacity={0.9 * fl} /><rect width={W} height={H} fill="#ff9a3c" opacity={0.25 * Math.max(0, 1 - t / 0.8)} style={{ mixBlendMode: "screen" }} />
+      {Array.from({ length: 16 }).map((_, k) => {
+        const hit = 0.05 + 0.04 * (k % 5), u = t - hit; if (u < 0) return null;
+        const x = 60 + ((k * 263) % 960), y0 = 80 + ((k * 397) % 1500), r = 26 + ((k * 53) % 46), slide = 120 * u * u, o = Math.max(0, 1 - Math.max(0, u - 0.6) / 0.9);
+        return <g key={k} opacity={o * 0.85}><ellipse cx={x} cy={y0 + slide} rx={r} ry={r * 0.8} fill="#3b2f26" /><ellipse cx={x} cy={y0 + slide * 0.5 - r * 0.2} rx={r * 0.55} ry={r * 0.4 + slide * 0.25} fill="#3b2f26" opacity={0.22} /></g>;
+      })}
+    </g>
+  );
+};
+const HOOK_BLAST = -2.05;   // hook v2 (owner: 'not exciting enough'): tight on his face, a shell hits the ground right above him
+const HOOK_HITS = [HOOK_BLAST, -1.15, -0.55], HOOK_X = [860, 30, 1050], HOOK_Y = [PIT_G, PIT_G, PIT_G], HOOK_S = [1.25, 0.8, 0.6];   // hook = 2.75 s
 const HITS_P = [...HOOK_HITS, ...HITS], HIT_XP = [...HOOK_X, ...HIT_X], HIT_YP = [...HOOK_Y, ...HIT_Y], HIT_SP = [...HOOK_S, ...HIT_S];
 const HEAD_F: Arm = [[66, -404], [52, -478]], HEAD_B: Arm = [[30, -410], [-12, -486]];  // hands pressed on the helmet
 const HOLD_ENV_F: Arm = [[30, -306], [52, -330]], HOLD_ENV_B: Arm = [[40, -314], [64, -336]];
@@ -139,8 +155,9 @@ const LetterShot: React.FC<{ f: number; pre?: number }> = ({ f: fIn, pre = 0 }) 
   const C2: Cam = { s: 4.6, cx: heroPt([46, -396])[0], cy: heroPt([46, -396])[1] }, C3: Cam = { s: 5.2, cx: heroPt([56, -366])[0], cy: heroPt([56, -366])[1] };
   // CE: close on the envelope while he reads the front, so "From your wife" reads clearly (owner 2026-12-25)
   const CE: Cam = { s: 6.0, cx: heroPt([38, -292])[0], cy: heroPt([38, -292])[1] };
-  const cam = lc(lc(lc(lc(lc(PRE, W0, io(seg(t, -2.75, -0.1))), C1, io(seg(t, 2.3, 3.5))), CE, io(seg(t, 3.5, 3.95))), C2, io(seg(t, 4.5, 5.3))), C3, io(seg(t, 7.0, 8.0)));
-  const sk = HITS_P.reduce<P>((acc, h) => add(acc, shake(t, h, 10, 0.3)), [0, 0]);
+  const CF: Cam = { s: 4.2, cx: heroPt([30, -400])[0], cy: heroPt([30, -400])[1] };
+  const cam = lc(lc(lc(lc(lc(lc(CF, PRE, io(seg(t, HOOK_BLAST + 0.05, HOOK_BLAST + 0.6))), W0, io(seg(t, HOOK_BLAST + 0.6, -0.1))), C1, io(seg(t, 2.3, 3.5))), CE, io(seg(t, 3.5, 3.95))), C2, io(seg(t, 4.5, 5.3))), C3, io(seg(t, 7.0, 8.0)));
+  const sk = add(HITS_P.reduce<P>((acc, h) => add(acc, shake(t, h, 10, 0.3)), [0, 0]), shake(t, HOOK_BLAST, 46, 0.7));
   return (
     <Svg><g transform={`translate(${sk[0]} ${sk[1]}) translate(540 960) scale(1.04) translate(-540 -960)`}><SideCam {...cam}><PitSection f={f} id="p1" />
       <g transform={`translate(985 ${crY(985) + 10}) rotate(-64)`}><Rifle11 x={0} y={0} /></g>
@@ -156,7 +173,7 @@ const LetterShot: React.FC<{ f: number; pre?: number }> = ({ f: fIn, pre = 0 }) 
       {HITS_P.map((h, i) => t > h && t < h + 0.5 ? <Light key={`l${i}`} id={`p1bl${i}`} x={HIT_XP[i]} y={HIT_YP[i] - 60} rx={520} ry={420} c={FIRE11} o={0.8 * (1 - (t - h) / 0.5)} /> : null)}
       {HITS_P.map((h, i) => <g key={i}><ShellBurst x={HIT_XP[i]} y={HIT_YP[i]} t={t - h} s={HIT_SP[i]} seed={10 + i} />
         {t > h && t < h + 1.2 && Array.from({ length: 7 }).map((_, k) => { const u = t - h, x0 = HIT_XP[i] + (k - 3) * 40; if (HIT_SP[i] < 0.5) return null; const dir = HIT_XP[i] < PIT_C ? 1 : -1, cx = x0 + dir * (180 + 30 * k) * u, cy = PIT_G - 60 - 380 * u + 1100 * u * u + k * 6; if (cy > crY(cx) - 6) return null; return <circle key={k} cx={cx} cy={cy} r={5 + (k % 3) * 3} fill="#3e4045" stroke={INK} strokeWidth={2} />; })}</g>)}
-    </SideCam><CraterLight11 f={f} /></g></Svg>
+    </SideCam><CraterLight11 f={f} /></g>{pre > 0 && <LensHit t={t - HOOK_BLAST} />}</Svg>
   );
 };
 
@@ -880,8 +897,8 @@ const HookC: React.FC<{ f: number }> = ({ f }) => (
   </Svg>
 );
 /** B: straight into the pit (the first frame of the letter clip) */
-const HookB: React.FC<{ f: number }> = ({ f }) => { const T = f / 30, capO = Math.min(1, Math.max(0, (T - 0.15) / 0.35)) * (1 - Math.min(1, Math.max(0, (T - 2.35) / 0.4)));
-  return <AbsoluteFill><LetterShot f={f} pre={2.75} /><AbsoluteFill><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%"><g opacity={capO}><HookCap /></g></svg></AbsoluteFill></AbsoluteFill>; };
+const HookB: React.FC<{ f: number }> = ({ f }) => { const T = f / 30, c0 = 0.75, ci = Math.min(1, Math.max(0, (T - c0) / 0.14)), capO = ci * (1 - Math.min(1, Math.max(0, (T - 2.35) / 0.4))), cs = 1.45 - 0.45 * (1 - (1 - ci) * (1 - ci));
+  return <AbsoluteFill><LetterShot f={f} pre={2.75} /><AbsoluteFill><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%"><g opacity={capO} transform={`translate(540 310) scale(${cs}) translate(-540 -310)`}><HookCap /></g></svg></AbsoluteFill></AbsoluteFill>; };
 
 export const D11M: { id: string; frames: number; el: React.FC<{ f: number }> }[] = [
   { id: "letter", frames: 306, el: LetterShot },
