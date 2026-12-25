@@ -8,7 +8,7 @@
 import React from "react";
 import { SH, SW } from "./morgan";
 
-export type Light = "day" | "snow" | "sunset" | "night" | "dawn" | "interior" | "lamp" | "lab" | "sepia";
+export type Light = "day" | "snow" | "sunset" | "night" | "dawn" | "interior" | "lamp" | "lab" | "sepia" | "bright";
 export const LIGHT: Record<Light, { sky: [string, string, string]; haze: string; tint: string; tintOp: number; vign: number }> = {
   day: { sky: ["#9EC3DD", "#CFE1EA", "#F1EEE4"], haze: "#DCE6EA", tint: "#FFE7B8", tintOp: 0.18, vign: 0.32 },
   snow: { sky: ["#8FA3B5", "#B9C7D3", "#E3E8EC"], haze: "#D5DDE4", tint: "#BFD4EA", tintOp: 0.28, vign: 0.38 },
@@ -19,6 +19,8 @@ export const LIGHT: Record<Light, { sky: [string, string, string]; haze: string;
   lamp: { sky: ["#141A2A", "#2A2C3A", "#3E3A40"], haze: "#3A3540", tint: "#FF9F4A", tintOp: 0.32, vign: 0.62 },
   lab: { sky: ["#22302F", "#3E5350", "#6C807A"], haze: "#5E716C", tint: "#FFB070", tintOp: 0.24, vign: 0.5 },
   sepia: { sky: ["#5A4632", "#9A7A56", "#D9BE92"], haze: "#C9A97C", tint: "#E0A860", tintOp: 0.36, vign: 0.6 },
+  // Ink look (2026-12-25): full-colour daylight, no dark corners
+  bright: { sky: ["#2E9BEA", "#A5DDFB", "#F2FBFF"], haze: "#CDEBFF", tint: "#FFF0C8", tintOp: 0.08, vign: 0.03 },
 };
 
 export const Sky: React.FC<{ l: Light; id?: string }> = ({ l, id = "sky" }) => {
@@ -125,9 +127,9 @@ export const Bokeh: React.FC<{ t: number; n?: number; colors?: string[]; y0?: nu
 // v7: par = true turns on parallax: a layer at distance z zooms and pans LESS than the focus plane (far) or MORE (z < 0, foreground)
 export const CamCtx = React.createContext<{ focus: number; zoom: number; par?: boolean; fx?: number; fy?: number }>({ focus: 0, zoom: 1 });
 export const parK = (z: number) => (z > 0 ? Math.min(0.7, z * 0.26) : Math.max(-0.45, z * 0.3));
-export const Lyr: React.FC<{ id: string; z: number; focus?: number; haze?: string; children: React.ReactNode; maxBlur?: number }> = ({ id, z, focus, haze = "#D5DDE4", children, maxBlur = 22 }) => {
+export const Lyr: React.FC<{ id: string; z: number; focus?: number; haze?: string; children: React.ReactNode; maxBlur?: number; hz?: number }> = ({ id, z, focus, haze = "#D5DDE4", children, maxBlur = 22, hz = 1 }) => {
   const cam = React.useContext(CamCtx), f = focus ?? cam.focus, dof = 1 + Math.max(0, cam.zoom - 1) * 2.6;
-  const b = Math.min(maxBlur, Math.abs(z - f) * 5.5 * dof), h = z > 0 ? Math.min(0.6, z * 0.17) : 0;
+  const b = Math.min(maxBlur, Math.abs(z - f) * 5.5 * dof), h = z > 0 ? Math.min(0.6, z * 0.17) * hz : 0;
   const pk = cam.par ? parK(z) : 0, ps = Math.pow(Math.max(0.2, cam.zoom), -pk), X = cam.fx ?? 540, Y = cam.fy ?? 960;
   // v7 cameras LOOK AT (X, Y): a far layer follows the camera part of the way (pans less) and zooms less, about the look-at point
   const pt = pk !== 0 ? `translate(${X} ${Y}) scale(${ps}) translate(${-X} ${-Y}) translate(${pk * (X - 540)} ${pk * (Y - 960)})` : undefined;

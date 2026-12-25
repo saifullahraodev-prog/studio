@@ -94,7 +94,7 @@ export const Streaks: React.FC<{ x: number; y: number; k: number; len?: number }
 
 // ---------------------------------------------------------------- the tunnel hill. Draw it AFTER the train: the train goes in behind it.
 // cx = centre, y = rail level, w = width; the two portals are concrete faces at the hill's left and right foot.
-export const TunnelHill: React.FC<{ cx: number; y: number; w: number; h?: number; c?: string; cut?: boolean }> = ({ cx, y, w, h = 560, c = "#6F9A57", cut }) => {
+export const TunnelHill: React.FC<{ cx: number; y: number; w: number; h?: number; c?: string; cut?: boolean; plain?: boolean }> = ({ cx, y, w, h = 560, c = "#6F9A57", cut, plain }) => {
   const L = cx - w / 2, R = cx + w / 2;
   const portal = (x: number, side: number) => <g transform={`translate(${x} ${y})`}>
     <path d={`M${side * -16} 0 L ${side * -16} -230 Q ${side * -16} -262 ${side * 20} -262 L ${side * 70} -262 L ${side * 70} 0 Z`} fill="#B9B4A8" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
@@ -103,7 +103,7 @@ export const TunnelHill: React.FC<{ cx: number; y: number; w: number; h?: number
   </g>;
   return <g>
     <path d={`M${L} ${y + 60} L ${L} ${y - 250} C ${L + w * 0.08} ${y - h * 0.8} ${cx - w * 0.3} ${y - h} ${cx} ${y - h} C ${cx + w * 0.3} ${y - h} ${R - w * 0.08} ${y - h * 0.8} ${R} ${y - 250} L ${R} ${y + 60} Z`} fill={c} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-    {[[-0.25, 0.62], [0.05, 0.8], [0.3, 0.55], [-0.05, 0.42]].map(([u, v], i) => <g key={i} transform={`translate(${cx + u * w} ${y - h * v})`}>
+    {plain ? <path d={`M${L + w * 0.1} ${y - h * 0.62} Q ${cx - w * 0.24} ${y - h * 0.93} ${cx + w * 0.02} ${y - h * 0.95}`} fill="none" stroke="#fff" strokeWidth={11} strokeLinecap="round" opacity={0.32} /> : [[-0.25, 0.62], [0.05, 0.8], [0.3, 0.55], [-0.05, 0.42]].map(([u, v], i) => <g key={i} transform={`translate(${cx + u * w} ${y - h * v})`}>
       <ellipse rx={56} ry={44} fill={shadeOf(c, 0.82)} /><ellipse cx={-14} cy={-12} rx={30} ry={22} fill={shadeOf(c, 1.12)} /></g>)}
     {cut && <g><rect x={L} y={y - 236} width={w} height={236} fill="#3A3530" stroke={INK} strokeWidth={5} />
       {Array.from({ length: Math.floor(w / 80) }).map((_, i) => <path key={i} d={`M${L + 40 + i * 80} ${y - 236} V ${y}`} stroke="#4E4740" strokeWidth={4} />)}
@@ -260,12 +260,12 @@ export const Kingfisher: React.FC<{ s?: number; pose?: "perch" | "dive" | "fly";
 export const BeakOutline: React.FC<{ s?: number; k?: number; c?: string }> = ({ s = 1, k = 1, c = RED }) => k <= 0 ? null : <g transform={`scale(${s})`} opacity={k}>
   <path d="M-50 22 C -58 -6 -44 -34 -14 -36 C 6 -37 18 -28 26 -18 L 120 0 L 24 12 C 8 22 -24 28 -50 22" fill="none" stroke={c} strokeWidth={6} strokeDasharray="14 10" strokeLinecap="round" strokeLinejoin="round" pathLength={1000} />
 </g>;
-export const Owl: React.FC<{ s?: number; t?: number; glide?: number }> = ({ s = 1, t = 0, glide = 1 }) => {
+export const Owl: React.FC<{ s?: number; t?: number; glide?: number; plain?: boolean }> = ({ s = 1, t = 0, glide = 1, plain }) => {
   const f = sn(t * 0.25) * (1 - glide) * 20, br = "#8A6A4A", lt = "#C9A97E";
   const wing = (k: number) => <g transform={`scale(${k} 1) rotate(${f})`}>
     <path d="M10 -10 Q 120 -90 250 -40 L 240 -26 L 226 -34 L 216 -18 L 200 -28 L 190 -10 L 172 -20 L 160 0 Q 90 10 10 14 Z" fill={br} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
     {/* the comb: tiny serrations along the leading edge (what makes the owl silent) */}
-    <path d={`M30 -22 ${Array.from({ length: 14 }).map((_, i) => `L ${36 + i * 15} ${-38 - i * 3.2 + (i % 2 ? 0 : -8)}`).join(" ")}`} fill="none" stroke={lt} strokeWidth={3} />
+    {!plain && <path d={`M30 -22 ${Array.from({ length: 14 }).map((_, i) => `L ${36 + i * 15} ${-38 - i * 3.2 + (i % 2 ? 0 : -8)}`).join(" ")}`} fill="none" stroke={lt} strokeWidth={3} />}
     {[60, 110, 160].map((x) => <path key={x} d={`M${x} ${-30 + x * -0.02} Q ${x + 20} -10 ${x + 10} 6`} stroke={shadeOf(br, 0.7)} strokeWidth={3} fill="none" />)}
   </g>;
   return <g transform={`scale(${s})`}>

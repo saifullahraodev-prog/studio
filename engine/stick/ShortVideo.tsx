@@ -39,9 +39,9 @@ import { WINDMILL_PROPS } from "./windmill-props";
 import { WINDMILL_SHOTS, WINDMILL_CAMS, WINDMILL_KEYS } from "./windmill";
 import { SULLY_PROPS } from "./sully-props";
 import { KINGFISHER_PROPS } from "./kingfisher-props";
-import { KINGFISHER_COVER } from "./kingfisher";
+import { KINGFISHER_COVER } from "./kingfisher-ink";
 import { SULLY_SHOTS, SULLY_CAMS, SULLY_KEYS } from "./sully";
-import { KINGFISHER_SHOTS, KINGFISHER_CAMS, KINGFISHER_KEYS } from "./kingfisher";
+import { KINGFISHER_SHOTS, KINGFISHER_CAMS, KINGFISHER_KEYS } from "./kingfisher-ink";
 import { TEFLON_SHOTS, TEFLON_CAMS, TEFLON_KEYS } from "./teflon";
 import { CamCtx, Grade, Light } from "./cine";
 // lightTo/lightAt (Short #20 loop): the shot's colour grade cross-fades into another preset between u = lightAt[0]..[1]
@@ -234,14 +234,14 @@ const chunks = (beats: Beat[]): Chunk[] => {
   return out;
 };
 
-const Caption: React.FC<{ ch: Chunk; t: number; keys: string[]; dark?: boolean }> = ({ ch, t, keys, dark }) => {
+const Caption: React.FC<{ ch: Chunk; t: number; keys: string[]; dark?: boolean; clear?: boolean }> = ({ ch, t, keys, dark, clear }) => {
   const clean = (w: string) => w.replace(/[^A-Za-z0-9']/g, "").toLowerCase();
   const txt = ch.words.map((w) => w.w.replace(/[.,;:]$/, "").toUpperCase()).join(" ");
   const size = Math.min(104, 940 / (txt.length * 0.62));
   const k = ez(t / 4);
   return (
     <g transform={`translate(${SW / 2} 470) scale(${0.82 + 0.18 * k})`} opacity={k}>
-      <ellipse cx={0} cy={-size * 0.34} rx={Math.min(560, txt.length * size * 0.36 + 60)} ry={size * 0.95} fill={dark ? INK : PAPER} opacity={0.55} filter="url(#capGlow)" />
+      {!clear && <ellipse cx={0} cy={-size * 0.34} rx={Math.min(560, txt.length * size * 0.36 + 60)} ry={size * 0.95} fill={dark ? INK : PAPER} opacity={0.55} filter="url(#capGlow)" />}
       <text x={0} y={0} fontFamily={fontFamily} fontWeight={700} fontSize={size} textAnchor="middle" stroke={INK} strokeWidth={size * 0.16} paintOrder="stroke fill" strokeLinejoin="round" letterSpacing={1.5}>
         {ch.words.map((w, i) => {
           const c = clean(w.w), hot = keys.includes(c) || /\d/.test(c);
@@ -354,7 +354,7 @@ export const StickShort: React.FC<StickShortProps> = ({ slug, beats = [], fps = 
         {cur.light && cur.lightTo && cur.lightAt ? (() => { const q = Math.max(0, Math.min(1, (t / d - cur.lightAt![0]) / (cur.lightAt![1] - cur.lightAt![0]))), m = q * q * (3 - 2 * q);
           return <><g opacity={1 - m}><Grade l={cur.light!} t={f * k} /></g>{m > 0 && <g opacity={m}><Grade l={cur.lightTo!} t={f * k} /></g>}</>; })()
           : cur.light ? <Grade l={cur.light} t={f * k} /> : <rect width={SW} height={SH} fill="url(#vign)" />}
-        {showCap && cap && <Caption ch={cap} t={capT} keys={keys} dark={slug === "garrett-morgan" && cap.beat === 8} />}
+        {showCap && cap && <Caption clear={shots[bi].light === "bright"} ch={cap} t={capT} keys={keys} dark={slug === "garrett-morgan" && cap.beat === 8} />}
       </svg>
       <Audio src={staticFile(`stick/${slug}/mix.wav`)} />
     </AbsoluteFill>

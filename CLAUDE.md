@@ -160,7 +160,8 @@ Commit and push at every gate. Private repo: https://github.com/saifullahraodev-
   `stand`, automatic wrists + `holdAt` grips, `feel()` face timelines, anticipation -> action -> reaction (`ant`/`kick`/`fly`).
 - Every new Short starts with a **creative pitch** (2-3 true-story options, hook line, why it travels) and the owner picks one
   before any script, art or sound is made.
-- **GLOBAL PATCH RULES (owner 2026-12-24, permanent):** playbook 4f. KEEP the exact same character design (v14/v15: face style, head-to-body
-  ratio, glasses, white top, grey far arm, trousers, shoes, 2D look); no redesign. Only fix: clean thumb / pinch / cuffs and real grip contact,
+- **CHARACTER (owner 2026-12-25, replaces "keep v14/v15"):** the original THIN stickman, rig v17 "Ink" (`engine/stick/ink*.tsx`, playbook 4g), dressed in full
+  realistic slim clothes for the script; scenes brighter, closer and deeper.
+- **GLOBAL PATCH RULES (owner 2026-12-24, permanent):** playbook 4f. Always: clean thumb / pinch / cuffs and real grip contact,
   mouths that move with brows + blink + head tilt on the beat, no foot sliding + ground-locked shadows, anticipation + arcs + lag on limbs and props.
   Self-check hands, feet, sync and continuity before showing anything.

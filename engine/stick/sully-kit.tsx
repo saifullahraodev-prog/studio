@@ -14,13 +14,13 @@ export const ACC = "#E0392B", ACC_D = "#9E2018", NAVY = "#24375A", NAVY_D = "#18
   STEEL = "#8E969E", STEEL_D = "#5A6168", WINTER = "#A9BCCB", RIVER = "#5E7E8E", RIVER_D = "#3A5462", AMBER = "#F2B13A", VEST = "#F2C230";
 
 // ---------- the counter (2d.2): a dark rounded panel with big red digits and a small label; origin = panel centre ----------
-export const Counter: React.FC<{ v: number | string; label: string; s?: number; pulse?: number; k?: number }> = ({ v, label, s = 1, pulse = 0, k = 1 }) => k <= 0 ? null :
+export const Counter: React.FC<{ v: number | string; label: string; s?: number; pulse?: number; k?: number; c?: string }> = ({ v, label, s = 1, pulse = 0, k = 1, c = ACC }) => k <= 0 ? null :
   <g transform={`scale(${s * (0.6 + 0.4 * k) * (1 + 0.08 * pulse)})`} opacity={k}>
     <rect x={-150} y={-88} width={300} height={176} rx={34} fill="#141A24" stroke={INK} strokeWidth={8} />
     <rect x={-138} y={-76} width={276} height={118} rx={24} fill="#1E2632" />
-    <text x={0} y={String(v).length > 3 ? 12 : 22} fontFamily={fontFamily} fontWeight={700} fontSize={String(v).length > 3 ? 70 : 108} textAnchor="middle" fill={ACC} stroke="#141A24" strokeWidth={6} paintOrder="stroke fill">{v}</text>
+    <text x={0} y={String(v).length > 3 ? 12 : 22} fontFamily={fontFamily} fontWeight={700} fontSize={String(v).length > 3 ? 70 : 108} textAnchor="middle" fill={c} stroke="#141A24" strokeWidth={6} paintOrder="stroke fill">{v}</text>
     <text x={0} y={72} fontFamily={fontFamily} fontWeight={700} fontSize={28} textAnchor="middle" fill="#E8ECEF" letterSpacing={4}>{label}</text>
-    <circle cx={118} cy={-60} r={9} fill={ACC} opacity={0.4 + 0.6 * pulse} />
+    <circle cx={118} cy={-60} r={9} fill={c} opacity={0.4 + 0.6 * pulse} />
   </g>;
 
 // ---------- skies + city ----------

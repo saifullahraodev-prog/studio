@@ -290,6 +290,7 @@ Render with `bash out/<slug>-board.sh` (StickBoard, 2-3 samples per shot), then 
 6. Does each cut show something new?
 
 ## 4f. GLOBAL PATCH RULES (owner 2026-12-24, permanent, every video; replaces the same day's v16 redesign request)
+(2026-12-25: the design is now the Ink stickman, 4g. The five defect rules below still apply.)
 **Keep the exact same character design. No redesign.** Do not change the identity, face style, head-to-body ratio, glasses,
 white top, grey far arm, trousers, shoes or the overall 2D look (rig v14/v15). Fix only these defects:
 1. **Hands and cuffs:** keep the hand style. No flat horizontal THUMB bar, no broken or overlapping PINCH, no boxy or misaligned
@@ -303,8 +304,9 @@ white top, grey far arm, trousers, shoes or the overall 2D look (rig v14/v15). F
 5. **Self-check before showing anything:** hands and grips, feet on the ground, faces in sync, continuity frame to frame.
 (The v16 "grounded human" rig in `engine/stick/human.tsx` stays opt-in only, `body: "v16"`; do not use it unless the owner asks.)
 
-## 4g. The Ink stickman, rig v17 (owner 2026-12-25: "get back the stickman... take the design perfection to next level"). WAITING FOR APPROVAL
-This replaces the "keep the v14/v15 design" part of 4f once the owner approves the sheets in `docs/stickbelievable/design-v17/`. The defect rules in 4f still apply.
+## 4g. The Ink stickman, rig v17 (owner 2026-12-25: "get back the stickman... take the design perfection to next level"). APPROVED 2026-12-25
+The owner approved the dressed look by asking for Kingfisher (#27) to be rebuilt in it. It replaces the "keep the v14/v15 design" part of 4f; the defect rules in 4f still apply.
+- **Quick check tool:** `bash tools/kf-board.sh "[[beat,position],...]"` makes real video frames with captions (about 30 s for 40 stills).
 - **Look:** the original Scarf stickman: thin charcoal limbs, round paper head, crimson scarf, two-hair cowlick. No ears, small hands, small shoes.
 - **Code:** `engine/stick/ink.tsx` (`<Ink>`), poses from `motion.tsx`, standing with `inkStand()`. Old rigs and old videos are untouched.
 - **Faces** are numbers: `faceAt(t, [[0, "calm"], [40, "shocked"]])` melts one expression into the next.

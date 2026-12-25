@@ -1,6 +1,11 @@
 # PROGRESS
 
-## Stickbelievable: thin stickman redesign, rig v17 "Ink" (2026-12-25), WAITING FOR OWNER APPROVAL
+## Stickbelievable: Kingfisher (#27) rebuilt with the Ink stickman (2026-12-25), STORYBOARD WAITING FOR OWNER APPROVAL
+- Owner approved the dressed look ("Rebuild Kingfisher"). All 14 shots redrawn in `engine/stick/kingfisher-ink.tsx`; same voice, same script, same length.
+- Storyboard: `videos/2026-12-26-sb-kingfisher/storyboard/ink/`. Six sounds moved to match the new action, mix rebuilt.
+- Checked: frames through every shot, four 60 fps clips (shots 2, 4, 9, 12), planted feet. NOT done: full render, new cover, final QC.
+
+## Stickbelievable: thin stickman redesign, rig v17 "Ink" (2026-12-25), APPROVED
 - Owner: the original stickman was thinner, bring it back and perfect it. Sheets + 8 s motion test: `docs/stickbelievable/design-v17/`.
 - Owner then asked for full realistic clothes, and brighter, closer, deeper scenes. Shown as stills: `4-wardrobe.png` (Kingfisher + Sully casts)
   and `5-scenes-before-after.png` (4 Kingfisher shots). Not animated yet, no video changed. Next if approved: rebuild Kingfisher (#27) in this look.
