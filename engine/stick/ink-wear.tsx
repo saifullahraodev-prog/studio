@@ -8,7 +8,7 @@ import { INKC, limbPts, stroke } from "./ink-geo";
 type P = [number, number];
 const ink = INKC.ink, L = { fill: "none", stroke: ink, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 export type Style = "shirt" | "suit" | "uniform" | "work" | "lab" | "vest" | "cardigan" | "sweater" | "puffer" | "coat" | "kappogi" | "hivis";
-export type InkHat = "hardhat" | "bucket" | "straw" | "beanie" | "kerchief" | "crewcap" | "pilot";
+export type InkHat = "hardhat" | "bucket" | "straw" | "beanie" | "kerchief" | "crewcap" | "pilot" | "helmet" | "medic" | "capt";
 export type Wear = { style: Style; c: string; sleeve?: string; short?: boolean; inner?: string; tie?: string; cuff?: string; pants?: string; belt?: string; shoe?: string; boots?: string;
   skirt?: string; check?: string; stripes?: number; badge?: boolean; pens?: boolean; towel?: string; scarfC?: string; life?: boolean; strap?: boolean; hat?: InkHat; hatC?: string; wings?: boolean };
 
@@ -105,6 +105,14 @@ export const InkHatArt: React.FC<{ hat: InkHat; c?: string }> = ({ hat, c }) => 
     case "kerchief": return <g><path d="M-58 -10 L-84 6 L-80 -10 L-92 -20 L-62 -24 Z" fill={c ?? "#fff"} {...o} /><path d="M-63 -4 C -74 -44 -52 -84 -4 -84 C 34 -85 60 -66 61 -37 Q 8 -56 -40 -34 Q -56 -24 -63 -4 Z" fill={c ?? "#fff"} {...o} />{[[-44, -44], [-24, -64], [2, -66], [28, -64], [46, -52], [-52, -24], [-8, -78 + 4], [-28, -48]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={3.6} fill="#3E5F8F" />)}</g>;
     case "pilot": return <g><path d="M-58 -58 C -74 -66 -84 -84 -70 -96 C -34 -116 40 -118 74 -98 C 88 -86 76 -66 62 -58 Z" fill={c ?? "#22335A"} {...o} /><path d="M-58 -66 Q 2 -54 62 -66 L61 -46 Q 2 -34 -57 -46 Z" fill={c ? shadeOf(c, 0.7) : "#141E38"} {...o} />
       <path d="M-57 -57 Q 2 -45 61 -57" fill="none" stroke="#F2C230" strokeWidth={4} /><path d="M4 -46 Q 40 -44 61 -52 Q 92 -46 96 -34 Q 60 -32 6 -38 Z" fill="#15161B" {...o} /><path d="M40 -44 Q 66 -44 80 -39" {...hi} strokeWidth={3} /><path d="M-6 -82 q 10 -8 18 0 q 3 -5 7 0 q 8 -8 18 0 q -12 8 -21 5 q -10 3 -22 -5 Z" fill="#F2C230" stroke={ink} strokeWidth={2.2} strokeLinejoin="round" /></g>;
+    // US M1 steel helmet (WWII): deep dome, narrow rim all round. "medic" = white disc with a red cross (Doss wore the medic's cross: the one
+    // red object besides the counter), "capt" = an officer's two white bars painted on the front.
+    case "helmet": case "medic": case "capt": { const h = c ?? "#5F6A3C"; return <g><path d="M-58 -50 Q -50 -38 -62 -26" {...L} strokeWidth={3.4} opacity={0.75} />
+      <path d="M-63 -40 C -66 -98 -30 -114 4 -114 C 42 -114 68 -96 65 -42 Z" fill={h} {...o} /><path d="M-40 -96 Q -22 -108 0 -109" {...hi} strokeWidth={4.5} opacity={0.35} />
+      <path d="M-30 -48 Q -40 -84 -18 -104 M28 -50 Q 42 -84 24 -105" {...L} strokeWidth={2} opacity={0.25} />
+      <path d="M-70 -46 Q 2 -32 74 -46 Q 80 -42 76 -36 Q 2 -22 -72 -36 Q -76 -42 -70 -46 Z" fill={shadeOf(h, 0.82)} {...o} strokeWidth={4} />
+      {hat === "medic" && <g transform="translate(20 -78)"><circle r={19} fill="#FBFAF5" stroke={ink} strokeWidth={3.4} /><path d="M-4.5 -13 H4.5 V-4.5 H13 V4.5 H4.5 V13 H-4.5 V4.5 H-13 V-4.5 H-4.5 Z" fill="#E0392B" stroke={ink} strokeWidth={1.6} strokeLinejoin="round" /></g>}
+      {hat === "capt" && <g fill="#F4F1E6" stroke={ink} strokeWidth={2.2}><rect x={8} y={-92} width={6.5} height={24} rx={1.5} /><rect x={19} y={-92} width={6.5} height={24} rx={1.5} /></g>}</g>; }
     case "crewcap": return <g><path d="M-60 -42 C -62 -90 -30 -100 2 -100 C 38 -100 62 -84 61 -44 Q 2 -34 -60 -42 Z" fill={c ?? "#1F3A63"} {...o} /><path d="M24 -48 Q 66 -58 96 -42 Q 98 -34 88 -34 Q 58 -44 26 -38 Z" fill={c ? shadeOf(c, 0.8) : "#172C4C"} {...o} /><circle cx={2} cy={-100} r={5} fill={c ?? "#1F3A63"} {...o} strokeWidth={3} /></g>;
   }
 };
