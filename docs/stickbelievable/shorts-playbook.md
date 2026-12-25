@@ -315,6 +315,8 @@ The owner approved the dressed look by asking for Kingfisher (#27) to be rebuilt
   `engine/stick/ink-wear.tsx` (`wear` on the kit), casts in `ink-cast.tsx`. Slim cut, so the thin stickman still shows. Typical clothing, not claimed as documented.
 - **Scenes: brighter, closer, deeper.** Saturated daylight, no dark vignette; heroes about half the frame height; hazy far layer, landmark in the middle,
   heroes, one soft blurred object at the lens. Captions keep y 300-560. Examples: `ink-kf.tsx`.
+- **Openings go INTO things (owner 2026-12-25):** tunnels, doors and caves sit inside the hill or wall: slope closing in round the edge, a visible inner wall, darker with depth.
+  Never a box stuck on the side. Use `InkMountain` (`ink-world.tsx`). **Held props:** fingers wrap over the object and the thumb goes under it; for binoculars use `InkBino`.
 - **Checks:** `bash tools/ink-sheets.sh` (sheets), `node tools/ink-feet.mjs` (planted feet must move under 0.8 px per frame).
 
 ## 6. After the voice arrives

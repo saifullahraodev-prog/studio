@@ -4,7 +4,8 @@
 - Owner approved the dressed look ("Rebuild Kingfisher"). All 14 shots redrawn in `engine/stick/kingfisher-ink.tsx`; same voice, same script, same length.
 - Storyboard: `videos/2026-12-26-sb-kingfisher/storyboard/ink/`. Six sounds moved to match the new action, mix rebuilt.
 - Checked: frames through every shot, four 60 fps clips (shots 2, 4, 9, 12), planted feet. Storyboard approved, then rendered.
-- Video: `out/kingfisher-ink-short.mp4` (50.9 s, 1080p60, 3054 frames, no black or frozen frames, -15.7 LUFS). Cover: `cover/cover-ink.png`.
+- Video: `out/kingfisher-ink-short-v2.mp4` (50.9 s, 1080p60, 3054 frames, no black or frozen frames, -15.7 LUFS). Cover: `cover/cover-ink.png`.
+- v2 (owner corrections 2026-12-25): tunnels redrawn as real openings INTO a mountain (`InkMountain`, 4 shots), binoculars held in both hands (`InkBino`).
   Upload sheet updated. Render again with `bash tools/kf-render.sh <out.mp4>` (about 4.5 minutes). NOT uploaded.
 
 ## Stickbelievable: thin stickman redesign, rig v17 "Ink" (2026-12-25), APPROVED

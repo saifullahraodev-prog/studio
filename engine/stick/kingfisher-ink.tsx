@@ -11,9 +11,9 @@ import { Burst, Tag } from "./graham";
 import type { InkGrip, InkKit, InkPose } from "./ink";
 import { Ink, InkHand, INKC, inkStand } from "./ink";
 import { BOSS, FARMER, GRANNY, LAB_ENGINEER, NAKATSU_BIRDS, NAKATSU_WORK } from "./ink-cast";
-import { drift, Far, fc, FlyingHat, InkBino, LensFlowers, LensLeaves, LensReeds, MatchLine, Meadow, SawFeather, Mid, Near, Room, Shade, Shafts, Tufts, Water, WDefs, WHills, Window, WSky, WTree } from "./ink-world";
+import { drift, Far, fc, BINO_L, BINO_R, FlyingHat, InkBino, InkMountain, LensFlowers, LensLeaves, LensReeds, MatchLine, Meadow, SawFeather, Mid, Near, Room, Shade, Shafts, Tufts, Water, WDefs, WHills, Window, WSky, WTree } from "./ink-world";
 import { Splash } from "./jessop-kit";
-import { Blueprint, Cat, Gauge, House, Kingfisher, NoiseMeter, NoseModel500, NoseShape, Owl, Pantograph, Ring, Scope, ShockBurst, Tank, TeaCup, TestPipe, Track, Train, TunnelHill } from "./kingfisher-kit";
+import { Blueprint, Cat, Gauge, House, Kingfisher, NoiseMeter, NoseModel500, NoseShape, Owl, Pantograph, Ring, Scope, ShockBurst, Tank, TeaCup, TestPipe, Track, Train } from "./kingfisher-kit";
 import { popS } from "./morgan";
 import { act, fly, kick, say, spr } from "./motion";
 import { Tx } from "./saccharin-kit";
@@ -54,16 +54,14 @@ const Hook: React.FC<{ t: number; d: number }> = ({ t, d }) => {
 };
 const S1: ShotFn = ({ t, d }) => <Hook t={t} d={d} />;
 
-// ---------------------------------------------------------------- tunnel set (local units: portals at x 60 and 540, rails y 0; drawn at 1.35)
+// ---------------------------------------------------------------- tunnel set (local units: tunnel mouths at x 92 and 508, rails y 0; drawn at 1.35)
 const TG = 1.35, TY = 1140;
 const TunnelSet: React.FC<{ id: string; t: number; kind: "old" | "new"; nx: number; cars: number; boom: number; gust?: number }> = ({ id, t, kind, nx, cars, boom, gust = 0 }) => <g>
   <Far id={`${id}f`}><WSky t={t} sun={[180, 200]} /><WHills y={1080} /></Far>
   <Mid id={`${id}m`}><path d="M-900 1090 Q 540 1030 2000 1090 V1400 H-900 Z" fill="#7CC95A" /><WTree x={20} y={1100} k={0.9} t={t} /><WTree x={990} y={1096} k={1} t={t} bend={gust * 9} c="#63BE52" /></Mid>
   <rect x={-900} y={TY} width={2900} height={500} fill="#8FD052" />
-  <g transform={`translate(0 ${TY}) scale(${TG})`}><Track y={0} x0={-700} x1={1500} />
-    <clipPath id={`${id}c`}><path d="M-900 -600 H62 V80 H-900 Z M538 -600 H2000 V80 H538 Z" /></clipPath>
-    <g clipPath={`url(#${id}c)`}><g transform={`translate(${nx} 0) scale(0.92)`}><Train kind={kind} t={t} v={1.6} cars={cars} panto={false} /></g></g>
-    <TunnelHill cx={300} y={0} w={480} h={400} c="#5DB24B" plain />
+  <g transform={`translate(0 ${TY}) scale(${TG})`}><InkMountain id={`${id}w`} pl={92} pr={508} h={400}><Track y={0} x0={-700} x1={1500} />
+      <g transform={`translate(${nx} 0) scale(0.92)`}><Train kind={kind} t={t} v={1.6} cars={cars} panto={false} /></g></InkMountain>
     <ShockBurst x={560} y={-10} k={boom} s={0.95} />
   </g>
 </g>;
@@ -91,12 +89,14 @@ const S3: ShotFn = ({ t, d }) => {
   return <g><WDefs /><Far id="k3f"><WSky t={t} /><WHills y={1200} /></Far><Mid id="k3m"><path d="M-900 1200 H2000 V1600 H-900 Z" fill="#7CC95A" /><WTree x={1010} y={1290} k={1.15} t={t} bend={Math.max(0, kick(t, go)) * 14} /></Mid>
     <Meadow y={1420} />
     <g transform="translate(70 1420) scale(1.4)">
-      <Track y={0} x0={-700} x1={L} /><Track y={0} x0={R} x1={1500} /><TunnelHill cx={310} y={0} w={620} h={540} c="#5DB24B" cut plain />
       <clipPath id="k3c"><rect x={L} y={-234} width={R - L} height={234} /></clipPath>
+      <InkMountain id="k3w" pl={L} pr={R} h={520} section={<g>
+        <path d={`M${L} 60 V-268 L60 -300 L130 -286 L205 -322 L290 -304 L372 -330 L450 -300 L530 -312 L${R} -268 V60 Z`} fill="#A57C55" stroke={ink} strokeWidth={5} strokeLinejoin="round" /><path d="M20 -272 L130 -262 L250 -286 L400 -276 L600 -264" fill="none" stroke="#7E5C3C" strokeWidth={5} strokeLinecap="round" opacity={0.6} />{[[90, -278], [180, -296], [330, -306], [480, -286], [560, -290]].map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx={13} ry={7} fill="#C9A47C" stroke={ink} strokeWidth={2.6} />)}
+        <path d={`M${L} 60 V-250 H${R} V60 Z`} fill="#D5CFC2" stroke={ink} strokeWidth={5} /></g>} />
+      <Track y={0} x0={-700} x1={1500} />
       <g clipPath="url(#k3c)"><rect x={L} y={-234} width={R - L} height={234} fill="#5A4B40" />{Array.from({ length: 9 }).map((_, i) => <path key={i} d={`M${i * 78} -234 V0`} stroke="#6E5D50" strokeWidth={5} />)}
         {out <= 0 && <rect x={nx} y={-234} width={R - nx} height={234} fill="#5CC4FF" opacity={sq} />}</g>
-      <clipPath id="k3c2"><rect x={-900} y={-300} width={900 + (t > go ? 2400 : R)} height={300} /></clipPath>
-      <g clipPath="url(#k3c2)"><g transform={`translate(${nx} 0) scale(0.95)`}><Train kind="old" t={t} v={1.4} cars={2} panto={false} /></g></g>
+      <g transform={`translate(${nx} 0) scale(0.95)`}><Train kind="old" t={t} v={1.4} cars={2} panto={false} /></g>
       {out <= 0 && Array.from({ length: 12 }).map((_, i) => { const x = nx + 34 + (i % 6) * gap, w = 1.5 * k * sn(t * 1.7 + i * 2); return x < R - 12 && <g key={i} transform={`translate(${x} ${(i < 6 ? -150 : -78) + w}) scale(${lerp(1, 0.6, k)})`}><Arrow c={k > 0.6 ? "#0F86DC" : undefined} /></g>; })}
       {out > 0 && out < 1 && Array.from({ length: 7 }).map((_, i) => { const a = -40 + i * 11, r = 40 + 380 * out; return <g key={i} transform={`translate(${R + Math.cos((a * Math.PI) / 180) * r} ${-100 + Math.sin((a * Math.PI) / 180) * r}) rotate(${a}) scale(1.3)`} opacity={1 - out}><Arrow /></g>; })}
       <ShockBurst x={R - 30} y={0} k={out} s={0.95} />
@@ -109,14 +109,14 @@ const S3: ShotFn = ({ t, d }) => {
 // ---------------------------------------------------------------- 4. the village
 const Village: React.FC<{ id: string; t: number; r: number }> = ({ id, t, r }) => <g>
   <Far id={`${id}f`}><WSky t={t} sun={[180, 200]} /><WHills y={1130} /></Far>
-  <Mid id={`${id}m`}><path d="M-900 1330 V1180 Q -300 900 60 900 Q 470 890 500 1040 L520 1330 Z" fill="#5DB24B" stroke={ink} strokeWidth={6} /><path d="M330 1330 V1110 Q 330 1010 420 1010 Q 510 1010 510 1110 V1330 Z" fill="#CFC8BA" stroke={ink} strokeWidth={6} /><path d="M356 1330 V1116 Q 356 1036 424 1036 Q 492 1036 492 1116 V1330 Z" fill="#23242B" /></Mid></g>;
+  </g>;
 const S4: ShotFn = ({ t, d }) => {
   const m = mk(3, d), hit = m(52), r = t > hit ? Math.max(0, 1 - (t - hit) / 50) : 0, boom = kk(t, hit - 2, hit + 24), drop = t > hit + 4;
   const g0 = inkStand(t, 0.2, { armR: [34, 76], armL: [12, 40] }), g = act(g0, inkStand(t, 0.2, { lean: -9, armR: [82, 44], armL: [-34, 118] }), t, hit, 0.15), cup = fly(t, hit + 4, [262 + 92 * 2.1, 1500], [3.5, -11], { spin: 9, g: 1.1, floor: 1770 });
   const k = spr(t, hit + 2), f = act(inkStand(t, 0.6, { armR: [30, 60], armL: [-20, 30] }), inkStand(t, 0.6, { lean: 4, hipY: -8 }), t, hit + 1), rest = (x: number): V2 => [x, -126];
   const jump = t > hit ? Math.max(0, sn(Math.min(Math.PI, (t - hit) / 5))) : 0;
   return <g><WDefs /><Village id="k4" t={t} r={r} />
-    <Mid id="k4h"><clipPath id="k4t"><path d="M430 700 H2000 V1400 H430 Z" /></clipPath><g clipPath="url(#k4t)"><g transform={`translate(${lerp(380, 780, kk(t, hit - 4, hit + 30))} 1322) scale(0.92)`}><Train kind="old" t={t} cars={1} panto={false} /></g></g><g transform="translate(905 1360) scale(1.12)"><House rattle={r} t={t} /></g><WTree x={690} y={1350} k={0.8} t={t} bend={Math.max(0, kick(t, hit)) * 14} />
+    <Mid id="k4h"><g transform="translate(0 1322) scale(0.92)"><InkMountain id="k4w" pr={452} h={440} ext={60}><Track y={0} x0={-700} x1={1500} /><g transform={`translate(${lerp(400, 848, kk(t, hit - 4, hit + 30))} 0)`}><Train kind="old" t={t} cars={1} panto={false} /></g></InkMountain></g><g transform="translate(905 1360) scale(1.12)"><House rattle={r} t={t} /></g><WTree x={690} y={1350} k={0.8} t={t} bend={Math.max(0, kick(t, hit)) * 14} />
       <ShockBurst x={500} y={1330} k={boom} s={0.8} /></Mid>
     <Meadow y={1330} /><path d="M380 1312 Q 440 1560 240 2500 H800 Q 700 1560 640 1312 Z" fill="#F0DDAE" opacity={0.85} /><Tufts y={1420} n={8} t={t} /><Shafts x={260} a={-22} t={t} />
     <Shade x={268} y={1788} rx={150} /><Shade x={804} y={1808} rx={150} /><Shade x={546} y={1726} rx={78 * (1 - 0.35 * jump)} />
@@ -151,7 +151,7 @@ const RiverSet: React.FC<{ id: string; t: number; children?: React.ReactNode }> 
 const Bank: React.FC<{ t: number }> = ({ t }) => <g><path d="M-900 1660 Q -300 1560 200 1546 Q 460 1550 640 1610 Q 880 1690 1300 1790 V2700 H-900 Z" fill="url(#wgrass)" stroke={ink} strokeWidth={6} /><path d="M-200 1580 Q 300 1516 640 1630" fill="none" stroke="#DDF7A0" strokeWidth={10} opacity={0.7} /><Tufts y={1690} n={8} s={1.2} t={t} /></g>;
 const SideBranch: React.FC = () => <g transform="translate(860 1236)"><path d="M1100 -170 Q 60 -20 -130 34 L-120 52 Q 80 14 1100 -100 Z" fill="#8A5E3A" stroke={ink} strokeWidth={6} strokeLinejoin="round" /><path d="M110 -14 Q 120 -90 190 -100 Q 184 -30 110 -14 Z" fill="#66C04A" stroke={ink} strokeWidth={5} /></g>;
 const Watcher: React.FC<{ id: string; t: number; x: number; y: number; s: number; face?: React.ComponentProps<typeof Ink>["face"]; lean?: number }> = ({ id, t, x, y, s, face = "calm", lean = 5 }) =>
-  <Ink id={id} x={x} y={y} s={s} t={t} kit={NAKATSU_BIRDS} pose={{ ...inkStand(t, 0.4, { lean }), hR: [30, 19], hL: [66, 16] }} face={face} gripR="hold" gripL="fist" shadow={false} headProp={<InkBino />} />;
+  <Ink id={id} x={x} y={y} s={s} t={t} kit={NAKATSU_BIRDS} pose={{ ...inkStand(t, 0.4, { lean }), hR: BINO_R, hL: BINO_L }} face={face} gripR="none" gripL="none" shadow={false} headProp={<InkBino />} />;
 const S6_CUT = 0.71;
 const S6: ShotFn = ({ t, d }) => {
   const m = mk(5, d), q = d * S6_CUT, stroke = t < m(58), dr: V2 = [90 + (stroke ? 7 * sn(t * 0.34) : 0), -178 + (stroke ? 5 * sn(t * 0.34 + 1.2) : 3)], lk = kk(t, m(60), m(68));
@@ -168,7 +168,7 @@ const S6: ShotFn = ({ t, d }) => {
   return <g><WDefs /><RiverSet id="k6r" t={t} /><Bank t={t} /><Shafts x={960} a={30} t={t} /><SideBranch /><g transform={`translate(846 ${1168 - 6 * Math.max(0, sn(t * 0.24))}) scale(-1 1) rotate(${2 * sn(t * 0.12)})`}><Kingfisher s={1.55} t={t} blink={t % 50 < 4} /></g>
     <Shade x={370} y={1808} rx={190} /><Watcher id="k6b" t={t} x={360} y={1800} s={2.7} {...fc(u, [[0, "calm"], [10, "happy"]])} lean={3 + 4 * spr(t, q + 4)} />
     <Near id="k6l"><LensLeaves x={1070} y={1950} k={1.25} r={-28} t={t} /><LensReeds x={-10} y={1960} t={t} /></Near>
-    <Screen><Tag x={690} y={860} k={kk(t, q + 8, q + 18)} text="BIRDWATCHER" size={44} /></Screen></g>;
+    <Screen><Tag x={700} y={650} k={kk(t, q + 8, q + 18)} text="BIRDWATCHER" size={44} /></Screen></g>;
 };
 
 // ---------------------------------------------------------------- 7-8. the dive, in slow motion

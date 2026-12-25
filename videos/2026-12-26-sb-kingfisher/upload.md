@@ -1,6 +1,6 @@
 # Upload sheet: Stickbelievable Short #27 (the bullet train with a bird's beak)
 
-Video file: `videos/2026-12-26-sb-kingfisher/out/kingfisher-ink-short.mp4` (50.9 s, 1080x1920, 60 fps)
+Video file: `videos/2026-12-26-sb-kingfisher/out/kingfisher-ink-short-v2.mp4` (50.9 s, 1080x1920, 60 fps)
 Cover: `videos/2026-12-26-sb-kingfisher/cover/cover-ink.png`
 **Playlist: "Inventions with a twist"** (#26 Sully went to "Would you?").
 

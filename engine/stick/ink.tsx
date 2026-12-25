@@ -25,7 +25,7 @@ const taper = (w0: number, wm: number, w1: number) => (s: number) => (s < 0.5 ? 
 
 // ---------- hands ----------
 // Local frame: wrist at 0,0, +x = away from the wrist, thumb side = -y (th = 1 flips it). Small: about a third of the head.
-export type InkGrip = "rest" | "open" | "fist" | "hold" | "point" | "pinch" | "thumb";
+export type InkGrip = "rest" | "open" | "fist" | "hold" | "point" | "pinch" | "thumb" | "none";
 const Finger: React.FC<{ d: string; w?: number; c: string }> = ({ d, w = 6.4, c }) => <g fill="none" strokeLinecap="round" strokeLinejoin="round">
   <path d={d} stroke={INKC.ink} strokeWidth={w + 4.4} /><path d={d} stroke={c} strokeWidth={w} /></g>;
 export const InkHand: React.FC<{ grip?: InkGrip; c?: string; th?: number; part?: "all" | "back" | "front" }> = ({ grip = "rest", c = INKC.paper, th = -1, part = "all" }) => {
@@ -36,6 +36,7 @@ export const InkHand: React.FC<{ grip?: InkGrip; c?: string; th?: number; part?:
   const back = part !== "front", front = part !== "back";
   let g: React.ReactNode = null;
   switch (grip) {
+    case "none": break; // the hand is drawn with the prop (binoculars)
     case "open": g = back && <><Palm />{F("M12 -6 L23 -14.5", 5.8)}{F("M14 -2.5 L28.5 -5.5", 5.8)}{F("M14 2.5 L27.5 4.5", 5.8)}{F("M11 6.5 L21 13", 5.2)}{F("M4 -7 L6.5 -18.5", 6)}{fill()}</>; break;
     case "point": g = back && <><Palm rx={9} ry={9.4} />{[-1.2, 3, 7].map((y, i) => F(`M8 ${y} H${[18, 17.4, 15.4][i]}`, 4.4, `k${i}`))}{F("M10 -5.6 L31 -6.4", 5.4)}{fill(8, 8.6, 6)}{F("M3 -4 Q 9 -4 13.5 0.5", 4.8)}</>; break;
     case "fist": g = back && <><Palm rx={9.6} ry={9.6} />{[-6.4, -2, 2.4, 6.6].map((y, i) => F(`M8 ${y} H${[17.5, 18.6, 18, 16][i]}`, 4.4, `k${i}`))}{fill(8.2, 8.8, 6)}{F("M3.5 -5.5 Q 10 -6.5 14.5 -0.5", 4.8)}</>; break;
