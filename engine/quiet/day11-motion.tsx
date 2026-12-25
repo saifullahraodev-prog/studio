@@ -349,63 +349,93 @@ const Charge: React.FC<{ f: number }> = ({ f }) => {
 /* ================= 4 · the grenade (field world, SideCam) ================= */
 const PLATFORM: P = [TOWER_X - 60, groundAt(TOWER_X) - 1170];
 const GrenadeShot: React.FC<{ f: number }> = ({ f }) => {
-  const t = f / 30, st = runStride(0.9), V = 520, X0 = 2640, XB = 3180;
-  const runEnd = (XB - X0) / V;                                                   // ~1.04 s
+  // owner v2 notes: show the teammate covering him; every round hits something; real cover (a tall wall); a real overarm
+  // throw with a short believable lob; a grenade-sized blast; the rifleman shoots at HIM, ducks clearly, is knocked flat
+  const t = f / 30, st = runStride(0.9), V = 520, X0 = 2700, XB = 3040;
+  const runEnd = (XB - X0) / V;                                                   // ~0.65 s
   const x = t < runEnd ? X0 + V * t : XB, y = groundAt(x);
   const rc = runCycle((Math.min(t, runEnd) * V) / st, 0.9);
-  const down = sm(seg(t, runEnd - 0.1, runEnd + 0.25)), up = io(seg(t, 2.0, 2.4)), duck = io(seg(t, 2.85, 3.2)), peek = io(seg(t, 4.4, 4.9));
-  const crouchK = t < 2.0 ? down : t < 2.85 ? 1 - up : t < 4.4 ? duck : duck * (1 - 0.6 * peek);
-  const legs = t < runEnd ? (rc.legs as Legs) : ll(STAND, CROUCH as Legs, crouchK);
-  const lean = t < runEnd ? rc.lean : lerp(-6, 4, crouchK);
-  // hands: run (rifle slung = not drawn), pin pull at the chest, cock, whip, release at 2.62
-  const pull = io(seg(t, 1.45, 1.75));
+  // the wall he hides behind: 8 rows of bags, a flat face at WALL_X
+  const WALL_X = 3150, WALL_B = groundAt(WALL_X) + 6, WALL_T = WALL_B - 8 * 48 * 1.05;
+  // body: kneel tight to the wall · rise to a half crouch to throw (1.95-2.3) · follow through · drop back down (2.9-3.2)
+  const down = sm(seg(t, runEnd - 0.05, runEnd + 0.25)), up = io(seg(t, 1.95, 2.3)), back = io(seg(t, 2.9, 3.2));
+  const HALF: Legs = { F: [[70, -170], [40, -50]], B: [[50, -168], [10, -48]], off: 50 };
+  const legs = t < runEnd ? (rc.legs as Legs) : t < 1.95 ? ll(STAND, KNEEL as Legs, down) : t < 2.9 ? ll(KNEEL as Legs, HALF, up) : ll(HALF, KNEEL as Legs, back);
+  const cock = io(seg(t, 2.05, 2.45)), whip = io(seg(t, 2.45, 2.62)), thru = io(seg(t, 2.62, 2.85));
+  const lean = t < runEnd ? rc.lean : t < 2.05 ? 22 * down : t < 2.45 ? lerp(22, -14, cock) : t < 2.62 ? lerp(-14, 18, whip) : t < 2.9 ? lerp(18, 26, thru) : lerp(26, 22, back);
+  const tilt = t > 2.4 && t < 3.0 ? -8 * Math.sin(Math.PI * seg(t, 2.4, 3.0)) : 0;
+  // hands: pin pull at the chest (1.2-1.6), then wind up behind the head, whip over the top, follow through down and across
+  const pull = io(seg(t, 1.2, 1.6));
   const chestF: P = [52, -300], chestB: P = [40, -296];
-  const cock = io(seg(t, 2.05, 2.45)), whip = io(seg(t, 2.5, 2.64));
-  const throwEnd: Arm = [[70, -380], [130, -420]];
-  const aF: Arm = t < runEnd ? rc.armF : t < 2.05 ? arm(chestF) : t < 2.5 ? la(arm(chestF), THROW_F, cock) : la(THROW_F, throwEnd, whip);
-  const aB: Arm = t < runEnd ? rc.armB : t < 1.45 ? arm(chestB) : t < 2.05 ? arm(lp(chestB, [-40, -250], pull)) : la(arm([-40, -250]), THROW_B, cock);
-  const released = t >= 2.62;
-  // the grenade's flight: a lob up to the platform, landing at 3.5
-  const h0: P = [x + 130, y - 420 + 300 * 0], gk = seg(t, 2.62, 3.5);
-  const gp: P = [lerp(h0[0], PLATFORM[0], gk), lerp(h0[1], PLATFORM[1], gk) - 520 * Math.sin(Math.PI * gk)];
-  const BOOM = 3.55, boomT = t - BOOM, ruined = t >= BOOM + 0.05;
-  // camera: on him, then pans with the grenade to the tower
-  const cam = lc({ s: 0.64, cx: x + 300, cy: 1180 }, { s: 0.36, cx: 3650, cy: 900 }, io(seg(t, 2.6, 3.4)));
-  const sk = shake(t, BOOM, 40, 0.7);
-  const towerAim: P = t < runEnd ? [x - 260, y + 10] : [BAGS_X - 120, groundAt(BAGS_X) - 230];
+  const WIND: Arm = [[-30, -340], [-70, -400]], TOP: Arm = [[40, -400], [90, -450]], THRU: Arm = [[70, -330], [130, -250]];
+  const aF: Arm = t < runEnd ? rc.armF : t < 2.05 ? arm(chestF) : t < 2.45 ? la(arm(chestF), WIND, cock) : t < 2.62 ? la(WIND, TOP, whip) : t < 2.9 ? la(TOP, THRU, thru) : la(THRU, arm([60, -300]), back);
+  const aB: Arm = t < runEnd ? rc.armB : t < 1.2 ? arm(chestB) : t < 2.05 ? arm(lp(chestB, [-40, -250], pull)) : t < 2.62 ? la(arm([-40, -250]), [[60, -330], [120, -380]], cock) : la([[60, -330], [120, -380]], arm([40, -280]), thru);
+  const released = t >= 2.58;
+  // the lob: from his hand over the wall onto the platform, apex a little above it (0.6 s), a small bounce, then the fuse
+  const h0: P = [x + (90 + lean) * 1, y - 450 + 50], LAND = 3.2, gk = seg(t, 2.58, LAND);
+  const gp: P = t < LAND ? [lerp(h0[0], PLATFORM[0], gk), lerp(h0[1], PLATFORM[1] - 20, gk) - 320 * 4 * gk * (1 - gk)] : [PLATFORM[0] + 30 * seg(t, LAND, LAND + 0.15), PLATFORM[1] - 20 - 30 * Math.sin(Math.PI * seg(t, LAND, LAND + 0.15))];
+  const BOOM = 3.55, boomT = t - BOOM, ruined = t >= BOOM + 0.03;
+  // the rifleman (B) in his dug-in spot behind the wall: shoots at HIM while he runs, then at the teammate; looks up at the
+  // grenade (2.75), drops with his arms over his helmet (2.95), the blast knocks him flat behind the wall
+  const bx = EB_X, by = groundAt(EB_X) + 10;
+  const bShots = [0.05, 0.3, 0.55, 1.0, 1.4, 1.8, 2.2];
+  const bFire = t < 2.65 ? Math.max(0, ...bShots.map((d) => flash(t, d, 0.08))) : 0;
+  const look = io(seg(t, 2.65, 2.85)), duck = io(seg(t, 2.92, 3.12)), knock = sm(seg(t, BOOM + 0.02, BOOM + 0.45));
+  const bLegs = ll(HALF_E as Legs, CROUCH as Legs, duck);
+  const bLean = lerp(lerp(-4 + 3 * bFire, -22, look), 34, duck);
+  const bArmF: Arm = duck > 0.2 ? [[20, -370], [0, -440]] : AIM_F, bArmB: Arm = duck > 0.2 ? [[-10, -380], [-20, -440]] : AIM_B;
+  const jolt = Math.sin(Math.PI * seg(t, BOOM, BOOM + 0.3));   // the blast jerks him up into view, then he drops
+  const bDown = 110 * duck + 30 * knock - 150 * jolt;
+  // the teammate: kneels at the tank's front corner, firing at the rifleman; his rounds chew the bags in front of him
+  const mxT = 2560, myT = groundAt(mxT), mShots = [0.0, 0.22, 0.44, 0.66, 0.88, 1.1, 1.32, 1.54, 1.76, 1.98];
+  const mFire = Math.max(0, ...mShots.map((d) => flash(t, d, 0.07)));
+  const mMuzzle: P = [mxT + 270, myT - 231], bagHit: P = [bx - 90, WALL_T + 8];
+  // where every stream lands: the rifleman's at his feet, then the tank; the tower's at his feet, then the wall above him
+  const bMuzzle: P = [bx - 270, by - 281 - 50];
+  const bTarget: P = t < runEnd + 0.1 ? [x - 30 + 60 * Math.sin(t * 9), groundAt(x) + 4] : [2650, groundAt(2650) - 260];
+  const towerAim: P = t < runEnd ? [x - 120, y + 6] : [WALL_X + 40, WALL_T + 6];
+  // camera: two-shot of the teammate covering him as he goes · in on him at the wall · up with the grenade to the tower
+  const camA: Cam = { s: 0.56, cx: lerp(2950, 3250, io(seg(t, 0, 1.2))), cy: 1150 };
+  const camT: Cam = { s: 0.82, cx: XB + 260, cy: 1230 };   // in close for the pin + the throw
+  const cam = lc(lc(camA, camT, io(seg(t, 0.9, 1.5))), { s: 0.4, cx: 3560, cy: 980 }, io(seg(t, 2.62, 3.3)));
+  const sk = add(shake(t, BOOM, 18, 0.5), shake(t, runEnd + 0.1, 4, 0.2));
   const face: Face11 = "locked";
-  // the last rifleman (B) behind the bags (owner: "blast takes him too"): fires at the teammate, ducks as the grenade flies,
-  // then the blast throws him out of the nest and he lands still on the mound
-  const bx = EB_X, by = groundAt(bx), bFire = t < 2.8 ? Math.max(0, ...[0.2, 0.62, 1.04, 1.46, 1.88, 2.3].map((d) => flash(t, d, 0.08))) : 0;
-  const bDuck = io(seg(t, 2.8, 3.1)), flyT = Math.max(0, t - (BOOM + 0.08)), flyK = Math.min(1, flyT / 0.7);
-  const bPos: P = flyT > 0 ? [bx + 520 * flyK, by - 60 - 520 * Math.sin(Math.PI * flyK) + (groundAt(bx + 520) - by + 60) * flyK] : [bx, by + 150 * bDuck];
-  const bRot = flyT > 0 ? 100 * sm(flyK) : 0;
+  const Wall = () => <g>{Array.from({ length: 8 }).map((_, r) => <Sandbags key={r} x={WALL_X + (r % 2 ? 31 : 0)} y={WALL_B - r * 48 * 1.05} rows={1} n={6} s={1.05} />)}</g>;
   return (
-    <Svg><g transform={`translate(${sk[0]} ${sk[1]}) translate(540 960) scale(1.04) translate(-540 -960)`}><SideCam {...cam}><SetFieldCharge f={f} id="c4" aim={towerAim} ruined={ruined} guns={t < BOOM} />
-      {/* his teammate's covering fire from off-screen left, sparking on the tower's sandbags */}
-      {t < BOOM && <Tracers a={[1900, groundAt(1900) - 340]} b={[TOWER_X - 280, groundAt(TOWER_X) - 1180]} f={f + 7} n={4} w={6} seed={31} hit="dirt" />}
-      <Light id="c4bg" x={3560} y={1150} rx={620} ry={300} c={FIRE11} o={0.5} />
-      {flyT === 0 && <Lit id="c4b1" s={cam.s}><Enemy11 x={bPos[0]} y={bPos[1]} flip lean={-4 + 3 * bFire + 20 * bDuck} legsCustom={HALF_E as never} armF={bDuck > 0.3 ? [[30, -340], [60, -420]] : AIM_F} armB={bDuck > 0.3 ? [[-10, -350], [-30, -420]] : AIM_B} holdF={bDuck > 0.3 ? undefined : <Rifle11 x={64} y={-318} r={-3} fire={bFire} />} /></Lit>}
-      <Sandbags x={BAGS_X - 300} y={BAG_Y} rows={5} n={7} s={1.05} />
-      {t < 2.8 && <Tracers a={eMuzzle(EB_X)} b={[2300, groundAt(2300) - 300]} f={f} n={3} w={6} seed={41} hit="dirt" />}
-      {flyT > 0 && <Lit id="c4b2" s={cam.s}><g transform={`rotate(${bRot} ${bPos[0]} ${bPos[1]})`}><Enemy11 x={bPos[0]} y={bPos[1]} flip lean={0} legsCustom={STAND as never} armF={[[30, -330], [80, -400]]} armB={[[-20, -340], [-70, -400]]} /></g></Lit>}
-      {boomT > 0.08 && <ShellBurst x={bx - 40} y={by - 120} t={(boomT - 0.08) * 0.9} s={2.2} seed={13} />}
+    <Svg><g transform={`translate(${sk[0]} ${sk[1]}) translate(540 960) scale(1.04) translate(-540 -960)`}><SideCam {...cam}><SetFieldCharge f={f} id="c4" aim={ruined ? [TOWER_X + 120, groundAt(TOWER_X) + 600] : towerAim} guns={t < BOOM} />
+      <Light id="c4bg" x={3600} y={1100} rx={620} ry={300} c={FIRE11} o={0.5} />
+      {/* the rifleman, behind the wall */}
+      <defs><clipPath id="c4bc"><rect x={WALL_X - 400} y={-3000} width={2000} height={3000 + WALL_B - 10} /></clipPath></defs>
+      <Lit id="c4b1" s={cam.s}><g clipPath="url(#c4bc)"><g transform={`translate(0 ${bDown}) rotate(${-60 * knock} ${bx} ${by})`}>
+        <Enemy11 x={bx} y={by} flip lean={bLean} legsCustom={bLegs as never} armF={bArmF} armB={bArmB} holdF={duck > 0.2 ? undefined : <Rifle11 x={64} y={-318} r={-3 - 30 * look} fire={bFire} />} /></g></g></Lit>
+      <Wall />
+      {/* every stream ends on something */}
+      {t < 2.65 && <Tracers a={bMuzzle} b={bTarget} f={f} n={3} w={6} seed={41} hit={t < runEnd + 0.1 ? "dirt" : "metal"} />}
+      {t < 2.1 && <Tracers a={mMuzzle} b={bagHit} f={f + 5} n={4} w={6} seed={43} hit="dirt" />}
+      {/* the teammate at the tank's front */}
+      <Contact x={mxT + 20} y={myT} o={0.4} />
+      <Lit id="c4m" s={cam.s}><Mate11 x={mxT} y={myT} face="shout" t={t} lean={6 - 4 * mFire} legsCustom={KNEEL as never} armF={AIM_F} armB={AIM_B} holdF={<Rifle11 x={64} y={-318} r={-9} fire={mFire} />} /></Lit>
+      {/* him */}
       <Contact x={x + 20} y={y} o={0.45} />
       <Lit id="c4h" s={cam.s}>
-        <Hero11 x={x} y={y} face={face} t={t} photo lean={lean} legsCustom={legs as never} footRoll={t < runEnd} armF={aF} armB={aB}
-          holdF={!released && t > runEnd ? <Grenade x={aF[1][0]} y={aF[1][1] - 6} s={1} pin={t < 1.6} /> : undefined}
-          holdB={t >= 1.6 && t < 2.5 ? <GrenadePin x={aB[1][0] - 4} y={aB[1][1] - 6} /> : undefined} />
+        <Hero11 x={x} y={y} face={face} t={t} photo lean={lean} tilt={tilt} legsCustom={legs as never} footRoll={t < runEnd} armF={aF} armB={aB}
+          holdF={!released && t > runEnd ? <Grenade x={aF[1][0]} y={aF[1][1] - 6} s={1} pin={t < 1.4} /> : undefined}
+          holdB={t >= 1.4 && t < 2.4 ? <GrenadePin x={aB[1][0] - 4} y={aB[1][1] - 6} /> : undefined} />
       </Lit>
-      {released && t < BOOM && <Grenade x={gp[0]} y={gp[1]} s={2.4} r={gk * 900} pin={false} lever={seg(t, 2.64, 3.0)} />}
-      {/* the blast in the platform: flash, burst, logs and bags thrown, then the ruin burns */}
+      {released && t < BOOM && <g>
+        {t < LAND && [0.04, 0.08, 0.12].map((d, k) => { const kk = Math.max(0, gk - d); const q: P = [lerp(h0[0], PLATFORM[0], kk), lerp(h0[1], PLATFORM[1] - 20, kk) - 320 * 4 * kk * (1 - kk)]; return <circle key={k} cx={q[0]} cy={q[1]} r={14 - k * 3} fill="#c9cbb8" opacity={0.25 - k * 0.07} />; })}
+        <Grenade x={gp[0]} y={gp[1]} s={1.5} r={gk * 720} pin={false} lever={seg(t, 2.6, 2.9)} /></g>}
+      {/* a grenade-sized blast in the MG nest: a hard short flash, a dark puff, splinters and a sandbag or two */}
       {boomT > 0 && <g>
-        <ShellBurst x={PLATFORM[0]} y={PLATFORM[1] + 60} t={boomT * 0.8} s={3.2} seed={9} />
-        {[[-1, 0.9], [1, 1.2], [-0.4, 1.4], [0.7, 0.8], [0.2, 1.6]].map(([dx, v], i) => { const tt = boomT; const px = PLATFORM[0] + dx * 900 * tt, py = PLATFORM[1] - 1400 * v * tt + 2200 * tt * tt; return py < groundAt(px) ? <rect key={i} x={px - 70} y={py - 14} width={140} height={28} rx={8} fill={i % 2 ? "#4a4038" : "#63676b"} stroke={INK} strokeWidth={5} transform={`rotate(${tt * 400 * (i % 2 ? 1 : -1)} ${px} ${py})`} /> : null; })}
-        <Flames x={TOWER_X - 60} y={groundAt(TOWER_X) - 60} w={520} h={420 * sm(boomT / 0.6)} f={f} seed={5} />
-        <Light id="c4b" x={PLATFORM[0]} y={PLATFORM[1]} rx={1600} ry={1400} c={FIRE11} o={0.6 * Math.exp(-boomT * 1.2) + 0.2} />
+        <ShellBurst x={PLATFORM[0]} y={PLATFORM[1] + 30} t={boomT * 0.9} s={1.25} seed={9} />
+        {[[-1, 0.7, 70], [1, 0.9, 60], [-0.5, 1.1, 50], [0.6, 0.6, 80]].map(([dx, v, w], i) => { const tt = boomT; const px = PLATFORM[0] + dx * 520 * tt, py = PLATFORM[1] - 900 * v * tt + 1800 * tt * tt; return py < groundAt(px) ? <rect key={i} x={px - w / 2} y={py - 6} width={w} height={12} rx={3} fill="#4a3a2a" stroke="#141414" strokeWidth={3} transform={`rotate(${tt * (300 + i * 140)} ${px} ${py})`} /> : null; })}
+        {boomT > 0.15 && <Flames x={PLATFORM[0] + 10} y={PLATFORM[1] + 40} w={220} h={150 * sm((boomT - 0.15) / 0.6)} f={f} seed={5} />}
+        {boomT > 0.3 && <g opacity={0.6 * sm((boomT - 0.3) / 0.8)}>{[0, 1, 2].map((k) => <circle key={k} cx={PLATFORM[0] + 20 + k * 30} cy={PLATFORM[1] - 120 - k * 110 - 140 * (boomT - 0.3)} r={70 + k * 30 + 30 * (boomT - 0.3)} fill="#2c2e33" />)}</g>}
+        <Light id="c4b" x={PLATFORM[0]} y={PLATFORM[1]} rx={900} ry={800} c={FIRE11} o={0.7 * Math.exp(-boomT * 4) + 0.15} />
+        {knock > 0 && knock < 1 && <circle cx={bx - 60} cy={WALL_T - 10} r={40 + 80 * knock} fill="#5a5c60" opacity={0.5 * (1 - knock)} />}
       </g>}
     </SideCam><FieldLight11 f={f} />
-      {boomT > 0 && boomT < 0.35 && <rect width={W} height={H} fill="#fff6e0" opacity={0.9 * (1 - boomT / 0.35)} />}
+      {boomT > 0 && boomT < 0.12 && <rect width={W} height={H} fill="#fff1d0" opacity={0.35 * (1 - boomT / 0.12)} />}
     </g></Svg>
   );
 };
