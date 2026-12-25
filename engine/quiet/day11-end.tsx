@@ -211,7 +211,9 @@ const laE = (a: Arm, b: Arm, k: number): Arm => [lpE(a[0], b[0], k), lpE(a[1], b
 const SITL: LegSetE = { B: [[98, -214], [96, -105]], F: [[106, -214], [112, -105]], off: 105 };
 const STANDL: LegSetE = { F: [[16, -106], [22, 4]], B: [[-10, -106], [-20, 4]], off: 0 };
 const STRIDE_PX = 215;   // walk(ph, 0.6): ground covered per cycle
-export const EndingShot: React.FC<{ f: number }> = ({ f }) => <AbsoluteFill style={{ background: "#000" }}><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" shapeRendering="geometricPrecision"><EndingG f={f} /></svg></AbsoluteFill>;
+/** v3 timing: the first second (white fade-in, doors) runs 1.5x, saving 0.5 s; 10.8 s in all */
+const endWarp = (f: number) => { const T = f / 30; return 30 * (T < 1.0 ? 1.5 * T : T + 0.5); };
+export const EndingShot: React.FC<{ f: number }> = ({ f: fOut }) => { const f = endWarp(fOut); return <AbsoluteFill style={{ background: "#000" }}><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" shapeRendering="geometricPrecision"><EndingG f={f} /></svg></AbsoluteFill>; };
 /** Stick frame <-> world (s 1): the upper body leans about (0,-214), the figure drops by legs.off, flip mirrors x */
 const rotAbout = (p: P, deg: number, c: P): P => { const a = (deg * Math.PI) / 180, dx = p[0] - c[0], dy = p[1] - c[1]; return [c[0] + dx * Math.cos(a) - dy * Math.sin(a), c[1] + dx * Math.sin(a) + dy * Math.cos(a)]; };
 const toWorld = (p: P, x: number, y: number, flip: boolean, lean: number, off: number): P => { const q = rotAbout(p, lean, [0, -214]); return [x + (flip ? -q[0] : q[0]), y + q[1] + off]; };
@@ -280,8 +282,8 @@ const EndingG: React.FC<{ f: number }> = ({ f }) => {
   const xd = X1 - (X1 - XK) * Math.pow(seg(7.1, 5.7, 8.0), 1.6) - 60;                  // where it falls from his hand
   const caneWorld = t < 4.4 ? <g transform={`rotate(-12 ${BX - 120} ${F0 + 10})`}><Cane x={BX - 120} y={F0 + 10 - 250} len={250} /></g>
     : t >= 7.1 ? <g transform={`rotate(${-80 * caneDrop * caneDrop} ${xd} ${F0 + 14})`}><Cane x={xd} y={F0 + 14 - 250} len={250} /></g> : null;
-  const push = 1 + 0.12 * sm(seg(t, 7.5, 12.5)), PX = 480, PY = 1250;
-  const white = 1 - sm(seg(t, 0, 1.1)), black = sm(seg(t, 11.0, 12.5));
+  const push = 1 + 0.12 * sm(seg(t, 7.5, 11.3)), PX = 480, PY = 1250;
+  const white = 1 - sm(seg(t, 0, 1.1)), black = sm(seg(t, 10.3, 11.3));   // v3: fits the film under 60 s (hold 0.7 s after her head rests, then 1 s to black)
   const cap = sm(seg(t, 0.7, 1.3)) * (1 - sm(seg(t, 3.2, 3.8)));
   const wvk = { willChange: "transform" } as const;
   return (

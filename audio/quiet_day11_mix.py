@@ -7,9 +7,11 @@ Usage: python -I audio/quiet_day11_mix.py <out.wav> [nomusic]
 """
 import sys, wave, subprocess
 import numpy as np
-SR = 48000; LIB = "D:/shorts/_SoundLibrary/"; TOTAL = 57.7667; N = int(round(TOTAL * SR))
+SR = 48000; LIB = "D:/shorts/_SoundLibrary/"; TOTAL = 59.4667; N = int(round(TOTAL * SR))
 # clip starts in the cut: hook, letter, lockin, charge, grenade, assault, fakedeath, ending
-O_HOOK, O_LET, O_LOCK, O_CH, O_GR, O_AS, O_FD, O_END = 0, 2.7667, 12.9667, 18.6667, 24.1667, 31.7667, 36.7667, 45.2667
+O_HOOK, O_LET, O_LOCK, O_CH, O_GR, O_AS, O_FD, O_END = 0, 2.7667, 16.5667, 22.2667, 27.7667, 35.3667, 40.3667, 48.6667
+FL0 = O_LET + 7.4; FL1 = FL0 + 5.4                    # v3: her flashback inside part 1 (the song's soft 'ehh' opens on it)
+EW = lambda x: x / 1.5 if x < 1.5 else x - 0.5        # the ending's first second runs 1.5x (cut to fit 60 s)
 
 def read_any(path, ss=0, t=None):
     cmd = ["ffmpeg", "-loglevel", "error", "-ss", str(ss)] + (["-t", str(t)] if t else []) + ["-i", path, "-ac", "2", "-ar", str(SR), "-f", "s16le", "-"]
@@ -72,24 +74,35 @@ def mg(t, g, i=0, p=.4, fc=1900):                     # the tower's MG, distant 
     a, d = GUN[i % len(GUN)]; x = low(snd("gun_far_bursts")[int(a * SR):int((a + d) * SR)], fc); x = x * env(len(x), [(0, 0), (.01, 1), (d - .08, 1), (d, 0)])
     put(x, t, g, p); put(x, t + .19, g * .3, -p)
 
-SHELL = O_FD + 0.75                                   # 37.52: the shell that "kills" him
+SHELL = O_FD + 0.75                                   # v3: the late enemy's shot that "kills" him (was a shell)
 bus(BG)
 # ---------------- the war bed: far rumble + the tower's MG pressing on them, never on top of the lead sound
-war(0, SHELL, [(0, 0), (.08, .18), (2.7, .16), (3.4, .08), (9.6, .07), (12.6, .12), (13.0, .24), (24.0, .22), (29.0, .24), (31.8, .20), (SHELL - .05, .20), (SHELL, 0)], 2)
+war(0, SHELL, [(0, 0), (.08, .18), (2.7, .16), (3.4, .08), (FL0 - .3, .07), (FL0 + .2, 0), (FL1 - .1, 0), (FL1 + .4, .08), (O_LOCK - .4, .12), (O_LOCK, .24), (O_GR, .22), (O_GR + 5, .24), (O_AS, .20), (SHELL - .05, .20), (SHELL, 0)], 2)
 t, i = .05, 0
 while t < O_GR + 4.86:                                # the MG keeps hammering until the grenade takes the tower
+    if FL0 - .3 < t < FL1 + .3: t = FL1 + .3; continue   # nothing of the war inside her memory
     q = t < O_LET + .4 or O_LOCK - .3 < t                   # quieter while he reads
     mg(t, (.24 if t < O_LET + .4 else .40 if q else .08) * (1.15 if t > O_CH else 1), i, .45 * (-1) ** i, 1900 if q else 800); t += 1.05 if q else 2.2; i += 1
 
 # ---------------- hook (0-2.77): rounds overhead, three hits on the rim, everyone ducks
-for h, p, pn in ((-2.45, .75, .5), (-1.7, .62, -.55), (-0.95, .38, .15)): rim(O_LET + h, p, pn)
+big(O_LET - 2.05, 1.0, "large", hush=.25, back=.6, floor=.15, pn=.15)   # v3 hook: the shell right above his face
+keep = cur[0]; bus(HERO); put(snd("shell_near"), O_LET - 2.07, .55, .1); bus(keep)
+for h, p, pn in ((-1.15, .5, -.55), (-0.55, .36, .5)): rim(O_LET + h, p, pn)
 for tw in (.55, 2.05): whiz(tw, .09)
 # ---------------- 1 letter (2.77-12.97): the battle thins around him; paper; the photo; the line
 for h, p in ((0.35, .45), (2.1, .28), (6.6, .14)): rim(O_LET + h, p, .55 * (-1) ** int(h * 3))
 L = O_LET
 clip("envelope", L + 3.25, .5, .5); clip("paper", L + 4.55, .35, .55, .1)
 clip("paper", L + 6.95, .5, .35, .4)
-heart(L + 5.0, 4.8, .6, 1.2, 1.0)                     # the photo: his heart comes up under the music
+heart(L + 5.0, 2.5, .6, 1.2, .5)                      # the photo: his heart comes up under the music
+# the flashback: no war; a soft morning, the pen on paper, the envelope; a soft whoosh in and out
+keep = cur[0]; bus(HERO)
+clip("whoosh_soft", FL0 - .15, .6, .28); clip("whoosh_soft", FL1 - .2, .55, .22)
+bed("birds_day", FL0 + .1, FL1 - .05, .16, .5, .3)
+clip("paper", FL0 + 1.35, .4, .3); clip("pencil_write", FL0 + 1.6, 1.1, .42); clip("cloth", FL0 + 2.75, .4, .2)
+clip("pencil_write", FL0 + 3.85, 1.0, .5, .6)
+bus(keep)
+for h, p in ((8.4, .2),): rim(FL1 + h - 8.0, p, .5)
 swell(O_LOCK, .55, 1.9)                               # pulls into the drop
 # ---------------- 2 lock-in (12.97-18.67): the drop; letter away, rifle, mag, bolt, the grab, the climb
 K = O_LOCK
@@ -134,9 +147,12 @@ clip("drag_dirt", A + 3.5, .4, .55, .3)
 heart(A + 4.0, 1.2, .55, .3, .2)
 # ---------------- 6 fake death (36.77-45.27): the shell; then a clean ringing tone over a muffled world
 bus(HERO)
-put(snd("blast_large"), SHELL, 1.35, .25); put(snd("shell_near"), SHELL - .02, .8, .2); put(SUB, SHELL, .55); EV.append(SHELL)
-bus(MUF)                                              # everything after the shell is heard through the ringing (low-passed)
-clip("body_fall", SHELL + .45, .7, 1.0); clip("tool_clank", SHELL + .75, .3, .4)
+clip("run_steps", O_FD, .55, .35, 1.0, .5)            # the late enemy running in
+put(snd("rifle_shot"), SHELL, 1.25, .35); put(BOOM, SHELL, .5); put(SUB, SHELL, .3); EV.append(SHELL)
+bus(MUF)                                              # everything after the shot is heard through the ringing (low-passed)
+clip("body_fall", SHELL + .3, .7, 1.0); clip("tool_clank", SHELL + .55, .3, .4)
+for q in (1.05, 1.14, 1.23): clip("rifle_shot", O_FD + q, .5, .7, p=-.5)   # the teammate's burst
+clip("body_fall", O_FD + 1.45, .7, .6, p=.4)          # the enemy goes down
 bed("war_field", SHELL + .2, O_FD + 7.6, .55, .6, 1.2, 10)
 heart(SHELL + .6, O_FD + 8.0 - SHELL - .6, 1.5, .5, 1.6)
 for a, d, g in ((1.9, .8, .55), (2.95, .75, .55), (3.7, .45, .5), (4.15, .75, .7)): clip("cloth", O_FD + a, d, g, .2)
@@ -151,17 +167,17 @@ bus(HERO); cry = snd("baby_cry")[:int(4.2 * SR)]; put(low(cry, 2500) * env(len(c
 # ---------------- 7 hospital (45.27-57.77): room tone, the doors, the chair, his cane, the cane drop, the hug
 E = O_END
 # no room tone: office_room.wav has people talking in it (owner v2)
-clip("door_open", E + 1.25, .9, .38)
-clip("door_close", E + 6.0, .9, .25)
-clip("cloth", E + 4.3, .5, .25)
-step, k = E + 5.75, 0                                 # the limp: uneven, faster and faster, the cane tap on the good side
-while step < E + 8.0:
+clip("door_open", E + EW(1.25), .9, .38)
+clip("door_close", E + EW(6.0), .9, .25)
+clip("cloth", E + EW(4.3), .5, .25)
+step, k = E + EW(5.75), 0                                 # the limp: uneven, faster and faster, the cane tap on the good side
+while step < E + EW(8.0):
     clip("footsteps_indoor", step, .28, .30 if k % 2 else .20, .3 + .3 * (k % 3))
-    if step < E + 7.1 and k % 2 == 0: clip("tool_clank", step + .05, .1, .10, fc=2000)
+    if step < E + EW(7.1) and k % 2 == 0: clip("tool_clank", step + .05, .1, .10, fc=2000)
     step += max(.34, .62 - .05 * k) + (.08 if k % 2 else 0); k += 1
-clip("tool_clank", E + 7.52, .3, .30, fc=1600)   # the cane hits the floor
-clip("cloth", E + 8.05, .6, .35)                    # down on his knees
-clip("baby_coo", E + 9.7, 1.4, .22)
+clip("tool_clank", E + EW(7.52), .3, .30, fc=1600)   # the cane hits the floor
+clip("cloth", E + EW(8.05), .6, .35)                    # down on his knees
+clip("baby_coo", E + EW(9.7), 1.4, .22)
 
 # background hush under the big hits
 g = np.ones(N)
@@ -179,13 +195,12 @@ if has:
         if fi: e[:P(fi)] = np.sin(np.linspace(0, np.pi / 2, P(fi)))
         if fo: e[-P(fo):] = np.cos(np.linspace(0, np.pi / 2, P(fo)))
         mus[P(v0):P(v0) + L] += (y * e[:, None])[:max(0, N - P(v0))]
-    S0 = 39.36 - O_LOCK
-    lay(0, S0, SHELL + .03, .05, .04)                   # cut dead on the shell
+    S0 = 30.10 - FL0                                    # v3: the soft 'ehh' (song 30.10) opens exactly on her flashback
+    lay(0, S0, O_LOCK + .03, .05, .06); lay(O_LOCK - .03, 39.36 - .03, SHELL + .03, .06, .04)   # the drop on the lock-in; cut dead on the shot
     # the hospital: the soft part again (song 30.10), one bar repeated so it ends before the next drop
     # no music after the white flash (owner v2)
-    full = env(N, [(0, .8), (2.4, .8), (3.2, .5), (L + 4.6, .48), (L + 5.2, .40), (O_LOCK - .5, .36), (O_LOCK - .02, .3), (O_LOCK, 1.3), (SHELL, 1.25), (SHELL + .01, 0),
-                   (E + .7, 0), (E + 2.0, 1.0), (E + 8.3, 1.05), (E + 9.0, 1.4), (E + 10.6, 1.4), (TOTAL - .25, 0), (TOTAL, 0)])
-    dull = env(N, [(0, .0), (2.4, .0), (3.2, .35), (L + 5.2, .65), (O_LOCK - .02, .65), (O_LOCK, 0), (E + .7, 0), (E + .71, .6), (E + 8.3, .45), (E + 9.0, .2), (TOTAL, .2)])
+    full = env(N, [(0, .8), (2.4, .8), (3.2, .45), (FL0 - .3, .40), (FL0 + .3, 1.0), (FL1 - .2, .95), (FL1 + .2, .42), (O_LOCK - .02, .36), (O_LOCK, 1.3), (SHELL, 1.25), (SHELL + .01, 0), (TOTAL, 0)])
+    dull = env(N, [(0, .0), (2.4, .0), (3.2, .35), (FL0 - .3, .65), (FL0 + .3, 0), (FL1 - .2, 0), (FL1 + .2, .6), (O_LOCK - .02, .6), (O_LOCK, 0), (TOTAL, 0)])
     mus = mus * (full - dull * full * .9) + low(mus, 450) * full * dull
     mus *= (1 - .45 * (1 - g))[:, None]
 mix = (mus * .47 + sfx * .95) * (.54 if has else .60)
