@@ -133,6 +133,17 @@ export const Sandbags: React.FC<{ x: number; y: number; rows?: number; n?: numbe
       <path d="M8,0 Q-8,-24 8,-48 Q60,-58 112,-48 Q128,-24 112,0 Q60,8 8,0 Z" fill={r % 2 ? "#6c7073" : "#63676b"} {...ink(4)} />
       <path d="M20,-40 Q60,-48 100,-40" stroke="#8b8f92" strokeWidth={3} fill="none" opacity={0.6} /></g>)))}</g>
 );
+/** the MG nest's wall (owner: a real wall, not a pyramid): 8 courses, flat left face, bags a little uneven, a ragged top */
+export const NEST_X = 3150, NEST_N = 6;
+export const NestWall: React.FC<{ y: number }> = ({ y }) => {
+  const r = rng(77);
+  return <g>{Array.from({ length: 8 }).map((_, row) => Array.from({ length: NEST_N - (row === 7 ? 2 : 0) }).map((__, i) => {
+    const jx = (r() - 0.5) * 10, jr = (r() - 0.5) * 6, x = NEST_X + i * 124 + (row % 2 ? 62 : 0) - (row % 2 && i === NEST_N - 1 ? 62 : 0) + jx + (row === 7 ? 124 : 0), yy = y - row * 50;
+    return <g key={`${row}-${i}`} transform={`translate(${x} ${yy}) rotate(${jr}) scale(1.05)`}>
+      <path d="M8,0 Q-8,-24 8,-48 Q60,-58 112,-48 Q128,-24 112,0 Q60,8 8,0 Z" fill={(row + i) % 3 === 0 ? "#5e6266" : (row + i) % 3 === 1 ? "#6a6e71" : "#646769"} {...ink(4)} />
+      <path d="M20,-40 Q60,-48 100,-40" stroke="#8b8f92" strokeWidth={3} fill="none" opacity={0.5} /><path d="M60,-50 L60,4" stroke="#4a4d50" strokeWidth={2} opacity={0.5} /></g>; }))}
+    <rect x={NEST_X - 14} y={y - 420} width={22} height={430} fill="#3b3128" {...ink(4)} transform={`rotate(-3 ${NEST_X} ${y})`} /></g>;
+};
 export const Wire: React.FC<{ x0: number; x1: number; y: number; n?: number }> = ({ x0, x1, y, n = 3 }) => {
   const posts = Array.from({ length: n }, (_, i) => x0 + ((x1 - x0) * i) / (n - 1));
   return (
@@ -280,7 +291,7 @@ export const SetFieldCharge: React.FC<P & { aim?: Pt; ruined?: boolean; guns?: b
       <Tank x={TANK_X} y={groundY(TANK_X) + 10} s={0.82} f={f} />
       {/* wire, then the sandbag wall at the foot of the tower */}
       <Wire x0={WIRE_X0} x1={WIRE_X0 + 520} y={groundY(WIRE_X0 + 260) + 6} n={3} />
-      <Sandbags x={BAGS_X - 300} y={groundY(BAGS_X) + 6} rows={5} n={7} s={1.05} />
+      <NestWall y={groundY(NEST_X) + 6} />
       <MGTower x={TOWER_X} y={groundY(TOWER_X) + 4} s={1} f={f} aim={aim} ruined={ruined} firing={guns} />
       <Rubble seed={51} x0={FX0} x1={FX1} y0={F11 + 20} y1={F11 + 520} n={160} s={1.2} />
       {/* rounds from the tower raking the field toward the crater */}
