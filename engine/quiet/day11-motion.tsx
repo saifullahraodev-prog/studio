@@ -718,23 +718,35 @@ const FakeDeath: React.FC<{ f: number }> = ({ f }) => {
   // his near arm: rifle grip -> flung -> at his side -> to the pocket -> draws the photo up over his chest -> falls open
   const GRIPF: Arm = arm([70, -322]), FLUNG: Arm = [[30, -420], [56, -500]], SIDE: Arm = [[-4, -300], [-6, -224]];
   const POCK: Arm = [[46, -300], [26, -346]], UP: Arm = [[66, -318], [112, -352]], OPEN: Arm = [[-2, -330], [-14, -392]];
-  const kP = seg(t, 2.5, 2.95), kU = seg(t, 2.95, 3.45), kO = seg(t, 4.2, 4.7);
-  const armF: Arm = t < B0 ? GRIPF : t < B0 + 0.5 ? la(GRIPF, FLUNG, sm(seg(t, B0, B0 + 0.25))) : t < 2.5 ? la(FLUNG, SIDE, sm(seg(t, B0 + 0.4, B0 + 0.9))) : t < 2.95 ? la(SIDE, POCK, io(kP)) : t < 4.2 ? la(POCK, UP, io(kU)) : la(UP, OPEN, io(kO));
+  // owner: "show a little struggle, like he got nuked": a first try that gives out, a slow crawl to the pocket,
+  // fumbling at it, a shaking pull, the tremor fading as he looks at it, then the hand falls open
+  const HALF: Arm = [[44, -300], [92, -318]];   // the hand lifts off the ground toward the pocket... and gives out
+  const try1 = Math.sin(Math.PI * seg(t, 1.9, 2.7)) * (t < 2.3 ? 1 : 1), fall1 = t >= 2.3 && t < 2.7;
+  const kP = seg(t, 2.95, 3.7), kU = seg(t, 4.15, 4.9), kO = seg(t, 5.6, 6.1);
+  const base: Arm = t < B0 ? GRIPF : t < B0 + 0.5 ? la(GRIPF, FLUNG, sm(seg(t, B0, B0 + 0.25))) : t < 1.9 ? la(FLUNG, SIDE, sm(seg(t, B0 + 0.4, B0 + 0.9)))
+    : t < 2.3 ? la(SIDE, HALF, sm(seg(t, 1.9, 2.3))) : t < 2.95 ? la(HALF, SIDE, fall1 ? seg(t, 2.3, 2.45) ** 0.5 : 1)          // gives out, drops back
+    : t < 3.7 ? la(SIDE, POCK, sm(kP) * (0.85 + 0.15 * Math.sin(kP * 9))) : t < 4.15 ? POCK : t < 5.6 ? la(POCK, UP, io(kU)) : la(UP, OPEN, io(kO));
+  const shakeA = t < 1.9 ? 0 : t < 5.6 ? (t < 4.9 ? 7 : 7 * (1 - seg(t, 4.9, 5.5))) : 0;
+  const fumble: P = t >= 3.7 && t < 4.15 ? [6 * Math.sin(t * 31), 10 * Math.abs(Math.sin(t * 17))] : [0, 0];   // tugging at the pocket flap
+  const trem: P = add([shakeA * Math.sin(t * 47), shakeA * Math.cos(t * 39)], fumble);
+  const armF: Arm = [add(base[0], [trem[0] * 0.4, trem[1] * 0.4]), add(base[1], trem)];
+  const strain = Math.max(sm(seg(t, 2.0, 2.2)) * (1 - sm(seg(t, 2.3, 2.5))), sm(seg(t, 3.0, 3.2)) * (1 - sm(seg(t, 4.6, 4.9))));
+  const heave = -8 * strain * (0.5 + 0.5 * Math.sin(t * 9)) - 3 * Math.sin(t * 4) * (t > 1.5 && t < 6.2 ? 1 : 0);     // ragged breathing
   const armB: Arm = t < B0 ? arm([36, -300]) : la([[-20, -400], [-50, -480]], [[-10, -300], [-20, -222]], sm(seg(t, B0 + 0.4, B0 + 1.0)));
-  const W0: P = [HX + dx, HY + lift], world = (v: P): P => add(W0, rot(v, rotD));
-  const photoOut = t >= 2.95;
+  const W0: P = [HX + dx, HY + lift + heave], world = (v: P): P => add(W0, rot(v, rotD));
+  const photoOut = t >= 4.15;
   // the photo: in his hand (2.95-4.45), then it slips off his open fingers into the mud
   const handW = world(armF[1]);
-  const slip = seg(t, 4.45, 5.05), mud: P = [handW[0] + 40, HY + 14];
-  const ph: P = t < 4.45 ? add(handW, [6, -6]) : lp(add(world(OPEN[1]), [6, -6]), mud, io(slip));
-  const phR = t < 4.45 ? -8 + rotD * 0.1 : lerp(-8 + rotD * 0.1, 14, slip);
+  const slip = seg(t, 5.85, 6.45), mud: P = [handW[0] + 40, HY + 14];
+  const ph: P = t < 5.85 ? add(handW, [6, -6]) : lp(add(world(OPEN[1]), [6, -6]), mud, io(slip));
+  const phR = t < 5.85 ? -8 + rotD * 0.1 + trem[0] * 0.6 : lerp(-8 + rotD * 0.1, 14, slip);
   // the rifle flies out of his hands
   const rk = seg(t, B0, B0 + 0.7);
   const rifle = t < B0 ? null : <Rifle11 x={HX + 60 + 300 * rk} y={HY - 330 + 316 * rk - 260 * Math.sin(Math.PI * rk)} r={-18 + 198 * sm(rk)} />;
   // blood: a small patch spreading on his side (no wound shown)
-  const bl = sm(seg(t, 1.6, 4.5));
+  const bl = sm(seg(t, 1.6, 5.5));
   // the teammate: kneeling by the tank line (end of part 5) -> runs to him (3.2-5.0) -> drops to his knees, hand on his chest
-  const MX0 = 3060, MXE = W0[0] - 560, mGo = 3.2, mV = 340, mEnd = mGo + (MXE - MX0) / mV;
+  const MX0 = 3060, MXE = HX + dx - 560, mGo = 4.6, mV = 340, mEnd = mGo + (MXE - MX0) / mV;
   const mRun = t >= mGo && t < mEnd, mx = t < mGo ? MX0 : t < mEnd ? MX0 + mV * (t - mGo) : MXE;
   const mLaneK = sm(seg(t, mGo, mEnd)), my = groundAt(mx) + NL * 0.8 + (HY - 18 - groundAt(MXE) - NL * 0.8) * mLaneK;   // ends just behind him
   const mrc = runCycle((Math.max(0, Math.min(t, mEnd) - mGo) * mV) / runStride(0.9), 0.9);
@@ -742,12 +754,12 @@ const FakeDeath: React.FC<{ f: number }> = ({ f }) => {
   const mLegs = t < mGo ? (KNEEL as Legs) : mRun ? ll(KNEEL as Legs, mrc.legs as Legs, sm(seg(t, mGo, mGo + 0.15))) : ll(mrc.legs as Legs, KNEEL as Legs, mKn);
   const mReach = sm(seg(t, mEnd + 0.2, mEnd + 0.7));
   // camera: the wide frame of part 5 -> a slow push to his hand
-  const wide: Cam = { s: 0.48, cx: 4060, cy: 1150 }, close: Cam = { s: 1.2, cx: W0[0] - 340, cy: HY - 120 };
-  const cam = lc(wide, close, io(seg(t, 2.1, 4.6)));
+  const wide: Cam = { s: 0.48, cx: 4060, cy: 1150 }, close: Cam = { s: 1.2, cx: HX + dx - 340, cy: HY - 120 };
+  const cam = lc(wide, close, io(seg(t, 1.3, 3.5)));   // close in time to see the struggle
   const camFar: Cam = { s: lerp(cam.s, 0.5, 0.6), cx: 3000 + (cam.cx - 3000) * 0.88, cy: 1100 + (cam.cy - 1100) * 0.9 };
   const sk = shake(t, B0, 26, 0.7);
-  const ring = c01(seg(t, B0, B0 + 0.3)) * (1 - 0.4 * seg(t, 4.6, 5.4));        // the ringing silence: the world drains
-  const white = Math.max(flash(t, B0, 0.35), sm(seg(t, 5.6, 6.7)));
+  const ring = c01(seg(t, B0, B0 + 0.3)) * (1 - 0.4 * seg(t, 6.0, 6.8));        // the ringing silence: the world drains
+  const white = Math.max(flash(t, B0, 0.35), sm(seg(t, 7.2, 8.3)));
   const EN = [{ x0: 5000, th: 2.0, tIn: 0.9 }, { x0: 4470, th: 2.75, tIn: 99 }, { x0: 5150, th: 3.5, tIn: 2.4 }];
   const wvk = { willChange: "transform" } as const;
   return (
@@ -776,9 +788,9 @@ const FakeDeath: React.FC<{ f: number }> = ({ f }) => {
         {t >= B0 && t < B0 + 0.3 && <Light id="c6b" x={HX + 230} y={HY - 120} rx={900} ry={700} c="#fff0c8" o={0.6 * (1 - seg(t, B0, B0 + 0.3))} />}
         {rifle}
         {/* him */}
-        <Contact x={W0[0] + (down ? -180 : 20)} y={HY} w={down ? 260 : 110} o={0.45} />
-        <LitA id="c6h" s={cam.s}><g style={wvk} transform={`translate(${dx} ${lift}) rotate(${rotD} ${HX} ${HY})`}>
-          <Hero11 x={HX} y={HY} face={t < B0 ? "locked" : "pain"} eye={t > 4.9 ? "shut" : t > B0 ? "soft" : undefined} t={t} photo={!photoOut} lean={t < B0 ? 10 : 0}
+        <Contact x={HX + dx + (down ? -180 : 20)} y={HY} w={down ? 260 : 110} o={0.45} />
+        <LitA id="c6h" s={cam.s}><g style={wvk} transform={`translate(${dx} ${lift + heave}) rotate(${rotD} ${HX} ${HY})`}>
+          <Hero11 x={HX} y={HY} face={t < B0 ? "locked" : "pain"} eye={t > 6.3 || strain > 0.7 ? "shut" : t > B0 ? "soft" : undefined} t={t} photo={!photoOut} lean={t < B0 ? 10 : 26 * strain}
             legsCustom={legs as never} armF={armF} armB={armB} holdF={t < B0 ? <Rifle11 x={70} y={-322} r={-18} /> : undefined} />
           {bl > 0 && <g transform={`translate(${HX} ${HY})`}><ellipse cx={12} cy={-262} rx={4 + 22 * bl} ry={3 + 14 * bl} fill={BLOOD} opacity={0.85} /><ellipse cx={8} cy={-258} rx={2 + 10 * bl} ry={2 + 7 * bl} fill="#7d0f15" opacity={0.7} /></g>}
         </g></LitA>
@@ -800,7 +812,7 @@ export const D11M: { id: string; frames: number; el: React.FC<{ f: number }> }[]
   { id: "charge", frames: 165, el: Charge },
   { id: "grenade", frames: 228, el: GrenadeShot },
   { id: "assault", frames: 180, el: Assault },
-  { id: "fakedeath", frames: 210, el: FakeDeath },
+  { id: "fakedeath", frames: 255, el: FakeDeath },
 ];
 export const Day11Motion: React.FC<{ i: number }> = ({ i }) => { const f = useCurrentFrame() / 2; const M = D11M[i]; return <M.el f={f} />; };
 // keep the unused-import checker quiet for helpers kept for the storyboard
