@@ -303,6 +303,14 @@ white top, grey far arm, trousers, shoes or the overall 2D look (rig v14/v15). F
 5. **Self-check before showing anything:** hands and grips, feet on the ground, faces in sync, continuity frame to frame.
 (The v16 "grounded human" rig in `engine/stick/human.tsx` stays opt-in only, `body: "v16"`; do not use it unless the owner asks.)
 
+## 4g. The Ink stickman, rig v17 (owner 2026-12-25: "get back the stickman... take the design perfection to next level"). WAITING FOR APPROVAL
+This replaces the "keep the v14/v15 design" part of 4f once the owner approves the sheets in `docs/stickbelievable/design-v17/`. The defect rules in 4f still apply.
+- **Look:** the original Scarf stickman: thin charcoal limbs, round paper head, crimson scarf, two-hair cowlick. No ears, small hands, small shoes.
+- **Code:** `engine/stick/ink.tsx` (`<Ink>`), poses from `motion.tsx`, standing with `inkStand()`. Old rigs and old videos are untouched.
+- **Faces** are numbers: `faceAt(t, [[0, "calm"], [40, "shocked"]])` melts one expression into the next.
+- **Other people** use the same stickman with one or two marks: hair, hat, glasses, tie, skirt, skin tone.
+- **Checks:** `bash tools/ink-sheets.sh` (sheets), `node tools/ink-feet.mjs` (planted feet must move under 0.8 px per frame).
+
 ## 6. After the voice arrives
 - Trim the silences → transcribe the words → fix the word list until its count matches the narration (whisper slips: "study"/"steady", split numbers).
 - Move the cuts, the camera keys and the sounds onto the words they belong to.

@@ -1,5 +1,9 @@
 # PROGRESS
 
+## Stickbelievable: thin stickman redesign, rig v17 "Ink" (2026-12-25), WAITING FOR OWNER APPROVAL
+- Owner: the original stickman was thinner, bring it back and perfect it. Sheets + 8 s motion test: `docs/stickbelievable/design-v17/`.
+- Foot-slide check: worst 0.54 px per frame at 1080p. No video uses it yet. If approved: update CLAUDE.md patch rules, then build the next Short on it.
+
 ## Stickbelievable: two reference Shorts analysed (2026-12-25)
 - Owner shared "Why Straight Pipelines Dont Work" (4.4M) and "The First Spacewalk Didn't Happen the Way You Heard" (125K). Findings: playbook 2f.
 - Main gaps: our frames are darker, emptier and much calmer. PROPOSED, waiting for the owner: a still test of 3 Kingfisher shots with the
