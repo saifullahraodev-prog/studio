@@ -6,10 +6,13 @@
 import React from "react";
 import type { Hat, Pose } from "./char";
 import { HatArt, shadeOf } from "./char";
+import { INKC, limbPts, stroke } from "./ink-geo";
 import { stand } from "./motion";
+import type { Wear } from "./ink-wear";
+import { InkHatArt, Pelvis, PantLeg, Sleeve, Tails, TorsoWear, WearDefs, WearShoe } from "./ink-wear";
 
 type P = [number, number];
-export const INKC = { ink: "#1E1E1E", far: "#5F5A52", paper: "#FCF9F2", shade: "#E6DDCD", scarf: "#D7263D" };
+export { INKC };
 const D = Math.PI / 180, THIGH = 74, SHIN = 72, HIP = 152, TORSO = 104, UPPER = 60, LOWER = 58, HR = 64;
 const add = (a: P, b: P): P => [a[0] + b[0], a[1] + b[1]], sub = (a: P, b: P): P => [a[0] - b[0], a[1] - b[1]], mul = (a: P, k: number): P => [a[0] * k, a[1] * k];
 const lp = (a: P, b: P, k: number): P => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
@@ -18,23 +21,6 @@ const cl = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v)), f1 
 const wrap = (a: number) => ((a + 540) % 360) - 180;
 const hash = (s: string) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 997; return h; };
 
-// ---------- ink line: a tapered brush stroke through points ----------
-const stroke = (pts: P[], w: (s: number) => number, flat = false) => {
-  const n = pts.length - 1, L: P[] = [], R: P[] = [];
-  pts.forEach((p, i) => { const q = pts[Math.min(i + 1, n)], o = pts[Math.max(i - 1, 0)], dx = q[0] - o[0], dy = q[1] - o[1], l = Math.hypot(dx, dy) || 1, k = w(i / n) / 2 / l;
-    L.push([p[0] - dy * k, p[1] + dx * k]); R.push([p[0] + dy * k, p[1] - dx * k]); });
-  if (flat) return `M${[...L, ...[...R].reverse()].map((p) => `${f1(p[0])} ${f1(p[1])}`).join("L")}Z`;
-  const r0 = f1(w(0) / 2), r1 = f1(w(1) / 2), j = (a: P[]) => a.map((p) => `${f1(p[0])} ${f1(p[1])}`).join("L");
-  return `M${j(L)}A${r1} ${r1} 0 0 0 ${f1(R[n][0])} ${f1(R[n][1])}L${j([...R].reverse())}A${r0} ${r0} 0 0 0 ${f1(L[0][0])} ${f1(L[0][1])}Z`;
-};
-// a limb: straight upper and lower bone with a small rounded joint (reads as an elbow / knee, never as a noodle)
-const limbPts = (a: P, b: P, c: P, r = 0.17): P[] => {
-  const p = lp(b, a, r), q = lp(b, c, r), out: P[] = [];
-  for (let i = 0; i <= 6; i++) out.push(lp(a, p, i / 6));
-  for (let i = 1; i < 10; i++) { const k = i / 10; out.push(lp(lp(p, b, k), lp(b, q, k), k)); }
-  for (let i = 0; i <= 6; i++) out.push(lp(q, c, i / 6));
-  return out;
-};
 const taper = (w0: number, wm: number, w1: number) => (s: number) => (s < 0.5 ? w0 + (wm - w0) * s * 2 : wm + (w1 - wm) * (s - 0.5) * 2);
 
 // ---------- hands ----------
@@ -94,7 +80,7 @@ export const faceAt = (t: number, keys: [number, InkExpr][]): { face: FaceN; bli
   return { face: { ...m, brow: br.brow, slant: br.slant, cock: br.cock, arc: br.arc }, blink: s < 5 ? Math.sin(Math.PI * s / 5) : 0 };
 };
 
-export type InkKit = { scarf?: string | null; skin?: string; hair?: "cowlick" | "side" | "bun" | "none"; hairC?: string; hat?: Hat; glasses?: boolean; stache?: boolean; tie?: string; skirt?: string };
+export type InkKit = { scarf?: string | null; skin?: string; hair?: "cowlick" | "side" | "bun" | "none"; hairC?: string; hat?: Hat; glasses?: boolean; stache?: boolean; tie?: string; skirt?: string; wear?: Wear };
 export const InkHead: React.FC<{ face: FaceN; id: string; kit?: InkKit; look?: P; blink?: number; talk?: number; sway?: number }> = ({ face: F, id, kit = {}, look = [4, 1], blink = 0, talk = 0, sway = 0 }) => {
   const skin = kit.skin ?? INKC.paper, dark = !!kit.skin && parseInt(kit.skin.slice(1, 3), 16) < 170, shade = kit.skin ? shadeOf(kit.skin, 0.86) : INKC.shade, hc = kit.hairC ?? INKC.ink, ink = INKC.ink;
   const tx = 7.5 + look[0] * 0.7, ty = -2 + look[1] * 0.6; // the whole face slides with the gaze: the head reads as a ball that turns
@@ -119,7 +105,7 @@ export const InkHead: React.FC<{ face: FaceN; id: string; kit?: InkKit; look?: P
       <path d={`M${f1(x - rx)} ${f1(y - 1)} A${f1(rx)} ${f1(ry)} 0 0 1 ${f1(x + rx)} ${f1(y - 1)}`} fill="none" stroke={ink} strokeWidth={4.6} strokeLinecap="round" /></g>;
   };
   const Brow = ({ x, side }: { x: number; side: number }) => {
-    const y = ty - 31 - F.brow - (side > 0 ? F.cock : 0) - talk * 2.5, inn = -side, a: P = [x - inn * (side > 0 ? 10 : 13), y + (F.slant < 0 ? -F.slant * 5 : -F.slant * 4)], b: P = [x + inn * 11, y + F.slant * 7], c: P = [x, (a[1] + b[1]) / 2 - F.arc * 1.6];
+    const y = ty - (kit.wear?.hat ? 28 : 31) - F.brow * (kit.wear?.hat ? 0.35 : 1) - (side > 0 ? F.cock : 0) - talk * 2.5, inn = -side, a: P = [x - inn * (side > 0 ? 10 : 13), y + (F.slant < 0 ? -F.slant * 5 : -F.slant * 4)], b: P = [x + inn * 11, y + F.slant * 7], c: P = [x, (a[1] + b[1]) / 2 - F.arc * 1.6];
     const pts = Array.from({ length: 9 }).map((_, i) => { const k = i / 8; return lp(lp(a, c, k), lp(c, b, k), k); });
     return <path d={stroke(pts, (s) => 3.2 + 3.8 * Math.sin(Math.PI * (0.16 + 0.66 * s)))} fill={dark ? "#120D0A" : kit.hairC ? shadeOf(kit.hairC, 0.55) : ink} />;
   };
@@ -143,7 +129,7 @@ export const InkHead: React.FC<{ face: FaceN; id: string; kit?: InkKit; look?: P
   return <g>
     <defs><clipPath id={hid}><ellipse cx={1.2} cy={-1.1} rx={HR - 3} ry={HR - 4} /></clipPath></defs>
     {kit.hair === "bun" && <g><circle cx={-44} cy={-72} r={22} fill={hc} stroke={ink} strokeWidth={4.5} /><path d="M-55 -79 q 9 -8 18 -1" fill="none" stroke="#fff" strokeWidth={3} opacity={0.3} strokeLinecap="round" /></g>}
-    {(kit.hair ?? "cowlick") === "cowlick" && !kit.hat && <g fill={hc}><path d={hair(-9, 21, 25, 1)} /><path d={hair(5, 25, 19, 0.8)} /></g>}
+    {(kit.hair ?? "cowlick") === "cowlick" && !kit.hat && !kit.wear?.hat && <g fill={hc}><path d={hair(-9, 21, 25, 1)} /><path d={hair(5, 25, 19, 0.8)} /></g>}
     {/* thick-and-thin line: the paper ellipse sits slightly up-right inside the ink ellipse, so the line is heavier low-left */}
     <ellipse cx={0} cy={0} rx={HR + 2.6} ry={HR + 1.6} fill={ink} />
     <ellipse cx={1.2} cy={-1.1} rx={HR - 3} ry={HR - 4} fill={skin} />
@@ -157,6 +143,7 @@ export const InkHead: React.FC<{ face: FaceN; id: string; kit?: InkKit; look?: P
     <Brow x={eyes[0][0]} side={-1} /><Brow x={eyes[1][0]} side={1} />
     {mouth}
     {kit.stache && <path d={`M${mx} ${my - 9} Q ${mx - 9} ${my - 15} ${mx - 21} ${my - 3} Q ${mx - 9} ${my - 1} ${mx} ${my - 5} Q ${mx + 9} ${my - 1} ${mx + 21} ${my - 4} Q ${mx + 9} ${my - 15} ${mx} ${my - 9} Z`} fill={hc} stroke={ink} strokeWidth={2} />}
+    {kit.wear?.hat && <g transform={`translate(0 ${kit.wear.hat === "kerchief" ? 0 : -9})`}><InkHatArt hat={kit.wear.hat} c={kit.wear.hatC} /></g>}
     {kit.hat && kit.hat !== "none" && <g transform={`scale(${HR / 72})`}><HatArt hat={kit.hat} lamp={0} id={`${id}hat`} /></g>}
   </g>;
 };
@@ -166,14 +153,14 @@ export const InkHead: React.FC<{ face: FaceN; id: string; kit?: InkKit; look?: P
 export const inkStand = (t: number, ph = 0, base: InkPose = {}): InkPose => stand(t, ph, { ...base, hipY: (base.hipY ?? 0) + 3 }, 1, 0.62) as InkPose;
 export type InkPose = Partial<Pose> & { tR?: P; tL?: P }; // tR / tL = hand targets in body space (0,0 = ground under the hips)
 export type InkProps = { id: string; x: number; y: number; s?: number; t?: number; flip?: boolean; pose: InkPose; face: FaceN | InkExpr; blink?: number; look?: P; talk?: number;
-  kit?: InkKit; wind?: number; gripR?: InkGrip; gripL?: InkGrip; hold?: React.ReactNode; mid?: React.ReactNode; shadow?: boolean; halo?: string; air?: number };
+  kit?: InkKit; wind?: number; gripR?: InkGrip; gripL?: InkGrip; hold?: React.ReactNode; mid?: React.ReactNode; shadow?: boolean; halo?: string; air?: number; headProp?: React.ReactNode };
 const bone2 = (a: P, tg: P, l1: number, l2: number, side: number) => {
   const dx = tg[0] - a[0], dy = tg[1] - a[1], d0 = Math.hypot(dx, dy) || 1, d = cl(d0, 22, l1 + l2 - 0.5), e: P = d0 > l1 + l2 - 0.5 ? add(a, mul([dx, dy], d / d0)) : tg;
   const phi = Math.atan2(dx, dy) / D, al = Math.acos(cl((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)) / D; return { b: add(a, dv(phi + side * al, l1)), c: e };
 };
 // where the ankles really end up (leg length included): used by the foot-slide check, tools/ink-feet.mjs
 export const inkAnkles = (p: InkPose): [P, P] => { const h: P = [p.hipX ?? 0, -HIP - (p.hipY ?? 0)]; return [bone2(add(h, [-2.5, 0]), p.footL ?? [0, 0], THIGH, SHIN, 1).c, bone2(add(h, [2.5, 0]), p.footR ?? [0, 0], THIGH, SHIN, 1).c]; };
-export const Ink: React.FC<InkProps> = ({ id, x, y, s = 1, t = 0, flip, pose: p, face, blink = 0, look, talk = 0, kit = {}, wind = 0.1, gripR = "rest", gripL = "rest", hold, mid, shadow = true, halo, air = 0 }) => {
+export const Ink: React.FC<InkProps> = ({ id, x, y, s = 1, t = 0, flip, pose: p, face, blink = 0, look, talk = 0, kit = {}, wind = 0.1, gripR = "rest", gripL = "rest", hold, mid, shadow = true, halo, air = 0, headProp }) => {
   const F = typeof face === "string" ? FACES[face] : face, h0 = hash(id), lean = p.lean ?? 0, tilt = (p.tilt ?? 0) + F.tilt * 0.7 + talk * 2 + Math.sin(t * 0.07 + h0) * 1.1;
   const br = Math.sin(t * 0.11 + h0) * 1.2, hip: P = [p.hipX ?? 0, -HIP - (p.hipY ?? 0)], u: P = [Math.sin(lean * D), -Math.cos(lean * D)], r: P = [-u[1], u[0]];
   const neck = add(hip, mul(u, TORSO + br)), sh = add(hip, mul(u, TORSO - 17 + br)), ha = lean * 0.45 + tilt, hu: P = [Math.sin(ha * D), -Math.cos(ha * D)], hc = add(neck, mul(hu, HR + 3));
@@ -188,12 +175,13 @@ export const Ink: React.FC<InkProps> = ({ id, x, y, s = 1, t = 0, flip, pose: p,
   const LW = taper(12.5, 10.5, 9), AW = taper(10.5, 9, 8), cut = (q: { a: P; b: P; c: P }) => limbPts(q.a, q.b, q.c);
   const spine = Array.from({ length: 9 }).map((_, i) => { const k = i / 8, b = Math.sin(Math.PI * k) * (lean * 0.12 + 2.2); return add(add(hip, mul(u, (TORSO + br + 2) * k)), mul(r, -b)); });
   const Shoe = ({ q, c }: { q: { c: P; pit: number }; c: string }) => <g transform={`translate(${f1(q.c[0])} ${f1(q.c[1])}) rotate(${f1(q.pit)})`}>
-    <path d="M-7 -7 Q 0 -9.5 6 -6 Q 10 -2.5 16 -1.6 Q 23 -0.4 22.5 5 Q 22.4 7 20 7 H-7 Q-9.5 7 -9.2 3 Q-9 -4 -7 -7 Z" fill={c} /><path d="M9 -2.6 Q 15 -0.8 18.4 1" fill="none" stroke="#fff" strokeWidth={1.8} strokeLinecap="round" opacity={0.3} /></g>;
+    {W ? <WearShoe c={W.boots ?? W.shoe ?? "#26262B"} far={c === INKC.far} /> : <><path d="M-7 -7 Q 0 -9.5 6 -6 Q 10 -2.5 16 -1.6 Q 23 -0.4 22.5 5 Q 22.4 7 20 7 H-7 Q-9.5 7 -9.2 3 Q-9 -4 -7 -7 Z" fill={c} /><path d="M9 -2.6 Q 15 -0.8 18.4 1" fill="none" stroke="#fff" strokeWidth={1.8} strokeLinecap="round" opacity={0.3} /></>}</g>;
   const handF = (q: { b: P; c: P }, g: InkGrip, far: boolean, part: "all" | "back" | "front", w?: number) => { const a = hAng(q, g, w), up = Math.cos(a * D) < -0.05 ? 1 : -1;
     return <g transform={`translate(${f1(q.c[0])} ${f1(q.c[1])}) rotate(${f1(a)}) scale(0.98)`}><InkHand grip={g} part={part} th={up} c={kit.skin ? (far ? shadeOf(kit.skin, 0.88) : kit.skin) : far ? "#DDD5C6" : INKC.paper} /></g>; };
   const wrapG = (g: InkGrip) => g === "hold" || g === "pinch";
   // scarf tails: hang down the back when still, stream out behind when moving; a travelling wave gives the cloth its lag
-  const sc = kit.scarf === undefined ? INKC.scarf : kit.scarf;
+  const sc = kit.scarf === undefined ? (kit.wear ? null : INKC.scarf) : kit.scarf, W = kit.wear;
+  const tails = W && (W.skirt || W.style === "lab" || W.style === "coat" || W.style === "kappogi"), local = `translate(${f1(hip[0])} ${f1(hip[1])}) rotate(${f1(lean)}) scale(1 ${f1((TORSO + br) / TORSO)})`;
   const Tail = ({ L, k, w, da }: { L: number; k: number; w: number; da: number }) => {
     const pts: P[] = []; let q = add(neck, add(mul(hu, 2), [-15, 2 + da * 0.2])), a0 = -(16 + 70 * cl(wind, 0, 1)) + da * (0.2 + 0.8 * wind);
     for (let i = 0; i <= 16; i++) { const v = i / 16; pts.push(q); const a = a0 - lean * 0.2 * v + (7 + 15 * wind) * v * Math.sin(t * (0.11 + 0.2 * wind) + h0 + k - v * 4.6) + (1 - wind) * 9 * v; q = add(q, dv(a, L / 16)); }
@@ -201,7 +189,7 @@ export const Ink: React.FC<InkProps> = ({ id, x, y, s = 1, t = 0, flip, pose: p,
     return <g><g transform={`translate(${f1(pts[16][0])} ${f1(pts[16][1])}) rotate(${f1(dir)})`} stroke={INKC.ink} strokeWidth={3} strokeLinecap="round">{[-6, 0, 6].map((v) => <path key={v} d={`M0 ${v} l11 ${v * 0.25}`} />)}</g>
       <path d={stroke(pts, (v) => w * (0.8 + 0.25 * v), true)} fill={col} stroke={INKC.ink} strokeWidth={4} strokeLinejoin="round" />
       <path d={"M" + pts.slice(2, 13).map((v) => `${f1(v[0])} ${f1(v[1] + 2)}`).join("L")} fill="none" stroke={INKC.ink} strokeWidth={1.8} strokeLinecap="round" opacity={0.28} /></g>; };
-  const raised = aR.c[1] < neck[1] - 12;
+  const raised = !headProp && aR.c[1] < neck[1] - 12;
   const lift = Math.max(0, air), fx = (lL.c[0] + lR.c[0]) / 2 + 6;
   return <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
     {shadow && <ellipse cx={fx} cy={2 + lift} rx={cl(40 + Math.abs(lL.c[0] - lR.c[0]) * 0.42, 40, 92) * (1 - cl(lift / 260, 0, 0.5))} ry={7.5} fill="#1E1E1E" opacity={0.17 * (1 - cl(lift / 260, 0, 0.6))} />}
@@ -209,23 +197,25 @@ export const Ink: React.FC<InkProps> = ({ id, x, y, s = 1, t = 0, flip, pose: p,
       {/* night scenes: a pale rim round the dark limbs so the figure stays readable */}
       {halo && <g fill={halo} stroke={halo} strokeWidth={5} strokeLinejoin="round">{[lL, lR].map((q, i) => <path key={i} d={stroke(cut(q), LW)} />)}{[aL, aR].map((q, i) => <path key={i} d={stroke(cut(q), AW)} />)}<path d={stroke(spine, taper(15, 13.5, 13))} /><circle cx={hc[0]} cy={hc[1]} r={HR + 2} /></g>}
       {sc && <><Tail L={104} k={1.3} w={16} da={10} /><Tail L={122} k={0} w={18} da={-6} /></>}
-      <path d={stroke(cut(aL), AW)} fill={INKC.far} />{handF(aL, gripL, true, wrapG(gripL) ? "back" : "all", p.wrL)}
-      <path d={stroke(cut(lL), LW)} fill={INKC.far} /><Shoe q={lL} c={INKC.far} />
-      <path d={stroke(cut(lR), LW)} fill={INKC.ink} /><Shoe q={lR} c={INKC.ink} />
+      <path d={stroke(cut(aL), AW)} fill={INKC.far} />{W && <><WearDefs w={W} id={id} /><Sleeve w={W} q={aL} far id={id} /></>}{handF(aL, gripL, true, wrapG(gripL) ? "back" : "all", p.wrL)}
+      <path d={stroke(cut(lL), LW)} fill={INKC.far} />{W && <PantLeg w={W} q={lL} far />}<Shoe q={lL} c={INKC.far} />
+      <path d={stroke(cut(lR), LW)} fill={INKC.ink} />{W && <PantLeg w={W} q={lR} />}<Shoe q={lR} c={INKC.ink} />
       <path d={stroke(spine, taper(13.5, 13, 12.6))} fill={INKC.ink} />
+      {W && <><g transform={local}><Pelvis w={W} /></g>{W.skirt && <Tails c={W.skirt} hip={hip} kn={[lL.b, lR.b]} len={W.style === "kappogi" ? 112 : 78} from={10} folds={3} />}
+        {tails && W.style !== "shirt" && !(W.skirt && W.style !== "kappogi") && <Tails c={W.c} hip={hip} kn={[lL.b, lR.b]} len={W.style === "kappogi" ? 78 : 70} open={W.style !== "kappogi"} from={14} />}<g transform={local}><TorsoWear w={W} id={id} /></g></>}
       {kit.skirt && (() => { const w = add(hip, mul(u, 30)), k = (lL.b[0] + lR.b[0]) / 2, hy = hip[1] + 78, a = Math.min(lL.b[0], lR.b[0]) - 20, b = Math.max(lL.b[0], lR.b[0]) + 18;
         return <g><path d={`M${f1(w[0] - 12)} ${f1(w[1])} Q ${f1(hip[0] - 22)} ${f1(hip[1])} ${f1(a)} ${f1(hy)} Q ${f1(k)} ${f1(hy + 10)} ${f1(b)} ${f1(hy)} Q ${f1(hip[0] + 24)} ${f1(hip[1])} ${f1(w[0] + 12)} ${f1(w[1])} Z`} fill={kit.skirt} stroke={INKC.ink} strokeWidth={4.5} strokeLinejoin="round" />
           <path d={`M${f1(hip[0] - 4)} ${f1(hip[1] - 4)} L${f1(k - 12)} ${f1(hy - 4)} M${f1(hip[0] + 8)} ${f1(hip[1] + 4)} L${f1(k + 12)} ${f1(hy - 6)}`} stroke={INKC.ink} strokeWidth={2.4} opacity={0.35} strokeLinecap="round" /></g>; })()}
       {kit.tie && <path d={`M0 0 L7 7 L4 12 L9 46 L0 56 L-9 46 L-4 12 L-7 7 Z`} transform={`translate(${f1(neck[0] + 5)} ${f1(neck[1] + 4)}) rotate(${f1(lean)})`} fill={kit.tie} stroke={INKC.ink} strokeWidth={3.4} strokeLinejoin="round" />}
-      {raised && <path d={stroke(cut(aR), AW)} fill={INKC.ink} />}
-      <g transform={`translate(${f1(hc[0])} ${f1(hc[1])}) rotate(${f1(ha)})`}><InkHead face={F} id={id} kit={kit} look={look} blink={blink} talk={talk} sway={-7 * wind + 2.5 * Math.sin(t * 0.13 + h0) - lean * 0.15} /></g>
+      {raised && <><path d={stroke(cut(aR), AW)} fill={INKC.ink} />{W && <Sleeve w={W} q={aR} id={id} />}</>}
+      <g transform={`translate(${f1(hc[0])} ${f1(hc[1])}) rotate(${f1(ha)})`}><InkHead face={F} id={id} kit={kit} look={look} blink={blink} talk={talk} sway={-7 * wind + 2.5 * Math.sin(t * 0.13 + h0) - lean * 0.15} />{headProp}</g>
       {sc && <g transform={`translate(${f1(neck[0] + hu[0] * 2)} ${f1(neck[1] + hu[1] * 2)}) rotate(${f1(ha * 0.6)})`}>
         <path d="M-24 -9 Q 0 3 25 -9 Q 31 -2 27 8 Q 2 20 -24 9 Q -31 0 -24 -9 Z" fill={sc} stroke={INKC.ink} strokeWidth={4.4} strokeLinejoin="round" />
         <path d="M-15 0 Q 2 9 19 0 M-6 9 Q 6 12 14 8" fill="none" stroke={INKC.ink} strokeWidth={2} strokeLinecap="round" opacity={0.35} /><path d="M-19 -3 Q -6 3 4 3" fill="none" stroke="#fff" strokeWidth={2.4} strokeLinecap="round" opacity={0.35} /></g>}
       {wrapG(gripR) && handF(aR, gripR, false, "back", p.wrR)}
       {hold && <g transform={`translate(${f1(aR.c[0])} ${f1(aR.c[1])}) rotate(${f1(hAng(aR, gripR, p.wrR))})`}>{hold}</g>}
       {mid}{wrapG(gripL) && handF(aL, gripL, true, "front", p.wrL)}
-      {!raised && <path d={stroke(cut(aR), AW)} fill={INKC.ink} />}{handF(aR, gripR, false, wrapG(gripR) ? "front" : "all", p.wrR)}
+      {!raised && <><path d={stroke(cut(aR), AW)} fill={INKC.ink} />{W && <Sleeve w={W} q={aR} id={id} />}</>}{handF(aR, gripR, false, wrapG(gripR) ? "front" : "all", p.wrR)}
     </g>
   </g>;
 };

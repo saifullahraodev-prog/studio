@@ -309,6 +309,10 @@ This replaces the "keep the v14/v15 design" part of 4f once the owner approves t
 - **Code:** `engine/stick/ink.tsx` (`<Ink>`), poses from `motion.tsx`, standing with `inkStand()`. Old rigs and old videos are untouched.
 - **Faces** are numbers: `faceAt(t, [[0, "calm"], [40, "shocked"]])` melts one expression into the next.
 - **Other people** use the same stickman with one or two marks: hair, hat, glasses, tie, skirt, skin tone.
+- **Clothes (owner 2026-12-25: "full cloths ... that they realistically have"):** every character wears what their job, year and season call for.
+  `engine/stick/ink-wear.tsx` (`wear` on the kit), casts in `ink-cast.tsx`. Slim cut, so the thin stickman still shows. Typical clothing, not claimed as documented.
+- **Scenes: brighter, closer, deeper.** Saturated daylight, no dark vignette; heroes about half the frame height; hazy far layer, landmark in the middle,
+  heroes, one soft blurred object at the lens. Captions keep y 300-560. Examples: `ink-kf.tsx`.
 - **Checks:** `bash tools/ink-sheets.sh` (sheets), `node tools/ink-feet.mjs` (planted feet must move under 0.8 px per frame).
 
 ## 6. After the voice arrives

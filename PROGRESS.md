@@ -2,6 +2,8 @@
 
 ## Stickbelievable: thin stickman redesign, rig v17 "Ink" (2026-12-25), WAITING FOR OWNER APPROVAL
 - Owner: the original stickman was thinner, bring it back and perfect it. Sheets + 8 s motion test: `docs/stickbelievable/design-v17/`.
+- Owner then asked for full realistic clothes, and brighter, closer, deeper scenes. Shown as stills: `4-wardrobe.png` (Kingfisher + Sully casts)
+  and `5-scenes-before-after.png` (4 Kingfisher shots). Not animated yet, no video changed. Next if approved: rebuild Kingfisher (#27) in this look.
 - Foot-slide check: worst 0.54 px per frame at 1080p. No video uses it yet. If approved: update CLAUDE.md patch rules, then build the next Short on it.
 
 ## Stickbelievable: two reference Shorts analysed (2026-12-25)
