@@ -9,7 +9,10 @@
   until the voice arrives.
 - Storyboard v2 (owner 2026-12-25: "change the tone to war story, add emotion, fix logic"): new sets in `engine/stick/doss-world.tsx` (overcast camp,
   lamp-lit barracks at night, canvas command tent, smoke/fire ridge going dusk -> night (flares) -> dawn), war grades `war`/`warnight` in cine.tsx,
-  seven serious faces in ink.tsx (grim, pain, strain, exhausted, pray, guilt, relief), dirt/sweat/tear on faces; nobody smiles. Stills: `videos/2026-12-27-sb-doss/storyboard/storyboard.png` (`bash tools/doss-board.sh`). Next: owner approval + voice.
+  seven serious faces in ink.tsx (grim, pain, strain, exhausted, pray, guilt, relief), dirt/sweat/tear on faces; nobody smiles.
+- Storyboard v3 (owner 2026-12-25: "add the scene where all 75 are saved, make colours bright, natural"): shot 11 opens on a wide
+  aid station at first light with 75 rescued men (sitting, lying on litters, bandaged) + "ALL 75 SAVED"; clear blue skies, green hills
+  with trees, grassy ground, soft blurred smoke, brighter barracks; shots 11-13 at dawn. Stills: `videos/2026-12-27-sb-doss/storyboard/storyboard.png` (`bash tools/doss-board.sh`). Next: owner approval + voice.
 
 ## Stickbelievable: Kingfisher (#27) rebuilt with the Ink stickman (2026-12-25), RENDERED, READY FOR OWNER REVIEW
 - Owner approved the dressed look ("Rebuild Kingfisher"). All 14 shots redrawn in `engine/stick/kingfisher-ink.tsx`; same voice, same script, same length.

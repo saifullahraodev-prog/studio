@@ -47,10 +47,10 @@ const Hanging: React.FC<{ id: string; x: number; y: number; s: number; t: number
 // ---------------------------------------------------------------- training camp, overcast (1)
 const Camp: React.FC<{ id: string; t: number; g?: number }> = ({ id, t, g = 1400 }) => <g>
   <WFar id={`${id}f`} k="camp"><Sky2 k="camp" id={`${id}s`} t={t} sun={[860, 260]} /><Ridge k="camp" y={1080} /></WFar>
-  <WMid id={`${id}m`} k="camp"><g transform="translate(0 70) scale(1 0.92)"><Barracks y={g} /></g><rect x={-900} y={600} width={2900} height={g - 520} fill="#6E7480" opacity={0.28} />
+  <WMid id={`${id}m`} k="camp"><g transform="translate(0 70) scale(1 0.92)"><Barracks y={g} /></g><rect x={-900} y={600} width={2900} height={g - 520} fill="#A8C0D4" opacity={0.28} />
     {[0, 1, 2, 3, 4].map((i) => { const x = -200 + ((t * 3.2 + i * 230) % 1500), s = 0.72, y = g + 60; return <g key={i}><Ink id={`${id}r${i}`} x={x} y={y} s={s} t={t} kit={GI(i)} pose={{ ...gait((t * 3.2) / s + i * 40, { arms: 0.4 }), tR: [30, -220] }} face="grim" gripR="fist" />
       <g transform={`translate(${x + 30 * s} ${y - 220 * s}) rotate(-74) scale(${s * 0.9})`}><Rifle /></g></g>; })}</WMid>
-  <path d={`M-900 ${g} Q 540 ${g - 30} 2000 ${g} V2700 H-900 Z`} fill="#B5A580" stroke={ink} strokeWidth={5} /><path d={`M-900 ${g + 40} Q 540 ${g + 10} 2000 ${g + 40}`} fill="none" stroke="#9E8E68" strokeWidth={8} opacity={0.7} /></g>;
+  <path d={`M-900 ${g} Q 540 ${g - 30} 2000 ${g} V2700 H-900 Z`} fill="#C8B98A" stroke={ink} strokeWidth={5} /><path d={`M-900 ${g + 40} Q 540 ${g + 10} 2000 ${g + 40}`} fill="none" stroke="#9E8E68" strokeWidth={8} opacity={0.7} /></g>;
 
 // 1. HOOK: an officer shoves a rifle at him in front of the drilling men; his open hands stay open; it drops in the dirt
 const Hook: React.FC<{ t: number; d: number }> = ({ t, d }) => {
@@ -76,7 +76,7 @@ const S2: ShotFn = ({ t, d }) => {
     <g transform="translate(880 1640)"><Crate /></g>
     <Ink id="d2d" x={430} y={G} s={S} t={t} kit={DOSS_CAMP} pose={{ ...inkStand(t, 0.3, { lean: 8 }), tR: [70, -196], tL: [60, -190] }} {...face(t, [[0, "grim"], [m(62), "worried"], [m(96), "pray"]], 2)} look={look} gripR="pinch" gripL="pinch" shadow={false}
       hold={<g transform="translate(16 -4) rotate(-20)"><Bible s={1.2} /></g>} />
-    <NightVeil id="d2" k={0.7} light={[880, 1180]} r={700} />
+    <NightVeil id="d2" k={0.3} light={[880, 1180]} r={700} />
     <Screen><Tag x={60} y={640} k={kk(t, m(78), m(88))} text="'THOU SHALT NOT KILL'" size={38} /></Screen></g>;
 };
 
@@ -94,7 +94,7 @@ const S3: ShotFn = ({ t, d }) => {
     {th.map((t0, i) => { if (t < t0) return null; const b = fly(t, t0, [700, 1360 - i * 30], [-24, -5], { g: 1.1, floor: G - 16, spin: -24, bounce: 0.3 }), hit = t > t0 + 9;
       const p = hit ? fly(t, t0 + 9, [484, 1360 - i * 30 + 10], [4, -2], { g: 1.1, floor: G - 16 - i * 4, spin: 14, bounce: 0.3 }) : b;
       return <g key={i} transform={`translate(${p[0]} ${p[1]}) rotate(${p[2]}) scale(1.6)`}><Boot /></g>; })}
-    <NightVeil id="d3" k={0.75} light={[620, 900]} r={760} />
+    <NightVeil id="d3" k={0.3} light={[620, 900]} r={760} />
     <Screen><Tag x={60} y={640} k={kk(t, m(6), m(14))} text="ARMY MEDIC" size={44} /></Screen></g>;
 };
 
@@ -124,9 +124,9 @@ const S5: ShotFn = ({ t, d }) => {
 // ---------------------------------------------------------------- the ridge (6-13)
 const Battle: React.FC<{ id: string; t: number; k?: SkyK; hy?: number; sun?: V2; fire?: number }> = ({ id, t, k = "war", hy = 1260, sun, fire = 1 }) => <WFar id={`${id}f`} k={k}>
   <Sky2 k={k} id={`${id}s`} t={t} sun={sun} />{fire > 0 && <FireGlow x={600} y={hy - 60} t={t} o={fire} />}<Ridge k={k} y={hy} />
-  <Smoke x={-200} y={hy - 260} k={1.8} t={t} o={0.55} c={k === "night" ? "#30364A" : "#8E8478"} /><Smoke x={900} y={hy - 340} k={2.2} t={t * 0.7} o={0.5} c={k === "night" ? "#2A3044" : "#7E766C"} /></WFar>;
+  <Smoke x={-200} y={hy - 260} k={1.8} t={t} o={0.55} c={k === "night" ? "#5A6C94" : "#D2CCC2"} /><Smoke x={900} y={hy - 340} k={2.2} t={t * 0.7} o={0.5} c={k === "night" ? "#5A6C94" : "#C8C2B8"} /></WFar>;
 const Splinter: React.FC<{ x: number; y: number; k?: number }> = ({ x, y, k = 1 }) => <g transform={`translate(${x} ${y}) scale(${k})`}><path d="M-18 0 L-14 -150 L-4 -190 L2 -160 L10 -200 L14 -150 L20 0 Z" fill="#4E3A26" stroke={ink} strokeWidth={5} strokeLinejoin="round" /><path d="M2 -120 L50 -170" stroke={ink} strokeWidth={10} strokeLinecap="round" /><path d="M2 -120 L50 -170" stroke="#4E3A26" strokeWidth={5} strokeLinecap="round" /></g>;
-const ROCK = "#8E7A60", ROCK2 = "#6A5844";
+const ROCK = "#B8A688", ROCK2 = "#8E7A5E";
 
 // 6. the 400-foot escarpment: men climb cargo nets into fire; tracers overhead, fires beyond the top
 const S6: ShotFn = ({ t, d }) => {
@@ -137,11 +137,11 @@ const S6: ShotFn = ({ t, d }) => {
     <Tracers t={t} y={640} />
     <Blast x={760} y={top - 30} t={t} t0={m(36)} s={0.8} /><Blast x={1040} y={top - 60} t={t} t0={m(96)} s={0.9} />
     <Cliff fx={fx} top={top} bottom={bot} lean={lean} net t={t} c={ROCK} c2={ROCK2} />
-    <Smoke x={700} y={top - 60} k={1.1} t={t} o={0.85} c="#7A7268" />
-    <path d={`M-900 ${bot} Q 400 ${bot - 20} 2000 ${bot + 10} V2700 H-900 Z`} fill="#6E5E44" stroke={ink} strokeWidth={6} />
+    <Smoke x={700} y={top - 60} k={1.1} t={t} o={0.85} c="#D8D2C8" />
+    <path d={`M-900 ${bot} Q 400 ${bot - 20} 2000 ${bot + 10} V2700 H-900 Z`} fill="#9C9468" stroke={ink} strokeWidth={6} />
     {climber(0, GI(0), 1250, "scared")}{climber(2, DOSS, 1800, "grim")}
     <Ash t={t} />
-    <WNear id="d6n"><Smoke x={-120} y={2000} k={2.2} t={t} o={0.7} c="#6E665C" /></WNear>
+    <WNear id="d6n"><Smoke x={-120} y={2000} k={2.2} t={t} o={0.7} c="#CFC9BE" /></WNear>
     <Screen><Tag x={60} y={640} k={kk(t, m(14), m(24))} text="OKINAWA · MAY 1945" size={40} /></Screen></g>;
 };
 
@@ -159,7 +159,7 @@ const S7: ShotFn = ({ t, d }) => {
     <Lying id="d7a" x={470} y={1700} s={1.3} t={t} kit={GI(1)} f="pain" up={6} pose={{ armR: [160, 10] }} ph={1} />
     <Ink id="d7d" x={150} y={1720} s={1.6} t={t} kit={DOSS} pose={{ ...inkStand(t, 0.3, { lean: 30, hipY: -70 }), footR: [40, 0], footL: [-30, 0], tR: [120, -90], tL: [104, -80] }} {...face(t, [[0, "worried"], [m(70), "grim"]], 2)} look={[8, 7]} gripR="open" gripL="open" shadow={false} headProp={<Grime look={[8, 7]} sweat={0.7} />} />
     <Ash t={t} /><Embers t={t} n={18} />
-    <WNear id="d7n"><Smoke x={900} y={2050} k={2} t={t} o={0.6} c="#6E665C" /></WNear>
+    <WNear id="d7n"><Smoke x={900} y={2050} k={2} t={t} o={0.6} c="#CFC9BE" /></WNear>
     <Screen><Bubble x={420} y={1150} k={popS(t, m(58)) * 0.42 * (1 - kk(t, m(118), m(128)))} tx={60} ty={260}><Tx x={0} y={24} size={96} w={900}>MEDIC!</Tx></Bubble>
       <Tag x={560} y={640} k={kk(t, m(70), m(80))} text="75 WOUNDED LEFT" size={40} /></Screen></g>;
 };
@@ -176,10 +176,10 @@ const S8: ShotFn = ({ t, d }) => {
     <Ink id="d8d" x={edge - 170} y={G} s={2.2} t={t} kit={DOSS} pose={{ ...inkStand(t, 0.3, { lean: 18, hipY: -46 }), tR: [74, -180], tL: [52, -160] }} {...face(t, [[0, "scared"], [m(36), "grim"]], 2)} look={look} gripR="fist" gripL="pinch" shadow={false} hold={<g transform="translate(10 6) rotate(70)"><Coil s={0.8} /></g>} headProp={<Grime look={look} sweat={1} />} />
     <Lying id="d8a" x={430} y={1720} s={1.6} t={t} kit={GI(1)} f="pain" up={8} ph={1} />
     <Ash t={t} />
-    <WNear id="d8n"><Smoke x={-80} y={2050} k={2} t={t} o={0.6} c="#6E665C" /></WNear>
+    <WNear id="d8n"><Smoke x={-80} y={2050} k={2} t={t} o={0.6} c="#CFC9BE" /></WNear>
     <Screen><Tag x={60} y={640} k={kk(t, m(30), m(40))} text="NOT ENOUGH ROPE" size={42} /></Screen></g>; }
   const u = t - q, k = Math.min(1, u / 30), k2 = kk(u, 14, 36), cx = 540, cy = 1180;
-  return <g><WDefs /><Battle id="d8c" t={t} hy={1500} sun={[860, 700]} /><rect x={-900} y={1500} width={2900} height={1300} fill="#6E5E44" />
+  return <g><WDefs /><Battle id="d8c" t={t} hy={1500} sun={[860, 700]} /><rect x={-900} y={1500} width={2900} height={1300} fill="#9C9468" />
     <Rope d={`M${cx - 30} 2300 Q ${cx - 40} 1700 ${cx - 14} 1330`} w={16} /><Rope d={`M${cx + 30} 2300 Q ${cx + 40} 1700 ${cx + 14} 1330`} w={16} />
     <Rope d={`M${cx - 14} 1330 C ${cx - 220 * k} ${cy - 20} ${cx - 260 * k} ${cy - 300 * k} ${cx - 40} ${cy - 250 * k} C ${cx} ${cy - 220 * k} ${cx} ${cy - 60} ${cx} 1330`} w={16} />
     <Rope d={`M${cx + 14} 1330 C ${cx + 220 * k2} ${cy - 10} ${cx + 270 * k2} ${cy - 290 * k2} ${cx + 40} ${cy - 250 * k2} C ${cx} ${cy - 220 * k2} ${cx} ${cy - 60} ${cx} 1330`} w={16} />
@@ -198,11 +198,11 @@ const S9: ShotFn = ({ t, d }) => {
   const dp: InkPose = { ...inkStand(t, 0.2, { lean: -14, hipY: -14 }), footR: [40, 0], footL: [-46, 0], tR: [88 + pull * 0.4, -210], tL: [56 + pull * 0.4, -196] };
   const hx = 330 + 2.1 * 80, hy = G - 2.1 * 205;
   return <g><WDefs /><Battle id="d9" t={t} hy={1700} sun={[860, 900]} k="dusk" fire={0.7} />
-    <Smoke x={980} y={1900} k={1.6} t={t} o={0.7} c="#5E5250" />
+    <Smoke x={980} y={1900} k={1.6} t={t} o={0.7} c="#C8BEB4" />
     <Hanging id="d9m" x={mx + 30} y={my} s={1.75} t={t} kit={GI(2)} keys={[[0, "scared"], [m(60), "pain"]]} />
     <Rope d={`M${mx + 30 - 70 * 1.75} ${my - 1.75 * 360} L${edge + 8} ${G + 6}`} w={9} />
-    <path d={`M-900 ${G} Q 200 ${G - 20} ${edge} ${G} L${edge + 30} 2700 H-900 Z`} fill="#6E5E44" stroke={ink} strokeWidth={6} strokeLinejoin="round" /><path d={`M${edge} ${G} L${edge + 30} 2700 H${edge - 150} Z`} fill="#000" opacity={0.2} />
-    {[[180, 1640], [430, 1760], [260, 1900]].map(([x, y]) => <path key={x} d={`M${x} ${y} l 60 -14 l 40 20 l -70 10 Z`} fill="#8E7A60" stroke={ink} strokeWidth={4} />)}
+    <path d={`M-900 ${G} Q 200 ${G - 20} ${edge} ${G} L${edge + 30} 2700 H-900 Z`} fill="#9C9468" stroke={ink} strokeWidth={6} strokeLinejoin="round" /><path d={`M${edge} ${G} L${edge + 30} 2700 H${edge - 150} Z`} fill="#000" opacity={0.2} />
+    {[[180, 1640], [430, 1760], [260, 1900]].map(([x, y]) => <path key={x} d={`M${x} ${y} l 60 -14 l 40 20 l -70 10 Z`} fill="#B8A688" stroke={ink} strokeWidth={4} />)}
     <g transform={`translate(120 ${G + 4})`}><Stump s={1.3} /></g>
     <Rope d={`M${edge + 8} ${G + 4} L${hx} ${hy}`} w={9} /><Rope d={`M${hx - 20} ${hy + 6} Q 300 ${G - 200} 168 ${G - 72} Q 120 ${G - 52} 80 ${G - 78}`} w={9} />
     <Shade x={330} y={G} rx={150} />
@@ -216,7 +216,7 @@ const S10: ShotFn = ({ t, d }) => {
   const m = mk(9, d), G = 1520, k = t / d, half = d / 2, ph = Math.floor(t / half), dx = lerp(860, 220, (t % half) / half), S = 1.85, n = Math.round(lerp(1, 62, Math.min(1, t / m(76))));
   const pose: InkPose = { ...gait((860 - dx) / S, { lean: 14 }), lean: 22, tR: [-24, -236], tL: [-14, -228] }, lx = dx + 70, ly = G + 34, look: V2 = [9, 4];
   return <g><WDefs /><Battle id="d10" t={t} k={k < 0.5 ? "dusk" : "night"} hy={1290} sun={[lerp(860, 300, k), lerp(820, 600, k)]} fire={1} />
-    <Mud g={G} t={t} c="#5E5038" /><Splinter x={980} y={G + 10} k={1.1} />
+    <Mud g={G} t={t} c="#9A9060" /><Splinter x={980} y={G + 10} k={1.1} />
     {k > 0.45 && <Flare x={700} y={400} t={t - half} />}
     <g transform={`translate(${lx} ${ly}) rotate(-3)`}><Poncho w={560} /></g>
     <Lying id="d10m" x={lx + 560} y={ly - 6} s={1.4} t={t} kit={GI(ph + 5)} f="pain" up={-3} band />
@@ -227,36 +227,52 @@ const S10: ShotFn = ({ t, d }) => {
     <Screen><Tag x={60} y={640} k={kk(t, m(6), m(14))} text="12 HOURS" size={46} /><CounterAt v={n} t={t} pop={-99} /></Screen></g>;
 };
 
-// 11. night at the foot of the cliff, by a lantern: the rescued men; the one who threw the boots looks up to where the medic is still
-// lowering men; a tear
+// 11. first light at the foot of the cliff: ALL 75 men he brought down, seventy-five figures, sitting, lying on litters, bandaged; the counter
+// reaches 75. Then closer: the man who threw the boots looks up at the cliff; a tear.
+const S11_CUT = 0.56;
+type Seat = { x: number; y: number; s: number; kind: "sit" | "lie" | "stand"; f: InkExpr; flip: boolean; band: boolean; n: number };
+const SEATS: Seat[] = (() => { const out: Seat[] = []; const fs: InkExpr[] = ["exhausted", "pain", "relief", "sad", "worried", "grim"];
+  const row = (n: number, y: number, s: number, x0: number, x1: number, kind: Seat["kind"], off: number) => { for (let i = 0; i < n; i++) { const k = out.length;
+    out.push({ x: x0 + ((x1 - x0) * (i + ((k * 7) % 5) * 0.12)) / n, y: y + ((k * 37) % 3) * 10 * s, s, kind: kind === "sit" && k % 9 === 4 ? "stand" : kind, f: fs[(k * 5 + off) % fs.length], flip: k % 3 === 1, band: k % 4 !== 2, n: k }); } };
+  row(30, 1505, 0.4, -40, 860, "sit", 0); row(22, 1610, 0.56, -60, 900, "sit", 1); row(13, 1770, 0.78, -80, 960, "sit", 2); row(6, 1920, 0.82, -30, 1120, "lie", 3); row(4, 1800, 0.8, 120, 1100, "stand", 4);
+  return out.sort((a, b) => a.y - b.y); })();
+const Crowd: React.FC<{ t: number; show: number }> = ({ t, show }) => <g>{SEATS.map((p) => { if (p.n >= show) return null; const look: V2 = p.kind === "stand" ? [6, 2] : [p.flip ? -4 : 5, 3];
+  if (p.kind === "lie") return <g key={p.n}><g transform={`translate(${p.x - 180 * p.s} ${p.y + 6}) scale(${p.s})`}><path d="M-20 0 H460" stroke={ink} strokeWidth={14} strokeLinecap="round" /><path d="M-20 0 H460" stroke="#9A7A4A" strokeWidth={8} strokeLinecap="round" /><rect x={0} y={-12} width={440} height={14} fill="#8A9260" stroke={ink} strokeWidth={4} /></g>
+    <Lying id={`c11${p.n}`} x={p.x + 60 * p.s} y={p.y - 4} s={p.s} t={t} kit={GI(p.n)} f={p.f} up={4} ph={p.n} band={p.band} /></g>;
+  const pose: InkPose = p.kind === "stand" ? inkStand(t, p.n, { armR: [-6, 14], armL: [6, 14] }) : { ...inkStand(t, p.n, { hipY: -96, armR: [40, 70], armL: [30, 80], lean: 8 }), footR: [64, 0], footL: [56, -2] };
+  return <g key={p.n}><Shade x={p.x} y={p.y} rx={110 * p.s} /><Ink id={`c11${p.n}`} x={p.x} y={p.y} s={p.s} t={t} flip={p.flip} kit={GI(p.n)} pose={pose} {...face(t, [[0, p.f]], p.n)} look={look} shadow={false} headProp={<Grime band={p.band} look={look} />} /></g>; })}</g>;
 const S11: ShotFn = ({ t, d }) => {
-  const m = mk(10, d), G = 1720, n = Math.round(lerp(62, 75, kk(t, m(4), m(40)))), done = m(42), look: V2 = t > m(46) ? [9, -9] : [5, 3];
+  const m = mk(10, d), q = d * S11_CUT, show = Math.round(lerp(62, 75, kk(t, m(4), m(40)))), done = m(42);
+  if (t < q) return <g><WDefs /><Battle id="d11" t={t} k="dawn" hy={1300} sun={[180, 1040]} fire={0} />
+    <Cliff fx={880} top={640} bottom={1500} lean={-50} t={t} c="#B8A688" c2="#8E7A5E" />
+    <g transform="translate(910 640) scale(0.36)"><Ink id="d11t" x={0} y={0} s={1} t={t} kit={DOSS} pose={{ ...inkStand(t, 0.4, { lean: 30, hipY: -30 }), tR: [104, -110], tL: [94, -100] }} face="exhausted" gripR="fist" gripL="fist" shadow={false} /></g>
+    <Rope d={`M950 602 Q ${930 + 4 * sn(t * 0.06)} 1000 916 1480`} w={6} />
+    <path d={`M-900 1480 Q 400 1460 2000 1490 V2700 H-900 Z`} fill="#A6A46A" stroke={ink} strokeWidth={6} />
+    <path d="M-900 1490 Q 400 1470 2000 1500 V1540 Q 400 1510 -900 1530 Z" fill="#8AA854" opacity={0.6} />
+    <Crowd t={t} show={show} />
+    <Ash t={t} n={8} />
+    <Screen><CounterAt v={show} t={t} pop={done} /><Burst x={460} y={760} s={popS(t, done) * 0.6} text="ALL 75 SAVED" size={96} rot={-5} fill="#FFFFFF" color={RED} /></Screen></g>;
+  const G = 1720, look: V2 = t > q + 16 ? [9, -9] : [5, 3];
   const sit = (ph: number, o: Partial<{ armR: V2; armL: V2 }> = {}): InkPose => ({ ...inkStand(t, ph, { hipY: -96, armR: [40, 70], armL: [30, 80], lean: 8, ...o }), footR: [64, 0], footL: [56, -2] });
-  const tiny = lerp(560, 700, kk(t, 0, d));
-  return <g><WDefs /><Battle id="d11" t={t} k="night" hy={1300} sun={[200, 380]} fire={0.6} />
-    <Cliff fx={820} top={520} bottom={G} lean={-60} t={t} c="#4E4438" c2="#3A322A" />
-    <g transform="translate(856 520) scale(0.42)"><Ink id="d11t" x={0} y={0} s={1} t={t} kit={DOSS} pose={{ ...inkStand(t, 0.4, { lean: 30, hipY: -30 }), tR: [104, -110], tL: [94, -100] }} face="strain" gripR="fist" gripL="fist" shadow={false} /></g>
-    <Rope d={`M900 476 Q ${880 + 6 * sn(t * 0.06)} 900 870 ${tiny}`} w={6} /><g transform={`translate(880 ${tiny + 110}) scale(0.4)`}><Hanging id="d11h" x={0} y={0} s={1} t={t} kit={GI(8)} keys={[[0, "pain"]]} /></g>
-    <path d={`M-900 ${G} Q 400 ${G - 20} 2000 ${G + 10} V2700 H-900 Z`} fill="#4E4630" stroke={ink} strokeWidth={6} />
-    <g transform={`translate(470 ${G + 120})`}><Lantern t={t} /></g>
+  return <g><WDefs /><Battle id="d11b" t={t} k="dawn" hy={1300} sun={[200, 1000]} fire={0} />
+    <Cliff fx={820} top={520} bottom={G} lean={-60} t={t} c="#B8A688" c2="#8E7A5E" />
+    <path d={`M-900 ${G} Q 400 ${G - 20} 2000 ${G + 10} V2700 H-900 Z`} fill="#A6A46A" stroke={ink} strokeWidth={6} />
     <Ink id="d11c" x={230} y={G + 60} s={1.7} t={t} kit={GI(7)} pose={sit(1)} {...face(t, [[0, "exhausted"]], 2)} look={[6, 2]} shadow={false} headProp={<Grime band look={[6, 2]} />} />
     <Shade x={680} y={G + 190} rx={160} />
-    <Ink id="d11b" x={680} y={G + 190} s={2.2} t={t} kit={BULLY_HELMET} pose={sit(3, { armL: [20, 90] })} {...face(t, [[0, "exhausted"], [m(48), "guilt"], [m(84), "sad"]], 3)} look={look} shadow={false} headProp={<Grime look={look} tear={kk(t, m(70), m(110))} />} />
-    <NightVeil id="d11" k={0.9} light={[470, G + 60]} r={620} />
-    <Screen><CounterAt v={n} t={t} pop={done} /><Burst x={540} y={760} s={popS(t, done) * 0.6 * (1 - kk(t, m(70), m(80)))} text="75 MEN" size={110} rot={-5} fill="#FFFFFF" color={RED} /></Screen></g>;
+    <Ink id="d11bb" x={680} y={G + 190} s={2.2} t={t} kit={BULLY_HELMET} pose={sit(3, { armL: [20, 90] })} {...face(t, [[0, "exhausted"], [q + 12, "guilt"], [m(96), "sad"]], 3)} look={look} shadow={false} headProp={<Grime look={look} tear={kk(t, q + 30, q + 60)} />} />
+    <Screen><CounterAt v={75} t={t} pop={-99} /></Screen></g>;
 };
 
-// 12. under a flare: the captain who wanted him gone hangs in the loops and looks up at the medic lowering him
+// 12. first light: the captain who wanted him gone hangs in the loops and looks up at the medic lowering him
 const S12: ShotFn = ({ t, d }) => {
   const m = mk(11, d), E = 1320, wall = 420, cy = lerp(2110, 2210, kk(t, 0, d)), cx = 640, look: V2 = [6, 9];
-  return <g><WDefs /><Battle id="d12" t={t} k="night" hy={1700} sun={[860, 300]} fire={0.5} />
-    <Flare x={820} y={260} t={t} /><Smoke x={900} y={1700} k={1.4} t={t} o={0.6} c="#2E3448" />
-    <path d={`M-900 ${E} H${wall} L${wall + 30} 2700 H-900 Z`} fill="#5E5040" stroke={ink} strokeWidth={7} strokeLinejoin="round" />
-    {[1450, 1700, 1980, 2240].map((y, i) => <path key={y} d={`M${wall + 6 * (i % 2)} ${y} q -160 -20 -420 0`} fill="none" stroke="#463C30" strokeWidth={7} strokeLinecap="round" />)}
+  return <g><WDefs /><Battle id="d12" t={t} k="dawn" hy={1700} sun={[860, 1300]} fire={0} />
+    <Smoke x={900} y={1700} k={1.4} t={t} o={0.4} c="#E0D6CC" />
+    <path d={`M-900 ${E} H${wall} L${wall + 30} 2700 H-900 Z`} fill="#A89676" stroke={ink} strokeWidth={7} strokeLinejoin="round" />
+    {[1450, 1700, 1980, 2240].map((y, i) => <path key={y} d={`M${wall + 6 * (i % 2)} ${y} q -160 -20 -420 0`} fill="none" stroke="#867458" strokeWidth={7} strokeLinecap="round" />)}
     <Rope d={`M${wall + 76} ${E + 70} Q ${cx - 10} ${E + 300} ${cx + 30 - 70 * 2.15} ${cy - 2.15 * 360}`} w={9} />
     <Hanging id="d12c" x={cx + 30} y={cy} s={2.15} t={t} kit={GLOVER} keys={[[0, "shocked"], [m(40), "worried"], [m(76), "relief"]]} look={[-5, -9]} />
     <Ink id="d12d" x={wall - 120} y={E} s={1.8} t={t} kit={DOSS} pose={{ ...inkStand(t, 0.4, { lean: 36, hipY: -36 }), tR: [104, -118], tL: [94, -104] }} {...face(t, [[0, "strain"], [m(70), "exhausted"]], 2)} look={look} gripR="fist" gripL="fist" shadow={false} headProp={<Grime look={look} sweat={1} k={1.2} />} />
-    <NightVeil id="d12" k={0.75} light={[820, 500]} r={900} />
     <Screen><Tag x={600} y={640} k={kk(t, m(8), m(16))} text="HIS CAPTAIN" size={42} /><CounterAt v={75} t={t} pop={-99} /></Screen></g>;
 };
 
@@ -265,11 +281,11 @@ const S13_CUT = 0.5, LOOP_AT = 0.86;
 const S13: ShotFn = ({ t, d }) => {
   const m = mk(12, d), u = t / d, mix = kk(u, LOOP_AT, 0.99), q = d * S13_CUT, G = 1560, look: V2 = [6, 8];
   const wide = <g><WDefs /><Battle id="d13" t={t} k="dawn" hy={1360} sun={[860, 1000]} fire={0.25} />
-    <Mud g={G} t={t} edge={900} c="#6A5C44" /><g transform={`translate(700 ${G + 4})`}><Coil s={1.1} /></g>
+    <Mud g={G} t={t} edge={900} c="#A0966A" /><g transform={`translate(700 ${G + 4})`}><Coil s={1.1} /></g>
     <Shade x={480} y={G + 6} rx={140} />
     <Ink id="d13d" x={480} y={G + 6} s={2.2} t={t} kit={DOSS} pose={{ ...inkStand(t, 0.2, { hipY: -96, lean: 18, tilt: 8 }), footR: [70, 0], footL: [60, -2], tR: [64, -150], tL: [52, -140] }} {...face(t, [[0, "exhausted"], [m(36), "sad"]], 2)} look={look} gripR="open" gripL="open" shadow={false} headProp={<Grime look={look} k={1.3} />} />
     <Ash t={t} n={12} /></g>;
-  const hands = <g><WDefs /><Battle id="d13h" t={t} k="dawn" hy={1700} sun={[860, 1200]} fire={0.2} /><rect x={-900} y={1640} width={2900} height={1100} fill="#5E5240" />
+  const hands = <g><WDefs /><Battle id="d13h" t={t} k="dawn" hy={1700} sun={[860, 1200]} fire={0.2} /><rect x={-900} y={1640} width={2900} height={1100} fill="#9A8E66" />
     {([[-1, 360, 1360, -78], [1, 720, 1360, -102]] as [number, number, number, number][]).map(([sd, x, y, a]) => <g key={sd}><path d={`M${sd < 0 ? 60 : 1020} 2300 L${x} ${y + 60}`} stroke={ink} strokeWidth={96} strokeLinecap="round" /><path d={`M${sd < 0 ? 60 : 1020} 2300 L${x} ${y + 60}`} stroke="#6E704A" strokeWidth={84} strokeLinecap="round" />
       <g transform={`translate(${x} ${y}) rotate(${a + 2 * sn(t * 0.08 + sd)}) scale(6)`}><InkHand grip="open" th={-sd} c="#E2D8C6" /></g>
       <g fill="#4A3A28" opacity={0.35}><ellipse cx={x + sd * 10} cy={y - 40} rx={22} ry={10} /><ellipse cx={x - sd * 20} cy={y - 90} rx={12} ry={6} /></g></g>)}
@@ -279,7 +295,7 @@ const S13: ShotFn = ({ t, d }) => {
     {mix < 1 && <Screen><text x={540} y={880} fontFamily={fontFamily} fontWeight={700} fontSize={260 * popS(t, m(96))} textAnchor="middle" fill={RED} stroke={ink} strokeWidth={22} paintOrder="stroke fill" strokeLinejoin="round" opacity={1 - mix}>?</text></Screen>}</g>;
 };
 
-const LIGHTS: Light[] = ["day", "lamp", "lamp", "interior", "interior", "war", "war", "war", "war", "war", "warnight", "warnight", "dawn"];
+const LIGHTS: Light[] = ["bright", "interior", "interior", "interior", "interior", "war", "war", "war", "war", "war", "dawn", "dawn", "dawn"];
 export const DOSS_SHOTS: { fn: ShotFn; light?: Light }[] = [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13].map((fn, i) => ({ fn, light: LIGHTS[i] }));
 type K5 = [number, number, number, number, number];
 const C = (kr: K5[], hits: number[] = [], glide = false): Cam => ({ f0: [540, 960], z0: 1, z1: 1, v7: true, v8: true, smooth: true, cleanCuts: true, kr, whips: [], hits, glide } as Cam);
@@ -294,7 +310,7 @@ export const DOSS_CAMS: Cam[] = [
   C([[0, 600, 1000, 1.02, 0], [S8_CUT - 0.0045, 640, 1060, 1.08, 0], [S8_CUT, 540, 1180, 1.0, 0], [1, 540, 1200, 1.06, 0]]),
   C([[0, 420, 1000, 1.08, 0], [0.45, 520, 1120, 1.02, 0], [1, 540, 1040, 1.0, 0]], [], true),
   C([[0, 520, 1040, 1.0, 0], [1, 560, 1060, 1.04, 0]]),
-  C([[0, 560, 1000, 1.0, 0], [1, 600, 1080, 1.06, 0]], [0.36]),
+  C([[0, 540, 1080, 1.0, 0], [S11_CUT - 0.0045, 540, 1120, 1.04, 0], [S11_CUT, 600, 1040, 1.02, 0], [1, 620, 1100, 1.08, 0]], [0.36]),
   C([[0, 540, 1240, 1.04, 0], [1, 520, 1200, 1.0, 0]], [], true),
   C([[0, 520, 1100, 1.0, 0], [S13_CUT - 0.0045, 500, 1160, 1.06, 0], [S13_CUT, 540, 1180, 1.0, 0], [LOOP_AT, 540, 1220, 1.06, 0], [1, 540, 1380, 1.3, 0]]),
 ];

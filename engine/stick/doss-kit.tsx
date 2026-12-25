@@ -60,9 +60,9 @@ export const Pole: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t })
 
 // ---------- battle ----------
 // a drifting cloud of smoke; puffs swell and rise slowly
-export const Smoke: React.FC<{ x: number; y: number; k?: number; t: number; c?: string; o?: number; n?: number }> = ({ x, y, k = 1, t, c = "#D9D4CB", o = 0.9, n = 6 }) => <g transform={`translate(${x + t * 0.5} ${y}) scale(${k})`} opacity={o}>
+export const Smoke: React.FC<{ x: number; y: number; k?: number; t: number; c?: string; o?: number; n?: number }> = ({ x, y, k = 1, t, c = "#D9D4CB", o = 0.9, n = 6 }) => <g transform={`translate(${x + t * 0.5} ${y}) scale(${k})`} opacity={o} filter="url(#wb18)">
   {Array.from({ length: n }).map((_, i) => { const a = (i * 137) % 360, r = 70 + ((i * 53) % 60), px = Math.cos((a * Math.PI) / 180) * 90 + 6 * sn(t * 0.03 + i), py = Math.sin((a * Math.PI) / 180) * 40 - ((t * 0.4 + i * 30) % 120) * 0.3;
-    return <g key={i}><circle cx={px} cy={py} r={r * (1 + 0.04 * sn(t * 0.05 + i))} fill={c} /><circle cx={px - r * 0.25} cy={py - r * 0.3} r={r * 0.55} fill="#fff" opacity={0.3} /></g>; })}</g>;
+    return <g key={i}><circle cx={px} cy={py} r={r * (1 + 0.04 * sn(t * 0.05 + i))} fill={c} /><circle cx={px - r * 0.25} cy={py - r * 0.3} r={r * 0.55} fill="#fff" opacity={0.18} /></g>; })}</g>;
 // a shell burst far off: a white-yellow flash, then a grey puff that grows; clods of earth fly out (no fire red)
 export const Blast: React.FC<{ x: number; y: number; t: number; t0: number; s?: number }> = ({ x, y, t, t0, s = 1 }) => { const q = t - t0; if (q < 0 || q > 90) return null;
   const f = Math.max(0, 1 - q / 7), p = Math.min(1, q / 22);

@@ -22,8 +22,8 @@ export const LIGHT: Record<Light, { sky: [string, string, string]; haze: string;
   // Ink look (2026-12-25): full-colour daylight, no dark corners
   bright: { sky: ["#2E9BEA", "#A5DDFB", "#F2FBFF"], haze: "#CDEBFF", tint: "#FFF0C8", tintOp: 0.08, vign: 0.03 },
   // war story (Short #28): dusty warm grade + heavy corners; night battle: cold blue
-  war: { sky: ["#5E5A58", "#A8957C", "#DDBF92"], haze: "#B8A68C", tint: "#D9A066", tintOp: 0.26, vign: 0.46 },
-  warnight: { sky: ["#0B1020", "#1A2440", "#2E3756"], haze: "#2A3350", tint: "#5A72A8", tintOp: 0.3, vign: 0.58 },
+  war: { sky: ["#5D97CF", "#B9D2E0", "#F4E2BC"], haze: "#D6DCD6", tint: "#FFE2B0", tintOp: 0.12, vign: 0.14 },
+  warnight: { sky: ["#24417A", "#4A69A4", "#8098C4"], haze: "#5A74A6", tint: "#9AB4F0", tintOp: 0.14, vign: 0.22 },
 };
 
 export const Sky: React.FC<{ l: Light; id?: string }> = ({ l, id = "sky" }) => {
