@@ -75,21 +75,21 @@ def mg(t, g, i=0, p=.4, fc=1900):                     # the tower's MG, distant 
 SHELL = O_FD + 0.75                                   # 37.52: the shell that "kills" him
 bus(BG)
 # ---------------- the war bed: far rumble + the tower's MG pressing on them, never on top of the lead sound
-war(0, SHELL, [(0, 0), (.08, .26), (2.7, .24), (3.4, .14), (9.6, .11), (12.6, .14), (13.0, .24), (24.0, .22), (29.0, .24), (31.8, .20), (SHELL - .05, .20), (SHELL, 0)], 2)
+war(0, SHELL, [(0, 0), (.08, .18), (2.7, .16), (3.4, .08), (9.6, .07), (12.6, .12), (13.0, .24), (24.0, .22), (29.0, .24), (31.8, .20), (SHELL - .05, .20), (SHELL, 0)], 2)
 t, i = .05, 0
 while t < O_GR + 4.86:                                # the MG keeps hammering until the grenade takes the tower
     q = t < O_LET + .4 or O_LOCK - .3 < t                   # quieter while he reads
-    mg(t, (.40 if q else .17) * (1.15 if t > O_CH else 1), i, .45 * (-1) ** i, 1900 if q else 900); t += 1.05 if q else 1.6; i += 1
+    mg(t, (.24 if t < O_LET + .4 else .40 if q else .08) * (1.15 if t > O_CH else 1), i, .45 * (-1) ** i, 1900 if q else 800); t += 1.05 if q else 2.2; i += 1
 
 # ---------------- hook (0-2.77): rounds overhead, three hits on the rim, everyone ducks
-for h, p, pn in ((-2.45, 1.0, .5), (-1.7, .95, -.55), (-0.95, .55, .15)): rim(O_LET + h, p, pn)
-for tw in (.15, .55, 1.3, 2.05, 2.5): whiz(tw, .14)
+for h, p, pn in ((-2.45, .75, .5), (-1.7, .62, -.55), (-0.95, .38, .15)): rim(O_LET + h, p, pn)
+for tw in (.55, 2.05): whiz(tw, .09)
 # ---------------- 1 letter (2.77-12.97): the battle thins around him; paper; the photo; the line
-for h, p in ((0.35, .7), (1.25, .55), (2.1, .45), (3.3, .35), (4.9, .25), (6.6, .2), (8.4, .2)): rim(O_LET + h, p, .55 * (-1) ** int(h * 3))
+for h, p in ((0.35, .45), (2.1, .28), (6.6, .14)): rim(O_LET + h, p, .55 * (-1) ** int(h * 3))
 L = O_LET
-clip("cloth", L + 2.8, .4, .5, .2); clip("envelope", L + 3.25, .5, .7); clip("paper", L + 4.55, .35, .9, .1)
-clip("glass_slide", L + 4.95, .45, .25, fc=3000); clip("paper", L + 6.95, .5, .6, .4)
-heart(L + 5.0, 4.8, .9, 1.2, 1.0)                     # the photo: his heart comes up under the music
+clip("envelope", L + 3.25, .5, .5); clip("paper", L + 4.55, .35, .55, .1)
+clip("paper", L + 6.95, .5, .35, .4)
+heart(L + 5.0, 4.8, .6, 1.2, 1.0)                     # the photo: his heart comes up under the music
 swell(O_LOCK, .55, 1.9)                               # pulls into the drop
 # ---------------- 2 lock-in (12.97-18.67): the drop; letter away, rifle, mag, bolt, the grab, the climb
 K = O_LOCK
@@ -107,7 +107,7 @@ for s in (0.12, 0.59, 1.06): rifle(C + s, .75, .15)
 clip("drag_dirt", C + 1.5, .4, .7, .3); clip("tool_clank", C + 1.62, .25, .35, fc=1200)
 for tw in (1.8, 2.05, 2.25): whiz(C + tw, .18)
 for s in (2.55, 3.02): rifle(C + s, .8, .1)
-clip("light_switch", C + 3.5, .2, .9, fc=4000)        # empty
+clip("ratchet", C + 3.5, .08, .28, .1, fc=2600, fo=.03)   # empty: a small dry click (v2, owner: v1 too loud)
 clip("run_steps", C + 3.85, .4, .45, 1.2)
 keep = cur[0]; bus(HERO); put(low(snd("punch_hit"), 1500), C + 4.22, 1.0); put(BOOM, C + 4.22, .4); bus(keep)
 clip("body_fall", C + 4.55, .7, .55, fc=1800)
@@ -150,19 +150,18 @@ ring = ring[:, None] * env(N, [(0, 0), (SHELL + .15, 0), (SHELL + .7, 1), (O_FD 
 bus(HERO); cry = snd("baby_cry")[:int(4.2 * SR)]; put(low(cry, 2500) * env(len(cry), [(0, 0), (.6, .6), (2.6, 1), (3.6, .6), (4.2, 0)]), O_FD + 7.25, .55); bus(BG)
 # ---------------- 7 hospital (45.27-57.77): room tone, the doors, the chair, his cane, the cane drop, the hug
 E = O_END
-bed("office_room", E + .1, TOTAL - .2, .30, 1.4, 1.6)
-clip("door_open", E + 1.25, .9, .55); clip("chair_creak", E + 1.9, 1.6, .25, fc=3000)
-clip("footsteps_indoor", E + 1.9, 2.2, .3); clip("door_close", E + 6.0, .9, .4)
-clip("exhale_soft", E + 2.5, .8, .45)                 # he sees them
-clip("chair_creak", E + 4.3, .6, .35); clip("cloth", E + 4.0, .5, .4)
+bed("office_room", E + .1, TOTAL - .2, .16, 1.4, 1.6)
+clip("door_open", E + 1.25, .9, .38)
+clip("door_close", E + 6.0, .9, .25)
+clip("cloth", E + 4.3, .5, .25)
 step, k = E + 5.75, 0                                 # the limp: uneven, faster and faster, the cane tap on the good side
 while step < E + 8.0:
-    clip("footsteps_indoor", step, .28, .5 if k % 2 else .32, .3 + .3 * (k % 3))
-    if step < E + 7.1 and k % 2 == 0: clip("tool_clank", step + .05, .12, .22, fc=2500)
+    clip("footsteps_indoor", step, .28, .30 if k % 2 else .20, .3 + .3 * (k % 3))
+    if step < E + 7.1 and k % 2 == 0: clip("tool_clank", step + .05, .1, .10, fc=2000)
     step += max(.34, .62 - .05 * k) + (.08 if k % 2 else 0); k += 1
-clip("tool_clank", E + 7.52, .3, .5, fc=1800); clip("tool_clank", E + 7.7, .25, .25, .1, fc=1500)   # the cane hits the floor
-clip("cloth", E + 8.05, .6, .6); clip("body_fall", E + 8.45, .5, .25, fc=900)                    # down on his knees
-clip("cloth", E + 8.6, .8, .55, .3); clip("baby_coo", E + 9.7, 1.4, .35)
+clip("tool_clank", E + 7.52, .3, .30, fc=1600)   # the cane hits the floor
+clip("cloth", E + 8.05, .6, .35)                    # down on his knees
+clip("baby_coo", E + 9.7, 1.4, .22)
 
 # background hush under the big hits
 g = np.ones(N)
@@ -184,8 +183,8 @@ if has:
     lay(0, S0, SHELL + .03, .05, .04)                   # cut dead on the shell
     # the hospital: the soft part again (song 30.10), one bar repeated so it ends before the next drop
     lay(E + .7, 30.10, E + .7 + 3.37 + .06, .6, .12); lay(E + .7 + 3.37 - .06, 31.595 - .06, TOTAL, .12, 0)
-    full = env(N, [(0, .8), (2.4, .8), (3.2, .45), (L + 4.6, .42), (L + 5.2, .30), (O_LOCK - .5, .30), (O_LOCK - .02, .3), (O_LOCK, 1.3), (SHELL, 1.25), (SHELL + .01, 0),
-                   (E + .7, 0), (E + 2.0, 1.4), (E + 8.3, 1.5), (E + 9.0, 2.1), (E + 10.6, 2.1), (TOTAL - .25, 0), (TOTAL, 0)])
+    full = env(N, [(0, .8), (2.4, .8), (3.2, .5), (L + 4.6, .48), (L + 5.2, .40), (O_LOCK - .5, .36), (O_LOCK - .02, .3), (O_LOCK, 1.3), (SHELL, 1.25), (SHELL + .01, 0),
+                   (E + .7, 0), (E + 2.0, 1.0), (E + 8.3, 1.05), (E + 9.0, 1.4), (E + 10.6, 1.4), (TOTAL - .25, 0), (TOTAL, 0)])
     dull = env(N, [(0, .0), (2.4, .0), (3.2, .35), (L + 5.2, .65), (O_LOCK - .02, .65), (O_LOCK, 0), (E + .7, 0), (E + .71, .6), (E + 8.3, .45), (E + 9.0, .2), (TOTAL, .2)])
     mus = mus * (full - dull * full * .9) + low(mus, 450) * full * dull
     mus *= (1 - .45 * (1 - g))[:, None]
