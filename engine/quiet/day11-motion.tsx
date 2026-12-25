@@ -78,7 +78,7 @@ const HITS = [0.35, 1.25, 2.1, 3.3, 4.9, 6.6, 8.4];                             
 // all OUTSIDE the hole: on the ground just past each rim, or out on the field behind it
 const HIT_X = [20, 1060, 300, 1040, 30, 700, 1050], HIT_Y = [PIT_G, PIT_G, PIT_G - 80, PIT_G, PIT_G, PIT_G - 90, PIT_G], HIT_S = [0.85, 0.85, 0.45, 0.85, 0.85, 0.42, 0.85];
 // the hook's extra hits (t < 0): rim blasts both sides, dirt raining into the hole, one far shell
-const HOOK_HITS = [-3.35, -2.6, -1.75, -0.95], HOOK_X = [1060, 20, 1040, 640], HOOK_Y = [PIT_G, PIT_G, PIT_G, PIT_G - 90], HOOK_S = [0.95, 0.95, 0.85, 0.45];
+const HOOK_HITS = [-2.45, -1.7, -0.95], HOOK_X = [1060, 20, 640], HOOK_Y = [PIT_G, PIT_G, PIT_G - 90], HOOK_S = [0.95, 0.95, 0.45];   // hook = 2.75 s
 const HITS_P = [...HOOK_HITS, ...HITS], HIT_XP = [...HOOK_X, ...HIT_X], HIT_YP = [...HOOK_Y, ...HIT_Y], HIT_SP = [...HOOK_S, ...HIT_S];
 const HEAD_F: Arm = [[66, -404], [52, -478]], HEAD_B: Arm = [[30, -410], [-12, -486]];  // hands pressed on the helmet
 const HOLD_ENV_F: Arm = [[30, -306], [52, -330]], HOLD_ENV_B: Arm = [[40, -314], [64, -336]];
@@ -104,7 +104,7 @@ const Extras: React.FC<{ t: number; flinch: number; camS: number }> = ({ t, flin
 };
 const LetterShot: React.FC<{ f: number; pre?: number }> = ({ f: fIn, pre = 0 }) => {
   // pre > 0: the hook (owner chose B 2026-12-25). Same shot, run 'pre' seconds BEFORE part 1: t < 0, he stays head-down, rim blasts.
-  const t = fIn / 30 - pre, f = pre > 0 ? fIn : fIn + 113;   // f only drives fire/tracer loops; kept continuous across the cut
+  const t = fIn / 30 - pre, f = pre > 0 ? fIn : fIn + 83;   // f only drives fire/tracer loops; kept continuous across the cut
   // him: 0 head down under his hands · 2.4 hands down · 2.8 into the chest pocket · 3.2 the envelope out · 3.6 held, he reads the
   // front · 4.55 tears the flap · 4.9 the photo slides out into his palm · 7.0 the letter out, held up close · ends 10.2
   const flinch = Math.max(0, ...HITS_P.map((h) => (t >= h && t < h + 0.35 ? 1 - (t - h) / 0.35 : 0)));
@@ -138,7 +138,7 @@ const LetterShot: React.FC<{ f: number; pre?: number }> = ({ f: fIn, pre = 0 }) 
   const C2: Cam = { s: 4.6, cx: heroPt([46, -396])[0], cy: heroPt([46, -396])[1] }, C3: Cam = { s: 5.2, cx: heroPt([56, -366])[0], cy: heroPt([56, -366])[1] };
   // CE: close on the envelope while he reads the front, so "From your wife" reads clearly (owner 2026-12-25)
   const CE: Cam = { s: 6.0, cx: heroPt([38, -292])[0], cy: heroPt([38, -292])[1] };
-  const cam = lc(lc(lc(lc(lc(PRE, W0, io(seg(t, -3.75, -0.1))), C1, io(seg(t, 2.3, 3.5))), CE, io(seg(t, 3.5, 3.95))), C2, io(seg(t, 4.5, 5.3))), C3, io(seg(t, 7.0, 8.0)));
+  const cam = lc(lc(lc(lc(lc(PRE, W0, io(seg(t, -2.75, -0.1))), C1, io(seg(t, 2.3, 3.5))), CE, io(seg(t, 3.5, 3.95))), C2, io(seg(t, 4.5, 5.3))), C3, io(seg(t, 7.0, 8.0)));
   const sk = HITS_P.reduce<P>((acc, h) => add(acc, shake(t, h, 10, 0.3)), [0, 0]);
   return (
     <Svg><g transform={`translate(${sk[0]} ${sk[1]}) translate(540 960) scale(1.04) translate(-540 -960)`}><SideCam {...cam}><PitSection f={f} id="p1" />
@@ -867,19 +867,19 @@ const HookC: React.FC<{ f: number }> = ({ f }) => (
   </Svg>
 );
 /** B: straight into the pit (the first frame of the letter clip) */
-const HookB: React.FC<{ f: number }> = ({ f }) => { const T = f / 30, capO = Math.min(1, Math.max(0, (T - 0.5) / 0.4)) * (1 - Math.min(1, Math.max(0, (T - 3.3) / 0.4)));
-  return <AbsoluteFill><LetterShot f={f} pre={3.75} /><AbsoluteFill><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%"><g opacity={capO}><HookCap /></g></svg></AbsoluteFill></AbsoluteFill>; };
+const HookB: React.FC<{ f: number }> = ({ f }) => { const T = f / 30, capO = Math.min(1, Math.max(0, (T - 0.15) / 0.35)) * (1 - Math.min(1, Math.max(0, (T - 2.35) / 0.4)));
+  return <AbsoluteFill><LetterShot f={f} pre={2.75} /><AbsoluteFill><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%"><g opacity={capO}><HookCap /></g></svg></AbsoluteFill></AbsoluteFill>; };
 
 export const D11M: { id: string; frames: number; el: React.FC<{ f: number }> }[] = [
   { id: "letter", frames: 306, el: LetterShot },
   { id: "lockin", frames: 171, el: LockIn },
   { id: "charge", frames: 165, el: Charge },
   { id: "grenade", frames: 228, el: GrenadeShot },
-  { id: "assault", frames: 180, el: Assault },
+  { id: "assault", frames: 150, el: Assault },
   { id: "fakedeath", frames: 255, el: FakeDeath },
   { id: "ending", frames: 375, el: EndingShot },
   { id: "hookA", frames: 1, el: HookA },
-  { id: "hookB", frames: 113, el: HookB },
+  { id: "hookB", frames: 83, el: HookB },
   { id: "hookC", frames: 1, el: HookC },
 ];
 export const Day11Motion: React.FC<{ i: number }> = ({ i }) => { const f = useCurrentFrame() / 2; const M = D11M[i]; return <M.el f={f} />; };
