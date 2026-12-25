@@ -6,7 +6,10 @@
 - Files: `videos/2026-12-27-sb-doss/{script.md,narration-for-voice.txt}` (fact check + sources). 
 - Storyboard (2026-12-25, FOR APPROVAL): 13 shots in `engine/stick/doss-ink.tsx` + kit `doss-kit.tsx` (WWII uniforms, M1 helmets incl. medic cross, rifle, rope,
   two-loop sling, cliff + cargo net, smoke, shell bursts). Red only on the medic cross and the SAVED counter; no blood. Beat lengths are estimates
-  until the voice arrives. Stills: `videos/2026-12-27-sb-doss/storyboard/storyboard.png` (`bash tools/doss-board.sh`). Next: owner approval + voice.
+  until the voice arrives.
+- Storyboard v2 (owner 2026-12-25: "change the tone to war story, add emotion, fix logic"): new sets in `engine/stick/doss-world.tsx` (overcast camp,
+  lamp-lit barracks at night, canvas command tent, smoke/fire ridge going dusk -> night (flares) -> dawn), war grades `war`/`warnight` in cine.tsx,
+  seven serious faces in ink.tsx (grim, pain, strain, exhausted, pray, guilt, relief), dirt/sweat/tear on faces; nobody smiles. Stills: `videos/2026-12-27-sb-doss/storyboard/storyboard.png` (`bash tools/doss-board.sh`). Next: owner approval + voice.
 
 ## Stickbelievable: Kingfisher (#27) rebuilt with the Ink stickman (2026-12-25), RENDERED, READY FOR OWNER REVIEW
 - Owner approved the dressed look ("Rebuild Kingfisher"). All 14 shots redrawn in `engine/stick/kingfisher-ink.tsx`; same voice, same script, same length.

@@ -69,6 +69,14 @@ export const FACES = {
   smug: FN({ lid: 0.5, brow: 0, cock: 10, arc: 4, w: 13, smile: 0.55, side: 7, tilt: -5 }),
   curious: FN({ lid: 0, size: 1.06, cock: 9, brow: 3, arc: 7, w: 5, smile: 0, open: 0.35, round: 1, side: 4, tilt: 8 }),
   aha: FN({ lid: 0, size: 1.14, brow: 9, arc: 9, w: 20, smile: 1, open: 0.95, teeth: 1, tilt: -4 }),
+  // serious faces for hard stories (Short #28, owner 2026-12-25: "add some emotion... he is smiling in all the scenes"): none of them smiles
+  grim: FN({ lid: 0.2, slant: 0.45, brow: -2, arc: 1, w: 11, smile: -0.3, tilt: 2 }),
+  pain: FN({ lid: 0.78, low: 0.35, slant: -1.2, brow: 5, arc: 1, w: 17, smile: -0.75, open: 0.55, teeth: 2, tilt: 7 }),
+  strain: FN({ lid: 0.5, low: 0.28, slant: 1, brow: -5, arc: 0, w: 18, smile: -0.55, open: 0.42, teeth: 2, tilt: 4 }),
+  exhausted: FN({ lid: 0.52, slant: -0.65, brow: -1, arc: 2, w: 10, smile: -0.4, open: 0.28, tilt: 8 }),
+  pray: FN({ lid: 1, slant: -0.75, brow: 2, arc: 2, w: 8, smile: -0.2, tilt: 7 }),
+  guilt: FN({ lid: 0.36, slant: -1, brow: 1, arc: 1, w: 10, smile: -0.7, tilt: 10, side: -3 }),
+  relief: FN({ lid: 0.24, slant: -0.85, brow: 5, arc: 5, w: 11, smile: -0.05, open: 0.32, tilt: 4 }),
 } satisfies Record<string, FaceN>;
 export type InkExpr = keyof typeof FACES;
 export const mixF = (a: FaceN, b: FaceN, k: number): FaceN => { const o = { ...a }; (Object.keys(a) as (keyof FaceN)[]).forEach((q) => { o[q] = a[q] + (b[q] - a[q]) * k; }); return o; };

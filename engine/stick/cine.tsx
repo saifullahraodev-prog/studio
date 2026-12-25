@@ -8,7 +8,7 @@
 import React from "react";
 import { SH, SW } from "./morgan";
 
-export type Light = "day" | "snow" | "sunset" | "night" | "dawn" | "interior" | "lamp" | "lab" | "sepia" | "bright";
+export type Light = "day" | "snow" | "sunset" | "night" | "dawn" | "interior" | "lamp" | "lab" | "sepia" | "bright" | "war" | "warnight";
 export const LIGHT: Record<Light, { sky: [string, string, string]; haze: string; tint: string; tintOp: number; vign: number }> = {
   day: { sky: ["#9EC3DD", "#CFE1EA", "#F1EEE4"], haze: "#DCE6EA", tint: "#FFE7B8", tintOp: 0.18, vign: 0.32 },
   snow: { sky: ["#8FA3B5", "#B9C7D3", "#E3E8EC"], haze: "#D5DDE4", tint: "#BFD4EA", tintOp: 0.28, vign: 0.38 },
@@ -21,6 +21,9 @@ export const LIGHT: Record<Light, { sky: [string, string, string]; haze: string;
   sepia: { sky: ["#5A4632", "#9A7A56", "#D9BE92"], haze: "#C9A97C", tint: "#E0A860", tintOp: 0.36, vign: 0.6 },
   // Ink look (2026-12-25): full-colour daylight, no dark corners
   bright: { sky: ["#2E9BEA", "#A5DDFB", "#F2FBFF"], haze: "#CDEBFF", tint: "#FFF0C8", tintOp: 0.08, vign: 0.03 },
+  // war story (Short #28): dusty warm grade + heavy corners; night battle: cold blue
+  war: { sky: ["#5E5A58", "#A8957C", "#DDBF92"], haze: "#B8A68C", tint: "#D9A066", tintOp: 0.26, vign: 0.46 },
+  warnight: { sky: ["#0B1020", "#1A2440", "#2E3756"], haze: "#2A3350", tint: "#5A72A8", tintOp: 0.3, vign: 0.58 },
 };
 
 export const Sky: React.FC<{ l: Light; id?: string }> = ({ l, id = "sky" }) => {

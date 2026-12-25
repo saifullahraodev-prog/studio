@@ -71,11 +71,11 @@ export const Blast: React.FC<{ x: number; y: number; t: number; t0: number; s?: 
     {f > 0 && <><circle r={150 * (1 - f * 0.4)} fill="#FFE9A6" opacity={f} /><circle r={80} fill="#FFFBEA" opacity={f} /></>}
     {Array.from({ length: 7 }).map((_, i) => { const c = fly(t, t0, [0, 0], [((i * 41) % 15) - 7, -9 - ((i * 29) % 8)], { g: 0.6 }); return q < 60 && <rect key={i} x={c[0] - 9} y={c[1] - 7} width={18} height={14} rx={4} transform={`rotate(${c[2] + i * 30} ${c[0]} ${c[1]})`} fill="#6B5236" stroke={ink} strokeWidth={3} />; })}</g>; };
 // the escarpment, side view: a rock wall whose face runs from (fx, top) down to (fx2, bottom); rock mass on the right (mirror with flip)
-export const Cliff: React.FC<{ fx: number; top: number; bottom: number; lean?: number; net?: boolean; t?: number }> = ({ fx, top, bottom, lean = 40, net, t = 0 }) => {
+export const Cliff: React.FC<{ fx: number; top: number; bottom: number; lean?: number; net?: boolean; t?: number; c?: string; c2?: string }> = ({ fx, top, bottom, lean = 40, net, t = 0, c = "#B9A07A", c2 = "#8E7656" }) => {
   const h = bottom - top, X = (v: number) => fx + lean * v, face = Array.from({ length: 9 }).map((_, i) => { const v = i / 8; return `${X(v) + (i % 2 ? -14 : 10) + (i % 3) * 6} ${top + h * v}`; }).join(" L");
   return <g strokeLinejoin="round">
-    <path d={`M${fx - 30} ${top} L${face} L${X(1) - 20} ${bottom + 60} H2400 V${top - 40} Q 1400 ${top - 60} ${fx + 120} ${top - 30} Z`} fill="#B9A07A" stroke={ink} strokeWidth={7} />
-    {[0.18, 0.37, 0.58, 0.78].map((v, i) => <path key={v} d={`M${X(v) + 4} ${top + h * v} Q ${X(v) + 200} ${top + h * v - 30 + i * 6} ${X(v) + 520} ${top + h * v - 8}`} fill="none" stroke="#8E7656" strokeWidth={7} strokeLinecap="round" />)}
+    <path d={`M${fx - 30} ${top} L${face} L${X(1) - 20} ${bottom + 60} H2400 V${top - 40} Q 1400 ${top - 60} ${fx + 120} ${top - 30} Z`} fill={c} stroke={ink} strokeWidth={7} />
+    {[0.18, 0.37, 0.58, 0.78].map((v, i) => <path key={v} d={`M${X(v) + 4} ${top + h * v} Q ${X(v) + 200} ${top + h * v - 30 + i * 6} ${X(v) + 520} ${top + h * v - 8}`} fill="none" stroke={c2} strokeWidth={7} strokeLinecap="round" />)}
     <path d={`M${fx - 4} ${top + 6} L${X(0.4) + 20} ${top + h * 0.4} L${X(0.7) + 30} ${top + h * 0.7} L${X(1) + 30} ${bottom} H${X(1) + 110} L${X(0.6) + 90} ${top + h * 0.5} L${fx + 80} ${top + 10} Z`} fill={ink} opacity={0.16} />
     {[[0.25, 160], [0.5, 330], [0.66, 120], [0.88, 260]].map(([v, dx], i) => <path key={i} d={`M${X(v) + dx} ${top + h * v} l 50 -18 l 40 26 l -60 14 Z`} fill="#A08A66" stroke={ink} strokeWidth={4} />)}
     <path d={`M${fx - 40} ${top} Q ${fx + 300} ${top - 40} 2400 ${top - 50}`} fill="none" stroke="#8A7A4A" strokeWidth={16} strokeLinecap="round" />
