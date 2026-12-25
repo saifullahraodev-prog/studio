@@ -814,7 +814,7 @@ export const D11M: { id: string; frames: number; el: React.FC<{ f: number }> }[]
   { id: "grenade", frames: 228, el: GrenadeShot },
   { id: "assault", frames: 180, el: Assault },
   { id: "fakedeath", frames: 255, el: FakeDeath },
-  { id: "ending", frames: 435, el: EndingShot },
+  { id: "ending", frames: 375, el: EndingShot },
 ];
 export const Day11Motion: React.FC<{ i: number }> = ({ i }) => { const f = useCurrentFrame() / 2; const M = D11M[i]; return <M.el f={f} />; };
 // keep the unused-import checker quiet for helpers kept for the storyboard

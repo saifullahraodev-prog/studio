@@ -176,6 +176,7 @@ const Board: React.FC<{ i: number }> = ({ i }) => {
       <text x={540} y={260} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={58} fill="#ffffff" stroke={INK} strokeWidth={8} paintOrder="stroke">7 months later</text>
       <HallLight11 /></g>
   );
+  if (i === 4) return <g transform="translate(540 960) scale(2.4) translate(-470 -1300)"><EndingG f={300} /></g>;   // zoom check of the hug, not for the film
   if (i === 3) return <g transform="translate(540 960) scale(2.6) translate(-400 -1260)"><FamilyWide f={f} /></g>;
   // the last shot (owner: "family wide"): the three of them in the window light; he stands by her chair, his hand on her shoulder
   return <FamilyWide f={f} />;
@@ -211,71 +212,94 @@ const SITL: LegSetE = { B: [[98, -214], [96, -105]], F: [[106, -214], [112, -105
 const STANDL: LegSetE = { F: [[16, -106], [22, 4]], B: [[-10, -106], [-20, 4]], off: 0 };
 const STRIDE_PX = 215;   // walk(ph, 0.6): ground covered per cycle
 export const EndingShot: React.FC<{ f: number }> = ({ f }) => <AbsoluteFill style={{ background: "#000" }}><svg viewBox={`0 0 ${W} ${H}`} width="100%" height="100%" shapeRendering="geometricPrecision"><EndingG f={f} /></svg></AbsoluteFill>;
+/** Stick frame <-> world (s 1): the upper body leans about (0,-214), the figure drops by legs.off, flip mirrors x */
+const rotAbout = (p: P, deg: number, c: P): P => { const a = (deg * Math.PI) / 180, dx = p[0] - c[0], dy = p[1] - c[1]; return [c[0] + dx * Math.cos(a) - dy * Math.sin(a), c[1] + dx * Math.sin(a) + dy * Math.cos(a)]; };
+const toWorld = (p: P, x: number, y: number, flip: boolean, lean: number, off: number): P => { const q = rotAbout(p, lean, [0, -214]); return [x + (flip ? -q[0] : q[0]), y + q[1] + off]; };
+const toBody = (w: P, x: number, y: number, flip: boolean, lean: number, off: number): P => { const q: P = [(w[0] - x) * (flip ? -1 : 1), w[1] - y - off]; return rotAbout(q, -lean, [0, -214]); };
+const KNEELL: LegSetE = { F: [[96, -196], [72, -100]], B: [[-30, -104], [-122, -96]], off: 100 };
 const EndingG: React.FC<{ f: number }> = ({ f }) => {
+  // v2 (owner: "not emotional enough", "make him hug them"): he waits with the creased photo in his hands; the doors open,
+  // he freezes, the photo trembles, a tear; he stands, limps to them faster and faster, lets the cane drop, takes the last
+  // steps without it, drops to his knees by her chair and wraps both arms round her and the baby; she leans her head on his.
   const t = f / 30, F0 = HALL_F;
-  const CX0 = 330, CXE = 470, CY = F0 + 30;   // starts in the doorway
-  // the chair: through the doors (1.7) to its stop (4.2)
-  const appear = sm(seg(t, 1.55, 1.95)), cK = sm(seg(t, 1.7, 4.2)), CX = lerp(CX0, CXE, cK), roll = CX - CX0;
+  const CX0 = 300, CXE = 400, CY = F0 + 30;
+  const appear = sm(seg(t, 1.55, 1.95)), cK = sm(seg(t, 1.7, 3.8)), CX = lerp(CX0, CXE, cK), roll = CX - CX0;
   const [wx, wy] = seatIn(CX, CY);
-  const door = sm(seg(t, 1.3, 1.9)) * (1 - sm(seg(t, 6.2, 7.0)));
-  // the nurse: pushes, lets go (4.3), turns back through the doors and is gone by 6.0
-  const nPush = t < 4.3, nx = nPush ? CX - 190 : lerp(CXE - 190, 230, sm(seg(t, 4.5, 5.9))), nOp = (1 - seg(t, 5.4, 6.0)) * appear;
-  const nW = walk((nPush ? roll : 270 + (CXE - 190 - nx)) / STRIDE_PX * Math.PI * 2, 0.6);
-  const nWalking = (t > 1.7 && t < 4.2) || (t > 4.5 && t < 5.9);
-  // her: snug (head down) -> looks up at him (5.2) -> snug again as his hand lands (11.0)
-  const up = sm(seg(t, 5.2, 5.8)) * (1 - sm(seg(t, 11.0, 11.8)));
-  // him: on the bench facing the doors, head down -> looks up (2.6) -> tear -> smile -> rises (4.4-5.4) -> limps to her (5.6-6.4)
-  //      -> holds her look -> limps round behind the chair (7.6-10.6) -> turns, hand on her shoulder (10.8-11.4)
-  const BX = 760, rise = sm(seg(t, 4.4, 5.4));
-  const X1 = 690, X2 = 640, X3 = 220;
-  const w1 = seg(t, 5.6, 6.4), w2 = seg(t, 7.6, 10.6);
-  const hx = t < 4.4 ? BX : t < 5.6 ? lerp(BX, X1, rise) : t < 7.6 ? lerp(X1, X2, sm(w1)) : lerp(X2, X3, w2);
-  const walking = (t > 5.6 && t < 6.4) || (t > 7.6 && t < 10.6);
-  const dist = t < 7.6 ? (X1 - hx) : (X1 - X2) + (X2 - hx);
-  const phB = (dist / STRIDE_PX) * Math.PI * 2, ph = phB + 0.35 * Math.sin(phB);            // uneven: the limp
-  const hW = walk(ph, 0.6), bob = walking ? 8 * Math.abs(Math.sin(ph)) : 0;
-  const lane = -18 * sm(seg(t, 7.6, 8.4)) * (1 - 0) ;                                         // passes behind her chair
-  const hy = (t < 4.4 ? F0 + 10 : lerp(F0 + 10, F0 + 22, rise)) + lane + bob;
-  const flip = t < 10.6;
-  const legs: LegSetE = t < 4.4 ? SITL : t < 5.6 ? llE(SITL, STANDL, rise) : walking ? llE(STANDL, hW.legs as LegSetE, sm(seg(t, 5.6, 5.8)) * (t > 6.2 && t < 7.6 ? 1 - seg(t, 6.2, 6.4) : 1) * (t > 10.4 ? 1 - seg(t, 10.4, 10.6) : 1)) : STANDL;
-  const look = sm(seg(t, 2.6, 3.0));
-  const tilt = lerp(16, -2, look) + (t > 7.6 ? 6 : 0) * (1 - seg(t, 10.6, 11)) + 10 * sm(seg(t, 10.8, 11.6));
-  const tear = seg(t, 2.95, 4.6), smile = 0.85 * sm(seg(t, 3.4, 4.6));
-  const sitArm: Arm = [[54, -300], [96, -248]], caneHold = <Cane x={0} y={0} len={1} />;
-  void caneHold;
-  const handOn = sm(seg(t, 10.8, 11.4));
-  const armF: Arm = t < 4.4 ? sitArm : walking ? hW.armF : t < 10.6 ? laE(sitArm, [[30, -300], [60, -250]], rise) : laE([[30, -300], [60, -250]], [[118, -352], [224, -306]], handOn);
-  const caneArm: Arm = t < 10.6 ? armF : [[40, -320], [56, -250]];
-  const caneTo = caneArm[1];
-  const caneLen = t < 4.4 ? 140 : lerp(140, 244, rise);
-  const heroArms = t < 10.6 ? { armF, armB: walking ? hW.armB : ([[ -6, -290], [-4, -212]] as Arm), holdF: <Cane x={caneTo[0]} y={caneTo[1]} len={Math.max(100, -(caneTo[1] + legs.off) - 2)} /> }
-    : { armF, armB: caneArm, holdB: <Cane x={caneTo[0]} y={caneTo[1]} len={-caneTo[1] - 6} /> };
-  void caneLen;
-  // camera: a very slow push across the whole shot
-  const push = 1 + 0.07 * sm(seg(t, 0, 14)), PX = 470, PY = 1260;
-  const white = 1 - sm(seg(t, 0, 1.1)), black = sm(seg(t, 13.0, 14.4));
-  const cap = sm(seg(t, 0.7, 1.3)) * (1 - sm(seg(t, 3.4, 4.0)));
+  const door = sm(seg(t, 1.3, 1.9)) * (1 - sm(seg(t, 6.0, 6.8)));
+  const nPush = t < 4.0, nx = nPush ? CX - 190 : lerp(CXE - 190, 200, sm(seg(t, 4.2, 5.4))), nOp = (1 - seg(t, 5.0, 5.6)) * appear;
+  const nW = walk((nPush ? roll : 200 + (CXE - 190 - nx)) / STRIDE_PX * Math.PI * 2, 0.6);
+  const nWalking = (t > 1.7 && t < 3.8) || (t > 4.2 && t < 5.4);
+  // her: snug -> looks up at him as he stands (4.9) -> as he holds them she leans her head on his (9.0)
+  const up = sm(seg(t, 4.9, 5.5)), lean2 = sm(seg(t, 8.9, 9.6));
+  const wTilt = lerp(lerp(SNUG.tilt, -6, up), 22, lean2), wLean = lerp(lerp(SNUG.lean, -2, up), 12, lean2);
+  // him
+  const BX = 900, X1 = 830, XK = 615;
+  const rise = sm(seg(t, 4.3, 5.4));
+  const wk = seg(t, 5.7, 8.0), hxWalk = X1 - (X1 - XK) * Math.pow(wk, 1.6);           // faster and faster
+  const hx = t < 4.3 ? BX : t < 5.7 ? lerp(BX, X1, rise) : hxWalk;
+  const walking = t > 5.7 && t < 8.0;
+  const dist = X1 - hx, phB = (dist / STRIDE_PX) * Math.PI * 2, ph = phB + 0.45 * Math.sin(phB);
+  const hW = walk(ph, 0.62), bob = walking ? 10 * Math.abs(Math.sin(ph)) : 0;
+  const kneel = sm(seg(t, 8.0, 8.7)), hug = sm(seg(t, 8.5, 9.4));
+  const hy = (t < 4.3 ? F0 + 10 : lerp(F0 + 10, F0 + 22, rise)) + bob;
+  const legs: LegSetE = t < 4.3 ? SITL : t < 5.7 ? llE(SITL, STANDL, rise) : walking ? llE(STANDL, hW.legs as LegSetE, sm(seg(t, 5.7, 5.9)) * (1 - seg(t, 7.8, 8.0))) : llE(STANDL, KNEELL, kneel);
+  const look = sm(seg(t, 2.4, 2.8));
+  const tilt = lerp(lerp(18, -2, look), 16, hug);
+  const tear = seg(t, 3.0, 4.8);
+  const smile = 0.85 * sm(seg(t, 3.6, 4.8)) * (1 - 0.3 * hug);
+  const trem = t > 2.8 && t < 4.6 ? 4 * Math.sin(t * 41) : 0;
+  // hands: the photo held in both hands on his lap -> pressed to his chest -> held there while he walks -> into the hug
+  const LAP_F: Arm = [[60, -290], [104 + trem * 0.3, -262 + trem]], LAP_B: Arm = [[50, -296], [96 + trem * 0.3, -270 + trem]];
+  const CHEST_B: Arm = [[54, -300], [40, -330]];
+  const press = sm(seg(t, 4.0, 4.5));
+  const CANE_F: Arm = [[40, -300], [70, -250]];
+  // the hug, solved in the world: his near arm over the top of her shoulder and down her back; the far arm under the baby
+  const heroLean = t < 4.3 ? 8 : walking ? 8 + 6 * wk : lerp(8, 22, hug);
+  const herW = (pp: P) => toWorld(pp, wx, wy, false, wLean, 105);
+  const hb = (w: P) => toBody(w, hx, hy, true, heroLean, legs.off);
+  const myShW = toWorld([0, -368], hx, hy, true, heroLean, legs.off), bHandW = herW([66, -292]);
+  const HUG_F: Arm = [hb(herW([4, -396])), hb(herW([-34, -334]))];
+  void bHandW;
+  const TUCK_B: Arm = [[4, -300], [8, -246]];                                         // his own far arm, hidden by his body
+  const HUG_B: Arm = TUCK_B;
+  // the far arm round her waist, behind her and the baby (owner: "the hug should be around them")
+  const farHandW = herW([-38, -286]), farElbW: P = [lerp(myShW[0], farHandW[0], 0.55), Math.max(myShW[1], farHandW[1]) + 30];
+  const farArm = hug > 0.05 ? <g opacity={sm(seg(hug, 0.05, 0.4))}>
+      <polyline points={`${myShW[0]},${myShW[1] + 20} ${farElbW[0]},${farElbW[1]} ${farHandW[0]},${farHandW[1]}`} fill="none" stroke={INK} strokeWidth={15 + 6.4} strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points={`${myShW[0]},${myShW[1] + 20} ${farElbW[0]},${farElbW[1]} ${farHandW[0]},${farHandW[1]}`} fill="none" stroke="#727680" strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx={farHandW[0] - 4} cy={farHandW[1]} r={10} fill="#e8e8e8" stroke={INK} strokeWidth={3.2} /></g> : null;   // body frame is leaned 34 deg: these read level, round her shoulders
+  const armB: Arm = t < 4.0 ? LAP_B : t < 8.5 ? laE(LAP_B, CHEST_B, press) : laE(CHEST_B, HUG_B, hug);
+  const caneHeld = t >= 4.4 && t < 7.1;
+  const armF: Arm = t < 4.0 ? LAP_F : t < 4.4 ? laE(LAP_F, CANE_F, sm(seg(t, 4.0, 4.4))) : walking ? (caneHeld ? laE(CANE_F, hW.armF, 0.35) : hW.armF) : t < 5.7 ? CANE_F : laE([[30, -300], [60, -250]], HUG_F, hug);
+  const photoOp = 1 - seg(t, 8.6, 8.9);
+  const photoAt: P = armB[1];
+  const holdB = photoOp > 0 ? <g opacity={photoOp}><Ultrasound x={photoAt[0] + 6} y={photoAt[1] - 4} r={t < 4.0 ? -24 : -70} s={1.25} worn /></g> : undefined;
+  const holdF = caneHeld ? <Cane x={armF[1][0]} y={armF[1][1]} len={Math.max(100, -(armF[1][1] + legs.off) - 2)} /> : undefined;
+  // the cane: leaning on the bench, then in his hand, then dropped (7.1) to the floor
+  const caneDrop = seg(t, 7.1, 7.55);
+  const xd = X1 - (X1 - XK) * Math.pow(seg(7.1, 5.7, 8.0), 1.6) - 60;                  // where it falls from his hand
+  const caneWorld = t < 4.4 ? <g transform={`rotate(-12 ${BX - 120} ${F0 + 10})`}><Cane x={BX - 120} y={F0 + 10 - 250} len={250} /></g>
+    : t >= 7.1 ? <g transform={`rotate(${-80 * caneDrop * caneDrop} ${xd} ${F0 + 14})`}><Cane x={xd} y={F0 + 14 - 250} len={250} /></g> : null;
+  const push = 1 + 0.12 * sm(seg(t, 7.5, 12.5)), PX = 480, PY = 1250;
+  const white = 1 - sm(seg(t, 0, 1.1)), black = sm(seg(t, 11.0, 12.5));
+  const cap = sm(seg(t, 0.7, 1.3)) * (1 - sm(seg(t, 3.2, 3.8)));
   const wvk = { willChange: "transform" } as const;
-  const him = (
-    <g key="him"><ellipse cx={hx - (flip ? 20 : -20)} cy={F0 + 26 + lane} rx={70} ry={9} fill="#000" opacity={0.18} />
-      <LitE id="enh"><g style={wvk}><Hero7 x={hx} y={hy} flip={flip} lean={t < 4.4 ? 6 : walking ? 6 : lerp(6, 12, handOn)} tilt={tilt} legsCustom={legs as never}
-        eye={look < 0.5 ? "down" : "soft"} brow={t < 7 ? 1 : 0} tear={tear > 0 && tear < 1 ? tear : undefined} smile={smile} {...heroArms} /></g></LitE></g>
-  );
   return (
     <g transform={`translate(${PX} ${PY}) scale(${push}) translate(${-PX} ${-PY})`} style={wvk}>
       <SetHallway11 f={f} doorOpen={door} />
-      {t < 4.4 && <Bench11 x={790} y={F0 + 10} />}
-      {t >= 4.4 && <Bench11 x={790} y={F0 + 10} />}
-      {/* the nurse (behind the chair) */}
+      <Bench11 x={940} y={F0 + 10} />
       {nOp > 0 && <g opacity={nOp}><LitE id="enn"><Nurse11 x={nx} y={F0 + 40} flip={!nPush} lean={nPush ? 8 : 2} legsCustom={(nWalking ? nW.legs : STANDL) as never}
         armF={nPush ? [[60, -330], [74, -296]] : nW.armF} armB={nPush ? [[40, -330], [60, -300]] : nW.armB} /></LitE></g>}
-      {/* him: behind the chair once he walks round it */}
-      {t >= 7.6 && him}
       <g opacity={appear}><Wheelchair11 x={CX} y={CY} roll={roll} part="frame" />
-      <LitE id="enw"><Wife11 x={wx} y={wy} legs="sit" lean={lerp(SNUG.lean, -2, up)} tilt={lerp(SNUG.tilt, -6, up)} eye={up > 0.5 ? "open" : SNUG.eye} smile={lerp(SNUG.smile, 0.9, up)}
-        armF={CRADLE_F} armB={CRADLE_B} holdF={<Cradled f={f} />} /></LitE>
-      <Wheelchair11 x={CX} y={CY} roll={roll} part="wheel" /></g>
-      {t < 7.6 && him}
+        {farArm}
+        <LitE id="enw"><Wife11 x={wx} y={wy} legs="sit" lean={wLean} tilt={wTilt} eye={up > 0.5 && lean2 < 0.5 ? "open" : SNUG.eye} smile={lerp(SNUG.smile, 0.9, up)}
+          armF={CRADLE_F} armB={CRADLE_B} holdF={<Cradled f={f} />} /></LitE>
+        <Wheelchair11 x={CX} y={CY} roll={roll} part="wheel" /></g>
+      {caneWorld}
+      <ellipse cx={hx - 20} cy={F0 + 26} rx={70} ry={9} fill="#000" opacity={0.18} />
+      <LitE id="enh"><g style={wvk}><Hero7 x={hx} y={hy} flip lean={heroLean} tilt={tilt} legsCustom={legs as never}
+        eye={look < 0.5 ? "down" : hug > 0.5 ? "shut" : "soft"} brow={1} tear={tear > 0 && tear < 1 ? tear : undefined} smile={smile}
+        armF={armF} armB={armB} holdF={holdF} holdB={holdB} /></g></LitE>
       <HallLight11 />
       {cap > 0 && <text x={540} y={300} textAnchor="middle" fontFamily={BOLD} fontWeight={800} fontSize={58} fill="#ffffff" stroke={INK} strokeWidth={8} paintOrder="stroke" opacity={cap}>7 months later</text>}
       {white > 0 && <rect x={-200} y={-200} width={W + 400} height={H + 400} fill="#ffffff" opacity={white} />}
