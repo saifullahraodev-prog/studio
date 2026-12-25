@@ -1,5 +1,10 @@
 # PROGRESS
 
+## Stickbelievable: Short #28 Desmond Doss, true story behind Hacksaw Ridge (2026-12-25), SCRIPT APPROVED
+- Owner picked the film; draft 1 (second person, rope hook) rejected; v2 built on the owner's hook ("refused to carry a gun... why? saving
+  mattered more than taking life"); knot line removed by the owner, rest approved. 13 beats, 139 words, ~52 s + 2 s silence.
+- Files: `videos/2026-12-27-sb-doss/{script.md,narration-for-voice.txt}` (fact check + sources). Next: owner records the voice, then storyboard.
+
 ## Stickbelievable: Kingfisher (#27) rebuilt with the Ink stickman (2026-12-25), RENDERED, READY FOR OWNER REVIEW
 - Owner approved the dressed look ("Rebuild Kingfisher"). All 14 shots redrawn in `engine/stick/kingfisher-ink.tsx`; same voice, same script, same length.
 - Storyboard: `videos/2026-12-26-sb-kingfisher/storyboard/ink/`. Six sounds moved to match the new action, mix rebuilt.
