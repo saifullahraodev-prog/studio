@@ -404,133 +404,282 @@ const SmokePlume: React.FC<{ x: number; y: number; t: number; o: number }> = ({ 
   const ph = (t * 0.32 + i / 9) % 1, px = x + ph * 300 + 40 * Math.sin(t * 0.9 + i), py = y - 80 - ph * 1100, r = 70 + ph * 260;
   return <circle key={i} cx={px} cy={py} r={r} fill={i % 2 ? "#2e2a28" : "#3d3633"} opacity={o * 0.85 * (1 - ph) * Math.min(1, ph * 6)} />; })}</g>;
 
+/* the watchtower for parts 4-5: further back (smaller, hazed, set a little up the mound), so sightlines and the lob read */
+const TX4 = 4350, TS4 = 0.72, TB4: P = [TX4, groundAt(TX4) - 6], PLAT4: P = [TX4 - 60 * TS4, TB4[1] - 1170 * TS4];
+/** where a tower point ends up after the collapse transform (shear about the base, then rotate about the base) */
+const towerXf = (p: P, rotD: number, skD: number): P => { const r: P = [p[0] - TB4[0], p[1] - TB4[1]]; const sh: P = [r[0] + r[1] * Math.tan((skD * Math.PI) / 180), r[1]]; return add(TB4, rot(sh, rotD)); };
+/** the collapse after the blast (seconds after BOOM): legs buckle + shear (0-0.5), then it topples left onto the wall end */
+const C_FALL = 1.35;
+const collapseAt = (c: number) => {
+  if (c <= 0) return { rotD: 0, skD: 0 };
+  const A = sm(seg(c, 0.05, 0.5)), u = seg(c, 0.5, C_FALL), after = c - C_FALL;
+  const bounce = after > 0 ? 2.5 * Math.sin(after * 18) * Math.exp(-after * 6) : 0;
+  return { rotD: -5 * A - 59 * u * u + bounce, skD: -7 * A * (1 - 0.5 * u) };
+};
+/** the hazed tower drawn through the collapse transform; fire + embers + smoke ride the (rotated) deck but burn upward */
+const TowerAt: React.FC<{ f: number; t: number; c: number; aim?: P; boomT: number }> = ({ f, t, c, aim, boomT }) => {
+  const { rotD, skD } = collapseAt(c), deck = towerXf(PLAT4, rotD, skD);
+  return <g>
+    <g filter="url(#c4hz)" style={{ willChange: "transform" }} transform={`translate(${TB4[0]} ${TB4[1]}) rotate(${rotD}) skewX(${skD}) translate(${-TB4[0]} ${-TB4[1]})`}>
+      <MGTower x={TX4} y={TB4[1]} s={TS4} f={f} aim={boomT > 0 ? [TX4 + 120, TB4[1] + 600] : aim} firing={false} /></g>
+    {boomT > 0 && <g>
+      <SmokePlume x={deck[0]} y={deck[1]} t={boomT} o={sm(boomT / 1.0)} />
+      {boomT > 0.12 && <FireL x={deck[0] + 6} y={deck[1] + 30} w={190} h={150 * sm((boomT - 0.12) / 0.7) * (c > 0.5 && c < C_FALL ? 0.6 : 1)} t={t} />}
+      {boomT > 0.25 && <Embers x={deck[0]} y={deck[1] + 10} t={t} o={sm((boomT - 0.25) / 0.6)} />}
+      <Light id="c4b" x={deck[0]} y={deck[1]} rx={760} ry={680} c={FIRE11} o={0.7 * Math.exp(-boomT * 4) + 0.18 + 0.04 * Math.sin(t * 13)} />
+    </g>}
+  </g>;
+};
+/** shared defs for parts 4-5 */
+const FxDefs: React.FC = () => <defs>
+  <radialGradient id="c4bl"><stop offset="0" stopColor="#fff2c0" stopOpacity={0.95} /><stop offset="0.35" stopColor="#ffb04a" stopOpacity={0.6} /><stop offset="1" stopColor="#ff7a1e" stopOpacity={0} /></radialGradient>
+  <filter id="c4soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation={3} /></filter>
+  <filter id="c4sm" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={22} /></filter>
+  <filter id="c4tw" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation={6} /></filter>
+  {/* atmospheric haze: a little blur + 25% toward the night air */}
+  <filter id="c4hz" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB"><feGaussianBlur stdDeviation={2.2} /><feColorMatrix type="matrix" values="0.78 0 0 0 0.04  0 0.78 0 0 0.05  0 0 0.78 0 0.07  0 0 0 1 0" /></filter>
+  {/* one ground grain for the whole tank-wall-tower span */}
+  <filter id="c4grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={4} /><feColorMatrix type="saturate" values="0" /><feComponentTransfer><feFuncA type="linear" slope={0.16} /></feComponentTransfer></filter>
+</defs>;
+/** aim a right-facing rifle (grip at hand) at a target: returns rotation + muzzle */
+const aimR = (hand: P, tg: P) => { const r = (Math.atan2(tg[1] - hand[1], tg[0] - hand[0]) * 180) / Math.PI; return { r, mz: add(hand, rot([206, -13], r)) }; };
+/** an ejected brass case: up and back, tumbling, a little bounce where it lands */
+const Casing: React.FC<{ at: P; t: number; gy: number; k: number }> = ({ at, t, gy, k }) => {
+  if (t < 0 || t > 0.9) return null;
+  const vx = -90 - 60 * hr(k), vy = -300 - 120 * hr(k + 1); let px = at[0] + vx * t, py = at[1] + vy * t + 1400 * t * t;
+  if (py > gy) { py = gy - 4 * Math.abs(Math.sin(t * 30)) * Math.max(0, 1 - t); px = Math.min(px, at[0] + vx * 0.5); }
+  return <rect x={px - 6} y={py - 2.5} width={12} height={5} rx={2} fill="#d8a64a" stroke="#3a2a10" strokeWidth={1.2} opacity={1 - t / 0.9} transform={`rotate(${t * 1100 + k * 30} ${px} ${py})`} />;
+};
+
 const GrenadeShot: React.FC<{ f: number }> = ({ f }) => {
-  // owner notes v3: teammate covering · longer dash · a wall that fits · fully hidden · push in as the rifleman falls back
-  // owner pass (fx): 3 Z-planes + parallax, perspective ground, spaced silhouettes + amber rim, tapered shots/blooms/impacts,
-  // recoil + impact shake, a clean fallen pose, layered fire/embers/smoke, impact pulse ~4.9 s, slow push/drift to the end
+  // owner passes: covering teammate (now braced on the tank's front plate, aimed 3-round bursts) · longer dash · real wall ·
+  // hidden in cover · tower pushed back + hazed so the lob reads · the blast buckles the tower and it topples onto the wall
+  // end, striking the last rifleman as he flees to its base · planks, dust plume, flash/shake/pulse · rim light, one grain
   const t = f / 30, st = runStride(0.9), V = 440, X0 = 2330, XB = 2960, GO = 0.6;
-  const runEnd = GO + (XB - X0) / V;                                              // ~2.03 s
+  const runEnd = GO + (XB - X0) / V;
   const running = t >= GO && t < runEnd;
   const xAt = (tt: number) => (tt < GO ? X0 : tt < runEnd ? X0 + V * (tt - GO) : XB);
   const x = xAt(t), y = groundAt(x);
   const rc = runCycle((Math.max(0, Math.min(t, runEnd) - GO) * V) / st, 0.9);
-  const S = runEnd - 0.65, T = t - S;                                             // the cover/throw beats, after the run
+  const S = runEnd - 0.65, T = t - S;
   const WALL_X = NEST_X, WALL_B = groundAt(NEST_X) + 6, WALL_T = WALL_B - 8 * 50, WALL_T6 = WALL_B - 352;
   const HALF: Legs = { F: [[70, -170], [40, -50]], B: [[50, -168], [10, -48]], off: 50 };
   const down = sm(seg(T, 0.6, 0.9)), up = io(seg(T, 1.95, 2.3)), back = io(seg(T, 2.9, 3.2));
-  // in cover: a kneel with the head down (no tucked squat), clear of the wall face
   const legs = t < GO ? (CROUCH as Legs) : running ? ll(CROUCH as Legs, rc.legs as Legs, sm(seg(t, GO, GO + 0.15))) : T < 1.95 ? ll(STAND, KNEEL as Legs, down) : T < 2.9 ? ll(KNEEL as Legs, HALF, up) : ll(HALF, KNEEL as Legs, back);
   const cock = io(seg(T, 2.05, 2.45)), whip = io(seg(T, 2.45, 2.62)), thru = io(seg(T, 2.62, 2.85));
-  const lean = t < GO ? 10 : running ? rc.lean + 6 : T < 2.05 ? 34 * down : T < 2.45 ? lerp(34, -14, cock) : T < 2.62 ? lerp(-14, 18, whip) : T < 2.9 ? lerp(18, 26, thru) : lerp(26, 34, back);
+  const lean = t < GO ? 10 : running ? rc.lean + 6 : T < 2.05 ? 34 * down : T < 2.45 ? lerp(34, -18, cock) : T < 2.62 ? lerp(-18, 18, whip) : T < 2.9 ? lerp(18, 26, thru) : lerp(26, 34, back);
   const tilt = T > 2.4 && T < 3.0 ? -8 * Math.sin(Math.PI * seg(T, 2.4, 3.0)) : 0;
   const pull = io(seg(T, 1.2, 1.6));
   const chestF: P = [52, -300], chestB: P = [40, -296];
-  const WIND: Arm = [[-30, -340], [-70, -400]], TOP: Arm = [[40, -400], [90, -450]], THRU: Arm = [[70, -330], [130, -250]];
+  const WIND: Arm = [[-30, -340], [-74, -404]], TOP: Arm = [[40, -404], [92, -462]], THRU: Arm = [[70, -330], [130, -250]];
   const aF: Arm = t < GO ? arm([60, -300]) : running ? rc.armF : T < 2.05 ? arm(chestF) : T < 2.45 ? la(arm(chestF), WIND, cock) : T < 2.62 ? la(WIND, TOP, whip) : T < 2.9 ? la(TOP, THRU, thru) : la(THRU, arm([60, -300]), back);
   const aB: Arm = t < GO ? arm([40, -290]) : running ? rc.armB : T < 1.2 ? arm(chestB) : T < 2.05 ? arm(lp(chestB, [-40, -250], pull)) : T < 2.62 ? la(arm([-40, -250]), [[60, -330], [120, -380]], cock) : la([[60, -330], [120, -380]], arm([40, -280]), thru);
   const released = T >= 2.58;
-  const h0: P = [x + 90 + lean, y - 400], LAND = 3.2, gk = seg(T, 2.58, LAND);
-  const arcAt = (k: number): P => [lerp(h0[0], PLATFORM[0], k), lerp(h0[1], PLATFORM[1] - 20, k) - 320 * 4 * k * (1 - k)];
-  const gp: P = T < LAND ? arcAt(gk) : [PLATFORM[0] + 30 * seg(T, LAND, LAND + 0.15), PLATFORM[1] - 20 - 30 * Math.sin(Math.PI * seg(T, LAND, LAND + 0.15))];
-  const BOOM = 3.55, boomT = T - BOOM, ruined = T >= BOOM + 0.03, tBoom = S + BOOM;
-  // ---- the three shooters: discrete rounds, each one ends ON something ----
-  const mxT = 2640, myT = groundAt(mxT) + 36;                                     // the teammate a step nearer the camera
-  const bx = EB_X, by = groundAt(EB_X) + 10;
+  // the lob to the farther deck: ~5 m out and ~3 m up, apex ~1 m over the rail, 0.62 s in the air
+  const h0: P = [x + 92 + lean, y - 420], LAND = 3.2, gk = seg(T, 2.58, LAND);
+  const arcAt = (k: number): P => [lerp(h0[0], PLAT4[0], k), lerp(h0[1], PLAT4[1] - 16, k) - 360 * 4 * k * (1 - k)];
+  const gp: P = T < LAND ? arcAt(gk) : [PLAT4[0] + 22 * seg(T, LAND, LAND + 0.15), PLAT4[1] - 16 - 22 * Math.sin(Math.PI * seg(T, LAND, LAND + 0.15))];
+  const BOOM = 3.55, boomT = T - BOOM, tBoom = S + BOOM, IMPACT = BOOM + C_FALL, impT = T - IMPACT, tImp = S + IMPACT;
+  // ---- shooters ----
+  const mxT = 2730, myT = groundAt(mxT);                                          // braced on the tank's front plate
+  const bx0 = EB_X, by = groundAt(EB_X) + 10;
   const shotsT: ShotT[] = [], shotsB: ShotT[] = [], shotsM: ShotT[] = [];
-  const tmz = (aim: P) => muzzleOf(TOWER_X, groundAt(TOWER_X) + 4, 1, aim);
-  const towerTgt = (t0: number, k: number): { b: P; hit: Hit } => t0 < GO ? { b: [TANK_X + 520 + (hr(k) - 0.5) * 200, groundAt(TANK_X) - 260 + (hr(k + 1) - 0.5) * 80], hit: "metal" }
+  const tmz = (aim: P) => muzzleOf(TX4, TB4[1], TS4, aim);
+  const towerTgt = (t0: number, k: number): { b: P; hit: Hit } => t0 < GO ? { b: [TANK_X + 560 + (hr(k) - 0.5) * 200, groundAt(TANK_X) - 300 + (hr(k + 1) - 0.5) * 80], hit: "metal" }
     : t0 < runEnd ? { b: [xAt(t0) - 70 + (hr(k) - 0.5) * 160, groundAt(xAt(t0)) + 4], hit: "dirt" } : { b: [WALL_X + 40 + hr(k) * 140, WALL_T6 + 10 + hr(k + 1) * 26], hit: "bag" };
   for (let k = 0, t0 = 0.02; t0 < tBoom; k++, t0 += 0.11) { const g = towerTgt(t0, k); shotsT.push({ t0, a: tmz(g.b), b: g.b, hit: g.hit, w: 6 }); }
-  const bHand: P = [bx - 64, by - 268];
+  const bHand: P = [bx0 - 64, by - 268];
   const bR = (tg: P) => (Math.atan2(tg[1] - bHand[1], -(tg[0] - bHand[0])) * 180) / Math.PI;
   const bMz = (tg: P): P => { const R = rot([206, -13], bR(tg)); return [bHand[0] - R[0], bHand[1] + R[1]]; };
-  const bTgt = (t0: number, k: number): { b: P; hit: Hit } => t0 < GO ? { b: [TANK_X + 600, groundAt(TANK_X) - 300 + hr(k) * 60], hit: "metal" }
-    : t0 < runEnd ? { b: [xAt(t0) - 30 + (hr(k) - 0.5) * 120, groundAt(xAt(t0)) + 4], hit: "dirt" } : { b: [TANK_X + 640 + hr(k) * 80, groundAt(TANK_X) - 230 - hr(k + 2) * 90], hit: "metal" };
+  const bTgt = (t0: number, k: number): { b: P; hit: Hit } => t0 < GO ? { b: [TANK_X + 640, groundAt(TANK_X) - 330 + hr(k) * 60], hit: "metal" }
+    : t0 < runEnd ? { b: [xAt(t0) - 30 + (hr(k) - 0.5) * 120, groundAt(xAt(t0)) + 4], hit: "dirt" } : { b: [TANK_X + 660 + hr(k) * 60, groundAt(TANK_X) - 250 - hr(k + 2) * 90], hit: "metal" };
   for (let k = 0, t0 = 0.15; t0 < S + 2.65; k++, t0 += 0.36) { const g = bTgt(t0, k + 50); shotsB.push({ t0, a: bMz(g.b), b: g.b, hit: g.hit, w: 6 }); }
-  const mMz: P = [mxT + 269, myT - 263];
-  for (let k = 0, t0 = 0.0; t0 < runEnd + 0.4; k++, t0 += 0.22) {
-    const b: P = k % 2 ? [TOWER_X - 160 + hr(k + 80) * 180, PLATFORM[1] + 40 + hr(k + 81) * 30] : [bx - 170 + hr(k + 82) * 90, WALL_T + 12 + hr(k + 83) * 30];
-    shotsM.push({ t0, a: mMz, b, hit: "bag", w: 6 });
+  // the teammate: 3-round bursts, angled up at the enemy line (wall top by the rifleman, the deck, the ground in front)
+  const mHand: P = [mxT + 64, myT - 218];
+  for (let b = 0; b * 0.55 < runEnd + 0.5; b++) for (let j = 0; j < 3; j++) {
+    const t0 = 0.05 + b * 0.55 + j * 0.09, k = b * 3 + j;
+    const tg: P = b % 3 === 1 ? [PLAT4[0] - 60 + hr(k + 80) * 120, PLAT4[1] + 30 + hr(k + 81) * 30] : b % 3 === 2 ? [3700 + hr(k + 84) * 160, groundAt(3700) + 2] : [bx0 - 170 + hr(k + 82) * 90, WALL_T + 12 + hr(k + 83) * 30];
+    shotsM.push({ t0, a: aimR(mHand, tg).mz, b: tg, hit: b % 3 === 2 ? "dirt" : "bag", w: 6 });
   }
-  const lastOf = (list: ShotT[]) => { let l = -9; for (const s of list) if (s.t0 <= t) l = s.t0; return l; };
-  const recoil = (list: ShotT[]) => Math.exp(-(t - lastOf(list)) * 24);
-  const mRk = recoil(shotsM), bRk = t < S + 2.7 ? recoil(shotsB) : 0;
-  const curB = shotsB.filter((s) => s.t0 <= t).pop(), bAimR = curB ? bR(curB.b) : -3;
-  const towerAim: P = (shotsT.filter((s) => s.t0 <= t).pop() ?? shotsT[0]).b;
-  // the burnt-out tank shudders under the rounds that hit it
+  const lastShot = (list: ShotT[]) => { let l: ShotT | undefined; for (const s of list) if (s.t0 <= t) l = s; return l; };
+  const recoil = (list: ShotT[]) => { const l = lastShot(list); return l ? Math.exp(-(t - l.t0) * 24) : 0; };
+  const mRk = recoil(shotsM), bRk = T < 2.7 ? recoil(shotsB) : 0;
+  const mCur = lastShot(shotsM), mAim = aimR(mHand, mCur ? mCur.b : [bx0, WALL_T]).r;
+  const curB = lastShot(shotsB), bAimR = curB ? bR(curB.b) : -3;
+  const towerAim: P = (lastShot(shotsT) ?? shotsT[0]).b;
   const tankJ = [...shotsT, ...shotsB].filter((s) => s.hit === "metal").reduce((acc, s) => acc + (t > s.t0 + TRAV && t < s.t0 + TRAV + 0.12 ? (1 - (t - s.t0 - TRAV) / 0.12) : 0), 0);
-  // ---- the rifleman: shoots at HIM, looks up at the grenade, ducks, knocked over backwards past the wall end ----
-  const look = io(seg(T, 2.65, 2.85)), duck = io(seg(T, 2.92, 3.12)) * (1 - sm(seg(T, BOOM, BOOM + 0.1))), knock = io(seg(T, BOOM + 0.02, BOOM + 0.6));
-  const LIE: Legs = { F: [[14, -112], [28, 0]], B: [[-12, -110], [-26, 0]], off: 0 };            // straight, slightly apart
-  const bLegs = knock > 0 ? ll(STAND, LIE, knock) : ll(HALF_E as Legs, CROUCH as Legs, duck);
-  const bLean = knock > 0 ? 0 : lerp(lerp(-4 + 3 * bRk, -22, look), 34, duck);
-  const bArmF: Arm = knock > 0 ? la([[20, -370], [0, -440]], [[30, -420], [40, -510]], knock) : duck > 0.2 ? [[20, -370], [0, -440]] : AIM_F;   // flung past his head
-  const bArmB: Arm = knock > 0 ? la([[-10, -380], [-20, -440]], [[-24, -300], [-30, -224]], knock) : duck > 0.2 ? [[-10, -380], [-20, -440]] : AIM_B; // down by his side
-  const bDown = 110 * duck, bFallX = 60 * knock, bRot = 86 * knock;
-  // ---- camera: two-shot at the tank · the dash · in for pin + throw · up with the grenade · in on the rifleman ·
-  //      an impact pulse on the blast, then a slow push + drift to the end (no static hold) ----
+  // ---- the rifleman: shoots at him · looks up · ducks · the blast: he bolts for the tower base, looks back up at it
+  //      coming down, and the falling deck strikes him (no gore: dust, a plank across him) ----
+  const look = io(seg(T, 2.65, 2.85)), duck = io(seg(T, 2.92, 3.12)) * (1 - sm(seg(T, BOOM + 0.1, BOOM + 0.35)));
+  const flee = seg(T, BOOM + 0.2, IMPACT), fleeing = T >= BOOM + 0.2 && T < IMPACT, struck = io(seg(T, IMPACT - 0.04, IMPACT + 0.25));
+  const bx = bx0 + 240 * io(flee) + 30 * struck, brc = runCycle(flee * 3.2, 0.85);
+  const LIE: Legs = { F: [[14, -112], [28, 0]], B: [[-12, -110], [-26, 0]], off: 0 };
+  const bLegs = struck > 0 ? ll(brc.legs as Legs, LIE, struck) : fleeing ? (brc.legs as Legs) : ll(HALF_E as Legs, CROUCH as Legs, duck);
+  const bFlip = !(fleeing || struck > 0);
+  const lookBack = fleeing ? sm(seg(T, IMPACT - 0.55, IMPACT - 0.2)) : 0;
+  const bLean = struck > 0 ? 0 : fleeing ? lerp(brc.lean + 10, -16, lookBack) : lerp(lerp(-4 + 3 * bRk, -22, look), 34, duck);
+  const bArmF: Arm = struck > 0 ? [[40, -400], [70, -480]] : fleeing ? (lookBack > 0.4 ? [[20, -380], [10, -450]] : brc.armF) : duck > 0.2 ? [[20, -370], [0, -440]] : AIM_F;
+  const bArmB: Arm = struck > 0 ? [[-24, -300], [-30, -224]] : fleeing ? (lookBack > 0.4 ? [[-10, -380], [-20, -440]] : brc.armB) : duck > 0.2 ? [[-10, -380], [-20, -440]] : AIM_B;
+  const bDown = 110 * duck, bRot = 84 * struck;                                    // struck from above-behind: down forward (to the right)
+  // falling timber: shed from the tower as it goes over; one plank lands across him
+  const planks = [0.45, 0.6, 0.75, 0.9, 1.0].map((fr, k) => {
+    const c0 = 0.55 + k * 0.12, rel0 = collapseAt(c0), p0 = towerXf([TX4 - 40 + k * 20, TB4[1] - 1250 * TS4 * fr], rel0.rotD, rel0.skD);
+    const dt = Math.max(0, boomT - c0), gy = groundAt(p0[0]) - 8; let py = p0[1] + 1500 * dt * dt; const land = py >= gy; if (land) py = gy;
+    const px = k === 2 ? lerp(p0[0], bx + 140, Math.min(1, dt / Math.sqrt(Math.max(1, gy - p0[1]) / 1500))) : p0[0] - 90 * dt * (k % 2 ? 1 : -1);
+    return { on: boomT > c0, px, py, rr: land ? 4 + k * 3 : dt * (360 + k * 80), w: 110 + k * 12 };
+  });
+  // ---- camera: two-shot on the tank, easing back cleanly into the dash · in for the pin + throw · up with the lob · wide
+  //      for the collapse · slow push to the end; pulses on the blast and on the impact ----
   const camM: Cam = { s: 0.85, cx: 2560, cy: 1230 };
   const camRun: Cam = { s: 0.6, cx: lerp(2760, 3180, io(seg(t, GO, runEnd))), cy: 1170 };
-  const camT: Cam = { s: 0.82, cx: XB + 280, cy: 1230 }, camUp: Cam = { s: 0.42, cx: 3620, cy: 990 }, camB: Cam = { s: 0.64, cx: 3930, cy: 820 };   // the fallen rifleman AND the burning nest in one frame
-  const cam0 = lc(lc(lc(lc(camM, camRun, io(seg(t, GO - 0.1, GO + 0.6))), camT, io(seg(T, 0.9, 1.5))), camUp, io(seg(T, 2.62, 3.3))), camB, io(seg(T, BOOM + 0.25, BOOM + 0.8)));
-  const drift = io(seg(t, 5.0, 7.0));
-  const cam: Cam = { s: cam0.s * (1 + 0.06 * drift), cx: cam0.cx + 60 * drift, cy: cam0.cy + 30 * drift };
-  const camFar: Cam = { s: lerp(cam.s, 0.5, 0.2), cx: 3000 + (cam.cx - 3000) * 0.88, cy: 1100 + (cam.cy - 1100) * 0.9 };   // (a) parallax
-  const pulse = boomT > 0 ? 0.035 * Math.exp(-boomT * 7) : 0;
+  const camT: Cam = { s: 0.82, cx: XB + 280, cy: 1230 }, camUp: Cam = { s: 0.36, cx: 3760, cy: 1010 }, camC: Cam = { s: 0.44, cx: 3990, cy: 1060 }, camE: Cam = { s: 0.52, cx: 4030, cy: 1140 };
+  const cam0 = lc(lc(lc(lc(lc(camM, camRun, io(seg(t, GO - 0.2, GO + 1.0))), camT, io(seg(T, 0.9, 1.5))), camUp, io(seg(T, 2.62, 3.3))), camC, io(seg(T, BOOM + 0.15, BOOM + 0.8))), camE, io(seg(T, IMPACT + 0.1, IMPACT + 1.2)));
+  const drift = io(seg(T, IMPACT + 0.1, IMPACT + 1.35));
+  const cam: Cam = { s: cam0.s * (1 + 0.04 * drift), cx: cam0.cx + 40 * drift, cy: cam0.cy };
+  const camFar: Cam = { s: lerp(cam.s, 0.5, 0.2), cx: 3000 + (cam.cx - 3000) * 0.88, cy: 1100 + (cam.cy - 1100) * 0.9 };
+  const pulse = (boomT > 0 ? 0.035 * Math.exp(-boomT * 7) : 0) + (impT > 0 ? 0.03 * Math.exp(-impT * 7) : 0);
   const nearHits = shotsT.filter((s) => s.t0 > runEnd - 0.1).reduce<P>((acc, s) => add(acc, shake(t, s.t0 + TRAV, 2.5, 0.1)), [0, 0]);
-  const sk = add(add(shake(t, tBoom, 18, 0.5), shake(t, runEnd, 4, 0.2)), nearHits);
-  const face: Face11 = "locked";
+  const sk = add(add(add(shake(t, tBoom, 18, 0.5), shake(t, runEnd, 4, 0.2)), shake(t, tImp, 26, 0.6)), nearHits);
   const wvk = { willChange: "transform" } as const;
   return (
-    <Svg><defs>
-        <radialGradient id="c4bl"><stop offset="0" stopColor="#fff2c0" stopOpacity={0.95} /><stop offset="0.35" stopColor="#ffb04a" stopOpacity={0.6} /><stop offset="1" stopColor="#ff7a1e" stopOpacity={0} /></radialGradient>
-        <filter id="c4soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation={3} /></filter>
-        <filter id="c4sm" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={22} /></filter>
-        <filter id="c4tw" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation={1.4} /></filter>
-        <clipPath id="c4bc"><rect x={NEST_X - 400} y={-3000} width={3000} height={3000 + WALL_B - 10} /></clipPath></defs>
+    <Svg><FxDefs /><defs><clipPath id="c4bc"><rect x={NEST_X - 400} y={-3000} width={3000} height={3000 + WALL_B - 10} /></clipPath></defs>
       <g style={wvk} transform={`translate(${sk[0]} ${sk[1]}) translate(540 960) scale(${1.04 + pulse}) translate(-540 -960)`}>
-      {/* (a) BACKGROUND: sky, glows, ridge, stumps, far fires — parallax, softer and darker */}
+      {/* (a) far plane: parallax, softer, darker */}
       <g style={wvk}><SideCam {...camFar}><g filter="url(#c4soft)"><SetFieldCharge f={f} id="c4f" layer="far" /></g></SideCam></g>
       <rect width={W} height={H} fill="#070b12" opacity={0.28} />
       <SideCam {...cam}>
-        {/* the watchtower sits back in the haze: softened, a touch darker; its own rounds are drawn as discrete shots */}
-        <g filter="url(#c4tw)" opacity={0.9}><MGTower x={TOWER_X} y={groundAt(TOWER_X) + 4} s={1} f={f} aim={ruined ? [TOWER_X + 120, groundAt(TOWER_X) + 600] : towerAim} firing={false} /></g>
-        {/* (b) MIDGROUND: ground + perspective scatter, wire, the nest wall and its cast shadow */}
+        <TowerAt f={f} t={t} c={boomT} aim={towerAim} boomT={boomT} />
+        {/* (b) midground: ground (+ one grain over the whole span), wire, the wall and its soft shadow */}
         <SetFieldCharge f={f} id="c4" layer="near" noTank noTower noTracers />
-        <path d={`M${WALL_X},${WALL_B} L${WALL_X + 744},${WALL_B} L${WALL_X + 640},${WALL_B + 70} L${WALL_X - 170},${WALL_B + 70} Z`} fill="#06070a" opacity={0.42} filter="url(#c4tw)" />
+        <path d={`M${WALL_X},${WALL_B} L${WALL_X + 744},${WALL_B} L${WALL_X + 640},${WALL_B + 70} L${WALL_X - 170},${WALL_B + 70} Z`} fill="#06070a" opacity={0.38} filter="url(#c4tw)" />
         <Light id="c4bg" x={3700} y={1100} rx={620} ry={300} c={FIRE11} o={0.5} />
-        <LitA id="c4b1" s={cam.s}><g clipPath="url(#c4bc)"><g style={wvk} transform={`translate(${bFallX} ${bDown}) rotate(${bRot} ${bx} ${by})`}>
-          <Enemy11 x={bx} y={by} flip lean={bLean} legsCustom={bLegs as never} armF={bArmF} armB={bArmB} holdF={duck > 0.2 || knock > 0 ? undefined : <Rifle11 x={64 - 8 * bRk} y={-318} r={(1 - look) * bAimR - 30 * look - 3 * bRk} />} /></g></g></LitA>
-        {knock > 0.3 && <Rifle11 x={bx + 470} y={by - 8} r={4} />}
+        <LitA id="c4b1" s={cam.s}><g clipPath="url(#c4bc)"><g style={wvk} transform={`translate(0 ${bDown}) rotate(${bRot} ${bx} ${by})`}>
+          <Enemy11 x={bx} y={by} flip={bFlip} lean={bLean} legsCustom={bLegs as never} footRoll={fleeing} armF={bArmF} armB={bArmB} holdF={duck > 0.2 || boomT > 0 ? undefined : <Rifle11 x={64 - 8 * bRk} y={-318} r={(1 - look) * bAimR - 30 * look - 3 * bRk} />} /></g></g></LitA>
+        {boomT > 0.1 && <Rifle11 x={bx0 + 60} y={by - 8} r={-6} />}
         <NestWall y={WALL_B} />
-        {/* (c) FOREGROUND: the tank, the two soldiers — crisp, rim-lit */}
-        <g style={wvk} transform={`translate(${2.5 * tankJ * Math.sin(t * 90)} 0)`}><Tank x={TANK_X} y={groundAt(TANK_X) + 10} s={0.82} f={f} /></g>
-        <Contact x={mxT + 20} y={myT} o={0.45} />
-        <LitA id="c4m" s={cam.s}><g style={wvk}><Mate11 x={mxT} y={myT} face="shout" t={t} lean={6 - 4 * mRk} legsCustom={KNEEL as never} armF={AIM_F} armB={AIM_B} holdF={<Rifle11 x={64 - 10 * mRk} y={-318 + 2 * mRk} r={-9 - 3 * mRk} />} /></g></LitA>
+        {/* falling timber + the dust plume where the tower comes down on the wall end */}
+        {planks.map((pk, k) => pk.on && <rect key={k} x={pk.px - pk.w / 2} y={pk.py - 9} width={pk.w} height={18} rx={4} fill="#4a3a2a" stroke="#141414" strokeWidth={3} transform={`rotate(${pk.rr} ${pk.px} ${pk.py})`} style={wvk} />)}
+        {impT > 0 && <g filter="url(#c4sm)" opacity={0.85 * (1 - seg(impT, 0.6, 2.2))}>{Array.from({ length: 8 }, (_, k) => {
+          const px = 3880 + k * 70 + 60 * impT * (k % 2 ? 1 : -0.5), py = groundAt(3900 + k * 60) - 40 - 160 * Math.min(1, impT) * (0.4 + hr(k)), r = 60 + 150 * Math.min(1, impT * 1.4) * (0.6 + hr(k + 3));
+          return <circle key={k} cx={px} cy={py} r={r} fill={k % 2 ? "#5d5a55" : "#4a4844"} />; })}</g>}
+        {/* (c) foreground: the tank (rim-lit, shuddering under hits), the teammate braced on it, him */}
+        <LitA id="c4tk" s={cam.s}><g style={wvk} transform={`translate(${2.5 * tankJ * Math.sin(t * 90)} 0)`}><Tank x={TANK_X} y={groundAt(TANK_X) + 10} s={0.82} f={f} /></g></LitA>
+        <Contact x={mxT + 10} y={myT} o={0.45} />
+        <LitA id="c4m" s={cam.s}><g style={wvk}><Mate11 x={mxT} y={myT} face="shout" t={t} lean={-4 - 4 * mRk} legsCustom={KNEEL as never} armF={AIM_F} armB={AIM_B} holdF={<Rifle11 x={64 - 10 * mRk} y={-318 + 2 * mRk} r={mAim - 3 * mRk} />} /></g></LitA>
+        {shotsM.map((s, k) => <Casing key={`c${k}`} at={[mxT + 70, myT - 330]} t={t - s.t0} gy={myT - 4} k={k} />)}
         <Contact x={x + 20} y={y} o={0.45} />
         <LitA id="c4h" s={cam.s}><g style={wvk}>
-          <Hero11 x={x} y={y} face={face} t={t} photo lean={lean} tilt={tilt} legsCustom={legs as never} footRoll={running} armF={aF} armB={aB}
+          <Hero11 x={x} y={y} face="locked" t={t} photo lean={lean} tilt={tilt} legsCustom={legs as never} footRoll={running} armF={aF} armB={aB}
             holdF={!released && t >= runEnd ? <Grenade x={aF[1][0]} y={aF[1][1] - 6} s={1} pin={T < 1.4} /> : undefined}
             holdB={T >= 1.4 && T < 2.4 ? <GrenadePin x={aB[1][0] - 4} y={aB[1][1] - 6} /> : undefined} /></g>
         </LitA>
-        {/* every round: a tapered streak, a 2-frame bloom at the muzzle, sparks / chips / dust where it lands */}
         {[...shotsT, ...shotsB, ...shotsM].map((s, k) => <ShotFx key={k} s={s} t={t} />)}
         {released && T < BOOM && <g style={wvk}>
           {T < LAND && [0.04, 0.08, 0.12].map((d, k) => { const q = arcAt(Math.max(0, gk - d)); return <circle key={k} cx={q[0]} cy={q[1]} r={14 - k * 3} fill="#c9cbb8" opacity={0.25 - k * 0.07} />; })}
           <Grenade x={gp[0]} y={gp[1]} s={1.5} r={gk * 720} pin={false} lever={seg(T, 2.6, 2.9)} /></g>}
-        {/* the payoff: grenade-sized blast, then layered fire, embers and dark billowing smoke on the platform */}
-        {boomT > 0 && <g>
-          <SmokePlume x={PLATFORM[0]} y={PLATFORM[1]} t={boomT} o={sm(boomT / 1.0)} />
-          <ShellBurst x={PLATFORM[0]} y={PLATFORM[1] + 30} t={boomT * 0.9} s={1.25} seed={9} />
-          {[[-1, 0.7, 70], [1, 0.9, 60], [-0.5, 1.1, 50], [0.6, 0.6, 80]].map(([dx, v, w], i) => { const tt = boomT; const px = PLATFORM[0] + dx * 520 * tt, py = PLATFORM[1] - 900 * v * tt + 1800 * tt * tt; return py < groundAt(px) ? <rect key={i} x={px - w / 2} y={py - 6} width={w} height={12} rx={3} fill="#4a3a2a" stroke="#141414" strokeWidth={3} transform={`rotate(${tt * (300 + i * 140)} ${px} ${py})`} /> : null; })}
-          {boomT > 0.12 && <FireL x={PLATFORM[0] + 10} y={PLATFORM[1] + 42} w={250} h={190 * sm((boomT - 0.12) / 0.7)} t={t} />}
-          {boomT > 0.25 && <Embers x={PLATFORM[0] + 10} y={PLATFORM[1] + 20} t={t} o={sm((boomT - 0.25) / 0.6)} />}
-          <Light id="c4b" x={PLATFORM[0]} y={PLATFORM[1]} rx={900} ry={800} c={FIRE11} o={0.7 * Math.exp(-boomT * 4) + 0.18 + 0.04 * Math.sin(t * 13)} />
-          {knock > 0.6 && <g opacity={0.6 * (1 - seg(T, BOOM + 0.4, BOOM + 1.2))}>{[0, 1, 2].map((k) => <circle key={k} cx={bx + 200 + k * 90} cy={by - 20 - 40 * seg(T, BOOM + 0.4, BOOM + 1.2)} r={30 + 30 * seg(T, BOOM + 0.4, BOOM + 1.2)} fill="#55575b" />)}</g>}
-        </g>}
+        {boomT > 0 && <ShellBurst x={PLAT4[0]} y={PLAT4[1] + 24} t={boomT * 0.9} s={1.0} seed={9} />}
       </SideCam><FieldLight11 f={f} />
       <Vignette id="c4fv" v={0.42} />
       {boomT > 0 && boomT < 0.12 && <rect width={W} height={H} fill="#fff1d0" opacity={0.35 * (1 - boomT / 0.12)} />}
+      {impT > 0 && impT < 0.1 && <rect width={W} height={H} fill="#d8cbb0" opacity={0.18 * (1 - impT / 0.1)} />}
+    </g></Svg>
+  );
+};
+
+/* ================= 5 · the assault run: he sprints for the downed tower; his teammate, advancing from the tank, drops
+   three enemies in his path (owner brief 2026-12-25). Near lane (+NL) passes in front of the wall end. ================= */
+const NL = 160;   // the near lane: clearly in front of the wall, between it and the camera
+const knockAt = (t: number, th: number) => { const k = seg(t, th, th + 0.55); return { k, rotD: 88 * k ** 1.6, dx: 80 * sm(k), lift: -34 * Math.sin(Math.PI * Math.min(1, k * 1.3)) * (k < 0.77 ? 1 : 0), landed: k >= 1 }; };
+const Assault: React.FC<{ f: number }> = ({ f }) => {
+  const t = f / 30;
+  const fin = collapseAt(9);                                                        // the tower, already down
+  // him: up from the wall (0.2-0.5), sprint in the near lane, down at the wreck (3.5)
+  const HX0 = 2960, HXE = 4250, HV = 430, HGO = 0.5, hEnd = HGO + (HXE - HX0) / HV;
+  const hRun = t >= HGO && t < hEnd, hx = t < HGO ? HX0 : t < hEnd ? HX0 + HV * (t - HGO) : HXE;
+  const lane = NL * sm(seg(t, HGO, HGO + 0.4)), hy = groundAt(hx) + lane;
+  const hrc = runCycle((Math.max(0, Math.min(t, hEnd) - HGO) * HV) / runStride(0.9), 0.9);
+  const hLegs = t < 0.2 ? (KNEEL as Legs) : t < HGO ? ll(KNEEL as Legs, STAND, sm(seg(t, 0.2, 0.5))) : hRun ? ll(STAND, hrc.legs as Legs, sm(seg(t, HGO, HGO + 0.12))) : ll(hrc.legs as Legs, KNEEL as Legs, sm(seg(t, hEnd, hEnd + 0.3)));
+  const hLean = hRun ? hrc.lean + 8 : t < HGO ? lerp(30, 12, seg(t, 0.2, 0.5)) : lerp(18, 12, seg(t, hEnd, hEnd + 0.3));
+  // the teammate: off the tank (0.1-0.35), jogs in the middle lane (0.35-1.3), kneels (1.3-1.55), then shoots
+  const MX0 = 2730, MXE = 3060, mGo = 0.35, mEnd = mGo + (MXE - MX0) / 270, mRun = t >= mGo && t < mEnd;
+  const mx = t < mGo ? MX0 : t < mEnd ? MX0 + 270 * (t - mGo) : MXE, mLane = (NL * 0.8) * sm(seg(t, mGo, mGo + 0.4)), my = groundAt(mx) + mLane;
+  const mrc = runCycle((Math.max(0, Math.min(t, mEnd) - mGo) * 270) / runStride(0.7), 0.7);
+  const mLegs = t < mGo ? (KNEEL as Legs) : mRun ? ll(KNEEL as Legs, mrc.legs as Legs, sm(seg(t, mGo, mGo + 0.15))) : ll(mrc.legs as Legs, KNEEL as Legs, sm(seg(t, mEnd, mEnd + 0.25)));
+  // three enemies on the far side of the wreck (middle lane, facing left): a runner, one rising from the timber, a second runner
+  const EN = [
+    { id: 1, x0: 5000, v: 360, tIn: 0.9, th: 2.0, rise: false },
+    { id: 2, x0: 4470, v: 0, tIn: 1.55, th: 2.75, rise: true },
+    { id: 3, x0: 5150, v: 360, tIn: 2.4, th: 3.5, rise: false },
+  ];
+  const enX = (e: typeof EN[number], tt: number) => e.x0 - e.v * Math.max(0, Math.min(tt, e.th) - e.tIn);
+  // his bursts: two that miss (dirt / timber sparks), the third drops the man
+  const mHand = (tt: number): P => [mxAt(tt) + 64, groundAt(mxAt(tt)) + mLaneAt(tt) - 218];
+  function mxAt(tt: number) { return tt < mGo ? MX0 : tt < mEnd ? MX0 + 270 * (tt - mGo) : MXE; }
+  function mLaneAt(tt: number) { return (NL * 0.8) * sm(seg(tt, mGo, mGo + 0.4)); }
+  const shots: (ShotT & { hitE?: number })[] = [];
+  EN.forEach((e, n) => [-0.2, -0.1, 0].forEach((d, j) => {
+    const t0 = e.th + d - TRAV, ex = enX(e, e.th), ey = groundAt(ex);
+    const tg: P = j === 2 ? [ex - 10, ey - 300] : j === 0 ? [ex - 120 + 50 * hr(n), ey + 2] : [ex + 60, ey - 160 - 60 * hr(n + 4)];
+    shots.push({ t0, a: aimR(mHand(t0), tg).mz, b: tg, hit: j === 2 ? "dirt" : j === 0 ? "dirt" : "metal", w: 6, hitE: j === 2 ? n : undefined });
+  }));
+  // a couple of covering rounds into the timber while he jogs
+  [0.5, 0.62, 1.05].forEach((t0, k) => { const tg: P = [4380 + 80 * k, groundAt(4380) - 120 - 40 * k]; shots.push({ t0, a: aimR(mHand(t0), tg).mz, b: tg, hit: "metal", w: 6 }); });
+  shots.sort((a, b) => a.t0 - b.t0);
+  const lastM = shots.filter((s) => s.t0 <= t).pop(), mRk = lastM ? Math.exp(-(t - lastM.t0) * 24) : 0;
+  const nextM = shots.find((s) => s.t0 > t - 0.05) ?? shots[shots.length - 1];
+  const mAimNow = aimR(mHand(t), (lastM && t - lastM.t0 < 0.2 ? lastM : nextM).b).r;
+  // the second enemy gets one round off at him before he is dropped (it kicks dirt behind his heels)
+  const e2 = EN[1], e2Hand: P = [e2.x0 - 64, groundAt(e2.x0) - 268];
+  const e2Shot: ShotT = (() => { const tg: P = [HX0 + HV * (2.35 - HGO) - 140, groundAt(HX0 + HV * (2.35 - HGO)) + NL + 4]; const r = (Math.atan2(tg[1] - e2Hand[1], -(tg[0] - e2Hand[0])) * 180) / Math.PI, R = rot([206, -13], r); return { t0: 2.35, a: [e2Hand[0] - R[0], e2Hand[1] + R[1]], b: tg, hit: "dirt", w: 6 }; })();
+  const e2R = (Math.atan2(e2Shot.b[1] - e2Hand[1], -(e2Shot.b[0] - e2Hand[0])) * 180) / Math.PI;
+  // camera: one wide tracking frame that holds both men and the three enemies, small kicks on each drop, a slow push at the end
+  const cam: Cam = { s: 0.46 * (1 + 0.05 * io(seg(t, 3.8, 6.0))), cx: lerp(3560, 4120, io(seg(t, 0.3, 3.9))), cy: 1150 };
+  const camFar: Cam = { s: lerp(cam.s, 0.5, 0.2), cx: 3000 + (cam.cx - 3000) * 0.88, cy: 1100 + (cam.cy - 1100) * 0.9 };
+  const sk = EN.reduce<P>((acc, e) => add(acc, shake(t, e.th, 7, 0.25)), [0, 0]);
+  const deck = towerXf(PLAT4, fin.rotD, fin.skD);
+  const wvk = { willChange: "transform" } as const;
+  return (
+    <Svg><FxDefs /><g style={wvk} transform={`translate(${sk[0]} ${sk[1]}) translate(540 960) scale(1.04) translate(-540 -960)`}>
+      <g style={wvk}><SideCam {...camFar}><g filter="url(#c4soft)"><SetFieldCharge f={f} id="c5f" layer="far" /></g></SideCam></g>
+      <rect width={W} height={H} fill="#070b12" opacity={0.28} />
+      <SideCam {...cam}>
+        {/* the downed tower across the wall end, still burning */}
+        <g filter="url(#c4hz)" transform={`translate(${TB4[0]} ${TB4[1]}) rotate(${fin.rotD}) skewX(${fin.skD}) translate(${-TB4[0]} ${-TB4[1]})`}><MGTower x={TX4} y={TB4[1]} s={TS4} f={f} aim={[TX4 + 120, TB4[1] + 600]} firing={false} /></g>
+        <SetFieldCharge f={f} id="c5" layer="near" noTank noTower noTracers />
+        <SmokePlume x={deck[0]} y={deck[1]} t={t + 3} o={0.9} /><FireL x={deck[0] + 6} y={deck[1] + 30} w={190} h={150} t={t} /><Embers x={deck[0]} y={deck[1] + 10} t={t} o={1} />
+        <Light id="c5d" x={deck[0]} y={deck[1]} rx={760} ry={680} c={FIRE11} o={0.24 + 0.04 * Math.sin(t * 13)} />
+        <path d={`M${NEST_X},${groundAt(NEST_X) + 6} L${NEST_X + 744},${groundAt(NEST_X) + 6} L${NEST_X + 640},${groundAt(NEST_X) + 76} L${NEST_X - 170},${groundAt(NEST_X) + 76} Z`} fill="#06070a" opacity={0.38} filter="url(#c4tw)" />
+        <NestWall y={groundAt(NEST_X) + 6} />
+        {/* timber the tower shed, the rifleman under it (still), his rifle */}
+        {[[3990, 8], [4120, -6], [4260, 14]].map(([px, rr], k) => <rect key={k} x={px - 60} y={groundAt(px) - 20} width={120 + k * 10} height={18} rx={4} fill="#4a3a2a" stroke="#141414" strokeWidth={3} transform={`rotate(${rr} ${px} ${groundAt(px) - 11})`} />)}
+        {/* the enemies */}
+        {EN.map((e, n) => { if (t < e.tIn) return null; const ex = enX(e, t), ey = groundAt(ex), kb = knockAt(t, e.th), hit = t >= e.th;
+          const erc = runCycle(Math.max(0, t - e.tIn) * 2.6, 0.85);
+          const riseK = e.rise ? sm(seg(t, e.tIn, e.tIn + 0.4)) : 1;
+          const legs: Legs = hit ? ll(e.rise ? (HALF_E as Legs) : (erc.legs as Legs), { F: [[14, -112], [28, 0]], B: [[-12, -110], [-26, 0]], off: 0 }, kb.k) : e.rise ? ll(CROUCH as Legs, HALF_E as Legs, riseK) : (erc.legs as Legs);
+          const e2Rk = e.id === 2 ? flash(t, 2.35, 0.12) : 0;
+          return <g key={n}>
+            <Contact x={ex - 20 + kb.dx} y={ey} o={0.4} />
+            <LitA id={`c5e${n}`} s={cam.s}><g style={wvk} transform={`translate(${kb.dx} ${kb.lift + (e.rise ? 120 * (1 - riseK) : 0)}) rotate(${kb.rotD} ${ex} ${ey})`}>
+              <Enemy11 x={ex} y={ey} flip lean={hit ? -10 * (1 - kb.k) : e.rise ? -4 + 3 * e2Rk : erc.lean} legsCustom={legs as never} footRoll={!hit && !e.rise}
+                armF={hit ? la(AIM_F, [[30, -420], [60, -500]], kb.k) : AIM_F} armB={hit ? la(AIM_B, [[-20, -300], [-30, -220]], kb.k) : AIM_B}
+                holdF={hit && kb.k > 0.25 ? undefined : <Rifle11 x={64 - 8 * e2Rk} y={-318} r={e.id === 2 ? e2R : -6} />} /></g></LitA>
+            {hit && kb.k > 0.25 && <Rifle11 x={ex - 120 + 60 * sm(kb.k)} y={ey - 10 - 80 * Math.sin(Math.PI * Math.min(1, kb.k * 1.4))} r={lerp(-30, 184, sm(kb.k))} />}   {/* tumbles once and lands flat */}
+            {t >= e.th && t < e.th + 0.3 && <circle cx={ex - 10} cy={ey - 300} r={14 + 60 * seg(t, e.th, e.th + 0.3)} fill="#6d6b66" opacity={0.6 * (1 - seg(t, e.th, e.th + 0.3))} />}
+            {kb.landed && t < e.th + 1.3 && <g opacity={0.55 * (1 - seg(t, e.th + 0.55, e.th + 1.3))}>{[0, 1, 2].map((k) => <circle key={k} cx={ex + 40 + kb.dx + k * 110} cy={ey - 16 - 30 * seg(t, e.th + 0.55, e.th + 1.3)} r={26 + 34 * seg(t, e.th + 0.55, e.th + 1.3)} fill="#55575b" />)}</g>}
+          </g>; })}
+        {/* the tank, the teammate, him */}
+        <LitA id="c5tk" s={cam.s}><Tank x={TANK_X} y={groundAt(TANK_X) + 10} s={0.82} f={f} /></LitA>
+        <Contact x={mx + 10} y={my} o={0.45} />
+        <LitA id="c5m" s={cam.s}><g style={wvk}><Mate11 x={mx} y={my} face="shout" t={t} lean={mRun ? mrc.lean + 4 : -4 - 4 * mRk} legsCustom={mLegs as never} footRoll={mRun}
+          armF={AIM_F} armB={AIM_B} holdF={<Rifle11 x={64 - 10 * mRk} y={-318 + 2 * mRk} r={mRun ? -6 : mAimNow - 3 * mRk} />} /></g></LitA>
+        {shots.map((s, k) => <Casing key={`c${k}`} at={[mxAt(s.t0) + 70, groundAt(mxAt(s.t0)) + mLaneAt(s.t0) - 330]} t={t - s.t0} gy={groundAt(mxAt(s.t0)) + mLaneAt(s.t0) - 4} k={k} />)}
+        {[...shots, e2Shot].map((s, k) => <ShotFx key={k} s={s} t={t} />)}
+        <Contact x={hx + 20} y={hy} o={0.45} />
+        <LitA id="c5h" s={cam.s}><g style={wvk}><Hero11 x={hx} y={hy} face="locked" t={t} photo lean={hLean} legsCustom={hLegs as never} footRoll={hRun}
+          armF={arm([70, -322])} armB={arm([36, -300])} holdF={<Rifle11 x={70} y={-322} r={hRun ? -34 : -18} />} /></g></LitA>
+      </SideCam><FieldLight11 f={f} />
+      <Vignette id="c5v" v={0.42} />
     </g></Svg>
   );
 };
@@ -539,7 +688,8 @@ export const D11M: { id: string; frames: number; el: React.FC<{ f: number }> }[]
   { id: "letter", frames: 306, el: LetterShot },
   { id: "lockin", frames: 171, el: LockIn },
   { id: "charge", frames: 165, el: Charge },
-  { id: "grenade", frames: 210, el: GrenadeShot },
+  { id: "grenade", frames: 228, el: GrenadeShot },
+  { id: "assault", frames: 180, el: Assault },
 ];
 export const Day11Motion: React.FC<{ i: number }> = ({ i }) => { const f = useCurrentFrame() / 2; const M = D11M[i]; return <M.el f={f} />; };
 // keep the unused-import checker quiet for helpers kept for the storyboard
