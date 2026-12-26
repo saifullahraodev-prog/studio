@@ -289,8 +289,8 @@ const PILE_WARP: [number, number][] = [[0, 0], [0.5, 0.5], [2.8, 2.0], [5.9, 4.4
 const KNEEL12: Legs = { F: [[96, -196], [72, -100]], B: [[-30, -104], [-122, -96]], off: 100 };
 let TILT12 = 0;
 export const setTilt12 = (v: number) => { TILT12 = v; };
-const PileShot: React.FC<{ f: number; tilt?: number }> = ({ f, tilt }) => {
-  const T = warp(f / 30, PILE_WARP); if (tilt !== undefined) TILT12 = tilt;
+const PileShot: React.FC<{ f: number; tilt?: number; look?: number }> = ({ f, tilt, look }) => {
+  const LK = look !== undefined, L = look ?? 0, T = LK ? 4.3 : warp(f / 30, PILE_WARP); if (tilt !== undefined) TILT12 = tilt;
   const HX = 2772, hx = T < 0.3 ? 2634 + 460 * T : HX;
   const hrc = runCycle((Math.min(T, 0.3) * 460 + 1534) / runStride(0.9), 0.9);
   const turned = T >= 0.55, fallK = seg(T, 1.3, 1.8), fall = 90 * fallK ** 1.4, down = T >= 1.8;
@@ -310,7 +310,7 @@ const PileShot: React.FC<{ f: number; tilt?: number }> = ({ f, tilt }) => {
   const crouch = sm(seg(T, 2.7, 2.95)), rwk = walk(rph, 0.7);
   const rLegs: Legs = crouch > 0 ? ll(STAND, KNEEL12, crouch) : T < 2.75 ? (rwk.legs as Legs) : STAND;
   const rHandB: P = [lerp(60, 150, crouch), lerp(-330, -300, crouch)];
-  const twirl = Math.sin((T - 2.95) * 5) * 18 * sm(seg(T, 2.95, 3.2));
+  const twirl = Math.sin(((LK ? 4.3 + L : T) - 2.95) * 5) * 18 * sm(seg(T, 2.95, 3.2));
   const handW: P = [rx - rHandB[0], F12 + rHandB[1] + rLegs.off];
   // the camera
   const cl = (a: Cam, b: Cam, k: number): Cam => ({ s: lerp(a.s, b.s, k), cx: lerp(a.cx, b.cx, k), cy: lerp(a.cy, b.cy, k) });
@@ -327,8 +327,17 @@ const PileShot: React.FC<{ f: number; tilt?: number }> = ({ f, tilt }) => {
   const aF: Arm = T < 0.3 ? [[54, -326], [100, -340]] : T < 0.75 ? GRD : T < 1.0 ? PUNCH : down ? [[10, -300], [14, -226]] : [[40, -330], [70, -300]];
   const aB: Arm = T < 0.3 ? [[-20, -320], [-40, -258]] : T < 1.0 ? [[30, -330], [56, -380]] : down ? [[-8, -300], [-10, -226]] : [[-30, -330], [-60, -300]];
   const hLegs: Legs = T < 0.3 ? (hrc.legs as Legs) : down ? { F: [[10, -106], [16, 4]], B: [[-6, -106], [-12, 4]], off: 0 } : { F: [[34, -106], [50, 4]], B: [[-24, -106], [-44, 4]], off: 6 };
-  const hFace = T < 1.3 ? "fury" : T < 2.1 ? "pain" : T < 4.4 ? "cold" : "soft";
-  const white = sm(seg(T, 4.9, 5.6));
+  const hFace = LK ? (L < 0.4 ? "soft" : "cold") : T < 1.3 ? "fury" : T < 2.1 ? "pain" : T < 4.4 ? "cold" : "soft";
+  const white = LK ? 0 : sm(seg(T, 4.9, 5.6));
+  // THE LOOK (owner plan 2026-12-26): hard cut from the white to his eye, wet -> cold; pull back: the runner still dangling the collar; close on his fist closing
+  const HAND: P = [HX + 226, F12 - 44];
+  // hard cuts: 0-0.75 his eye (the frame turned so his face reads upright), 0.75-1.25 wide on the runner + the collar, 1.25- his fist
+  const shot = !LK ? -1 : L < 0.75 ? 0 : L < 1.25 ? 1 : 2;
+  if (shot === 0) cam = { s: lerp(5.2, 6.2, L / 0.75), cx: EYE[0] - 6, cy: EYE[1] - 4 };
+  if (shot === 1) cam = { s: lerp(1.35, 1.5, (L - 0.75) / 0.5), cx: HX + 430, cy: F12 - 230 };
+  if (shot === 2) cam = { s: lerp(3.6, 4.2, (L - 1.25) / 0.625), cx: HAND[0] + 20, cy: HAND[1] - 60 };
+  const camRot = shot === 0 ? -90 : 0;
+  const fist = LK ? sm(seg(L, 1.4, 1.7)) : 0;
   const guard = (g: Gd, i: number) => {
     const x = gx(g), arrived = T >= g.t0 + Math.abs(g.tx - DOOR) / GV, running = T >= g.t0 && !arrived;
     const rc = runCycle(Math.max(0, T - g.t0) * GV / runStride(0.9), 0.9), flip = arrived ? g.flipEnd : g.tx < DOOR;
@@ -349,7 +358,7 @@ const PileShot: React.FC<{ f: number; tilt?: number }> = ({ f, tilt }) => {
   const back = GS.filter((g) => g.role === "gun" || g.role === "armB"), front = GS.filter((g) => !(g.role === "gun" || g.role === "armB"));
   return (
     <Svg>
-      <g transform={`translate(${sk[0]} ${sk[1]})`}>
+      <g transform={`translate(${sk[0]} ${sk[1]}) rotate(${camRot} ${W / 2} ${H / 2})`}>
         <SideCam {...cam}>
           <SetCorridor12 f={f + 293} sideOpen={sideOpen} />
           {back.map((g) => guard(g, GS.indexOf(g)))}
@@ -357,9 +366,17 @@ const PileShot: React.FC<{ f: number; tilt?: number }> = ({ f, tilt }) => {
           <Contact x={hx + 240 * fallK} w={lerp(80, 260, fallK)} o={0.55} />
           <g transform={`translate(0 ${-30 * fallK}) rotate(${fall + bounce} ${hx} ${F12})`}>
             <LitC id="ph" s={cam.s}><Hero12 x={hx} y={F12} flip={turned} face={hFace} lean={T < 0.3 ? hrc.lean + 6 : T >= 0.85 && T < 1.0 ? 10 : T >= 1.3 && !down ? -14 * fallK : 0}
-              tilt={0} footRoll={T < 0.3} legsCustom={hLegs as never} armF={aF} armB={aB} eye={T >= 4.4 ? "soft" : undefined} /></LitC>
+              tilt={0} footRoll={T < 0.3} legsCustom={hLegs as never} armF={aF} armB={aB} eye={T >= 4.4 ? "soft" : LK && L < 0.4 ? "soft" : undefined} tear={LK && L < 0.75 ? 0.2 : 0} /></LitC>
           </g>
           {front.map((g) => guard(g, GS.indexOf(g)))}
+          {LK && shot === 2 && <g transform={`translate(${HAND[0]} ${HAND[1]}) rotate(-90)`} stroke="#121416" strokeLinecap="round">
+            {/* open fingers curl in, one after another, into a tight fist */}
+            {[-10.5, -3.5, 3.5, 10.5].map((y, k) => { const c = sm(seg(fist * 1.3 - k * 0.1, 0, 1)); return <line key={k} x1={12} y1={y} x2={12 + 24 * (1 - c)} y2={y + 4 * c} strokeWidth={8} stroke="#eeeef2" />; })}
+            {[-10.5, -3.5, 3.5, 10.5].map((y, k) => { const c = sm(seg(fist * 1.3 - k * 0.1, 0, 1)); return <path key={k} d={`M12,${y - 3.5} L${12 + 24 * (1 - c)},${y - 3.5 + 4 * c} M12,${y + 3.5} L${12 + 24 * (1 - c)},${y + 3.5 + 4 * c}`} strokeWidth={1.4} />; })}
+            <rect x={-14} y={-15} width={30} height={30} rx={11} fill="#eeeef2" strokeWidth={2.4} />
+            <path d={`M${-6},-15 Q${-12 + 8 * fist},-24 ${-2},-20`} fill="none" stroke="#eeeef2" strokeWidth={8} />
+            {fist > 0.6 && <path d="M15,-10 Q19,-7 15,-4 M15,-3 Q19,0 15,3 M15,4 Q19,7 15,10" fill="none" strokeWidth={1.8} opacity={(fist - 0.6) / 0.4} />}
+          </g>}
           {/* the runner */}
           {T >= 2.15 && <g><Contact x={rx} w={70} />
             <LitC id="pr" s={cam.s}><Runner12 x={rx} y={F12} flip face="sneer" lean={crouch * 18} legsCustom={rLegs as never} footRoll={crouch === 0 && T < 2.75}
@@ -368,13 +385,15 @@ const PileShot: React.FC<{ f: number; tilt?: number }> = ({ f, tilt }) => {
         </SideCam>
       </g>
       <CorridorLight12 f={f + 293} />
-      {T >= 2.9 && T < 4.45 && (() => { const m = scr([rx - 40, F12 - 100 - 440 + 100]); const o = sm(seg(T, 2.9, 3.0)) * (1 - seg(T, 4.3, 4.45)), sc = 0.85 + 0.15 * sm(seg(T, 2.9, 3.05));
+      {!LK && T >= 2.9 && T < 4.45 && (() => { const m = scr([rx - 40, F12 - 100 - 440 + 100]); const o = sm(seg(T, 2.9, 3.0)) * (1 - seg(T, 4.3, 4.45)), sc = 0.85 + 0.15 * sm(seg(T, 2.9, 3.05));
         return <g opacity={o} transform={`translate(${W / 2} 380) scale(${sc}) translate(${-W / 2} -380)`}><Bubble x={W / 2 - 330} y={240} w={660} lines={["All this...", "for a stupid dog?"]} tail={[Math.min(W - 80, Math.max(80, m[0])), Math.min(m[1] - 40, 620)]} fs={58} /></g>; })()}
       <rect width={W} height={H} fill="#fff4e2" opacity={white} />
     </Svg>
   );
 };
 
+export const LOOK12_S = 1.875;
+const LookShot12: React.FC<{ f: number }> = ({ f }) => <PileShot f={f} look={f / 30} />;
 /* ================= flashback (4 bars = 7.5 s, owner plan 2026-12-26): the warm hospital room, the song's soft part =================
    0.0 out of the white: she sits up in bed, smiling; he sits beside her (suit, no tie)
    1.3 she nudges the box toward him; 1.9 a beagle puppy pops its head out; 2.3-3.2 close on the note "So you won't be alone."
@@ -455,5 +474,6 @@ export const D12M: { id: string; frames: number; el: React.FC<{ f: number }> }[]
   { id: "chase", frames: Math.round(CHASE12_S * 30), el: ChaseShot },
   { id: "pile", frames: Math.round(PILE12_S * 30), el: PileShot },
   { id: "flash", frames: Math.round(FLASH12_S * 30), el: FlashShot12 },
+  { id: "look", frames: Math.round(LOOK12_S * 30), el: LookShot12 },
 ];
 export const Day12Motion: React.FC<{ i: number; tilt?: number }> = ({ i, tilt }) => { const f = useCurrentFrame() / 2; const M = D12M[i] as { el: React.FC<{ f: number; tilt?: number }> }; return <M.el f={f} tilt={tilt} />; };
