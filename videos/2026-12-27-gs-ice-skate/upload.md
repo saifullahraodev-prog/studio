@@ -1,5 +1,7 @@
 # Upload sheet: Grampsake Short #2 "Ice skate"
 
+**Status:** APPROVED for upload by owner 2026-12-27 (v3 render, commit b2121a0).
+
 **File:** `out/grampsake-02-ice-skate-1080p60.mp4` (1080x1920, 60 fps, 47.8 s)
 **Music:** in the Shorts editor, Add sound -> **ELECTROSOULS** (HARDX, NX!ZE, HRXSTAL) -> start at **0:15.1**
 (NOT 0:05.7 like Short #1: from 0:15.1 the song's quiet break lands on the underwater search and its drop lands on "PULL!").
