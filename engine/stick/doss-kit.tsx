@@ -23,6 +23,13 @@ export const BULLY = K({ hair: "side", hairC: "#2A211B", wear: GIW({ c: "#858752
 export const BULLY2 = K({ hair: "side", hairC: "#B98A4A", wear: GIW({ c: "#7F8150", inner: "#949660" }) });
 export const BULLY_HELMET = K({ hair: "side", hairC: "#2A211B", wear: GIW({ c: "#858752", inner: "#9A9C66", hat: "helmet" }) });
 export const GI = (n: number) => K({ hair: "side", hairC: ["#2A211B", "#6A4A30", "#B98A4A", "#3A2A20"][n % 4], skin: n % 3 === 2 ? "#9A6A48" : undefined, wear: GIW({ c: shadeOf(OD, 0.94 + (n % 3) * 0.05), hat: "helmet", hatC: shadeOf("#5F6A3C", 0.95 + (n % 2) * 0.08) }) });
+// v5 (owner: "the 75 saved all look the same"): a varied soldier. helmet 0 = on, 1 = bare head, 2 = pushed back / off (drawn by the shot);
+// four skin tones, five hair colours, three hair styles, a few moustaches, shirt-sleeve or jacket colours, darker or paler cloth
+const SKINS = [undefined, "#E8C9A8", "#C08A5E", "#9A6A48", "#6E4A32"], HAIRC = ["#2A211B", "#6A4A30", "#B98A4A", "#3A2A20", "#8A3A22", "#151210"];
+export const GIX = (n: number, helmet: boolean) => { const h = (n * 2654435761) >>> 0, r = (k: number) => (h >>> k) % 997;
+  return K({ hair: (["side", "cowlick", "none", "side", "cowlick"] as const)[r(3) % 5], hairC: HAIRC[r(7) % HAIRC.length], skin: SKINS[r(11) % SKINS.length], stache: r(13) % 7 === 0,
+    wear: GIW({ c: shadeOf(r(17) % 4 === 0 ? "#8E8A5E" : OD, 0.86 + (r(19) % 5) * 0.05), inner: shadeOf("#8E9060", 0.9 + (r(23) % 3) * 0.06), pants: shadeOf(OD2, 0.88 + (r(5) % 4) * 0.05),
+      boots: r(9) % 3 === 0 ? "#4A3424" : BOOT, ...(helmet ? { hat: "helmet", hatC: shadeOf("#5F6A3C", 0.88 + (r(29) % 4) * 0.06) } : {}) }) }); };
 
 // ---------- props ----------
 // M1 rifle, side view, pointing +x, the grip (just behind the trigger) at 0,0

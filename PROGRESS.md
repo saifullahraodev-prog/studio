@@ -29,6 +29,13 @@
   Wounds: opt-in `wound` on the Ink rig (field bandages on legs/arms/chest, slings, torn cloth, dirt, dark stains) + `Hurt` (head bandage,
   cut, soot); casualties writhe. Doss: dirty, torn trousers, cut cheek, bandaged forearm. Bible: `Bible2` held in both hands at the chest.
   Ending: sunrise with rays, Doss at the edge with only the rope, rifles in the mud; then his raw hands gripping the rope (loop kept).
+- 2026-12-26 v5 (owner: drag by hands / legs / shoulders, natural lowering, 75 men all different, head bandages were on the eyes, sitting
+  unnatural, Bible scene still wrong): shot 10 = three drags (rescue drag under the armpits, by the wrists, by the ankles; hold points computed
+  from the casualty's body, Doss walks backwards bent into the load). `Hanging` rebuilt (faces the rock, sits in two snug thigh loops, knot at
+  the chest, fists on the rope, boots walking down the wall, pendulum swing; `hangTop` gives the rope point); camera follows him down.
+  Crowd: `GIX` varied soldiers (skins, hair, moustaches, cloth, helmet on / off / on the ground), injuries per man (forehead wrap ABOVE the
+  brows on bare heads only, eye dressing, sling, leg, chest, arm, none), five ground-sitting poses (`SIT`). Bible: he sits on his footlocker,
+  bent over the open Bible held in both hands.
 
 ## Stickbelievable: Kingfisher (#27) rebuilt with the Ink stickman (2026-12-25), RENDERED, READY FOR OWNER REVIEW
 - Owner approved the dressed look ("Rebuild Kingfisher"). All 14 shots redrawn in `engine/stick/kingfisher-ink.tsx`; same voice, same script, same length.

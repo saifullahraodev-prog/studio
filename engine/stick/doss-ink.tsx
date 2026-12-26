@@ -13,7 +13,8 @@ import { Burst, Tag } from "./graham";
 import type { InkExpr, InkKit, InkPose, InkWound } from "./ink";
 import { Ink, InkHand, INKC, inkStand } from "./ink";
 import { fc, Shade, WDefs } from "./ink-world";
-import { Barracks, Blast, Boot, BULLY, BULLY2, BULLY_HELMET, Bunk, Cliff, Coil, DOSS, DOSS_CAMP, GI, GLOVER, GLOVER_CAMP, RED, Rifle, Rope, SARGE, Smoke, Stump } from "./doss-kit";
+import { InkHatArt } from "./ink-wear";
+import { Barracks, Blast, Boot, BULLY, BULLY2, BULLY_HELMET, Bunk, Cliff, Coil, DOSS, DOSS_CAMP, GI, GIX, GLOVER, GLOVER_CAMP, RED, Rifle, Rope, SARGE, Smoke, Stump } from "./doss-kit";
 import { Bible2, BlastLight, Crossfire, FarBursts, Hurt, MuzzleRow, NightBlast, SunRays } from "./doss-world";
 import { Ash, Barracks2, Crate, Embers, FireGlow, Flare, Grime, Lantern, Mud, NightVeil, Poncho, Ridge, Sky2, Tent, Tracers, WFar, Wire, WMid, WNear } from "./doss-world";
 import type { SkyK } from "./doss-world";
@@ -42,14 +43,25 @@ const sb = (x0: number, g: number, s: number, wx: number, wy: number): V2 => [(w
 // dark dried stains (never bright red), torn cloth, soot; the hurt ones writhe a little instead of lying still
 const WOUNDS: InkWound[] = [{ legR: 0.55, tear: true, dirt: 1 }, { chest: true, dirt: 1 }, { armR: 0.5, sling: true, dirt: 1 }, { legL: 0.5, legR: 0.6, dirt: 1, tear: true }, { chest: true, armL: 0.5, dirt: 1 }];
 const wnd = (n: number) => WOUNDS[((n % WOUNDS.length) + WOUNDS.length) % WOUNDS.length];
-const Lying: React.FC<{ id: string; x: number; y: number; s: number; t: number; kit: InkKit; f: InkExpr; up?: number; pose?: InkPose; look?: V2; ph?: number; band?: boolean; w?: InkWound; writhe?: number }> = ({ id, x, y, s, t, kit, f, up = 0, pose = {}, look = [2, -6], ph = 0, band, w, writhe = 0 }) => {
+const Lying: React.FC<{ id: string; x: number; y: number; s: number; t: number; kit: InkKit; f: InkExpr; up?: number; pose?: InkPose; look?: V2; ph?: number; band?: boolean; eye?: boolean; w?: InkWound; writhe?: number; flip?: boolean }> = ({ id, x, y, s, t, kit, f, up = 0, pose = {}, look = [2, -6], ph = 0, band, eye, w, writhe = 0, flip }) => {
   const wr = writhe * sn(t * 0.09 + ph * 1.7);
-  return <g transform={`translate(${x} ${y - 15 * s}) rotate(${-90 + up + wr * 3})`}><Ink id={id} x={0} y={0} s={s} t={t} kit={kit} pose={{ legR: [4 + wr * 10, 2 + wr * 14], legL: [-4, 6], armR: [14 + wr * 18, 10], armL: [-10, 16], ...pose }} {...face(t, [[0, f]], ph)} look={look} shadow={false} wound={w ?? wnd(ph)} headProp={<Hurt band={band} cut={ph % 2 === 1} look={look} />} /></g>; };
-// a soldier hanging in the two-loop sling: seated legs, both hands on the rope above the chest
-const Hanging: React.FC<{ id: string; x: number; y: number; s: number; t: number; kit: InkKit; keys: [number, InkExpr][]; look?: V2 }> = ({ id, x, y, s, t, kit, keys, look = [-4, -9] }) =>
-  <g><Ink id={id} x={x} y={y} s={s} t={t} flip kit={kit} pose={{ lean: -4, legR: [82, -84], legL: [72, -70], tR: [70, -334], tL: [66, -300] }} {...face(t, keys, 1)} look={look} gripR="fist" gripL="fist" shadow={false} wound={{ legR: 0.5, tear: true, dirt: 1 }} headProp={<Hurt cut look={look} />} />
-    <Rope d={`M${x - 18 * s} ${y - 200 * s} Q ${x + 20 * s} ${y - 150 * s} ${x - 10 * s} ${y - 96 * s} Q ${x - 60 * s} ${y - 120 * s} ${x - 18 * s} ${y - 200 * s}`} w={7} />
-    <Rope d={`M${x - 18 * s} ${y - 200 * s} L${x - 70 * s} ${y - 300 * s} L${x - 70 * s} ${y - 360 * s}`} w={8} /></g>;
+  return <g transform={`translate(${x} ${y - 15 * s}) rotate(${flip ? 90 - up - wr * 3 : -90 + up + wr * 3})`}><Ink id={id} x={0} y={0} s={s} t={t} kit={kit} flip={flip} pose={{ legR: [4 + wr * 10, 2 + wr * 14], legL: [-4, 6], armR: [14 + wr * 18, 10], armL: [-10, 16], ...pose }} {...face(t, [[0, f]], ph)} look={look} shadow={false} wound={w ?? wnd(ph)} headProp={<Hurt band={band} eye={eye} cut={ph % 2 === 1} look={look} />} /></g>; };
+// a soldier hanging in the two-loop sling. v5 (owner: "the lowering looks sloppy"): he faces the rock (flip), sits in the two loops (one
+// under each thigh, knot in front of his chest), both fists on the rope above the knot, boots walking down the rock face; the rope runs
+// straight up from his hands; the whole body swings a little round the rope. (x, y) = his hips' ground point; returns the rope top point.
+const HANG_KNOT: V2 = [62, -232], HANG_TOP: V2 = [66, -430];
+const Hanging: React.FC<{ id: string; x: number; y: number; s: number; t: number; kit: InkKit; keys: [number, InkExpr][]; look?: V2; walk?: number; w?: InkWound }> = ({ id, x, y, s, t, kit, keys, look = [-4, -9], walk = 0, w }) => {
+  const sw = 1.6 * sn(t * 0.05), st = sn(walk * 0.16), top: V2 = [x - HANG_TOP[0] * s, y + HANG_TOP[1] * s];
+  // two snug loops, one round each thigh near the hip (the thigh runs forward-down at the legR angle), joined at the chest knot
+  const loops = <g fill="none" strokeLinecap="round" strokeLinejoin="round">{[[30, -134, -32], [26, -126, -40]].map(([lx, ly, a], i) => {
+      const d = `M${HANG_KNOT[0]} ${HANG_KNOT[1]} L${lx + 8} ${ly - 14}`;
+      return <g key={i}><path d={d} stroke={ink} strokeWidth={8} /><path d={d} stroke="#D9BC80" strokeWidth={4.5} />
+        <ellipse cx={lx} cy={ly} rx={9} ry={17} transform={`rotate(${a} ${lx} ${ly})`} stroke={ink} strokeWidth={8} /><ellipse cx={lx} cy={ly} rx={9} ry={17} transform={`rotate(${a} ${lx} ${ly})`} stroke="#D9BC80" strokeWidth={4.5} /></g>; })}
+    <path d={`M${HANG_KNOT[0]} ${HANG_KNOT[1]} L${HANG_TOP[0]} ${HANG_TOP[1]}`} stroke={ink} strokeWidth={9} /><path d={`M${HANG_KNOT[0]} ${HANG_KNOT[1]} L${HANG_TOP[0]} ${HANG_TOP[1]}`} stroke="#D9BC80" strokeWidth={5} />
+    <circle cx={HANG_KNOT[0]} cy={HANG_KNOT[1]} r={8} fill="#D9BC80" stroke={ink} strokeWidth={3} /></g>;
+  return <g transform={`rotate(${sw} ${top[0]} ${top[1]})`}><Ink id={id} x={x} y={y} s={s} t={t} flip kit={kit} pose={{ lean: -2, hipY: 0, legR: [58, -52], legL: [50, -40], footR: [72, -24 - 26 * Math.max(0, st)], footL: [70, -40 - 26 * Math.max(0, -st)], tR: [HANG_TOP[0], -318], tL: [HANG_TOP[0], -276] }}
+    {...face(t, keys, 1)} look={look} gripR="fist" gripL="fist" shadow={false} mid={loops} wound={w ?? { legR: 0.5, tear: true, dirt: 1 }} headProp={<Hurt cut look={look} />} /></g>; };
+export const hangTop = (x: number, y: number, s: number): V2 => [x - HANG_TOP[0] * s, y + HANG_TOP[1] * s];
 
 // ---------------------------------------------------------------- training camp, overcast (1)
 const Camp: React.FC<{ id: string; t: number; g?: number }> = ({ id, t, g = 1400 }) => <g>
@@ -78,12 +90,14 @@ const S1: ShotFn = ({ t, d }) => <Hook t={t} d={d} />;
 
 // 2. that night: he reads his Bible by the lamp; the rifle he will not touch leans in the dark behind him
 const S2: ShotFn = ({ t, d }) => {
-  const m = mk(1, d), G = 2300, S = 3.2, look: V2 = t > m(90) && t < m(104) ? [-6, 2] : [6, 8];
+  const m = mk(1, d), G = 2300, S = 3.2, look: V2 = t > m(90) && t < m(104) ? [-6, 2] : [7, 10];
   return <g><WDefs /><Barracks2 id="d2" t={t} lamp={[880, 1180]}><g transform="translate(150 1640) rotate(-82)"><Rifle s={1.3} /></g></Barracks2>
     <g transform="translate(880 1640)"><Crate /></g>
     {/* v4 (owner: "the Bible looks sloppy"): a real open pocket Bible held in BOTH hands at the chest, tilted up to his eyes; his thumbs on the pages */}
-    <Ink id="d2d" x={430} y={G} s={S} t={t} kit={DOSS_CAMP} pose={{ ...inkStand(t, 0.3, { lean: 6, tilt: 6 }), tR: [84, -222], tL: [36, -214] }} {...face(t, [[0, "grim"], [m(90), "worried"], [m(104), "pray"]], 2)} look={look} gripR="pinch" gripL="pinch" shadow={false}
-      mid={<g transform={`translate(62 ${-232 + 1.5 * sn(t * 0.05)}) rotate(-16)`}><Bible2 s={0.6} t={t} /></g>} />
+    <g transform={`translate(${430 - 190} ${G - 340})`}><rect x={0} y={0} width={330} height={340} rx={8} fill="#5E4A30" stroke={ink} strokeWidth={8} /><rect x={-8} y={-14} width={346} height={34} rx={6} fill="#6E5838" stroke={ink} strokeWidth={7} />
+      {[24, 306].map((x) => <rect key={x} x={x - 14} y={40} width={28} height={260} fill="#8A8676" stroke={ink} strokeWidth={4} opacity={0.8} />)}<rect x={140} y={22} width={50} height={36} rx={5} fill="#B9A66A" stroke={ink} strokeWidth={4} /></g>
+    <Ink id="d2d" x={430} y={G} s={S} t={t} kit={DOSS_CAMP} pose={{ ...inkStand(t, 0.3, { lean: 20, tilt: 12, hipY: -43 }), footR: [74, 0], footL: [62, -2], tR: [108, -168], tL: [40, -172] }} {...face(t, [[0, "grim"], [m(90), "worried"], [m(104), "pray"]], 2)} look={look} gripR="pinch" gripL="pinch" shadow={false}
+      mid={<g transform={`translate(74 ${-186 + 1.2 * sn(t * 0.05)}) rotate(-28)`}><Bible2 s={0.62} t={t} /></g>} />
     <NightVeil id="d2" k={0.3} light={[880, 1180]} r={700} />
     <Screen><Tag x={60} y={640} k={kk(t, m(94), m(104))} text="'THOU SHALT NOT KILL'" size={38} /></Screen></g>;
 };
@@ -178,9 +192,9 @@ const S7: ShotFn = ({ t, d }) => {
     <Shells t={t} list={sh} />
     <Mud g={G} t={t} c={NMUD} /><Splinter x={980} y={G + 20} k={1.2} /><Wire x={-80} y={G + 30} w={420} />
     {runner(0, 420, 1.2)}{runner(1, 220, 1.3)}{runner(2, 40, 1.25)}
-    <Lying id="d7b" x={1060} y={1760} s={1.3} t={t} kit={GI(2)} f="pain" ph={2} band writhe={1} />
+    <Lying id="d7b" x={1060} y={1760} s={1.3} t={t} kit={GIX(2, false)} f="pain" ph={2} band writhe={1} />
     <Lying id="d7c" x={760} y={1900} s={1.4} t={t} kit={GI(3)} f="pain" up={4} ph={3} writhe={0.7} />
-    <Lying id="d7a" x={470} y={1700} s={1.3} t={t} kit={GI(1)} f="pain" up={6} pose={{ armR: [160, 10] }} ph={1} band writhe={0.5} />
+    <Lying id="d7a" x={470} y={1700} s={1.3} t={t} kit={GIX(11, true)} f="pain" up={6} pose={{ armR: [160, 10] }} ph={1} writhe={0.5} />
     <Ink id="d7d" x={150} y={1720} s={1.6} t={t} kit={DOSS} pose={{ ...inkStand(t, 0.3, { lean: 30, hipY: -70 }), footR: [40, 0], footL: [-30, 0], tR: [120, -90], tL: [104, -80] }} {...face(t, [[0, "worried"], [m(100), "grim"]], 2)} look={[8, 7]} gripR="open" gripL="open" shadow={false} wound={DW2} headProp={DH([8, 7], { sweat: 0.7 })} />
     <Ash t={t} /><Embers t={t} n={18} />
     <WNear id="d7n"><Smoke x={900} y={2050} k={2} t={t} o={0.55} c="#5C6282" /></WNear>
@@ -199,7 +213,7 @@ const S8: ShotFn = ({ t, d }) => {
     <Rope d={`M${edge - 90} ${G - 250} Q ${edge + 10} ${G - 120} ${edge + 6} ${G + 4} Q ${edge + 30} ${G + 180} ${edge + 44 + 4 * sn(t * 0.1)} ${G + 300}`} w={10} />
     <Shade x={edge - 170} y={G} rx={150} />
     <Ink id="d8d" x={edge - 170} y={G} s={2.2} t={t} kit={DOSS} pose={{ ...inkStand(t, 0.3, { lean: 18, hipY: -46 }), tR: [74, -180], tL: [52, -160] }} {...face(t, [[0, "scared"], [m(41), "grim"]], 2)} look={look} gripR="fist" gripL="pinch" shadow={false} hold={<g transform="translate(10 6) rotate(70)"><Coil s={0.8} /></g>} wound={DW2} headProp={DH(look)} />
-    <Lying id="d8a" x={430} y={1720} s={1.6} t={t} kit={GI(1)} f="pain" up={8} ph={1} band writhe={0.8} />
+    <Lying id="d8a" x={430} y={1720} s={1.6} t={t} kit={GIX(5, false)} f="pain" up={8} ph={1} band writhe={0.8} />
     <Ash t={t} />
     <WNear id="d8n"><Smoke x={-80} y={2050} k={2} t={t} o={0.55} c="#5C6282" /></WNear>
     <NightVeil id="d8" k={0.45} light={[edge - 170, 1300]} r={800} /><BlastLight t={t} at={DOSS_SHELLS[7].map((q) => q[0])} />
@@ -220,15 +234,16 @@ const S8: ShotFn = ({ t, d }) => {
 
 // 9. dusk: he lowers the first man down the cliff, the rope round a stump, praying; then 2 s of silence: only the rope and the counter
 const S9: ShotFn = ({ t, d }) => {
-  const m = mk(8, d), G = 1500, edge = 640, low = kk(t, m(10), m(150)), my = lerp(1760, 2420, low), mx = edge + 74, pr = m(76), hit = m(157);
+  const m = mk(8, d), G = 1500, edge = 640, low = kk(t, m(10), m(150)), my = lerp(1900, 2600, low), hs = 1.75, mx = edge + 30 + 72 * hs, pr = m(76), hit = m(157), top = hangTop(mx, my, hs);
   const pull = 6 * sn(t * 0.22) * (low > 0 && low < 1 ? 1 : 0), look: V2 = t > pr ? [2, -9] : [8, 6];
   const dp: InkPose = { ...inkStand(t, 0.2, { lean: -14, hipY: -14 }), footR: [40, 0], footL: [-46, 0], tR: [88 + pull * 0.4, -210], tL: [56 + pull * 0.4, -196] };
   const hx = 330 + 2.1 * 80, hy = G - 2.1 * 205;
   return <g><WDefs /><Battle id="d9" t={t} hy={1700} sun={[860, 760]} fire={0.8} /><Flare x={900} y={300} t={t * 0.6} /><Shells t={t} list={DOSS_SHELLS[8]} />
     <Smoke x={980} y={1900} k={1.6} t={t} o={0.6} c="#5C6282" />
-    <Hanging id="d9m" x={mx + 30} y={my} s={1.75} t={t} kit={GI(2)} keys={[[0, "scared"], [m(80), "pain"]]} />
-    <Rope d={`M${mx + 30 - 70 * 1.75} ${my - 1.75 * 360} L${edge + 8} ${G + 6}`} w={9} />
+    <Rope d={`M${top[0]} ${top[1]} Q ${edge + 14} ${G + 60} ${edge + 4} ${G + 4}`} w={9} />
+    <Hanging id="d9m" x={mx} y={my} s={hs} t={t} kit={GIX(12, true)} keys={[[0, "scared"], [m(80), "pain"]]} walk={low * 120} look={[-6, -6]} />
     <path d={`M-900 ${G} Q 200 ${G - 20} ${edge} ${G} L${edge + 30} 2700 H-900 Z`} fill={NGR} stroke={ink} strokeWidth={6} strokeLinejoin="round" /><path d={`M${edge} ${G} L${edge + 30} 2700 H${edge - 150} Z`} fill="#000" opacity={0.2} />
+    {[1700, 1880, 2080, 2280, 2480].map((y, i) => <path key={y} d={`M${edge + 4 + (y - G) * 0.0136} ${y} l -70 ${i % 2 ? 14 : -10} m 30 6 l -40 30`} stroke="#4A4250" strokeWidth={6} strokeLinecap="round" opacity={0.6} />)}
     {[[180, 1640], [430, 1760], [260, 1900]].map(([x, y]) => <path key={x} d={`M${x} ${y} l 60 -14 l 40 20 l -70 10 Z`} fill="#B8A688" stroke={ink} strokeWidth={4} />)}
     <g transform={`translate(120 ${G + 4})`}><Stump s={1.3} /></g>
     <Rope d={`M${edge + 8} ${G + 4} L${hx} ${hy}`} w={9} /><Rope d={`M${hx - 20} ${hy + 6} Q 300 ${G - 200} 168 ${G - 72} Q 120 ${G - 52} 80 ${G - 78}`} w={9} />
@@ -238,36 +253,72 @@ const S9: ShotFn = ({ t, d }) => {
     <Screen><CounterAt v={t > hit ? 1 : 0} t={t} pop={hit} k={spr(t, m(4))} /></Screen></g>;
 };
 
-// 10. twelve hours: he drags man after man on a poncho to the edge while the day burns down into night; a flare goes up
+// 10. twelve hours. v5 (owner: "show him dragging soldiers with his hands, by their legs, by their shoulders, natural"): three quick drags,
+// three different men, one per third: (1) the rescue drag, his hands hooked under the man's armpits from behind, upper body lifted;
+// (2) by both wrists, the man's arms stretched over his head; (3) by the ankles, legs lifted. Doss always walks BACKWARDS, knees bent,
+// leaning into the load; his hands sit exactly on the man's armpits / wrists / ankles (the hold point is computed from the man's body).
+const rot = (a: number, v: V2): V2 => { const r = (a * Math.PI) / 180, c = Math.cos(r), q = Math.sin(r); return [v[0] * c - v[1] * q, v[0] * q + v[1] * c]; };
+type DragM = { up: number; flip: boolean; hold: V2; pose: InkPose; reach: number; lean: number; hipY: number; kit: InkKit; w: InkWound; band?: boolean; f: InkExpr };
+const DRAGS: DragM[] = [
+  { up: 32, flip: false, hold: [16, -226], pose: { armR: [150, -40], armL: [140, -30], legR: [6, 2], legL: [-4, 4] }, reach: 92, lean: 34, hipY: -40, kit: GIX(81, false), w: { legR: 0.55, tear: true, dirt: 1 }, band: true, f: "pain" },
+  { up: 22, flip: false, hold: [118, -246], pose: { tR: [118, -246], tL: [112, -240], legR: [8, 4], legL: [-6, 6] }, reach: 96, lean: 26, hipY: -30, kit: GIX(82, true), w: { chest: true, dirt: 1 }, f: "pain" },
+  { up: 0, flip: true, hold: [92, -46], pose: { footR: [96, -44], footL: [88, -40], armR: [170, 10], armL: [160, 20] }, reach: 94, lean: 22, hipY: -22, kit: GIX(83, true), w: { armL: 0.5, sling: false, dirt: 1 }, f: "exhausted" }];
 const S10: ShotFn = ({ t, d }) => {
-  const m = mk(9, d), G = 1520, k = t / d, half = d / 2, ph = Math.floor(t / half), dx = lerp(860, 220, (t % half) / half), S = 1.85, n = Math.round(lerp(1, 62, Math.min(1, t / m(80))));
-  const pose: InkPose = { ...gait((860 - dx) / S, { lean: 14 }), lean: 22, tR: [-24, -236], tL: [-14, -228] }, lx = dx + 70, ly = G + 34, look: V2 = [9, 4];
-  return <g><WDefs /><Battle id="d10" t={t} hy={1290} sun={[lerp(860, 300, k), 380]} fire={1} /><Crossfire t={t} y={640} n={7} /><Shells t={t} list={DOSS_SHELLS[9]} />
-    <Mud g={G} t={t} c={NMUD} /><Splinter x={980} y={G + 10} k={1.1} />
+  const m = mk(9, d), n3 = d / 3, ph = Math.min(2, Math.floor(t / n3)), u = (t - ph * n3) / n3, G = 1520, S = 1.85, cs = 1.4, Gd = G + 20, ly = G + 34;
+  const M = DRAGS[ph], dx = lerp(640, 360, spr(u * n3, 0) * 0.15 + u * 0.85), n = Math.round(lerp(1, 62, Math.min(1, t / m(80))));
+  const off = M.flip ? rot(90 - M.up, [-cs * M.hold[0], cs * M.hold[1]]) : rot(-90 + M.up, [cs * M.hold[0], cs * M.hold[1]]);
+  const W: V2 = [dx + M.reach * S, ly - 15 * cs + off[1]], lx = W[0] - off[0], tug = 4 * sn(u * Math.PI * 6);
+  const pose: InkPose = { ...gait(-(640 - dx) / S * 1.2, { lean: M.lean }), lean: M.lean + tug * 0.6, hipY: M.hipY, tR: sb(dx, Gd, S, W[0] + 6, W[1] + tug), tL: sb(dx, Gd, S, W[0] - 8, W[1] + 4 + tug) };
+  const look: V2 = [9, 6];
+  const man = <Lying id={`d10m${ph}`} x={lx} y={ly + 2 * tug * 0.2} s={cs} t={t} kit={M.kit} f={M.f} up={M.up} pose={M.pose} band={M.band} w={M.w} flip={M.flip} ph={ph + 2} look={M.flip ? [2, -6] : [-2, -8]} />;
+  return <g><WDefs /><Battle id="d10" t={t} hy={1290} sun={[lerp(860, 300, t / d), 380]} fire={1} /><Crossfire t={t} y={640} n={7} /><Shells t={t} list={DOSS_SHELLS[9]} />
+    <Mud g={G} t={t} c={NMUD} /><Splinter x={1180} y={G + 10} k={1.1} />
     <Flare x={700} y={200} t={t} />
-    <g transform={`translate(${lx} ${ly}) rotate(-3)`}><Poncho w={560} /></g>
-    <Lying id="d10m" x={lx + 560} y={ly - 6} s={1.4} t={t} kit={GI(ph + 5)} f="pain" up={-3} band ph={ph + 2} writhe={0.6} />
-    <Rope d={`M${lx} ${ly + 4} Q ${lx - 30} ${ly - 200} ${dx + 24 * S} ${G + 20 - 236 * S}`} w={8} />
-    <Shade x={dx} y={G + 20} rx={140} />
-    <Ink id="d10d" x={dx} y={G + 20} s={S} t={t} flip kit={DOSS} pose={pose} {...face(t, [[0, "strain"], [half, "exhausted"], [half + 10, "strain"]], 2)} look={look} gripR="fist" gripL="fist" shadow={false} wound={DW3} headProp={DH(look)} />
-    <Embers t={t} n={20} /><NightVeil id="d10" k={0.45} light={[dx, 1300]} r={800} /><BlastLight t={t} at={DOSS_SHELLS[9].map((q) => q[0])} />
+    <path d={`M${lx - 40} ${ly + 2} L${lx + (M.flip ? 520 : -520)} ${ly + 2}`} stroke="#4E4A34" strokeWidth={10} opacity={0.35} strokeLinecap="round" />
+    {ph > 0 && man}
+    <Shade x={dx} y={Gd} rx={140} />
+    <Ink id="d10d" x={dx} y={Gd} s={S} t={t} kit={DOSS} pose={pose} {...face(t, [[0, "strain"], [n3 - 4, "exhausted"], [n3 + 4, "strain"], [2 * n3 - 4, "exhausted"], [2 * n3 + 4, "strain"]], 2)} look={look} gripR="fist" gripL="fist" shadow={false} wound={DW3} headProp={DH(look)} />
+    {ph === 0 && man}
+    <Embers t={t} n={20} /><NightVeil id="d10" k={0.45} light={[dx + 200, 1300]} r={850} /><BlastLight t={t} at={DOSS_SHELLS[9].map((q) => q[0])} />
     <Screen><Tag x={60} y={640} k={kk(t, m(12), m(20))} text="12 HOURS" size={46} /><CounterAt v={n} t={t} pop={-99} /></Screen></g>;
 };
 
 // 11. first light at the foot of the cliff: ALL 75 men he brought down, seventy-five figures, sitting, lying on litters, bandaged; the counter
 // reaches 75. Then closer: the man who threw the boots looks up at the cliff; a tear.
 const S11_CUT = 0.5;
-type Seat = { x: number; y: number; s: number; kind: "sit" | "lie" | "stand"; f: InkExpr; flip: boolean; band: boolean; n: number };
-const SEATS: Seat[] = (() => { const out: Seat[] = []; const fs: InkExpr[] = ["exhausted", "pain", "relief", "sad", "worried", "grim"];
-  const row = (n: number, y: number, s: number, x0: number, x1: number, kind: Seat["kind"], off: number) => { for (let i = 0; i < n; i++) { const k = out.length;
-    out.push({ x: x0 + ((x1 - x0) * (i + ((k * 7) % 5) * 0.12)) / n, y: y + ((k * 37) % 3) * 10 * s, s, kind: kind === "sit" && k % 9 === 4 ? "stand" : kind, f: fs[(k * 5 + off) % fs.length], flip: k % 3 === 1, band: k % 4 !== 2, n: k }); } };
+// v5 (owner: "the 75 look the same, bandages on their eyes, the sitting is not natural"): every man is different (GIX: skin, hair, moustache,
+// cloth shade, helmet on / off / on the ground beside him) and has his own injury; sitters sit ON the ground (hips down, knees up) in five
+// real resting poses: hugging his knees, leaning back on his hands, slumped with legs out, head in his hands, a wounded leg stretched out
+type SitK = "knees" | "back" | "slump" | "head" | "leg";
+type Inj = "band" | "eye" | "sling" | "leg" | "chest" | "arm" | "none";
+const SIT = (t: number, ph: number, k: SitK): InkPose => { const b = (o: InkPose) => inkStand(t, ph, { hipY: -131, ...o });
+  switch (k) {
+    case "knees": return { ...b({ lean: 14, tilt: 6 }), footR: [56, 0], footL: [66, -2], tR: [62, -80], tL: [54, -74] };
+    case "back": return { ...b({ lean: -16, tilt: -4 }), footR: [58, 0], footL: [150, -2], tR: [-44, -4], tL: [-56, -4] };
+    case "slump": return { ...b({ lean: 22, tilt: 14 }), footR: [128, 0], footL: [140, -2], tR: [70, -36], tL: [60, -30] };
+    case "head": return { ...b({ lean: 28, tilt: 16 }), footR: [54, 0], footL: [64, -2], hR: [36, -26], hL: [26, -20] };
+    default: return { ...b({ lean: -8 }), footR: [150, 0], footL: [58, -2], tR: [-42, -4], tL: [62, -82] };
+  } };
+const injW = (i: Inj): InkWound => i === "sling" ? { armR: 0.5, sling: true, dirt: 1 } : i === "leg" ? { legR: 0.62, tear: true, dirt: 1 } : i === "chest" ? { chest: true, dirt: 1 } : i === "arm" ? { armL: 0.55, dirt: 1 } : { dirt: 1 };
+type Seat = { x: number; y: number; s: number; kind: "sit" | "lie" | "stand"; sk: SitK; inj: Inj; helm: 0 | 1 | 2; f: InkExpr; flip: boolean; n: number };
+const SEATS: Seat[] = (() => { const out: Seat[] = []; const fs: InkExpr[] = ["exhausted", "pain", "relief", "sad", "worried", "grim", "calm"];
+  const SK: SitK[] = ["knees", "back", "slump", "head", "knees", "back", "slump"], IJ: Inj[] = ["band", "sling", "none", "chest", "arm", "eye", "none", "leg", "sling", "band", "arm", "none"];
+  const row = (n: number, y: number, s: number, x0: number, x1: number, kind: Seat["kind"], off: number) => { for (let i = 0; i < n; i++) { const k = out.length, h = (k * 2654435761) >>> 0;
+    const inj = IJ[(h >>> 5) % IJ.length], sk: SitK = inj === "leg" ? "leg" : SK[(h >>> 9) % SK.length], helm = inj === "band" || inj === "eye" ? 1 : ((h >>> 13) % 5 < 3 ? 0 : (h >>> 13) % 5 === 3 ? 2 : 1);
+    out.push({ x: x0 + ((x1 - x0) * (i + ((k * 7) % 5) * 0.12)) / n, y: y + ((k * 37) % 3) * 10 * s, s, kind: kind === "sit" && k % 9 === 4 ? "stand" : kind, sk, inj, helm: helm as 0 | 1 | 2,
+      f: fs[(k * 5 + off) % fs.length], flip: (h >>> 17) % 2 === 1, n: k }); } };
   row(30, 1505, 0.4, -40, 860, "sit", 0); row(22, 1610, 0.56, -60, 900, "sit", 1); row(13, 1770, 0.78, -80, 960, "sit", 2); row(6, 1920, 0.82, -30, 1120, "lie", 3); row(4, 1800, 0.8, 120, 1100, "stand", 4);
   return out.sort((a, b) => a.y - b.y); })();
-const Crowd: React.FC<{ t: number; show: number }> = ({ t, show }) => <g>{SEATS.map((p) => { if (p.n >= show) return null; const look: V2 = p.kind === "stand" ? [6, 2] : [p.flip ? -4 : 5, 3];
+const Crowd: React.FC<{ t: number; show: number }> = ({ t, show }) => <g>{SEATS.map((p) => { if (p.n >= show) return null; const look: V2 = p.kind === "stand" ? [6, 2] : p.sk === "head" ? [4, 9] : [p.flip ? -4 : 5, 3];
+  const kit = GIX(p.n + 40, p.helm === 0), hp = <Hurt band={p.inj === "band"} eye={p.inj === "eye"} cut={p.n % 3 === 0} look={look} />;
   if (p.kind === "lie") return <g key={p.n}><g transform={`translate(${p.x - 180 * p.s} ${p.y + 6}) scale(${p.s})`}><path d="M-20 0 H460" stroke={ink} strokeWidth={14} strokeLinecap="round" /><path d="M-20 0 H460" stroke="#9A7A4A" strokeWidth={8} strokeLinecap="round" /><rect x={0} y={-12} width={440} height={14} fill="#8A9260" stroke={ink} strokeWidth={4} /></g>
-    <Lying id={`c11${p.n}`} x={p.x + 60 * p.s} y={p.y - 4} s={p.s} t={t} kit={GI(p.n)} f={p.f} up={4} ph={p.n} band={p.band} writhe={0.3} /></g>;
-  const pose: InkPose = p.kind === "stand" ? inkStand(t, p.n, { armR: [-6, 14], armL: [6, 14] }) : { ...inkStand(t, p.n, { hipY: -96, armR: [40, 70], armL: [30, 80], lean: 8 }), footR: [64, 0], footL: [56, -2] };
-  return <g key={p.n}><Shade x={p.x} y={p.y} rx={110 * p.s} /><Ink id={`c11${p.n}`} x={p.x} y={p.y} s={p.s} t={t} flip={p.flip} kit={GI(p.n)} pose={pose} {...face(t, [[0, p.f]], p.n)} look={look} shadow={false} wound={wnd(p.n)} headProp={<Hurt band={p.band} cut={p.n % 3 === 0} look={look} />} /></g>; })}</g>;
+    <Lying id={`c11${p.n}`} x={p.x + 60 * p.s} y={p.y - 4} s={p.s} t={t} kit={kit} f={p.f} up={4} ph={p.n} band={p.inj === "band"} eye={p.inj === "eye"} w={injW(p.inj === "none" ? "chest" : p.inj)} writhe={0.3} />
+    <g transform={`translate(${p.x + 40 * p.s} ${p.y - 30 * p.s})`}><path d={`M${-160 * p.s} 0 Q 0 ${-40 * p.s} ${140 * p.s} -4 L${150 * p.s} ${20 * p.s} H${-170 * p.s} Z`} fill="#6E7448" stroke={ink} strokeWidth={4} strokeLinejoin="round" opacity={0.95} /></g></g>;
+  const pose: InkPose = p.kind === "stand" ? inkStand(t, p.n, { armR: [-6, 14], armL: [6, 14], lean: p.inj === "leg" ? 6 : 0 }) : SIT(t, p.n, p.sk);
+  const hx = p.flip ? -1 : 1;
+  return <g key={p.n}><Shade x={p.x + (p.kind === "sit" ? hx * 40 * p.s : 0)} y={p.y} rx={(p.kind === "sit" ? 150 : 110) * p.s} />
+    {p.helm === 2 && <g transform={`translate(${p.x - hx * 110 * p.s} ${p.y + 6 * p.s}) scale(${0.8 * p.s}) rotate(${hx * 10})`}><g transform="translate(0 26)"><InkHatArt hat="helmet" c="#5F6A3C" /></g></g>}
+    <Ink id={`c11${p.n}`} x={p.x} y={p.y} s={p.s} t={t} flip={p.flip} kit={kit} pose={pose} {...face(t, [[0, p.f]], p.n)} look={look} shadow={false} wound={injW(p.inj)} headProp={hp} gripR={p.sk === "back" ? "open" : "rest"} gripL={p.sk === "back" ? "open" : "rest"} /></g>; })}</g>;
 const S11: ShotFn = ({ t, d }) => {
   const m = mk(10, d), q = d * S11_CUT, show = Math.round(lerp(62, 75, kk(t, m(0), m(17)))), done = m(19);
   if (t < q) return <g><WDefs /><Battle id="d11" t={t} k="dawn" hy={1300} sun={[180, 1040]} fire={0} />
@@ -280,13 +331,13 @@ const S11: ShotFn = ({ t, d }) => {
     <Ash t={t} n={8} />
     <Screen><CounterAt v={show} t={t} pop={done} /><Burst x={460} y={760} s={popS(t, done) * 0.6} text="ALL 75 SAVED" size={96} rot={-5} fill="#FFFFFF" color={RED} /></Screen></g>;
   const G = 1720, look: V2 = t > q + 16 ? [9, -9] : [5, 3];
-  const sit = (ph: number, o: Partial<{ armR: V2; armL: V2 }> = {}): InkPose => ({ ...inkStand(t, ph, { hipY: -96, armR: [40, 70], armL: [30, 80], lean: 8, ...o }), footR: [64, 0], footL: [56, -2] });
+
   return <g><WDefs /><Battle id="d11b" t={t} k="dawn" hy={1300} sun={[200, 1000]} fire={0} />
     <Cliff fx={820} top={520} bottom={G} lean={-60} t={t} c="#B8A688" c2="#8E7A5E" />
     <path d={`M-900 ${G} Q 400 ${G - 20} 2000 ${G + 10} V2700 H-900 Z`} fill="#A6A46A" stroke={ink} strokeWidth={6} />
-    <Ink id="d11c" x={230} y={G + 60} s={1.7} t={t} kit={GI(7)} pose={sit(1)} {...face(t, [[0, "exhausted"]], 2)} look={[6, 2]} shadow={false} wound={{ armR: 0.5, sling: true, dirt: 1 }} headProp={<Hurt band look={[6, 2]} />} />
-    <Shade x={680} y={G + 190} rx={160} />
-    <Ink id="d11bb" x={680} y={G + 190} s={2.2} t={t} kit={BULLY_HELMET} pose={sit(3, { armL: [20, 90] })} {...face(t, [[0, "exhausted"], [q + 12, "guilt"], [m(100), "sad"]], 3)} look={look} shadow={false} wound={{ legR: 0.5, tear: true, dirt: 1 }} headProp={<Hurt cut look={look} tear={kk(t, q + 30, q + 60)} />} />
+    <Shade x={260} y={G + 60} rx={190} /><Ink id="d11c" x={230} y={G + 60} s={1.7} t={t} kit={GIX(7, false)} pose={SIT(t, 1, "back")} {...face(t, [[0, "exhausted"]], 2)} look={[6, 2]} shadow={false} wound={{ armR: 0.5, sling: true, dirt: 1 }} headProp={<Hurt band look={[6, 2]} />} gripL="open" gripR="open" />
+    <Shade x={720} y={G + 190} rx={210} />
+    <Ink id="d11bb" x={680} y={G + 190} s={2.2} t={t} kit={BULLY_HELMET} pose={SIT(t, 3, "knees")} {...face(t, [[0, "exhausted"], [q + 12, "guilt"], [m(100), "sad"]], 3)} look={look} shadow={false} wound={{ legR: 0.5, tear: true, dirt: 1 }} headProp={<Hurt cut look={look} tear={kk(t, q + 30, q + 60)} />} />
     <Screen><CounterAt v={75} t={t} pop={-99} /></Screen></g>;
 };
 
@@ -297,8 +348,8 @@ const S12: ShotFn = ({ t, d }) => {
     <Smoke x={900} y={1700} k={1.4} t={t} o={0.4} c="#E0D6CC" />
     <path d={`M-900 ${E} H${wall} L${wall + 30} 2700 H-900 Z`} fill="#A89676" stroke={ink} strokeWidth={7} strokeLinejoin="round" />
     {[1450, 1700, 1980, 2240].map((y, i) => <path key={y} d={`M${wall + 6 * (i % 2)} ${y} q -160 -20 -420 0`} fill="none" stroke="#867458" strokeWidth={7} strokeLinecap="round" />)}
-    <Rope d={`M${wall + 76} ${E + 70} Q ${cx - 10} ${E + 300} ${cx + 30 - 70 * 2.15} ${cy - 2.15 * 360}`} w={9} />
-    <Hanging id="d12c" x={cx + 30} y={cy} s={2.15} t={t} kit={GLOVER} keys={[[0, "shocked"], [m(44), "worried"], [m(71), "relief"]]} look={[-5, -9]} />
+    <Rope d={`M${hangTop(wall + 40 + 72 * 2.15, cy, 2.15)[0]} ${hangTop(wall + 40 + 72 * 2.15, cy, 2.15)[1]} L${wall - 120 + 104 * 1.8} ${E - 118 * 1.8}`} w={9} />
+    <Hanging id="d12c" x={wall + 40 + 72 * 2.15} y={cy} s={2.15} t={t} kit={GLOVER} keys={[[0, "shocked"], [m(44), "worried"], [m(71), "relief"]]} look={[-5, -9]} />
     <Ink id="d12d" x={wall - 120} y={E} s={1.8} t={t} kit={DOSS} pose={{ ...inkStand(t, 0.4, { lean: 36, hipY: -36 }), tR: [104, -118], tL: [94, -104] }} {...face(t, [[0, "strain"], [m(74), "exhausted"]], 2)} look={look} gripR="fist" gripL="fist" shadow={false} wound={DW3} headProp={DH(look)} />
     <Screen><Tag x={600} y={640} k={kk(t, m(12), m(22)) * (1 - kk(t, m(52), m(60)))} text="HIS CAPTAIN" size={42} /><CounterAt v={75} t={t} pop={-99} /></Screen></g>;
 };
@@ -349,7 +400,7 @@ export const DOSS_CAMS: Cam[] = [
   // 1 extreme close on the rifle, pull back to reveal both men on "gun", drift, then snap in on his face for "Why?"
   C([L1, [at(40, 0), 560, 1290, 1.2, 0], [at(100, 0), 620, 1250, 1.12, -0.5], [at(116, 0), 840, 1170, 1.5, 0], [1, 856, 1160, 1.6, 0]], { hand: 0.35 }),
   // 2 rack focus: the rifle in the dark, then onto him reading; slow push to his face on "taking one"
-  C([[0, 200, 1520, 1.5, 0], [at(40, 1), 520, 1480, 1.15, 0], [at(88, 1), 500, 1380, 1.18, 0], [1, 470, 1290, 1.38, 0]], { foc: [[0, 0.45], [at(34, 1), 0.45], [at(52, 1), 0], [1, 0]], hand: 0.3 }),
+  C([[0, 200, 1560, 1.5, 0], [at(40, 1), 540, 1620, 1.12, 0], [at(88, 1), 520, 1560, 1.16, 0], [1, 500, 1500, 1.36, 0]], { foc: [[0, 0.45], [at(34, 1), 0.45], [at(52, 1), 0], [1, 0]], hand: 0.3 }),
   // 3 close on him praying, slide right to the laughing men, wide as the boots fly, push into his face when they hit
   C([[0, 420, 1250, 1.3, 0], [at(66, 2), 820, 1150, 1.14, 0], [at(84, 2), 700, 1190, 1.04, 0], [at(108, 2), 460, 1300, 1.4, 0], [1, 440, 1310, 1.52, 0]], { jolts: [at(89, 2), at(109, 2)], hand: 0.4 }),
   // 4 the TRANSFER paper, tilt up to the captain as he points, out to the two-shot, push on Doss for "But he told him"
@@ -363,9 +414,9 @@ export const DOSS_CAMS: Cam[] = [
   // 8 close on him at the edge, tilt down the cliff along the rope to its short end, cut to his hands tying the two loops
   C([[0, 700, 900, 1.3, 0], [at(40, 7), 720, 980, 1.22, 0], [at(78, 7), 880, 1650, 1.36, 0], [S8_CUT - 0.0035, 890, 1700, 1.42, 0], [S8_CUT, 540, 1180, 1.0, 0], [1, 540, 1200, 1.12, 0]], { jolts: DOSS_SHELLS[7].map((q) => at(q[0], 7)), hand: 0.8 }),
   // 9 his strain, tilt down with the man he lowers, back to his face for the prayer (slow push), then the silence: pull back wide
-  C([[0, 400, 1040, 1.25, 0], [at(56, 8), 640, 1560, 1.08, 0], [at(82, 8), 400, 960, 1.4, 0], [at(152, 8), 360, 900, 1.56, 0], [at(186, 8), 540, 1350, 1.0, 0], [1, 540, 1360, 1.0, 0]], { hand: 0.3 }),
+  C([[0, 400, 1040, 1.25, 0], [at(36, 8), 720, 1560, 1.16, 0], [at(68, 8), 730, 1760, 1.16, 0], [at(86, 8), 400, 960, 1.4, 0], [at(152, 8), 360, 900, 1.56, 0], [at(186, 8), 540, 1350, 1.0, 0], [1, 540, 1360, 1.0, 0]], { hand: 0.3 }),
   // 10 tracking shot: the camera walks with him as he drags each man; sunset turns to night
-  C([[0, 860, 990, 1.16, 0], [0.25, 555, 995, 1.16, 0], [0.495, 250, 1000, 1.16, 0], [0.498, 860, 990, 1.22, 0], [0.75, 555, 995, 1.22, 0], [1, 250, 1000, 1.24, 0]], { hand: 0.7, mb: 0.2, jolts: DOSS_SHELLS[9].map((q) => at(q[0], 9)) }),
+  C([[0, 930, 1270, 1.0, 0], [0.33, 660, 1275, 1.04, 0], [0.3335, 910, 1260, 1.06, 0], [0.664, 640, 1265, 1.1, 0], [0.6675, 900, 1250, 1.02, 0], [1, 630, 1255, 1.06, 0]], { hand: 0.7, mb: 0.2, jolts: DOSS_SHELLS[9].map((q) => at(q[0], 9)) }),
   // 11 crane down from him on the cliff top onto all 75 men; slow push; cut to the man who laughed, push on his tear
   C([[0, 900, 780, 1.5, 0], [at(20, 10), 540, 1350, 1.0, 0], [S11_CUT - 0.0035, 520, 1420, 1.06, 0], [S11_CUT, 620, 1300, 1.2, 0], [1, 660, 1370, 1.48, 0]], { hand: 0.35 }),
   // 12 the captain's face looking up, tilt up the rope to Doss, back down to the captain's relief on "Saved too"

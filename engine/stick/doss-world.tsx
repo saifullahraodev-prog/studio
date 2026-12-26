@@ -113,12 +113,18 @@ export const FarBursts: React.FC<{ t: number; y: number }> = ({ t, y }) => <g>{A
 // the whole picture lights up for a few frames when a shell lands close
 export const BlastLight: React.FC<{ t: number; at: number[] }> = ({ t, at }) => { const k = at.reduce((a, t0) => { const q = t - t0; return q >= 0 && q < 14 ? Math.max(a, (1 - q / 14) ** 2) : a; }, 0);
   return k > 0 ? <rect x={-900} y={-700} width={2900} height={3400} fill="#FFD9A0" opacity={0.3 * k} style={{ mixBlendMode: "screen" }} pointerEvents="none" /> : null; };
-// head wounds: a bandage round the head with a stain, a cut on the cheek, soot (head space; look = the head's look)
-export const Hurt: React.FC<{ look?: V2; band?: boolean; cut?: boolean; soot?: number; sweat?: number; tear?: number }> = ({ look = [4, 1], band, cut, soot = 1, sweat = 0, tear = 0 }) => <g>
-  <Grime k={1.2 * soot} sweat={sweat} tear={tear} look={look} band={band} />
+// head wounds (head space). v5 (owner: "the head bandage is on their eyes"): the forehead wrap now sits ABOVE the brows, round the widest
+// part of the skull, tied at the side with two tails (only for bare heads: a helmet would cover it); "eye" = a dressing over one eye,
+// strapped diagonally over the crown; cut = a cut on the cheek; soot = smudges
+export const Hurt: React.FC<{ look?: V2; band?: boolean; eye?: boolean; cut?: boolean; soot?: number; sweat?: number; tear?: number }> = ({ look = [4, 1], band, eye, cut, soot = 1, sweat = 0, tear = 0 }) => <g>
+  <Grime k={1.2 * soot} sweat={sweat} tear={tear} look={look} />
   {soot > 0 && <g fill="#2E2A28" opacity={0.2 * soot}><ellipse cx={-40} cy={8} rx={16} ry={10} /><ellipse cx={30} cy={40} rx={18} ry={8} /></g>}
   {cut && <g><path d="M30 14 l 14 6" stroke="#7A2A20" strokeWidth={4} strokeLinecap="round" /><path d="M33 13 l -2 4 M38 15 l -2 4 M43 17 l -2 4" stroke="#7A2A20" strokeWidth={2} /></g>}
-  {band && <ellipse cx={-30} cy={-14} rx={9} ry={7} fill="#7A2A20" opacity={0.8} />}</g>;
+  {band && <g strokeLinejoin="round"><path d="M-60 -50 Q -4 -70 58 -56 L62 -38 Q 0 -52 -63 -32 Z" fill="#FBFAF5" stroke={ink} strokeWidth={3.2} />
+    <path d="M-30 -58 L-24 -41 M18 -60 L22 -46" stroke="#C9C2B2" strokeWidth={2.2} /><ellipse cx={-36} cy={-47} rx={9} ry={6} fill="#7A3A2A" opacity={0.7} />
+    <path d="M-62 -40 q -16 6 -20 22 M-62 -42 q -20 -2 -26 10" fill="none" stroke={ink} strokeWidth={9} strokeLinecap="round" /><path d="M-62 -40 q -16 6 -20 22 M-62 -42 q -20 -2 -26 10" fill="none" stroke="#FBFAF5" strokeWidth={5} strokeLinecap="round" /></g>}
+  {eye && <g strokeLinejoin="round"><path d="M-30 -66 L-14 -70 L56 4 L44 16 Z" fill="#FBFAF5" stroke={ink} strokeWidth={3.2} />
+    <ellipse cx={7.5 + look[0] * 0.7 + 21} cy={-8 + look[1] * 0.6} rx={19} ry={22} fill="#FBFAF5" stroke={ink} strokeWidth={3.2} /><path d="M18 -20 L36 4" stroke="#C9C2B2" strokeWidth={2} /></g>}</g>;
 // a real pocket Bible, open, seen a little from above: leather cover showing round the edges, curved pages, gutter shadow, gold ribbon
 export const Bible2: React.FC<{ s?: number; t?: number }> = ({ s = 1, t = 0 }) => <g transform={`scale(${s})`} strokeLinejoin="round">
   <path d="M-62 -30 Q -30 -40 0 -30 Q 30 -40 62 -30 L66 30 Q 32 22 0 32 Q -32 22 -66 30 Z" fill="#3A2418" stroke={ink} strokeWidth={4} />
