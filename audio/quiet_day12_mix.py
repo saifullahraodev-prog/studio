@@ -90,7 +90,6 @@ clip("door_open", P0 + pw(.22), .6, .7, p=-.3); steps(P0 + pw(.3), P0 + pw(.95),
 punch(P0 + pw(.85), .85); clip("cloth", P0 + pw(1.0), .5, .6); clip("cloth", P0 + pw(1.2), .5, .5)
 HITS.append(P0 + pw(1.8)); fall(P0 + pw(1.8), .9); put(SUB, P0 + pw(1.8), .3); clip("panting", P0 + pw(1.9), 1.6, .3, off=0)
 steps(P0 + pw(2.2), P0 + pw(2.75), .5, .25)                                                # the runner strolls back
-pop(P0 + pw(2.9))
 whoosh(P0 + pw(4.5), .3)
 # ---------------- 4 flashback (17.30-26.67): no corridor; the monitor, the box, the puppy, the flatline, the lick
 F = O_FL
@@ -162,9 +161,8 @@ bed("rain_light", R, O_WALK + 5.6, .4, .6, .8)                                  
 steps(R + .1, R + 2.0, .56, .42)
 clip("watch_clasp", R + 1.55, .25, .5, fc=6000); clip("watch_clasp", R + 2.5, .2, .35, fc=6000)   # the collar lands; picked up
 clip("cloth", R + 2.05, .5, .35); clip("cloth", R + 2.85, .5, .3)
-pop(R + 3.4)
 # ---------------- 9 black (51.07-52.93): the scream, cut short
-clip("scream_man", O_BLK + .2, 1.35, .75, fo=.05); clip("body_fall", O_BLK + 1.6, .6, .25, fc=1500)
+clip("scream_man", O_BLK + .75, 1.0, .75, fo=.05); clip("body_fall", O_BLK + 1.6, .6, .25, fc=1500)
 # ---------------- 10 walk away (52.93-58.57)
 steps(O_WALK + .9, O_WALK + 5.2, .66, .38)
 clip("watch_clasp", O_WALK + 3.3, .2, .3, fc=6000)                                        # the tag on the collar swings
@@ -188,6 +186,18 @@ ow("pain_hurt", Q + pr(3.62), .5, rate=.9); ow("pain_hurt", Q + pr(3.94), .45, r
 ow("pain_scream1", Q + pr(5.9), .5, -.1, d=1.3, rate=.92)                                # the hand to the desk
 ow("pain_hurt", Q + pr(6.62), .4, rate=.85); ow("pain_groan", Q + pr(7.6), .25, -.4, d=1.6)
 
+# ---------------- the spoken lines (owner 2026-12-27, ElevenLabs): runner = smug, hero = cold revenge; no bubble pops now
+AUD = "D:/shorts/Day12_Dog/3_audio/"
+def room(x, g):
+    x = x / np.abs(x).max() * .6; y = x.copy()
+    for d, k in ((.045, .16), (.095, .08)): n = int(d * SR); y[n:] += x[:-n] * k
+    return y * g
+VR = read_any(AUD + "voice_runner.mp3")
+put(room(VR[:int(4.42 * SR)], .85), O_PILE + pw(2.9) - .9)                               # "Heh. All this... for a stupid dog?"
+VH = read_any(AUD + "voice_hero.mp3"); k0, k1 = int(1.55 * SR), int(1.80 * SR)
+VH = np.concatenate([VH[:k0], VH[k1:]])                                                  # a shorter pause after "That dog..."
+put(room(VH, 1.0) + low(room(VH, .35), 180), O_RUN + 3.05)                               # "That dog... kept me human."
+
 # hush the music a touch under the big hits
 g = np.ones(N)
 for t0 in HITS:
@@ -204,11 +214,11 @@ if has:
         if fo: e[-P(fo):] = np.cos(np.linspace(0, np.pi / 2, P(fo)))
         mus[P(v0):P(v0) + L] += (y * e[:, None])[:max(0, N - P(v0))]
     S0 = 39.36 - O_BRK                                    # one unedited take: the drop lands on the break-free
-    CUT = O_RUN + 3.38                                    # out under "That dog kept me human."
+    CUT = O_RUN + 3.0                                     # out before "That dog... kept me human."
     lay(0, S0, CUT, .02, .25)
     lay(O_WALK + .6, 30.10, TOTAL, 1.2, .6)               # the soft part again for the walk-away
     BUB = O_PILE + pw(2.9)
-    full = env(N, [(0, .95), (BUB - .2, .95), (BUB, .45), (BUB + 1.9, .45), (O_FL - .4, .8), (O_FL + .6, .62), (O_LOOK - .3, .55), (O_LOOK, .3), (O_BRK - .02, .3), (O_BRK, 1.15), (O_RUN, 1.0), (O_RUN + 2.0, .6), (O_WALK, .85), (TOTAL, .85)])
+    full = env(N, [(0, .95), (BUB - 1.3, .95), (BUB - .9, .32), (O_FL - .5, .32), (O_FL - .1, .8), (O_FL + .6, .62), (O_LOOK - .3, .55), (O_LOOK, .3), (O_BRK - .02, .3), (O_BRK, 1.15), (O_RUN, 1.0), (O_RUN + 2.0, .6), (O_WALK, .85), (TOTAL, .85)])
     dull = env(N, [(0, 0), (O_FL - .3, 0), (O_FL + .5, 1), (O_BRK - .02, 1), (O_BRK, 0), (O_RUN, 0), (O_RUN + 1.5, .5), (O_WALK, .8), (TOTAL, .8)])
     mus = mus * (1 - dull * .9) * full + low(mus, 500) * dull * full
     mus *= g[:, None]
