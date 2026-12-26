@@ -1,16 +1,16 @@
-# STILL HERE: YouTube channel setup sheet (copy-paste, 2026-12-26)
+# GRAMPSAKE: YouTube channel setup sheet (copy-paste, 2026-12-26)
 
-Do these in YouTube Studio -> Customization (and Settings). Files are in `docs/stillhere/brand/`.
+Do these in YouTube Studio -> Customization (and Settings). Files are in `docs/grampsake/brand/`.
 
 ## 1. Basic info
-- **Name:** `Still Here`
-- **Handle** (pick the first one that is free): `@StillHereShorts`, `@StillHereStories`, `@StillHere.Stories`, `@StillHereAnimated`
+- **Name:** `Grampsake`
+- **Handle:** `@Grampsake` (free on 2026-12-26; backups `@Grampsakes`, `@GrampsakeStories`). Claim it first.
 - **Description** (paste as is):
 
 ```
 The man is gone. The object is still here.
 
-Still Here tells the story behind ordinary old things: a pocket watch, a helmet, a blanket, a letter.
+Grampsake = grandpa's keepsake. Every Short tells the story behind ordinary old things: a pocket watch, a helmet, a blanket, a letter.
 Short animated stories about grandparents, soldiers, sailors, firefighters and the moments that made
 an old object priceless.
 
@@ -35,7 +35,7 @@ Subscribe and send one to someone who still keeps something old.
 - **Keywords** (paste in Settings -> Channel -> Basic info -> Keywords):
 
 ```
-still here, emotional stories, animated shorts, stickman animation, grandpa stories, war stories, ww2 stories,
+grampsake, emotional stories, animated shorts, stickman animation, grandpa stories, war stories, ww2 stories,
 ww1 stories, emotional war shorts, heirloom, old objects, true stories, sad animation, soldier story, family story
 ```
 
@@ -53,10 +53,10 @@ The man is gone. The object is still here.
 [TRUE: Inspired by a true story: <event, year>. Sources in the pinned comment.]
 [FICTION: A short animated story.]
 
-#shorts #stillhere #emotional #animation
+#shorts #grampsake #emotional #animation
 ```
 
-- **Tags:** `still here, emotional shorts, animated story, grandpa, stickman animation`
+- **Tags:** `grampsake, emotional shorts, animated story, grandpa, stickman animation`
 - **Category:** Film & Animation.  **Licence:** Standard YouTube.  **Comments:** on, "hold potentially inappropriate".
 - **Language:** English. **Caption certification:** none.
 - **Altered or synthetic content:** "No" (hand-made animation, no realistic AI people). Say "Yes" only if a Short ever uses
@@ -73,7 +73,7 @@ The man is gone. The object is still here.
 3. Pinned comment: the question that makes people reply, e.g. "What old thing do you still keep from your grandparents?"
    For true stories, a second line with the sources.
 4. Post time: **5-7 pm US Eastern** (= the evening for US, night for UK, which is the main audience).
-5. Check after 48 h and write the numbers in `docs/stillhere/results.md` (views, swipe-away %, avg % viewed, subs).
+5. Check after 48 h and write the numbers in `docs/grampsake/results.md` (views, swipe-away %, avg % viewed, subs).
 
 ## 7. Things the owner does by hand (I can't do them for you)
 - Create the channel / brand account in YouTube (signed in as you), choose the handle, upload the files above.

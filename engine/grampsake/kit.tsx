@@ -1,5 +1,5 @@
-// STILL HERE channel kit (v1.0, 2026-12-26): palette, cast, name tags, dialogue text, hero objects.
-// Rules: docs/stillhere/channel-bible.md. Characters = Ink stickman rig v17 (engine/stick/ink.tsx), same as Stickbelievable.
+// GRAMPSAKE channel kit (v1.0, 2026-12-26): palette, cast, name tags, dialogue text, hero objects.
+// Rules: docs/grampsake/channel-bible.md. Characters = Ink stickman rig v17 (engine/stick/ink.tsx), same as Stickbelievable.
 import React from "react";
 import { fontFamily } from "../shipguy/scenes";
 import type { InkKit } from "../stick/ink";

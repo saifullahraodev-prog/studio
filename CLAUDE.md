@@ -166,10 +166,10 @@ Commit and push at every gate. Private repo: https://github.com/saifullahraodev-
   mouths that move with brows + blink + head tilt on the beat, no foot sliding + ground-locked shadows, anticipation + arcs + lag on limbs and props.
   Self-check hands, feet, sync and continuity before showing anything.
 
-## Channel 4: "Still Here" (owner 2026-12-26; this folder D:/New channel/studio, branch channel/newchannel)
+## Channel 4: "Grampsake" (owner 2026-12-26; this folder D:/New channel/studio, branch channel/newchannel)
 - Reference: @NeverStopirl. Emotional stickman Shorts about an ordinary old object ("The man is gone. The object is still here.").
   Both TRUE (fact-checked, sources in script.md, "Inspired by a true story") and made-up STORY Shorts are allowed.
 - Same animation type as the reference: thin Ink stickman rig v17, floating name tags, big spaced dialogue text, dark moonlit
   scenes, one warm amber "memory light" on the hero object. Never: red scarf, the reference's titles ("Its Just an Old ___") or its objects.
-- Rules: `docs/stillhere/channel-bible.md`. Setup texts: `docs/stillhere/channel-setup.md`. Ideas: `docs/stillhere/idea-bank.md`.
-- Code: `engine/stillhere/{kit,brand,entry}.tsx`. Brand art: `node tools/stillhere-brand.mjs` -> `docs/stillhere/brand/`.
+- Rules: `docs/grampsake/channel-bible.md`. Setup texts: `docs/grampsake/channel-setup.md`. Ideas: `docs/grampsake/idea-bank.md`.
+- Code: `engine/grampsake/{kit,brand,entry}.tsx`. Brand art: `node tools/grampsake-brand.mjs` -> `docs/grampsake/brand/`.

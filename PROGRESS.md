@@ -997,3 +997,7 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
 - Studio copied to D:/New channel/studio (branch channel/newchannel). Reference @NeverStopirl studied (70.2K subs, 28 Shorts, object stories win).
 - Channel bible, YouTube setup sheet, 30-idea bank; profile picture, banner, watermark, cast sheet, sample Short frame in docs/stillhere/brand/.
 - Next: owner approves look -> pitch + script Short #1 (S1 pocket watch suggested).
+
+## 2026-12-26: Channel 4 renamed to **Grampsake** (@Grampsake)
+- "Still Here" was taken. ~115 names checked on YouTube (handle free + no lookalike channel) and the web; Grampsake had zero matches.
+- Folders now docs/grampsake, engine/grampsake, tools/grampsake-brand.mjs. Brand art re-rendered with the new wordmark.

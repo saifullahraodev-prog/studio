@@ -1,0 +1,12 @@
+// GRAMPSAKE: small bundle for brand art + look proofs. Render: node tools/grampsake-brand.mjs
+import React from "react";
+import { Composition, registerRoot } from "remotion";
+import { GrampsakeBrand, GrampsakeCast, GrampsakeFrame } from "./brand";
+registerRoot(() => <>
+  <Composition id="ShIcon" component={GrampsakeBrand as any} defaultProps={{ v: "icon" }} durationInFrames={1} fps={30} width={800} height={800} />
+  <Composition id="ShMark" component={GrampsakeBrand as any} defaultProps={{ v: "mark" }} durationInFrames={1} fps={30} width={150} height={150} />
+  <Composition id="ShBanner" component={GrampsakeBrand as any} defaultProps={{ v: "banner" }} durationInFrames={1} fps={30} width={2560} height={1440} />
+  <Composition id="ShBannerSafe" component={GrampsakeBrand as any} defaultProps={{ v: "bannerSafe" }} durationInFrames={1} fps={30} width={2560} height={1440} />
+  <Composition id="ShCast" component={GrampsakeCast} durationInFrames={1} fps={30} width={1920} height={1080} />
+  <Composition id="ShFrame" component={GrampsakeFrame} durationInFrames={1} fps={30} width={1080} height={1920} />
+</>);

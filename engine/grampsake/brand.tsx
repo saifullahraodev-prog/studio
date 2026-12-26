@@ -1,4 +1,4 @@
-// STILL HERE branding + look proofs: profile picture (800x800), banner (2560x1440, all-device safe box 1546x423 centred),
+// GRAMPSAKE branding + look proofs: profile picture (800x800), banner (2560x1440, all-device safe box 1546x423 centred),
 // watermark (150x150), cast sheet (1920x1080) and one sample Short frame (1080x1920).
 import React from "react";
 import { AbsoluteFill } from "remotion";
@@ -17,7 +17,7 @@ const NightSky: React.FC<{ w: number; h: number; id: string; moon?: [number, num
 const Word: React.FC<{ x: number; y: number; size: number; o?: number }> = ({ x, y, size, o = 1 }) =>
   <text x={x} y={y} fontFamily={fontFamily} fontWeight={700} fontSize={size} textAnchor="middle" letterSpacing={size * 0.16} opacity={o}
     stroke={SH.night0} strokeWidth={size * 0.12} strokeLinejoin="round" paintOrder="stroke fill">
-    <tspan fill="#FFFFFF">STILL </tspan><tspan fill={SH.amber}>HERE</tspan></text>;
+    <tspan fill="#FFFFFF">GRAMP</tspan><tspan fill={SH.amber}>SAKE</tspan></text>;
 
 // the round icon: the kid looking up at grandpa's glowing pocket watch (YouTube crops to a circle)
 const Icon: React.FC<{ s: number; ring?: boolean }> = ({ s, ring = true }) => {
@@ -55,12 +55,12 @@ const Banner: React.FC = () => { const W = 2560, H = 1440, sx = (W - 1546) / 2, 
     <g transform={`translate(${sx + 262} ${gy - 120})`}><Glow id="bnw" r={110} /></g>
     <NameTag x={sx + 170} y={gy - 372} label="GRANDPA" /><NameTag x={sx + 300} y={gy - 278} label="KID" />
     {/* title in the middle of the safe box */}
-    <Word x={cx} y={sy + 200} size={122} />
+    <Word x={cx + 20} y={sy + 196} size={110} />
     <text x={cx} y={sy + 272} fontFamily={fontFamily} fontWeight={700} fontSize={38} fill="#DDE5F2" textAnchor="middle" letterSpacing={4}>OLD THINGS. THE STORIES THEY KEEP.</text>
     <text x={cx} y={sy + 330} fontFamily={fontFamily} fontWeight={600} fontSize={30} fill={SH.amber} textAnchor="middle" letterSpacing={3}>NEW SHORT EVERY DAY</text>
   </svg>; };
 
-export const StillHereBrand: React.FC<{ v: "icon" | "banner" | "mark" | "bannerSafe" }> = ({ v }) => {
+export const GrampsakeBrand: React.FC<{ v: "icon" | "banner" | "mark" | "bannerSafe" }> = ({ v }) => {
   if (v === "icon") return <AbsoluteFill style={{ background: SH.night0 }}><Icon s={800} ring={false} /></AbsoluteFill>;
   if (v === "mark") return <AbsoluteFill><Icon s={150} /></AbsoluteFill>;
   return <AbsoluteFill style={{ background: SH.night0 }}><Banner />
@@ -79,7 +79,7 @@ const CAST: [string, string, typeof GRANDPA, number, any, any][] = [
   ["FRIEND", "the one who stays", FRIEND, 1, "worried", {}],
   ["ENEMY OFFICER", "long coat, peaked cap", OFFICER, 1.04, "angry", {}],
 ];
-export const StillHereCast: React.FC = () => <AbsoluteFill><svg width="100%" height="100%" viewBox="0 0 1920 1080">
+export const GrampsakeCast: React.FC = () => <AbsoluteFill><svg width="100%" height="100%" viewBox="0 0 1920 1080">
   <NightSky w={1920} h={1080} id="cs" moon={[1720, 150]} />
   <rect x={0} y={800} width={1920} height={280} fill="#1E2C48" /><path d="M0 800 H1920" stroke="#33466E" strokeWidth={6} />
   <Word x={960} y={120} size={84} />
@@ -94,7 +94,7 @@ export const StillHereCast: React.FC = () => <AbsoluteFill><svg width="100%" hei
 </svg></AbsoluteFill>;
 
 // one sample Short frame (the hook): kid holds grandpa's watch at night by the window
-export const StillHereFrame: React.FC = () => { const G = 1640;
+export const GrampsakeFrame: React.FC = () => { const G = 1640;
   return <AbsoluteFill><svg width="100%" height="100%" viewBox="0 0 1080 1920">
     <rect width={1080} height={1920} fill="#1A2238" />
     <rect x={560} y={330} width={420} height={560} fill="#0E1A30" stroke="#3A3040" strokeWidth={18} />

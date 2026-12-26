@@ -1,8 +1,8 @@
-# STILL HERE: channel bible (v1.0, 2026-12-26)
+# GRAMPSAKE: channel bible (v1.0, 2026-12-26)
 
-Owner decisions (2026-12-26): name **Still Here**; **both true and made-up stories**; **same kind of Shorts and animation
+Owner decisions (2026-12-26): name **Grampsake** (gramps + keepsake; first pick "Still Here" was taken); **both true and made-up stories**; **same kind of Shorts and animation
 as the reference channel** (@NeverStopirl): thin white stickmen, name tags, dark moonlit scenes, dialogue on screen.
-Workspace: `D:\New channel\studio`, branch `channel/newchannel`. Code: `engine/stillhere/`. Brand art: `docs/stillhere/brand/`.
+Workspace: `D:\New channel\studio`, branch `channel/newchannel`. Code: `engine/grampsake/`. Brand art: `docs/grampsake/brand/`.
 
 ## 1. The promise (one line)
 **"The man is gone. The object is still here."** Every Short is about an ordinary old thing and the moment that made it priceless.
@@ -43,7 +43,7 @@ Keep it short, end with "...", one emoji max, no clickbait words in caps.
   real clothes. Faces stay simple: dot eyes + brows, small mouth, faces stay quiet most of the time (the reference uses almost no face).
   Global patch rules (playbook 4f) apply: real grips, planted feet, blinks, anticipation.
 - **Name tags:** small spaced capitals floating above each character the first time they appear (GRANDPA, KID, SOLDIER).
-  Our tag: white letters, thin **amber underline**, gentle fade in. (`engine/stillhere/kit.tsx` `NameTag`)
+  Our tag: white letters, thin **amber underline**, gentle fade in. (`engine/grampsake/kit.tsx` `NameTag`)
 - **Dialogue:** big spaced white capitals near the speaker, word-by-word pop, a soft dark shadow. Max 3 lines.
 - **Colours:** night blue world (`#0E1A30` -> `#2E4A78`), cold moonlight, and ONE warm colour: **amber `#F2B04A`**, the
   "memory light". The hero object always carries a faint amber glow. Present day = warm lamp; flashback = cold blue.

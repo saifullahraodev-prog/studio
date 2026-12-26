@@ -1,4 +1,4 @@
-# STILL HERE: story idea bank (v1, 2026-12-26)
+# GRAMPSAKE: story idea bank (v1, 2026-12-26)
 
 One object per Short. We avoid the reference channel's objects (pistol, hat, blanket, painting, rifle, crown, radio, bag,
 sword, goggles, rope, chain, lantern, whistle, drum) so our titles never look like theirs.
