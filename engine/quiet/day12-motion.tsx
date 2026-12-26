@@ -587,9 +587,23 @@ const BreakShot12: React.FC<{ f: number }> = ({ f }) => {
    G2  2.4 grabs his arm; 2.9 pencil into the forearm [close]; 3.5 knee to the gut; 3.9 elbow down [close]; drops
    G3  5.0 a knife; 5.4 lunges, he sidesteps; 5.7 pins the hand to the desk, 5.85 pencil through it [close]; 6.6 head into the desk; slides down
    7.4 he breathes; 7.9 drops the bloody pencil; 8.4 turns and looks down the corridor: the runner, at the window                       */
-export const PENCIL12_S = 9.375;
+export const PENCIL12_S = 11.25;
+/** owner 2026-12-26 round 2: too fast, hits not powerful. Story (the v1 beats) -> real: slower overall, slower still around each hit,
+ *  and a short hit-stop freeze on every impact. Built once as a [real, story] table, stretched to 6 bars. */
+const P12_HITS = [0.77, 1.47, 2.92, 3.6, 3.92, 5.88, 6.6];
+const P12_WARP: [number, number][] = (() => { const out: [number, number][] = [[0, 0]]; let r = 0; const hs = new Set<number>();
+  for (let i = 1; i <= 938; i++) { const s = i / 100, near = P12_HITS.some((h) => Math.abs(s - h) < 0.2);
+    r += 0.01 / (near ? 0.55 : 0.9); const h = P12_HITS.find((h) => !hs.has(h) && s >= h); if (h !== undefined) { hs.add(h); out.push([r, s]); r += 0.09; } out.push([r, s]); }
+  const k = 11.25 / r; return out.map(([a, b]) => [a * k, b] as [number, number]); })();
+/** an impact burst: a white flash ring + spikes, ~0.12 s */
+const Impact12: React.FC<{ x: number; y: number; t: number; at: number; s?: number }> = ({ x, y, t, at, s = 1 }) => {
+  const u = (t - at) / 0.14; if (u < 0 || u > 1) return null;
+  return <g opacity={1 - u} transform={`translate(${x} ${y}) scale(${s})`}><circle r={18 + 60 * u} fill="none" stroke="#fff6ff" strokeWidth={6 * (1 - u) + 1} />
+    <circle r={16 * (1 - u)} fill="#ffffff" opacity={0.8} />
+    {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <line key={a} x1={(26 + 40 * u) * Math.cos((a * Math.PI) / 180)} y1={(26 + 40 * u) * Math.sin((a * Math.PI) / 180)} x2={(52 + 70 * u) * Math.cos((a * Math.PI) / 180)} y2={(52 + 70 * u) * Math.sin((a * Math.PI) / 180)} stroke="#fff6ff" strokeWidth={5} strokeLinecap="round" />)}</g>;
+};
 const PencilShot12: React.FC<{ f: number }> = ({ f }) => {
-  const T = f / 30;
+  const R = f / 30, T = warp(R, P12_WARP);
   const cl = (a: Cam, b: Cam, k: number): Cam => ({ s: lerp(a.s, b.s, k), cx: lerp(a.cx, b.cx, k), cy: lerp(a.cy, b.cy, k) });
   const armTo = (hb: P, sh: P = [8, -372]): Arm => { const d: P = [hb[0] - sh[0], hb[1] - sh[1]], L = Math.hypot(d[0], d[1]), R = Math.min(L, 165); const h: P = [sh[0] + (d[0] / (L || 1)) * R, sh[1] + (d[1] / (L || 1)) * R]; return [[(sh[0] + h[0]) / 2 + 8, (sh[1] + h[1]) / 2 + 28], h]; };
   const toB = (w: P, x: number, flip: boolean, lean: number, off: number): P => { const v: P = [(flip ? -1 : 1) * (w[0] - x), w[1] - F12 - off + 214]; const a = (-lean * Math.PI) / 180; return [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a) - 214]; };
@@ -639,13 +653,16 @@ const PencilShot12: React.FC<{ f: number }> = ({ f }) => {
   else if (T >= 3.9 && T < 4.25) { cam = { s: 2.6, cx: 2760, cy: F12 - 300 }; tag = "c4"; }
   else if (T >= 5.85 && T < 6.3) { cam = { s: 4.4, cx: deskHand[0] + 10, cy: deskHand[1] - 30 }; tag = "c5"; }
   else if (T >= 8.4) { cam = cl({ s: 1.25, cx: 2960, cy: F12 - 330 }, { s: 0.8, cx: 3560, cy: F12 - 330 }, sm(seg(T, 8.5, 9.2))); }
-  const sk = add2(add2(shake(T, 0.77, 10, 0.2), shake(T, 1.47, 14, 0.22)), add2(add2(shake(T, 2.92, 8, 0.2), shake(T, 3.6, 10, 0.2)), add2(shake(T, 3.92, 14, 0.25), shake(T, 6.6, 20, 0.3))));
+  const hitR = P12_HITS.map((h) => P12_WARP.find(([, s]) => s >= h)![0]);
+  const AMP = [16, 26, 14, 20, 26, 14, 34];
+  let sk: P = [0, 0], punch = 0; hitR.forEach((hr, i) => { sk = add2(sk, shake(R, hr, AMP[i], 0.3)); punch = Math.max(punch, R >= hr ? Math.max(0, 1 - (R - hr) / 0.22) : 0); });
+  cam = { ...cam, s: cam.s * (1 + 0.14 * punch) };
   void tag;
   // ---------- guards
   // G1: steps in, swings over him, hit in the foot (hops, doubles), throat punch -> crumples back
   const g1Swing = sm(seg(T, 0.3, 0.55)), g1Hurt = T >= 0.77 && T < 1.5;
   const g1 = (
-    <g transform={`rotate(${g1c.on ? g1c.rot : 0} ${G1X} ${F12})`}>
+    <g transform={`translate(${-150 * sm(seg(T, 1.47, 1.75))} 0) rotate(${g1c.on ? g1c.rot : 0} ${G1X} ${F12})`}>
       <LitC id="p1" s={cam.s}><Guard12 x={G1X} y={F12} face={g1c.on ? "pain" : g1Hurt ? "pain" : "fury"} blood={g1c.on ? 0.6 : 0}
         lean={g1c.on ? g1c.lean : g1Hurt ? 26 : 10 * g1Swing} legsCustom={(g1c.on ? g1c.legs : STAND) as never}
         armF={g1c.on ? g1c.arms[0] : g1Hurt ? [[40, -300], [70, -200]] : [lp([40, -360], [120, -400], g1Swing), lp([80, -380], [190, -360], g1Swing)]}
@@ -653,7 +670,7 @@ const PencilShot12: React.FC<{ f: number }> = ({ f }) => {
   // G2: runs in, grabs his arm; stabbed in the forearm; kneed (doubles over); elbow -> down on his face
   const g2Bend = sm(seg(T, 3.55, 3.7)), g2Run = T >= 2.4 && G2X < 2650;
   const g2 = T >= 2.4 ? (
-    <g transform={`rotate(${84 * g2Down ** 1.5} ${G2X + 30} ${F12})`}>
+    <g transform={`translate(0 ${-40 * Math.sin(Math.PI * seg(T, 3.6, 3.78))}) rotate(${84 * g2Down ** 1.5} ${G2X + 30} ${F12})`}>
       <LitC id="p2" s={cam.s}><Guard12 x={G2X} y={F12} face={T >= 2.92 ? "pain" : "fury"} lean={g2Run ? 8 : 6 + 44 * g2Bend} footRoll={g2Run}
         legsCustom={(g2Run ? runCycle(T * 3.2, 0.9).legs : g2Down > 0 ? ll(STAND, BUCKLE, Math.min(1, g2Down * 1.6)) : STAND) as never}
         armF={g2Run ? [[40, -340], [86, -370]] : T < 3.4 ? armTo(toB(g2Arm, G2X, false, 6, 0)) : [[40, -300], [60, -220]]}
@@ -694,6 +711,13 @@ const PencilShot12: React.FC<{ f: number }> = ({ f }) => {
               <circle cx={top[0]} cy={top[1] + 4} r={14} fill="#eeeef2" stroke="#121416" strokeWidth={2.4} /></g>; })()}
           {stuck && <g><Pencil12 x={deskHand[0] + 6} y={deskHand[1] - 4} r={-90} /><circle cx={deskHand[0] + 6} cy={deskHand[1] + 2} r={5} fill={BLOOD12} /></g>}
           {T >= 7.9 && <g><Pencil12 x={dropP[0]} y={dropP[1]} r={dropP[1] >= F12 - 6 ? -8 : -90 + 300 * dropU} /><circle cx={dropP[0]} cy={dropP[1]} r={3.6} fill={BLOOD12} /></g>}
+          <Impact12 x={g1Foot[0]} y={g1Foot[1] - 10} t={T} at={0.77} s={0.5} />
+          <Impact12 x={g1Neck[0] + 20} y={g1Neck[1]} t={T} at={1.47} />
+          <Impact12 x={g2Arm[0]} y={g2Arm[1]} t={T} at={2.92} s={0.5} />
+          <Impact12 x={2700} y={F12 - 300} t={T} at={3.6} s={0.9} />
+          <Impact12 x={2700} y={F12 - 330} t={T} at={3.92} />
+          <Impact12 x={deskHand[0]} y={deskHand[1] - 6} t={T} at={5.88} s={0.5} />
+          <Impact12 x={2860} y={DESK_TOP12 - 20} t={T} at={6.6} s={1.3} />
           <Spray x={g1Foot[0]} y={g1Foot[1] - 10} t={T} at={0.77} dir={-1} />
           <Spray x={g1Neck[0]} y={g1Neck[1]} t={T} at={1.47} dir={-1} />
           <Spray x={g2Arm[0]} y={g2Arm[1]} t={T} at={2.92} dir={-1} />
