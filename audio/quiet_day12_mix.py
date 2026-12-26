@@ -169,6 +169,24 @@ clip("scream_man", O_BLK + .2, 1.35, .75, fo=.05); clip("body_fall", O_BLK + 1.6
 steps(O_WALK + .9, O_WALK + 5.2, .66, .38)
 clip("watch_clasp", O_WALK + 3.3, .2, .3, fc=6000)                                        # the tag on the collar swings
 
+# ---------------- the guards cry out when they're hurt (owner 2026-12-27): short, varied, never under a bubble
+def ow(n, t, g=.5, p=0.0, d=1.2, rate=1.0):
+    x = lead(n)[:int(d * SR)]
+    if rate != 1.0: idx = np.arange(0, len(x) - 1, rate); x = x[idx.astype(int)]
+    L = len(x) / SR; put(x * env(len(x), [(0, 0), (.005, 1), (L - .15, 1), (L, 0)]), t, g, p)
+ow("pain_hurt", hk(.55) + .06, .35, .2, rate=1.05); ow("pain_hurt", hk(1.72) + .04, .4, -.3, rate=.95); ow("pain_hurt", hk(1.95) + .05, .3, -.2, rate=1.1)
+ow("pain_hurt", hk(2.75) + .05, .28, .3, rate=.9)
+ow("pain_hurt", C + cw(1.12) + .05, .45, rate=.92); ow("pain_groan", C + cw(1.12) + .5, .22, -.2, d=1.0); ow("pain_hurt", C + cw(1.55) + .05, .3, .2, rate=1.08)
+ow("pain_hurt", P0 + pw(.85) + .05, .4, .2, rate=1.0)
+ow("pain_hurt", B + .24, .45, .3, rate=.95); ow("pain_hurt", B + .66, .45, -.3, rate=1.1); ow("pain_scream2", B + 1.47, .3, -.2, d=.7, rate=1.05)
+ow("pain_groan", B + 2.7, .3, -.3, d=1.3)
+ow("pain_scream1", Q + pr(.79), .55, -.2, d=1.1)                                         # the foot
+ow("pain_choke", Q + pr(1.5), .45, -.3, d=1.3)                                           # the throat
+ow("pain_scream2", Q + pr(2.94), .5, -.1, d=1.0, rate=.95)                               # the forearm
+ow("pain_hurt", Q + pr(3.62), .5, rate=.9); ow("pain_hurt", Q + pr(3.94), .45, rate=1.05)
+ow("pain_scream1", Q + pr(5.9), .5, -.1, d=1.3, rate=.92)                                # the hand to the desk
+ow("pain_hurt", Q + pr(6.62), .4, rate=.85); ow("pain_groan", Q + pr(7.6), .25, -.4, d=1.6)
+
 # hush the music a touch under the big hits
 g = np.ones(N)
 for t0 in HITS:
