@@ -38,64 +38,125 @@ const Tracer12: React.FC<{ a: P; b: P; t: number; at: number }> = ({ a, b, t, at
   return <g opacity={1 - u}><line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#ffe3a0" strokeWidth={10} opacity={0.35} /><line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#fff8e8" strokeWidth={3} /></g>;
 };
 
-/* ================= hook ================= */
-export const HOOK12_S = 3.75;
+/* ================= hook v2 (owner 2026-12-26: "not dramatic enough", falls stiff; 3 bars = 5.625 s) =================
+   0.00 tight on his face in the dark, the neon flickers on
+   0.45 shot 1 in slow motion (flash, smoke, a spinning casing, the camera punches in): the guard jolts, buckles, crumples
+   1.2  a second guard bursts out of the door behind him: he turns, blocks, elbows him in the face, shoots him point-blank
+   2.3  a third steps out ahead: without looking, he double-taps behind himself
+   3.0  the runner screams and bolts; he turns and runs after him                                                      */
+export const HOOK12_S = 5.625;
+/** real time -> story time: slow motion (x0.35) over 0.5-1.0 s real */
+const SLO0 = 0.5, SLO1 = 1.0, SLOK = 0.35;
+const storyT = (t: number) => (t < SLO0 ? t : t < SLO1 ? SLO0 + SLOK * (t - SLO0) : SLO0 + SLOK * (SLO1 - SLO0) + (t - SLO1));
+const BUCKLE: Legs = { F: [[72, -150], [12, -106]], B: [[58, -146], [-14, -108]], off: 106 };
+/** a hit and a crumple: jolt back, knees buckle, the body goes down backwards (dir +1 = falls toward +x) */
+const crumple = (T: number, at: number, dir: 1 | -1) => {
+  const k1 = sm(seg(T, at, at + 0.1)), k2 = sm(seg(T, at + 0.08, at + 0.38)), k3 = seg(T, at + 0.32, at + 0.74);
+  const bounce = k3 >= 1 ? 3 * Math.max(0, 1 - (T - at - 0.74) / 0.25) * Math.sin((T - at - 0.74) * 30) : 0;
+  return { on: T >= at, k3, lean: -24 * k1 * (1 - k2) - 16 * k2, legs: ll(STAND, BUCKLE, k2), rot: dir * (84 * k3 ** 1.5 + bounce),
+    arms: [[[34, -360], [lerp(40, 70, k1), lerp(-300, -450, k1)]], [[-20, -360], [lerp(-20, -60, k1), lerp(-300, -440, k1)]]] as [Arm, Arm] };
+};
+const Smoke12: React.FC<{ x: number; y: number; T: number; at: number }> = ({ x, y, T, at }) => {
+  const u = T - at; if (u < 0 || u > 0.9) return null;
+  return <g>{[0, 1, 2].map((k) => { const v = Math.max(0, u - k * 0.05); return <circle key={k} cx={x + 30 * v + k * 14} cy={y - 50 * v - k * 6} r={12 + 70 * v} fill="#cfc6dc" opacity={0.32 * (1 - u / 0.9)} />; })}</g>;
+};
+const Casing: React.FC<{ x: number; y: number; T: number; at: number; dir: number }> = ({ x, y, T, at, dir }) => {
+  const u = T - at; if (u < 0 || u > 0.7) return null;
+  const px = x - dir * 150 * u, py = y - 300 * u + 900 * u * u;
+  return <rect x={px - 5} y={py - 2.5} width={10} height={5} rx={1.5} fill="#e2b84a" stroke="#121416" strokeWidth={1.4} transform={`rotate(${1100 * u} ${px} ${py})`} />;
+};
 const HookShot: React.FC<{ f: number }> = ({ f }) => {
-  const t = f / 30;
-  // him: walks in from the left at a steady 165 px/s, the pistol up in both hands the whole time
-  // ...and when the runner bolts he breaks into a run after him (1.8 s on)
-  const HX0 = 230, HV = 165, HGO = 1.8, HR = 390, hRun = t >= HGO;
-  const hx = hRun ? HX0 + HV * HGO + HR * (t - HGO) : HX0 + HV * t, ph = (Math.min(t, HGO) * HV / 350) * Math.PI * 2, wk = walk(ph, 0.85);
-  const hrc = runCycle(Math.max(0, t - HGO) * HR / runStride(0.85), 0.85), rk = sm(seg(t, HGO, HGO + 0.18));
-  const hLegs = hRun ? ll(wk.legs as Legs, hrc.legs as Legs, rk) : (wk.legs as Legs);
-  const SHOTS = [0.62, 1.22], G = [{ x: 640, at: SHOTS[0] }, { x: 860, at: SHOTS[1] }];
-  const fire = (at: number) => (t >= at && t < at + 0.06 ? 1 - (t - at) / 0.06 : 0);
-  const recoil = SHOTS.reduce((a, at) => a + (t >= at ? Math.max(0, 1 - (t - at) / 0.14) : 0), 0);
+  const t = f / 30, T = storyT(t);
+  const S1 = 0.55, S2 = 1.95, S3 = [2.6, 2.75];
+  // him: stands at HX; faces right, turns left to meet guard 2 (1.4), keeps facing left for the double tap, turns back (3.2) and runs (3.4)
+  const HX = 720, RGO = 3.3, HR = 520, hRun = T >= RGO, hx = hRun ? HX + HR * (T - RGO) : HX;
+  const facingL = T >= 1.4 && T < 3.25;
+  const hrc = runCycle(Math.max(0, T - RGO) * HR / runStride(0.9), 0.9), rk = sm(seg(T, RGO, RGO + 0.18));
+  const READY_F: Arm = [[46, -330], [54, -412]], BLOCK_B: Arm = [[46, -372], [70, -440]], LOW_F: Arm = [[34, -300], [62, -312]];
+  const ELBOW_F: Arm = [[78, -404], [16, -384]], PB_F: Arm = [[54, -352], [104, -352]], BEHIND_F: Arm = [[-40, -362], [-128, -364]];
   const RUN_F: Arm = [[54, -326], [100, -340]], RUN_B: Arm = [[-20, -320], [-40, -258]];
-  const aimF: Arm = hRun ? [lp(AIM1_F[0], RUN_F[0], rk), lp(AIM1_F[1], RUN_F[1], rk)] : [[AIM1_F[0][0] - 6 * recoil, AIM1_F[0][1] - 6 * recoil], [AIM1_F[1][0] - 10 * recoil, AIM1_F[1][1] - 12 * recoil]];
-  const aimB: Arm = hRun ? [lp(AIM1_B[0], RUN_B[0], rk), lp(AIM1_B[1], RUN_B[1], rk)] : [[AIM1_B[0][0] - 6 * recoil, AIM1_B[0][1] - 6 * recoil], [AIM1_B[1][0] - 10 * recoil, AIM1_B[1][1] - 12 * recoil]];
-  const muzzle = (tt: number): P => [HX0 + HV * tt + AIM1_F[1][0] + 58, F12 - (hLegs.off ?? 0) - AIM1_F[1][1] * -1 - 9];
-  // the runner: at the far end, flinches at the first shot, turns at 1.45 and bolts right
-  const RX0 = 1210, RGO = 1.3, RV = 460, rRun = t >= RGO, rx = rRun ? RX0 + RV * (t - RGO) : RX0;
-  const rrc = runCycle(Math.max(0, t - RGO) * RV / runStride(0.95), 0.95), flinch = sm(seg(t, SHOTS[0], SHOTS[0] + 0.2));
-  // the camera: holds the corridor, then slides right with him and the runner, a small kick on each shot
-  const mid = (hx + rx) / 2, cam: Cam = { s: 1.0, cx: lerp(730, mid + 40, sm(seg(t, 1.15, 1.85))), cy: 1160 };
-  const sk = SHOTS.reduce((a, at) => { const q = shake(t, at, 7, 0.22); return [a[0] + q[0], a[1] + q[1]] as P; }, [0, 0] as P);
+  const recoil = (at: number) => (T >= at ? Math.max(0, 1 - (T - at) / 0.12) : 0);
+  const kick = (a: Arm, r: number, back = 1): Arm => [[a[0][0] - 6 * r * back, a[0][1] - 6 * r], [a[1][0] - 12 * r * back, a[1][1] - 14 * r]];
+  let aF: Arm, aB: Arm, pr = 0;
+  if (T < 0.42) { aF = READY_F; aB = [[30, -340], [44, -400]]; pr = -80; }
+  else if (T < 1.4) { const k = sm(seg(T, 0.42, 0.52)); aF = kick([lp(READY_F[0], AIM1_F[0], k), lp(READY_F[1], AIM1_F[1], k)], recoil(S1)); aB = kick([lp([30, -340], AIM1_B[0], k), lp([44, -400], AIM1_B[1], k)], recoil(S1)); pr = lerp(-80, 0, k); }
+  else if (T < 1.7) { aF = LOW_F; aB = BLOCK_B; pr = 10; }                                    // turned: block the swing
+  else if (T < 1.9) { aF = ELBOW_F; aB = [[30, -340], [40, -380]]; pr = 170; }               // the elbow
+  else if (T < 2.35) { aF = kick(PB_F, recoil(S2)); aB = [[20, -330], [30, -280]]; pr = 0; } // point-blank
+  else if (T < 3.25) { const k = sm(seg(T, 2.35, 2.5)); aF = kick([lp(PB_F[0], BEHIND_F[0], k), lp(PB_F[1], BEHIND_F[1], k)], recoil(S3[0]) + recoil(S3[1]), -1); aB = [[20, -330], [30, -280]]; pr = lerp(0, 180, k); }
+  else { aF = [lp(LOW_F[0], RUN_F[0], rk), lp(LOW_F[1], RUN_F[1], rk)]; aB = [lp([20, -330], RUN_B[0], rk), lp([30, -280], RUN_B[1], rk)]; pr = 0; }
+  const hLegs: Legs = hRun ? ll(STAND, hrc.legs as Legs, rk) : facingL && T < 2.35 ? { F: [[30, -106], [44, 4]], B: [[-22, -106], [-40, 4]], off: 6 } : STAND;
+  const sgn = facingL ? -1 : 1, hw = (b: P): P => [hx + sgn * b[0], F12 + b[1] - hLegs.off];
+  const muzzleW = (): P => { const a = (pr * Math.PI) / 180; return hw([aF[1][0] + 58 * Math.cos(a) + 9 * Math.sin(a), aF[1][1] + 58 * Math.sin(a) - 9 * Math.cos(a)]); };
+  const firing = [S1, S2, ...S3].map((at) => (T >= at && T < at + 0.05 ? 1 - (T - at) / 0.05 : 0)), fireNow = Math.max(...firing);
+  // the guards
+  const G1X = 1000, G2X0 = 300, G2X = 545, G3X = 1580;
+  const c1 = crumple(T, S1, 1), c2 = crumple(T, S2, -1), c3 = crumple(T, S3[1], 1);
+  const g2x = T < 1.15 ? G2X0 : lerp(G2X0, G2X, sm(seg(T, 1.15, 1.5))) - 40 * sm(seg(T, 1.72, 1.9));
+  const g2rc = runCycle(Math.max(0, T - 1.15) * 800 / runStride(0.9), 0.9), g2Run = T >= 1.15 && T < 1.5;
+  const g3x = T < 2.25 ? G3X - 40 : lerp(G3X - 40, G3X, sm(seg(T, 2.25, 2.45)));
+  // the runner, far down the corridor: freezes, screams (3.0), bolts (3.15)
+  const RX0 = 1850, RGO2 = 3.15, RV = 380, rRun = T >= RGO2, rx = rRun ? RX0 + RV * (T - RGO2) : RX0;
+  const rrc = runCycle(Math.max(0, T - RGO2) * RV / runStride(0.95), 0.95), scream = T >= 2.95;
+  // the camera: face close -> punch in on the first shot -> the fight behind -> wide for the double tap -> follow the chase
+  const C_FACE: Cam = { s: 2.6, cx: HX + 40, cy: F12 - 420 }, C_S1: Cam = { s: 1.35, cx: 870, cy: F12 - 300 }, C_PUNCH: Cam = { s: 1.6, cx: 940, cy: F12 - 320 };
+  const C_G2: Cam = { s: 1.35, cx: 640, cy: F12 - 300 }, C_G3: Cam = { s: 0.95, cx: 1180, cy: F12 - 340 }, C_RUN: Cam = { s: 0.9, cx: (hx + rx) / 2 + 30, cy: 1160 };
+  const cl = (a: Cam, b: Cam, k: number): Cam => ({ s: lerp(a.s, b.s, k), cx: lerp(a.cx, b.cx, k), cy: lerp(a.cy, b.cy, k) });
+  let cam = cl(C_FACE, C_S1, sm(seg(T, 0.38, 0.54)));
+  cam = cl(cam, C_PUNCH, sm(seg(T, S1, S1 + 0.06)) * (1 - sm(seg(T, S1 + 0.12, 0.95))));
+  cam = cl(cam, C_G2, sm(seg(T, 1.15, 1.4)));
+  cam = cl(cam, C_G3, sm(seg(T, 2.25, 2.55)));
+  cam = cl(cam, C_RUN, sm(seg(T, 2.95, 3.5)));
+  const sk = [S1, S2, ...S3].reduce((a, at, n) => { const q = shake(T, at, n === 0 ? 14 : 8, 0.25); return [a[0] + q[0], a[1] + q[1]] as P; }, [0, 0] as P);
+  // the lights come on: dark, flicker, on
+  const dark = T < 0.06 ? 0.92 : T < 0.1 ? 0.35 : T < 0.16 ? 0.85 : T < 0.22 ? 0.25 : T < 0.3 ? 0.55 : 0.55 * (1 - sm(seg(T, 0.3, 0.42)));
+  const GuardFig: React.FC<{ id: string; x: number; flip: boolean; c: ReturnType<typeof crumple>; arms?: [Arm, Arm]; legs?: Legs; lean?: number; gun?: React.ReactNode; face?: "calm" | "fury" }> = ({ id, x, flip, c, arms, legs, lean = 0, gun, face = "calm" }) => {
+    const pv = x + (flip ? -1 : 1) * 40;
+    return (
+      <g>
+        <Contact x={x + (c.rot > 0 ? 1 : -1) * 200 * c.k3} w={lerp(70, 170, c.k3)} />
+        <g transform={`rotate(${c.rot} ${pv} ${F12})`}>
+          <LitC id={id} s={cam.s}><Guard12 x={x} y={F12} flip={flip} face={c.on ? "pain" : face} blood={c.on ? 1 : 0} lean={c.on ? c.lean : lean}
+            legsCustom={(c.on ? c.legs : legs ?? STAND) as never} armF={c.on ? c.arms[0] : arms?.[0]} armB={c.on ? c.arms[1] : arms?.[1]} holdF={c.on ? undefined : gun} /></LitC>
+        </g>
+      </g>
+    );
+  };
   return (
     <Svg>
       <g transform={`translate(${sk[0]} ${sk[1]})`}>
         <SideCam {...cam}>
           <SetCorridor12 f={f} />
-          {/* the guards: one reaching into his jacket, one raising his gun; each drops on his shot */}
-          {G.map((g, n) => {
-            const fk = fallK(t, g.at), raise = sm(seg(t, 0.2 + n * 0.4, 0.55 + n * 0.4));
-            const gArmF: Arm = n === 0 ? [[22, -330], [lerp(30, 14, raise), lerp(-260, -350, raise)]] : [[44, -340], [lerp(40, 96, raise), lerp(-280, -360, raise)]];
-            return (
-              <g key={n}>
-                <Contact x={g.x + 120 * fk.k} w={lerp(70, 160, fk.k)} />
-                <g transform={`translate(0 ${fk.hop}) rotate(${fk.rot} ${g.x} ${F12})`}>
-                  <LitC id={`hg${n}`} s={cam.s}><Guard12 x={g.x} y={F12} flip face={t >= g.at ? "pain" : "calm"} blood={t >= g.at ? 1 : 0}
-                    armF={fk.k > 0 ? [[30, -320], [60, -260]] : gArmF} armB={[[-10, -300], [-14, -222]]}
-                    holdF={n === 1 && fk.k < 0.3 ? <Pistol12 x={gArmF[1][0]} y={gArmF[1][1]} r={lerp(60, 0, raise)} /> : undefined} /></LitC>
-                </g>
-                <Spray x={g.x + 6} y={F12 - 330} t={t} at={g.at} />
-              </g>
-            );
-          })}
+          {/* guard 1 (ahead, facing him): hand inside the jacket */}
+          <GuardFig id="g1" x={G1X} flip c={c1} arms={[[[22, -330], [14, -352]], [[-10, -300], [-14, -222]]]} />
+          <Spray x={G1X} y={F12 - 330} t={T} at={S1} />
+          {/* guard 3: steps out of the door ahead, raising his gun */}
+          {T >= 2.2 && <GuardFig id="g3" x={g3x} flip c={c3} arms={[[[44, -340], [96, -360]], [[-10, -300], [-14, -222]]]} gun={<Pistol12 x={96} y={-360} />} />}
+          <Spray x={G3X} y={F12 - 330} t={T} at={S3[1]} />
           {/* the runner */}
           <Contact x={rx} w={70} />
-          <LitC id="hr" s={cam.s}><Runner12 x={rx} y={F12} flip={!rRun} face={t >= SHOTS[0] ? "fear" : "sneer"}
-            lean={rRun ? rrc.lean + 6 : -8 * flinch} legsCustom={(rRun ? ll(STAND, rrc.legs as Legs, sm(seg(t, RGO, RGO + 0.12))) : STAND) as never} footRoll={rRun}
-            armF={rRun ? [[30, -320], [64, -300]] : [[30, -340], [lerp(40, 60, flinch), lerp(-300, -420, flinch)]]} armB={rRun ? [[-30, -320], [-60, -280]] : [[20, -340], [lerp(20, 50, flinch), lerp(-300, -410, flinch)]]} /></LitC>
+          <LitC id="hr" s={cam.s}><Runner12 x={rx} y={F12} flip={!rRun} face={scream ? "fear" : T >= S1 ? "fear" : "sneer"}
+            lean={rRun ? rrc.lean + 6 : -6 * sm(seg(T, S1, S1 + 0.2))} legsCustom={(rRun ? ll(STAND, rrc.legs as Legs, sm(seg(T, RGO2, RGO2 + 0.12))) : STAND) as never} footRoll={rRun}
+            armF={rRun ? [[30, -320], [64, -300]] : [[30, -340], [60, -420]]} armB={rRun ? [[-30, -320], [-60, -280]] : [[20, -340], [50, -410]]} /></LitC>
+          {/* guard 2: bursts out of the door behind him, swings, eats the elbow, then the point-blank shot */}
+          {T >= 1.1 && <GuardFig id="g2" x={g2x} flip={false} c={c2} face="fury" lean={g2Run ? g2rc.lean + 6 : T < 1.72 ? 10 : -14}
+            legs={g2Run ? (g2rc.legs as Legs) : STAND} arms={T < 1.5 ? [[[40, -330], [70, -300]], [[-30, -330], [-60, -300]]] : T < 1.72 ? [[[30, -400], [90, -440]], [[-10, -340], [20, -300]]] : [[[20, -380], [10, -440]], [[-10, -340], [-30, -410]]]} />}
+          <Spray x={G2X - 40} y={F12 - 330} t={T} at={S2} dir={-1} />
           {/* him */}
           <Contact x={hx} w={80} />
-          <LitC id="hh" s={cam.s}><Hero12 x={hx} y={F12} face="cold" lean={hRun ? (hrc.lean + 4) * rk : 0} footRoll={hRun} legsCustom={hLegs as never} armF={aimF} armB={aimB}
-            holdF={<Pistol12 x={aimF[1][0]} y={aimF[1][1]} fire={SHOTS.reduce((a, at) => Math.max(a, fire(at)), 0)} />} /></LitC>
-          {SHOTS.map((at, n) => <Tracer12 key={n} a={muzzle(at)} b={[G[n].x + 4, F12 - 330]} t={t} at={at} />)}
-          {SHOTS.map((at, n) => fire(at) > 0 && <Light key={n} id={`mf${n}`} x={muzzle(at)[0]} y={muzzle(at)[1]} rx={420} ry={420} c="#ffd27a" o={0.5 * fire(at)} />)}
+          <LitC id="hh" s={cam.s}><Hero12 x={hx} y={F12} flip={facingL} face={T < 0.42 ? "cold" : "fury"} lean={hRun ? (hrc.lean + 4) * rk : T >= 1.7 && T < 1.9 ? 12 : 0} footRoll={hRun}
+            legsCustom={hLegs as never} armF={aF} armB={aB} holdF={<Pistol12 x={aF[1][0]} y={aF[1][1]} r={pr} fire={fireNow} />} /></LitC>
+          {/* shot effects */}
+          {[S1, S2, ...S3].map((at, n) => { const m = T >= at && T < at + 0.9 ? muzzleW() : null; return m && <g key={n}><Smoke12 x={m[0]} y={m[1]} T={T} at={at} /><Casing x={m[0] - sgn * 40} y={m[1] - 6} T={T} at={at} dir={sgn} /></g>; })}
+          <Tracer12 a={muzzleW()} b={[G1X + 4, F12 - 330]} t={T} at={S1} />
+          <Tracer12 a={muzzleW()} b={[G3X, F12 - 330]} t={T} at={S3[0]} /><Tracer12 a={muzzleW()} b={[G3X, F12 - 320]} t={T} at={S3[1]} />
+          {fireNow > 0 && <Light id="mf" x={muzzleW()[0]} y={muzzleW()[1]} rx={620} ry={620} c="#ffd27a" o={0.7 * fireNow} />}
         </SideCam>
       </g>
       <CorridorLight12 f={f} />
+      {/* the first shot's white punch + slow-motion bars */}
+      <rect width={W} height={H} fill="#fff6e0" opacity={T >= S1 && T < S1 + 0.035 ? 0.3 * (1 - (T - S1) / 0.035) : 0} />
+      <rect width={W} height={H} fill="#000" opacity={dark} />
     </Svg>
   );
 };
