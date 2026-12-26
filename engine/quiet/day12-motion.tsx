@@ -38,6 +38,8 @@ const Tracer12: React.FC<{ a: P; b: P; t: number; at: number }> = ({ a, b, t, at
   return <g opacity={1 - u}><line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#ffe3a0" strokeWidth={10} opacity={0.35} /><line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#fff8e8" strokeWidth={3} /></g>;
 };
 
+/** real seconds -> story seconds through [real, story] key pairs (linear between; slower where story moves less) */
+const warp = (t: number, k: [number, number][]) => { for (let i = 1; i < k.length; i++) if (t <= k[i][0] || i === k.length - 1) { const [a0, b0] = k[i - 1], [a1, b1] = k[i]; return b0 + (b1 - b0) * ((t - a0) / (a1 - a0)); } return t; };
 /* ================= hook v2 (owner 2026-12-26: "not dramatic enough", falls stiff; 3 bars = 5.625 s) =================
    0.00 tight on his face in the dark, the neon flickers on
    0.45 shot 1 in slow motion (flash, smoke, a spinning casing, the camera punches in): the guard jolts, buckles, crumples
@@ -166,9 +168,11 @@ const HookShot: React.FC<{ f: number }> = ({ f }) => {
    1.2  another runs at him from ahead -> 1.55 shot, he crumples
    2.45 the camera pulls wide: the runner far down at the dead end; he aims... 2.6 *click*, empty (the slide locks back)
    2.95 he drops the pistol and runs on                                                                                    */
-export const CHASE12_S = 3.75;
+export const CHASE12_S = 4.15;
+/** owner 2026-12-26: the throw was rushed. Story 0.45-1.25 (grab, throw, land) now plays over 1.2 s real (+0.4 s) */
+const CHASE_WARP: [number, number][] = [[0, 0], [0.45, 0.45], [1.65, 1.25], [4.15, 3.75]];
 const ChaseShot: React.FC<{ f: number }> = ({ f }) => {
-  const T = f / 30;
+  const T = warp(f / 30, CHASE_WARP);
   const HV = 460, P0 = 1760;
   // his x: run 0-0.5, plant for the throw + the shot (0.5-1.8), run 1.8-2.45, stop + aim (2.45-3.0), run 3.0-
   const hxAt = (tt: number) => { let x = P0 + HV * Math.min(tt, 0.5) - 0; if (tt > 1.8) x += HV * (Math.min(tt, 2.45) - 1.8); if (tt > 3.0) x += HV * (tt - 3.0); return x; };
@@ -257,12 +261,14 @@ const add2 = (a: P, b: P): P => [a[0] + b[0], a[1] + b[1]];
    0.55 he turns, 0.85 one punch lands; 1.0-1.25 they grab both arms, one tackles; 1.3-1.8 he is driven down onto his back
    2.2  the runner strolls back, crouches by his head (2.7), dangles + twirls the red collar over his face
    2.9-4.4 bubble: "All this... for a stupid dog?"   4.4- push in on his eye, 4.9- soft warm white (into the flashback) */
-export const PILE12_S = 5.625;
+export const PILE12_S = 7.5;
+/** owner 2026-12-26: "a little too fast". Story 0.5-2.0 (punch, grab, takedown) over 2.3 s real; the runner + bubble (2.0-4.4) over 3.1 s; the push 4.4-5.625 over 1.6 s */
+const PILE_WARP: [number, number][] = [[0, 0], [0.5, 0.5], [2.8, 2.0], [5.9, 4.4], [7.5, 5.625]];
 const KNEEL12: Legs = { F: [[96, -196], [72, -100]], B: [[-30, -104], [-122, -96]], off: 100 };
 let TILT12 = 0;
 export const setTilt12 = (v: number) => { TILT12 = v; };
 const PileShot: React.FC<{ f: number; tilt?: number }> = ({ f, tilt }) => {
-  const T = f / 30; if (tilt !== undefined) TILT12 = tilt;
+  const T = warp(f / 30, PILE_WARP); if (tilt !== undefined) TILT12 = tilt;
   const HX = 2772, hx = T < 0.3 ? 2634 + 460 * T : HX;
   const hrc = runCycle((Math.min(T, 0.3) * 460 + 1534) / runStride(0.9), 0.9);
   const turned = T >= 0.55, fallK = seg(T, 1.3, 1.8), fall = 90 * fallK ** 1.4, down = T >= 1.8;
@@ -323,7 +329,7 @@ const PileShot: React.FC<{ f: number; tilt?: number }> = ({ f, tilt }) => {
     <Svg>
       <g transform={`translate(${sk[0]} ${sk[1]})`}>
         <SideCam {...cam}>
-          <SetCorridor12 f={f + 281} sideOpen={sideOpen} />
+          <SetCorridor12 f={f + 293} sideOpen={sideOpen} />
           {back.map((g) => guard(g, GS.indexOf(g)))}
           {/* him: turned to meet them, driven down onto his back (rotation about his feet: the head goes toward the runner) */}
           <Contact x={hx + 240 * fallK} w={lerp(80, 260, fallK)} o={0.55} />
@@ -339,7 +345,7 @@ const PileShot: React.FC<{ f: number; tilt?: number }> = ({ f, tilt }) => {
             {crouch > 0.3 && <g transform={`rotate(${twirl} ${handW[0]} ${handW[1]})`}><Collar12 x={handW[0]} y={handW[1]} s={1.3} /></g>}</g>}
         </SideCam>
       </g>
-      <CorridorLight12 f={f + 281} />
+      <CorridorLight12 f={f + 293} />
       {T >= 2.9 && T < 4.45 && (() => { const m = scr([rx - 40, F12 - 100 - 440 + 100]); const o = sm(seg(T, 2.9, 3.0)) * (1 - seg(T, 4.3, 4.45)), sc = 0.85 + 0.15 * sm(seg(T, 2.9, 3.05));
         return <g opacity={o} transform={`translate(${W / 2} 380) scale(${sc}) translate(${-W / 2} -380)`}><Bubble x={W / 2 - 330} y={240} w={660} lines={["All this...", "for a stupid dog?"]} tail={[Math.min(W - 80, Math.max(80, m[0])), Math.min(m[1] - 40, 620)]} fs={58} /></g>; })()}
       <rect width={W} height={H} fill="#fff4e2" opacity={white} />
