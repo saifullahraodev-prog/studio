@@ -87,7 +87,7 @@ export const Pencil12: React.FC<{ x: number; y: number; r?: number; s?: number }
 );
 
 /* ---------------- 1) the club's back corridor ---------------- */
-export const SetCorridor12: React.FC<P & { sideOpen?: number }> = ({ f = 0, id = "c12", sideOpen = 0 }) => {
+export const SetCorridor12: React.FC<P & { sideOpen?: number; pencil?: boolean }> = ({ f = 0, id = "c12", sideOpen = 0, pencil = true }) => {
   const r = rng(12);
   const rain = Array.from({ length: 34 }, () => [r(), r(), 0.6 + r() * 0.8]);
   const wx = WIN12 - 200, wy = F12 - 760, ww = 400, wh = 400;
@@ -133,7 +133,7 @@ export const SetCorridor12: React.FC<P & { sideOpen?: number }> = ({ f = 0, id =
       <rect x={-400} y={F12} width={CORR_W + 800} height={8} fill="#2c2735" />
       {Array.from({ length: 7 }).map((_, k) => <rect key={k} x={60 + k * 600} y={F12 + 40} width={420} height={70} fill={k % 2 ? CYAN12 : PINK12} opacity={0.13} filter={`url(#${id}rb)`} />)}
       {Array.from({ length: 30 }).map((_, k) => <line key={k} x1={k * 150} y1={F12 + 8} x2={k * 150 - 260} y2={F12 + 420} stroke="#0a090d" strokeWidth={3} opacity={0.6} />)}
-      <Desk12 />
+      <Desk12 pencil={pencil} />
     </g>
   );
 };

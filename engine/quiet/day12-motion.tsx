@@ -9,7 +9,7 @@ import { SideCam } from "./day10-sets";
 import { Lit10 } from "./day10-keys";
 import { runCycle, runStride } from "./day04-cast";
 import { walk } from "./people";
-import { SetCorridor12, CorridorLight12, F12, RIM12, SetHospital12, HospLook12, F_HR12, BED12 } from "./day12-sets";
+import { SetCorridor12, CorridorLight12, F12, RIM12, SetHospital12, HospLook12, F_HR12, BED12, PENCIL12, Pencil12 } from "./day12-sets";
 import { Hero12, Guard12, Runner12, Wife12, Pistol12, Collar12, Puppy12, PuppyBox12, AIM1_F, AIM1_B, BLOOD12 } from "./day12-cast";
 
 type P = [number, number]; type Arm = [P, P]; type Legs = { F: [P, P]; B: [P, P]; off: number }; type Cam = { s: number; cx: number; cy: number };
@@ -469,11 +469,125 @@ const FlashShot12: React.FC<{ f: number }> = ({ f }) => {
 };
 const LitE12: React.FC<{ id: string; children: React.ReactNode }> = ({ id, children }) => <Lit10 id={id} dir={[1, -0.5]} rim="#ffd59a" shade="#6a5a50" u={1} rimS={0.5} shadeO={0.3} bloom={0.12}>{children}</Lit10>;
 
+/* ================= break free (3 bars = 5.625 s, on the drop; owner plan 2026-12-26) =================
+   0.00 wide: his fist punches up, the guard on his chest flies off      0.35 he kips up to a knee, 0.62 headbutts the guard on his legs
+   0.9  on his feet; the gun guard steps in, 1.3 he catches the arm, 1.45 elbow to the face, the pistol flies
+   1.6  the last guard charges from behind: 1.9 he turns, 2.1-2.65 throws him over his shoulder onto the pile (slam)
+   the runner stands, backs away, 2.9 flees.   3.0 he steps to the desk, 3.4-3.75 picks up the pencil
+   3.6 three more guards come through the side door; 4.05 he turns to them      4.4 close: his hand grips the pencil, flips it   */
+export const BREAK12_S = 5.625;
+const BreakShot12: React.FC<{ f: number }> = ({ f }) => {
+  const T = f / 30, HX = 2772;
+  const cl = (a: Cam, b: Cam, k: number): Cam => ({ s: lerp(a.s, b.s, k), cx: lerp(a.cx, b.cx, k), cy: lerp(a.cy, b.cy, k) });
+  const armTo = (hb: P, sh: P = [8, -372]): Arm => { const d: P = [hb[0] - sh[0], hb[1] - sh[1]], L = Math.hypot(d[0], d[1]), R = Math.min(L, 160); const h: P = [sh[0] + (d[0] / (L || 1)) * R, sh[1] + (d[1] / (L || 1)) * R]; return [[(sh[0] + h[0]) / 2 + 8, (sh[1] + h[1]) / 2 + 28], h]; };
+  const KNEEL_F: Legs = KNEEL12;
+  // ---- him: lying (flip, head to +x) -> kip up to a knee about his hip -> stand; steps; turns
+  const rise = sm(seg(T, 0.35, 0.6)), stand = sm(seg(T, 0.88, 1.15));
+  const step1 = sm(seg(T, 1.15, 1.32)), step2 = sm(seg(T, 3.0, 3.4));
+  const hx = lerp(lerp(HX + 214, HX + 120, step1), 3060, step2);
+  const facingR = (T >= 1.88 && T < 4.05);
+  const off = rise < 1 ? lerp(0, KNEEL_F.off, rise) : lerp(KNEEL_F.off, 0, stand);
+  const hLegs: Legs = rise < 1 ? ll(STAND, KNEEL_F, rise) : step2 > 0 && step2 < 1 ? (walk(T * 2.2, 0.7).legs as Legs) : ll(KNEEL_F, STAND, stand);
+  const R = 90 * (1 - rise), ty = 184 * (1 - rise);
+  // ---- guards
+  const gChest = { x: HX + 330, c: crumple(T, 0.22, 1) }, gLeg = { x: HX + 80, c: crumple(T, 0.64, -1) };
+  const gunX = T < 0.9 ? HX - 260 : lerp(HX - 260, HX - 40, sm(seg(T, 0.9, 1.3))), gunC = crumple(T, 1.45, -1);
+  // the throw (same mechanics as the chase): guard hip relative to his shoulder, rot 0 -> -270, gravity on the way down
+  const TH0 = 2.1, TH1 = 2.65, thr = seg(T, TH0, TH1), thrU = thr < 0.55 ? 0.45 * (thr / 0.55) : 0.45 + 0.55 * ((thr - 0.55) / 0.45) ** 2;
+  const TK: [number, number, number, number][] = [[0, 110, -214, 0], [0.2, 60, -330, -40], [0.45, -10, -470, -150], [0.7, -150, -380, -225], [0.9, -205, -130, -262], [1, -215, -46, -270]];
+  const tk = (u: number) => { for (let i = 1; i < TK.length; i++) if (u <= TK[i][0]) { const a = TK[i - 1], b = TK[i], k = (u - a[0]) / (b[0] - a[0]); return [lerp(a[1], b[1], k), lerp(a[2], b[2], k), lerp(a[3], b[3], k)]; } return TK[TK.length - 1].slice(1); };
+  const gtRun = T >= 1.3 && T < 2.05, gtX0 = HX + 1000, gtArr = hx + 110;
+  const landed = T >= TH1, bnc = landed ? -16 * Math.max(0, 1 - (T - TH1) / 0.3) * Math.abs(Math.sin((T - TH1) * 22)) : 0;
+  const [tdx, tdy, trot] = T < TH0 ? [T < 1.3 ? gtX0 - hx : lerp(gtX0 - hx, 110, c01((T - 1.3) / 0.75)), -214, 0] : tk(thrU);
+  const gtHip: P = [hx + tdx, F12 + tdy + bnc];
+  // the runner: crouched -> up in fear -> backs off -> flees
+  const rUp = sm(seg(T, 0.3, 0.6)), rx = T < 2.9 ? HX + 760 + 160 * sm(seg(T, 0.6, 2.9)) : HX + 920 + 900 * (T - 2.9);
+  // three more through the side door
+  const dg = [0, 1, 2].map((k) => { const t0 = 3.6 + k * 0.18, tx = 2440 + k * 110; return { x: T < t0 ? 2380 : Math.min(tx, 2380 + 620 * (T - t0)), on: T >= t0, run: T >= t0 && 2380 + 620 * (T - t0) < tx }; });
+  const sideOpen = sm(seg(T, 3.45, 3.6));
+  // his arms
+  let aF: Arm = [[34, -300], [60, -240]], aB: Arm = [[20, -300], [44, -244]], lean = 0, face: "fury" | "cold" | "pain" = "fury";
+  if (T < 0.35) { const k = sm(seg(T, 0.12, 0.24)); aF = [lp([10, -300], [70, -372], k), lp([14, -226], [150, -384], k)]; aB = [[-8, -300], [-10, -226]]; }
+  else if (T < 0.9) { aF = [[30, -330], [56, -380]]; aB = [[24, -330], [50, -372]]; lean = 26 * sm(seg(T, 0.55, 0.64)) * (1 - sm(seg(T, 0.7, 0.85))); }
+  else if (T < 1.6) { const g = sm(seg(T, 1.2, 1.3)), e = sm(seg(T, 1.38, 1.47)); aB = [lp([24, -330], [70, -360], g), lp([50, -372], [150, -350], g)]; aF = [lp([30, -330], [70, -398], e), lp([56, -380], [12, -400], e)]; lean = 14 * e; }
+  else if (T < TH1 + 0.1) { // the throw: both hands on him
+    const g4chest: P = [gtHip[0] + 130 * Math.sin((trot * Math.PI) / 180), gtHip[1] - 130 * Math.cos((trot * Math.PI) / 180)];
+    if (T >= 1.95) { lean = T < TH0 ? 6 : lerp(-6, 0, sm(seg(thr, 0, 0.3))) + 38 * sm(seg(thr, 0.35, 1)); const rel: P = [g4chest[0] - hx, g4chest[1] - F12];
+      const a = (-lean * Math.PI) / 180, d: P = [rel[0], rel[1] + 214], tg: P = [d[0] * Math.cos(a) - d[1] * Math.sin(a), d[0] * Math.sin(a) + d[1] * Math.cos(a) - 214];
+      aF = armTo(tg); aB = armTo([tg[0] - 12, tg[1] + 10], [0, -372]); }
+  } else if (T < 3.4) { lean = 30 * (1 - sm(seg(T, TH1 + 0.1, 2.9))); face = "cold"; }
+  else { face = "cold"; const pk = sm(seg(T, 3.4, 3.62)), up = sm(seg(T, 3.75, 4.0)); lean = 22 * pk * (1 - up);
+    const pen: P = [PENCIL12[0] - hx, PENCIL12[1] - F12]; const a = (-lean * Math.PI) / 180, d: P = [pen[0], pen[1] + 214], tg: P = [d[0] * Math.cos(a) - d[1] * Math.sin(a), d[0] * Math.sin(a) + d[1] * Math.cos(a) - 214];
+    const hold: P = [44, -300]; aF = armTo(lp(lp([60, -240], tg, pk), hold, up)); }
+  const got = T >= 3.62, penHand = aF[1];
+  // camera: wide on the fight -> the desk -> hard cut to the hand
+  let cam: Cam = { s: 0.9, cx: HX + 210, cy: F12 - 330 };
+  cam = cl(cam, { s: 1.05, cx: 2900, cy: F12 - 360 }, sm(seg(T, 2.9, 3.4)));
+  cam = cl(cam, { s: 0.92, cx: 2780, cy: F12 - 360 }, sm(seg(T, 3.7, 4.2)));
+  const close = T >= 4.4;
+  const hW: P = [hx + (facingR ? 1 : -1) * penHand[0], F12 + penHand[1]];
+  if (close) cam = { s: lerp(5.2, 5.9, (T - 4.4) / 1.225), cx: hW[0], cy: hW[1] - 10 };
+  const sk = add2(add2(shake(T, 0.22, 14, 0.25), shake(T, 0.64, 12, 0.25)), add2(shake(T, 1.45, 10, 0.22), shake(T, TH1, 22, 0.35)));
+  const flipSpin = close ? 360 * sm(seg(T, 4.75, 5.1)) : 0;
+  const penR = got ? (T < 4.0 ? -4 : 96) : -4;
+  const knock = (g: { x: number; c: ReturnType<typeof crumple> }, flip: boolean, id: string, faceUp = false) => (
+    <g key={id}><Contact x={g.x + (flip ? 1 : -1) * 0 + 200 * g.c.k3 * (flip ? 1 : -1)} w={lerp(80, 180, g.c.k3)} />
+      <g transform={`rotate(${g.c.on ? g.c.rot : 0} ${g.x} ${F12})`}>
+        <LitC id={id} s={cam.s}><Guard12 x={g.x} y={F12} flip={flip} face={g.c.on ? "pain" : "fury"} lean={g.c.on ? g.c.lean : 30} legsCustom={KNEEL_F as never}
+          armF={g.c.on ? g.c.arms[0] : [[60, -280], [116, -132]]} armB={g.c.on ? g.c.arms[1] : [[40, -290], [100, -140]]} /></LitC>
+      </g>{void faceUp}</g>);
+  return (
+    <Svg>
+      <g transform={`translate(${sk[0]} ${sk[1]})`}>
+        <SideCam {...cam}>
+          <SetCorridor12 f={f + 350} sideOpen={sideOpen} pencil={!got} />
+          {/* the three new guards at the door */}
+          {dg.map((g, k) => g.on && <g key={k}><Contact x={g.x} /><LitC id={`bd${k}`} s={cam.s}><Guard12 x={g.x} y={F12} face="fury" lean={g.run ? 8 : 0} footRoll={g.run}
+            legsCustom={(g.run ? walk(T * 3 + k, 0.9).legs : STAND) as never} armF={[[40, -330], [70, -300]]} armB={[[-30, -330], [-60, -300]]} /></LitC></g>)}
+          {/* gun guard */}
+          <Contact x={gunX - 200 * gunC.k3} w={lerp(80, 180, gunC.k3)} />
+          <g transform={`rotate(${gunC.on ? gunC.rot : 0} ${gunX} ${F12})`}>
+            <LitC id="bgg" s={cam.s}><Guard12 x={gunX} y={F12} face={gunC.on ? "pain" : "fury"} blood={gunC.on ? 1 : 0} lean={gunC.on ? gunC.lean : 0} legsCustom={(gunC.on ? gunC.legs : T >= 0.9 && T < 1.3 ? walk(T * 2.4, 0.8).legs : STAND) as never}
+              armF={gunC.on ? gunC.arms[0] : [[50, -330], [96, -300]]} armB={gunC.on ? gunC.arms[1] : [[30, -330], [86, -296]]}
+              holdF={!gunC.on ? <Pistol12 x={96} y={-300} r={T < 0.9 ? 34 : lerp(34, -6, sm(seg(T, 0.9, 1.2)))} /> : undefined} /></LitC>
+          </g>
+          {gunC.on && T < 2.4 && (() => { const u = T - 1.45; return <Pistol12 x={gunX - 60 - 380 * u} y={F12 - 300 - 520 * u + 1200 * u * u > F12 - 14 ? F12 - 14 : F12 - 300 - 520 * u + 1200 * u * u} r={-900 * Math.min(u, 0.75)} />; })()}
+          {gunC.on && T >= 2.4 && <Pistol12 x={gunX - 60 - 380 * 0.95} y={F12 - 14} r={-675} />}
+          <Spray x={gunX + 34} y={F12 - 440} t={T} at={1.45} dir={-1} />
+          {knock(gLeg, false, "bgl")}
+          {/* him */}
+          <Contact x={hx} w={rise < 1 ? 220 : 80} o={0.55} />
+          <g transform={`translate(0 ${ty}) rotate(${R} ${hx} ${F12 - 214 + off})`}>
+            <LitC id="bh" s={cam.s}><Hero12 x={hx} y={F12} flip={!facingR} face={face} lean={lean} legsCustom={hLegs as never} footRoll={step2 > 0 && step2 < 1} armF={aF} armB={aB}
+              holdF={got ? <g transform={`translate(${penHand[0]} ${penHand[1]}) rotate(${penR + flipSpin})`}><Pencil12 x={-26} y={0} /></g> : undefined} /></LitC>
+          </g>
+          {knock(gChest, true, "bgc")}
+          <Spray x={gChest.x - 20} y={F12 - 360} t={T} at={0.22} dir={1} />
+          {/* the thrown guard */}
+          {T >= 1.3 && <g><Contact x={landed ? gtHip[0] - 110 : gtHip[0]} w={landed ? 190 : 70} o={0.5} />
+            <g transform={`rotate(${trot} ${gtHip[0]} ${gtHip[1]})`}>
+              <LitC id="bgt" s={cam.s}><Guard12 x={gtHip[0]} y={gtHip[1] + 214} flip face={T >= TH0 ? "pain" : "fury"} footRoll={gtRun} lean={gtRun ? 10 : 0}
+                legsCustom={(gtRun ? runCycle(T * 3.2, 0.9).legs : T >= TH0 && !landed ? { F: [[34, -120], [60, -24]], B: [[-6, -118], [20, -14]], off: 0 } : STAND) as never}
+                armF={gtRun ? [[40, -340], [86, -370]] : [[30, -380], [50, -460]]} armB={gtRun ? [[-20, -330], [10, -380]] : [[-10, -380], [-20, -460]]} /></LitC>
+            </g>
+            {landed && T < 3.3 && <g opacity={1 - seg(T, TH1, 3.3)}>{[0, 1, 2, 3, 4, 5].map((k) => <circle key={k} cx={gtHip[0] - 200 + k * 90 + (k < 3 ? -1 : 1) * 160 * (T - TH1)} cy={F12 - 14 - 50 * (T - TH1)} r={36 + 120 * (T - TH1)} fill="#8c8496" opacity={0.26} filter="url(#c12rb)" />)}</g>}</g>}
+          {/* the runner */}
+          {rx < 4400 && <g><Contact x={rx} w={70} /><LitC id="br" s={cam.s}><Runner12 x={rx} y={F12} flip={T < 2.9} face="fear" lean={T >= 2.9 ? 12 : (1 - rUp) * 18 - 6 * rUp}
+            legsCustom={(T >= 2.9 ? runCycle(T * 3.4, 0.9).legs : T > 0.6 ? walk(-T * 1.6, 0.5).legs : ll(KNEEL_F, STAND, rUp)) as never} footRoll={T >= 2.9}
+            armF={[[40, -340], [lerp(40, 80, rUp), lerp(-280, -400, rUp)]]} armB={[[30, -340], [lerp(90, 70, rUp), lerp(-300, -390, rUp)]]} /></LitC></g>}
+        </SideCam>
+      </g>
+      <CorridorLight12 f={f + 350} />
+    </Svg>
+  );
+};
+
 export const D12M: { id: string; frames: number; el: React.FC<{ f: number }> }[] = [
   { id: "hook", frames: Math.round(HOOK12_S * 30), el: HookShot },
   { id: "chase", frames: Math.round(CHASE12_S * 30), el: ChaseShot },
   { id: "pile", frames: Math.round(PILE12_S * 30), el: PileShot },
   { id: "flash", frames: Math.round(FLASH12_S * 30), el: FlashShot12 },
   { id: "look", frames: Math.round(LOOK12_S * 30), el: LookShot12 },
+  { id: "break", frames: Math.round(BREAK12_S * 30), el: BreakShot12 },
 ];
 export const Day12Motion: React.FC<{ i: number; tilt?: number }> = ({ i, tilt }) => { const f = useCurrentFrame() / 2; const M = D12M[i] as { el: React.FC<{ f: number; tilt?: number }> }; return <M.el f={f} tilt={tilt} />; };
