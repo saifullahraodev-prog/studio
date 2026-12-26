@@ -40,6 +40,10 @@
   over both fists with his thumbs on the pages (`BK`); shot 6 = `ClimbFace` (a 22-degree rock slope with the cargo net lying on it) +
   `Climber` (leans into the slope, hand-foot-hand-foot holds planted on the net, limbs arc between holds); the lowered man now always hangs
   below the lip so the rope is straight from his hands over the edge to Doss.
+- 2026-12-26 v7 FINAL candidate (owner: top climber climbs in the air; character size inconsistent): shot 6 rock face now runs up to y 560
+  so every hold stays on the net, two climbers at scale 1.8; one size per shot for everyone on the same ground (S2 2.7, S5 2.5, S7 ~1.5,
+  S8 lying man 2.1, S9 hanging man 2.1 = Doss, S10 casualties 1.65, S11 close 2.0/2.2, S12 both 2.0); S7 wounded spread so Doss kneels
+  beside a man, not on him; S10 wrist drag pulls the arms over the man's head, Doss leaning back at full reach.
 
 ## Stickbelievable: Kingfisher (#27) rebuilt with the Ink stickman (2026-12-25), RENDERED, READY FOR OWNER REVIEW
 - Owner approved the dressed look ("Rebuild Kingfisher"). All 14 shots redrawn in `engine/stick/kingfisher-ink.tsx`; same voice, same script, same length.
