@@ -182,9 +182,19 @@ const ChaseShot: React.FC<{ f: number }> = ({ f }) => {
   // the runner: still running away, at the far end by the click
   const rx = 2667 + 380 * T, rrc = runCycle((380 * T) / runStride(0.95), 0.95);
   // guard 4: blocks the way, grabbed (0.55), thrown over (0.6-1.1) to land behind him
-  const G4X = 2100, thr = seg(T, 0.6, 1.1), thrK = sm(thr);
-  const g4p: P = [lerp(G4X, hxAt(0.6) - 260, thrK), F12 - 300 * Math.sin(Math.PI * Math.min(1, thr * 1.05)) * (thr < 1 ? 1 : 0)];
-  const g4rot = -96 * thrK, landed = T >= 1.1;
+  // the shoulder throw (owner round 2: "the arc looks wrong, the landing is weak"): he turns his back into him, loads him on
+  // his shoulder, bows forward; the guard's hip circles up and over the shoulder, feet over the top, slowly at first, then
+  // gravity takes over and he slams down flat on his back in front of him, head by his feet (rot 0 -> -270)
+  const G4X = 2100, HXT = hxAt(0.6), TH0 = 0.58, TH1 = 1.12, thr = seg(T, TH0, TH1);
+  const thrU = thr < 0.55 ? 0.45 * (thr / 0.55) : 0.45 + 0.55 * ((thr - 0.55) / 0.45) ** 2;
+  const TK: [number, number, number, number][] = [[0, 110, -214, 0], [0.2, 60, -330, -40], [0.45, -10, -470, -150], [0.7, -150, -380, -225], [0.9, -205, -130, -262], [1, -215, -46, -270]];
+  const tk = (u: number) => { for (let i = 1; i < TK.length; i++) if (u <= TK[i][0]) { const a = TK[i - 1], b = TK[i], k = (u - a[0]) / (b[0] - a[0]); return [lerp(a[1], b[1], k), lerp(a[2], b[2], k), lerp(a[3], b[3], k)]; } return TK[TK.length - 1].slice(1); };
+  const landed = T >= TH1, bnc = landed ? -16 * Math.max(0, 1 - (T - TH1) / 0.3) * Math.abs(Math.sin((T - TH1) * 22)) : 0;
+  const [tdx, tdy, trot] = T < TH0 ? [lerp(G4X - HXT, 110, sm(seg(T, 0.45, TH0))), -214, 0] : tk(thrU);
+  const g4hip: P = [HXT + tdx, F12 + tdy + bnc], g4rot = trot;
+  const g4chest: P = [g4hip[0] + 130 * Math.sin((g4rot * Math.PI) / 180), g4hip[1] - 130 * Math.cos((g4rot * Math.PI) / 180)];
+  const g4p: P = [g4hip[0], g4hip[1] + 214];
+  const throwing = T >= 0.5 && T < 1.2, thrFlip = T >= 0.56 && T < 1.2;
   // guard 5: runs in from ahead (1.2), shot (1.55)
   const S5 = 1.55, g5x = T < 1.2 ? 2560 : lerp(2560, 2340, sm(seg(T, 1.2, 1.55))), c5 = crumple(T, S5, 1);
   const g5rc = runCycle(Math.max(0, T - 1.2) * 600 / runStride(0.9), 0.9), g5Run = T >= 1.2 && T < S5;
@@ -193,8 +203,17 @@ const ChaseShot: React.FC<{ f: number }> = ({ f }) => {
   const RUN_F: Arm = [[54, -326], [100, -340]], RUN_B: Arm = [[-20, -320], [-40, -258]];
   const rec = (at: number) => (T >= at ? Math.max(0, 1 - (T - at) / 0.12) : 0);
   let aF: Arm = RUN_F, aB: Arm = RUN_B, lean = running ? hrc.lean + 6 : 0, gunOn = true;
-  if (T >= 0.5 && T < 0.62) { aF = GRAB_F; aB = GRAB_B; lean = 10; }
-  else if (T >= 0.62 && T < 1.2) { const k = sm(seg(T, 0.62, 1.0)); aF = [lp(GRAB_F[0], OVER_F[0], k), lp(GRAB_F[1], OVER_F[1], k)]; aB = [lp(GRAB_B[0], OVER_B[0], k), lp(GRAB_B[1], OVER_B[1], k)]; lean = lerp(10, -18, k) + 26 * sm(seg(T, 0.95, 1.12)); }
+  if (throwing) {
+    // he pulls in, turns his back into him and bows: lean back on the load, then forward into the slam
+    lean = T < TH0 ? 6 : lerp(-6, 0, sm(seg(thr, 0, 0.3))) + 38 * sm(seg(thr, 0.35, 1)) - 14 * sm(seg(T, TH1 + 0.02, 1.2));
+    // both hands stay on him (his chest / collar), within reach of the shoulder
+    const sx = thrFlip ? -1 : 1, rel: P = [sx * (g4chest[0] - HXT), g4chest[1] - F12];
+    const unlean = (v: P): P => { const a = (-lean * Math.PI) / 180, d: P = [v[0], v[1] + 214]; return [d[0] * Math.cos(a) - d[1] * Math.sin(a), d[0] * Math.sin(a) + d[1] * Math.cos(a) - 214]; };
+    const SH: P = [8, -372], tg = unlean(rel), dv: P = [tg[0] - SH[0], tg[1] - SH[1]], L = Math.hypot(dv[0], dv[1]), R = Math.min(L, 150);
+    const hand: P = [SH[0] + (dv[0] / (L || 1)) * R, SH[1] + (dv[1] / (L || 1)) * R], elb: P = [(SH[0] + hand[0]) / 2 + 10, (SH[1] + hand[1]) / 2 + 30];
+    const release = sm(seg(T, TH1, 1.2));
+    aF = [lp(elb, GRAB_F[0], release * 0), lp(hand, [hand[0] + 20, hand[1] + 40], release)]; aB = [[elb[0] - 8, elb[1] + 6], [hand[0] - 12, hand[1] + 10]];
+  }
   else if (T >= 1.2 && T < 1.8) { const k = sm(seg(T, 1.2, 1.35)); aF = [lp(OVER_F[0], AIM1_F[0], k), [AIM1_F[1][0] - 12 * rec(S5), AIM1_F[1][1] - 14 * rec(S5)]]; aB = [lp(OVER_B[0], AIM1_B[0], k), lp(OVER_B[1], AIM1_B[1], k)]; lean = 0; }
   else if (T >= 2.45 && T < 3.0) { aF = AIM1_F; aB = AIM1_B; lean = 0; }
   const dropping = T >= 2.95, gunHand: P = aF[1];
@@ -213,20 +232,23 @@ const ChaseShot: React.FC<{ f: number }> = ({ f }) => {
   cam = cl(cam, { s: 0.62, cx: (hx + rx) / 2, cy: 1180 }, sm(seg(T, 2.3, 2.5)));
   cam = cl(cam, { s: 2.3, cx: hx + AIM1_F[1][0] + 20, cy: F12 + AIM1_F[1][1] }, sm(seg(T, 2.62, 2.72)) * (1 - sm(seg(T, 3.0, 3.15))));
   cam = cl(cam, { s: 0.95, cx: hx + 260, cy: 1160 }, sm(seg(T, 3.05, 3.4)));
-  const sk = add2(shake(T, 1.1, 12, 0.3), shake(T, S5, 8, 0.22));
+  const sk = add2(shake(T, TH1, 20, 0.35), shake(T, S5, 8, 0.22));
   return (
     <Svg>
       <g transform={`translate(${sk[0]} ${sk[1]})`}>
         <SideCam {...cam}>
           <SetCorridor12 f={f + 169} />
           {/* guard 4, thrown */}
-          <Contact x={g4p[0]} w={landed ? 170 : 70} o={landed ? 0.5 : 0.3} />
-          <g transform={`rotate(${g4rot} ${g4p[0]} ${g4p[1] - 214})`}>
+          <Contact x={landed ? g4hip[0] + 110 : g4hip[0]} w={landed ? 190 : lerp(70, 40, sm(thr))} o={landed ? 0.55 : 0.3} />
+          <g transform={`rotate(${g4rot} ${g4hip[0]} ${g4hip[1]})`}>
             <LitC id="g4" s={cam.s}><Guard12 x={g4p[0]} y={g4p[1]} flip face={T >= 0.55 ? "pain" : "fury"}
-              legsCustom={(T >= 0.6 ? { F: [[30, -110], [70, -20]], B: [[-10, -110], [10, -10]], off: 0 } : STAND) as never}
-              armF={T < 0.55 ? [[40, -340], [86, -370]] : [[30, -380], [50, -460]]} armB={T < 0.55 ? [[-20, -330], [10, -380]] : [[-10, -380], [-20, -460]]} /></LitC>
+              legsCustom={(T >= TH0 && !landed ? { F: [[34, -120], [60, -24]], B: [[-6, -118], [20, -14]], off: 0 } : STAND) as never}
+              armF={T < 0.55 ? [[40, -340], [86, -370]] : landed ? [[30, -380], [lerp(60, 40, seg(T, TH1, 1.4)), lerp(-470, -420, seg(T, TH1, 1.4))]] : [[30, -380], [50, -460]]}
+              armB={T < 0.55 ? [[-20, -330], [10, -380]] : landed ? [[-10, -380], [-30, -440]] : [[-10, -380], [-20, -460]]} /></LitC>
           </g>
-          {landed && T < 1.6 && <g opacity={1 - seg(T, 1.1, 1.6)}>{[0, 1, 2, 3].map((k) => <circle key={k} cx={g4p[0] - 120 + k * 80 + 60 * (T - 1.1)} cy={F12 - 10 - 40 * (T - 1.1)} r={40 + 90 * (T - 1.1)} fill="#8c8496" opacity={0.22} filter="url(#c12rb)" />)}</g>}
+          {/* the slam: a hard dust burst along the floor + short impact strokes */}
+          {landed && T < 1.75 && <g opacity={1 - seg(T, TH1, 1.75)}>{[0, 1, 2, 3, 4, 5].map((k) => <circle key={k} cx={g4hip[0] - 200 + k * 90 + (k < 3 ? -1 : 1) * 160 * (T - TH1)} cy={F12 - 14 - 50 * (T - TH1)} r={36 + 120 * (T - TH1)} fill="#8c8496" opacity={0.26} filter="url(#c12rb)" />)}</g>}
+          {landed && T < TH1 + 0.12 && <g opacity={1 - seg(T, TH1, TH1 + 0.12)} stroke="#f4eefc" strokeWidth={5} strokeLinecap="round">{[-150, -60, 40, 140, 220].map((d, k) => <line key={k} x1={g4hip[0] + d} y1={F12 - 40} x2={g4hip[0] + d * 1.3} y2={F12 - 80 - (k % 2) * 30} />)}</g>}
           {/* guard 5 */}
           <g>
             <Contact x={g5x + 200 * c5.k3} w={lerp(70, 170, c5.k3)} />
@@ -241,7 +263,7 @@ const ChaseShot: React.FC<{ f: number }> = ({ f }) => {
           <LitC id="cr" s={cam.s}><Runner12 x={rx} y={F12} face="fear" lean={rrc.lean + 6} legsCustom={rrc.legs as never} footRoll armF={[[30, -320], [64, -300]]} armB={[[-30, -320], [-60, -280]]} /></LitC>
           {/* him */}
           <Contact x={hx} w={80} />
-          <LitC id="ch" s={cam.s}><Hero12 x={hx} y={F12} face={click && T < 3.0 ? "cold" : "fury"} lean={lean} footRoll={running} legsCustom={legs as never} armF={aF} armB={aB}
+          <LitC id="ch" s={cam.s}><Hero12 x={hx} y={F12} flip={thrFlip} face={click && T < 3.0 ? "cold" : "fury"} lean={lean} footRoll={running} legsCustom={legs as never} armF={aF} armB={aB}
             holdF={gunOn ? <Pistol12 x={gunHand[0]} y={gunHand[1] + 3 * clickJolt} fire={fire5} open={click} /> : undefined} /></LitC>
           {dropping && <Pistol12 x={dropP[0]} y={dropP[1]} r={lerp(0, 160, dk) + (dk >= 1 ? 0 : 0)} open />}
           <Tracer12 a={muzzle} b={[g5x, F12 - 330]} t={T} at={S5} />
