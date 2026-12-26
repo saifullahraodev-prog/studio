@@ -381,17 +381,19 @@ const PileShot: React.FC<{ f: number; tilt?: number }> = ({ f, tilt }) => {
    3.3 she lifts the puppy out, 3.6-4.4 into his hands; he draws it in, almost smiles
    5.0 she rests back, eyes closing; 5.3 the monitor line goes flat
    6.0 the puppy licks his hand; 6.2 a tear.   7.1 white                                                                    */
-export const FLASH12_S = 7.5;
+export const FLASH12_S = 9.375;
+/** owner 2026-12-26 round 2: too fast; her death needs weight. Real -> story keys (story times below are the v1 beats) */
+const FLASH_WARP: [number, number][] = [[0, 0], [1.6, 1.2], [2.5, 1.9], [3.0, 2.3], [4.2, 3.2], [4.3, 3.3], [5.6, 4.4], [6.1, 4.9], [6.7, 4.97], [7.4, 5.55], [8.0, 5.9], [8.35, 6.35], [8.95, 6.9], [9.375, 7.5]];
 const FlashShot12: React.FC<{ f: number }> = ({ f }) => {
-  const T = f / 30;
+  const R = f / 30, T = warp(R, FLASH_WARP);
   const F = F_HR12, WX = 420, WY = BED12 + 214, HXS = 780;
   // her lean: back on the pillow; forward to hand him the puppy; back and still at the end
-  const wLean = -8 + 16 * sm(seg(T, 3.1, 3.5)) * (1 - sm(seg(T, 4.3, 4.8))) - 18 * sm(seg(T, 5.0, 5.8));
-  const wTilt = -12 * sm(seg(T, 5.0, 5.8)), wShut = T >= 5.25;
+  const wLean = -8 + 16 * sm(seg(T, 3.1, 3.5)) * (1 - sm(seg(T, 4.3, 4.8))) + 8 * sm(seg(T, 4.5, 4.9)) - 26 * sm(seg(T, 5.1, 5.7));
+  const wTilt = 10 * sm(seg(T, 4.5, 4.9)) - 30 * sm(seg(T, 5.15, 5.7)), wShut = T >= 5.3, wHalf = T >= 5.12 && T < 5.3;
   // the box + the puppy
   const boxX = lerp(600, 630, sm(seg(T, 1.3, 1.8))), boxY = BED12 - 6;
   const pop = sm(seg(T, 1.9, 2.2));
-  const inBox: P = [boxX - 6, boxY + 40 - 52 * pop];
+  const inBox: P = [boxX - 34, boxY - 2 - 64 * pop];
   const herHold: P = [WX + 150, BED12 - 150], hisTake: P = [HXS - 150, BED12 - 135], hisChest: P = [HXS - 78, F - 300 + 105];
   const pupW: P = T < 3.3 ? inBox : T < 3.6 ? lp(inBox, herHold, sm(seg(T, 3.3, 3.6))) : T < 4.4 ? lp(herHold, hisTake, sm(seg(T, 3.6, 4.4))) : lp(hisTake, hisChest, sm(seg(T, 4.4, 4.9)));
   const pupHeld = T >= 3.3, lick = T >= 6.0 && T < 6.9 ? Math.abs(Math.sin((T - 6.0) * 9)) : 0;
@@ -401,7 +403,8 @@ const FlashShot12: React.FC<{ f: number }> = ({ f }) => {
   const wRest: Arm = [[30, -300], [60, -240]], wNudge = armTo([150, -238]);
   const wHand = T < 1.2 ? wRest : T < 1.9 ? [lp(wRest[0], wNudge[0], sm(seg(T, 1.2, 1.4))), lp(wRest[1], wNudge[1], sm(seg(T, 1.2, 1.4)))] as Arm
     : T < 3.2 ? [lp(wNudge[0], wRest[0], sm(seg(T, 1.9, 2.3))), lp(wNudge[1], wRest[1], sm(seg(T, 1.9, 2.3)))] as Arm
-    : T < 4.45 ? armTo(toBody([pupW[0] - 30, pupW[1] - 20], WX, WY, false, wLean)) : [lp(armTo(toBody(hisTake, WX, WY, false, wLean))[0], [34, -320], sm(seg(T, 4.45, 5.1))), lp(toBody(hisTake, WX, WY, false, wLean), [62, -250], sm(seg(T, 4.45, 5.1)))] as Arm;
+    : T < 4.45 ? armTo(toBody([pupW[0] - 30, pupW[1] - 20], WX, WY, false, wLean)) : (() => { const touch: P = [hisChest[0] + 36, hisChest[1] + 30], rest: P = [WX + 250, BED12 - 58];
+      const w = T < 5.2 ? lp(hisTake, touch, sm(seg(T, 4.45, 4.9))) : lp(touch, rest, sm(seg(T, 5.2, 5.6)) ** 1.6); return armTo(toBody(w, WX, WY, false, wLean)); })();
   const wB: Arm = T >= 3.2 && T < 4.45 ? armTo(toBody([pupW[0] + 20, pupW[1] - 10], WX, WY, false, wLean), [0, -372]) : [[0, -300], [10, -240]];
   const hLean = 10 * sm(seg(T, 3.7, 4.3)) * (1 - sm(seg(T, 4.6, 5.0))) + 6;
   const hRest: Arm = [[34, -300], [62, -260]];
@@ -409,14 +412,14 @@ const FlashShot12: React.FC<{ f: number }> = ({ f }) => {
   const hF: Arm = T < 3.7 ? hRest : armTo(toBody([pupW[0] + 30, pupW[1] + 6], HXS, F + 105, true, hLean));
   const hB: Arm = T < 3.7 ? [[20, -300], [50, -262]] : armTo(toBody([pupW[0] - 20, pupW[1] + 14], HXS, F + 105, true, hLean), [0, -372]);
   void hTake;
-  const flat = T >= 5.45 ? 1 : 0;
+  const flat = T >= 5.47 ? 1 : 0, drain = 0.28 * sm(seg(T, 5.5, 6.2));
   // camera
   const cl = (a: Cam, b: Cam, k: number): Cam => ({ s: lerp(a.s, b.s, k), cx: lerp(a.cx, b.cx, k), cy: lerp(a.cy, b.cy, k) });
   let cam = cl({ s: 1.35, cx: 580, cy: 1180 }, { s: 1.5, cx: 600, cy: 1220 }, sm(seg(T, 0, 2.2)));
   cam = cl(cam, { s: 3.6, cx: boxX, cy: boxY - 42 }, sm(seg(T, 2.25, 2.55)) * (1 - sm(seg(T, 3.15, 3.45))));
   cam = cl(cam, { s: 1.6, cx: 560, cy: 1200 }, sm(seg(T, 4.6, 5.2)));
   // her eyes close, then the camera drifts to the monitor as the line goes flat, then down to him and the puppy
-  cam = cl(cam, { s: 2.3, cx: 330, cy: 960 }, sm(seg(T, 5.15, 5.55)));
+  cam = cl(cam, { s: lerp(2.3, 2.9, sm(seg(R, 7.1, 8.0))), cx: lerp(330, 200, sm(seg(R, 7.1, 8.0))), cy: lerp(960, 900, sm(seg(R, 7.1, 8.0))) }, sm(seg(T, 5.15, 5.55)));
   cam = cl(cam, { s: 2.4, cx: hisChest[0] + 10, cy: hisChest[1] - 60 }, sm(seg(T, 5.9, 6.35)));
   const fromWhite = 1 - sm(seg(T, 0, 0.6)), toWhite = sm(seg(T, 7.05, 7.5));
   return (
@@ -425,20 +428,22 @@ const FlashShot12: React.FC<{ f: number }> = ({ f }) => {
         <SetHospital12 f={f} flat={flat} />
         {/* her: sitting up in bed, the pillow behind, the blanket over her legs */}
         <path d={`M${WX - 70},${BED12 - 4} Q${WX - 96},${BED12 - 120} ${WX - 40},${BED12 - 170} L${WX + 10},${BED12 - 150} Q${WX - 20},${BED12 - 70} ${WX},${BED12 - 4} Z`} fill="#fbf8f2" stroke="#121416" strokeWidth={3} />
-        <LitE12 id="fw"><Wife12 x={WX} y={WY} face={wShut ? "soft" : T >= 2.0 ? "smile" : "smile"} eye={wShut ? "shut" : undefined} lean={wLean} tilt={wTilt}
+        <LitE12 id="fw"><Wife12 x={WX} y={WY} face={wShut || wHalf ? "soft" : "smile"} eye={wShut ? "shut" : wHalf ? "soft" : undefined} lean={wLean} tilt={wTilt}
           legsCustom={{ F: [[110, -214], [230, -212]], B: [[110, -210], [226, -208]], off: 0 } as never} armF={wHand} armB={wB} /></LitE12>
         <path d={`M${WX - 10},${BED12 + 2} Q${WX + 40},${BED12 - 64} ${WX + 160},${BED12 - 50} Q${WX + 300},${BED12 - 40} ${WX + 420},${BED12 - 18} L${WX + 430},${BED12 + 40} L${WX - 14},${BED12 + 40} Z`} fill="#e9d6c4" stroke="#121416" strokeWidth={3} />
         {/* the box with the puppy in it, then the puppy in their hands */}
-        {!pupHeld && T >= 1.9 && <Puppy12 x={inBox[0]} y={inBox[1]} s={1} tail={T * 1.5} collar />}
+        <clipPath id="fbox"><rect x={boxX - 54} y={boxY - 400} width={108} height={400} /></clipPath>
+        {!pupHeld && T >= 1.9 && <g clipPath="url(#fbox)"><Puppy12 x={inBox[0]} y={inBox[1]} s={0.85} tail={T * 1.5} collar /></g>}
         {T < 3.6 && <PuppyBox12 x={boxX} y={boxY} s={1} />}
         {T >= 3.6 && <PuppyBox12 x={boxX} y={boxY} s={1} note={1} />}
         {/* him: in a chair by the bed, facing her */}
         <g transform={`translate(${HXS + 40} ${F})`}><rect x={-80} y={-130} width={150} height={20} rx={6} fill="#9a8672" stroke="#121416" strokeWidth={3} /><rect x={50} y={-330} width={22} height={220} rx={8} fill="#9a8672" stroke="#121416" strokeWidth={3} />{[-70, 56].map((x) => <rect key={x} x={x} y={-110} width={10} height={110} fill="#5a4c40" />)}</g>
-        <LitE12 id="fh"><Hero12 x={HXS} y={F} flip legs="sit" tie={false} tilt={16 * sm(seg(T, 4.4, 4.9))} face={T < 3.9 ? "soft" : T < 5.2 ? "smile" : "soft"} lean={hLean} tear={T >= 6.2 ? Math.min(0.99, (T - 6.2) / 1.0) : 0}
+        <LitE12 id="fh"><Hero12 x={HXS} y={F} flip legs="sit" tie={false} tilt={16 * sm(seg(T, 4.4, 4.9)) * (1 - sm(seg(T, 4.95, 5.15))) + 14 * sm(seg(T, 6.0, 6.4))} face={T < 1.95 ? "soft" : T < 5.2 ? "smile" : T < 5.62 ? "calm" : T < 5.95 ? "fear" : "pain"} lean={hLean} tear={T >= 6.1 ? Math.min(0.99, (R - 8.15) / 0.8) : 0}
           armF={hF} armB={hB} /></LitE12>
         {pupHeld && <Puppy12 x={pupW[0]} y={pupW[1] + 30} s={1} held lick={lick} tail={T * 2} flip={T >= 4.4} />}
       </SideCam>
       <HospLook12 />
+      <rect width={W} height={H} fill="#5b6470" opacity={drain} style={{ mixBlendMode: "saturation" }} />
       <rect width={W} height={H} fill="#fff4e2" opacity={Math.max(fromWhite, toWhite)} />
     </Svg>
   );
