@@ -1,68 +1,70 @@
-# Grampsake Short #2: "He Traded One Skate For A Life 😢"
+# Grampsake Short #2: "The Lake Kept His Skate. He Kept the Boy. 😢"
 
-Status: **DRAFT v2, waiting for owner approval** (2026-12-26). v1 was too long; owner asked for 45-50 s max and a killer hook.
-Original idea picked by the owner ("The ice skate").
+Status: **DRAFT v2, waiting for owner approval** (2026-12-26). Owner: "script is long, make it 45-50 s max, more interesting,
+killer hook". Original idea picked by the owner ("The ice skate").
 Type: **STORY** (made-up families). Description says "A short animated story." Setting: a small town lake, winter 1963
-(wool hats, mittens, leather lace-up skates, duffle coats). The rescue uses the real, recommended ice-rescue method
-(lie flat to spread your weight, hold the ankles of the one in front), so it is believable and not a stunt.
+(wool hats, mittens, leather lace-up skates, duffle coats). The rescue uses the real ice-rescue method (lie flat to spread
+your weight, hold the ankles of the one in front), so it is believable.
 YouTube check 2026-12-26: human-chain rescue clips are proven (21M and 195M views); no animated object story and no
 "that boy was your other grandpa" twist exists.
 
 ## The story in one line
-"Why do you only have one skate?" "I traded the other one... for your grandpa's life." In 1963 young Tommy led nine kids
-in a human chain across cracking ice; his skate sank in the hole as they pulled Billy out. Billy is the kid's OTHER grandpa.
+A kid finds a single rusty skate. In 1963 young Tommy (grandpa) led nine kids in a human chain across cracking ice and
+pulled a drowning boy out of the lake; his skate went down into the hole. The boy was Billy: the kid's OTHER grandpa.
 
-## The killer hook (0-4.7 s)
-- **Frame 0:** one rusty skate in the kid's hand, blade glinting. No intro, no date card.
-- **Line 1 (0.0 s):** KID: "WHY DO YOU ONLY HAVE ONE SKATE?"
-- **Line 2 (1.9 s):** GRANDPA: "I TRADED THE OTHER ONE..." -> beat -> "...FOR YOUR GRANDPA'S LIFE."
-  Three open loops at once: *traded a skate for a life? which grandpa? how?* The viewer has to stay to close them.
-- **Cut at 4.7 s straight into the ice breaking** (no skating intro: action from second 5).
+## Why the hook kills (first 5 s)
+- **Frame 0:** the skate already in the kid's hand, close, dripping amber light. No date, no title card (our analytics:
+  object-in-hands question hooks hold 82%, date openers 59-66%).
+- **0:00** "GRANDPA... WHERE'S THE OTHER SKATE?" -> **0:02** "THE LAKE KEPT IT." -> "...I KEPT THE BOY."
+  Two lines, three questions in the viewer's head (what lake? what boy? kept him how?).
+- **0:04.7** hard cut on the downbeat: the ice SNAPS and a boy drops through. Action before the viewer can swipe.
 
 ## Dopamine map
-- **Counter 1 -> 9:** one child drops flat per beat, each grabbing the ankles of the one in front; the ice cracks louder every number.
-- **Silent beat (the song's break):** Billy slips under. Tommy's arm goes into the black water... a hand. "Got you."
-- **The drop = "PULL!":** the chain heaves on every beat; Billy bursts out; Tommy's skate slides into the hole and sinks
-  (the "trade" from the hook, paid off on screen).
-- **Twist:** "His son married my daughter." / "...GRANDPA BILLY?!" -> Grandpa Billy in the doorway: "Telling the lake story again?"
-- **Loop:** the last frame matches frame 0 (the skate in the kid's hand), both grandpas beside him now.
+- **Counter:** big amber number 1 -> 9, one child per BEAT (0.47 s), each one lies down and grabs the next one's ankles,
+  the ice cracks louder with every number.
+- **Silent beat (the song's break):** Billy goes under; Tommy's arm in the black water... a mitten... a hand. "GOT YOU."
+- **The drop = "PULL!"** the chain heaves on every beat, Billy bursts out of the water.
+- **Twist + reward:** "THAT BOY WAS BILLY." / "...GRANDPA BILLY?!" and Grandpa Billy walks in with two mugs.
+- **Loop:** last frame = frame 0 (the skate in the kid's hand), both grandpas beside him now.
 
-## Music + timing
-ELECTROSOULS (128 BPM, measured for Short #1). **New start point: 0:13.2** in YouTube's Shorts editor, so the song is already
-building under the hook, its near-silence lands on Billy going under (16.9-26.25 s) and its drop lands on "PULL!" (26.25 s).
-1 unit = half a bar = 0.9375 s. **48 units = 45.0 s.**
+## Music
+ELECTROSOULS (measured: 128 BPM, near-silence 0:30.0-0:39.4, drop 0:39.43). The owner adds it in YouTube's Shorts editor
+starting at **0:15.1** (13 bars before the drop), so: build 0-15.0 s, song silence 15.0-24.4 s, drop at **24.375 s**.
+Cuts are in half bars (1 unit = 0.9375 s). Total 51 units = **47.8 s**.
 
 ## Beats (dialogue on screen, no narrator)
 | # | Units | Time | Shot | Line on screen | Sound |
 |---|---|---|---|---|---|
-| 1 | 2 | 0:00.0 | Close: the KID holds up one rusty skate, the blade catches the amber light | **"WHY DO YOU ONLY HAVE ONE SKATE?"** | lace scrape |
-| 2 | 3 | 0:01.9 | GRANDPA in his armchair, eyes on the skate | **"I TRADED THE OTHER ONE..."** / **"...FOR YOUR GRANDPA'S LIFE."** | room quiet |
-| 3 | 1 | 0:04.7 | Whip push into the blade, glint flash | | wind gust |
-| 4 | 3 | 0:05.6 | 1963, frozen lake at dusk. CRACK: BILLY (tag) drops through the ice | **"HELP!"** | ice crack, splash |
-| 5 | 3 | 0:08.4 | Young TOMMY (tag) throws himself flat on the ice. Counter appears: **1** | **"LIE DOWN! GRAB MY FEET!"** | body on ice, ice groan |
-| 6 | 3 | 0:11.25 | Kids drop flat one per beat, hands on ankles: **2 . 3 . 4 . 5** | | a crack on every number |
-| 7 | 3 | 0:14.1 | **6 . 7 . 8 . 9**. Tommy reaches the hole, Billy clawing at the edge | **"HOLD ON!"** | water slapping |
-| 8 | 3 | 0:16.9 | SILENCE: Billy's mitten slips; he goes under. The water closes. Counter stays at 9 | | only wind, then nothing |
-| 9 | 5 | 0:19.7 | Tommy's arm plunges into the black water to the shoulder; underwater his hand searches the dark... a hand | | muffled underwater |
-| 10 | 2 | 0:24.4 | Close: Tommy's eyes snap open | **"GOT YOU."** (whisper) | |
-| 11 | 6 | 0:26.25 | DROP. The whole chain heaves on every beat, Billy bursts out, they slide back; Tommy's skate slips off into the hole and sinks | **"PULL!"** | heave grunts, water, skates scraping |
-| 12 | 4 | 0:31.9 | The shore: coats around Billy, nine kids cheering; Tommy looks at his one bare foot and laughs | | kids cheering |
-| 13 | 3 | 0:35.6 | Present. Grandpa: **"HIS SON MARRIED MY DAUGHTER."** Kid: **"...GRANDPA BILLY?!"** | | |
-| 14 | 3 | 0:38.4 | GRANDPA BILLY (tag) leans in the doorway with two mugs | **"TELLING THE LAKE STORY AGAIN?"** | door, mugs clink |
-| 15 | 4 | 0:41.25 | Both grandpas beside the kid, who holds up the skate (frame-0 framing). End card | **"ONE SKATE. NINE KIDS."** / amber: **"AND THAT'S WHY YOU'RE HERE."** | warm room, laughing |
+| 1 | 2 | 0:00.0 | Close: the KID holds up ONE rusty skate, lace dangling, amber glint on the blade | **"GRANDPA... WHERE'S THE OTHER SKATE?"** | lace swing, room quiet |
+| 2 | 3 | 0:01.9 | GRANDPA (tag) in his armchair, doesn't look up | **"THE LAKE KEPT IT."** then **"...I KEPT THE BOY."** | |
+| 3 | 2 | 0:04.7 | HARD CUT, 1963, frozen lake at dusk. CRACK: BILLY (tag) drops through the ice | **"HELP!"** | ice snap, splash |
+| 4 | 2 | 0:06.6 | Young TOMMY (tag) throws himself flat on the ice. Counter: **1** | **"LIE DOWN! GRAB MY FEET!"** | body on ice, ice groan |
+| 5 | 3 | 0:08.4 | Kids drop flat one per beat, mittens on ankles: **2 . 3 . 4 . 5 . 6** | | a crack on every number |
+| 6 | 2 | 0:11.25 | **7 . 8 . 9**. Tommy slides to the hole, Billy clawing at the edge | | water slapping |
+| 7 | 2 | 0:13.1 | Close: Billy's mitten slipping off the ice edge | **"HOLD ON-"** | |
+| 8 | 3 | 0:15.0 | SILENCE. Billy goes under, the water closes. Counter frozen at 9 | | only wind, then nothing |
+| 9 | 5 | 0:17.8 | Tommy plunges his arm into the black water to the shoulder; underwater: his hand searches the dark... a mitten... a hand | | muffled under water |
+| 10 | 2 | 0:22.5 | Close: Tommy's eyes snap open | **"GOT YOU."** | |
+| 11 | 5 | 0:24.4 | DROP. The whole chain heaves on every beat; Billy bursts out, they slide back across the ice; Tommy's skate slips into the hole and sinks | **"PULL!"** | heave grunts, water, skates scraping |
+| 12 | 3 | 0:29.1 | The shore: coats around Billy, nine kids cheering, Tommy + Billy laughing through chattering teeth | | cheering kids |
+| 13 | 3 | 0:31.9 | Two flashes: Tommy best man at Billy's wedding / their two kids holding hands | | |
+| 14 | 4 | 0:34.7 | Present. Grandpa: **"THAT BOY WAS BILLY."** Kid, slowly: **"...GRANDPA BILLY?!"** | | |
+| 15 | 3 | 0:38.4 | GRANDPA BILLY (tag) in the doorway with two mugs, grinning | **"TELLING THE LAKE STORY AGAIN?"** | door, mugs clink |
+| 16 | 4 | 0:41.25 | Billy sits on the armrest, the two old men clink mugs, the kid looks from one to the other | | laughing |
+| 17 | 3 | 0:45.0 | End: the kid holds up the skate (frame-0 framing), a grandpa each side | **"NINE KIDS. ONE CHAIN."** / amber: **"AND THAT'S WHY YOU'RE HERE."** | warm room |
 
 ## Characters (kits in `engine/grampsake/kit.tsx`, new ones marked *)
-- **GRANDPA (Tommy, old):** same Grampsake GRANDPA (white hair, stache, glasses, brown cardigan).
-- **KID:** same KID (cowlick, blue check sweater).
-- ***YOUNG TOMMY (12):** brown hair, green bobble hat, duffle coat, mittens, lace-up skates.
+- **GRANDPA (Tommy, old):** the Grampsake GRANDPA (white hair, stache, glasses, brown cardigan).
+- **KID:** the KID (cowlick, blue check sweater).
+- ***YOUNG TOMMY (12):** brown hair, green knitted bobble hat, duffle coat, mittens, lace-up skates.
 - ***BILLY (12):** ginger hair, blue knitted hat, plaid jacket (no red: house rule), skates.
-- ***7 CHAIN KIDS:** varied hats, coats and heights so the chain reads as 9 different children.
-- ***GRANDPA BILLY (old):** bald with a fringe, green cardigan, no glasses, a big friendly laugh.
+- ***7 CHAIN KIDS:** different hats, coats and heights so the chain reads as nine different children.
+- ***GRANDPA BILLY (old):** bald with a fringe, green cardigan, no glasses, a big laugh.
 
-## Sound (real CC0 recordings only, ask before downloading)
-Already in the library: wind, snow steps, body fall, door. To find on BigSoundBank (owner OK first):
-ice cracking, splash / under water, kids cheering, mugs clinking.
+## Sound (real CC0 recordings only; ask the owner before downloading)
+In the library: forest wind, snow steps, body fall, door. To find on BigSoundBank (owner OK first):
+ice cracking, skating on ice, splash / under water, children outdoors, kids cheering, mugs clinking.
 
-## Upload (full sheet = `upload.md`, written after the final render)
-- Title: `He Traded One Skate For A Life 😢` (alts: `Grandpa Kept Only ONE Skate 😢`, `9 Kids. 1 Chain. 0 Grown-Ups 😢`)
+## Upload (full sheet `upload.md` after the final render)
+- Title: `The Lake Kept His Skate. He Kept the Boy. 😢` (alt: `Grandpa Kept Only ONE Skate 😢`)
 - Pinned comment: "Would YOU have lain down on that ice? 👇"
