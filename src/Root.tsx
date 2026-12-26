@@ -63,6 +63,7 @@ import { D11M, Day11Motion } from "../engine/quiet/day11-motion";
 import { Day11End } from "../engine/quiet/day11-end";
 import { Day11Flash } from "../engine/quiet/day11-flash";
 import { Day12Sets } from "../engine/quiet/day12-sets";
+import { D12M, Day12Motion } from "../engine/quiet/day12-motion";
 import { D12CS_H, D12CS_W, Day12CastSheet, D12CC_W, D12CC_H, Day12CastCompare } from "../engine/quiet/day12-cast";
 import { D10PB_H, D10PB_W, Day10PropsBoard } from "../engine/quiet/day10-props";
 import { D10CS_H, D10CS_W, Day10CastSheet } from "../engine/quiet/day10-cast";
@@ -309,6 +310,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Day11Flash" component={Day11Flash} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ i: 0 }} />
       <Composition id="Day12CastCompare" component={Day12CastCompare} durationInFrames={1} fps={30} width={D12CC_W} height={D12CC_H} />
       <Composition id="Day12Cast" component={Day12CastSheet} durationInFrames={1} fps={30} width={D12CS_W} height={D12CS_H} />
+      {D12M.map((m, i) => <Composition key={m.id} id={`Day12Motion-${m.id}`} component={Day12Motion} durationInFrames={m.frames * 2} fps={60} width={1080} height={1920} defaultProps={{ i }} />)}
       <Composition id="Day12Sets" component={Day12Sets} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ i: 0 }} />
       {D11M.map((m, i) => <Composition key={m.id} id={`Day11Motion-${m.id}`} component={Day11Motion} durationInFrames={m.frames * 2} fps={60} width={1080} height={1920} defaultProps={{ i }} />)}
       <Composition id="Day10Props" component={Day10PropsBoard} durationInFrames={1} fps={30} width={D10PB_W} height={D10PB_H} />
