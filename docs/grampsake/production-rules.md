@@ -47,3 +47,12 @@ Self-check every rule on stills BEFORE showing anything to the owner.
 6. Render: bundle `engine/grampsake/entry.tsx`, render the Short composition at 1080p60, QC (blackdetect/freezedetect,
    ebur128), contact sheet, then send.
 7. Upload sheet `videos/<...>/upload.md` (title, description, tags, hashtags, pinned comment).
+
+## Upload sheet (SEO) for every Short: `videos/<...>/upload.md`
+- Before writing it, search YouTube for the topic: avoid titles that are already used; find the angle nobody uses.
+- Title <= 60 characters: "Grandpa"/the object first + a mystery or promise + one emoji (😢 / 💔). No dates or clock times.
+- Description: line 1 = the hook (searchable words), line 2-3 = the setting, then the comment question + subscribe line,
+  then 6-8 hashtags (first three: #shorts + 2 topic tags), then the BigSoundBank credit.
+- Tags: 12-16 search phrases (topic, era, object, "emotional story", "animated story", "grampsake").
+- Settings: not made for kids, Film & Animation, synthetic content = No, post 5-7 pm US Eastern, cover frame named.
+- Template: `videos/2026-12-26-gs-pocket-watch/upload.md`.
