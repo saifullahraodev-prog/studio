@@ -63,14 +63,14 @@ export const Blades: React.FC<{ x: number; y: number; s: number; pose: InkPose; 
 // reach 0..1 (hands at the chest -> fully ahead), up = head lifted to look ahead (deg), crawl = arms working, skates = blades on the boots
 // fall 0..1 = standing on skates -> diving flat (the body pivots on the feet), 1 = lying. flip = head toward -x.
 export const Prone: React.FC<{ id: string; x: number; y: number; s: number; t: number; kit: InkKit; keys: [number, InkExpr][]; reach?: number; up?: number; ph?: number;
-  crawl?: number; talk?: number; look?: V2; gripR?: InkGrip; gripL?: InkGrip; skates?: "both" | "L" | "none"; heave?: number; hold?: React.ReactNode; fall?: number; flip?: boolean }> =
-  ({ id, x, y, s, t, kit, keys, reach = 1, up = 65, ph = 0, crawl = 0, talk = 0, look = [6, -2], gripR = "fist", gripL = "fist", skates = "both", heave = 0, hold, fall = 1, flip }) => {
+  crawl?: number; talk?: number; look?: V2; gripR?: InkGrip; gripL?: InkGrip; skates?: "both" | "L" | "none"; heave?: number; hold?: React.ReactNode; fall?: number; flip?: boolean; armsUp?: boolean }> =
+  ({ id, x, y, s, t, kit, keys, reach = 1, up = 65, ph = 0, crawl = 0, talk = 0, look = [6, -2], gripR = "fist", gripL = "fist", skates = "both", heave = 0, hold, fall = 1, flip, armsUp }) => {
   const c1 = crawl * sn(t * 0.2 + ph), c2 = crawl * sn(t * 0.2 + ph + 2.4), br = 2 * sn(t * 0.09 + ph), e = sm(0, 1, fall), f = flip ? -1 : 1;
   // feet: toes dug into the ice (the shoe points down from the ankle); hands: reach ahead, passing UNDER the lifted head (never across the face)
   const lyR: V2 = [14 + 8 * c1, -175 - (PROLONE - 175) * reach + 14 * c1 + heave * 24], lyL: V2 = [6 + 8 * c2, -172 - (PROLONE - 180) * reach + 14 * c2 + heave * 24];
   const L = (a: V2, b: V2): V2 => [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e];
-  const pose: InkPose = { lean: (1 - e) * 14 + e * (-2 + br * 0.3 - heave * 3), tilt: -up * e + 4 * sn(t * 0.05 + ph), hipY: (1 - e) * 4, hipX: 0,
-    footR: L([16, 0], [0, heave * 8]), footL: L([-14, 0], [6, -4 + heave * 6]), tR: L([96, -230], lyR), tL: L([80, -214], lyL) };
+  const pose: InkPose = { lean: (armsUp ? 0 : (1 - e) * 14) + e * (-2 + br * 0.3 - heave * 3), tilt: -up * e + 4 * sn(t * 0.05 + ph), hipY: (1 - e) * 4, hipX: 0,
+    footR: L([16, 0], [0, heave * 8]), footL: L([-14, 0], [6, -4 + heave * 6]), tR: armsUp ? lyR : L([96, -230], lyR), tL: armsUp ? lyL : L([80, -214], lyL) };
   const [aL, aR] = inkAnkles(pose);
   const blade = (a: V2, k: string) => <g key={k} transform={`translate(${f * a[0] * s} ${a[1] * s}) scale(${f * s} ${s})`}><BladeArt /></g>;
   return <g transform={`translate(${x} ${y - 40 * s * e}) rotate(${f * 90 * e})`}>
@@ -121,12 +121,19 @@ export const HoleBack: React.FC<{ x: number; y: number; w: number; t: number }> 
   <path d={`M${x - w * 0.6} ${y - w * 0.12} Q ${x} ${y - w * 0.2 + 4 * sn(t * 0.1)} ${x + w * 0.6} ${y - w * 0.12}`} stroke="#4A6A9A" strokeWidth={4} fill="none" opacity={0.6} /></g>;
 // ... and front half: water in front of the body + the ice below the line, so whatever is in the hole is cut at the water line
 export const HoleFront: React.FC<{ x: number; y: number; w: number; t: number; splash?: number }> = ({ x, y, w, t, splash = 0 }) => <g>
-  <path d={`M${x - w - 80} ${y} H ${x + w + 80} V ${y + 700} H ${x - w - 80} Z`} fill="url(#lkice)" />
+  <path d={`M${x - w - 22} ${y} H ${x + w + 22} V ${y + 700} H ${x - w - 22} Z`} fill="url(#lkice)" />
   <path d={`M${x - w} ${y} A ${w} ${w * 0.3} 0 0 0 ${x + w} ${y} Z`} fill="#17284A" />
   <path d={`M${x - w * 0.8} ${y + w * 0.08} Q ${x} ${y + w * 0.14 + 5 * sn(t * 0.13)} ${x + w * 0.8} ${y + w * 0.08}`} stroke="#6A8AB8" strokeWidth={4} fill="none" opacity={0.7} />
   <path d={`M${x - w - 10} ${y} A ${w + 10} ${w * 0.3 + 6} 0 0 0 ${x + w + 10} ${y}`} fill="none" stroke="#E6EEF8" strokeWidth={14} /><path d={`M${x - w - 17} ${y} A ${w + 17} ${w * 0.3 + 12} 0 0 0 ${x + w + 17} ${y}`} fill="none" stroke={ink} strokeWidth={4} />
   {splash > 0 && Array.from({ length: 12 }).map((_, i) => { const a = -Math.PI * (0.1 + 0.8 * (i / 11)), r = w * (0.5 + splash * 1.4), py = y + Math.sin(a) * r * (1.2 - splash) + splash * splash * 260;
     return <circle key={i} cx={x + Math.cos(a) * r} cy={py} r={(10 - (i % 3) * 2) * (1 - splash * 0.6)} fill="#CFE0F4" stroke={ink} strokeWidth={2.5} opacity={1 - splash} />; })}</g>;
+// broken ice: slabs tipping into the hole as it opens (k 0..1), then small chunks bobbing on the water
+export const IceChunks: React.FC<{ x: number; y: number; w: number; t: number; k: number }> = ({ x, y, w, t, k }) => k <= 0 ? null : <g strokeLinejoin="round">
+  {[[-0.55, 0.05, 34, 1], [0.1, -0.12, 40, 2], [0.5, 0.06, 30, 3], [-0.2, 0.15, 26, 4], [0.7, -0.05, 22, 5]].map(([fx, fy, r, i]) => {
+    const tip = Math.min(1, k * 1.4), cx = x + fx * w + 6 * sn(t * 0.05 + i), cy = y + fy * w * 0.3 + 3 * sn(t * 0.07 + i * 2) + 8 * (1 - tip);
+    return <g key={i} transform={`translate(${cx} ${cy}) rotate(${(1 - tip) * 30 * (i % 2 ? 1 : -1) + 4 * sn(t * 0.04 + i)}) scale(1 ${0.45 + 0.55 * (1 - tip)})`} opacity={0.95}>
+      <path d={`M${-r} 0 L ${-r * 0.4} ${-r * 0.5} L ${r * 0.6} ${-r * 0.4} L ${r} ${r * 0.1} L ${r * 0.2} ${r * 0.45} L ${-r * 0.7} ${r * 0.35} Z`} fill="#E6EEF8" stroke={INKC.ink} strokeWidth={3} />
+      <path d={`M${-r * 0.5} ${-r * 0.15} L ${r * 0.4} ${-r * 0.2}`} stroke="#FFFFFF" strokeWidth={3} /></g>; })}</g>;
 // water rings on the surface after something goes under
 export const Rings: React.FC<{ x: number; y: number; w: number; k: number }> = ({ x, y, w, k }) => <g fill="none">{[0, 0.33, 0.66].map((o) => { const q = (k + o) % 1;
   return <ellipse key={o} cx={x} cy={y} rx={w * 0.2 + w * 0.7 * q} ry={(w * 0.2 + w * 0.7 * q) * 0.3} stroke="#7A9AC8" strokeWidth={4} opacity={0.8 * (1 - q)} />; })}</g>;

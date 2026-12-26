@@ -12,7 +12,7 @@ import { Glow, GRANDPA, KID, NameTag, SH } from "./kit";
 import { DUR_S, FPS, STARTS, BEAT } from "./skate-beat";
 import { Armchair, Breath, Cam, cl, Flash, Home, Line, PulseCtx, sm } from "./watch-sets";
 import type { V2 } from "./watch-sets";
-import { SKATE_HEEL, BILLY, Blades, Bubbles, CHAIN, chainN, chainPop, Counter, Cracks, Doorway, GRANDPA_BILLY, HoleBack, HoleFront, Lake, Photo, Prone, proneHand, Rings, Skate, TOMMY, Under } from "./skate-sets";
+import { IceChunks, SKATE_HEEL, BILLY, Blades, Bubbles, CHAIN, chainN, chainPop, Counter, Cracks, Doorway, GRANDPA_BILLY, HoleBack, HoleFront, Lake, Photo, Prone, proneHand, Rings, Skate, TOMMY, Under } from "./skate-sets";
 
 export type ShotP = { t: number; d: number; u: number };
 const ink = INKC.ink, sn = Math.sin;
@@ -32,7 +32,8 @@ const bt = (x: number, y: number, s: number, w: V2, flip?: boolean): V2 => [((fl
 const G = 1400, HX = 1700, HWD = 150, CS = 0.5, SP = 172.5; // ice line, hole centre + half width, chain scale, chain spacing (PROLONE * CS)
 const SK = 0.5; // Tommy's skate held out ahead of him
 // Tommy's hand x: lying 120 px back, slid up to the edge by the end of shot 6, then pulled back on every beat of the drop
-const handX = (g: number) => 1350 + 110 * sm(11.5, 12.9, g) - (g >= 24.375 ? steps(g - 24.375, 62) : 0);
+const pullX = (sec: number) => (sec <= 0 ? 0 : 85 * sec + 6 * Math.sin((2 * Math.PI * sec) / BEAT) * sm(0, 0.3, sec)); // ~85 px/s, a surge each beat
+const handX = (g: number) => 1350 + 110 * sm(11.5, 12.9, g) + 130 * sm(15.2, 16.6, g) - pullX(g - 24.375);
 const tommyX = (g: number) => handX(g) - SP;
 const kidFall = (j: number, g: number) => (j === 0 ? sm(6.62, 6.95, g) : sm(8.44 + (j - 1) * BEAT - 0.02, 8.44 + (j - 1) * BEAT + 0.24, g));
 // the skate in Tommy's hand, lying flat with the blade pointing at the hole
@@ -77,19 +78,20 @@ const S2: React.FC<ShotP> = ({ t, u }) => { const GH = 1480, up = sm(0.52, 0.7, 
     <Line u={u} at={0.54} y={330} lines={["...I KEPT THE BOY."]} c={SH.amberHi} /></g>; };
 
 // 3. HARD CUT, 1963: Billy glides over the ice at dusk, CRACK, he drops through (4.7-6.6 s)
-const S3: React.FC<ShotP> = ({ t, u }) => { const cr = sm(0.1, 0.2, u), fall = sm(0.18, 0.34, u), s = 1.0, bx = 1540 + 160 * sm(0, 0.2, u) - 0 * fall;
-  const by = G + 236 * s * fall + 8 * s * sn(t * 0.2) * sm(0.34, 0.5, u), gl = gait(t * 1.4, { lean: 6 }) as InkPose, fl = sm(0.3, 0.5, u);
-  const pose: InkPose = fall > 0 ? { ...inkStand(t, 5, { lean: 6, tilt: -8 }), tR: [-40 + 40 * sn(t * 0.5) * fl, -340 + 30 * sn(t * 0.45)], tL: [30 + 40 * sn(t * 0.5 + 2) * fl, -330 + 30 * sn(t * 0.45 + 2)] } : { ...gl, tR: [70, -150], tL: [-40, -160] };
-  return <g><Cam u={u} t={t} k={[[0, 1640, 1180, 1.25], [0.2, 1680, 1200, 1.32], [1, 1700, 1230, 1.5]]} jolt={sm(0.16, 0.2, u) * (1 - sm(0.3, 0.45, u))} bg={<Lake G={G} t={t} />}>
+const S3: React.FC<ShotP> = ({ t, u }) => { const cr = sm(0.06, 0.26, u), open = sm(0.16, 0.48, u), fall = sm(0.18, 0.46, u), s = 1.0, bx = 1540 + 160 * sm(0, 0.2, u);
+  const sink = fall * fall * (3 - 2 * fall), by = G + 236 * s * sink + 8 * s * sn(t * 0.2) * sm(0.46, 0.6, u), gl = gait(t * 1.4, { lean: 6 }) as InkPose, fl = sm(0.36, 0.56, u), w = HWD * 1.25 * (0.18 + 0.82 * open);
+  const pose: InkPose = fall > 0 ? { ...inkStand(t, 5, { lean: 6 - 10 * (1 - fl), tilt: -8 }), tR: [-40 + 40 * sn(t * 0.5) * fl - 60 * (1 - fl), -340 * fl - 200 * (1 - fl) + 30 * sn(t * 0.45) * fl], tL: [30 + 40 * sn(t * 0.5 + 2) * fl + 40 * (1 - fl), -330 * fl - 210 * (1 - fl) + 30 * sn(t * 0.45 + 2) * fl] } : { ...gl, tR: [70, -150], tL: [-40, -160] };
+  return <g><Cam u={u} t={t} k={[[0, 1640, 1180, 1.25], [0.2, 1680, 1200, 1.32], [1, 1700, 1230, 1.5]]} jolt={sm(0.14, 0.22, u) * (1 - sm(0.36, 0.5, u))} bg={<Lake G={G} t={t} />}>
       <Cracks x={HX} y={G + 6} k={cr} len={420} seed={2} />
-      {fall > 0 && <HoleBack x={HX} y={G} w={HWD * 1.25 * sm(0.17, 0.22, u)} t={t} />}
-      <Ink id="s3b" x={bx} y={by} s={s} t={t} flip={u > 0.2} kit={BILLY} pose={pose} {...face(t, [[0, "happy"], [0.14 * 112, "shocked"], [0.45 * 112, "scared"]], 5)} talk={tk(u, t, 0.45, 0.95)} look={[u > 0.2 ? -2 : 6, -6]} gripR="open" gripL="open" shadow={fall === 0} />
+      {fall > 0 && <HoleBack x={HX} y={G} w={w} t={t} />}
+      <Ink id="s3b" x={bx} y={by} s={s} t={t} flip={u > 0.2} kit={BILLY} pose={pose} {...face(t, [[0, "happy"], [0.12 * 112, "shocked"], [0.45 * 112, "scared"]], 5)} talk={tk(u, t, 0.45, 0.95)} look={[u > 0.2 ? -2 : 6, -6]} gripR="open" gripL="open" shadow={fall === 0} />
       {fall === 0 && <Blades x={bx} y={G} s={s} pose={pose} />}
-      {fall > 0 && <HoleFront x={HX} y={G} w={HWD * 1.25 * sm(0.17, 0.22, u)} t={t} splash={sm(0.2, 0.55, u)} />}
+      {fall > 0 && <HoleFront x={HX} y={G} w={w} t={t} splash={sm(0.26, 0.7, u)} />}
+      {fall > 0 && <IceChunks x={HX} y={G + 4} w={w} t={t} k={open} />}
     </Cam>
     <NameTag x={540} y={600} label="BILLY, 1963" o={tag(u, 0.02)} />
     <Flash k={0.8 * (1 - sm(0, 0.06, u))} />
-    <Line u={u} at={0.42} y={440} lines={["HELP!"]} s={1.5} /></g>; };
+    <Line u={u} at={0.5} y={440} lines={["HELP!"]} s={1.5} /></g>; };
 
 // 4. young Tommy dives flat on the ice, his skate already pulled off and held out ahead; counter 1 (6.6-8.4 s)
 const S4: React.FC<ShotP> = ({ t, u }) => { const g = g0(3, t), n = chainN(g);
@@ -132,61 +134,74 @@ const S6: React.FC<ShotP> = ({ t, u }) => { const g = g0(5, t), n = chainN(g), [
     <Counter n={n} pop={chainPop(g)} /></g>; };
 
 // 7. close: Billy's mitten on the blade, slipping, slipping (13.1-15.0 s)
-const S7: React.FC<ShotP> = ({ t, u }) => { const slip = sm(0.25, 0.95, u), tr = 2.5 * sn(t * 0.9) * (1 - slip * 0.5);
-  return <g><Cam u={u} t={t} k={[[0, 540, 980, 1.0], [1, 560, 990, 1.12]]} jolt={0.25} bg={<g><rect x={-300} y={-300} width={1700} height={2500} fill="#0E1A30" />
+const S7: React.FC<ShotP> = ({ t, u }) => { const pull = sm(0.3, 0.9, u), let_go = sm(0.62, 0.8, u), tr = 2.5 * sn(t * 0.9) * (1 - pull * 0.5);
+  const sx = 420 + 30 * 2.4 + 140 * pull * pull, sy = 900 - 104 * 2.4 + 220 * pull * pull, rot = 14 * pull * pull; // the skate is dragged toward the water
+  const hx = 420 + tr + 140 * pull * pull * (1 - let_go) - 60 * let_go, hy = 900 + 220 * pull * pull * (1 - let_go) - 30 * let_go;   // Tommy's hand follows, then slips off
+  const mx = 790 + 140 * pull * pull + tr, my = 1000 + 220 * pull * pull, armD = `M1250 2100 Q ${mx + 260} ${my + 380} ${mx + 40} ${my + 60}`;
+  return <g><Cam u={u} t={t} k={[[0, 540, 980, 1.0], [1, 580, 1040, 1.12]]} jolt={0.25} bg={<g><rect x={-300} y={-300} width={1700} height={2500} fill="#0E1A30" />
       {Array.from({ length: 8 }).map((_, i) => <path key={i} d={`M-200 ${1050 + i * 110} Q 540 ${1030 + i * 110 + 14 * sn(t * 0.08 + i)} 1300 ${1050 + i * 110}`} stroke="#3A5A8A" strokeWidth={5} fill="none" opacity={0.6} />)}
       <path d="M-300 860 H 380 Q 420 900 400 1010 H -300 Z" fill="#CFDCEC" stroke={ink} strokeWidth={6} /><path d="M-300 1010 H 400 V 1060 H -300 Z" fill="#8FA8C8" stroke={ink} strokeWidth={5} /></g>}>
-      {/* Tommy's sleeve from the left, his fist round the heel of the skate */}
-      <path d="M-300 960 Q 100 930 380 905" stroke={ink} strokeWidth={112} strokeLinecap="round" fill="none" /><path d="M-300 960 Q 100 930 380 905" stroke={TOMMY.wear!.c} strokeWidth={98} strokeLinecap="round" fill="none" />
-      <g transform={`translate(${420 + 30 * 2.4} ${900 - 104 * 2.4})`}><Skate s={2.4} rust={0} lace={0.4 * sn(t * 0.1)} wet={1} /></g>
-      <g transform={`translate(${420 + tr} 900) scale(6)`}><InkHand grip="fist" /></g>
-      {/* Billy's arm from the water, his mitten on the toe of the blade, sliding off */}
-      {(() => { const mx = 790 + 120 * slip + tr, my = 1000 + 90 * slip * slip, d = `M1250 1800 Q ${mx + 260} ${my + 380} ${mx + 40} ${my + 60}`;
-        return <g><path d={d} stroke={ink} strokeWidth={104} strokeLinecap="round" fill="none" /><path d={d} stroke={BILLY.wear!.c} strokeWidth={90} strokeLinecap="round" fill="none" />
-          <g transform={`translate(${mx} ${my}) rotate(${-120 + 40 * slip}) scale(6.2)`}><InkHand grip={slip > 0.85 ? "open" : "fist"} c={BILLY.wear!.hatC} /></g></g>; })()}
+      {/* Tommy's sleeve from the left; his fist round the heel, stretched, slipping */}
+      <path d={`M-300 960 Q 100 930 ${hx - 40} ${hy + 5}`} stroke={ink} strokeWidth={112} strokeLinecap="round" fill="none" /><path d={`M-300 960 Q 100 930 ${hx - 40} ${hy + 5}`} stroke={TOMMY.wear!.c} strokeWidth={98} strokeLinecap="round" fill="none" />
+      <g transform={`translate(${sx} ${sy}) rotate(${rot})`}><Skate s={2.4} rust={0} lace={0.4 * sn(t * 0.1)} wet={1} /></g>
+      <g transform={`translate(${hx} ${hy}) rotate(${-10 * let_go}) scale(6)`}><InkHand grip={let_go > 0.4 ? "open" : "fist"} /></g>
+      {/* Billy's arm from the water, his mitten clenched on the toe of the blade: he goes down WITH the skate */}
+      <path d={armD} stroke={ink} strokeWidth={104} strokeLinecap="round" fill="none" /><path d={armD} stroke={BILLY.wear!.c} strokeWidth={90} strokeLinecap="round" fill="none" />
+      <g transform={`translate(${mx} ${my}) rotate(${-120 + 10 * pull}) scale(6.2)`}><InkHand grip="fist" c={BILLY.wear!.hatC} /></g>
+      {let_go > 0 && <g transform={`translate(${mx + 40} ${my + 130})`}><Bubbles x={0} y={0} t={t} n={6} k={let_go} /></g>}
     </Cam>
-    <Line u={u} at={0.3} y={360} lines={["HOLD ON-"]} who="TOMMY" s={1.1} /></g>; };
+    <Line u={u} at={0.06} y={360} lines={["HOLD ON-"]} who="TOMMY" s={1.1} /></g>; };
 
 // 8. SILENCE. Billy goes under with the skate; the water closes; Tommy's hand is empty. The counter freezes at 9 (15.0-17.8 s)
-const S8: React.FC<ShotP> = ({ t, u }) => { const g = g0(7, t), [hx, hy] = proneHand(tommyX(g), G, CS), down = sm(0.04, 0.3, u), gone = down > 0.98;
+const S8: React.FC<ShotP> = ({ t, u }) => { const g = g0(7, t), [hx, hy] = proneHand(tommyX(g), G, CS), down = sm(0, 0.22, u), gone = down > 0.98, bh: V2 = [HX - 40, G - 30 + 260 * down];
   return <g><Cam u={u} t={t} k={[[0, 1520, 1200, 1.55], [1, 1600, 1230, 1.85]]} bg={<Lake G={G} t={t} />}>
       <Cracks x={HX} y={G + 6} k={1} len={420} seed={2} />
       <HoleBack x={HX} y={G} w={HWD} t={t} />
-      {!gone && <BillyIn t={t} depth={100 + 300 * down} hand={[hx + 78 + 40 * down, hy + 30 + 200 * down]} keys={[[0, "scared"], [20, "shocked"]]} />}
-      {!gone && <HeldSkate x={hx + 30 * down + 40 * down} y={hy + 150 * down} t={t} />}
+      <IceChunks x={HX} y={G + 4} w={HWD} t={t} k={1} />
+      {!gone && <BillyIn t={t} depth={150 + 330 * down} hand={bh} keys={[[0, "scared"]]} />}
+      {!gone && <g transform={`translate(${bh[0] - 40} ${bh[1] - 70})`}><Skate s={SK} rust={0} r={30 + 20 * down} /></g>}
       <HoleFront x={HX} y={G} w={HWD} t={t} />
-      <Rings x={HX} y={G} w={HWD} k={sm(0.2, 1, u) * 1.6} />
-      <TommyProne g={g} t={t} skate={false} keys={[[0, "shocked"], [0.5 * 168, "scared"]]} grip="open" crawl={0.15} />
+      <Rings x={HX} y={G} w={HWD} k={sm(0.12, 1, u) * 1.6} />
+      <TommyProne g={g} t={t} skate={false} keys={[[0, "shocked"], [0.4 * 168, "scared"], [0.75 * 168, "determined"]]} grip="open" crawl={0.3} />
     </Cam>
     <Counter n={9} pop={0} o={0.45} /></g>; };
 
 // 9. under the ice: Tommy's arm plunges into the black water and searches; the skate sinks away; a mitten (empty); then a hand (17.8-22.5 s)
-const S9: React.FC<ShotP> = ({ t, u }) => { const hx = 540, top = 380;
-  const path: [number, V2][] = [[0, [540, 300]], [0.14, [560, 860]], [0.28, [390, 990]], [0.42, [690, 1060]], [0.52, [720, 1110]], [0.6, [600, 1080]], [0.78, [560, 1150]], [0.9, [560, 1190]], [1, [565, 1200]]];
+const S9: React.FC<ShotP> = ({ t, u }) => { const hx = 540, top = 380, HS = 5.2;
+  const path: [number, V2][] = [[0, [540, 300]], [0.14, [560, 860]], [0.28, [390, 990]], [0.42, [690, 1060]], [0.52, [720, 1110]], [0.6, [600, 1080]], [0.78, [470, 1160]], [0.88, [470, 1180]], [1, [470, 1120]]];
   let p: V2 = path[0][1]; for (let i = 1; i < path.length; i++) if (u >= path[i - 1][0]) { const a = path[i - 1], b = path[i], e = sm(a[0], b[0], u); p = [a[1][0] + (b[1][0] - a[1][0]) * e, a[1][1] + (b[1][1] - a[1][1]) * e]; }
-  p = [p[0] + 8 * sn(t * 0.07), p[1] + 6 * sn(t * 0.09)];
-  const mitt: V2 = [740 + 260 * sm(0.5, 0.9, u), 1180 - 60 * u + 20 * sn(t * 0.04)], grabM = sm(0.48, 0.52, u) * (1 - sm(0.56, 0.6, u));
-  const bh: V2 = [560 + 6 * sn(t * 0.05), 1820 - 610 * sm(0.62, 0.86, u)], clasp = sm(0.84, 0.9, u);
+  const clasp = sm(0.82, 0.88, u); p = [p[0] + 8 * sn(t * 0.07) * (1 - clasp), p[1] + 6 * sn(t * 0.09) * (1 - clasp)];
+  const mitt: V2 = [740 + 260 * sm(0.5, 0.9, u), 1180 - 60 * u + 20 * sn(t * 0.04)];
+  const wrX = p[0] + 13 * HS; // Billy's forearm runs up through Tommy's closing fingers
+  const bh: V2 = [wrX + 6 * sn(t * 0.05) * (1 - clasp), 1900 - 760 * sm(0.62, 0.84, u) - 30 * sm(0.88, 1, u)], bWrist = bh[1];
   const sk: V2 = [620 - 140 * u, 760 + 1200 * sm(0, 0.75, u)];
-  const elbow: V2 = [hx + (p[0] - hx) * 0.35 + 60, top + (p[1] - top) * 0.5];
-  return <g><Cam u={u} t={t} k={[[0, 540, 960, 1.0], [0.7, 550, 1000, 1.05], [1, 560, 1120, 1.3]]} bg={<Under t={t} hx={hx} top={top} />}>
+  // the arm: shoulder at the hole, elbow, wrist p; while searching the hand points down, at the grab it turns to face the wrist
+  const ang = 90 * (1 - clasp) + 10 * clasp, elbow: V2 = [hx + (p[0] - hx) * 0.3 - 40 * clasp, top + (p[1] - top) * 0.55 - 60 * clasp];
+  const fa: V2 = [p[0] - Math.cos((ang * Math.PI) / 180) * 30, p[1] - Math.sin((ang * Math.PI) / 180) * 30];
+  const tArm = `M${hx} ${top - 60} Q ${elbow[0]} ${elbow[1]} ${fa[0]} ${fa[1]}`, bArm = `M${bh[0] + 20} 2300 Q ${bh[0] + 24} ${bWrist + 400} ${bh[0]} ${bWrist + 110}`;
+  const tHand = (part: "back" | "front") => <g transform={`translate(${p[0]} ${p[1]}) rotate(${ang}) scale(${HS})`}><InkHand grip={clasp > 0.5 ? "hold" : "open"} part={clasp > 0.5 ? part : "all"} /></g>;
+  return <g><Cam u={u} t={t} k={[[0, 540, 960, 1.0], [0.7, 540, 1000, 1.05], [1, 520, 1120, 1.35]]} bg={<Under t={t} hx={hx} top={top} />}>
       {/* the skate sinking into the dark: the lake keeps it */}
       <g transform={`translate(${sk[0]} ${sk[1]})`} opacity={1 - sm(0.55, 0.8, u)}><Skate s={0.9} rust={0} r={-40 + 60 * u} wet={1} /></g>
       <Bubbles x={hx} y={top + 300} t={t} n={8} k={0.7} />
       {/* Billy's empty mitten drifting past */}
       <g transform={`translate(${mitt[0]} ${mitt[1]}) rotate(${40 + 30 * sn(t * 0.03)}) scale(5)`} opacity={1 - sm(0.8, 0.95, u)}><InkHand grip="open" c={BILLY.wear!.hatC} /></g>
-      {/* Billy's bare hand rising from below */}
-      <path d={`M${bh[0] + 30} 2300 Q ${bh[0] + 40} ${bh[1] + 300} ${bh[0]} ${bh[1] + 60}`} stroke={ink} strokeWidth={70} strokeLinecap="round" fill="none" /><path d={`M${bh[0] + 30} 2300 Q ${bh[0] + 40} ${bh[1] + 300} ${bh[0]} ${bh[1] + 60}`} stroke={BILLY.wear!.c} strokeWidth={58} strokeLinecap="round" fill="none" opacity={0.85} />
-      <g transform={`translate(${bh[0]} ${bh[1]}) rotate(-90) scale(5.2)`}><InkHand grip={clasp > 0.5 ? "fist" : "open"} /></g>
-      <Bubbles x={bh[0]} y={bh[1]} t={t + 40} n={6} k={sm(0.62, 0.7, u)} />
-      {/* Tommy's arm: coat sleeve from the hole, down to the searching hand */}
-      <path d={`M${hx} ${top - 60} Q ${elbow[0]} ${elbow[1]} ${p[0]} ${p[1] - 70}`} stroke={ink} strokeWidth={84} strokeLinecap="round" fill="none" /><path d={`M${hx} ${top - 60} Q ${elbow[0]} ${elbow[1]} ${p[0]} ${p[1] - 70}`} stroke={TOMMY.wear!.c} strokeWidth={72} strokeLinecap="round" fill="none" />
-      <g transform={`translate(${p[0]} ${p[1]}) rotate(90) scale(5.4)`}><InkHand grip={clasp > 0.5 || grabM > 0.5 ? "fist" : "open"} /></g>
+      {/* Tommy's coat sleeve + the back of his hand (palm, thumb) */}
+      <path d={tArm} stroke={ink} strokeWidth={84} strokeLinecap="round" fill="none" /><path d={tArm} stroke={TOMMY.wear!.c} strokeWidth={72} strokeLinecap="round" fill="none" />
+      <path d={`M${fa[0]} ${fa[1]} L ${p[0]} ${p[1]}`} stroke={ink} strokeWidth={50} strokeLinecap="round" /><path d={`M${fa[0]} ${fa[1]} L ${p[0]} ${p[1]}`} stroke={INKC.paper} strokeWidth={40} strokeLinecap="round" />
+      {tHand("back")}
+      {/* Billy's arm from below: plaid sleeve, then the bare wrist, his hand reaching up (it closes on Tommy's sleeve when caught) */}
+      <path d={bArm} stroke={ink} strokeWidth={70} strokeLinecap="round" fill="none" /><path d={bArm} stroke={BILLY.wear!.c} strokeWidth={58} strokeLinecap="round" fill="none" />
+      <path d={`M${bh[0]} ${bWrist + 120} L ${bh[0]} ${bWrist}`} stroke={ink} strokeWidth={54} strokeLinecap="round" /><path d={`M${bh[0]} ${bWrist + 120} L ${bh[0]} ${bWrist}`} stroke={INKC.paper} strokeWidth={44} strokeLinecap="round" />
+      <g transform={`translate(${bh[0]} ${bWrist - 30}) rotate(-90) scale(${HS})`}><InkHand grip={clasp > 0.5 ? "fist" : "open"} /></g>
+      {/* Tommy's fingers wrap round in front of Billy's wrist */}
+      {clasp > 0.5 && tHand("front")}
+      <Bubbles x={bh[0]} y={bWrist} t={t + 40} n={6} k={sm(0.62, 0.7, u)} />
     </Cam>
     <g opacity={0.35}><Counter n={9} pop={0} /></g></g>; };
 
 // 10. close on Tommy, face at the water: his eyes snap open (22.5-24.4 s)
-const S10: React.FC<ShotP> = ({ t, u }) => { const g = g0(9, t), x = tommyX(g) + 40;
+const S10: React.FC<ShotP> = ({ t, u }) => { const g = g0(9, t), x = tommyX(g);
   return <g><Cam u={u} t={t} k={[[0, x + 300, G - 70, 2.6], [1, x + 300, G - 80, 2.9]]} bg={<Lake G={G} t={t} />}>
       <HoleBack x={HX} y={G} w={HWD} t={t} />
       <Prone id="tom10" x={x} y={G} s={CS} t={t} kit={TOMMY} keys={[[0, "strain"], [0.3 * 112, "determined"]]} skates="L" reach={1} up={40} gripR="fist" talk={tk(u, t, 0.35, 0.8)} />
@@ -194,21 +209,28 @@ const S10: React.FC<ShotP> = ({ t, u }) => { const g = g0(9, t), x = tommyX(g) +
     </Cam>
     <Line u={u} at={0.34} y={420} lines={["GOT YOU."]} s={1.3} c={SH.amberHi} /></g>; };
 
-// Billy pulled out on his back (nearer the camera than the chain), arms up to Tommy's hands, face up: tired, then relieved
-const BillyBack: React.FC<{ t: number; hand: V2 }> = ({ t, hand }) => { const s = CS, X = hand[0] + 150, Y = G + 50 - 20 * s;
-  const w = (p: V2): V2 => [-(p[1] - Y) / s, (p[0] - X) / s]; // world -> body for a figure rotated -90 (lying on its back, head to -x)
-  const pose: InkPose = { lean: 0, tilt: -8 + 3 * sn(t * 0.07), hipY: 0, hipX: 0, footR: [0, 0], footL: [6, -4], tR: w(hand), tL: w([hand[0] + 6, hand[1] + 4]) };
-  return <g transform={`translate(${X} ${Y}) rotate(-90)`}><Ink id="bil11" x={0} y={0} s={s} t={t} kit={BILLY} pose={pose} {...face(t, [[0, "exhausted"], [140, "relief"]], 5)} look={[2, -6]} gripR="fist" gripL="fist" shadow={false} wind={0} /></g>; };
-// 11. DROP: "PULL!" The chain heaves back on every beat; Billy comes up out of the water and slides out with them (24.4-29.1 s)
-const S11: React.FC<ShotP> = ({ t, u }) => { const g = g0(10, t), [hx, hy] = proneHand(tommyX(g), G, CS), rise = sm(0.02, 0.2, u), out = sm(0.18, 0.3, u);
-    return <g><Cam u={u} t={t} k={[0, 0.3, 0.6, 1].map((q) => [q, Math.min(1520, handX(24.375 + q * 4.6875) + 130), 1170, 1.45 - 0.25 * q] as [number, number, number, number])} jolt={0.15} bg={<Lake G={G} t={t} />}>
+// 11. DROP: "PULL!" Billy's hands never leave Tommy's: as the chain hauls back, he comes up from upright in the water, over the
+// edge onto his chest, and slides out across the ice with them (24.4-29.1 s)
+// Billy hauled out by both wrists: e 0 = upright in the water (chin at the surface), 1 = flat on his chest on the ice, a little nearer
+// the camera than Tommy so their heads never overlap; his hands are solved onto Tommy's hands every frame (no gap, no jump)
+const BillyHaul: React.FC<{ t: number; hand: V2; e: number }> = ({ t, hand, e }) => { const s = CS, X = hand[0] + 30 + 116 * e, Y = G + 158 - 118 * e, ph = (90 * e * Math.PI) / 180;
+  const toBody = (p: V2): V2 => { const dx = p[0] - X, dy = p[1] - Y, lx = dx * Math.cos(ph) - dy * Math.sin(ph), ly = dx * Math.sin(ph) + dy * Math.cos(ph); return [-lx / s - 6, ly / s + 4]; };
+  const kick = (1 - e) * 10 * sn(t * 0.35), pose: InkPose = { lean: 0, tilt: 14 * e + 3 * sn(t * 0.1), hipY: 0, hipX: 0, footR: [kick, 0], footL: [6 - kick, -4], tR: toBody(hand), tL: toBody([hand[0] + 6, hand[1] + 4]) };
+  return <g transform={`translate(${X} ${Y}) rotate(${-90 * e})`}><Ink id="bil11" x={0} y={0} s={s} t={t} flip kit={BILLY} pose={pose} {...face(t, [[0, "strain"], [150, "exhausted"]], 5)} look={[-6, -4]} gripR="fist" gripL="fist" shadow={false} wind={0} /></g>; };
+const S11: React.FC<ShotP> = ({ t, u }) => { const g = g0(10, t), [hx, hy] = proneHand(tommyX(g), G, CS), e = sm(0.03, 0.5, u), WL = G + 38;
+  const cam: [number, number, number, number][] = [0, 0.25, 0.5, 0.75, 1].map((q) => [q, Math.min(1560, handX(24.375 + q * 4.6875) + 170), 1170, 1.45 - 0.22 * q]);
+  return <g><Cam u={u} t={t} k={cam} jolt={0.1 * (1 - e)} bg={<Lake G={G} t={t} />}>
+      {/* Billy is cut at the water line only while he is inside the hole (the front half of it, nearer the camera than the chain) */}
+      <defs><clipPath id="s11clip"><rect x={-3000} y={-3000} width={8000} height={3000 + WL} /><rect x={-3000} y={WL - 1} width={3000 + HX - HWD - 6} height={3000} /></clipPath></defs>
       <Cracks x={HX} y={G + 6} k={1} len={420} seed={2} />
       <HoleBack x={HX} y={G} w={HWD} t={t} />
-      {out < 0.5 && <BillyIn t={t} depth={260 - 160 * rise} hand={[hx + 6, hy + 4]} keys={[[0, "pain"]]} />}
-      <HoleFront x={HX} y={G} w={HWD} t={t} splash={sm(0.02, 0.35, u)} />
+      <IceChunks x={HX} y={G + 4} w={HWD} t={t} k={1} />
+      <HoleFront x={HX} y={G} w={HWD} t={t} splash={sm(0.0, 0.4, u)} />
+      {u > 0.2 && <Bubbles x={HX - 30} y={G + 20} t={t} n={4} k={1 - sm(0.4, 0.7, u)} />}
       <TommyProne g={g} t={t} skate={false} keys={[[0, "strain"], [0.7 * 281, "relief"]]} heave={1} />
       <Chain g={g} t={t} heave={1} />
-      {out >= 0.5 && <BillyBack t={t} hand={[hx, hy]} />}
+      <g clipPath="url(#s11clip)"><BillyHaul t={t} hand={[hx, hy]} e={e} /></g>
+      {e < 0.5 && <path d={`M${HX - HWD + 10} ${WL} Q ${HX - 60} ${WL + 6 + 3 * sn(t * 0.2)} ${HX + 40} ${WL}`} stroke="#9EC2E8" strokeWidth={4} fill="none" opacity={0.8 * (1 - e * 2)} />}
     </Cam>
     <Line u={u} at={0.0} out={0.45} y={360} lines={["PULL!"]} s={1.8} /></g>; };
 
