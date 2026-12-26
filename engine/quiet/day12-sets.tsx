@@ -149,7 +149,7 @@ export const CorridorLight12: React.FC<{ f?: number }> = ({ f = 0 }) => (
 export const RIM12 = { rim: "#ff7fc2", shade: "#1a1424" }, RIM12C = { rim: "#7fe0ff", shade: "#141a24" };
 
 /* ---------------- 2) the hospital room (the flashback), warm ---------------- */
-export const F_HR12 = 1600, BED12 = 1210;          // floor, mattress top
+export const F_HR12 = 1600, BED12 = 1600 - 190;    // floor, mattress top (0.68 m: real hospital-bed height, owner rule: real scale)
 export const SetHospital12: React.FC<P & { flat?: number }> = ({ f = 0, id = "h12", flat = 0 }) => {
   const F = F_HR12;
   const beat = (i: number) => { const ph = (i + Math.floor(f / 2)) % 16; return flat > 0.5 ? 0 : ph === 7 ? -34 : ph === 8 ? 18 : 0; };

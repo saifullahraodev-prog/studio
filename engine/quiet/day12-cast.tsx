@@ -59,24 +59,26 @@ const Beard: React.FC = () => (
   </g>
 );
 
-type FigP = { x: number; y: number; s?: number; flip?: boolean; lean?: number; tilt?: number; face?: Face12; armF?: Arm; armB?: Arm; holdF?: React.ReactNode; holdB?: React.ReactNode; holdM?: React.ReactNode; legsCustom?: React.ComponentProps<typeof Stick>["legsCustom"]; legs?: React.ComponentProps<typeof Stick>["legs"]; footRoll?: boolean; eye?: Eye; dim?: number; blood?: number };
+type FigP = { x: number; y: number; s?: number; flip?: boolean; lean?: number; tilt?: number; face?: Face12; armF?: Arm; armB?: Arm; holdF?: React.ReactNode; holdB?: React.ReactNode; holdM?: React.ReactNode; legsCustom?: React.ComponentProps<typeof Stick>["legsCustom"]; legs?: React.ComponentProps<typeof Stick>["legs"]; footRoll?: boolean; eye?: Eye; dim?: number; blood?: number; tear?: number };
 const offOf = (p: FigP) => (p.legsCustom as { off?: number } | undefined)?.off ?? (p.legs === "sit" ? 105 : 0);
 /** a small red mark (a hit): a splash on the chest */
 export const Hit12: React.FC<{ o?: number; at?: P }> = ({ o = 1, at = [10, -330] }) => o > 0 ? <g opacity={o}><path d={`M${at[0] - 10},${at[1] - 6} q8,-12 18,-2 q10,8 2,16 q-10,8 -18,0 q-8,-6 -2,-14 Z`} fill={BLOOD12} stroke={INK} strokeWidth={2} /><circle cx={at[0] + 16} cy={at[1] + 14} r={3.5} fill={BLOOD12} /></g> : null;
 
-export const Hero12: React.FC<FigP & { beard?: "full" | "stubble" | "none" }> = ({ face = "cold", blood = 0, beard = "full", ...p }) => {
-  const f = FACE[face];
+export const Hero12: React.FC<FigP & { beard?: "full" | "stubble" | "none"; tie?: boolean }> = ({ face = "cold", blood = 0, beard = "full", tie = true, tear = 0, ...p }) => {
+  const f = FACE[face], ty = -432 + 18 * tear;
   return (
     <g>
       <Stick {...p} look={HERO12} hairD={HAIR_WICK} eye={p.eye ?? f.eye} brow={f.brow}
         holdM={<g>{/* dark shirt V, black tie, lapels */}
           <path d="M-10,-386 L10,-344 L26,-386 Z" fill="#33343b" stroke={INK} strokeWidth={2.4} strokeLinejoin="round" />
-          <path d="M9,-380 L6,-366 L12,-310 L18,-366 L14,-380 Z" fill="#08080a" stroke={INK} strokeWidth={1.6} strokeLinejoin="round" />
+          {tie ? <path d="M9,-380 L6,-366 L12,-310 L18,-366 L14,-380 Z" fill="#08080a" stroke={INK} strokeWidth={1.6} strokeLinejoin="round" /> : <path d="M2,-384 L10,-366 L20,-384" stroke="#eeeef2" strokeWidth={3} fill="none" strokeLinejoin="round" />}
           <path d="M-12,-386 L4,-340 M28,-386 L16,-340" stroke="#2c2d33" strokeWidth={4} strokeLinecap="round" />
           <Hit12 o={blood} at={[-6, -318]} />{p.holdM}</g>} />
       <OnHead x={p.x} y={p.y} s={p.s} flip={p.flip} lean={p.lean} tilt={p.tilt} off={offOf(p)}>
         {beard === "full" ? <Beard /> : beard === "stubble" ? <Stubble /> : null}<Mouth face={face} />
         <path d={STRAND} stroke="#1d1a1f" strokeWidth={5} fill="none" strokeLinecap="round" />
+        {tear > 0 && <g opacity={Math.min(1, tear * 4)}><path d={`M44,-434 L44,${ty - 6}`} stroke="#bfe6ff" strokeWidth={3} opacity={0.6} strokeLinecap="round" />
+          <path d={`M44,${ty - 9} Q49,${ty} 44,${ty + 4} Q39,${ty} 44,${ty - 9} Z`} fill="#dff3ff" stroke="#7fb8dc" strokeWidth={1.5} /></g>}
       </OnHead>
     </g>
   );
