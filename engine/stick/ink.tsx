@@ -77,6 +77,9 @@ export const FACES = {
   pray: FN({ lid: 1, slant: -0.75, brow: 2, arc: 2, w: 8, smile: -0.2, tilt: 7 }),
   guilt: FN({ lid: 0.36, slant: -1, brow: 1, arc: 1, w: 10, smile: -0.7, tilt: 10, side: -3 }),
   relief: FN({ lid: 0.24, slant: -0.85, brow: 5, arc: 5, w: 11, smile: -0.05, open: 0.32, tilt: 4 }),
+  // Grampsake (2026-12-27): quiet emotional smiles, never comedic. warm = soft closed smile; moved = eyes heavy, small brave smile
+  warm: FN({ lid: 0.22, brow: 3, arc: 4, w: 12, smile: 0.6, open: 0, tilt: 3 }),
+  moved: FN({ lid: 0.34, slant: -0.7, brow: 3, arc: 3, w: 11, smile: 0.32, open: 0, tilt: 7 }),
 } satisfies Record<string, FaceN>;
 export type InkExpr = keyof typeof FACES;
 export const mixF = (a: FaceN, b: FaceN, k: number): FaceN => { const o = { ...a }; (Object.keys(a) as (keyof FaceN)[]).forEach((q) => { o[q] = a[q] + (b[q] - a[q]) * k; }); return o; };

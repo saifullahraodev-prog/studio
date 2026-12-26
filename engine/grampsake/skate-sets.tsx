@@ -27,30 +27,37 @@ export const CHAIN: InkKit[] = [
 export const GRANDPA_BILLY = K({ hair: "none", wear: { style: "cardigan", c: "#4F7A5A", inner: "#EFE8D8", pants: "#4B4A52", shoe: "#3A2C22" } });
 export const PROLONE = 345; // how far ahead of a prone child's feet its hands reach (body units): the chain spacing
 
-// ---------- the old skate (hero object): leather boot, laces, rusty blade. Origin = the boot collar (where the hand holds it) ----------
+// ---------- the old skate (hero object): 1960s leather boot, criss-cross laces, heel, steel blade on two posts.
+// Origin = the top of the boot collar (where a hand holds it hanging); the toe points +x. HEEL = where a hand grips it to hold it out.
+export const SKATE_HEEL: V2 = [-30, 104];
 export const Skate: React.FC<{ s?: number; rust?: number; lace?: number; r?: number; wet?: number }> = ({ s = 1, rust = 1, lace = 0, r = 0, wet = 0 }) => {
-  const boot = rust > 0.5 ? "#6A4A34" : "#3A2C22", hi = rust > 0.5 ? "#8A6448" : "#5A4636", steel = rust > 0.5 ? "#9A8A78" : "#D8DEE8";
+  const old = rust > 0.5, boot = old ? "#6E4E36" : "#3E2E24", hi = old ? "#8E6A4C" : "#5E4838", sole = old ? "#3A2A20" : "#1E1612", steel = old ? "#A8998A" : "#DCE2EA";
   return <g transform={`rotate(${r}) scale(${s})`} strokeLinejoin="round" strokeLinecap="round">
-    {/* the loose lace end, swinging */}
-    <path d={`M8 6 Q ${14 + lace * 10} 60 ${4 + lace * 26} 110`} fill="none" stroke={ink} strokeWidth={7} /><path d={`M8 6 Q ${14 + lace * 10} 60 ${4 + lace * 26} 110`} fill="none" stroke="#E9DFC8" strokeWidth={3.5} />
-    {/* boot */}
-    <path d="M-34 -6 L 30 -6 L 34 84 Q 70 90 96 108 Q 106 122 92 132 L -40 132 Q -50 120 -46 96 Z" fill={boot} stroke={ink} strokeWidth={6} />
-    <path d="M-30 4 Q 0 0 28 4" fill="none" stroke={hi} strokeWidth={5} />
-    {[22, 40, 58, 76].map((y) => <path key={y} d={`M-8 ${y} L 24 ${y + 6} M-8 ${y + 6} L 24 ${y}`} stroke="#E9DFC8" strokeWidth={3} />)}
-    <path d="M-40 118 L 98 118" stroke={ink} strokeWidth={4} opacity={0.4} />
-    {/* blade + posts */}
-    <path d="M-28 132 V 148 M 70 132 V 148" stroke={ink} strokeWidth={9} /><path d="M-28 132 V 148 M 70 132 V 148" stroke={steel} strokeWidth={4.5} />
-    <path d="M-52 150 L 104 150 Q 122 150 120 136" fill="none" stroke={ink} strokeWidth={11} /><path d="M-52 150 L 104 150 Q 122 150 120 136" fill="none" stroke={steel} strokeWidth={6} />
-    {rust > 0.5 && [[-30, 150], [10, 151], [52, 150], [86, 150]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={3 + (i % 2)} fill="#A0602E" opacity={0.85} />)}
-    {wet > 0 && <path d="M-36 30 Q -38 70 -34 110 M 40 96 Q 60 100 80 110" fill="none" stroke="#DDEBFA" strokeWidth={4} opacity={0.6 * wet} />}
+    {/* boot: tall collar, rounded toe, thick sole + heel */}
+    <path d="M-30 0 Q -2 -6 26 0 L 30 62 Q 62 70 90 88 Q 106 100 102 116 L 100 122 L -36 122 Q -42 60 -30 0 Z" fill={boot} stroke={ink} strokeWidth={5} />
+    <path d="M2 -12 Q 14 -18 24 -10 L 26 4 L 2 4 Z" fill={hi} stroke={ink} strokeWidth={4} />
+    <path d="M-26 6 Q 0 2 24 6" fill="none" stroke={hi} strokeWidth={4} />
+    <path d="M-24 40 Q -26 80 -20 112" fill="none" stroke={hi} strokeWidth={4} opacity={0.6} />
+    <path d="M-38 116 H 101 V 126 H -38 Z" fill={sole} stroke={ink} strokeWidth={4} />
+    {/* laces: eyelets up the front, criss-cross */}
+    {[12, 26, 40, 54].map((y, i) => <g key={y}><circle cx={6} cy={y} r={2.4} fill="#E9DFC8" /><circle cx={26 + i * 0.5} cy={y + 2} r={2.4} fill="#E9DFC8" />
+      <path d={`M6 ${y} L ${26 + i * 0.5} ${y + 16} M ${26 + i * 0.5} ${y + 2} L 6 ${y + 14}`} stroke="#E9DFC8" strokeWidth={2.2} opacity={0.9} /></g>)}
+    <path d={`M14 4 Q ${18 + lace * 8} 40 ${10 + lace * 22} 84`} fill="none" stroke={ink} strokeWidth={5} /><path d={`M14 4 Q ${18 + lace * 8} 40 ${10 + lace * 22} 84`} fill="none" stroke="#E9DFC8" strokeWidth={2.4} />
+    {/* two posts + the blade, curved up at the toe */}
+    <path d="M-24 126 L -20 142 H -6 L -2 126 M 64 126 L 66 142 H 80 L 84 126" fill={steel} stroke={ink} strokeWidth={4} />
+    <path d="M-44 146 H 104 Q 118 146 116 132" fill="none" stroke={ink} strokeWidth={10} /><path d="M-44 146 H 104 Q 118 146 116 132" fill="none" stroke={steel} strokeWidth={5} />
+    {old && [[-30, 146], [12, 147], [50, 146], [90, 146]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={2.6 + (i % 2)} fill="#9A5A2E" opacity={0.85} />)}
+    {wet > 0 && <path d="M-30 30 Q -32 70 -28 104 M 40 90 Q 60 96 80 104" fill="none" stroke="#DDEBFA" strokeWidth={3} opacity={0.6 * wet} />}
   </g>; };
+// the blade under one of the rig's shoes, in the shoe's own space (ankle point = origin; the shoe runs x -9..23)
+export const BladeArt: React.FC = () => <g strokeLinejoin="round" strokeLinecap="round">
+  <path d="M-4 6 V 13 M 17 6 V 13" stroke={ink} strokeWidth={4} /><path d="M-11 14.5 H 22 Q 27 14.5 26.5 9.5" fill="none" stroke={ink} strokeWidth={5} /><path d="M-11 14.5 H 22 Q 27 14.5 26.5 9.5" fill="none" stroke="#DCE2EA" strokeWidth={2.2} /></g>;
 
 // skate blades under a standing figure's shoes (world space): x, y = the figure's ground point, s = its scale
 export const Blades: React.FC<{ x: number; y: number; s: number; pose: InkPose; flip?: boolean; only?: "R" | "L" }> = ({ x, y, s, pose, flip, only }) => {
   const [aL, aR] = inkAnkles(pose), f = flip ? -1 : 1;
   return <g>{([["L", aL], ["R", aR]] as [string, V2][]).filter(([k]) => !only || only === k).map(([k, a]) => { const bx = x + f * a[0] * s, by = y + a[1] * s;
-    return <g key={k} transform={`translate(${bx} ${by}) scale(${f * s} ${s})`}><path d="M-6 8 V 22 M 30 8 V 22" stroke={ink} strokeWidth={6} /><path d="M-20 24 L 42 24 Q 52 24 50 14" fill="none" stroke={ink} strokeWidth={7} strokeLinecap="round" />
-      <path d="M-20 24 L 42 24 Q 52 24 50 14" fill="none" stroke="#D8DEE8" strokeWidth={3.5} strokeLinecap="round" /></g>; })}</g>; };
+    return <g key={k} transform={`translate(${bx} ${by}) scale(${f * s} ${s})`}><BladeArt /></g>; })}</g>; };
 
 // a child lying flat on the ice, head toward +x (the hole), arms reaching ahead, toes dug in. (x, y) = where the FEET are on the ice line.
 // reach 0..1 (hands at the chest -> fully ahead), up = head lifted to look ahead (deg), crawl = arms working, skates = blades on the boots
@@ -65,8 +72,7 @@ export const Prone: React.FC<{ id: string; x: number; y: number; s: number; t: n
   const pose: InkPose = { lean: (1 - e) * 14 + e * (-2 + br * 0.3 - heave * 3), tilt: -up * e + 4 * sn(t * 0.05 + ph), hipY: (1 - e) * 4, hipX: 0,
     footR: L([16, 0], [0, heave * 8]), footL: L([-14, 0], [6, -4 + heave * 6]), tR: L([96, -230], lyR), tL: L([80, -214], lyL) };
   const [aL, aR] = inkAnkles(pose);
-  const blade = (a: V2, k: string) => <g key={k} transform={`translate(${f * a[0] * s} ${a[1] * s}) scale(${f * s} ${s})`}><path d="M-6 8 V 22 M 30 8 V 22" stroke={ink} strokeWidth={6} />
-    <path d="M-20 24 L 42 24 Q 52 24 50 14" fill="none" stroke={ink} strokeWidth={7} strokeLinecap="round" /><path d="M-20 24 L 42 24 Q 52 24 50 14" fill="none" stroke="#D8DEE8" strokeWidth={3.5} strokeLinecap="round" /></g>;
+  const blade = (a: V2, k: string) => <g key={k} transform={`translate(${f * a[0] * s} ${a[1] * s}) scale(${f * s} ${s})`}><BladeArt /></g>;
   return <g transform={`translate(${x} ${y - 40 * s * e}) rotate(${f * 90 * e})`}>
     <Ink id={id} x={0} y={0} s={s} t={t} kit={kit} flip={flip} pose={pose} {...fc(t, keys, ph)} talk={talk} look={look} gripR={gripR} gripL={gripL} shadow={false} wind={0} hold={hold} />
     {skates !== "none" && blade(aL, "l")}{skates === "both" && blade(aR, "r")}
