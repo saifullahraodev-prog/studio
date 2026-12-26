@@ -46,12 +46,14 @@ Cuts are in half bars (1 unit = 0.9375 s). Total 51 units = **47.8 s**.
 | 9 | 5 | 0:17.8 | Under the ice: Tommy's arm plunges in and searches; the skate sinks away into the dark; a mitten (empty)... then a hand | | muffled under water |
 | 10 | 2 | 0:22.5 | Close: Tommy's eyes snap open | **"GOT YOU."** | |
 | 11 | 5 | 0:24.4 | DROP. The whole chain heaves back on every beat; Billy bursts out of the water and is pulled out on his back | **"PULL!"** | heave grunts, water, skates scraping |
-| 12 | 3 | 0:29.1 | The shore: coats around Billy, nine kids cheering, Tommy + Billy laughing through chattering teeth | | cheering kids |
+| 12 | 3 | 0:29.1 | The shore, quiet: Billy on a fallen log in a borrowed coat, shivering; Tommy (one skate gone) takes his hand; the kids stand round, out of breath, relieved | **"NINE KIDS. ONE CHAIN."** | breathing, wind |
 | 13 | 3 | 0:31.9 | Two flashes: Tommy best man at Billy's wedding / their two kids holding hands | | |
 | 14 | 4 | 0:34.7 | Present. Grandpa: **"THAT BOY WAS BILLY."** Kid, slowly: **"...GRANDPA BILLY?!"** | | |
 | 15 | 3 | 0:38.4 | GRANDPA BILLY (tag) in the doorway with two mugs, grinning | **"TELLING THE LAKE STORY AGAIN?"** | door, mugs clink |
-| 16 | 4 | 0:41.25 | Billy sits on the armrest, the two old men clink mugs, the kid looks from one to the other | | laughing |
+| 16 | 4 | 0:41.25 | Quiet: Grandpa Billy stands by the armchair, a hand on its arm; grandpa holds his mug; the kid looks from one to the other | | room tone |
 | 17 | 3 | 0:45.0 | End: the kid holds up the skate (frame-0 framing), a grandpa each side | **"NINE KIDS. ONE CHAIN."** / amber: **"AND THAT'S WHY YOU'RE HERE."** | warm room |
+
+Tone (owner 2026-12-27): emotional and sincere, never comedic: no laughing faces, quiet warm smiles (faces `warm` / `moved`).
 
 ## Characters (kits in `engine/grampsake/kit.tsx`, new ones marked *)
 - **GRANDPA (Tommy, old):** the Grampsake GRANDPA (white hair, stache, glasses, brown cardigan).
