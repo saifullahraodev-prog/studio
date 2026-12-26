@@ -1001,3 +1001,9 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
 ## 2026-12-26: Channel 4 renamed to **Grampsake** (@Grampsake)
 - "Still Here" was taken. ~115 names checked on YouTube (handle free + no lookalike channel) and the web; Grampsake had zero matches.
 - Folders now docs/grampsake, engine/grampsake, tools/grampsake-brand.mjs. Brand art re-rendered with the new wordmark.
+
+
+## 2026-12-26 Grampsake Short #1 "Pocket watch": APPROVED by owner for upload
+- Final: `videos/2026-12-26-gs-pocket-watch/out/grampsake-01-pocket-watch-1080p60.mp4` (1080x1920, 60 fps, 56.25 s), v3 = real CC0 sounds (BigSoundBank), grandpa arm fix.
+- Music is NOT in the file: owner adds ELECTROSOULS in YouTube's Shorts editor from 0:05.7 (cuts are timed to its 128 BPM grid, `engine/grampsake/beat.ts`).
+- Upload text: `videos/2026-12-26-gs-pocket-watch/script.md` (## Upload).

@@ -1,6 +1,6 @@
 # Grampsake Short #1: "Grandpa stopped this watch on purpose..."
 
-Status: **APPROVED by owner 2026-12-26** ("script is ok"). Storyboard v1 in `storyboard/` (timed to the music, waiting for owner check). Story S1 from `docs/grampsake/idea-bank.md`, picked by the owner.
+Status: **APPROVED by owner 2026-12-26** ("script is ok"). Final video v3 APPROVED for upload 2026-12-26 (`out/grampsake-01-pocket-watch-1080p60.mp4`). Story S1 from `docs/grampsake/idea-bank.md`, picked by the owner.
 Type: **STORY** (made-up family). Description says "A short animated story." No real names, but the setting is a real, plausible one
 (US infantry, Ardennes forest, winter 1944): olive uniforms, M1 helmets, snow, flares. Pocket watches were common then.
 
