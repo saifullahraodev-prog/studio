@@ -9,7 +9,7 @@ import { SideCam } from "./day10-sets";
 import { Lit10 } from "./day10-keys";
 import { runCycle, runStride } from "./day04-cast";
 import { walk } from "./people";
-import { SetCorridor12, CorridorLight12, F12, RIM12, SetHospital12, HospLook12, F_HR12, BED12, PENCIL12, Pencil12 } from "./day12-sets";
+import { SetCorridor12, CorridorLight12, F12, RIM12, SetHospital12, HospLook12, F_HR12, BED12, PENCIL12, Pencil12, DESK_TOP12 } from "./day12-sets";
 import { Hero12, Guard12, Runner12, Wife12, Pistol12, Collar12, Puppy12, PuppyBox12, AIM1_F, AIM1_B, BLOOD12 } from "./day12-cast";
 
 type P = [number, number]; type Arm = [P, P]; type Legs = { F: [P, P]; B: [P, P]; off: number }; type Cam = { s: number; cx: number; cy: number };
@@ -582,6 +582,131 @@ const BreakShot12: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
+/* ================= the pencil fight (5 bars = 9.375 s; owner plan 2026-12-26). Hard cuts to a close-up on every hit =================
+   G1  0.35 swings, he ducks; 0.75 pencil into the foot [close]; 1.45 punch to the throat [close]; drops
+   G2  2.4 grabs his arm; 2.9 pencil into the forearm [close]; 3.5 knee to the gut; 3.9 elbow down [close]; drops
+   G3  5.0 a knife; 5.4 lunges, he sidesteps; 5.7 pins the hand to the desk, 5.85 pencil through it [close]; 6.6 head into the desk; slides down
+   7.4 he breathes; 7.9 drops the bloody pencil; 8.4 turns and looks down the corridor: the runner, at the window                       */
+export const PENCIL12_S = 9.375;
+const PencilShot12: React.FC<{ f: number }> = ({ f }) => {
+  const T = f / 30;
+  const cl = (a: Cam, b: Cam, k: number): Cam => ({ s: lerp(a.s, b.s, k), cx: lerp(a.cx, b.cx, k), cy: lerp(a.cy, b.cy, k) });
+  const armTo = (hb: P, sh: P = [8, -372]): Arm => { const d: P = [hb[0] - sh[0], hb[1] - sh[1]], L = Math.hypot(d[0], d[1]), R = Math.min(L, 165); const h: P = [sh[0] + (d[0] / (L || 1)) * R, sh[1] + (d[1] / (L || 1)) * R]; return [[(sh[0] + h[0]) / 2 + 8, (sh[1] + h[1]) / 2 + 28], h]; };
+  const toB = (w: P, x: number, flip: boolean, lean: number, off: number): P => { const v: P = [(flip ? -1 : 1) * (w[0] - x), w[1] - F12 - off + 214]; const a = (-lean * Math.PI) / 180; return [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a) - 214]; };
+  const toW = (b: P, x: number, flip: boolean, lean: number, off: number): P => { const v: P = [b[0], b[1] + 214]; const a = (lean * Math.PI) / 180; const r: P = [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a) - 214]; return [x + (flip ? -1 : 1) * r[0], F12 + off + r[1]]; };
+  const CROUCH: Legs = { F: [[80, -120], [40, -40]], B: [[-50, -90], [-60, -10]], off: 110 };
+  const KNEE_UP: Legs = { F: [[70, -190], [90, -130]], B: [[-6, -106], [-12, 4]], off: 0 };
+  // ---------- him (faces -x, toward the door, until 8.4)
+  let hx = 2900, lean = 0, legs: Legs = STAND, face: "fury" | "cold" = "fury", aB: Arm = [[-20, -320], [-40, -260]], pen: P | null = null, penR = -90, hFlip = true;
+  const G1X = 2660, g1c = crumple(T, 1.5, -1);
+  const g1Foot: P = [G1X + 22, F12 - 8], g1Neck: P = [G1X + 8, F12 - 392];
+  const G2X = T < 2.4 ? 2380 : Math.min(2650, 2380 + 900 * (T - 2.4) + 0), g2Down = sm(seg(T, 3.95, 4.5));
+  const g2Arm: P = [2770, F12 - 330];
+  const G3X = T < 5.0 ? 2300 : Math.min(2760, 2300 + 1100 * (T - 5.0));
+  const deskHand: P = [2905, DESK_TOP12 - 8];
+  let hand: P = [hx - 50, F12 - 300];
+  if (T < 0.5) { lean = 6; hand = [hx - 40, F12 - 330]; }
+  else if (T < 1.3) { const d = sm(seg(T, 0.45, 0.6)); legs = ll(STAND, CROUCH, d); lean = 46 * d; hx = lerp(2900, 2800, sm(seg(T, 0.55, 0.72)));
+    hand = lp([hx - 60, F12 - 300], [g1Foot[0], g1Foot[1] - 50], sm(seg(T, 0.62, 0.76))); }
+  else if (T < 2.3) { const u = sm(seg(T, 1.3, 1.42)); legs = ll(CROUCH, STAND, u); lean = lerp(46, 12, u); hx = lerp(2800, 2830, u);
+    hand = [hx - 40, F12 - 320]; const p = sm(seg(T, 1.36, 1.47)); aB = armTo(toB(lp([hx - 30, F12 - 330], [g1Neck[0] + 30, g1Neck[1]], p), hx, true, lean, 0), [0, -372]); }
+  else if (T < 4.6) { hx = 2830; lean = 4; const st = sm(seg(T, 2.8, 2.92)); hand = lp([hx - 60, F12 - 360], [g2Arm[0] - 30, g2Arm[1] - 26], st);
+    if (T >= 3.35) hand = lp([g2Arm[0] - 30, g2Arm[1] - 26], [hx - 30, F12 - 300], sm(seg(T, 3.35, 3.5)));
+    if (T >= 3.4 && T < 3.8) legs = ll(STAND, KNEE_UP, Math.sin(Math.PI * seg(T, 3.42, 3.72)));
+    if (T >= 3.75) { const e = sm(seg(T, 3.78, 3.92)); lean = 4 + 26 * e * (1 - sm(seg(T, 4.2, 4.5))); aB = [lp([-20, -320], [40, -420], e), lp([-40, -260], [-10, -340], e)]; } }
+  else if (T < 7.4) { face = "cold"; hx = T < 5.45 ? 2830 : T < 7.0 ? lerp(2830, 3020, sm(seg(T, 5.45, 5.65))) : lerp(3020, 2960, sm(seg(T, 7.0, 7.4)));
+    hand = [hx - 40, F12 - 330];
+    if (T >= 5.6) { aB = armTo(toB(lp([hx - 40, F12 - 330], [deskHand[0] - 20, deskHand[1] - 6], sm(seg(T, 5.6, 5.75))), hx, true, lean, 0), [0, -372]); }
+    if (T >= 5.75) { const s = sm(seg(T, 5.78, 5.88)); lean = 20 * s; hand = lp([hx - 40, F12 - 380], [deskHand[0] + 6, deskHand[1] - 26], s); }
+    if (T >= 6.25) { const g = sm(seg(T, 6.25, 6.4)); hand = lp([deskHand[0] + 6, deskHand[1] - 26], [hx - 30, F12 - 320], g); lean = 20 * (1 - g); }
+    if (T >= 6.35 && T < 7.0) { const sl = sm(seg(T, 6.4, 6.6)); lean = 30 * sl * (1 - sm(seg(T, 6.75, 7.0))); aB = armTo(toB([lerp(2830, 2860, sl), lerp(F12 - 420, F12 - 250, sl)], hx, true, lean, 0), [0, -372]); } }
+  else { face = "cold"; hx = 2960; const br = Math.sin((T - 7.4) * 7) * 3; lean = 8 + br;
+    hand = T < 7.9 ? [hx - 40, F12 - 290] : [hx - 40, F12 - 280]; aB = [[-20, -310], [-30, -250]]; if (T >= 8.4) { hFlip = false; lean = 2; } }
+  const footClose = T >= 0.76 && T < 1.3, held = T < 7.9 && !(T >= 5.88 && T < 6.25) && !footClose;
+  pen = held ? hand : null;
+  const off = legs.off;
+  const aF = armTo(toB(hand, hx, hFlip, lean, off));
+  const hW = toW(aF[1], hx, hFlip, lean, off);
+  void penR;
+  // the dropped pencil
+  const dropU = T - 7.9, dropP: P = [hW[0], Math.min(F12 - 6, hW[1] + 900 * Math.max(0, dropU) ** 2)];
+  // ---------- cameras (hard cuts)
+  const M: Cam = { s: 1.3, cx: 2760, cy: F12 - 330 };
+  let cam = M; let tag = "m";
+  if (T >= 0.76 && T < 1.3) { cam = { s: 4.6, cx: g1Foot[0] + 10, cy: g1Foot[1] - 50 }; tag = "c1"; }
+  else if (T >= 1.45 && T < 1.75) { cam = { s: 3.0, cx: G1X + 60, cy: F12 - 400 }; tag = "c2"; }
+  else if (T >= 2.9 && T < 3.35) { cam = { s: 4.2, cx: g2Arm[0] - 10, cy: g2Arm[1] - 20 }; tag = "c3"; }
+  else if (T >= 3.9 && T < 4.25) { cam = { s: 2.6, cx: 2760, cy: F12 - 300 }; tag = "c4"; }
+  else if (T >= 5.85 && T < 6.3) { cam = { s: 4.4, cx: deskHand[0] + 10, cy: deskHand[1] - 30 }; tag = "c5"; }
+  else if (T >= 8.4) { cam = cl({ s: 1.25, cx: 2960, cy: F12 - 330 }, { s: 0.8, cx: 3560, cy: F12 - 330 }, sm(seg(T, 8.5, 9.2))); }
+  const sk = add2(add2(shake(T, 0.77, 10, 0.2), shake(T, 1.47, 14, 0.22)), add2(add2(shake(T, 2.92, 8, 0.2), shake(T, 3.6, 10, 0.2)), add2(shake(T, 3.92, 14, 0.25), shake(T, 6.6, 20, 0.3))));
+  void tag;
+  // ---------- guards
+  // G1: steps in, swings over him, hit in the foot (hops, doubles), throat punch -> crumples back
+  const g1Swing = sm(seg(T, 0.3, 0.55)), g1Hurt = T >= 0.77 && T < 1.5;
+  const g1 = (
+    <g transform={`rotate(${g1c.on ? g1c.rot : 0} ${G1X} ${F12})`}>
+      <LitC id="p1" s={cam.s}><Guard12 x={G1X} y={F12} face={g1c.on ? "pain" : g1Hurt ? "pain" : "fury"} blood={g1c.on ? 0.6 : 0}
+        lean={g1c.on ? g1c.lean : g1Hurt ? 26 : 10 * g1Swing} legsCustom={(g1c.on ? g1c.legs : STAND) as never}
+        armF={g1c.on ? g1c.arms[0] : g1Hurt ? [[40, -300], [70, -200]] : [lp([40, -360], [120, -400], g1Swing), lp([80, -380], [190, -360], g1Swing)]}
+        armB={g1c.on ? g1c.arms[1] : g1Hurt ? [[20, -300], [40, -210]] : [[-30, -330], [-60, -300]]} /></LitC></g>);
+  // G2: runs in, grabs his arm; stabbed in the forearm; kneed (doubles over); elbow -> down on his face
+  const g2Bend = sm(seg(T, 3.55, 3.7)), g2Run = T >= 2.4 && G2X < 2650;
+  const g2 = T >= 2.4 ? (
+    <g transform={`rotate(${84 * g2Down ** 1.5} ${G2X + 30} ${F12})`}>
+      <LitC id="p2" s={cam.s}><Guard12 x={G2X} y={F12} face={T >= 2.92 ? "pain" : "fury"} lean={g2Run ? 8 : 6 + 44 * g2Bend} footRoll={g2Run}
+        legsCustom={(g2Run ? runCycle(T * 3.2, 0.9).legs : g2Down > 0 ? ll(STAND, BUCKLE, Math.min(1, g2Down * 1.6)) : STAND) as never}
+        armF={g2Run ? [[40, -340], [86, -370]] : T < 3.4 ? armTo(toB(g2Arm, G2X, false, 6, 0)) : [[40, -300], [60, -220]]}
+        armB={T >= 3.55 ? [[30, -300], [70, -240]] : [[-30, -330], [-60, -300]]} /></LitC></g>) : <g />;
+  // G3: a knife; lunge; hand pinned to the desk; head into the desk; slides down and falls back
+  const g3Run = T >= 5.0 && G3X < 2760, lunge = sm(seg(T, 5.35, 5.5)), pinned = T >= 5.72, smash = sm(seg(T, 6.42, 6.6)), g3c = crumple(T, 6.95, -1);
+  const g3Lean = g3c.on ? g3c.lean : pinned ? lerp(30, 68, smash) : 10 * lunge;
+  const g3Legs = g3c.on ? g3c.legs : pinned ? ll(STAND, BUCKLE, 0.35 * smash) : g3Run ? (runCycle(T * 3.2, 0.9).legs as Legs) : STAND;
+  const g3 = T >= 5.0 ? (
+    <g transform={`rotate(${g3c.on ? g3c.rot : 0} ${G3X} ${F12})`}>
+      <LitC id="p3" s={cam.s}><Guard12 x={G3X} y={F12} face={T >= 5.88 ? "pain" : "fury"} blood={T >= 6.6 ? 0.8 : 0} lean={g3Lean} footRoll={g3Run} legsCustom={g3Legs as never}
+        armF={g3c.on ? g3c.arms[0] : pinned ? armTo(toB(deskHand, G3X, false, g3Lean, g3Legs.off)) : [lp([40, -340], [90, -370], lunge), lp([80, -330], [190, -360], lunge)]}
+        armB={g3c.on ? g3c.arms[1] : [[-30, -330], [-60, -300]]}
+        holdF={!pinned ? <path d="M0,-4 L46,-2 L52,0 L46,2 L0,4 Z M-18,-5 L0,-5 L0,5 L-18,5 Z" fill="#d9dde4" stroke="#121416" strokeWidth={1.6} transform={`translate(${lerp(80, 190, lunge)} ${lerp(-330, -360, lunge)})`} /> : undefined} /></LitC></g>) : <g />;
+  const knifeDrop = T >= 5.72 && T < 7.0 ? (() => { const u = T - 5.72; return <path d="M0,-4 L46,-2 L52,0 L46,2 L0,4 Z M-18,-5 L0,-5 L0,5 L-18,5 Z" fill="#d9dde4" stroke="#121416" strokeWidth={1.6} transform={`translate(${2930 + 60 * u} ${Math.min(F12 - 6, DESK_TOP12 + 600 * u * u)}) rotate(${Math.min(1, u * 3) * 200})`} />; })() : null;
+  // the pencil stuck in the hand on the desk (while he lets go)
+  const stuck = T >= 5.88 && T < 6.95;
+  return (
+    <Svg>
+      <g transform={`translate(${sk[0]} ${sk[1]})`}>
+        <SideCam {...cam}>
+          <SetCorridor12 f={f + 520} sideOpen={1} pencil={false} />
+          {/* the bodies from the break-free, on the floor */}
+          <g opacity={0.95}>{[2380, 2560].map((x, k) => <g key={k} transform={`rotate(${k ? 86 : -86} ${x} ${F12})`}><LitC id={`pb${k}`} s={cam.s}><Guard12 x={x} y={F12} face="pain" /></LitC></g>)}</g>
+          {/* the runner, far down at the window (seen at the end) */}
+          <LitC id="pr" s={cam.s}><Runner12 x={3900} y={F12} flip face="fear" lean={-6} armF={[[40, -340], [70, -400]]} armB={[[30, -340], [60, -390]]} /></LitC>
+          <Contact x={G1X - 200 * g1c.k3} w={lerp(80, 180, g1c.k3)} />{g1}
+          <Contact x={G2X + 200 * g2Down} w={lerp(80, 180, g2Down)} />{g2}
+          <Contact x={G3X - 200 * g3c.k3} w={lerp(80, 180, g3c.k3)} />{g3}
+          {knifeDrop}
+          <Contact x={hx} w={90} />
+          <LitC id="ph" s={cam.s}><Hero12 x={hx} y={F12} flip={hFlip} face={face} lean={lean} legsCustom={legs as never} armF={aF} armB={aB}
+            holdF={pen ? (() => { const po = T >= 0.7 && T < 1.3 ? -50 : -26; return <g transform={`translate(${aF[1][0]} ${aF[1][1]}) rotate(${-90 - lean})`}><Pencil12 x={po} y={0} /><circle cx={po} cy={0} r={T > 0.8 ? 3.6 : 0} fill={BLOOD12} /></g>; })() : undefined} /></LitC>
+          {/* close-up: the pencil driven into the shoe, his fist on it (sleeve off to the right) */}
+          {footClose && (() => { const dn = sm(seg(T, 0.76, 0.84)), tip: P = [g1Foot[0] + 4, g1Foot[1] - 2 + 8 * dn], top: P = [tip[0], tip[1] - 53];
+            return <g><Pencil12 x={tip[0]} y={tip[1]} r={-90} /><circle cx={tip[0]} cy={tip[1] - 2} r={4} fill={BLOOD12} />
+              <path d={`M${top[0] + 4},${top[1] - 6} L${top[0] + 150},${top[1] - 170}`} stroke="#1e1f24" strokeWidth={26} strokeLinecap="round" />
+              <circle cx={top[0]} cy={top[1] + 4} r={14} fill="#eeeef2" stroke="#121416" strokeWidth={2.4} /></g>; })()}
+          {stuck && <g><Pencil12 x={deskHand[0] + 6} y={deskHand[1] - 4} r={-90} /><circle cx={deskHand[0] + 6} cy={deskHand[1] + 2} r={5} fill={BLOOD12} /></g>}
+          {T >= 7.9 && <g><Pencil12 x={dropP[0]} y={dropP[1]} r={dropP[1] >= F12 - 6 ? -8 : -90 + 300 * dropU} /><circle cx={dropP[0]} cy={dropP[1]} r={3.6} fill={BLOOD12} /></g>}
+          <Spray x={g1Foot[0]} y={g1Foot[1] - 10} t={T} at={0.77} dir={-1} />
+          <Spray x={g1Neck[0]} y={g1Neck[1]} t={T} at={1.47} dir={-1} />
+          <Spray x={g2Arm[0]} y={g2Arm[1]} t={T} at={2.92} dir={-1} />
+          <Spray x={deskHand[0]} y={deskHand[1] - 10} t={T} at={5.88} dir={-1} />
+          <Spray x={2860} y={DESK_TOP12 - 30} t={T} at={6.6} dir={-1} />
+          {T >= 6.6 && T < 6.72 && <g opacity={1 - seg(T, 6.6, 6.72)} stroke="#f4eefc" strokeWidth={4} strokeLinecap="round">{[-70, -20, 30, 80].map((d, k) => <line key={k} x1={2860 + d} y1={DESK_TOP12 - 20} x2={2860 + d * 1.4} y2={DESK_TOP12 - 60 - (k % 2) * 20} />)}</g>}
+        </SideCam>
+      </g>
+      <CorridorLight12 f={f + 520} />
+    </Svg>
+  );
+};
+
 export const D12M: { id: string; frames: number; el: React.FC<{ f: number }> }[] = [
   { id: "hook", frames: Math.round(HOOK12_S * 30), el: HookShot },
   { id: "chase", frames: Math.round(CHASE12_S * 30), el: ChaseShot },
@@ -589,5 +714,6 @@ export const D12M: { id: string; frames: number; el: React.FC<{ f: number }> }[]
   { id: "flash", frames: Math.round(FLASH12_S * 30), el: FlashShot12 },
   { id: "look", frames: Math.round(LOOK12_S * 30), el: LookShot12 },
   { id: "break", frames: Math.round(BREAK12_S * 30), el: BreakShot12 },
+  { id: "pencil", frames: Math.round(PENCIL12_S * 30), el: PencilShot12 },
 ];
 export const Day12Motion: React.FC<{ i: number; tilt?: number }> = ({ i, tilt }) => { const f = useCurrentFrame() / 2; const M = D12M[i] as { el: React.FC<{ f: number; tilt?: number }> }; return <M.el f={f} tilt={tilt} />; };
