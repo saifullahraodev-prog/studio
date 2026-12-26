@@ -11,12 +11,12 @@ export const sm = (a: number, b: number, x: number) => { const k = cl((x - a) / 
 // beat pulse (0..1, set per frame from the music grid): a small zoom kick on every beat of the drop
 export const PulseCtx = createContext(0);
 // camera: keys [u, x, y, zoom]; the point (x, y) is centred on screen. Gentle handheld drift on top.
-export const Cam: React.FC<{ u: number; t: number; k: [number, number, number, number][]; hand?: number; jolt?: number; children: React.ReactNode }> = ({ u, t, k, hand = 1, jolt = 0, children }) => {
+export const Cam: React.FC<{ u: number; t: number; k: [number, number, number, number][]; hand?: number; jolt?: number; bg?: React.ReactNode; children: React.ReactNode }> = ({ u, t, k, hand = 1, jolt = 0, bg, children }) => {
   let p = k[0].slice(1);
   for (let i = 1; i < k.length; i++) if (u >= k[i - 1][0]) { const a = k[i - 1], b = k[i], e = sm(a[0], b[0], u); p = [a[1] + (b[1] - a[1]) * e, a[2] + (b[2] - a[2]) * e, a[3] + (b[3] - a[3]) * e]; }
   const pz = 1 + useContext(PulseCtx);
   const dx = hand * (3 * sn(t * 0.031) + 1.6 * sn(t * 0.077)) + jolt * 14 * sn(t * 1.7), dy = hand * (2.2 * sn(t * 0.043 + 1) + 1.2 * sn(t * 0.09)) + jolt * 10 * sn(t * 2.3);
-  return <g transform={`translate(${540 + dx} ${960 + dy}) scale(${p[2] * pz}) translate(${-p[0]} ${-p[1]})`}>{children}</g>;
+  return <g transform={`translate(${540 + dx} ${960 + dy}) scale(${p[2] * pz}) translate(${-p[0]} ${-p[1]})`}>{bg}{children}</g>;
 };
 
 // one line of dialogue: pops in at u0 (scale 0.86 -> 1), speaker optional (small tag under the line, for voices off screen)
@@ -115,7 +115,8 @@ export const Forest: React.FC<{ G: number; t: number; flare?: number; id: string
 // the foxhole: dark pit (draw before the men) and its snowy front lip (draw after them)
 export const HoleBack: React.FC<{ x: number; y: number; w: number }> = ({ x, y, w }) => <g><ellipse cx={x} cy={y} rx={w} ry={w * 0.22} fill="#121A2A" /><path d={`M${x - w} ${y} Q ${x} ${y - w * 0.32} ${x + w} ${y}`} fill="none" stroke="#9FB0CC" strokeWidth={10} /></g>;
 export const HoleFront: React.FC<{ x: number; y: number; w: number; h?: number }> = ({ x, y, w, h = 700 }) => <g>
-  <path d={`M${x - w * 1.5} ${y + h} V${y + 10} Q ${x - w} ${y - 30} ${x - w * 0.5} ${y + 24} Q ${x} ${y + 60} ${x + w * 0.5} ${y + 24} Q ${x + w} ${y - 30} ${x + w * 1.5} ${y + 10} V${y + h} Z`} fill="#D6E1F0" stroke="#EEF3FA" strokeWidth={8} />
+  <path d={`M${x - w * 4} ${y + h} V${y - 40} Q ${x - w * 1.6} ${y - 50} ${x - w} ${y - 20} Q ${x - w * 0.8} ${y + 10} ${x - w * 0.5} ${y + 24} Q ${x} ${y + 60} ${x + w * 0.5} ${y + 24} Q ${x + w * 0.8} ${y + 10} ${x + w} ${y - 20} Q ${x + w * 1.6} ${y - 50} ${x + w * 4} ${y - 40} V${y + h} Z`} fill="#C9D6EA" />
+  <path d={`M${x - w} ${y - 20} Q ${x - w * 0.8} ${y + 10} ${x - w * 0.5} ${y + 24} Q ${x} ${y + 60} ${x + w * 0.5} ${y + 24} Q ${x + w * 0.8} ${y + 10} ${x + w} ${y - 20}`} fill="none" stroke="#EEF3FA" strokeWidth={8} />
   {[-0.9, -0.3, 0.4, 1.0].map((k, i) => <g key={i} transform={`translate(${x + k * w} ${y + 30 + (i % 2) * 14})`}><rect x={-60} y={-24} width={120} height={46} rx={20} fill="#8A8A6A" stroke={ink} strokeWidth={5} /><path d="M-30 -20 v40 M30 -20 v40" stroke={ink} strokeWidth={3} opacity={0.4} /><path d="M-60 -18 Q 0 -40 60 -18" fill="none" stroke="#EEF3FA" strokeWidth={9} /></g>)}
 </g>;
 // breath steam from a mouth at (x, y)
@@ -135,7 +136,7 @@ export const March: React.FC<{ G: number; t: number }> = ({ G, t }) => <g>
   <rect x={-800} y={-800} width={2700} height={3000} fill="url(#msk)" />
   <path d={`M-800 ${G - 260} Q 300 ${G - 330} 900 ${G - 270} T 1900 ${G - 280} V${G} H-800 Z`} fill="#6A7890" opacity={0.6} />
   <g opacity={0.5}>{Array.from({ length: 12 }).map((_, i) => { const x = 1300 - ((t * 1.2 + i * 130) % 1900); return <g key={i} transform={`translate(${x} ${G - 220})`}><circle cy={-120} r={22} fill="#2A3448" /><path d="M0 -98 V-30 M0 -30 l-14 30 M0 -30 l14 30" stroke="#2A3448" strokeWidth={12} strokeLinecap="round" /><path d="M-18 -136 Q 0 -160 18 -136 Z" fill="#2A3448" /></g>; })}</g>
-  <path d={`M-800 ${G} Q 540 ${G - 60} 1900 ${G} V${G + 900} H-800 Z`} fill="#8E8A7A" /><path d={`M-800 ${G + 30} Q 540 ${G - 20} 1900 ${G + 30}`} fill="none" stroke="#6E6A5A" strokeWidth={14} strokeDasharray="60 40" />
+  <path d={`M-800 ${G} Q 540 ${G - 60} 1900 ${G} V${G + 900} H-800 Z`} fill="#8E8A7A" /><path d={`M-800 ${G + 30} Q 540 ${G - 20} 1900 ${G + 30}`} fill="none" stroke="#6E6A5A" strokeWidth={14} strokeDasharray="60 40" strokeDashoffset={t * 3} />
 </g>;
 export const ShipDeck: React.FC<{ G: number; t: number }> = ({ G, t }) => <g>
   <defs><linearGradient id="ssk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0E1A34" /><stop offset="0.8" stopColor="#3A5280" /><stop offset="1" stopColor="#E8B070" /></linearGradient></defs>
