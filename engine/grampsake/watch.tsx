@@ -51,7 +51,7 @@ const S1: React.FC<ShotP> = ({ t, u }) => { const up = sm(0, 0.25, u), shake = s
 const S2: React.FC<ShotP> = ({ t, u }) => { const G = 1480, up = sm(0.1, 0.4, u);
   return <g><Cam u={u} t={t} k={[[0, 700, 1080, 1.35], [1, 700, 1040, 1.45]]} bg={<Home G={G} t={t} />}>
       <Armchair x={700} y={G} s={1.5} />
-      <Ink id="s2g" x={700} y={G} s={1.5} t={t} flip kit={GRANDPA} pose={SEAT(t, { tilt: 11 - 9 * up + nod(u, t, 0.24, 0.8, 2), lean: 10 - 4 * up, tR: dr([84 + 20 * sm(0.35, 0.55, u), -116 - 50 * sm(0.35, 0.55, u)], t, 1, 3), tL: dr([74, -110], t, 2, 2) })} {...face(t, [[0, "sad"], [40, "calm"]], 1)} talk={tk(u, t, 0.24, 0.8)} look={[-3 - 3 * up, 6 - 7 * up]} gripR={u > 0.4 ? "point" : "rest"} gripL="rest" />
+      <Ink id="s2g" x={700} y={G} s={1.5} t={t} flip kit={GRANDPA} pose={SEAT(t, { tilt: 11 - 9 * up + nod(u, t, 0.24, 0.8, 2), lean: 10 - 4 * up, tR: dr([84 + 18 * sm(0.3, 0.5, u) * (1 - 0.5 * sm(0.8, 1, u)), -116 - 22 * sm(0.3, 0.5, u) * (1 - 0.5 * sm(0.8, 1, u))], t, 1, 2), tL: dr([74, -110], t, 2, 2) })} {...face(t, [[0, "sad"], [40, "calm"]], 1)} talk={tk(u, t, 0.24, 0.8)} look={[-3 - 3 * up, 6 - 7 * up]} gripR={u > 0.35 ? "open" : "rest"} gripL="rest" />
       <Armchair x={700} y={G} s={1.5} front />
     </Cam>
     <NameTag x={760} y={560} label="GRANDPA" o={tag(u)} s={1.2} />
@@ -182,11 +182,11 @@ const S14: React.FC<ShotP> = ({ t, u }) => { const G = 1520, d = 3.75 * 56.25;
     <NameTag x={760} y={640} label="EDDIE'S MOM" o={tag(u)} />
     <Line u={u} at={0.35} y={380} lines={["HE WANTED YOU", "TO HAVE IT."]} c="#FFFFFF" /></g>; };
 
-// 15. present: grandpa, eyes down, he wipes his eye (43.1-46.9 s)
-const S15: React.FC<ShotP> = ({ t, u }) => { const G = 1480, wipe = sm(0.55, 0.66, u) * (1 - sm(0.82, 0.92, u));
+// 15. present: grandpa, eyes down; his hand on his knee, thumb rubbing, then a quiet squeeze (43.1-46.9 s)
+const S15: React.FC<ShotP> = ({ t, u }) => { const G = 1480, chest = sm(0.5, 0.68, u), rub = (1 - chest) * 4 * sn(t * 0.12);
   return <g><Cam u={u} t={t} k={[[0, 690, 1160, 1.8], [1, 690, 1130, 2.0]]} hand={0.5} bg={<Home G={G} t={t} />}>
       <Armchair x={700} y={G} s={1.5} />
-      <Ink id="s15g" x={700} y={G} s={1.5} t={t} flip kit={GRANDPA} pose={SEAT(t, { tilt: 12 + nod(u, t, 0.06, 0.5, 2) - 4 * wipe, lean: 10 + 4 * wipe, tR: [84 - 50 * wipe + 2 * sn(t * 0.05), -116 - 175 * wipe + (wipe > 0.9 ? 4 * sn(t * 0.4) : 0)], tL: dr([74, -110], t, 2, 2) })} face="sad" blink={0.3 + 0.4 * wipe} look={[-2, 8]} talk={tk(u, t, 0.06, 0.48) + tk(u, t, 0.53, 0.95)} gripR={wipe > 0.5 ? "fist" : "rest"} />
+      <Ink id="s15g" x={700} y={G} s={1.5} t={t} flip kit={GRANDPA} pose={SEAT(t, { tilt: 12 + 2 * sn(t * 0.035) - 3 * chest, lean: 10 + 3 * chest, tR: [84 - 10 * chest + rub, -116 - 2 * chest + 0.4 * rub], tL: dr([74, -110], t, 2, 2) })} face="sad" blink={0.3 + 0.25 * chest} look={[-2, 8 - 2 * chest]} talk={tk(u, t, 0.06, 0.48) + tk(u, t, 0.53, 0.95)} gripR={chest > 0.5 ? "fist" : "rest"} />
       <Armchair x={700} y={G} s={1.5} front />
     </Cam>
     <Line u={u} at={0.05} out={0.48} y={360} lines={["HE NEVER", "CAME HOME."]} />

@@ -16,6 +16,18 @@ Source: BigSoundBank (recordings by Joseph Sardin), https://bigsoundbank.com/lic
 | crowd-50-60-people_s3515.ogg | https://bigsoundbank.com/crowd-of-50-60-people-1-s3515.html | 1:48 |
 | street-outside-talks_s2969.ogg | https://bigsoundbank.com/outside-talks-2-s2969.html | 2:14 |
 | bell-level-crossing_s1064.ogg | https://bigsoundbank.com/level-crossing-warning-s1064.html | 15.8 s |
+| tictac-clock-2_s2655.ogg | https://bigsoundbank.com/tic-tac-mechanical-alarm-clock-2-s2655.html | 1:06 |
+| small-ratchet_s0794.ogg | https://bigsoundbank.com/small-ratchet-s0794.html | 23 s |
+| forest-wind-trees_s0904.ogg | https://bigsoundbank.com/forest-wind-in-the-trees-s0904.html | 3:39 |
+| steps-in-snow-3_s3363.ogg | https://bigsoundbank.com/steps-in-the-snow-3-s3363.html | 31 s |
+| rifle-shot-1_s2853.ogg | https://bigsoundbank.com/rifle-shot-1-s2853.html | 2 s |
+| explosion-far-away_s1023.ogg | https://bigsoundbank.com/explosion-far-away-s1023.html | 5 s |
+| explosion-2_s1808.ogg | https://bigsoundbank.com/explosion-2-s1808.html | 1 s |
+| body-fall-1_s2452.ogg | https://bigsoundbank.com/body-fall-1-s2452.html | 2 s |
+| rain-on-puddle_s1290.ogg | https://bigsoundbank.com/rain-on-puddle-s1290.html | 1:18 |
+| footsteps-gravel-3_s3202.ogg | https://bigsoundbank.com/footsteps-on-gravels-3-s3202.html | 1:14 |
+| sea-waves_s0266.ogg | https://bigsoundbank.com/sea-waves-s0266.html | 58 s |
+| apartment-door-opening-2_s1703.ogg | https://bigsoundbank.com/apartment-door-opening-2-s1703.html | 5 s |
 
 Optional credit line for descriptions: "Some sound effects: BigSoundBank.com (CC0)".
 
