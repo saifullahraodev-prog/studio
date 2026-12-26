@@ -10,7 +10,7 @@ import { Lit10 } from "./day10-keys";
 import { runCycle, runStride } from "./day04-cast";
 import { walk } from "./people";
 import { SetCorridor12, CorridorLight12, F12, RIM12, SetHospital12, HospLook12, F_HR12, BED12, PENCIL12, Pencil12, DESK_TOP12 } from "./day12-sets";
-import { Hero12, Guard12, Runner12, Wife12, Pistol12, Collar12, Puppy12, PuppyBox12, AIM1_F, AIM1_B, BLOOD12 } from "./day12-cast";
+import { Hero12, Guard12, Runner12, Wife12, Pistol12, Collar12, Puppy12, PuppyBox12, AIM1_F, AIM1_B, BLOOD12, COLLAR_RED } from "./day12-cast";
 
 type P = [number, number]; type Arm = [P, P]; type Legs = { F: [P, P]; B: [P, P]; off: number }; type Cam = { s: number; cx: number; cy: number };
 const c01 = (v: number) => Math.max(0, Math.min(1, v));
@@ -785,6 +785,55 @@ const RunnerShot12: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
+/* ================= black + the walk away (owner plan 2026-12-26) =================
+   BLACK 1.875 s: pure black (the scream is sound only)
+   WALK  5.625 s: 0.0 fade up at the window: the runner still on the floor, rain; he turns and walks away down the corridor
+                  1.5 tracking past the guards on the floor, the neon flickering;  3.2 close: the red collar wrapped round his knuckles
+                  4.4 wide: he walks into the light of the open side door; 5.0 fade to black                                    */
+export const BLACK12_S = 1.875, WALK12_S = 5.625;
+const BlackShot12: React.FC<{ f: number }> = () => <Svg><rect width={W} height={H} fill="#000" /></Svg>;
+const WalkShot12: React.FC<{ f: number }> = ({ f }) => {
+  const T = f / 30;
+  const cl = (a: Cam, b: Cam, k: number): Cam => ({ s: lerp(a.s, b.s, k), cx: lerp(a.cx, b.cx, k), cy: lerp(a.cy, b.cy, k) });
+  const V = 300, hx = T < 0.7 ? 3760 : 3760 - V * (T - 0.7);
+  const walking = T >= 0.7, wk = walk(T * 1.55, 0.72);
+  const sw = walking ? Math.sin(T * 1.55 * Math.PI * 2) : 0;
+  const hand: P = [14 + 26 * sw, -228];
+  const aF: Arm = [[8 + 12 * sw, -300], hand], aB: Arm = [[-8 - 12 * sw, -300], [-14 - 26 * sw, -228]];
+  const handW: P = [hx - hand[0], F12 + hand[1]];
+  let cam: Cam = cl({ s: 1.1, cx: 3900, cy: F12 - 320 }, { s: 1.0, cx: hx - 120, cy: F12 - 320 }, sm(seg(T, 0.6, 1.6)));
+  if (T >= 3.2 && T < 4.4) cam = { s: lerp(6.2, 7.0, (T - 3.2) / 1.2), cx: handW[0] - 4, cy: handW[1] + 4 };
+  else if (T >= 4.4) cam = { s: 0.85, cx: 2560, cy: F12 - 380 };
+  const fadeIn = 1 - sm(seg(T, 0, 0.9)), fadeOut = sm(seg(T, 5.0, 5.6));
+  const doorGlow = 0.5 + 0.5 * sm(seg(T, 4.4, 5.2));
+  const bodies: [number, number][] = [[2300, -86], [2470, 86], [2600, -84], [2760, 86], [2860, 84], [3150, -86]];
+  return (
+    <Svg>
+      <SideCam {...cam}>
+        <SetCorridor12 f={f + 1100} sideOpen={1} pencil={false} />
+        {/* the light pouring out of the open side door */}
+        <path d={`M2335,${F12 - 590} L2425,${F12 - 590} L2700,${F12 + 40} L2120,${F12 + 40} Z`} fill="#efe6ff" opacity={0.12 * doorGlow} />
+        {bodies.map(([x, r], k) => <g key={k} transform={`rotate(${r} ${x} ${F12})`}><LitC id={`wb${k}`} s={cam.s}><Guard12 x={x} y={F12} face="pain" eye="shut" /></LitC></g>)}
+        {/* the runner, still, under the window */}
+        <g transform={`rotate(-86 4070 ${F12})`}><LitC id="wr" s={cam.s}><Runner12 x={4070} y={F12} face="fear" eye="shut" /></LitC></g>
+        <Contact x={hx} w={80} />
+        <g opacity={1 - sm(seg(hx, 2470, 2390))}>
+          <LitC id="wh" s={cam.s}><Hero12 x={hx} y={F12} flip={T >= 0.45} face="cold" lean={walking ? 3 : 0} legsCustom={(walking ? wk.legs : STAND) as never} footRoll={walking} armF={aF} armB={aB}
+            holdF={<g transform={`translate(${hand[0]} ${hand[1]})`}>
+              {/* a clenched fist (knuckles forward) */}<rect x={-15} y={-14} width={30} height={28} rx={10} fill="#eeeef2" stroke="#121416" strokeWidth={2.2} /><path d="M-15,-6 Q-19,-2 -15,2 M-15,3 Q-19,7 -15,11" fill="none" stroke="#121416" strokeWidth={1.4} />
+              {/* the collar, wrapped twice round his knuckles, the gold tag hanging */}
+              <path d="M-13,-6 Q0,-12 13,-6" fill="none" stroke={COLLAR_RED} strokeWidth={5.5} strokeLinecap="round" />
+              <path d="M-14,2 Q0,-3 14,2" fill="none" stroke={COLLAR_RED} strokeWidth={5.5} strokeLinecap="round" />
+              <path d={`M8,6 Q${10 + 4 * sw},16 ${6 + 6 * sw},24`} fill="none" stroke={COLLAR_RED} strokeWidth={4} strokeLinecap="round" />
+              <circle cx={6 + 6 * sw} cy={28} r={4.4} fill="#e2b84a" stroke="#121416" strokeWidth={1.4} /></g>} /></LitC>
+        </g>
+      </SideCam>
+      <CorridorLight12 f={f + 1100} />
+      <rect width={W} height={H} fill="#000" opacity={Math.max(fadeIn, fadeOut)} />
+    </Svg>
+  );
+};
+
 export const D12M: { id: string; frames: number; el: React.FC<{ f: number }> }[] = [
   { id: "hook", frames: Math.round(HOOK12_S * 30), el: HookShot },
   { id: "chase", frames: Math.round(CHASE12_S * 30), el: ChaseShot },
@@ -794,5 +843,7 @@ export const D12M: { id: string; frames: number; el: React.FC<{ f: number }> }[]
   { id: "break", frames: Math.round(BREAK12_S * 30), el: BreakShot12 },
   { id: "pencil", frames: Math.round(PENCIL12_S * 30), el: PencilShot12 },
   { id: "runner", frames: Math.round(RUNNER12_S * 30), el: RunnerShot12 },
+  { id: "black", frames: Math.round(BLACK12_S * 30), el: BlackShot12 },
+  { id: "walk", frames: Math.round(WALK12_S * 30), el: WalkShot12 },
 ];
 export const Day12Motion: React.FC<{ i: number; tilt?: number }> = ({ i, tilt }) => { const f = useCurrentFrame() / 2; const M = D12M[i] as { el: React.FC<{ f: number; tilt?: number }> }; return <M.el f={f} tilt={tilt} />; };
