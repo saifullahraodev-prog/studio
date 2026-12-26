@@ -454,3 +454,14 @@ export const DOSS_CAMS: Cam[] = [
 export const DOSS_KEYS: string[][] = [
   ["gun", "war", "why"], ["saving", "life", "taking"], ["medic", "shoes"], ["captain", "gone"], ["side", "saving", "life"], ["cliff", "okinawa", "fire"],
   ["back", "seventy-five", "wounded"], ["stayed", "no", "gun", "rope"], ["one", "lord", "more"], ["twelve", "hours"], ["seventy-five", "laughed"], ["captain", "saved"], ["bullet", "rope", "name"]];
+
+// cover still (owner approved v7 2026-12-26): the hook frame, the rifle pushed at his open hands, with the first line as the question
+const CoverHead: React.FC<{ y: number; size: number; c?: string; children: React.ReactNode }> = ({ y, size, c = "#FFFFFF", children }) =>
+  <text x={540} y={y} fontFamily={fontFamily} fontWeight={700} fontSize={size} textAnchor="middle" fill={c} stroke="#1E1E1E"
+    strokeWidth={size * 0.17} paintOrder="stroke fill" strokeLinejoin="round" letterSpacing={2}>{children}</text>;
+export const DOSS_COVER: { fn: ShotFn; light?: Light }[] = [{ light: "bright", fn: () => <g>
+  <g transform="translate(-90 -400) scale(1.17)"><Hook t={40} d={DOSS_D[0]} /></g>
+  <rect x={-400} y={230} width={1880} height={420} fill="#0E1A2A" opacity={0.42} />
+  <CoverHead y={400} size={84}>HE REFUSED A GUN</CoverHead>
+  <CoverHead y={575} size={128}>IN A WAR<tspan fill={RED}>?</tspan></CoverHead>
+</g> }];

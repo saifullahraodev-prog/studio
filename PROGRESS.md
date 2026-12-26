@@ -44,6 +44,8 @@
   so every hold stays on the net, two climbers at scale 1.8; one size per shot for everyone on the same ground (S2 2.7, S5 2.5, S7 ~1.5,
   S8 lying man 2.1, S9 hanging man 2.1 = Doss, S10 casualties 1.65, S11 close 2.0/2.2, S12 both 2.0); S7 wounded spread so Doss kneels
   beside a man, not on him; S10 wrist drag pulls the arms over the man's head, Doss leaning back at full reach.
+- 2026-12-26 v7 APPROVED by the owner as final. Cover `videos/2026-12-27-sb-doss/cover/cover-ink.png` (`DOSS_COVER`, entry
+  `engine/stick/doss-cover.tsx`: the hook frame + "HE REFUSED A GUN / IN A WAR?"), upload sheet `videos/2026-12-27-sb-doss/upload.md`.
 
 ## Stickbelievable: Kingfisher (#27) rebuilt with the Ink stickman (2026-12-25), RENDERED, READY FOR OWNER REVIEW
 - Owner approved the dressed look ("Rebuild Kingfisher"). All 14 shots redrawn in `engine/stick/kingfisher-ink.tsx`; same voice, same script, same length.
