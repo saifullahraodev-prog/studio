@@ -24,7 +24,16 @@ export const CHAIN: InkKit[] = [
   K({ hair: "side", hairC: "#2A2020", wear: { style: "sweater", c: "#8A6446", check: "#6A4A30", pants: "#36507A", shoe: "#2E2622", hat: "beanie", hatC: "#3F9A8C" } }),
   K({ hair: "bun", hairC: "#C8763A", wear: { style: "puffer", c: "#8FB8D8", pants: "#4A4A52", shoe: "#2E2622", hat: "beanie", hatC: "#7A5A8A" } }),
 ];
-export const GRANDPA_BILLY = K({ hair: "none", wear: { style: "cardigan", c: "#4F7A5A", inner: "#EFE8D8", pants: "#4B4A52", shoe: "#3A2C22" } });
+export const GRANDPA_BILLY = K({ hair: "none", hairC: "#ECE7DD", stache: true, wear: { style: "cardigan", c: "#4F7A5A", inner: "#EFE8D8", pants: "#4B4A52", shoe: "#3A2C22" } });
+// old Billy's head (head space, face toward +x): a white fringe round the back of a bald crown, a tuft over the ear,
+// forehead lines, an age spot and a little crown shine
+export const OLD_HEAD = <g strokeLinejoin="round" strokeLinecap="round">
+  <path d="M-60 -22 Q -72 4 -60 30 Q -54 40 -44 42 Q -46 30 -40 26 Q -50 18 -46 6 Q -54 -6 -50 -22 Z" fill="#F1EDE4" stroke={INKC.ink} strokeWidth={3.6} />
+  <path d="M-30 -30 Q -40 -22 -36 -10 Q -28 -16 -22 -14 Q -28 -22 -24 -30 Z" fill="#F1EDE4" stroke={INKC.ink} strokeWidth={3} />
+  <path d="M-2 -47 Q 16 -53 36 -46 M 4 -38 Q 18 -43 32 -38" fill="none" stroke={INKC.ink} strokeWidth={2.4} opacity={0.42} />
+  <ellipse cx={-20} cy={-46} rx={6} ry={4.5} fill="#C9B596" opacity={0.75} />
+  <path d="M-36 -52 Q -22 -60 -8 -58" fill="none" stroke="#FFFFFF" strokeWidth={5} opacity={0.55} />
+</g>;
 export const PROLONE = 345; // how far ahead of a prone child's feet its hands reach (body units): the chain spacing
 
 // ---------- the old skate (hero object): 1960s leather boot, criss-cross laces, heel, steel blade on two posts.

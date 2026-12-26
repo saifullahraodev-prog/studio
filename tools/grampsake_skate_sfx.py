@@ -70,5 +70,7 @@ put(bed(filt(breath, 120, 6000), 14, ST[12] - ST[11] + 0.3, 0.2, 0.4), ST[11], 0
 # ---------------- 13-17: now: room tone, the door, a mug set down ----------------
 put(bed(filt(windrec, None, 500), 50, END - ST[12], 0.6, 0.8), ST[12], 0.1)
 put(fade(norm(door), 0.0, 0.8), ST[14] + 0.02, 0.3, -0.5)
-put(cup, ST[15] + 0.35, 0.3, 0.1)
+put(cup, ST[15] + 1.75, 0.22, 0.1)          # the mug changes hands
+put(pitch(cup, 1.4), ST[15] + 2.4, 0.3, 0.05)           # the clink
+put(cup, ST[16] + 1.3, 0.12, -0.1)
 finish("public/grampsake/skate/sfx.wav")

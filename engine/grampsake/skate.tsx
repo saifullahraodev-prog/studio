@@ -12,7 +12,7 @@ import { Glow, GRANDPA, KID, NameTag, SH } from "./kit";
 import { DUR_S, FPS, STARTS, BEAT } from "./skate-beat";
 import { Armchair, Breath, Cam, cl, Flash, Home, Line, PulseCtx, sm } from "./watch-sets";
 import type { V2 } from "./watch-sets";
-import { IceChunks, SKATE_HEEL, BILLY, Blades, Bubbles, CHAIN, chainN, chainPop, Counter, Cracks, Doorway, GRANDPA_BILLY, HoleBack, HoleFront, Lake, Photo, Prone, proneHand, Rings, Skate, TOMMY, Under } from "./skate-sets";
+import { IceChunks, SKATE_HEEL, BILLY, Blades, Bubbles, CHAIN, chainN, chainPop, Counter, Cracks, Doorway, GRANDPA_BILLY, OLD_HEAD, HoleBack, HoleFront, Lake, Photo, Prone, proneHand, Rings, Skate, TOMMY, Under } from "./skate-sets";
 
 export type ShotP = { t: number; d: number; u: number };
 const ink = INKC.ink, sn = Math.sin;
@@ -43,9 +43,9 @@ const Chain: React.FC<{ g: number; t: number; heave?: number; from?: number }> =
   const x = tommyX(g) - j * SP, q = kidFall(j, g), h = heave * Math.abs(sn((g - 24.375) / BEAT * Math.PI));
   return <g key={j}><Prone id={`ch${j}`} x={x} y={G} s={CS * (0.92 + ((j * 7) % 5) * 0.03)} t={t} kit={kit} keys={q < 1 ? [[0, "worried"], [20, "scared"]] : [[0, "strain"], [60 + j * 9, "determined"]]} fall={q} ph={j} heave={h} up={55 + (j % 3) * 8} />
     {q > 0.9 && q < 1 && <Cracks x={x + 120} y={G + 8} k={0.4} len={120} seed={j} s={0.6} />}</g>; })}</g>;
-const TommyProne: React.FC<{ g: number; t: number; keys: [number, InkExpr][]; skate?: boolean; heave?: number; talk?: number; reach?: number; grip?: "fist" | "open" | "hold"; crawl?: number }> = ({ g, t, keys, skate = true, heave = 0, talk = 0, reach = 1, grip = "fist", crawl = 0 }) => {
+const TommyProne: React.FC<{ g: number; t: number; keys: [number, InkExpr][]; skate?: boolean; heave?: number; talk?: number; reach?: number; grip?: "fist" | "open" | "hold"; crawl?: number; up?: number }> = ({ g, t, keys, skate = true, heave = 0, talk = 0, reach = 1, grip = "fist", crawl = 0, up = 60 }) => {
   const x = tommyX(g), [hx, hy] = proneHand(x, G, CS, reach);
-  return <g><Prone id="tom" x={x} y={G} s={CS} t={t} kit={TOMMY} keys={keys} fall={kidFall(0, g)} skates="L" heave={heave} talk={talk} reach={reach} gripR={grip} gripL={grip} up={60} crawl={crawl} />
+  return <g><Prone id="tom" x={x} y={G} s={CS} t={t} kit={TOMMY} keys={keys} fall={kidFall(0, g)} skates="L" heave={heave} talk={talk} reach={reach} gripR={grip} gripL={grip} up={up} crawl={crawl} />
     {skate && kidFall(0, g) > 0.8 && <HeldSkate x={hx} y={hy} t={t} />}</g>; };
 // Billy in the hole (s = CS), chest above the water, both hands on the edge / the blade
 const BillyIn: React.FC<{ t: number; depth: number; hand: V2; keys: [number, InkExpr][]; talk?: number; flail?: number }> = ({ t, depth, hand, keys, talk = 0, flail = 0 }) => {
@@ -213,23 +213,32 @@ const S10: React.FC<ShotP> = ({ t, u }) => { const g = g0(9, t), x = tommyX(g);
 // edge onto his chest, and slides out across the ice with them (24.4-29.1 s)
 // Billy hauled out by both wrists: e 0 = upright in the water (chin at the surface), 1 = flat on his chest on the ice, a little nearer
 // the camera than Tommy so their heads never overlap; his hands are solved onto Tommy's hands every frame (no gap, no jump)
-const BillyHaul: React.FC<{ t: number; hand: V2; e: number }> = ({ t, hand, e }) => { const s = CS, X = hand[0] + 30 + 116 * e, Y = G + 158 - 118 * e, ph = (90 * e * Math.PI) / 180;
-  const toBody = (p: V2): V2 => { const dx = p[0] - X, dy = p[1] - Y, lx = dx * Math.cos(ph) - dy * Math.sin(ph), ly = dx * Math.sin(ph) + dy * Math.cos(ph); return [-lx / s - 6, ly / s + 4]; };
-  const kick = (1 - e) * 10 * sn(t * 0.35), pose: InkPose = { lean: 0, tilt: 14 * e + 3 * sn(t * 0.1), hipY: 0, hipX: 0, footR: [kick, 0], footL: [6 - kick, -4], tR: toBody(hand), tL: toBody([hand[0] + 6, hand[1] + 4]) };
-  return <g transform={`translate(${X} ${Y}) rotate(${-90 * e})`}><Ink id="bil11" x={0} y={0} s={s} t={t} flip kit={BILLY} pose={pose} {...face(t, [[0, "strain"], [150, "exhausted"]], 5)} look={[-6, -4]} gripR="fist" gripL="fist" shadow={false} wind={0} /></g>; };
-const S11: React.FC<ShotP> = ({ t, u }) => { const g = g0(10, t), [hx, hy] = proneHand(tommyX(g), G, CS), e = sm(0.03, 0.5, u), WL = G + 38;
-  const cam: [number, number, number, number][] = [0, 0.25, 0.5, 0.75, 1].map((q) => [q, Math.min(1560, handX(24.375 + q * 4.6875) + 170), 1170, 1.45 - 0.22 * q]);
+const BillyHaul: React.FC<{ t: number; hand: V2; e: number }> = ({ t, hand, e }) => { const s = 0.62, th = (-90 * e * Math.PI) / 180, c = Math.cos(th), n = Math.sin(th);
+  // his shoulder rides a path just inside arm's reach of the grip: right of it while upright in the water, under it (nearer us) once flat on the ice
+  const k = (a: number, m: number, z: number) => (e < 0.5 ? a + (m - a) * e * 2 : m + (z - m) * (e - 0.5) * 2);
+  const S: V2 = [hand[0] + k(42, 32, 12), hand[1] + k(62, 64, 66)], X = S[0] - 239 * s * n, Y = S[1] + 239 * s * c;
+  const toBody = (p: V2): V2 => { const dx = p[0] - X, dy = p[1] - Y, lx = dx * c + dy * n, ly = -dx * n + dy * c; return [-lx / s - 6, ly / s + 4]; };
+  const kick = (1 - e) * 12 * sn(t * 0.35), pose: InkPose = { lean: 0, tilt: -10 * e - 30 * Math.sin(Math.PI * Math.min(1, e * 1.8)) + 3 * sn(t * 0.1), hipY: 0, hipX: 0, footR: [kick, 0], footL: [6 - kick, -4 + 8 * e],
+    tR: toBody([hand[0] - 4, hand[1] + 4]), tL: toBody([hand[0] + 2, hand[1] + 9]) };
+  return <g><ellipse cx={X - 110} cy={Y + 22} rx={140} ry={9} fill="#1E1E1E" opacity={0.15 * sm(0.7, 1, e)} />
+    <g transform={`translate(${X} ${Y}) rotate(${-90 * e})`}><Ink id="bil11" x={0} y={0} s={s} t={t} flip kit={BILLY} pose={pose} {...face(t, [[0, "strain"], [150, "exhausted"]], 5)} talk={0.5 + 0.5 * sn(t * 0.3)} look={[-6, -6]} gripR="fist" gripL="fist" shadow={false} wind={0} /></g></g>; };
+const S11: React.FC<ShotP> = ({ t, u }) => { const g = g0(10, t), [hx, hy] = proneHand(tommyX(g), G, CS), e = sm(0.04, 0.56, u), WL = G + 38 + 34 * e;
+  const cam: [number, number, number, number][] = [0, 0.25, 0.5, 0.75, 1].map((q) => [q, Math.min(1560, handX(24.375 + q * 4.6875) + 170), 1180, 1.45 - 0.22 * q]);
+  const fx = hx + 60 + 239 * 0.6; // Billy's feet once he is flat: the wet streak runs from the hole to them
   return <g><Cam u={u} t={t} k={cam} jolt={0.1 * (1 - e)} bg={<Lake G={G} t={t} />}>
-      {/* Billy is cut at the water line only while he is inside the hole (the front half of it, nearer the camera than the chain) */}
-      <defs><clipPath id="s11clip"><rect x={-3000} y={-3000} width={8000} height={3000 + WL} /><rect x={-3000} y={WL - 1} width={3000 + HX - HWD - 6} height={3000} /></clipPath></defs>
+      {/* Billy is cut where he is still under the water (inside the hole, below the water line, which sinks as he comes over the lip) */}
+      <defs><clipPath id="s11clip"><rect x={-3000} y={-3000} width={8000} height={3000 + WL} /><rect x={-3000} y={WL - 1} width={3000 + HX - HWD - 6} height={3000} /><rect x={HX + HWD + 40} y={WL - 1} width={3000} height={3000} /></clipPath></defs>
       <Cracks x={HX} y={G + 6} k={1} len={420} seed={2} />
       <HoleBack x={HX} y={G} w={HWD} t={t} />
       <IceChunks x={HX} y={G + 4} w={HWD} t={t} k={1} />
       <HoleFront x={HX} y={G} w={HWD} t={t} splash={sm(0.0, 0.4, u)} />
+      {e > 0.5 && <path d={`M${HX - HWD + 30} ${G + 58} L ${Math.min(HX - HWD + 20, fx)} ${G + 60}`} stroke="#7E9CC4" strokeWidth={16} strokeLinecap="round" opacity={0.45 * sm(0.5, 0.8, e)} />}
       {u > 0.2 && <Bubbles x={HX - 30} y={G + 20} t={t} n={4} k={1 - sm(0.4, 0.7, u)} />}
-      <TommyProne g={g} t={t} skate={false} keys={[[0, "strain"], [0.7 * 281, "relief"]]} heave={1} />
+      <TommyProne g={g} t={t} skate={false} keys={[[0, "strain"], [0.7 * 281, "relief"]]} heave={1} up={92 - 30 * sm(0.5, 0.8, u)} />
       <Chain g={g} t={t} heave={1} />
       <g clipPath="url(#s11clip)"><BillyHaul t={t} hand={[hx, hy]} e={e} /></g>
+      {e > 0.08 && e < 0.85 && <g opacity={sm(0.08, 0.2, e) * (1 - sm(0.7, 0.85, e))}>{[[-4, 4, 26], [22, 10, 20], [-26, 16, 18], [8, -6, 14]].map(([ox, oy, r], i) =>
+        <ellipse key={i} cx={HX - HWD + ox + 4 * sn(t * 0.3 + i)} cy={WL + oy - 8 + 3 * sn(t * 0.25 + i * 2)} rx={r} ry={r * 0.6} fill="#EAF2FC" stroke={ink} strokeWidth={3} />)}</g>}
       {e < 0.5 && <path d={`M${HX - HWD + 10} ${WL} Q ${HX - 60} ${WL + 6 + 3 * sn(t * 0.2)} ${HX + 40} ${WL}`} stroke="#9EC2E8" strokeWidth={4} fill="none" opacity={0.8 * (1 - e * 2)} />}
     </Cam>
     <Line u={u} at={0.0} out={0.45} y={360} lines={["PULL!"]} s={1.8} /></g>; };
@@ -291,39 +300,49 @@ const Mug: React.FC<{ c?: string; steam?: number; t?: number }> = ({ c = "#E9DFC
   <path d="M-10 6 h 56 v 58 q 0 14 -14 14 h -28 q -14 0 -14 -14 Z" fill={c} stroke={ink} strokeWidth={5} /><path d="M46 20 q 20 0 20 18 q 0 18 -20 18" fill="none" stroke={ink} strokeWidth={7} />
   {steam > 0 && [0, 18].map((o) => <path key={o} d={`M${8 + o} 0 q ${-10} -20 0 -40 q 10 -20 0 -40`} fill="none" stroke="#FFFFFF" strokeWidth={4} opacity={0.35 * steam * (0.6 + 0.4 * sn(t * 0.1 + o))} />)}</g>;
 
-// 15. GRANDPA BILLY in the doorway with two mugs, grinning: "TELLING THE LAKE STORY AGAIN?" (38.4-41.25 s)
-const S15: React.FC<ShotP> = ({ t, u }) => { const GH = 1480, walk = sm(0.15, 1, u), x = -250 + 330 * walk, gp = gait(walk * 330 / 1.25, { lean: 4 }) as InkPose;
-  const tR: V2 = dr([88, -168], t, 1, 3), tL: V2 = dr([70, -172], t, 2, 3);
+// 15. the door swings open; GRANDPA BILLY (old now: white fringe, moustache, a stoop) shuffles in with two mugs:
+// "TELLING THE LAKE STORY AGAIN?" (38.4-41.25 s)
+const S15: React.FC<ShotP> = ({ t, u }) => { const GH = 1480, walk = sm(0.1, 1, u), x = -250 + 330 * walk, gp = gait(walk * 330 / 1.25, { lean: 12 }) as InkPose;
+  const tR: V2 = dr([84, -156], t, 1, 3), tL: V2 = dr([66, -160], t, 2, 3);
   const [rx, ry] = handAt(x, GH, 1.25, tR), [lx, ly] = handAt(x, GH, 1.25, tL);
-  return <g><Cam u={u} t={t} k={[[0, -120, 1100, 1.15], [1, 20, 1100, 1.15]]} bg={<g><Home G={GH} t={t} /><Doorway x={-380} G={GH} open={1} /></g>}>
+  return <g><Cam u={u} t={t} k={[[0, -140, 1100, 1.2], [1, 20, 1100, 1.15]]} bg={<g><Home G={GH} t={t} /><Doorway x={-380} G={GH} open={0.25 + 0.75 * sm(0, 0.14, u)} /></g>}>
       <g transform={`translate(${lx - 16} ${ly - 2})`}><Mug c="#8FB8D8" t={t} /></g>
-      <Ink id="s15b" x={x} y={GH} s={1.25} t={t} kit={GRANDPA_BILLY} pose={{ ...(u > 0.15 ? gp : inkStand(t, 3)), tilt: 4 + nod(u, t, 0.1, 0.7, 3), tR, tL }} {...face(t, [[0, "warm"], [0.6 * 168, "moved"]], 3)} talk={tk(u, t, 0.1, 0.72)} look={[6, -1]} gripR="fist" gripL="fist" />
+      <Ink id="s15b" x={x} y={GH} s={1.25} t={t} kit={GRANDPA_BILLY} headProp={OLD_HEAD} pose={{ ...(u > 0.1 ? gp : inkStand(t, 3, { lean: 12 })), lean: 12, tilt: 2 + nod(u, t, 0.1, 0.7, 3), tR, tL }} {...face(t, [[0, "warm"], [0.6 * 168, "moved"]], 3)} talk={tk(u, t, 0.1, 0.72)} look={[6, -2]} gripR="fist" gripL="fist" />
       <g transform={`translate(${rx - 16} ${ry - 2})`}><Mug t={t} /></g>
     </Cam>
     <NameTag x={300} y={660} label="GRANDPA BILLY" o={tag(u, 0.06)} s={1.1} />
     <Line u={u} at={0.08} y={360} lines={["TELLING THE LAKE", "STORY AGAIN?"]} s={0.95} /></g>; };
 
-// 16. quiet: Grandpa Billy stands by the armchair, one hand resting on its arm, his mug in the other; grandpa holds his mug in his lap;
-// the kid, holding the skate, looks from one old man to the other. Natural standing + sitting, no comedy (41.25-45.0 s)
-const S16: React.FC<ShotP> = ({ t, u }) => { const GH = 1480, d = 225, look2 = sm(0.45, 0.6, u), bxx = 1120, sB = 1.4;
-  const gR: V2 = dr([92, -132], t, 1, 2), [grx, gry] = handAt(760, GH, 1.4, gR, true);
-  const bR = bt(bxx, GH, sB, [760 + 186 * 1.4, GH - 232 * 1.4], true), bL: V2 = dr([56, -176], t, 4, 3), [blx, bly] = handAt(bxx, GH, sB, bL, true), kR: V2 = dr([80, -230], t, 0, 3);
-  return <g><Cam u={u} t={t} k={[[0, 680, 1080, 0.96], [1, 680, 1060, 1.02]]} bg={<Home G={GH} t={t} />}>
-      <Armchair x={760} y={GH} s={1.4} />
-      <Ink id="s16g" x={760} y={GH} s={1.4} t={t} flip kit={GRANDPA} pose={SEAT(t, { tilt: 6 + nod(u, t, 0.5, 0.8, 2), tR: gR, tL: [gR[0] - 4, gR[1] + 6] })} {...face(t, [[0, "moved"], [0.5 * d, "warm"]], 1)} look={[-6, 4 - 6 * look2]} gripR="fist" gripL="fist" />
-      <g transform={`translate(${grx - 22} ${gry - 30})`}><Mug c="#8FB8D8" t={t} /></g>
-      <Armchair x={760} y={GH} s={1.4} front />
-      <Ink id="s16b" x={bxx} y={GH} s={sB} t={t} flip kit={GRANDPA_BILLY} pose={{ ...inkStand(t, 3, { lean: 8, tilt: 8 + nod(u, t, 0.2, 0.5, 2) }), tR: bR, tL: bL }} {...face(t, [[0, "warm"], [0.6 * d, "moved"]], 3)} look={[-6, 5]} gripR="open" gripL="fist" />
+// 16. two old friends: Billy shuffles over and hands Tommy (turned in his chair toward him) the blue mug: both hands on it, then
+// Tommy's; they clink mugs; the kid steps up between them holding the skate and both old men turn to him (41.25-45.0 s)
+const S16: React.FC<ShotP> = ({ t, u }) => { const GH = 1480, d = 225, sB = 1.4, TX = 680;
+  const walk = sm(0, 0.36, u), bx = 1340 - 260 * walk, bp = gait(walk * 260 / sB, { lean: 12 }) as InkPose;
+  const give = sm(0.3, 0.44, u), took = sm(0.46, 0.56, u), clink = sm(0.6, 0.68, u) * (1 - sm(0.72, 0.82, u)), kid = sm(0.7, 1, u);
+  const P: V2 = [880, 1192 + 4 * sn(t * 0.05)];                      // the handover point, between them
+  const tHome: V2 = [70, -118], bHold: V2 = [58, -158];                // Tommy's hand in his lap, Billy's mug hand at his chest
+  const tRw: V2 = [P[0] - 50 * took + 34 * clink, P[1] + 50 * took - 46 * clink];
+  const tReach = bt(TX, GH, sB, [P[0] - 26, P[1] + 10]), tR: V2 = give < 1 ? [tHome[0] + (tReach[0] - tHome[0]) * give, tHome[1] + (tReach[1] - tHome[1]) * give] : bt(TX, GH, sB, [tRw[0] - 26, tRw[1] + 10]);
+  const bReach = bt(bx, GH, sB, [P[0] + 26, P[1] + 8], true), bR: V2 = [bReach[0] + (bHold[0] - bReach[0]) * took, bReach[1] + (bHold[1] - bReach[1]) * took];
+  const bL: V2 = [62 + 22 * clink, -172 - 30 * clink], [blx, bly] = handAt(bx, GH, sB, bL, true);
+  const mug: V2 = took < 1 ? [P[0] + (tRw[0] - P[0]) * took, P[1] + (tRw[1] - P[1]) * took] : tRw; // blue mug: Billy's, then Tommy's
+  const kx = -120 + 420 * kid, kp = gait(kid * 420 / 1.25, {}) as InkPose, kR: V2 = dr([80 + 20 * kid, -230 - 40 * kid], t, 0, 3);
+  return <g><Cam u={u} t={t} k={[[0, 760, 1080, 1.05], [0.55, 760, 1070, 1.12], [1, 620, 1060, 1.0]]} bg={<Home G={GH} t={t} />}>
+      <Armchair x={TX} y={GH} s={sB} />
+      <Ink id="s16g" x={TX} y={GH} s={sB} t={t} kit={GRANDPA} pose={SEAT(t, { tilt: 6 + nod(u, t, 0.5, 0.75, 2), tR, tL: [62, -112] })} {...face(t, [[0, "warm"], [0.6 * d, "moved"], [0.82 * d, "warm"]], 1)} look={[kid > 0.4 ? -6 : 6, -3]} gripR={give > 0.8 ? "fist" : "open"} gripL="rest" />
+      <Armchair x={TX} y={GH} s={sB} front />
+      <g transform={`translate(${mug[0] - 24} ${mug[1] - 34})`}><Mug c="#8FB8D8" t={t} /></g>
+      <Ink id="s16b" x={bx} y={GH} s={sB} t={t} flip kit={GRANDPA_BILLY} headProp={OLD_HEAD} pose={{ ...(walk < 1 ? bp : inkStand(t, 3, { lean: 12 })), lean: 12 + 4 * give * (1 - took), tilt: 4 + nod(u, t, 0.4, 0.7, 2), tR: bR, tL: bL }} {...face(t, [[0, "warm"], [0.62 * d, "moved"], [0.85 * d, "warm"]], 3)} talk={tk(u, t, 0.3, 0.44)} look={[kid > 0.5 ? 6 : -6, -2]} gripR={took > 0.9 ? "rest" : "fist"} gripL="fist" />
       <g transform={`translate(${blx - 18} ${bly - 4})`}><Mug t={t} /></g>
-      <Ink id="s16k" x={300} y={GH} s={1.25} t={t} kit={KID} pose={{ ...inkStand(t, 1, { tilt: -6 - 3 * look2, lean: -2 }), tR: kR }} {...face(t, [[0, "curious"], [0.5 * d, "warm"]])} look={[6, -4 - 3 * look2]} gripR="pinch" />
-      {(() => { const [hx, hy] = handAt(300, GH, 1.25, kR); return <g transform={`translate(${hx} ${hy + 4})`}><Skate s={0.6} rust={1} lace={0.4 * sn(t * 0.08)} r={4 * sn(t * 0.05)} /></g>; })()}
+      {kid > 0 && <Ink id="s16k" x={kx} y={GH} s={1.25} t={t} kit={KID} pose={{ ...(kid < 1 ? kp : inkStand(t, 1)), tR: kR }} {...face(t, [[0, "warm"]])} look={[6, -5]} gripR="pinch" />}
+      {kid > 0 && (() => { const [hx, hy] = handAt(kx, GH, 1.25, kR); return <g transform={`translate(${hx} ${hy + 4})`}><Skate s={0.6} rust={1} lace={0.4 * sn(t * 0.08)} r={6 * sn(t * 0.06)} /></g>; })()}
     </Cam></g>; };
 
 // 17. end: the kid holds up the skate again (frame-0 framing), both grandpas behind him; then the loop (45.0-47.8 s)
 const S17: React.FC<ShotP> = ({ t, u }) => { const kR: V2 = [110 + 3 * sn(t * 0.06), -330 + 3 * sn(t * 0.07)], [hx, hy] = handAt(340, 2360, 3.6, kR);
   return <g><Cam u={u} t={t} k={[[0, 500, 920, 1.1], [1, 470, 900, 1.0]]} bg={<Home G={1480} t={t} lamp={0.9} />}>
-    <Ink id="s17g" x={700} y={1480} s={1.35} t={t} flip kit={GRANDPA} pose={{ ...inkStand(t, 1), tR: dr([40, -150], t, 1, 3) }} {...face(t, [[0, "warm"]], 1)} look={[-6, 2]} />
-    <Ink id="s17b" x={900} y={1480} s={1.35} t={t} flip kit={GRANDPA_BILLY} pose={{ ...inkStand(t, 3), tR: dr([40, -150], t, 2, 3) }} {...face(t, [[0, "moved"]], 3)} look={[-6, 2]} />
+    <Ink id="s17b" x={740} y={1480} s={1.35} t={t} flip kit={GRANDPA_BILLY} headProp={OLD_HEAD} pose={{ ...inkStand(t, 3, { lean: 10 }), tR: dr([70, -190 - 30 * sm(0.4, 0.6, u)], t, 2, 2) }} {...face(t, [[0, "moved"], [0.5 * 168, "warm"]], 3)} look={[-6, 2]} gripR="fist" />
+    {(() => { const [mx, my] = handAt(740, 1480, 1.35, dr([70, -190 - 30 * sm(0.4, 0.6, u)], t, 2, 2), true); return <g transform={`translate(${mx - 22} ${my - 8})`}><Mug t={t} steam={0.6} /></g>; })()}
+    <Ink id="s17g" x={900} y={1480} s={1.35} t={t} flip kit={GRANDPA} pose={{ ...inkStand(t, 1, { lean: 6 }), tR: bt(900, 1480, 1.35, [772 + 3 * sn(t * 0.05), 1150], true), tL: dr([30, -150], t, 1, 3) }} {...face(t, [[0, "warm"]], 1)} look={[-6, 2]} gripR="open" />
     <g transform={`translate(${hx + 120} ${hy + 220})`}><Glow id="s17gl" r={460} /></g>
     <Ink id="s17k" x={340} y={2360} s={3.6} t={t} kit={KID} pose={{ ...inkStand(t, 0, { lean: -3 + 2 * sn(t * 0.05), tilt: 3 }), tR: kR }} {...face(t, [[0, "warm"]])} look={[6, 4]} gripR="pinch" shadow={false} />
     <g transform={`translate(${hx} ${hy + 6})`}><Skate s={1.75} rust={1} lace={0.4 * sn(t * 0.08)} r={6 * sn(t * 0.05)} /></g>
@@ -334,7 +353,7 @@ const S17: React.FC<ShotP> = ({ t, u }) => { const kR: V2 = [110 + 3 * sn(t * 0.
 export const SKATE_SHOTS: React.FC<ShotP>[] = [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17];
 export const SKATE_LINES = ["GRANDPA... WHERE'S THE OTHER SKATE?", "THE LAKE KEPT IT. / ...I KEPT THE BOY.", "HELP! (the ice breaks)", "LIE DOWN! GRAB MY FEET! (1)", "(the chain: 2..7)",
   "(8, 9, Tommy slides to the edge)", "HOLD ON-", "(silence: Billy goes under with the skate)", "(under the ice: the search)", "GOT YOU.", "PULL! (drop)", "NINE KIDS. ONE CHAIN. (the shore)",
-  "BEST MAN. / THEIR KIDS.", "THAT BOY WAS BILLY. / ...GRANDPA BILLY?!", "TELLING THE LAKE STORY AGAIN?", "(quiet: both grandpas, the kid looks up)", "NINE KIDS. ONE CHAIN. / AND THAT'S WHY YOU'RE HERE."];
+  "BEST MAN. / THEIR KIDS.", "THAT BOY WAS BILLY. / ...GRANDPA BILLY?!", "TELLING THE LAKE STORY AGAIN?", "(the mug handover, a clink, the kid steps up)", "NINE KIDS. ONE CHAIN. / AND THAT'S WHY YOU'RE HERE."];
 // camera beat pulse per shot (drop shots hit every beat)
 const AMP = [0, 0.004, 0.02, 0.012, 0.014, 0.014, 0.006, 0, 0, 0, 0.026, 0.018, 0.01, 0.008, 0.008, 0.01, 0.008];
 export const pulseAt = (i: number, t: number) => { const g = STARTS[i] + t / FPS, q = (g % BEAT) / BEAT, down = Math.round(g / BEAT) % 4 === 0;
