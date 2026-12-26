@@ -992,3 +992,8 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
 - 2026-12-24 Short #26 owner notes: grey blankets behind the ferry-deck passengers read as a "thick thing" -> removed; seated legs read
   as thick blobs -> redrawn slim in the characters' own trouser width, gap between the legs, round knees turned a little to one side
   (thigh -> knee -> shin angle shows from the front), shins to shoes on the floor, slimmer seat belt.
+
+## 2026-12-26: Channel 4 "Still Here" set up (GATE: owner approval of brand art + bible)
+- Studio copied to D:/New channel/studio (branch channel/newchannel). Reference @NeverStopirl studied (70.2K subs, 28 Shorts, object stories win).
+- Channel bible, YouTube setup sheet, 30-idea bank; profile picture, banner, watermark, cast sheet, sample Short frame in docs/stillhere/brand/.
+- Next: owner approves look -> pitch + script Short #1 (S1 pocket watch suggested).

@@ -1,3 +1,5 @@
+> SUPERSEDED 2026-12-26: owner picked **Still Here**, true + made-up stories, reference animation type. See `docs/stillhere/channel-bible.md`.
+
 # New channel plan (DRAFT v0.1, 2026-12-26, waiting for owner approval)
 
 Workspace: `D:\New channel\studio` (a full copy of the studio engine, git branch `channel/newchannel`).
