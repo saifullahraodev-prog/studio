@@ -1,6 +1,6 @@
 # Grampsake Short #2: "The Lake Kept His Skate. He Kept the Boy. 😢"
 
-Status: **DRAFT v2, waiting for owner approval** (2026-12-26). Owner: "script is long, make it 45-50 s max, more interesting,
+Status: **Script APPROVED by owner 2026-12-26 ("Approve, make stills")**; storyboard stills v1 in `storyboard/` (code: `engine/grampsake/skate*.tsx`). Owner: "script is long, make it 45-50 s max, more interesting,
 killer hook". Original idea picked by the owner ("The ice skate").
 Type: **STORY** (made-up families). Description says "A short animated story." Setting: a small town lake, winter 1963
 (wool hats, mittens, leather lace-up skates, duffle coats). The rescue uses the real ice-rescue method (lie flat to spread
@@ -38,14 +38,14 @@ Cuts are in half bars (1 unit = 0.9375 s). Total 51 units = **47.8 s**.
 | 1 | 2 | 0:00.0 | Close: the KID holds up ONE rusty skate, lace dangling, amber glint on the blade | **"GRANDPA... WHERE'S THE OTHER SKATE?"** | lace swing, room quiet |
 | 2 | 3 | 0:01.9 | GRANDPA (tag) in his armchair, doesn't look up | **"THE LAKE KEPT IT."** then **"...I KEPT THE BOY."** | |
 | 3 | 2 | 0:04.7 | HARD CUT, 1963, frozen lake at dusk. CRACK: BILLY (tag) drops through the ice | **"HELP!"** | ice snap, splash |
-| 4 | 2 | 0:06.6 | Young TOMMY (tag) throws himself flat on the ice. Counter: **1** | **"LIE DOWN! GRAB MY FEET!"** | body on ice, ice groan |
-| 5 | 3 | 0:08.4 | Kids drop flat one per beat, mittens on ankles: **2 . 3 . 4 . 5 . 6** | | a crack on every number |
-| 6 | 2 | 0:11.25 | **7 . 8 . 9**. Tommy slides to the hole, Billy clawing at the edge | | water slapping |
-| 7 | 2 | 0:13.1 | Close: Billy's mitten slipping off the ice edge | **"HOLD ON-"** | |
-| 8 | 3 | 0:15.0 | SILENCE. Billy goes under, the water closes. Counter frozen at 9 | | only wind, then nothing |
-| 9 | 5 | 0:17.8 | Tommy plunges his arm into the black water to the shoulder; underwater: his hand searches the dark... a mitten... a hand | | muffled under water |
+| 4 | 2 | 0:06.6 | Young TOMMY (tag) throws himself flat on the ice, one skate already pulled off and held out ahead (a real reach rescue). Counter: **1** | **"LIE DOWN! GRAB MY FEET!"** | body on ice, ice groan |
+| 5 | 3 | 0:08.4 | Kids drop flat one per beat, mittens on ankles: **2 . 3 . 4 . 5 . 6 . 7** | | a crack on every number |
+| 6 | 2 | 0:11.25 | **8 . 9**. The chain shoves Tommy up to the hole; Billy grabs the blade of the held-out skate | | water slapping |
+| 7 | 2 | 0:13.1 | Close: Billy's mitten slipping off the skate blade | **"HOLD ON-"** | |
+| 8 | 3 | 0:15.0 | SILENCE. Billy goes under, still holding the skate; the water closes; Tommy's hand is empty. Counter frozen at 9 | | only wind, then nothing |
+| 9 | 5 | 0:17.8 | Under the ice: Tommy's arm plunges in and searches; the skate sinks away into the dark; a mitten (empty)... then a hand | | muffled under water |
 | 10 | 2 | 0:22.5 | Close: Tommy's eyes snap open | **"GOT YOU."** | |
-| 11 | 5 | 0:24.4 | DROP. The whole chain heaves on every beat; Billy bursts out, they slide back across the ice; Tommy's skate slips into the hole and sinks | **"PULL!"** | heave grunts, water, skates scraping |
+| 11 | 5 | 0:24.4 | DROP. The whole chain heaves back on every beat; Billy bursts out of the water and is pulled out on his back | **"PULL!"** | heave grunts, water, skates scraping |
 | 12 | 3 | 0:29.1 | The shore: coats around Billy, nine kids cheering, Tommy + Billy laughing through chattering teeth | | cheering kids |
 | 13 | 3 | 0:31.9 | Two flashes: Tommy best man at Billy's wedding / their two kids holding hands | | |
 | 14 | 4 | 0:34.7 | Present. Grandpa: **"THAT BOY WAS BILLY."** Kid, slowly: **"...GRANDPA BILLY?!"** | | |
