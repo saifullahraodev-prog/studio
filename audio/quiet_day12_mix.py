@@ -178,6 +178,7 @@ ow("pain_hurt", hk(.55) + .06, .35, .2, rate=1.05); ow("pain_hurt", hk(1.72) + .
 ow("pain_hurt", hk(2.75) + .05, .28, .3, rate=.9)
 ow("pain_hurt", C + cw(1.12) + .05, .45, rate=.92); ow("pain_groan", C + cw(1.12) + .5, .22, -.2, d=1.0); ow("pain_hurt", C + cw(1.55) + .05, .3, .2, rate=1.08)
 ow("pain_hurt", P0 + pw(.85) + .05, .4, .2, rate=1.0)
+clip("d12_hero_roar", B + .02, 1.6, .75, off=0, fo=.4)                                # his roar as he breaks free (owner pick: roar B = pain_scream1 pitched down)
 ow("pain_hurt", B + .24, .45, .3, rate=.95); ow("pain_hurt", B + .66, .45, -.3, rate=1.1); ow("pain_scream2", B + 1.47, .3, -.2, d=.7, rate=1.05)
 ow("pain_groan", B + 2.7, .3, -.3, d=1.3)
 ow("pain_scream1", Q + pr(.79), .55, -.2, d=1.1)                                         # the foot
