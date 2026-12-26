@@ -1,6 +1,6 @@
 # Grampsake Short #1: "Grandpa stopped this watch on purpose..."
 
-Status: **DRAFT v1, waiting for owner approval** (2026-12-26). Story S1 from `docs/grampsake/idea-bank.md`, picked by the owner.
+Status: **APPROVED by owner 2026-12-26** ("script is ok"). Storyboard v1 in `storyboard/` (timed to the music, waiting for owner check). Story S1 from `docs/grampsake/idea-bank.md`, picked by the owner.
 Type: **STORY** (made-up family). Description says "A short animated story." No real names, but the setting is a real, plausible one
 (US infantry, Ardennes forest, winter 1944): olive uniforms, M1 helmets, snow, flares. Pocket watches were common then.
 
@@ -53,3 +53,11 @@ Words on screen: ~60 (short lines, max 7 words each). Every shot moves: push-ins
 ## New art needed (reuse first)
 - Reused: GRANDPA, KID, SOLDIER, the pocket watch, Doss-kit snow-night pieces (flares, tracers, blasts, wounds, rifles).
 - New: EDDIE (FRIEND kit + name), EDDIE'S MOM (1945 dress), armchair, snowy pine forest + foxhole, the porch, the watch close-up with moving hands.
+
+## Music + timing (owner 2026-12-26: "use the trending ELECTROSOULS, make the stills according to rhythm")
+- Track: **ELECTROSOULS** by HARDX, NX!ZE, HRXSTAL (https://www.youtube.com/watch?v=lE1XS2aiQKY). Commercial (Label Engine),
+  so it is NOT downloaded or mixed in by us: the owner adds it in YouTube's Shorts editor ("Add sound") starting at **0:05.7**.
+- Measured in the browser: **128 BPM** (beat 0.469 s, bar 1.875 s); build 0:06-0:30, near-silent break 0:30-0:39.4, drop 0:39.43.
+- Every cut sits on a half bar (`engine/grampsake/beat.ts`). In the Short: build 0-24.4 s (home + flashback + attack),
+  the song's silence 24.4-33.75 s (promise, Eddie dies, silent beat), the drop at 33.75 s (the years of winding, the porch, the kid winds it).
+- New length: **56.25 s** (18 beats). Our render carries only the SFX + the tick, so it lines up when the song is added.

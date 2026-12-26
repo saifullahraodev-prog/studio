@@ -1,0 +1,18 @@
+// Grampsake storyboard frame: one shot at position u (0..1) with a strip at the bottom: beat number, time in the Short,
+// where it sits in the song (bar / build / silence / drop) and the line.
+import React from "react";
+import { AbsoluteFill } from "remotion";
+import { DROP_S, BREAK_S, DUR_S, FPS, STARTS, TRACK_OFFSET } from "./beat";
+import { fontFamily, SH } from "./kit";
+import { ShotSvg, WATCH_LINES } from "./watch";
+const ts = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;
+export const GsBoard: React.FC<{ i: number; u: number }> = ({ i, u }) => {
+  const s0 = STARTS[i], d = DUR_S[i], part = s0 >= DROP_S ? "DROP" : s0 >= BREAK_S ? "SILENCE" : "BUILD";
+  return <AbsoluteFill style={{ background: "#000" }}>
+    <ShotSvg i={i} t={u * d * FPS} d={d * FPS} />
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <rect x={0} y={1790} width={1080} height={130} fill="#0B1528" opacity={0.88} />
+      <text x={30} y={1842} fontFamily={fontFamily} fontWeight={700} fontSize={34} fill={SH.amber}>{`${i + 1}.  ${ts(s0)}-${ts(s0 + d)}  bar ${(s0 / 1.875 + 1).toFixed(1)}  ${part}`}</text>
+      <text x={30} y={1888} fontFamily={fontFamily} fontWeight={600} fontSize={28} fill="#DDE5F2">{`song ${ts(s0 + TRACK_OFFSET)} | ${WATCH_LINES[i]}`}</text>
+    </svg></AbsoluteFill>;
+};
