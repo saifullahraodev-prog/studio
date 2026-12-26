@@ -7,7 +7,8 @@ import { fc, WDefs } from "../stick/ink-world";
 import { NightBlast, Tracers } from "../stick/doss-world";
 import { Rifle } from "../stick/doss-kit";
 import { FRIEND, Glow, GRANDPA, KID, NameTag, PocketWatch, SH, SOLDIER } from "./kit";
-import { Armchair, BigWatch, Breath, Cam, cl, Finger, Flash, Forest, HoleBack, HoleFront, Home, Line, March, Porch, RainTrench, ShipDeck, sm, Snowfall } from "./watch-sets";
+import { STARTS, FPS } from "./beat";
+import { Armchair, BigWatch, Breath, Cam, cl, PulseCtx, Finger, Flash, Forest, HoleBack, HoleFront, Home, Line, March, Porch, RainTrench, ShipDeck, sm, Snowfall } from "./watch-sets";
 import type { V2 } from "./watch-sets";
 
 export type ShotP = { t: number; d: number; u: number };
@@ -26,7 +27,7 @@ const S1: React.FC<ShotP> = ({ t, u }) => <g><Home G={1480} t={t} lamp={0.8} />
   <Cam u={u} t={t} k={[[0, 470, 900, 1.0], [1, 500, 930, 1.12]]}>
     <g transform="translate(730 1060)"><Glow id="s1w" r={420} /></g>
     <Ink id="s1k" x={340} y={2360} s={3.6} t={t} kit={KID} pose={{ ...inkStand(t, 0, { lean: -3 }), tR: [110, -318] }} {...face(t, [[0, "curious"]])} look={[6, 5]} gripR="pinch" shadow={false}
-      hold={<PocketWatch s={0.66} t={0} />} />
+      hold={<PocketWatch s={0.66} t={0} swing={5 * sn(t * 0.07)} />} />
   </Cam>
   <NameTag x={330} y={470} label="KID" o={tag(u)} s={1.2} />
   <Line u={u} at={0.06} y={300} lines={["GRANDPA...", "YOUR WATCH IS BROKEN."]} s={0.92} /></g>;
@@ -36,7 +37,7 @@ const S2: React.FC<ShotP> = ({ t, u }) => { const G = 1480;
   return <g><Home G={G} t={t} />
     <Cam u={u} t={t} k={[[0, 700, 1080, 1.35], [1, 700, 1040, 1.45]]}>
       <Armchair x={700} y={G} s={1.5} />
-      <Ink id="s2g" x={700} y={G} s={1.5} t={t} flip kit={GRANDPA} pose={SEAT(t, { tilt: u < 0.35 ? 10 : 2 })} {...face(t, [[0, "sad"], [20, "calm"]], 1)} look={u < 0.3 ? [-3, 6] : [-6, -1]} gripR="rest" gripL="rest" />
+      <Ink id="s2g" x={700} y={G} s={1.5} t={t} flip kit={GRANDPA} pose={SEAT(t, { tilt: 11 - 9 * sm(0.12, 0.42, u) })} {...face(t, [[0, "sad"], [40, "calm"]], 1)} look={[-3 - 3 * sm(0.12, 0.42, u), 6 - 7 * sm(0.12, 0.42, u)]} gripR="rest" gripL="rest" />
       <Armchair x={700} y={G} s={1.5} front />
     </Cam>
     <NameTag x={760} y={560} label="GRANDPA" o={tag(u)} s={1.2} />
@@ -49,7 +50,7 @@ const S3: React.FC<ShotP> = ({ t, u }) => { const G = 1480;
       <Armchair x={760} y={G} s={1.4} />
       <Ink id="s3g" x={760} y={G} s={1.4} t={t} flip kit={GRANDPA} pose={SEAT(t)} {...face(t, [[0, "calm"], [80, "sad"]], 1)} look={[-6, 1]} />
       <Armchair x={760} y={G} s={1.4} front />
-      <Ink id="s3k" x={300} y={G} s={1.25} t={t} kit={KID} pose={{ ...inkStand(t, 1), tR: [70, -250] }} {...face(t, [[0, "curious"], [90, "worried"]])} look={[6, -1]} gripR="pinch" hold={<PocketWatch s={0.95} />} />
+      <Ink id="s3k" x={300} y={G} s={1.25} t={t} kit={KID} pose={{ ...inkStand(t, 1, { lean: 4 * sm(0.5, 0.65, u) }), tR: [70, -250 + 10 * sm(0.5, 0.65, u)] }} {...face(t, [[0, "curious"], [90, "worried"]])} look={[6, -1]} gripR="pinch" hold={<PocketWatch s={0.95} swing={3 * sn(t * 0.08)} />} />
       <g transform={`translate(390 ${G - 230})`}><Glow id="s3w" r={170} /></g>
     </Cam>
     <Line u={u} at={0.05} out={0.5} x={700} y={420} lines={["I STOPPED IT."]} />
@@ -67,7 +68,7 @@ const S5: React.FC<ShotP> = ({ t, u }) => { const G = 1500, hx = 540, hy = 1460;
     <Cam u={u} t={t} k={[[0, 540, 1080, 1.0], [1, 560, 1060, 1.1]]}>
       <HoleBack x={hx} y={hy} w={330} />
       <Ink id="s5s" x={390} y={hy + 300} s={1.35} t={t} kit={SOLDIER} pose={{ ...inkStand(t, 2, { lean: 4 }), tR: [40, -160], tL: [20, -150] }} {...face(t, [[0, "calm"]], 2)} look={[6, 2]} gripR="fist" gripL="fist" hold={<g transform="rotate(-70)"><Rifle s={1} /></g>} />
-      <Ink id="s5e" x={690} y={hy + 300} s={1.35} t={t} flip kit={EDDIE} pose={{ ...inkStand(t, 3), tR: [60, -250] }} {...face(t, [[0, "happy"]], 3)} look={[-6, 4]} gripR="pinch" hold={<PocketWatch s={0.9} t={t} />} />
+      <Ink id="s5e" x={690} y={hy + 300} s={1.35} t={t} flip kit={EDDIE} pose={{ ...inkStand(t, 3), tR: [60, -170 - 80 * sm(0.05, 0.35, u)] }} {...face(t, [[0, "calm"], [40, "happy"]], 3)} look={[-6, 4]} gripR="pinch" hold={<PocketWatch s={0.9} t={t} />} />
       <g transform={`translate(600 ${hy - 50})`}><Glow id="s5w" r={150} /></g>
       <Breath x={470} y={hy - 140} t={t} /><Breath x={610} y={hy - 140} t={t} ph={1} dir={-1} />
       <HoleFront x={hx} y={hy} w={330} />
@@ -81,7 +82,7 @@ const S6: React.FC<ShotP> = ({ t, u }) => { const G = 1500, hy = 1460, fl = sm(0
   return <g><Forest G={G} t={t} flare={fl} id="f6" />
     <Cam u={u} t={t} k={[[0, 640, 1000, 1.65], [1, 640, 980, 1.8]]}>
       <HoleBack x={540} y={hy} w={330} />
-      <Ink id="s6e" x={690} y={hy + 300} s={1.35} t={t} flip kit={EDDIE} pose={{ ...inkStand(t, 3), tR: [56, -262], tL: [40, -250] }} {...face(t, [[0, "happy"], [100, "calm"]], 3)} look={[-5, 5]} gripR="pinch" gripL="pinch" hold={<PocketWatch s={0.9} t={t * 4} swing={6 * sn(t * 0.3)} />} />
+      <Ink id="s6e" x={690} y={hy + 300} s={1.35} t={t} flip kit={EDDIE} pose={{ ...inkStand(t, 3), tR: [56, -262], tL: [40 + 5 * sn(t * 0.55), -250 + 5 * Math.cos(t * 0.55)] }} {...face(t, [[0, "happy"], [100, "calm"]], 3)} look={[-5, 5]} gripR="pinch" gripL="pinch" hold={<PocketWatch s={0.9} t={t * 4} swing={6 * sn(t * 0.3)} />} />
       <g transform={`translate(630 ${hy - 70})`}><Glow id="s6w" r={140} /></g>
       <Breath x={610} y={hy - 140} t={t} ph={1} dir={-1} />
       <HoleFront x={540} y={hy} w={330} />
@@ -96,7 +97,7 @@ const S7: React.FC<ShotP> = ({ t, u }) => { const G = 1500;
       <Tracers t={t} y={760} n={7} />
       <path d={`M${980 - 900 * u} ${-100 + 600 * u} l 60 -40`} stroke="#FFF2B0" strokeWidth={6} opacity={u > 0.5 ? 0.9 : 0} strokeLinecap="round" />
       <Ink id="s7s" x={460} y={G - 10} s={1.5} t={t} kit={SOLDIER} pose={inkStand(t, 2, { armR: [14, 20], armL: [-14, 20] })} {...face(t, [[0, "shocked"]], 2)} look={[6, -6]} />
-      <Ink id="s7e" x={860} y={G + 40} s={1.2} t={t} flip kit={EDDIE} pose={{ ...inkStand(t, 3, { lean: 18 }), tR: [90, -260] }} {...face(t, [[0, "scared"], [40, "furious"]], 3)} look={[-6, 0]} gripR="open" />
+      <Ink id="s7e" x={1000 - 150 * sm(0, 0.45, u)} y={G + 40} s={1.2} t={t} flip kit={EDDIE} pose={{ ...inkStand(t, 3, { lean: 18 }), legR: [24 * sn(t * 0.35), 10], legL: [-24 * sn(t * 0.35), 10], tR: [90, -260 - 20 * sn(t * 0.2)] }} {...face(t, [[0, "scared"], [40, "furious"]], 3)} look={[-6, 0]} gripR="open" />
     </Cam>
     <Snowfall t={t} n={50} />
     <Line u={u} at={0.3} x={640} y={460} lines={["GET DOWN!"]} s={1.3} c={SH.amberHi} /></g>; };
@@ -113,22 +114,22 @@ const S8: React.FC<ShotP> = ({ t, d, u }) => { const G = 1500, k = sm(0, 0.35, u
     <Snowfall t={t * 1.5} n={80} /></g>; };
 
 // 9-11 share one layout: Eddie reclines on the right side of the hole (head right), the soldier leans in from the left
-const Pair: React.FC<{ t: number; still?: number; sf?: InkExpr; ef?: InkExpr; eblink?: number; sblink?: number; id: string; hy: number }> = ({ t, still = 0, sf = "scared", ef = "pain", eblink = 0, sblink = 0, id, hy }) => <g>
+const Pair: React.FC<{ t: number; still?: number; fs: { face: any; blink: number }; fe: { face: any; blink: number }; id: string; hy: number }> = ({ t, still = 0, fs, fe, id, hy }) => <g>
   <HoleBack x={540} y={hy} w={380} />
-  <g transform={`translate(470 ${hy + 70}) rotate(58)`}><Ink id={`${id}e`} x={0} y={0} s={1.2} t={t} flip kit={EDDIE} pose={{ ...inkStand(t, 3), tR: [60 - 20 * still, -180 + 130 * still], legR: [10, 10] }} face={ef} blink={eblink} look={[4, -6]} gripR="open" shadow={false} wound={{ legR: 0.6, chest: true, dirt: 1, tear: true }} /></g>
-  <Ink id={`${id}s`} x={300} y={hy + 290} s={1.4} t={t} kit={SOLDIER} pose={{ ...inkStand(t, 2, { lean: 24, tilt: 8 }), tR: [150, -180], tL: [130, -170] }} face={sf} blink={sblink} look={[7, 6]} gripR="fist" gripL="open" />
-  <g transform={`translate(${505 + 4 * sn(t * 0.1)} ${hy - 150})`}><Glow id={`${id}w`} r={170} /><PocketWatch s={1.2} t={0} swing={-20} /></g>
+  <g transform={`translate(470 ${hy + 70}) rotate(58)`}><Ink id={`${id}e`} x={0} y={0} s={1.2} t={t} flip kit={EDDIE} pose={{ ...inkStand(t, 3), tR: [70 - 30 * still, -230 + 170 * still], legR: [10, 10] }} {...fe} look={[4, -6]} gripR="open" shadow={false} wound={{ legR: 0.6, chest: true, dirt: 1, tear: true }} /></g>
+  <Ink id={`${id}s`} x={300} y={hy + 290} s={1.4} t={t} kit={SOLDIER} pose={{ ...inkStand(t, 2, { lean: 24, tilt: 8 }), tR: [140, -318], tL: [130, -190] }} {...fs} look={[7, 6]} gripR="pinch" gripL="open" hold={<PocketWatch s={0.9} t={0} swing={3 * sn(t * 0.06)} />} />
+  <g transform={`translate(${300 + 200} ${hy - 40})`}><Glow id={`${id}w`} r={170} /></g>
   <HoleFront x={540} y={hy} w={380} /></g>;
 const S9: React.FC<ShotP> = ({ t, u }) => <g><Forest G={1500} t={t} id="f9" />
-  <Cam u={u} t={t} k={[[0, 600, 1100, 1.35], [1, 610, 1080, 1.5]]}><Pair t={t} id="s9" hy={1460} /></Cam>
+  <Cam u={u} t={t} k={[[0, 600, 1100, 1.35], [1, 610, 1080, 1.5]]}><Pair t={t} id="s9" hy={1460} fs={face(t, [[0, "scared"], [60, "worried"]], 2)} fe={face(t, [[0, "pain"]], 3)} /></Cam>
   <Snowfall t={t * 0.7} n={60} /><Line u={u} at={0.15} y={420} lines={["KEEP IT TICKING..."]} /></g>;
 const S10: React.FC<ShotP> = ({ t, u }) => <g><Forest G={1500} t={t} id="f10" />
-  <Cam u={u} t={t} k={[[0, 540, 1090, 1.5], [1, 550, 1070, 1.62]]}><Pair t={t} id="s10" hy={1460} sf={u < 0.5 ? "sad" : "determined"} ef={u < 0.5 ? "pain" : "relief"} /></Cam>
+  <Cam u={u} t={t} k={[[0, 540, 1090, 1.5], [1, 550, 1070, 1.62]]}><Pair t={t} id="s10" hy={1460} fs={face(t, [[0, "sad"], [80, "determined"]], 2)} fe={face(t, [[0, "pain"], [40, "relief"]], 3)} /></Cam>
   <Snowfall t={t * 0.5} n={50} />
   <Line u={u} at={0.04} out={0.5} y={400} lines={["...TILL I'M HOME."]} /><Line u={u} at={0.55} y={400} lines={["I SWEAR."]} s={1.15} /></g>;
 const S11: React.FC<ShotP> = ({ t, u }) => { const still = sm(0.35, 0.6, u);
   return <g><Forest G={1500} t={t} id="f11" />
-    <Cam u={u} t={t} k={[[0, 560, 1180, 1.0], [1, 560, 1200, 1.12]]} hand={0.4}><Pair t={t} id="s11" hy={1480} still={still} sf="sad" ef="calm" eblink={still} sblink={0.4} /></Cam>
+    <Cam u={u} t={t} k={[[0, 560, 1180, 1.0], [1, 560, 1200, 1.12]]} hand={0.4}><Pair t={t} id="s11" hy={1480} still={still} fs={{ face: "sad", blink: 0.35 }} fe={{ face: "calm", blink: still }} /></Cam>
     <Snowfall t={t * 0.35} n={110} /></g>; };
 
 // 12. alone with the watch, the song builds back (31.9-33.75 s)
@@ -209,7 +210,10 @@ export const WATCH_SHOTS: React.FC<ShotP>[] = [S1, S2, S3, S4, S5, S6, S7, S8, S
 export const WATCH_LINES = ["GRANDPA... YOUR WATCH IS BROKEN.", "IT'S NOT BROKEN.", "I STOPPED IT. / WHY?", "(push into the watch, flash)", "MY DAD'S WATCH.", "NEVER STOPPED ONCE.",
   "GET DOWN!", "(tackle, the shell lands)", "KEEP IT TICKING...", "...TILL I'M HOME. / I SWEAR.", "(silent beat: only the tick)", "(alone with the watch)",
   "I WOUND IT EVERY DAY. (drop)", "HE WANTED YOU TO HAVE IT.", "HE NEVER CAME HOME. / SO I STOPPED IT.", "CAN I KEEP IT TICKING NOW?", "HE'D LIKE THAT.", "THE MAN IS GONE. THE WATCH IS STILL HERE."];
+const AMP = [0, 0.004, 0.004, 0, 0.005, 0.005, 0.014, 0.016, 0.005, 0, 0, 0, 0.024, 0.02, 0.016, 0.016, 0.014, 0.012];
+export const pulseAt = (i: number, t: number) => { const g = STARTS[i] + t / FPS, q = (g % 0.46875) / 0.46875, down = Math.round(g / 0.46875) % 4 === 0;
+  const a = AMP[i] * (i >= 12 || i === 6 || i === 7 ? 1 : down ? 1 : 0); return a * Math.exp(-q * 7); };
 export const ShotSvg: React.FC<{ i: number; t: number; d: number }> = ({ i, t, d }) => { const S = WATCH_SHOTS[i];
-  return <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}><WDefs /><S t={t} d={d} u={cl(t / d)} /></svg>; };
+  return <PulseCtx.Provider value={pulseAt(i, t)}><svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}><WDefs /><S t={t} d={d} u={cl(t / d)} /></svg></PulseCtx.Provider>; };
 export { ink as _ink, sn as _sn };
 export type { V2 };

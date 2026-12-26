@@ -1,5 +1,5 @@
 // Grampsake Short #1 (pocket watch): sets, props and small helpers. Night-blue world, ONE warm colour (amber) on the watch.
-import React from "react";
+import React, { createContext, useContext } from "react";
 import { INKC } from "../stick/ink";
 import { fontFamily, Glow, SH } from "./kit";
 
@@ -8,12 +8,15 @@ const ink = INKC.ink, sn = Math.sin;
 export const cl = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const sm = (a: number, b: number, x: number) => { const k = cl((x - a) / (b - a)); return k * k * (3 - 2 * k); };
 
+// beat pulse (0..1, set per frame from the music grid): a small zoom kick on every beat of the drop
+export const PulseCtx = createContext(0);
 // camera: keys [u, x, y, zoom]; the point (x, y) is centred on screen. Gentle handheld drift on top.
 export const Cam: React.FC<{ u: number; t: number; k: [number, number, number, number][]; hand?: number; jolt?: number; children: React.ReactNode }> = ({ u, t, k, hand = 1, jolt = 0, children }) => {
   let p = k[0].slice(1);
   for (let i = 1; i < k.length; i++) if (u >= k[i - 1][0]) { const a = k[i - 1], b = k[i], e = sm(a[0], b[0], u); p = [a[1] + (b[1] - a[1]) * e, a[2] + (b[2] - a[2]) * e, a[3] + (b[3] - a[3]) * e]; }
+  const pz = 1 + useContext(PulseCtx);
   const dx = hand * (3 * sn(t * 0.031) + 1.6 * sn(t * 0.077)) + jolt * 14 * sn(t * 1.7), dy = hand * (2.2 * sn(t * 0.043 + 1) + 1.2 * sn(t * 0.09)) + jolt * 10 * sn(t * 2.3);
-  return <g transform={`translate(${540 + dx} ${960 + dy}) scale(${p[2]}) translate(${-p[0]} ${-p[1]})`}>{children}</g>;
+  return <g transform={`translate(${540 + dx} ${960 + dy}) scale(${p[2] * pz}) translate(${-p[0]} ${-p[1]})`}>{children}</g>;
 };
 
 // one line of dialogue: pops in at u0 (scale 0.86 -> 1), speaker optional (small tag under the line, for voices off screen)
