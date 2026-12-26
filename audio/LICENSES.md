@@ -28,6 +28,16 @@ Source: BigSoundBank (recordings by Joseph Sardin), https://bigsoundbank.com/lic
 | footsteps-gravel-3_s3202.ogg | https://bigsoundbank.com/footsteps-on-gravels-3-s3202.html | 1:14 |
 | sea-waves_s0266.ogg | https://bigsoundbank.com/sea-waves-s0266.html | 58 s |
 | apartment-door-opening-2_s1703.ogg | https://bigsoundbank.com/apartment-door-opening-2-s1703.html | 5 s |
+| cracking-ice-1_s2205.ogg | https://bigsoundbank.com/cracking-ice-1-s2205.html | 2 s |
+| cracking-ice-2_s2206.ogg | https://bigsoundbank.com/cracking-ice-2-s2206.html | 2 s |
+| splash-big-1_s1519.ogg | https://bigsoundbank.com/splash-big-1-s1519.html | 4 s |
+| splash-small-1_s1529.ogg | https://bigsoundbank.com/splash-small-1-s1529.html | 3 s |
+| a-skating-class-2_s0393.ogg | https://bigsoundbank.com/a-skating-class-ce2-2-s0393.html | 22 s |
+| children-in-the-street_s0370.ogg | https://bigsoundbank.com/children-in-the-street-s0370.html | 28 s |
+| breathless-man_s1103.ogg | https://bigsoundbank.com/breathless-man-s1103.html | 24 s |
+| heart-beat-4_s1929.ogg | https://bigsoundbank.com/heart-beat-4-s1929.html | 47 s |
+| drops-of-water-1_s1384.ogg | https://bigsoundbank.com/drops-of-water-1-s1384.html | 21 s |
+| cup-on-a-table_s0627.ogg | https://bigsoundbank.com/cup-on-a-table-s0627.html | 2 s |
 
 Optional credit line for descriptions: "Some sound effects: BigSoundBank.com (CC0)".
 

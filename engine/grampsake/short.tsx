@@ -14,3 +14,16 @@ export const GsShort: React.FC<{ sfx?: boolean }> = ({ sfx = true }) => <Absolut
     return <Sequence key={i} from={a} durationInFrames={b - a} layout="none"><Shot i={i} /></Sequence>; })}
   {sfx && <Audio src={staticFile("grampsake/watch/sfx.wav")} />}
 </AbsoluteFill>;
+
+// Grampsake Short #2 "The lake kept his skate": 17 shots on skate-beat.ts; song added by the owner in YouTube from 0:15.1.
+import * as SKB from "./skate-beat";
+import { SkateSvg } from "./skate";
+export const GS2_FRAMES = Math.round(SKB.TOTAL_S * SKB.FPS);
+const Shot2: React.FC<{ i: number }> = ({ i }) => { const f = useCurrentFrame(), d = SKB.DUR_S[i] * SKB.FPS, last = SKB.UNITS.length - 1;
+  const loop = i === last ? Math.max(0, Math.min(1, (f - (d - 27)) / 27)) : 0;
+  return <AbsoluteFill><SkateSvg i={i} t={f} d={d} />{loop > 0 && <AbsoluteFill style={{ opacity: loop }}><SkateSvg i={0} t={0} d={SKB.DUR_S[0] * SKB.FPS} /></AbsoluteFill>}</AbsoluteFill>; };
+export const GsShort2: React.FC<{ sfx?: boolean }> = ({ sfx = true }) => <AbsoluteFill style={{ background: "#000" }}>
+  {SKB.STARTS.map((s, i) => { const a = Math.round(s * SKB.FPS), b = Math.round((s + SKB.DUR_S[i]) * SKB.FPS);
+    return <Sequence key={i} from={a} durationInFrames={b - a} layout="none"><Shot2 i={i} /></Sequence>; })}
+  {sfx && <Audio src={staticFile("grampsake/skate/sfx.wav")} />}
+</AbsoluteFill>;
