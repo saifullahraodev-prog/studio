@@ -36,6 +36,10 @@
   Crowd: `GIX` varied soldiers (skins, hair, moustaches, cloth, helmet on / off / on the ground), injuries per man (forehead wrap ABOVE the
   brows on bare heads only, eye dressing, sling, leg, chest, arm, none), five ground-sitting poses (`SIT`). Bible: he sits on his footlocker,
   bent over the open Bible held in both hands.
+- 2026-12-26 v6 (owner: Bible still held wrong, the climb not realistic, the lowering rope bends): the Bible rests open on his knees, drawn
+  over both fists with his thumbs on the pages (`BK`); shot 6 = `ClimbFace` (a 22-degree rock slope with the cargo net lying on it) +
+  `Climber` (leans into the slope, hand-foot-hand-foot holds planted on the net, limbs arc between holds); the lowered man now always hangs
+  below the lip so the rope is straight from his hands over the edge to Doss.
 
 ## Stickbelievable: Kingfisher (#27) rebuilt with the Ink stickman (2026-12-25), RENDERED, READY FOR OWNER REVIEW
 - Owner approved the dressed look ("Rebuild Kingfisher"). All 14 shots redrawn in `engine/stick/kingfisher-ink.tsx`; same voice, same script, same length.

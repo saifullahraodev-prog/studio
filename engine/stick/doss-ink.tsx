@@ -89,6 +89,7 @@ const Hook: React.FC<{ t: number; d: number }> = ({ t, d }) => {
 const S1: ShotFn = ({ t, d }) => <Hook t={t} d={d} />;
 
 // 2. that night: he reads his Bible by the lamp; the rifle he will not touch leans in the dark behind him
+const BK: V2 = [80, -146];  // where the open Bible sits, in his body space (just above his knees)
 const S2: ShotFn = ({ t, d }) => {
   const m = mk(1, d), G = 2300, S = 3.2, look: V2 = t > m(90) && t < m(104) ? [-6, 2] : [7, 10];
   return <g><WDefs /><Barracks2 id="d2" t={t} lamp={[880, 1180]}><g transform="translate(150 1640) rotate(-82)"><Rifle s={1.3} /></g></Barracks2>
@@ -96,8 +97,10 @@ const S2: ShotFn = ({ t, d }) => {
     {/* v4 (owner: "the Bible looks sloppy"): a real open pocket Bible held in BOTH hands at the chest, tilted up to his eyes; his thumbs on the pages */}
     <g transform={`translate(${430 - 190} ${G - 340})`}><rect x={0} y={0} width={330} height={340} rx={8} fill="#5E4A30" stroke={ink} strokeWidth={8} /><rect x={-8} y={-14} width={346} height={34} rx={6} fill="#6E5838" stroke={ink} strokeWidth={7} />
       {[24, 306].map((x) => <rect key={x} x={x - 14} y={40} width={28} height={260} fill="#8A8676" stroke={ink} strokeWidth={4} opacity={0.8} />)}<rect x={140} y={22} width={50} height={36} rx={5} fill="#B9A66A" stroke={ink} strokeWidth={4} /></g>
-    <Ink id="d2d" x={430} y={G} s={S} t={t} kit={DOSS_CAMP} pose={{ ...inkStand(t, 0.3, { lean: 20, tilt: 12, hipY: -43 }), footR: [74, 0], footL: [62, -2], tR: [108, -168], tL: [40, -172] }} {...face(t, [[0, "grim"], [m(90), "worried"], [m(104), "pray"]], 2)} look={look} gripR="pinch" gripL="pinch" shadow={false}
-      mid={<g transform={`translate(74 ${-186 + 1.2 * sn(t * 0.05)}) rotate(-28)`}><Bible2 s={0.62} t={t} /></g>} />
+    <Ink id="d2d" x={430} y={G} s={S} t={t} kit={DOSS_CAMP} pose={{ ...inkStand(t, 0.3, { lean: 18, tilt: 14, hipY: -43 }), footR: [74, 0], footL: [62, -2], tR: [BK[0] + 12, BK[1] + 12], tL: [BK[0] - 22, BK[1] + 18] }} {...face(t, [[0, "grim"], [m(90), "worried"], [m(104), "pray"]], 2)} look={look} gripR="fist" gripL="fist" shadow={false} />
+    {/* v6 (owner: "hold the book correctly"): the open Bible rests on his knees, his hands under its lower corners, both thumbs on the pages */}
+    <g transform={`translate(${430 + BK[0] * S} ${G + (BK[1] + 0.8 * sn(t * 0.05)) * S}) rotate(-18) scale(${S * 0.62})`}><Bible2 t={t} />
+      {[[-50, 14, 20], [50, 14, -20]].map(([x, y, a]) => <ellipse key={x} cx={x} cy={y} rx={11} ry={6} transform={`rotate(${a} ${x} ${y})`} fill={INKC.paper} stroke={ink} strokeWidth={3.4} />)}</g>
     <NightVeil id="d2" k={0.3} light={[880, 1180]} r={700} />
     <Screen><Tag x={60} y={640} k={kk(t, m(94), m(104))} text="'THOU SHALT NOT KILL'" size={38} /></Screen></g>;
 };
@@ -162,19 +165,42 @@ const Battle: React.FC<{ id: string; t: number; k?: SkyK; hy?: number; sun?: V2;
 const Splinter: React.FC<{ x: number; y: number; k?: number }> = ({ x, y, k = 1 }) => <g transform={`translate(${x} ${y}) scale(${k})`}><path d="M-18 0 L-14 -150 L-4 -190 L2 -160 L10 -200 L14 -150 L20 0 Z" fill="#4E3A26" stroke={ink} strokeWidth={5} strokeLinejoin="round" /><path d="M2 -120 L50 -170" stroke={ink} strokeWidth={10} strokeLinecap="round" /><path d="M2 -120 L50 -170" stroke="#4E3A26" strokeWidth={5} strokeLinecap="round" /></g>;
 const ROCK = "#B8A688", ROCK2 = "#8E7A5E";
 
-// 6. the 400-foot escarpment: men climb cargo nets into fire; tracers overhead, fires beyond the top
+// 6. the escarpment. v6 (owner: "climbing is not drawn correctly; lean on the hill, climb naturally"): a real sloping rock face (about 22
+// degrees off vertical) with the cargo net lying ON it; each man leans into the slope and climbs hand over hand: right hand, left foot,
+// left hand, right foot, each hold planted on the net (no sliding), the moving limb arcing off the rock; the body rises smoothly between.
+const CK = 0.4, CXB = 330, CBOT = 1780, CTOP = 830;
+const faceX = (y: number) => CXB + (CBOT - y) * CK;
+const ClimbFace: React.FC<{ t: number }> = ({ t }) => { const pts = Array.from({ length: 13 }).map((_, i) => { const y = CTOP + ((CBOT - CTOP) * i) / 12; return `${faceX(y) + (i % 2 ? 9 : -5) + (i % 3) * 3} ${y}`; }).join(" L");
+  const net = (o: number, i: number) => `M${faceX(CTOP) + o} ${CTOP - 6} Q ${faceX((CTOP + CBOT) / 2) + o - 6 + 2 * sn(t * 0.05 + i)} ${(CTOP + CBOT) / 2} ${faceX(CBOT) + o} ${CBOT}`;
+  return <g strokeLinejoin="round">
+    <path d={`M${faceX(CTOP) - 10} ${CTOP} L${pts} L${faceX(CBOT) - 20} ${CBOT + 80} H2400 V${CTOP - 30} Q 1400 ${CTOP - 50} ${faceX(CTOP) + 120} ${CTOP - 24} Z`} fill={NR} stroke={ink} strokeWidth={7} />
+    {[0.12, 0.3, 0.47, 0.64, 0.82].map((v, i) => { const y = CTOP + (CBOT - CTOP) * v; return <path key={v} d={`M${faceX(y) + 6} ${y} Q ${faceX(y) + 220} ${y - 24 + i * 5} ${faceX(y) + 700} ${y - 30}`} fill="none" stroke={NR2} strokeWidth={7} strokeLinecap="round" />; })}
+    <path d={`M${faceX(CTOP)} ${CTOP + 4} L${faceX(CBOT) + 6} ${CBOT} L${faceX(CBOT) + 90} ${CBOT} L${faceX(CTOP) + 70} ${CTOP + 4} Z`} fill={ink} opacity={0.14} />
+    {[[0.22, 140], [0.45, 300], [0.6, 110], [0.86, 250]].map(([v, dx], i) => { const y = CTOP + (CBOT - CTOP) * v; return <path key={i} d={`M${faceX(y) + dx} ${y} l 50 -18 l 40 26 l -60 14 Z`} fill="#77707E" stroke={ink} strokeWidth={4} />; })}
+    <path d={`M${faceX(CTOP) - 30} ${CTOP} Q ${faceX(CTOP) + 300} ${CTOP - 34} 2400 ${CTOP - 46}`} fill="none" stroke="#5E6A44" strokeWidth={16} strokeLinecap="round" />
+    {/* the cargo net lying on the face: three long ropes along the rock and rungs every 46 px, knotted where they cross */}
+    <g fill="none" stroke="#2E2A22" strokeLinecap="round">{[-4, -18, -32].map((o, i) => <path key={o} d={net(o, i)} strokeWidth={5} />)}
+      {Array.from({ length: 21 }).map((_, i) => { const y = CTOP + 14 + i * 46; return <path key={i} d={`M${faceX(y) - 36} ${y + 4} L${faceX(y) + 2} ${y - 2}`} strokeWidth={4.5} />; })}</g>
+    {[faceX(CTOP) - 10, faceX(CTOP) + 26].map((x) => <path key={x} d={`M${x} ${CTOP - 40} V${CTOP + 4}`} stroke="#4E3A26" strokeWidth={10} strokeLinecap="round" />)}</g>; };
+const Climber: React.FC<{ id: string; t: number; kit: InkKit; y0: number; f: InkExpr; ph: number; doss?: boolean; v?: number }> = ({ id, t, kit, y0, f, ph, doss, v = 1.5 }) => {
+  const S = 1.25, D = t * v + ph * 20, hy = y0 - D, X = faceX(hy) - 60 * S, Y = hy + 152 * S, step = 62 * S;
+  const limb = (p: number, off: number, hand: boolean): V2 => { const c = D / step + p, fr = c - Math.floor(c), mv = fr < 0.4 ? 0.5 - 0.5 * Math.cos((Math.PI * fr) / 0.4) : 1, arc = fr < 0.4 ? sn((Math.PI * fr) / 0.4) : 0;
+    const wy = y0 + off - (Math.floor(c) + mv - p) * step - (hand ? 0 : arc * 8); return [faceX(wy) - (hand ? 8 : 6) * S - arc * 18 * S, wy]; };
+  const b = (w: V2) => sb(X, Y, S, w[0], w[1]), look: V2 = [7, -8];
+  const pose: InkPose = { ...inkStand(t, ph, { lean: 24, tilt: -6 }), tR: b(limb(0, -165 * S, true)), footL: b(limb(0.25, 96 * S, false)), tL: b(limb(0.5, -165 * S, true)), footR: b(limb(0.75, 96 * S, false)) };
+  return <Ink id={id} x={X} y={Y} s={S} t={t} kit={kit} pose={pose} {...face(t, [[0, f]], ph)} look={look} gripR="fist" gripL="fist" shadow={false}
+    wound={doss ? DW1 : { dirt: 0.8 }} headProp={doss ? DH(look, { cut: false, sweat: 0.8 }) : <Grime k={0.8} sweat={0.8} look={look} />} />; };
 const S6: ShotFn = ({ t, d }) => {
-  const m = mk(5, d), top = 830, bot = 1780, fx = 600, lean = -70, S = 1.25;
-  const climber = (i: number, kit: InkKit, y0: number, f: InkExpr) => { const y = y0 - t * 1.05, v = (y - top) / (bot - top), wx = fx + lean * v - 34 * S, p = t * 0.09 + i * 1.7, c = sn(p), look: V2 = [7, -7];
-    return <Ink key={i} id={`d6${i}`} x={wx - 44} y={y} s={S} t={t} kit={kit} pose={{ ...inkStand(t, i, { lean: 10, hipY: -10 }), tR: [56, -300 + 26 * c], tL: [50, -262 - 26 * c], footR: [44, -34 - 24 * Math.max(0, -c)], footL: [36, -6 - 24 * Math.max(0, c)] }} {...face(t, [[0, f]], i)} look={look} gripR="fist" gripL="fist" shadow={false} wound={kit === DOSS ? DW1 : { dirt: 0.8 }} headProp={kit === DOSS ? DH(look, { cut: false, sweat: 0.8 }) : <Grime k={0.8} sweat={0.8} look={look} />} />; };
-  const sh = DOSS_SHELLS[5];
+  const m = mk(5, d), sh = DOSS_SHELLS[5];
   return <g><WDefs /><Battle id="d6" t={t} hy={1300} sun={[900, 330]} />
     <Flare x={260} y={240} t={t} /><Crossfire t={t} y={520} n={8} />
     <Shells t={t} list={sh.filter((q) => q[2] < 1000)} />
-    <Cliff fx={fx} top={top} bottom={bot} lean={lean} net t={t} c={NR} c2={NR2} />
-    <Smoke x={700} y={top - 60} k={1.1} t={t} o={0.8} c="#6A7090" />
-    <path d={`M-900 ${bot} Q 400 ${bot - 20} 2000 ${bot + 10} V2700 H-900 Z`} fill={NGR} stroke={ink} strokeWidth={6} />
-    {climber(0, GI(0), 1250, "scared")}{climber(2, DOSS, 1800, "grim")}
+    <ClimbFace t={t} />
+    <Smoke x={760} y={CTOP - 60} k={1.1} t={t} o={0.8} c="#6A7090" />
+    <path d={`M-900 ${CBOT} Q 400 ${CBOT - 20} 2000 ${CBOT + 10} V2700 H-900 Z`} fill={NGR} stroke={ink} strokeWidth={6} />
+    <Climber id="d6c" t={t} kit={GIX(30, true)} y0={880} f="scared" ph={2.3} />
+    <Climber id="d60" t={t} kit={GI(0)} y0={1330} f="scared" ph={0} />
+    <Climber id="d62" t={t} kit={DOSS} y0={1790} f="grim" ph={1.1} doss />
     <Shells t={t} list={sh.filter((q) => q[2] >= 1000)} />
     <Ash t={t} /><Embers t={t} n={14} />
     <WNear id="d6n"><Smoke x={-120} y={2000} k={2.2} t={t} o={0.6} c="#5C6282" /></WNear>
@@ -234,13 +260,13 @@ const S8: ShotFn = ({ t, d }) => {
 
 // 9. dusk: he lowers the first man down the cliff, the rope round a stump, praying; then 2 s of silence: only the rope and the counter
 const S9: ShotFn = ({ t, d }) => {
-  const m = mk(8, d), G = 1500, edge = 640, low = kk(t, m(10), m(150)), my = lerp(1900, 2600, low), hs = 1.75, mx = edge + 30 + 72 * hs, pr = m(76), hit = m(157), top = hangTop(mx, my, hs);
+  const m = mk(8, d), G = 1500, edge = 640, low = kk(t, m(10), m(150)), my = lerp(2320, 2900, low), hs = 1.75, mx = edge + 30 + 72 * hs, pr = m(76), hit = m(157), top = hangTop(mx, my, hs);
   const pull = 6 * sn(t * 0.22) * (low > 0 && low < 1 ? 1 : 0), look: V2 = t > pr ? [2, -9] : [8, 6];
   const dp: InkPose = { ...inkStand(t, 0.2, { lean: -14, hipY: -14 }), footR: [40, 0], footL: [-46, 0], tR: [88 + pull * 0.4, -210], tL: [56 + pull * 0.4, -196] };
   const hx = 330 + 2.1 * 80, hy = G - 2.1 * 205;
   return <g><WDefs /><Battle id="d9" t={t} hy={1700} sun={[860, 760]} fire={0.8} /><Flare x={900} y={300} t={t * 0.6} /><Shells t={t} list={DOSS_SHELLS[8]} />
     <Smoke x={980} y={1900} k={1.6} t={t} o={0.6} c="#5C6282" />
-    <Rope d={`M${top[0]} ${top[1]} Q ${edge + 14} ${G + 60} ${edge + 4} ${G + 4}`} w={9} />
+    <Rope d={`M${top[0]} ${top[1]} L${edge + 6} ${G + 3}`} w={9} />
     <Hanging id="d9m" x={mx} y={my} s={hs} t={t} kit={GIX(12, true)} keys={[[0, "scared"], [m(80), "pain"]]} walk={low * 120} look={[-6, -6]} />
     <path d={`M-900 ${G} Q 200 ${G - 20} ${edge} ${G} L${edge + 30} 2700 H-900 Z`} fill={NGR} stroke={ink} strokeWidth={6} strokeLinejoin="round" /><path d={`M${edge} ${G} L${edge + 30} 2700 H${edge - 150} Z`} fill="#000" opacity={0.2} />
     {[1700, 1880, 2080, 2280, 2480].map((y, i) => <path key={y} d={`M${edge + 4 + (y - G) * 0.0136} ${y} l -70 ${i % 2 ? 14 : -10} m 30 6 l -40 30`} stroke="#4A4250" strokeWidth={6} strokeLinecap="round" opacity={0.6} />)}
@@ -408,13 +434,13 @@ export const DOSS_CAMS: Cam[] = [
   // 5 slow push on Doss as he speaks; cut to the captain's face on "saving life"
   C([[0, 680, 880, 1.22, 0], [at(64, 4), 707, 840, 1.32, 0], [at(64.4, 4), 392, 840, 1.4, 0], [1, 380, 830, 1.5, 0]], { hand: 0.35 }),
   // 6 into the battle: start at the bottom of the net and tilt up with the climbers to the burning top; bumps on both blasts
-  C([[0, 560, 1520, 1.2, -0.8], [at(80, 5), 590, 1150, 1.06, -0.4], [1, 600, 980, 1.0, 0]], { whip: true, jolts: DOSS_SHELLS[5].map((q) => at(q[0], 5)), hand: 1.2 }),
+  C([[0, 420, 1480, 1.22, -0.8], [at(80, 5), 560, 1180, 1.06, -0.4], [1, 620, 1000, 1.0, 0]], { whip: true, jolts: DOSS_SHELLS[5].map((q) => at(q[0], 5)), hand: 1.2 }),
   // 7 chaos wide on the retreat, then down to the wounded on "wounded men", then onto Doss kneeling by them
   C([[0, 540, 1120, 1.0, 0.8], [at(62, 6), 560, 1180, 1.04, 0], [at(96, 6), 660, 1640, 1.18, 0], [at(140, 6), 330, 1400, 1.32, -0.5], [1, 300, 1380, 1.38, 0]], { jolts: DOSS_SHELLS[6].map((q) => at(q[0], 6)), hand: 1.3 }),
   // 8 close on him at the edge, tilt down the cliff along the rope to its short end, cut to his hands tying the two loops
   C([[0, 700, 900, 1.3, 0], [at(40, 7), 720, 980, 1.22, 0], [at(78, 7), 880, 1650, 1.36, 0], [S8_CUT - 0.0035, 890, 1700, 1.42, 0], [S8_CUT, 540, 1180, 1.0, 0], [1, 540, 1200, 1.12, 0]], { jolts: DOSS_SHELLS[7].map((q) => at(q[0], 7)), hand: 0.8 }),
   // 9 his strain, tilt down with the man he lowers, back to his face for the prayer (slow push), then the silence: pull back wide
-  C([[0, 400, 1040, 1.25, 0], [at(36, 8), 720, 1560, 1.16, 0], [at(68, 8), 730, 1760, 1.16, 0], [at(86, 8), 400, 960, 1.4, 0], [at(152, 8), 360, 900, 1.56, 0], [at(186, 8), 540, 1350, 1.0, 0], [1, 540, 1360, 1.0, 0]], { hand: 0.3 }),
+  C([[0, 400, 1040, 1.25, 0], [at(36, 8), 690, 1720, 1.1, 0], [at(68, 8), 700, 1900, 1.1, 0], [at(86, 8), 400, 960, 1.4, 0], [at(152, 8), 360, 900, 1.56, 0], [at(186, 8), 540, 1350, 1.0, 0], [1, 540, 1360, 1.0, 0]], { hand: 0.3 }),
   // 10 tracking shot: the camera walks with him as he drags each man; sunset turns to night
   C([[0, 930, 1270, 1.0, 0], [0.33, 660, 1275, 1.04, 0], [0.3335, 910, 1260, 1.06, 0], [0.664, 640, 1265, 1.1, 0], [0.6675, 900, 1250, 1.02, 0], [1, 630, 1255, 1.06, 0]], { hand: 0.7, mb: 0.2, jolts: DOSS_SHELLS[9].map((q) => at(q[0], 9)) }),
   // 11 crane down from him on the cliff top onto all 75 men; slow push; cut to the man who laughed, push on his tear
