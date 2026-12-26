@@ -4,7 +4,8 @@ import React from "react";
 import type { InkExpr, InkKit, InkPose } from "../stick/ink";
 import { Ink, INKC, inkStand } from "../stick/ink";
 import { gait } from "../stick/motion";
-import { fc, WDefs } from "../stick/ink-world";
+import { WDefs } from "../stick/ink-world";
+import { dr, face, Hang, nod, SEAT, swing, tag, tk } from "./life";
 import { NightBlast, Tracers } from "../stick/doss-world";
 import { Rifle } from "../stick/doss-kit";
 import { FRIEND, Glow, GRANDPA, KID, NameTag, PocketWatch, SH, SOLDIER } from "./kit";
@@ -18,24 +19,10 @@ const K = (k: InkKit): InkKit => ({ scarf: null, ...k });
 const EDDIE = FRIEND;
 const SOLDIER_HOME = K({ hair: "side", hairC: "#4A3424", wear: { style: "work", c: "#7B7D4E", inner: "#8E9060", pants: "#6F6C48", boots: "#6B4A2E", strap: true } });
 const MOM = K({ hair: "bun", hairC: "#7A5A3A", wear: { style: "cardigan", c: "#7A8AA8", inner: "#F2ECE0", skirt: "#4A5670", shoe: "#4A3728" } });
-const face = (t: number, k: [number, InkExpr][], ph = 0) => fc(t, k, ph);
-// grandpa sitting in his armchair (body space: hips at -109 above the floor)
-const SEAT = (t: number, o: InkPose = {}): InkPose => ({ ...inkStand(t, 0.4, { lean: 10, tilt: 4, hipY: -43, ...o }), footR: [78, 0], footL: [64, -2], tR: [84, -116], tL: [74, -110], ...o });
-const tag = (u: number, a = 0.04) => sm(a, a + 0.08, u);
 
-// --- life helpers: nothing ever holds still ---
-// drift a hand target a few px (breath + small adjustments)
-const dr = (p: V2, t: number, ph = 0, a = 6): V2 => [p[0] + a * sn(t * 0.045 + ph), p[1] + a * 0.8 * sn(t * 0.061 + ph * 1.7)];
-// mouth while a line is on screen (irregular syllables)
-const tk = (u: number, t: number, a: number, b: number) => sm(a, a + 0.03, u) * (1 - sm(b - 0.03, b, u)) * Math.abs(sn(t * 0.42)) * (0.55 + 0.45 * sn(t * 0.13 + 1));
-// a little head nod/bob on speech
-const nod = (u: number, t: number, a: number, b: number, k = 4) => sm(a, a + 0.03, u) * (1 - sm(b - 0.03, b, u)) * k * sn(t * 0.21);
-// the watch hangs straight down (gravity) from a hand target, in world space; sw = extra swing after a move
-const HW: React.FC<{ x: number; y: number; s: number; tR: V2; flip?: boolean; t: number; run?: boolean; sc?: number; sw?: number; glow?: string; gr?: number }> = ({ x, y, s, tR, flip, t, run, sc = 0.9, sw = 0, glow, gr = 150 }) => {
-  const hx = x + (flip ? -1 : 1) * (tR[0] + 6) * s, hy = y + (tR[1] - 4) * s;
-  return <g transform={`translate(${hx} ${hy})`}>{glow && <g transform={`translate(0 ${92 * sc * s})`}><Glow id={glow} r={gr} /></g>}<PocketWatch s={sc * s} t={run ? t * 4 : 0} swing={sw + 2.5 * sn(t * 0.09)} /></g>; };
-// a soft decaying swing after the hand moves at frame t0
-const swing = (t: number, t0: number, a = 14) => (t < t0 ? 0 : a * Math.exp(-(t - t0) * 0.04) * sn((t - t0) * 0.16));
+// the watch hanging from a hand (world space, gravity), with its memory glow
+const HW: React.FC<{ x: number; y: number; s: number; tR: V2; flip?: boolean; t: number; run?: boolean; sc?: number; sw?: number; glow?: string; gr?: number }> = ({ x, y, s, tR, flip, t, run, sc = 0.9, sw = 0, glow, gr = 150 }) =>
+  <Hang x={x} y={y} s={s} tR={tR} flip={flip}>{glow && <g transform={`translate(0 ${92 * sc * s})`}><Glow id={glow} r={gr} /></g>}<PocketWatch s={sc * s} t={run ? t * 4 : 0} swing={sw + 2.5 * sn(t * 0.09)} /></Hang>;
 
 // 1. close: the kid lifts the stopped watch to his face and gives it a shake (0-2.8 s)
 const S1: React.FC<ShotP> = ({ t, u }) => { const up = sm(0, 0.25, u), shake = sm(0.42, 0.46, u) * (1 - sm(0.56, 0.62, u)) * 9 * sn(t * 1.5);

@@ -173,3 +173,6 @@ Commit and push at every gate. Private repo: https://github.com/saifullahraodev-
   scenes, one warm amber "memory light" on the hero object. Never: red scarf, the reference's titles ("Its Just an Old ___") or its objects.
 - Rules: `docs/grampsake/channel-bible.md`. Setup texts: `docs/grampsake/channel-setup.md`. Ideas: `docs/grampsake/idea-bank.md`.
 - Code: `engine/grampsake/{kit,brand,entry}.tsx`. Brand art: `node tools/grampsake-brand.mjs` -> `docs/grampsake/brand/`.
+- **QUALITY RULES (owner 2026-12-26, permanent): `docs/grampsake/production-rules.md`**: 1080x1920 60 fps; sets inside `Cam bg=`;
+  constant natural motion via `engine/grampsake/life.tsx` (`dr`, `tk`, `nod`, `Hang`, `SEAT`, `winder`); arms never cross faces;
+  real CC0 recordings only via `tools/grampsake_sfx.py`; upload sheet `videos/<...>/upload.md` for every Short.
