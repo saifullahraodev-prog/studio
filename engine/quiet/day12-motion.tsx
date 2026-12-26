@@ -731,6 +731,60 @@ const PencilShot12: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
+/* ================= the runner (3 bars = 5.625 s; owner plan 2026-12-26) =================
+   0.0 he walks slowly down the corridor, the neon flickering; the runner backed up against the end wall by the rainy window
+   1.3 the runner's hand shakes, he drops the red collar [close as it lands]; 2.0 he stops, kneels, picks it up gently, stands
+   3.4 bubble "That dog kept me human."   5.0 close on the runner's terrified face -> (cut to black: next shot)              */
+export const RUNNER12_S = 5.625;
+const RunnerShot12: React.FC<{ f: number }> = ({ f }) => {
+  const T = f / 30;
+  const cl = (a: Cam, b: Cam, k: number): Cam => ({ s: lerp(a.s, b.s, k), cx: lerp(a.cx, b.cx, k), cy: lerp(a.cy, b.cy, k) });
+  const RX = 4070, HSTOP = 3760;
+  const walking = T < 2.0, hx = walking ? lerp(3250, HSTOP, T / 2.0) : HSTOP;
+  const kneel = sm(seg(T, 2.05, 2.4)) * (1 - sm(seg(T, 2.8, 3.2)));
+  const legs: Legs = walking ? (walk(T * 1.7, 0.75).legs as Legs) : ll(STAND, KNEEL12, kneel);
+  const trem = Math.sin(T * 47) * 3;
+  // the collar: in his hand -> dropped (falls, bounces) -> on the floor -> picked up -> in the hero's hand
+  const rHand: P = [RX - 70, F12 - 330 + trem], drop = 1.3, landT = 1.55, floorP: P = [3890, F12 - 6];
+  const pickA = sm(seg(T, 2.4, 2.6));
+  const hHandUp: P = [hx - 56 + 0, F12 - 300];
+  let collar: { p: P; hang: boolean; r: number };
+  if (T < drop) collar = { p: rHand, hang: true, r: Math.sin(T * 9) * 10 };
+  else if (T < landT) { const u = (T - drop) / (landT - drop); collar = { p: [lerp(rHand[0], floorP[0], u), lerp(rHand[1], floorP[1] - 54, u * u)], hang: true, r: 30 * u }; }
+  else if (T < 2.45) collar = { p: floorP, hang: false, r: 0 };
+  else { const kw: P = [floorP[0], floorP[1] - 10]; const hw = lp(kw, [hx + 90, F12 - 250 - 20 * sm(seg(T, 2.8, 3.2))], sm(seg(T, 2.5, 3.2))); collar = { p: hw, hang: true, r: 0 }; }
+  // his arms (faces +x): reach down to the collar when kneeling, then holding it up in front of him
+  const armTo = (hb: P, sh: P = [8, -372]): Arm => { const d: P = [hb[0] - sh[0], hb[1] - sh[1]], L = Math.hypot(d[0], d[1]), R = Math.min(L, 165); const h: P = [sh[0] + (d[0] / (L || 1)) * R, sh[1] + (d[1] / (L || 1)) * R]; return [[(sh[0] + h[0]) / 2 + 8, (sh[1] + h[1]) / 2 + 28], h]; };
+  const off = legs.off, lean = walking ? 4 : 20 * kneel;
+  const toB = (w: P): P => { const v: P = [w[0] - hx, w[1] - F12 - off + 214]; const a = (-lean * Math.PI) / 180; return [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a) - 214]; };
+  const aF: Arm = T < 2.3 ? (walking ? [[30, -300], [40, -230]] : [[30, -300], [60, -240]]) : armTo(toB([collar.p[0] - 2, collar.p[1] - (collar.hang ? 2 : 6)]));
+  void hHandUp; void pickA;
+  // camera
+  let cam: Cam = { s: 0.95, cx: hx + 250, cy: F12 - 380 };
+  if (T >= 1.32 && T < 1.85) cam = { s: 3.2, cx: floorP[0] + 10, cy: F12 - 120 };
+  else if (T >= 1.85 && T < 3.35) cam = cl({ s: 1.4, cx: 3900, cy: F12 - 340 }, { s: 1.55, cx: 3910, cy: F12 - 360 }, seg(T, 1.85, 3.35));
+  else if (T >= 3.35 && T < 5.0) cam = cl({ s: 1.7, cx: 3915, cy: F12 - 430 }, { s: 1.9, cx: 3915, cy: F12 - 430 }, seg(T, 3.35, 5.0));
+  else if (T >= 5.0) cam = { s: lerp(4.2, 4.8, (T - 5.0) / 0.625), cx: RX - 6, cy: F12 - 440 };
+  const scr = (p: P): P => [W / 2 + cam.s * (p[0] - cam.cx), H / 2 + cam.s * (p[1] - cam.cy)];
+  return (
+    <Svg>
+      <SideCam {...cam}>
+        <SetCorridor12 f={f + 900} sideOpen={1} pencil={false} />
+        <Contact x={RX} w={70} />
+        <LitC id="rr" s={cam.s}><Runner12 x={RX + trem * 0.5} y={F12} flip face="fear" lean={-8} tilt={-6}
+          armF={T < drop ? [[40, -340], [70 + trem, -330]] : [[40, -340], [60, -400]]} armB={[[30, -340], [50, -410]]} /></LitC>
+        <Contact x={hx} w={80} />
+        <LitC id="rh" s={cam.s}><Hero12 x={hx} y={F12} face="cold" lean={lean} legsCustom={legs as never} footRoll={walking} armF={aF} armB={[[-10, -300], [-20, -236]]} /></LitC>
+        <Collar12 x={collar.p[0]} y={collar.p[1]} s={1.3} hang={collar.hang} r={collar.r} />
+        {T >= landT && T < landT + 0.2 && <g opacity={1 - (T - landT) / 0.2}>{[-30, 0, 30].map((d) => <line key={d} x1={floorP[0] + d} y1={F12 - 14} x2={floorP[0] + d * 1.5} y2={F12 - 34} stroke="#f4eefc" strokeWidth={3} strokeLinecap="round" />)}</g>}
+      </SideCam>
+      <CorridorLight12 f={f + 900} />
+      {T >= 3.4 && T < 5.0 && (() => { const m = scr([hx + 34, F12 - 470]); const o = sm(seg(T, 3.4, 3.5)) * (1 - seg(T, 4.85, 5.0)), sc = 0.85 + 0.15 * sm(seg(T, 3.4, 3.55));
+        return <g opacity={o} transform={`translate(${W / 2} 380) scale(${sc}) translate(${-W / 2} -380)`}><Bubble x={W / 2 - 340} y={230} w={680} lines={["That dog", "kept me human."]} tail={[Math.min(W - 80, Math.max(80, m[0])), Math.min(m[1] - 30, 700)]} fs={60} /></g>; })()}
+    </Svg>
+  );
+};
+
 export const D12M: { id: string; frames: number; el: React.FC<{ f: number }> }[] = [
   { id: "hook", frames: Math.round(HOOK12_S * 30), el: HookShot },
   { id: "chase", frames: Math.round(CHASE12_S * 30), el: ChaseShot },
@@ -739,5 +793,6 @@ export const D12M: { id: string; frames: number; el: React.FC<{ f: number }> }[]
   { id: "look", frames: Math.round(LOOK12_S * 30), el: LookShot12 },
   { id: "break", frames: Math.round(BREAK12_S * 30), el: BreakShot12 },
   { id: "pencil", frames: Math.round(PENCIL12_S * 30), el: PencilShot12 },
+  { id: "runner", frames: Math.round(RUNNER12_S * 30), el: RunnerShot12 },
 ];
 export const Day12Motion: React.FC<{ i: number; tilt?: number }> = ({ i, tilt }) => { const f = useCurrentFrame() / 2; const M = D12M[i] as { el: React.FC<{ f: number; tilt?: number }> }; return <M.el f={f} tilt={tilt} />; };
