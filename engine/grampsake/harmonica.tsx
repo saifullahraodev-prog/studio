@@ -12,7 +12,7 @@ import { Armchair, Breath, Cam, cl, Home, Line, PulseCtx, sm, Snowfall } from ".
 import type { V2 } from "./watch-sets";
 import { Doorway, Photo } from "./skate-sets";
 import { L2, Soft, bt } from "./plane";
-import { Candle, CHILD_A, CHILD_B, EMIL, Field, Harmonica, Ladder, NameBoard, Notes, OLD_EMIL, Orders, PAL, Rifle, RUNNER, Sandbags, SARGE, SongCounter, TOM, TrenchBack, TrenchFront,
+import { Shelling, SmokeCols, Candle, CHILD_A, CHILD_B, EMIL, Field, Harmonica, Ladder, NameBoard, Notes, OLD_EMIL, Orders, PAL, Rifle, RUNNER, Sandbags, SARGE, SongCounter, TOM, TrenchBack, TrenchFront,
   WIFE_E, WIFE_T, Whistle, YOUNG_EMIL, YOUNG_TOM } from "./harmonica-sets";
 
 export type ShotP = { t: number; d: number; u: number; g: number };
@@ -84,7 +84,7 @@ const TomPeek: React.FC<{ t: number; x?: number; play?: number; keys?: [number, 
   <Man id="tomp" x={x} y={1560 + 290} s={1.15} t={t} kit={TOM} keys={keys} play={play} look={[5, -4]} tilt={-8} />;
 const NearFront: React.FC = () => <g><rect x={-900} y={1572} width={2900} height={900} fill="#6A6650" /><Sandbags x0={-120} x1={1300} y={1560} /></g>;
 // 4. wide: the dark snowy field. Silence...
-const S4: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 540, 1100, 1.0], [1, 560, 1060, 1.08]]} bg={<Field t={t} id="f4" near={false} />}><TomPeek t={t} /><NearFront /></Cam></g>;
+const S4: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 540, 1100, 1.0], [1, 560, 1060, 1.08]]} bg={<Field t={t} id="f4" near={false} flare={1} />}><TomPeek t={t} /><NearFront /></Cam></g>;
 // 5. ...the same three notes come back from THEIR trench. Tom freezes. 1
 const S5: React.FC<ShotP> = ({ t, u }) => { const k = ph3(u, 0.05, 0.4);
   return <g><Cam u={u} t={t} k={[[0, 600, 1000, 1.1], [1, 620, 980, 1.25]]} bg={<Field t={t} id="f5" near={false} />}>
@@ -140,13 +140,13 @@ const S11: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 540, 1180
     <TrenchFront t={t} />
   </Cam><SongCounter n={36} pop={pop(u, 0)} /></g>;
 // 12. night 40, full moon: three notes, three back. 40
-const S12: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 540, 1000, 1.05], [1, 540, 980, 1.12]]} bg={<Field t={t} sky="moon" id="f12" near={false} />}>
+const S12: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 540, 1000, 1.05], [1, 540, 980, 1.12]]} bg={<Field t={t} sky="moon" id="f12" near={false} lights />}>
     <Notes x={640} y={860} k={ph3(u, 0.4, 0.75)} dir={-1} s={0.7} />
     <TomPeek t={t} play={1} keys={[[0, "warm"]]} x={300} /><NearFront />
   </Cam><Notes x={420} y={1330} k={ph3(u, 0, 0.35)} s={0.9} /><SongCounter n={40} pop={pop(u, 0)} /></g>;
 // 13. a runner with a paper: ATTACK AT DAWN. 41 turns red
 const S13: React.FC<ShotP> = ({ t, u }) => { const k = sm(0.05, 0.35, u);
-  return <g><Soft id="s13" c="#2A3446" o={0.6} />
+  return <g><Soft id="s13" c="#2A3446" o={0.6} /><g opacity={0.9}><rect x={-100} y={1200} width={1300} height={800} fill="#FF6A20" opacity={0.18} /><Shelling t={t + 30} y={1720} id="s13w" n={3} x0={380} x1={720} /><SmokeCols t={t} y={1520} id="s13s" xs={[120, 960]} h={900} c="#1A1E2A" /></g>
     <g transform={`translate(560 ${1080 + 4 * sn(t * 0.08)}) rotate(${-4 + 2 * sn(t * 0.05)})`}><Orders k={k} s={2.1} /></g>
     <Sleeve w={[560 - 300, 1080 + 250]} side={1} c="#7B7D4E" /><g transform={`translate(${560 - 300} ${1080 + 250}) rotate(-30) scale(5.5)`}><InkHand grip="pinch" /></g>
     <Sleeve w={[560 + 300, 1080 + 250]} side={-1} c="#6E7244" /><g transform={`translate(${560 + 300} ${1080 + 250}) rotate(30) scale(-5.5 5.5)`}><InkHand grip="pinch" /></g>
@@ -154,7 +154,7 @@ const S13: React.FC<ShotP> = ({ t, u }) => { const k = sm(0.05, 0.35, u);
     <SongCounter n={41} red pop={pop(u, 0.3)} /></g>; };
 // 14. Tom plays one last time. No answer. Snow settles on the harmonica
 const S14: React.FC<ShotP> = ({ t, u }) => { const play = 1 - sm(0.55, 0.75, u);
-  return <g><Cam u={u} t={t} k={[[0, 500, 1170, 1.8], [1, 510, 1160, 2.05]]} bg={<TrenchBack t={t} id="t14" />}>
+  return <g><Cam u={u} t={t} k={[[0, 500, 1170, 1.8], [1, 510, 1160, 2.05]]} bg={<TrenchBack t={t} id="t14" flare={0.9} />}>
       <Man id="tom14" x={TX} y={TY} s={TS} t={t} kit={TOM} keys={[[0, "calm"], [0.45 * 100, "worried"], [0.75 * 100, "sad"]]} play={play} look={u > 0.45 ? [7, -3] : [7, 0]} />
       <TrenchFront t={t} snow={0.5} />
     </Cam>
