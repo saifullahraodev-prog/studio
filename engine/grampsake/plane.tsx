@@ -27,7 +27,7 @@ const foreAng = (tg: V2, lean = 0, hipY = 0): number => { const up: V2 = [Math.s
   return (Math.atan2(e[1] - b[1], e[0] - b[0]) * 180) / Math.PI; };
 // a plane pinched between thumb and fingers (Ink hold=, gripR="pinch"); ws = plane size in world units, s = the figure's scale
 const HP = (ws: number, s: number, o: { n?: number; old?: number; rot?: number; dog?: boolean; scrib?: boolean } = {}) =>
-  <g transform={`translate(16 2) rotate(${o.rot ?? 0}) scale(${ws / s})`}><g transform="translate(6 -4)"><PaperPlane s={1} n={o.n} old={o.old} dog={o.dog} scrib={o.scrib} /></g></g>;
+  <g transform={`translate(16 2) rotate(${o.rot ?? 0}) scale(${ws / s})`}><g transform="translate(-4 -8)"><PaperPlane s={1} n={o.n} old={o.old} dog={o.dog} scrib={o.scrib} /></g></g>;
 // a note pinched by its left edge
 const HN = (s: number, o: { w: number; h: number; open?: number; rot?: number; lines?: string[]; old?: number; scrib?: boolean; fs?: number }) => { const sx = 0.35 + 0.65 * (o.open ?? 1);
   return <g transform={`translate(16 2) rotate(${o.rot ?? 0}) scale(${1 / s}) translate(${(o.w / 2) * sx - 12} 0)`}><Note w={o.w} h={o.h} open={o.open} old={o.old} scrib={o.scrib} lines={o.lines} fs={o.fs} /></g>; };
@@ -53,31 +53,34 @@ const roseCard = (k: number, t: number): { tR?: V2; tL?: V2 } => (k > 0 ? { tR: 
 // an insert background: soft wall + window light
 const Soft: React.FC<{ c?: string; id: string; o?: number }> = ({ c = "#9AB098", id, o = 0.6 }) => <g><rect x={-200} y={-200} width={1500} height={2400} fill={c} /><g transform="translate(540 880)"><Glow id={id} r={900} c="#FFF6DC" o={o} /></g></g>;
 // a big hand holding a pencil, its tip at p (insert scale)
-const Pencil: React.FC<{ p: V2; t: number }> = ({ p, t }) => <g transform={`translate(${p[0]} ${p[1]}) rotate(${-50 + 4 * sn(t * 0.6)})`}>
-  <path d="M0 0 L 18 -7 L 260 -7 L 260 7 L 18 7 Z" fill="#E9C46A" stroke={ink} strokeWidth={5} strokeLinejoin="round" /><path d="M0 0 L 18 -7 L 18 7 Z" fill="#3A3A3A" /><rect x={260} y={-7} width={34} height={14} fill="#E8A0A0" stroke={ink} strokeWidth={4} />
-  <g transform="translate(118 -2) rotate(90) scale(6) translate(-13 0)"><InkHand grip="hold" part="back" /></g>
-  <g transform="translate(118 -2) rotate(90) scale(6) translate(-13 0)"><InkHand grip="hold" part="front" /></g></g>;
+const Pencil: React.FC<{ p: V2; t: number }> = ({ p, t }) => <g transform={`translate(${p[0]} ${p[1]}) rotate(${-62 + 3 * sn(t * 0.6)})`}>
+  <path d="M150 26 Q 210 330 260 760 L 400 720 Q 330 300 205 8 Z" fill="#DCE4EC" stroke={ink} strokeWidth={6} strokeLinejoin="round" />
+  <path d="M164 50 Q 220 300 270 720 M 196 24 Q 270 280 340 700" stroke="#C4CED8" strokeWidth={6} fill="none" />
+  <path d="M0 0 L 20 -8 L 250 -8 L 250 8 L 20 8 Z" fill="#E9C46A" stroke={ink} strokeWidth={5} strokeLinejoin="round" /><path d="M0 0 L 20 -8 L 20 8 Z" fill="#E8D8B8" stroke={ink} strokeWidth={3} /><path d="M0 0 L 7 -3 L 7 3 Z" fill="#3A3A3A" />
+  <rect x={250} y={-8} width={34} height={16} fill="#E8A0A0" stroke={ink} strokeWidth={4} />
+  <g transform="translate(150 0) rotate(-90) scale(4.2) translate(-13 0)"><InkHand grip="hold" part="back" /></g>
+  <g transform="translate(150 0) rotate(-90) scale(4.2) translate(-13 0)"><InkHand grip="hold" part="front" /></g></g>;
 
 // ===================== BUILD (0-15.0 s) =====================
 // 1. close: the kid holds the yellowed plane, half unfolded, pencil writing inside
-const S1: React.FC<ShotP> = ({ t, u }) => { const kR: V2 = [122 + 3 * sn(t * 0.06), -282 - 14 * sm(0, 0.5, u) + 3 * sn(t * 0.07)], ang = foreAng(kR, -3);
+const S1: React.FC<ShotP> = ({ t, u }) => { const kR: V2 = [102 + 3 * sn(t * 0.06), -250 - 8 * sm(0, 0.5, u) + 3 * sn(t * 0.07)], ang = foreAng(kR, -3);
   const [hx, hy] = handAt(340, 2360, 3.6, kR);
   return <g><Cam u={u} t={t} k={[[0, 470, 900, 1.0], [1, 500, 920, 1.1]]} bg={<Home G={1480} t={t} lamp={0.8} />}>
-    <g transform={`translate(${hx + 160} ${hy})`}><Glow id="p1g" r={460} /></g>
+    <g transform={`translate(${hx + 120} ${hy - 40})`}><Glow id="p1g" r={460} /></g>
     <Ink id="p1k" x={340} y={2360} s={3.6} t={t} kit={KID} pose={{ ...inkStand(t, 0, { lean: -3 + 2 * sn(t * 0.05), tilt: 3 + nod(u, t, 0.06, 0.8, 2) }), tR: kR }} {...face(t, [[0, "curious"]])} talk={tk(u, t, 0.05, 0.85)} look={[6, 3]} gripR="pinch" shadow={false}
-      hold={HP(3.0, 3.6, { old: 1, n: 100, scrib: true, rot: -ang - 8 + 3 * sn(t * 0.05) })} />
+      hold={HP(3.2, 3.6, { old: 1, n: 100, scrib: true, rot: -ang - 6 + 3 * sn(t * 0.05) })} />
   </Cam>
   <NameTag x={330} y={470} label="KID" o={tag(u)} s={1.2} />
   <Line u={u} at={0.02} y={290} lines={["GRANDPA... WHY IS THERE", "WRITING INSIDE?"]} s={0.85} /></g>; };
 
 // 2. grandpa holds the note on his knee and smooths it; on the second line he looks up
 const S2: React.FC<ShotP> = ({ t, u }) => { const GH = 1480, up = sm(0.52, 0.7, u), sw = 14 * sn(t * 0.12) * (1 - up), lean = 14 - 6 * up;
-  const tR: V2 = [86, -150], tL: V2 = [60 + sw, -156], ang = foreAng(tR, lean, -43);
+  const tR: V2 = [84, -170 - 10 * up], tL: V2 = [92 + sw, -186 - 10 * up], ang = foreAng(tR, lean, -43);
   return <g><Cam u={u} t={t} k={[[0, 700, 1080, 1.35], [0.5, 690, 1060, 1.45], [1, 690, 1000, 1.62]]} bg={<Home G={GH} t={t} />}>
       <Armchair x={700} y={GH} s={1.5} />
       <Ink id="p2g" x={700} y={GH} s={1.5} t={t} flip kit={GRANDPA} pose={SEAT(t, { tilt: 14 - 12 * up + nod(u, t, 0.06, 0.45, 2) + nod(u, t, 0.55, 0.95, 2), lean, tR, tL })}
         {...face(t, [[0, "moved"], [0.55 * 168, "warm"]], 1)} talk={tk(u, t, 0.06, 0.42) + tk(u, t, 0.56, 0.92)} look={[-4, 8 - 10 * up]} gripR="pinch" gripL="open"
-        hold={HN(1.5, { w: 240, h: 170, open: 0.75, rot: -ang + 4, old: 1, scrib: true, fs: 22, lines: ["No. 100"] })} />
+        hold={HP(2.0, 1.5, { old: 1, n: 100, scrib: true, rot: -ang - 6 })} />
       <Armchair x={700} y={GH} s={1.5} front />
     </Cam>
     <NameTag x={760} y={560} label="GRANDPA" o={tag(u)} s={1.2} />
@@ -97,7 +100,7 @@ const S3: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 520, 1060,
   <Line u={u} at={0.3} y={380} lines={["NO VISITORS."]} s={1.1} /></g>;
 
 // 4. insert: his pencil writes "HI. I'M EDDIE." on school paper, then the paper folds into a plane
-const S4: React.FC<ShotP> = ({ t, u }) => { const rv = sm(0.02, 0.55, u), fold = sm(0.6, 0.9, u), line2 = rv > 0.3, pen: V2 = line2 ? [330 + 330 * sm(0.3, 1, rv), 1010] : [370 + 200 * sm(0, 0.3, rv), 900];
+const S4: React.FC<ShotP> = ({ t, u }) => { const rv = sm(0.02, 0.55, u), fold = sm(0.6, 0.9, u), nW = rv * 13, onL2 = nW > 3, pen: V2 = onL2 ? [256 + 36 * (nW - 3), 880 + 4 * Math.abs(sn(nW * 3))] : [256 + 36 * nW, 790 + 4 * Math.abs(sn(nW * 3))];
   return <g><Soft id="p4s" />
     <rect x={-100} y={1340} width={1300} height={700} fill="#B89878" stroke={ink} strokeWidth={6} /><path d="M-100 1400 Q 540 1370 1200 1410" stroke="#A08060" strokeWidth={8} fill="none" />
     {fold < 0.95 ? <g transform={`translate(540 ${960 + 10 * fold}) rotate(${-3 + 8 * fold})`}><Note w={660} h={470} open={1 - 0.65 * fold} fs={74} lines={["HI.", "I'M EDDIE."]} reveal={rv} /></g>
@@ -195,7 +198,7 @@ const S14: React.FC<ShotP> = ({ t, u }) => { const rv = sm(0.1, 0.7, u);
   return <g><Soft id="p14s" c="#8AA088" o={0.45} />
     <rect x={-100} y={1300} width={1300} height={700} fill="#B89878" stroke={ink} strokeWidth={6} />
     <g transform="translate(560 1080) rotate(-8)"><PaperPlane s={6} /><text x={-120} y={-36} fontFamily={fontFamily} fontWeight={800} fontSize={80} fill="#4A5A7A" transform="rotate(14 -120 -36)">{"100".slice(0, Math.ceil(rv * 3))}</text></g>
-    {rv < 1 && <Pencil p={[470 + 150 * rv, 1020 - 20 * rv]} t={t} />}
+    {rv < 1 && (() => { const lx = -118 + 138 * rv, ly = -34 + 34 * rv * 0.25 + 6 * Math.abs(sn(rv * 30)), c = Math.cos(-8 * DG), si = Math.sin(-8 * DG); return <Pencil p={[560 + lx * c - ly * si, 1080 + lx * si + ly * c]} t={t} />; })()}
   </g>; };
 
 // 15. outside her window: the blind stays down; rain starts on the planes on her sill
@@ -352,7 +355,7 @@ const S32: React.FC<ShotP> = ({ t, u }) => { const GH = 1480, d = 168, MX = 1010
     <Line u={u} at={0.1} y={360} lines={["I KEPT ALL 99."]} c={SH.amberHi} /></g>; };
 
 // 33. end: the kid holds up a fresh plane (frame-0 framing) and throws it at the camera; then the loop
-const S33: React.FC<ShotP> = ({ t, u }) => { const th = sm(0.4, 0.52, u), kR: V2 = u < 0.4 ? [122 + 3 * sn(t * 0.06), -290 + 3 * sn(t * 0.07)] : L2(L2([122, -290], [70, -290], sm(0.4, 0.46, u)), [150, -360], sm(0.46, 0.52, u)),
+const S33: React.FC<ShotP> = ({ t, u }) => { const th = sm(0.4, 0.52, u), kR: V2 = u < 0.4 ? [76 + 3 * sn(t * 0.06), -264 + 3 * sn(t * 0.07)] : L2(L2([76, -264], [70, -290], sm(0.4, 0.46, u)), [150, -360], sm(0.46, 0.52, u)),
     [hx, hy] = handAt(340, 2360, 3.6, kR), fl = sm(0.5, 0.85, u), held = u < 0.5, lean = -3 + 2 * sn(t * 0.05) + 6 * th;
   return <g><Cam u={u} t={t} k={[[0, 500, 920, 1.1], [1, 470, 900, 1.0]]} bg={<Home G={1480} t={t} lamp={0.9} />}>
     <Ink id="p33m" x={740} y={1480} s={1.35} t={t} flip kit={GRANDMA} headProp={OLD_LINES} pose={{ ...inkStand(t, 3, { lean: 4 }), tR: dr([40, -150], t, 2, 3) }} {...face(t, [[0, "warm"]], 3)} look={[-6, 2]} />
