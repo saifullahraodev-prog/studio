@@ -1,6 +1,6 @@
 # Upload sheet: Grampsake Short #4 "Two Sandwiches"
 
-**Status:** waiting for owner approval of the render.
+**Status:** APPROVED for upload by owner 2026-12-28 (v2 render, commit f2c3070).
 
 **Cover image:** `out/cover.png` (frame at 0:24.7: Benny holds out the half, "HALF IS ENOUGH.")
 
