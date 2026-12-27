@@ -43,3 +43,16 @@ export const GsBoard3: React.FC<{ i: number; u: number }> = ({ i, u }) => {
       <text x={30} y={1888} fontFamily={fontFamily} fontWeight={600} fontSize={28} fill="#DDE5F2">{`song ${ts(s0 + PB.TRACK_OFFSET)} | ${PLANE_LINES[i]}`}</text>
     </svg></AbsoluteFill>;
 };
+
+import { LunchSvg, LUNCH_LINES } from "./lunch";
+import * as LB from "./lunch-beat";
+export const GsBoard4: React.FC<{ i: number; u: number }> = ({ i, u }) => {
+  const s0 = LB.STARTS[i], d = LB.DUR_S[i], part = s0 >= LB.DROP_S ? "DROP" : s0 >= LB.BREAK_S ? "QUIET" : "BUILD";
+  return <AbsoluteFill style={{ background: "#000" }}>
+    <LunchSvg i={i} t={u * d * LB.FPS} d={d * LB.FPS} />
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <rect x={0} y={1790} width={1080} height={130} fill="#0B1528" opacity={0.88} />
+      <text x={30} y={1842} fontFamily={fontFamily} fontWeight={700} fontSize={34} fill={SH.amber}>{`${i + 1}.  ${ts(s0)}-${ts(s0 + d)}  bar ${(s0 / 1.875 + 1).toFixed(1)}  ${part}`}</text>
+      <text x={30} y={1888} fontFamily={fontFamily} fontWeight={600} fontSize={28} fill="#DDE5F2">{`song ${ts(s0 + LB.TRACK_OFFSET)} | ${LUNCH_LINES[i]}`}</text>
+    </svg></AbsoluteFill>;
+};

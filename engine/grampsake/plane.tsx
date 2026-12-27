@@ -379,3 +379,6 @@ export const pulseAt = (i: number, t: number) => { const g = STARTS[i] + t / FPS
 export const PlaneSvg: React.FC<{ i: number; t: number; d: number }> = ({ i, t, d }) => { const S = PLANE_SHOTS[i];
   return <PulseCtx.Provider value={pulseAt(i, t)}><svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}><WDefs /><S t={t} d={d} u={cl(t / d)} g={STARTS[i] + t / FPS} /></svg></PulseCtx.Provider>; };
 export { DUR_S, STARTS };
+
+// shared with later Shorts (lunch.tsx)
+export { foreAng, Pencil, Soft, L2, bt };
