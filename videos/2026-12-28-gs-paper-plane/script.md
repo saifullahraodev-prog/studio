@@ -1,6 +1,6 @@
 # Grampsake Short #3: "He Sent 99 Paper Planes. She Sent ONE. ✈️😢"
 
-Status: **Script v1, waiting for owner approval** (story picked by the owner 2026-12-27: "The Paper Plane").
+Status: **Script APPROVED by owner 2026-12-27 ("Approve, make stills")** (story picked by the owner 2026-12-27: "The Paper Plane").
 Type: **STORY**, a made-up family, our own original story (no real event, nothing copied). The description says "A short animated story."
 Setting: a small-town hospital, 1955. Fever wards with "NO VISITORS" isolation rooms were real then (scarlet fever, polio),
 so the walls between the kids are believable. Period details: iron beds, tall sash windows, nurse caps, sweater vests, paper from a school notebook.
