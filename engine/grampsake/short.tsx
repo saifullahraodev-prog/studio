@@ -27,3 +27,16 @@ export const GsShort2: React.FC<{ sfx?: boolean }> = ({ sfx = true }) => <Absolu
     return <Sequence key={i} from={a} durationInFrames={b - a} layout="none"><Shot2 i={i} /></Sequence>; })}
   {sfx && <Audio src={staticFile("grampsake/skate/sfx.wav")} />}
 </AbsoluteFill>;
+
+// Grampsake Short #3 "He sent 99 paper planes": 33 shots on plane-beat.ts; song added by the owner in YouTube from 0:15.1.
+import * as PLB from "./plane-beat";
+import { PlaneSvg } from "./plane";
+export const GS3_FRAMES = Math.round(PLB.TOTAL_S * PLB.FPS);
+const Shot3: React.FC<{ i: number }> = ({ i }) => { const f = useCurrentFrame(), d = PLB.DUR_S[i] * PLB.FPS, last = PLB.UNITS.length - 1;
+  const loop = i === last ? Math.max(0, Math.min(1, (f - (d - 27)) / 27)) : 0;
+  return <AbsoluteFill><PlaneSvg i={i} t={f} d={d} />{loop > 0 && <AbsoluteFill style={{ opacity: loop }}><PlaneSvg i={0} t={0} d={PLB.DUR_S[0] * PLB.FPS} /></AbsoluteFill>}</AbsoluteFill>; };
+export const GsShort3: React.FC<{ sfx?: boolean }> = ({ sfx = true }) => <AbsoluteFill style={{ background: "#000" }}>
+  {PLB.STARTS.map((s, i) => { const a = Math.round(s * PLB.FPS), b = Math.round((s + PLB.DUR_S[i]) * PLB.FPS);
+    return <Sequence key={i} from={a} durationInFrames={b - a} layout="none"><Shot3 i={i} /></Sequence>; })}
+  {sfx && <Audio src={staticFile("grampsake/plane/sfx.wav")} />}
+</AbsoluteFill>;
