@@ -75,12 +75,12 @@ const S1: React.FC<ShotP> = ({ t, u }) => { const kR: V2 = [102 + 3 * sn(t * 0.0
 
 // 2. grandpa holds the note on his knee and smooths it; on the second line he looks up
 const S2: React.FC<ShotP> = ({ t, u }) => { const GH = 1480, up = sm(0.52, 0.7, u), sw = 14 * sn(t * 0.12) * (1 - up), lean = 14 - 6 * up;
-  const tR: V2 = [84, -170 - 10 * up], tL: V2 = [92 + sw, -186 - 10 * up], ang = foreAng(tR, lean, -43);
+  const tR: V2 = [96, -140 - 14 * up], tL: V2 = [104 + sw, -156 - 14 * up], ang = foreAng(tR, lean, -43);
   return <g><Cam u={u} t={t} k={[[0, 700, 1080, 1.35], [0.5, 690, 1060, 1.45], [1, 690, 1000, 1.62]]} bg={<Home G={GH} t={t} />}>
       <Armchair x={700} y={GH} s={1.5} />
       <Ink id="p2g" x={700} y={GH} s={1.5} t={t} flip kit={GRANDPA} pose={SEAT(t, { tilt: 14 - 12 * up + nod(u, t, 0.06, 0.45, 2) + nod(u, t, 0.55, 0.95, 2), lean, tR, tL })}
         {...face(t, [[0, "moved"], [0.55 * 168, "warm"]], 1)} talk={tk(u, t, 0.06, 0.42) + tk(u, t, 0.56, 0.92)} look={[-4, 8 - 10 * up]} gripR="pinch" gripL="open"
-        hold={HP(2.0, 1.5, { old: 1, n: 100, scrib: true, rot: -ang - 6 })} />
+        hold={HP(2.0, 1.5, { old: 1, scrib: true, rot: -ang - 6 })} />
       <Armchair x={700} y={GH} s={1.5} front />
     </Cam>
     <NameTag x={760} y={560} label="GRANDPA" o={tag(u)} s={1.2} />
