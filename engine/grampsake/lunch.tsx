@@ -96,10 +96,10 @@ const S6: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 420, 1180,
   </Cam>
   <NameTag x={300} y={820} label="BENNY" o={tag(u, 0.1)} s={1.0} /></g>;
 // 7. close: Walt holds the sandwich in both hands, takes a bite, eyes closed, moved
-const S7: React.FC<ShotP> = ({ t, u }) => { const c: V2 = [104, -222 - 6 * sm(0.2, 0.5, u)];
+const S7: React.FC<ShotP> = ({ t, u }) => { const up = sm(0.05, 0.3, u) * (1 - sm(0.55, 0.8, u)), c: V2 = L2([112, -186], [100, -228], up), bit = u > 0.45;
   return <g><Cam u={u} t={t} k={[[0, 600, 1180, 2.6], [1, 600, 1170, 2.75]]} bg={<Classroom G={G} t={t} />}>
-      <Pupil id="w7" x={WX} s={WS} t={t} kit={WALT} keys={[[0, "moved"]]} ph={1} blink={sm(0.3, 0.4, u)} tR={[c[0] - 22, c[1]]} tL={[c[0] + 20, c[1] + 2]} gripR="hold" gripL="hold" tilt={4} look={[6, 2]}
-        mid={<g transform={`translate(${c[0]} ${c[1]}) scale(0.55)`}><Bread /></g>} />
+      <Pupil id="w7" x={WX} s={WS} t={t} kit={WALT} keys={[[0, "warm"], [0.3 * 56, "moved"]]} ph={1} blink={sm(0.3, 0.4, u) * (1 - sm(0.75, 0.85, u))} tR={[c[0] - 22, c[1]]} tL={[c[0] + 20, c[1] + 2]} gripR="hold" gripL="hold" tilt={4} look={[6, 2]}
+        mid={<g transform={`translate(${c[0]} ${c[1]}) scale(0.55)`}><Bread bite={bit ? "bite7" : undefined} /></g>} talk={up > 0.9 ? 0.4 + 0.4 * Math.abs(sn(t * 0.5)) : 0} />
     </Cam></g>; };
 // 8. desk lid, day after day: 2 . 3 . 7 (each "EAT.", one with a little drawn sun)
 const S8: React.FC<ShotP> = ({ t, u }) => { const ph = u < 0.33 ? 0 : u < 0.66 ? 1 : 2, n = [2, 3, 7][ph], words = ["EAT.", "EAT. ☀", "EAT."];
@@ -117,7 +117,8 @@ const S9: React.FC<ShotP> = ({ t, u }) => { const peek = sm(0.1, 0.4, u);
     <LunchCounter n={31} pop={pop(u, 0.5)} /></g>; };
 // 10. rain: Walt soaked at his desk, holds up the note: "DRY OFF." 64
 const S10: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 720, 1150, 1.6], [1, 700, 1140, 1.7]]} bg={<Classroom G={G} t={t} weather="rain" light={0.3} />}>
-    <Pupil id="w10" x={WX} s={WS} t={t} kit={WALT} keys={[[0, "curious"], [0.4 * 56, "moved"]]} ph={1} tR={[110, -210]} gripR="pinch" look={[6, -2]} hold={<g transform="translate(18 0) scale(0.75)"><g transform="translate(40 0)"><Parcel word="DRY OFF." half={false} /></g></g>} />
+    <Pupil id="w10" x={WX} s={WS} t={t} kit={WALT} keys={[[0, "curious"], [0.4 * 56, "moved"]]} ph={1} tR={[100 - 30, -192 + 2 * sn(t * 0.08)]} tL={[100 + 30, -190 + 2 * sn(t * 0.08)]} gripR="hold" gripL="hold" look={[6, 7]} tilt={10}
+      mid={<g transform={`translate(100 ${-192 + 2 * sn(t * 0.08)}) scale(0.5)`}><Parcel word="DRY OFF." half={false} /></g>} />
     {Array.from({ length: 6 }).map((_, i) => <circle key={i} cx={WX + (20 + i * 14) * WS} cy={G - (280 - ((t * 2 + i * 30) % 90)) * WS} r={3} fill="#9ABCE0" />)}
   </Cam>
   <LunchCounter n={64} pop={pop(u, 0)} /></g>;
@@ -138,7 +139,7 @@ const S12: React.FC<ShotP> = ({ t, u }) => <g><Soft id="s12" c="#8A6446" o={0.35
 const S13: React.FC<ShotP> = ({ t, u }) => { const k = sm(0.02, 0.7, u), txt = "LAST DAY OF SCHOOL", n = Math.ceil(k * txt.length);
   return <g><Cam u={u} t={t} k={[[0, 350, 740, 1.75], [1, 360, 740, 1.8]]} bg={<Classroom G={G} t={t} board={txt} boardK={k} />}>
       <g transform={`translate(${116 + 26 * n} 760) rotate(-30) scale(3)`}><rect x={-4} y={-16} width={8} height={22} fill="#F4F2EC" stroke={ink} strokeWidth={1.5} /></g>
-      <g transform={`translate(${136 + 26 * n} 790) scale(3.2)`}><InkHand grip="pinch" /></g>
+      <g transform={`translate(${136 + 26 * n} ${790 + 4 * sn(t * 0.9)})`}><path d="M10 30 L 60 0 L 420 520 L 300 600 Z" fill="#6A5A7A" stroke={ink} strokeWidth={5} strokeLinejoin="round" /><path d="M14 28 L 58 2" stroke="#F2ECE0" strokeWidth={10} /><g transform="scale(3.2)"><InkHand grip="pinch" /></g></g>
     </Cam>
     <LunchCounter n={179} pop={pop(u, 0.7)} /></g>; };
 
@@ -165,15 +166,25 @@ const S15: React.FC<ShotP> = ({ t, u }) => { const bx = 100 + 330 * sm(0.1, 0.9,
       <path d={`M1300 ${G - 680} L ${1300 + 240 * 0.35} ${G - 700} V ${G + 10} L 1300 ${G}`} fill="#5A3E2A" stroke={ink} strokeWidth={5} />
     </Cam></g>; };
 // 16. close: Benny's hands tear his own sandwich in half, wrap one half, pencil "EAT."
-const S16: React.FC<ShotP> = ({ t, u }) => { const tear = sm(0.05, 0.3, u), wrap = sm(0.45, 0.65, u), wr = sm(0.7, 0.95, u), apart = 150 * tear;
-  return <g><Soft id="s16" c="#B8A078" o={0.5} /><rect x={-100} y={1250} width={1300} height={800} fill="#9A7048" stroke={ink} strokeWidth={6} />
-    {wrap < 1 && <g opacity={1 - wrap}>
-      <g transform={`translate(${540 - apart} ${1060 + 10 * tear}) rotate(${-6 * tear})`}><g transform="translate(-90 0)"><Bread s={3.4} half={tear > 0.5} /></g></g>
-      {tear > 0.02 && <g transform={`translate(${540 + apart} ${1060 + 10 * tear}) rotate(${6 * tear}) scale(-1 1)`}><g transform="translate(-90 0)"><Bread s={3.4} half /></g></g>}
-      <g transform={`translate(${300 - apart} 1080) rotate(-80) scale(6.5)`}><InkHand grip="hold" part="back" /><InkHand grip="hold" part="front" /></g>
-      <g transform={`translate(${780 + apart} 1080) rotate(80) scale(-6.5 6.5)`}><InkHand grip="hold" part="back" /><InkHand grip="hold" part="front" /></g></g>}
-    {wrap > 0 && <g opacity={wrap} transform="translate(560 1090)"><Parcel s={4} half word="EAT." reveal={wr} /></g>}
-    {wr > 0 && wr < 1 && <Pencil p={[560 + 4 * 66 * 0.5 - 150 + 120 * wr, 1090 + 70]} t={t} />}
+const BArm: React.FC<{ w: V2; side: 1 | -1; part: "back" | "front" | "sleeve" }> = ({ w, side, part }) => part === "sleeve"
+  ? <g transform={`translate(${w[0]} ${w[1]}) scale(${side} 1)`}><path d="M-56 -42 L -776 558 L -684 662 L 16 42 Z" fill="#F2EEE4" stroke={ink} strokeWidth={6} strokeLinejoin="round" /><path d="M-52 -14 L 10 14" stroke="#D8D2C4" strokeWidth={12} strokeLinecap="round" /><path d="M-300 200 L -230 280 M -520 390 L -450 470" stroke="#D8D2C4" strokeWidth={4} opacity={0.6} /></g>
+  : <g transform={`translate(${w[0]} ${w[1]}) scale(${6 * side} 6)`}><InkHand grip="hold" part={part} /></g>;
+const S16: React.FC<ShotP> = ({ t, u }) => { const tear = sm(0.06, 0.3, u), away = sm(0.32, 0.46, u), wrap = sm(0.46, 0.62, u), wr = sm(0.66, 0.95, u), BS = 3.1, hw = 61.5 * BS / 2;
+  const ap = 70 * tear, lift = -30 * Math.sin(Math.PI * tear), y0 = 1080 + 3 * sn(t * 0.1);
+  const cL: V2 = [540 - hw - ap, y0 + lift], cR: V2 = [540 + hw + ap + 520 * away, y0 + lift + 160 * away], rot = 7 * tear;
+  const wL: V2 = [cL[0] - hw - 70, cL[1] + 6], wR: V2 = [cR[0] + hw + 70, cR[1] + 6];
+  const crumbs = tear > 0.1 && tear < 1 ? Array.from({ length: 7 }).map((_, i) => <circle key={i} cx={540 + ((i * 37) % 60) - 30} cy={y0 + 20 + (u - 0.1) * 900 * (0.6 + (i % 3) * 0.3)} r={5 + (i % 3) * 2} fill="#E2B56E" stroke={ink} strokeWidth={2} />) : null;
+  const halves = (o: number) => <g opacity={o}>
+    <g transform={`translate(${cL[0]} ${cL[1]}) rotate(${-rot})`}><Bread s={BS} half /></g>
+    <g transform={`translate(${cR[0]} ${cR[1]}) rotate(${rot}) scale(-1 1)`}><Bread s={BS} half /></g></g>;
+  const handsOn = 1 - sm(0.42, 0.5, u);
+  return <g><Soft id="s16" c="#B8A078" o={0.5} /><rect x={-100} y={1250} width={1300} height={800} fill="#B8875A" stroke={ink} strokeWidth={6} />
+    {wrap < 1 && <g>
+      {handsOn > 0 && <g opacity={handsOn}><BArm w={wL} side={1} part="sleeve" /><BArm w={wR} side={-1} part="sleeve" /><BArm w={wL} side={1} part="back" /><BArm w={wR} side={-1} part="back" /></g>}
+      {halves(1 - wrap)}{crumbs}
+      {handsOn > 0 && <g opacity={handsOn}><BArm w={wL} side={1} part="front" /><BArm w={wR} side={-1} part="front" /></g>}</g>}
+    {wrap > 0 && <g opacity={wrap} transform={`translate(${L2([cL[0], 0], [540, 0], wrap)[0]} ${1090})`}><Parcel s={4} half word="EAT." reveal={wr} /></g>}
+    {wr > 0 && wr < 1 && <Pencil p={[540 - 60 + 120 * wr, 1090 + 116 + 4 * Math.abs(sn(t * 0.8))]} t={t} />}
   </g>; };
 // 17. Walt steps out from behind the door. Benny freezes with the desk lid open
 const S17: React.FC<ShotP> = ({ t, u }) => { const wx = 1240 - 160 * sm(0.15, 0.6, u);
@@ -194,12 +205,13 @@ const S18: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 660, 1100
 
 // ===================== DROP (24.375-47.8 s) =====================
 // 19. DROP: Benny holds the half out: "HALF IS ENOUGH."; Walt reaches for it
-const S19: React.FC<ShotP> = ({ t, u }) => { const out = sm(0.02, 0.2, u), take = sm(0.55, 0.75, u), M: V2 = [665 + 3 * sn(t * 0.05), 1210];
-  const bR = L2(dr([40, -170], t, 1, 2), bt(BX, G, S2S, [M[0] - 34, M[1]]), out), wR = L2(dr([30, -160], t, 1, 2), bt(WX2, G, S2S, [M[0] + 34, M[1]], true), take);
+const S19: React.FC<ShotP> = ({ t, u }) => { const out = sm(0.02, 0.2, u), take = sm(0.55, 0.75, u) * (1 - 0.5 * sm(0.82, 0.97, u)), given = u > 0.74, M: V2 = [665 + 3 * sn(t * 0.05), 1210];
+  const gone = sm(0.8, 0.95, u), bR = L2(dr([40, -170], t, 1, 2), bt(BX, G, S2S, [M[0] - 34, M[1]]), out * (1 - gone)), wR = L2(dr([30, -160], t, 1, 2), bt(WX2, G, S2S, [M[0] + 34, M[1]], true), take);
   return <g><Cam u={u} t={t} k={[[0, 660, 1100, 1.6], [1, 665, 1090, 1.75]]} bg={<Classroom G={G} t={t} light={1.6} />}>
-      <Ink id="b19" x={BX} y={G} s={S2S} t={t} kit={BENNY} pose={{ ...inkStand(t, 2, { lean: 6, tilt: 2 }), tR: bR, tL: dr([20, -160], t, 2, 2) }} {...face(t, [[0, "sad"], [0.2 * 112, "warm"]], 2)} talk={tk(u, t, 0.08, 0.5)} look={[6, 0]} gripR="pinch"
-        hold={<g transform="translate(18 0) scale(0.55)"><g transform="translate(34 0)"><Parcel half word="EAT." /></g></g>} />
-      <Ink id="w19" x={WX2} y={G} s={S2S} t={t} flip kit={WALT} pose={{ ...inkStand(t, 1, { lean: 6, tilt: 2 }), tR: wR, tL: dr([10, -150], t, 2, 2) }} {...face(t, [[0, "moved"]], 1)} look={[6, 1]} gripR={take > 0.9 ? "fist" : "open"} />
+      <Ink id="b19" x={BX} y={G} s={S2S} t={t} kit={BENNY} pose={{ ...inkStand(t, 2, { lean: 6, tilt: 2 }), tR: bR, tL: dr([20, -160], t, 2, 2) }} {...face(t, [[0, "sad"], [0.2 * 112, "warm"]], 2)} talk={tk(u, t, 0.08, 0.5)} look={[6, 0]} gripR={given ? "rest" : "pinch"}
+        hold={given ? undefined : <g transform="translate(18 0) scale(0.55)"><g transform="translate(34 0)"><Parcel half word="EAT." /></g></g>} />
+      <Ink id="w19" x={WX2} y={G} s={S2S} t={t} flip kit={WALT} pose={{ ...inkStand(t, 1, { lean: 6, tilt: 2 }), tR: wR, tL: dr([10, -150], t, 2, 2) }} {...face(t, [[0, "moved"]], 1)} look={[6, 1]} gripR={given ? "pinch" : "open"}
+        hold={given ? <g transform="translate(18 0) scale(0.55)"><g transform="translate(34 0) scale(-1 1)"><Parcel half word="EAT." /></g></g> : undefined} />
     </Cam>
     <Line u={u} at={0.08} y={400} lines={["HALF IS", "ENOUGH."]} who="BENNY" c={SH.amberHi} /></g>; };
 // 20. the school steps in the sun: Walt tears the half again and hands Benny one piece; they sit and eat. 180

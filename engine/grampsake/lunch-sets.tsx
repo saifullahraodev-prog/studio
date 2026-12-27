@@ -45,9 +45,11 @@ export const Parcel: React.FC<{ s?: number; word?: string; half?: boolean; smile
     {smile && <path d={`M${w / 2 - 34} 26 q 9 7 18 0`} stroke="#3A2A1A" strokeWidth={2.4} fill="none" />}
   </g>; };
 // a sandwich seen from the side, bright and clear: top slice, lettuce, tomato, cheese, bottom slice (half = torn right edge)
-export const Bread: React.FC<{ w?: number; s?: number; half?: boolean; lift?: number }> = ({ w = 106, s = 1, half, lift = 0 }) => { const W = half ? w * 0.58 : w, L = -W / 2, R = W / 2;
+export const Bread: React.FC<{ w?: number; s?: number; half?: boolean; lift?: number; bite?: string }> = ({ w = 106, s = 1, half, lift = 0, bite }) => { const W = half ? w * 0.58 : w, L = -W / 2, R = W / 2;
   const edge = (y0: number, y1: number) => half ? Array.from({ length: 4 }).map((_, i) => `L ${R + (i % 2 ? -4 : 4)} ${y0 + ((y1 - y0) * (i + 1)) / 4}`).join(" ") : `Q ${R + 4} ${(y0 + y1) / 2} ${R} ${y1}`;
-  return <g transform={`scale(${s})`} strokeLinejoin="round" strokeLinecap="round">
+  return <g transform={`scale(${s})`} strokeLinejoin="round" strokeLinecap="round" mask={bite ? `url(#${bite})` : undefined}>
+    {bite && <defs><mask id={bite} maskUnits="userSpaceOnUse" x={L - 20} y={-50} width={W + 40} height={100}><rect x={L - 20} y={-50} width={W + 40} height={100} fill="#fff" />
+      {[-14, 4, 22].map((dx, i) => <circle key={i} cx={dx} cy={-32 + (i === 1 ? 4 : 0)} r={13} fill="#000" />)}</mask></defs>}
     <path d={`M${L + 2} 10 H ${R - 2} ${edge(10, 26)} H ${L + 6} Q ${L - 2} 18 ${L + 2} 10 Z`} fill="#F0CF8E" stroke={INKC.ink} strokeWidth={4} />
     <path d={`M${L} 4 H ${R} V 12 H ${L} Z`} fill="#FFD23A" stroke={INKC.ink} strokeWidth={3} /><path d={`M${L + 14} 12 q 4 10 8 0 M ${R - 26} 12 q 3 7 6 0`} fill="#FFD23A" stroke={INKC.ink} strokeWidth={2.5} />
     <path d={`M${L + 4} -2 H ${R - 4} V 5 H ${L + 4} Z`} fill="#E8443A" stroke={INKC.ink} strokeWidth={3} />
