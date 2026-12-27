@@ -1,6 +1,6 @@
 # Grampsake Short #5: "His Enemy Answered His Song Every Night 🎶😢"
 
-Status: **Script v1, waiting for owner approval** (story picked by the owner 2026-12-28: "The Harmonica"; brief: a war story that
+Status: **Script v2, waiting for owner approval** (v2 2026-12-28: re-cut on the owner's track PULSE, 53.6 s) (story picked by the owner 2026-12-28: "The Harmonica"; brief: a war story that
 hits a straight dopamine rush).
 Type: **STORY**, a made-up family, our own original story (no real event, no real people, nothing copied). The description says
 "A short animated story." No flags, no country names, no gore and nobody shoots: the two sides are only "our line" and "their line".
@@ -16,67 +16,70 @@ instead of firing. Today the doorbell rings: OLD EMIL, with the other harmonica,
 ## Why the hook works (first 5 s)
 - **Frame 0:** the kid's hands turning a dented harmonica, two scratched names catching the light: **TOM · EMIL** (object in hands,
   our 82% hook pattern). No date, no title.
-- **0:00** "GRANDPA... WHY ARE THERE TWO NAMES ON IT?" then **0:01.9** "BECAUSE IN 1944..." / amber "...MY ENEMY GAVE IT TO ME."
-  Three questions at once: who is Emil? an ENEMY gave a gift? what happened?
-- **0:03.75** hard cut on the downbeat to a dark trench in the snow and one breath of a harmonica.
+- **0:00** "GRANDPA... WHY ARE THERE TWO NAMES ON IT?" then **0:01.7** "BECAUSE IN 1944..." / amber "...MY ENEMY GAVE IT TO ME."
+- **0:03.4** hard cut on the beat to a dark trench in the snow and one breath of a harmonica.
 
-## Dopamine map (built for a rush: tease, reward, bigger reward)
-- **Call and answer:** every night Tom plays three notes into the dark... silence... then the same three notes come back. Each answer
-  is a little reward, and a big amber **SONGS** counter jumps **1 -> 41**, one half bar per jump, each night bigger: a snowstorm,
-  a Christmas carol answered across the snow (both lines listening), name signs held up over the sandbags ("TOM" / "EMIL").
-- **The threat:** night 41 a runner brings orders: **"ATTACK AT DAWN."** The counter turns red.
-- **Silent beat (the song's break):** Tom plays one last time... no answer. Snow falls. Dawn. The ladder, the whistle.
-  A figure climbs out of THEIR trench. Hands empty. A harmonica held up.
-- **The drop = the release:** Tom climbs out too, leaves his rifle on the sandbags, and walks into the middle. They swap harmonicas:
-  **"FOR THE SONGS."** They play the tune TOGETHER, and along both lines heads come up over the sandbags. **"NOBODY FIRED THAT MORNING."**
-  Counter **42**.
-- **Payoff montage:** four quick photos: a letter with a foreign stamp (1946), two young families at one table, two men playing at a
-  wedding, two old men on a video call, harmonicas up.
-- **Twist + reward:** today the doorbell rings. **OLD EMIL** at the door plays the three notes. Grandpa answers with the same three.
-  The kid: "...WAIT. THAT'S EMIL?" Emil: **"YOUR TURN, TOM."**
-- **Loop:** the kid plays three notes on the harmonica (frame 0 again: two hands and the harmonica), and from Emil's comes the answer.
+## Music: the owner's track PULSE (`music/PULSE.mp3`, 1:34), baked into the Short (no music added in YouTube this time)
+Measured here 2026-12-28: **145 BPM** (beat 0.414 s, bar 1.655 s), the first beat at 0.054 s.
+- **0:00-0:19.9 riser** (12 bars, starts almost silent and climbs) = the hook + 40 nights of call and answer + the dawn. Tension grows
+  with the song.
+- **0:19.92 the bass drop** = the release: they swap harmonicas.
+- **0:19.9-0:53.6 full drop** (20 bars) = the duet, the lifetime photos, the doorbell, Emil, the loop.
+- **0:53.64** the song's bass cuts out (its stutter break): the Short ends exactly there, so the loop restarts from the quiet riser.
+The video uses the song from 0:00 to 0:53.6. Cuts land on beats: 1 unit = half a bar = 2 beats = 0.828 s.
+Total **53.6 s** (owner limit 50-55 s). The harmonica motif and the sound effects sit on top; the song dips a little under each
+three-note call so it is heard.
 
-## Music
-Same grid as Shorts #2-#4: ELECTROSOULS (128 BPM, quiet break 0:30.0-0:39.4, drop 0:39.43), started at **0:15.1** in
-YouTube's Shorts editor: build 0-15.0 s, quiet 15.0-24.4 s, drop at **24.375 s**. Cuts in half bars (1 unit = 0.9375 s),
-51 units = **47.8 s**. Our own sound track carries the harmonica motif (a real recorded harmonica, three notes), so the call and
-answer lands on the beat.
+## Dopamine map (tease, reward, bigger reward)
+- **Call and answer on the riser:** every night Tom plays three notes... silence... the same three notes come back, and a big amber
+  **SONGS** counter jumps **1 -> 40**, one half bar per jump, while the song keeps rising: a snowstorm, a carol both lines listen to,
+  name boards over the sandbags ("TOM" / "EMIL").
+- **The threat:** **"ATTACK AT DAWN."** Counter **41** turns red. Then (still on the riser, now at its loudest): no answer, the grey
+  dawn, the whistle, a figure climbing out of THEIR trench with empty hands, a harmonica held up high; Tom leaves his rifle and climbs.
+- **The drop = the release (0:19.9):** face to face in the white field, they swap harmonicas: **"FOR THE SONGS."** They play
+  TOGETHER, heads rise over both lines: **"NOBODY FIRED THAT MORNING."** Counter **42**.
+- **Payoff montage on the drop:** six photos, one per bar: the letter (1946), Tom's visit, two families at one table, their kids
+  playing harmonica, Tom and Emil playing at a wedding, the video call.
+- **Twist + reward:** the doorbell. **OLD EMIL** plays the three notes at the door; Grandpa answers. "...WAIT. THAT'S EMIL?" /
+  **"YOUR TURN, TOM."**
+- **Loop:** the kid plays three notes, Emil answers; the last frame (two hands, the harmonica) matches frame 0.
 
 ## Beats (dialogue on screen, no narrator)
 | # | Units | Time | Shot | Line on screen | Sound |
 |---|---|---|---|---|---|
-| 1 | 2 | 0:00.0 | Close: the KID's hands turn a dented harmonica; two names scratched on it catch the lamp light: TOM · EMIL | **"GRANDPA... WHY ARE THERE TWO NAMES ON IT?"** | |
-| 2 | 2 | 0:01.9 | GRANDPA in his armchair takes it gently in both hands, looks at it | **"BECAUSE IN 1944..."** then amber **"...MY ENEMY GAVE IT TO ME."** | clock |
-| 3 | 2 | 0:03.75 | HARD CUT, night, snow: young TOM (tag) alone in a trench, helmet, scarf, breath in the cold. He lifts a harmonica and plays three notes | | wind, 3 harmonica notes |
-| 4 | 1 | 0:05.6 | Wide: the dark snowy field between two lines of sandbags. Silence... | | wind |
-| 5 | 1 | 0:06.6 | ...then from THEIR trench the same three notes. Tom freezes. Counter **1** | | 3 notes, far away |
-| 6 | 1 | 0:07.5 | Across the field: young EMIL (tag), candle stub, his own harmonica | | |
-| 7 | 1 | 0:08.4 | Tom plays again, smiling for the first time. **2 . 3 . 7** | | notes, answers |
-| 8 | 1 | 0:09.4 | Snowstorm: the tune through the snow. **12** | | storm wind |
-| 9 | 1 | 0:10.3 | Christmas night: Tom plays a carol; it comes back; soldiers on both lines lift their heads to listen. **24** | | carol, both sides |
-| 10 | 1 | 0:11.25 | Over the sandbags: a board "TOM". Across: a board "EMIL". **30** | | |
-| 11 | 1 | 0:12.2 | Tom teaches the tune to the soldier next to him; the sergeant pretends not to hear, half a smile. **36** | | |
-| 12 | 1 | 0:13.1 | Night 40, a full moon: three notes, three back. **40** | | |
-| 13 | 1 | 0:14.1 | A runner with a paper: **"ATTACK AT DAWN."** Counter **41** turns red | | paper, wind |
-| 14 | 2 | 0:15.0 | QUIET. Tom plays one last time. No answer. Snow falls on the harmonica | | wind only |
-| 15 | 2 | 0:16.9 | Grey dawn. The ladder. The sergeant lifts the whistle. Tom's face | | breath |
-| 16 | 2 | 0:18.75 | Across the field a figure climbs out of THEIR trench. Empty hands. A harmonica held up high | | steps in snow |
-| 17 | 2 | 0:20.6 | Tom leans his rifle on the sandbags and climbs the ladder. Both lines hold still | | ladder creak, snow |
-| 18 | 2 | 0:22.5 | They walk to the middle of the white field and stop face to face. Emil holds out his harmonica | | snow steps |
-| 19 | 2 | 0:24.4 | DROP. They swap harmonicas | **"FOR THE SONGS."** | |
-| 20 | 3 | 0:26.25 | They play the three notes TOGETHER; along both lines heads come up over the sandbags. Counter **42** | **"NOBODY FIRED THAT MORNING."** | harmonica duet |
-| 21 | 1 | 0:29.1 | Photo: a letter with a foreign stamp, "1946" | | photo slide |
-| 22 | 1 | 0:30.0 | Photo: two young families at one long table | | photo slide |
-| 23 | 1 | 0:30.9 | Photo: Tom and Emil playing at a wedding | | photo slide |
-| 24 | 1 | 0:31.9 | Photo: two old men on a video call, harmonicas up | | photo slide |
-| 25 | 3 | 0:32.8 | Present, the living room. Grandpa | **"WE PLAYED IT EVERY CHRISTMAS. FOR 80 YEARS."** | clock |
-| 26 | 3 | 0:35.6 | The doorbell. Grandpa opens the door: OLD EMIL (tag), scarf and cane, lifts his harmonica and plays three notes | | doorbell, 3 notes |
-| 27 | 4 | 0:38.4 | Grandpa answers with the same three. They hug. The kid looks from one to the other | **"...WAIT. THAT'S EMIL?"** then Emil, warm: **"YOUR TURN, TOM."** | notes, door |
-| 28 | 2 | 0:42.2 | Evening: the kid sits between them; Grandpa shows him how to hold it | | |
-| 29 | 1 | 0:44.1 | Close: the kid's hands lift the harmonica | | |
-| 30 | 3 | 0:45.0 | He plays three notes... and Emil answers. Loop to frame 0 | **"THREE NOTES."** / amber: **"A LIFETIME."** | 3 + 3 notes |
+| 1 | 2 | 0:00.0 | Close: the KID's hands turn a dented harmonica; TOM · EMIL scratched on it catch the lamp light | **"GRANDPA... WHY ARE THERE TWO NAMES ON IT?"** | clock |
+| 2 | 2 | 0:01.7 | GRANDPA in his armchair takes it gently in both hands | **"BECAUSE IN 1944..."** then amber **"...MY ENEMY GAVE IT TO ME."** | |
+| 3 | 2 | 0:03.4 | HARD CUT, night, snow: young TOM (tag) alone in a trench, breath in the cold; he lifts the harmonica and plays three notes | | wind, 3 notes |
+| 4 | 1 | 0:05.0 | Wide: the dark snowy field between two lines of sandbags. Silence... | | wind |
+| 5 | 1 | 0:05.9 | ...the same three notes come back from THEIR trench. Tom freezes. Counter **1** | | 3 notes, far |
+| 6 | 1 | 0:06.7 | Across the field: young EMIL (tag), a candle stub, his own harmonica | | |
+| 7 | 1 | 0:07.5 | Tom plays again, smiling for the first time. **2 . 3 . 7** | | notes, answers |
+| 8 | 1 | 0:08.3 | Snowstorm: the tune through the snow. **12** | | storm wind |
+| 9 | 1 | 0:09.2 | Christmas night: a carol, answered; both lines lift their heads to listen. **24** | | carol |
+| 10 | 1 | 0:10.0 | Over the sandbags a board "TOM"; across, a board "EMIL". **30** | | |
+| 11 | 1 | 0:10.8 | Tom teaches the tune to the soldier next to him; the sergeant pretends not to hear. **36** | | |
+| 12 | 1 | 0:11.6 | Night 40, full moon: three notes, three back. **40** | | |
+| 13 | 1 | 0:12.5 | A runner with a paper: **"ATTACK AT DAWN."** Counter **41** turns red | | paper |
+| 14 | 2 | 0:13.3 | Tom plays one last time. No answer. Snow settles on the harmonica | | wind only |
+| 15 | 2 | 0:14.95 | Grey dawn. The ladder. The sergeant lifts the whistle. Tom's face | | breath |
+| 16 | 2 | 0:16.6 | Across the field a figure climbs out of THEIR trench. Empty hands. A harmonica held up high | | snow steps |
+| 17 | 2 | 0:18.3 | Tom leans his rifle on the sandbags and climbs the ladder; both lines hold still | | ladder |
+| 18 | 2 | 0:19.9 | DROP. Face to face in the middle of the white field, they swap harmonicas | **"FOR THE SONGS."** | |
+| 19 | 3 | 0:21.6 | They play the three notes TOGETHER; heads rise over both lines. Counter **42** | **"NOBODY FIRED THAT MORNING."** | duet |
+| 20 | 2 | 0:24.05 | Photo: a letter with a foreign stamp | **"1946."** | photo slide |
+| 21 | 2 | 0:25.7 | Photo: Tom at Emil's door, a suitcase, a hug | **"1952."** | photo slide |
+| 22 | 2 | 0:27.4 | Photo: two young families at one long table | | photo slide |
+| 23 | 2 | 0:29.0 | Photo: their kids playing two harmonicas | | photo slide |
+| 24 | 2 | 0:30.7 | Photo: Tom and Emil playing at a wedding | | photo slide |
+| 25 | 2 | 0:32.3 | Photo: two old men on a video call, harmonicas up | | photo slide |
+| 26 | 4 | 0:34.0 | Present, the living room. Grandpa | **"WE PLAYED IT EVERY CHRISTMAS. FOR 80 YEARS."** | clock |
+| 27 | 4 | 0:37.3 | The doorbell. Grandpa opens the door: OLD EMIL (tag), scarf and cane, lifts his harmonica and plays three notes | | doorbell, 3 notes |
+| 28 | 6 | 0:40.6 | Grandpa answers with the same three. They hug. The kid looks from one to the other | **"...WAIT. THAT'S EMIL?"** then Emil: **"YOUR TURN, TOM."** | notes |
+| 29 | 3 | 0:45.6 | Evening: the kid between them; Grandpa shows him how to hold it | | |
+| 30 | 2 | 0:48.05 | Close: the kid's hands lift the harmonica | | |
+| 31 | 4.75 | 0:49.7 | He plays three notes... and Emil answers. Ends as the bass cuts at 0:53.6; loop to frame 0 | **"THREE NOTES."** / amber: **"A LIFETIME."** | 3 + 3 notes |
 
-Units: build 2+2+2+1x10 = 16, quiet 2x5 = 10, drop 2+3+1x4+3+3+4+2+1+3 = 25. Total 51 = 47.8 s.
+Units: riser 2+2+2+1x10+2x4 = 24 (+0.054 s lead-in), drop 2+3+2x6+4+4+6+3+2+4.75 = 40.75. Total 64.75 x 0.828 s = **53.6 s**.
 Tone (owner rule): emotional and sincere, never comedic: quiet warm smiles (faces `warm` / `moved`), no laughing. No violence on screen.
 
 ## Characters (kits in `engine/grampsake/kit.tsx`, new ones marked *)
@@ -94,8 +97,11 @@ Tone (owner rule): emotional and sincere, never comedic: quiet warm smiles (face
 - Props: the dented harmonica (with TOM · EMIL scratched), the second harmonica, wooden name boards, the orders paper, the whistle,
   the trench ladder, rifles only ever leaning on sandbags (never aimed), the big amber SONGS counter.
 
-## Sound (real CC0 recordings only; I'll ask before downloading anything)
-Already in the library: wind, steps in snow, clock, paper, doorbell, door, crowd.
+## Sound
+- **Music:** PULSE, supplied by the owner (`music/PULSE.mp3`), mixed into the Short at about -14 LUFS. Licence: the owner's
+  (please tell me where it is from so I can log it in `audio/LICENSES.md`).
+- **Effects (real CC0 recordings only; I'll ask before downloading anything).** Already in the library: wind, steps in snow, clock,
+  paper, doorbell, door.
 To find on BigSoundBank (your OK first): **a harmonica** (single notes or a short phrase, for the three-note motif), a whistle
 (held, never blown), a wooden ladder creak.
 
