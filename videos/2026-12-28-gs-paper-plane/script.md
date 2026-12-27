@@ -74,3 +74,11 @@ rain on a window, a window blind, birds in spring, a tin box lid.
 ## Upload (full sheet `upload.md` after the final render)
 - Title: `He Sent 99 Paper Planes. She Sent ONE. ✈️😢` (alt: `Grandpa Kept Paper Plane #100 😢`)
 - Pinned comment: "Would YOU have kept all 99? 👇"
+
+
+## Stills v2 (owner feedback 2026-12-27: "kid is not handling the paper plane", "make some more montages")
+- 33 shots instead of 17, same song timing (engine/grampsake/plane-beat.ts), most new shots one half bar (0.94 s).
+- New montage beats: pencil writes "HI. I'M EDDIE." + the fold; her card "I'M ROSE."; KNOCK KNOCK / WHO'S THERE?; the dog plane;
+  autumn leaves (12); winter palm on the glass (47); he writes 100; rain on her sill; night asleep; dawn; the catch as its own shot;
+  the corridor on his crutch; three photos (wedding, baby under a plane mobile, kids); the tin insert.
+- Every held plane and note now sits in the fingers (rig `hold`), kept level with the forearm.

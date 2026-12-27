@@ -28,16 +28,20 @@ export const RIBBON = <g><path d="M-58 -30 l -16 -12 l 2 22 Z M -58 -30 l -20 6 
 
 // ---------- props ----------
 // a paper dart seen from the side, nose toward +x; n = the number pencilled on the wing
-export const PaperPlane: React.FC<{ s?: number; n?: number; old?: number }> = ({ s = 1, n, old = 0 }) => {
+export const PaperPlane: React.FC<{ s?: number; n?: number; old?: number; dog?: boolean; word?: string; scrib?: boolean }> = ({ s = 1, n, old = 0, dog, word, scrib }) => {
   const p = old ? "#EADFC2" : "#F8F6F0", d = old ? "#CDBF9C" : "#D9D6CC";
   return <g transform={`scale(${s})`} strokeLinejoin="round" strokeLinecap="round">
     <path d="M62 0 L-40 -25 L-30 -3 Z" fill={p} stroke={ink} strokeWidth={3.4} />
     <path d="M62 0 L-30 -3 L-38 15 Z" fill={d} stroke={ink} strokeWidth={3.4} />
     <path d="M58 -1 L-36 -14 M50 -4 L-30 -20" stroke="#9AB0C8" strokeWidth={1.4} opacity={0.6} />
+    {dog && <g transform="translate(-6 -10) rotate(14) scale(0.5)" fill="none" stroke="#4A5A7A" strokeWidth={3} strokeLinecap="round"><circle cx={0} cy={0} r={9} /><path d="M-8 -6 l -5 -8 M 8 -6 l 5 -8 M -3 2 h 6" /><circle cx={-3} cy={-2} r={1} fill="#4A5A7A" /><circle cx={3} cy={-2} r={1} fill="#4A5A7A" /></g>}
+    {scrib && <path d="M40 2 Q 30 6 20 3 T 0 5 T -22 7 M 30 7 Q 20 10 10 8 T -14 10" fill="none" stroke="#5A5A6A" strokeWidth={1.3} opacity={0.8} />}
+    {word && <text x={-22} y={-7} fontFamily={fontFamily} fontWeight={800} fontSize={8} fill="#4A5A7A" transform="rotate(14 -22 -7)">{word}</text>}
     {n !== undefined && <text x={-14} y={-6} fontFamily={fontFamily} fontWeight={800} fontSize={14} fill="#4A5A7A" transform="rotate(14 -14 -6)">{n}</text>}
   </g>; };
 // an unfolded note: ruled school paper with its fold creases; open 0 = still half folded, 1 = flat; lines = what is written
-export const Note: React.FC<{ w?: number; h?: number; lines?: string[]; open?: number; old?: number; fs?: number; scrib?: boolean }> = ({ w = 320, h = 230, lines = [], open = 1, old = 0, fs = 28, scrib }) => {
+export const Note: React.FC<{ w?: number; h?: number; lines?: string[]; open?: number; old?: number; fs?: number; scrib?: boolean; reveal?: number }> = ({ w = 320, h = 230, lines = [], open = 1, old = 0, fs = 28, scrib, reveal = 1 }) => {
+  const total = lines.join("").length; let left = Math.floor(total * reveal);
   const sx = 0.35 + 0.65 * open, p = old ? "#EADFC2" : "#F8F6F0";
   return <g transform={`scale(${sx} 1)`} strokeLinejoin="round">
     <path d={`M${-w / 2} ${-h / 2} H ${w / 2} V ${h / 2} H ${-w / 2} Z`} fill={p} stroke={ink} strokeWidth={4} />
@@ -46,7 +50,7 @@ export const Note: React.FC<{ w?: number; h?: number; lines?: string[]; open?: n
     <path d={`M0 ${-h / 2} V ${h / 2} M${-w / 2} ${-h / 2} L 0 ${-h / 6} L ${w / 2} ${-h / 2}`} stroke="#B8B0A0" strokeWidth={2.4} opacity={0.7} fill="none" />
     {old > 0 && <rect x={-w / 2} y={-h / 2} width={w} height={h} fill="#B08850" opacity={0.12} />}
     {scrib && [0, 1, 2, 3].map((i) => <path key={i} d={`M${-w / 2 + 44} ${-h / 2 + 30 + i * 32} q 20 -8 40 0 t 40 0 t 40 0 t ${30 + (i % 2) * 30} 0`} stroke="#6A6E7A" strokeWidth={2.6} fill="none" opacity={0.6} />)}
-    {lines.map((l, i) => <text key={i} x={-w / 2 + 44} y={-h / 2 + 58 + i * fs * 1.25} fontFamily={fontFamily} fontWeight={700} fontSize={fs} fill="#4A4E5E" opacity={0.85}>{l}</text>)}
+    {lines.map((l0, i) => { const l = l0.slice(0, Math.max(0, left)); left -= l0.length; return <text key={i} x={-w / 2 + 44} y={-h / 2 + 58 + i * fs * 1.25} fontFamily={fontFamily} fontWeight={700} fontSize={fs} fill="#4A4E5E" opacity={0.85}>{l}</text>; })}
   </g>; };
 // the tin box (open 0..1 = lid lifted); n = how many planes show over the rim
 export const Tin: React.FC<{ s?: number; open?: number; t?: number; noLid?: boolean }> = ({ s = 1, open = 0, t = 0, noLid }) => <g transform={`scale(${s})`} strokeLinejoin="round">
@@ -106,12 +110,12 @@ export const Sash: React.FC<{ x: number; y: number; w: number; h: number; open?:
     <rect x={x} y={y} width={w} height={h / 2} fill="#CFE3F2" opacity={0.28} />
     <rect x={x} y={lowTop} width={w} height={h / 2} fill="#CFE3F2" opacity={0.28} />
     <path d={`M${x + 20} ${y + h * 0.42} L ${x + w * 0.45} ${y + 16} M ${x + 40} ${lowTop + h * 0.44} L ${x + w * 0.5} ${lowTop + 20}`} stroke="#FFFFFF" strokeWidth={9} opacity={0.35} strokeLinecap="round" />
-    {card > 0 && cardText && <g opacity={card} transform={`translate(${x + w * 0.5} ${lowTop + h * 0.22})`}><rect x={-62} y={-34} width={124} height={68} fill="#F8F6F0" stroke={ink} strokeWidth={3} /><text x={0} y={14} textAnchor="middle" fontFamily={fontFamily} fontWeight={800} fontSize={36} fill="#3E6FA6">{cardText}</text></g>}
     <rect x={x} y={y} width={w} height={h} fill="none" stroke="#F2EEE4" strokeWidth={14} /><rect x={x} y={y} width={w} height={h} fill="none" stroke={ink} strokeWidth={4} />
     <path d={`M${x} ${y + h / 2} H ${x + w} M ${x} ${lowTop} H ${x + w} M ${x + w / 2} ${y} V ${y + h / 2} M ${x + w / 2} ${lowTop} V ${lowTop + h / 2}`} stroke="#F2EEE4" strokeWidth={9} />
     {sign && <g transform={`translate(${x + w * 0.5} ${lowTop + h * 0.36})`}><rect x={-78} y={-26} width={156} height={52} fill="#F4F1E6" stroke={ink} strokeWidth={3.5} />
       <text x={0} y={-2} textAnchor="middle" fontFamily={fontFamily} fontWeight={800} fontSize={20} fill="#2A2A34" letterSpacing={2}>NO</text>
       <text x={0} y={19} textAnchor="middle" fontFamily={fontFamily} fontWeight={800} fontSize={20} fill="#2A2A34" letterSpacing={2}>VISITORS</text></g>}
+    {card > 0 && cardText && <g opacity={card} transform={`translate(${x + w * 0.5} ${lowTop + h * 0.36 - 2})`}><rect x={-Math.max(62, cardText.length * 11 + 14)} y={-32} width={2 * Math.max(62, cardText.length * 11 + 14)} height={64} fill="#F8F6F0" stroke={ink} strokeWidth={3} /><text x={0} y={11} textAnchor="middle" fontFamily={fontFamily} fontWeight={800} fontSize={cardText.length > 6 ? 24 : 36} fill="#3E6FA6">{cardText}</text></g>}
   </g>; };
 // Eddie's wing (left): the dark ward inside, then `inside` (Eddie), then the brick wall with the window hole, the sash and the sill
 export const EddieWing: React.FC<{ t: number; inside?: React.ReactNode; open?: number; G: number }> = ({ t, inside, open = 0, G }) => <g>
@@ -184,4 +188,18 @@ export const Gate: React.FC<{ G: number; t: number }> = ({ G, t }) => <g strokeL
   <g stroke={ink} strokeWidth={6}>{[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M${220 + i * 22} ${G - 440} V ${G - 10}`} />)}<path d={`M216 ${G - 420} L 320 ${G - 380} M 216 ${G - 60} L 320 ${G - 40}`} /></g>
   {Array.from({ length: 24 }).map((_, i) => <ellipse key={i} cx={((i * 389) % 1300) - 100 + 30 * sn(t * 0.03 + i)} cy={((t * (0.8 + (i % 3) * 0.3) + i * 211) % 1500) + 300} rx={7} ry={4} fill="#F2B8CC" opacity={0.85} transform={`rotate(${(t * 2 + i * 40) % 360} ${((i * 389) % 1300) - 100} ${((t * (0.8 + (i % 3) * 0.3) + i * 211) % 1500) + 300})`} />)}
 </g>;
+// a hospital corridor (green tiles, doors, tall bright windows); long so the camera can track along it
+export const Corridor: React.FC<{ G: number; t: number }> = ({ G, t }) => <g strokeLinejoin="round">
+  <rect x={-1000} y={-800} width={5000} height={G + 800} fill="#C8D8C4" /><rect x={-1000} y={G - 260} width={5000} height={260} fill="#8FB0A0" />
+  {Array.from({ length: 40 }).map((_, i) => <path key={i} d={`M${-1000 + i * 125} ${G - 260} V ${G}`} stroke="#7A9A8A" strokeWidth={3} />)}
+  {Array.from({ length: 9 }).map((_, i) => { const x = -900 + i * 520; return i % 2 ? <g key={i}><rect x={x} y={G - 560} width={200} height={560} fill="#8A6A4A" stroke={ink} strokeWidth={5} /><rect x={x + 40} y={G - 520} width={120} height={140} fill="#CFE3F2" stroke={ink} strokeWidth={4} /><circle cx={x + 170} cy={G - 280} r={9} fill="#E9C46A" stroke={ink} strokeWidth={3} /></g>
+    : <g key={i}><rect x={x} y={G - 820} width={240} height={420} fill="#F6F2DC" stroke="#F2EEE4" strokeWidth={14} /><g transform={`translate(${x + 120} ${G - 600})`}><Glow id={`cor${i}`} r={360} c="#FFF6DC" o={0.5} /></g></g>; })}
+  <rect x={-1000} y={G} width={5000} height={900} fill="#D8D0BC" />{Array.from({ length: 50 }).map((_, i) => <path key={i} d={`M${-1000 + i * 100} ${G} L ${-1100 + i * 120} ${G + 600}`} stroke="#000" strokeWidth={3} opacity={0.08} />)}
+  <path d={`M-1000 ${G} H 4000`} stroke={ink} strokeWidth={5} />
+</g>;
+// a baby in a blanket (world size ~ 110 x 70 at s = 1)
+export const Baby: React.FC<{ s?: number; t?: number }> = ({ s = 1, t = 0 }) => <g transform={`scale(${s})`} strokeLinejoin="round">
+  <path d="M-60 6 Q -64 -30 -20 -34 H 40 Q 66 -30 62 4 Q 60 36 10 38 H -30 Q -58 36 -60 6 Z" fill="#F4E8D0" stroke={ink} strokeWidth={4} />
+  <circle cx={-34 + sn(t * 0.05)} cy={-10} r={22} fill={INKC.paper} stroke={ink} strokeWidth={4} /><path d="M-42 -12 q 3 -3 6 0 M -30 -12 q 3 -3 6 0" stroke={ink} strokeWidth={2.4} fill="none" />
+  <path d="M-10 -26 Q 30 -14 58 -20" stroke="#E0C8A0" strokeWidth={4} fill="none" /></g>;
 export { sm };

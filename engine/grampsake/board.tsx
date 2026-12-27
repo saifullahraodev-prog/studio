@@ -32,13 +32,14 @@ export const GsBoard2: React.FC<{ i: number; u: number }> = ({ i, u }) => {
 };
 
 import { PlaneSvg, PLANE_LINES } from "./plane";
+import * as PB from "./plane-beat";
 export const GsBoard3: React.FC<{ i: number; u: number }> = ({ i, u }) => {
-  const s0 = SK.STARTS[i], d = SK.DUR_S[i], part = s0 >= SK.DROP_S ? "DROP" : s0 >= SK.BREAK_S ? "SILENCE" : "BUILD";
+  const s0 = PB.STARTS[i], d = PB.DUR_S[i], part = s0 >= PB.DROP_S ? "DROP" : s0 >= PB.BREAK_S ? "QUIET" : "BUILD";
   return <AbsoluteFill style={{ background: "#000" }}>
-    <PlaneSvg i={i} t={u * d * SK.FPS} d={d * SK.FPS} />
+    <PlaneSvg i={i} t={u * d * PB.FPS} d={d * PB.FPS} />
     <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
       <rect x={0} y={1790} width={1080} height={130} fill="#0B1528" opacity={0.88} />
       <text x={30} y={1842} fontFamily={fontFamily} fontWeight={700} fontSize={34} fill={SH.amber}>{`${i + 1}.  ${ts(s0)}-${ts(s0 + d)}  bar ${(s0 / 1.875 + 1).toFixed(1)}  ${part}`}</text>
-      <text x={30} y={1888} fontFamily={fontFamily} fontWeight={600} fontSize={28} fill="#DDE5F2">{`song ${ts(s0 + SK.TRACK_OFFSET)} | ${PLANE_LINES[i]}`}</text>
+      <text x={30} y={1888} fontFamily={fontFamily} fontWeight={600} fontSize={28} fill="#DDE5F2">{`song ${ts(s0 + PB.TRACK_OFFSET)} | ${PLANE_LINES[i]}`}</text>
     </svg></AbsoluteFill>;
 };
