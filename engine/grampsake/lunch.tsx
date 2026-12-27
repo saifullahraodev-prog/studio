@@ -35,25 +35,33 @@ const InDesk: React.FC<{ word?: string; smile?: boolean; half?: boolean }> = ({ 
 const pop = (u: number, at: number) => (u >= at ? Math.exp(-(u - at) * 30) : 0);
 
 // ===================== BUILD (0-15.0 s) =====================
-// 1. kitchen today: Grandpa holds a SECOND wrapped sandwich in both hands, the first one on the counter; the kid asks
-const GX = 600, GS = 1.5, KX = 210, KS = 1.35;
-const GPA = (t: number, u: number, keys: [number, InkExpr][], o: { talk?: number; c?: V2; tilt?: number; look?: V2; parcel?: React.ReactNode } = {}) => { const c = o.c ?? [86, -206], w = 64;
-  return <Ink id="gpa" x={GX} y={G} s={GS} t={t} flip kit={GRANDPA} pose={{ ...inkStand(t, 1, { lean: 8, tilt: o.tilt ?? 8 }), tR: [c[0] - w / 2 + 14, c[1]], tL: [c[0] + w / 2 - 14, c[1] + 2] }} {...face(t, keys, 1)} talk={o.talk ?? 0} look={o.look ?? [6, 4]}
-    gripR="hold" gripL="hold" mid={<g transform={`translate(${c[0]} ${c[1]}) scale(${1 / GS * 1.4})`}>{o.parcel ?? <Parcel />}</g>} />; };
+// 1. kitchen today: Grandpa makes two sandwiches on a board on the kitchen table; he lays the top slice on the second one; the kid asks
+const GX = 600, GS = 1.5, KX = 150, KS = 1.35, TB = G - 262; // TB = top of the bread board
+const KTable: React.FC = () => <g strokeLinejoin="round"><rect x={250} y={G - 250} width={340} height={22} rx={4} fill="#C98A4E" stroke={ink} strokeWidth={5} />
+  <path d={`M272 ${G - 228} V ${G} M 568 ${G - 228} V ${G}`} stroke="#9A6234" strokeWidth={14} /><path d={`M272 ${G - 228} V ${G} M 568 ${G - 228} V ${G}`} stroke={ink} strokeWidth={2} opacity={0.4} />
+  <rect x={300} y={TB} width={270} height={14} rx={5} fill="#E2B57A" stroke={ink} strokeWidth={4} /><circle cx={300} cy={TB + 7} r={3} fill={ink} />
+  <g transform={`translate(290 ${G - 250})`}><path d="M-10 0 V -34 Q -10 -40 -4 -40 H 4 Q 10 -40 10 -34 V 0 Z" fill="#FFFFFF" stroke={ink} strokeWidth={3} /><rect x={-9} y={-24} width={18} height={10} fill="#E8443A" /></g></g>;
+// Grandpa (facing the kid) holding something at its two ends: a, b = world points of his two hands
+const GPA = (t: number, keys: [number, InkExpr][], a: V2, b: V2, o: { talk?: number; tilt?: number; look?: V2; lean?: number; grip?: "pinch" | "hold" } = {}) =>
+  <Ink id="gpa" x={GX} y={G} s={GS} t={t} flip kit={GRANDPA} pose={{ ...inkStand(t, 1, { lean: o.lean ?? 3, tilt: o.tilt ?? 4 }), tR: bt(GX, G, GS, a, true), tL: bt(GX, G, GS, b, true) }} {...face(t, keys, 1)} talk={o.talk ?? 0} look={o.look ?? [6, 5]}
+    gripR={o.grip ?? "pinch"} gripL={o.grip ?? "pinch"} />;
 const KidAt: React.FC<{ t: number; u: number; keys: [number, InkExpr][]; talk?: number; look?: V2; x?: number; s?: number }> = ({ t, keys, talk = 0, look = [6, -4], x = KX, s = KS }) =>
   <Ink id="kid" x={x} y={G} s={s} t={t} kit={KID} pose={{ ...inkStand(t, 0, { lean: 4, tilt: -6 }), tR: dr([40, -150], t, 1, 3), tL: dr([20, -150], t, 2, 3) }} {...face(t, keys)} talk={talk} look={look} />;
-const S1: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 470, 1080, 1.55], [1, 470, 1060, 1.65]]} bg={<Kitchen G={G} t={t} />}>
-    <g transform={`translate(${GX + 230} ${G - 382})`}><Parcel s={1.3} /></g>
-    {GPA(t, u, [[0, "warm"]], { tilt: 10 + nod(u, t, 0.1, 0.9, 2) })}
-    <KidAt t={t} u={u} keys={[[0, "curious"]]} talk={tk(u, t, 0.04, 0.85)} />
-  </Cam>
-  <NameTag x={260} y={700} label="KID" o={tag(u)} s={1.2} />
-  <Line u={u} at={0.02} y={300} lines={["GRANDPA... WHY DO YOU", "ALWAYS MAKE TWO?"]} s={0.85} /></g>;
-// 2. he ties the string, then looks up at the kid
-const S2: React.FC<ShotP> = ({ t, u }) => { const up = sm(0.45, 0.6, u);
-  return <g><Cam u={u} t={t} k={[[0, 520, 1000, 1.85], [1, 540, 980, 2.0]]} bg={<Kitchen G={G} t={t} />}>
-      <g transform={`translate(${GX + 230} ${G - 382})`}><Parcel s={1.3} /></g>
-      {GPA(t, u, [[0, "warm"], [0.5 * 112, "moved"]], { tilt: 12 - 14 * up, look: [6, 5 - 9 * up], talk: tk(u, t, 0.08, 0.42) + tk(u, t, 0.56, 0.95), c: [86 + 3 * sn(t * 0.3) * (1 - up), -206] })}
+const DONE = <g transform={`translate(355 ${TB - 40})`}><Parcel s={1.12} /></g>;
+const S1: React.FC<ShotP> = ({ t, u }) => { const lift = 30 * (1 - sm(0.12, 0.5, u)) - 3 * sm(0.5, 0.58, u) * (1 - sm(0.58, 0.7, u)), sx = 490, sy = TB - 34, by = sy - 21 - lift;
+  return <g><Cam u={u} t={t} k={[[0, 400, 1120, 1.7], [1, 420, 1100, 1.82]]} bg={<Kitchen G={G} t={t} />}>
+      <KTable />{DONE}<g transform={`translate(${sx} ${sy})`}><Bread s={1.3} lift={lift / 1.3} /></g>
+      {GPA(t, [[0, "warm"]], [sx - 68, by], [sx + 68, by], { tilt: 6 + nod(u, t, 0.6, 0.95, 2), look: [6, 8] })}
+      <KidAt t={t} u={u} keys={[[0, "curious"]]} talk={tk(u, t, 0.04, 0.85)} />
+    </Cam>
+    <NameTag x={190} y={720} label="KID" o={tag(u)} s={1.2} />
+    <Line u={u} at={0.02} y={300} lines={["GRANDPA... WHY DO YOU", "ALWAYS MAKE TWO?"]} s={0.85} /></g>; };
+// 2. the second one is wrapped and tied; he lifts it by its two ends, looks at it, then up at the kid
+const held = (u: number, k: number): V2 => [490, TB - 36 - 14 * k + 2 * Math.sin(u * 20)];
+const S2: React.FC<ShotP> = ({ t, u }) => { const up = sm(0.45, 0.6, u), k = sm(0.05, 0.35, u), c = held(u, k);
+  return <g><Cam u={u} t={t} k={[[0, 440, 1000, 1.75], [1, 460, 980, 1.9]]} bg={<Kitchen G={G} t={t} />}>
+      <KTable />{DONE}<g transform={`translate(${c[0]} ${c[1]})`}><Parcel s={1.0} /></g>
+      {GPA(t, [[0, "warm"], [0.5 * 112, "moved"]], [c[0] - 58, c[1] + 12], [c[0] + 58, c[1] + 12], { grip: "hold", tilt: 12 - 14 * up, look: [6, 6 - 10 * up], talk: tk(u, t, 0.08, 0.42) + tk(u, t, 0.56, 0.95) })}
       <KidAt t={t} u={u} keys={[[0, "curious"]]} />
     </Cam>
     <NameTag x={760} y={560} label="GRANDPA" o={tag(u)} s={1.2} />
@@ -227,13 +235,14 @@ const S24: React.FC<ShotP> = ({ t, u }) => <g><PhotoCam u={u} t={t}><PhotoBg kin
     <Ink id="p24b" x={400} y={GP} s={1.0} t={t} kit={OLD_BENNY} headProp={FLAT_CAP} pose={SEAT(t, {})} {...face(t, [[0, "warm"]], 2)} look={[6, 0]} />
   </PhotoCam><Line u={u} at={0.1} y={330} lines={["2019."]} /></g>;
 
-// 25. present, the kitchen: "HE NEVER LET ME PAY HIM BACK."
-const S25: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 500, 1060, 1.6], [1, 520, 1040, 1.75]]} bg={<Kitchen G={G} t={t} />}>
-    <g transform={`translate(${GX + 230} ${G - 382})`}><Parcel s={1.3} /></g>
-    {GPA(t, u, [[0, "moved"], [0.5 * 168, "warm"]], { talk: tk(u, t, 0.05, 0.75), tilt: 10 + nod(u, t, 0.1, 0.7, 2) })}
-    <KidAt t={t} u={u} keys={[[0, "curious"], [0.5 * 168, "moved"]]} />
-  </Cam>
-  <Line u={u} at={0.05} y={330} lines={["HE NEVER LET ME", "PAY HIM BACK."]} /></g>;
+// 25. present, the kitchen: he holds the sandwich by its ends: "HE NEVER LET ME PAY HIM BACK."
+const S25: React.FC<ShotP> = ({ t, u }) => { const c = held(u, 1);
+  return <g><Cam u={u} t={t} k={[[0, 420, 1060, 1.55], [1, 440, 1040, 1.7]]} bg={<Kitchen G={G} t={t} />}>
+      <KTable />{DONE}<g transform={`translate(${c[0]} ${c[1]})`}><Parcel s={1.0} /></g>
+      {GPA(t, [[0, "moved"], [0.5 * 168, "warm"]], [c[0] - 58, c[1] + 12], [c[0] + 58, c[1] + 12], { grip: "hold", talk: tk(u, t, 0.05, 0.75), tilt: 2 + nod(u, t, 0.1, 0.7, 2), look: [6, 0] })}
+      <KidAt t={t} u={u} keys={[[0, "curious"], [0.5 * 168, "moved"]]} />
+    </Cam>
+    <Line u={u} at={0.05} y={330} lines={["HE NEVER LET ME", "PAY HIM BACK."]} /></g>; };
 // 26. the doorbell: Grandpa opens the front door: OLD BENNY, cap and cane, holds out a wrapped sandwich
 const BOX = -380, BOS = 1.4;
 const oldBenny = (t: number, u: number, keys: [number, InkExpr][], tR: V2, o: { talk?: number; parcel?: boolean } = {}) => { const ca: V2 = [BOX + 40 * BOS, G - 150 * BOS], cb: V2 = [BOX + 90 * BOS, G];

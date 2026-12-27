@@ -32,25 +32,29 @@ export const AGE_LINES = <g fill="none" stroke={ink} strokeLinecap="round" opaci
 export const PATCH = <g />; // (the sweater patch is drawn as a prop on the elbow in close shots)
 
 // ---------- props ----------
-// a sandwich wrapped in brown paper and string (world ~ 120 x 64 at s = 1, centre 0,0); word = pencil on the paper; half = a torn half
-export const Parcel: React.FC<{ s?: number; word?: string; half?: boolean; smile?: boolean; open?: number; tie?: string; reveal?: number }> = ({ s = 1, word, half, smile, open = 0, tie = "#EDE4D0", reveal = 1 }) => { const w = half ? 66 : 120;
+// a sandwich half-wrapped in brown paper (the sandwich shows above the paper), tied with string (~120 x 70 at s = 1, centre 0,0).
+// word = pencil on the paper; half = a torn half; smile = a little drawn smile; tie = string colour
+export const Parcel: React.FC<{ s?: number; word?: string; half?: boolean; smile?: boolean; tie?: string; reveal?: number }> = ({ s = 1, word, half, smile, tie = "#F4ECDA", reveal = 1 }) => { const w = half ? 70 : 120;
   return <g transform={`scale(${s})`} strokeLinejoin="round" strokeLinecap="round">
-    {open > 0 && <g opacity={sm(0, 0.3, open)}><Bread w={w - 14} s={1} half={half} /></g>}
-    <g opacity={1 - sm(0.2, 0.6, open)}>
-      <path d={`M${-w / 2} -26 Q ${-w / 2} -32 ${-w / 2 + 8} -32 H ${w / 2 - 8} Q ${w / 2} -32 ${w / 2} -24 V 26 Q ${w / 2} 32 ${w / 2 - 8} 32 H ${-w / 2 + 8} Q ${-w / 2} 32 ${-w / 2} 26 Z`} fill="#C9A274" stroke={ink} strokeWidth={4} />
-      <path d={`M${-w / 2 + 6} -22 L ${-w / 2 + 22} -4 M ${w / 2 - 6} -22 L ${w / 2 - 22} -4 M ${-w / 2 + 4} 4 H ${w / 2 - 4}`} stroke="#A88252" strokeWidth={2.4} fill="none" />
-      <path d={`M${-w / 2} -2 H ${w / 2} M 0 -32 V 32`} stroke={tie} strokeWidth={4} /><path d="M-8 -36 Q 0 -30 8 -36 M -8 -28 Q 0 -34 8 -28" stroke={tie} strokeWidth={3} fill="none" />
-      {word && <text x={w / 2 - 36} y={22} fontFamily={fontFamily} fontWeight={800} fontSize={half ? 15 : 17} fill="#4A3A2A" opacity={0.85} textAnchor="middle">{word.slice(0, Math.ceil(word.length * reveal))}</text>}
-      {smile && <path d={`M${-w / 2 + 14} 14 q 10 9 20 0 M ${-w / 2 + 16} 6 v 1 M ${-w / 2 + 32} 6 v 1`} stroke="#4A3A2A" strokeWidth={2.2} fill="none" />}
-    </g></g>; };
-// a sandwich (or a torn half) seen from the side: bread, butter, cheese
-export const Bread: React.FC<{ w?: number; s?: number; half?: boolean; bite?: number }> = ({ w = 106, s = 1, half, bite = 0 }) => { const W = half ? w * 0.55 : w;
-  const rag = half ? ` L ${W / 2 + 4} -14 L ${W / 2 - 3} -6 L ${W / 2 + 5} 2 L ${W / 2 - 2} 10 L ${W / 2 + 3} 18` : ` Q ${W / 2 + 6} 0 ${W / 2} 22`;
-  return <g transform={`scale(${s})`} strokeLinejoin="round">
-    <path d={`M${-W / 2} -22 Q ${-W / 2} -30 ${-W / 2 + 8} -30 H ${W / 2 - 8} Q ${W / 2} -30 ${W / 2} -22${rag} H ${-W / 2 + 6} Q ${-W / 2 - 6} 0 ${-W / 2} -22 Z`} fill="#E8C88A" stroke={ink} strokeWidth={4} />
-    <path d={`M${-W / 2 + 4} -4 H ${W / 2 - 2}`} stroke="#F2D35A" strokeWidth={9} /><path d={`M${-W / 2 + 4} 4 H ${W / 2 - 2}`} stroke="#F6EBD0" strokeWidth={5} />
-    <path d={`M${-W / 2 + 6} -20 H ${W / 2 - 6}`} stroke="#C8964E" strokeWidth={3} opacity={0.6} />
-    {bite > 0 && <circle cx={W / 2 - 4} cy={-14} r={14 * bite} fill="#000" opacity={0} />}
+    <g transform="translate(0 -14)"><Bread w={w - 6} half={half} /></g>
+    <path d={`M${-w / 2} -4 L ${-w / 2 + 12} 2 L ${-w / 2 + 24} -5 L ${-w / 2 + 38} 2 L ${-w / 2 + 52} -5 ${half ? "" : `L ${-w / 2 + 66} 2 L ${-w / 2 + 80} -5 L ${-w / 2 + 94} 2 L ${-w / 2 + 108} -5 `}L ${w / 2} 0 V 30 Q ${w / 2} 36 ${w / 2 - 8} 36 H ${-w / 2 + 8} Q ${-w / 2} 36 ${-w / 2} 30 Z`} fill="#D2A66C" stroke={INKC.ink} strokeWidth={4} />
+    <path d={`M${-w / 2 + 8} 12 L ${-w / 2 + 20} 30 M ${w / 2 - 8} 12 L ${w / 2 - 20} 30`} stroke="#AE8450" strokeWidth={2.4} fill="none" />
+    <path d={`M${-w / 2 + 2} 16 H ${w / 2 - 2}`} stroke={tie} strokeWidth={4.5} /><path d={`M${-w / 2 + 2} 16 H ${w / 2 - 2}`} stroke={INKC.ink} strokeWidth={1} opacity={0.3} />
+    <path d="M-2 16 q -14 -14 -18 -2 q 4 8 18 2 q 14 -14 18 -2 q -4 8 -18 2 M -2 16 l -8 14 M 2 16 l 8 14" stroke={tie} strokeWidth={3.5} fill="none" />
+    {word && <text x={half ? 0 : -w / 2 + 26} y={31} fontFamily={fontFamily} fontWeight={800} fontSize={half ? 13 : 14} fill="#3A2A1A" textAnchor="middle">{word.slice(0, Math.ceil(word.length * reveal))}</text>}
+    {smile && <path d={`M${w / 2 - 34} 26 q 9 7 18 0`} stroke="#3A2A1A" strokeWidth={2.4} fill="none" />}
+  </g>; };
+// a sandwich seen from the side, bright and clear: top slice, lettuce, tomato, cheese, bottom slice (half = torn right edge)
+export const Bread: React.FC<{ w?: number; s?: number; half?: boolean; lift?: number }> = ({ w = 106, s = 1, half, lift = 0 }) => { const W = half ? w * 0.58 : w, L = -W / 2, R = W / 2;
+  const edge = (y0: number, y1: number) => half ? Array.from({ length: 4 }).map((_, i) => `L ${R + (i % 2 ? -4 : 4)} ${y0 + ((y1 - y0) * (i + 1)) / 4}`).join(" ") : `Q ${R + 4} ${(y0 + y1) / 2} ${R} ${y1}`;
+  return <g transform={`scale(${s})`} strokeLinejoin="round" strokeLinecap="round">
+    <path d={`M${L + 2} 10 H ${R - 2} ${edge(10, 26)} H ${L + 6} Q ${L - 2} 18 ${L + 2} 10 Z`} fill="#F0CF8E" stroke={INKC.ink} strokeWidth={4} />
+    <path d={`M${L} 4 H ${R} V 12 H ${L} Z`} fill="#FFD23A" stroke={INKC.ink} strokeWidth={3} /><path d={`M${L + 14} 12 q 4 10 8 0 M ${R - 26} 12 q 3 7 6 0`} fill="#FFD23A" stroke={INKC.ink} strokeWidth={2.5} />
+    <path d={`M${L + 4} -2 H ${R - 4} V 5 H ${L + 4} Z`} fill="#E8443A" stroke={INKC.ink} strokeWidth={3} />
+    <path d={`M${L - 4} -4 ${Array.from({ length: Math.round(W / 12) }).map((_, i) => `q 6 ${i % 2 ? 8 : -2} 12 0`).join(" ")} L ${R + 4} 2 H ${L - 4} Z`} fill="#5CC45A" stroke={INKC.ink} strokeWidth={3} />
+    <g transform={`translate(0 ${-lift})`}><path d={`M${L} -4 Q ${L} -26 ${L + 14} -28 H ${R - 14} Q ${R} -26 ${R} -4 Z`} fill="#F0CF8E" stroke={INKC.ink} strokeWidth={4} />
+    <path d={`M${L + 4} -8 Q ${L + 4} -22 ${L + 16} -24 H ${R - 16} Q ${R - 4} -22 ${R - 4} -8`} fill="none" stroke="#C88A44" strokeWidth={4} opacity={0.7} />
+    <path d={`M${L + 16} -18 H ${L + 30} M ${L + 40} -20 H ${L + 50}`} stroke="#FFF4D8" strokeWidth={3} opacity={0.8} /></g>
   </g>; };
 // the dented tin lunch box (open 0..1 lid lifts; empty)
 export const LunchTin: React.FC<{ s?: number; open?: number }> = ({ s = 1, open = 0 }) => <g transform={`scale(${s})`} strokeLinejoin="round">
@@ -112,7 +116,7 @@ const Window: React.FC<{ x: number; y: number; w: number; h: number; t: number; 
     <rect x={x - 20} y={y + h} width={w + 40} height={18} fill={modern ? "#E8ECF0" : "#D8C8A8"} stroke={ink} strokeWidth={4} />
   </g>; };
 export const Classroom: React.FC<{ G: number; t: number; weather?: Weather; board?: string; boardK?: number; light?: number; stove?: number; modern?: boolean; empty?: boolean }> = ({ G, t, weather = "sun", board = "", boardK = 1, light = 1, stove = 0, modern, empty }) => {
-  const wall = modern ? "#E8EEF2" : "#D8C9A4", low = modern ? "#B8C8D8" : "#8A6446";
+  const wall = modern ? "#EEF4F8" : "#F4DFA8", low = modern ? "#A8C8E8" : "#B57A4C";
   return <g strokeLinejoin="round">
     <rect x={-700} y={-600} width={2900} height={G + 600} fill={wall} /><rect x={-700} y={G - 330} width={2900} height={330} fill={low} />
     {!modern && Array.from({ length: 30 }).map((_, i) => <path key={i} d={`M${-700 + i * 100} ${G - 330} V ${G}`} stroke="#6A4A30" strokeWidth={3} opacity={0.5} />)}
@@ -137,7 +141,7 @@ export const Classroom: React.FC<{ G: number; t: number; weather?: Weather; boar
     <rect x={1300} y={G - 680} width={240} height={680} fill={modern ? "#8AA0B8" : "#6A4A30"} stroke={ink} strokeWidth={6} /><rect x={1330} y={G - 640} width={180} height={200} fill="#CFE3F2" stroke={ink} strokeWidth={4} />
     <circle cx={1510} cy={G - 330} r={10} fill="#D9A84A" stroke={ink} strokeWidth={3} />
     {/* floor */}
-    <rect x={-700} y={G} width={2900} height={900} fill={modern ? "#C8C0B4" : "#A07850"} />{Array.from({ length: 30 }).map((_, i) => <path key={i} d={`M${-700 + i * 110} ${G} L ${-900 + i * 140} ${G + 700}`} stroke="#000" strokeWidth={3} opacity={0.1} />)}
+    <rect x={-700} y={G} width={2900} height={900} fill={modern ? "#D8D0C4" : "#C08C58"} />{Array.from({ length: 30 }).map((_, i) => <path key={i} d={`M${-700 + i * 110} ${G} L ${-900 + i * 140} ${G + 700}`} stroke="#000" strokeWidth={3} opacity={0.1} />)}
     <path d={`M-700 ${G} H 2200`} stroke={ink} strokeWidth={5} />
     {/* window light on the floor */}
     <path d={`M760 ${G} L 1020 ${G} L 1180 ${G + 260} L 820 ${G + 260} Z`} fill={weather === "dawn" ? "#FFD8A0" : "#FFF6DC"} opacity={0.18 * light} />
@@ -162,8 +166,8 @@ export const SchoolSteps: React.FC<{ G: number; t: number }> = ({ G, t }) => <g 
 </g>;
 // Grandpa's kitchen, morning: warm wall, a window, cupboards, a counter along the back wall (top at G - 300); the front door at x -330
 export const Kitchen: React.FC<{ G: number; t: number; door?: number; outside?: React.ReactNode }> = ({ G, t, door = 0, outside }) => <g strokeLinejoin="round">
-  <rect x={-900} y={-600} width={3100} height={G + 600} fill="#E6D2AE" />
-  {Array.from({ length: 30 }).map((_, i) => <path key={i} d={`M${-900 + i * 110} -600 V ${G}`} stroke="#C8B08A" strokeWidth={6} opacity={0.35} />)}
+  <rect x={-900} y={-600} width={3100} height={G + 600} fill="#FCE6BC" />
+  {Array.from({ length: 30 }).map((_, i) => <path key={i} d={`M${-900 + i * 110} -600 V ${G}`} stroke="#EBCF9C" strokeWidth={6} opacity={0.45} />)}
   {/* window */}
   <defs><linearGradient id="ksky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#A8D0EE" /><stop offset="1" stopColor="#F2E4C4" /></linearGradient></defs>
   <rect x={600} y={380} width={380} height={440} fill="url(#ksky)" /><path d="M600 720 Q 700 680 800 700 T 980 690 V 820 H 600 Z" fill="#8AAA6A" />
@@ -171,9 +175,9 @@ export const Kitchen: React.FC<{ G: number; t: number; door?: number; outside?: 
   <path d="M590 380 Q 620 560 596 820 H 570 V 380 Z M 990 380 Q 960 560 984 820 H 1010 V 380 Z" fill="#C8785A" stroke={ink} strokeWidth={4} opacity={0.9} />
   <g transform="translate(790 560)"><Glow id="kwin" r={700} c="#FFF2CC" o={0.5} /></g>
   {/* cupboards + counter */}
-  <rect x={-120} y={300} width={620} height={300} fill="#7A9A8A" stroke={ink} strokeWidth={6} /><path d="M190 300 V 600" stroke={ink} strokeWidth={4} /><circle cx={170} cy={460} r={8} fill="#D9A84A" stroke={ink} strokeWidth={3} /><circle cx={210} cy={460} r={8} fill="#D9A84A" stroke={ink} strokeWidth={3} />
-  <rect x={-160} y={G - 320} width={1360} height={320} fill="#7A9A8A" stroke={ink} strokeWidth={6} /><rect x={-180} y={G - 340} width={1400} height={30} fill="#E8E0D0" stroke={ink} strokeWidth={5} />
-  {[0, 1, 2, 3].map((i) => <rect key={i} x={-130 + i * 330} y={G - 290} width={290} height={260} fill="none" stroke="#5E7E6E" strokeWidth={4} />)}
+  <rect x={-120} y={300} width={620} height={300} fill="#5FB4A2" stroke={ink} strokeWidth={6} /><path d="M190 300 V 600" stroke={ink} strokeWidth={4} /><circle cx={170} cy={460} r={8} fill="#D9A84A" stroke={ink} strokeWidth={3} /><circle cx={210} cy={460} r={8} fill="#D9A84A" stroke={ink} strokeWidth={3} />
+  <rect x={-160} y={G - 320} width={1360} height={320} fill="#5FB4A2" stroke={ink} strokeWidth={6} /><rect x={-180} y={G - 340} width={1400} height={30} fill="#E8E0D0" stroke={ink} strokeWidth={5} />
+  {[0, 1, 2, 3].map((i) => <rect key={i} x={-130 + i * 330} y={G - 290} width={290} height={260} fill="none" stroke="#4A9886" strokeWidth={4} />)}
   <g transform={`translate(260 ${G - 340})`}><rect x={-120} y={-14} width={240} height={14} rx={4} fill="#C8A070" stroke={ink} strokeWidth={4} /></g>
   <g transform={`translate(1060 ${G - 340})`}><path d="M-40 0 V -90 Q -40 -110 -20 -110 H 20 Q 40 -110 40 -90 V 0 Z" fill="#F4EEE2" stroke={ink} strokeWidth={4} /><path d="M40 -80 q 26 0 26 26 q 0 26 -26 26" fill="none" stroke={ink} strokeWidth={4} />
     {[0, 1].map((i) => <path key={i} d={`M${-10 + i * 18} ${-120 - ((t * 0.6 + i * 20) % 40)} q 8 -12 0 -24`} stroke="#FFFFFF" strokeWidth={3} fill="none" opacity={0.5} />)}</g>
@@ -182,7 +186,7 @@ export const Kitchen: React.FC<{ G: number; t: number; door?: number; outside?: 
   <svg x={-540} y={G - 680} width={260} height={680} viewBox={`-540 ${G - 680} 260 680`} overflow="hidden"><rect x={-540} y={G - 680} width={260} height={680} fill="#BCE0F4" /><rect x={-540} y={G - 200} width={260} height={200} fill="#8AAA6A" />
     <circle cx={-470} cy={G - 260} r={70} fill="#6A9A5A" stroke={ink} strokeWidth={4} />{outside}</svg>
   <path d={`M-540 ${G - 680} L ${-540 + 260 * (1 - 0.85 * door)} ${G - 660} V ${G + 10} L -540 ${G}`} fill="#7A3E2E" stroke={ink} strokeWidth={5} />
-  <rect x={-900} y={G} width={3100} height={900} fill="#C4A57A" />{Array.from({ length: 24 }).map((_, i) => <path key={i} d={`M${-900 + i * 140} ${G} L ${-1100 + i * 170} ${G + 700}`} stroke="#000" strokeWidth={3} opacity={0.08} />)}
+  <rect x={-900} y={G} width={3100} height={900} fill="#DDB27A" />{Array.from({ length: 24 }).map((_, i) => <path key={i} d={`M${-900 + i * 140} ${G} L ${-1100 + i * 170} ${G + 700}`} stroke="#000" strokeWidth={3} opacity={0.08} />)}
   <path d={`M-900 ${G} H 2200`} stroke={ink} strokeWidth={5} />
 </g>;
 // a photo scene backdrop (inside skate-sets Photo): a wooden dock on a lake / a church door / a factory gate / a park
