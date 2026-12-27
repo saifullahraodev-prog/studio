@@ -40,3 +40,16 @@ export const GsShort3: React.FC<{ sfx?: boolean }> = ({ sfx = true }) => <Absolu
     return <Sequence key={i} from={a} durationInFrames={b - a} layout="none"><Shot3 i={i} /></Sequence>; })}
   {sfx && <Audio src={staticFile("grampsake/plane/sfx.wav")} />}
 </AbsoluteFill>;
+
+// Grampsake Short #4 "Two Sandwiches": 30 shots on lunch-beat.ts; song added by the owner in YouTube from 0:15.1.
+import * as LUB from "./lunch-beat";
+import { LunchSvg } from "./lunch";
+export const GS4_FRAMES = Math.round(LUB.TOTAL_S * LUB.FPS);
+const Shot4: React.FC<{ i: number }> = ({ i }) => { const f = useCurrentFrame(), d = LUB.DUR_S[i] * LUB.FPS, last = LUB.UNITS.length - 1;
+  const loop = i === last ? Math.max(0, Math.min(1, (f - (d - 27)) / 27)) : 0;
+  return <AbsoluteFill><LunchSvg i={i} t={f} d={d} />{loop > 0 && <AbsoluteFill style={{ opacity: loop }}><LunchSvg i={0} t={0} d={LUB.DUR_S[0] * LUB.FPS} /></AbsoluteFill>}</AbsoluteFill>; };
+export const GsShort4: React.FC<{ sfx?: boolean }> = ({ sfx = true }) => <AbsoluteFill style={{ background: "#000" }}>
+  {LUB.STARTS.map((s, i) => { const a = Math.round(s * LUB.FPS), b = Math.round((s + LUB.DUR_S[i]) * LUB.FPS);
+    return <Sequence key={i} from={a} durationInFrames={b - a} layout="none"><Shot4 i={i} /></Sequence>; })}
+  {sfx && <Audio src={staticFile("grampsake/lunch/sfx.wav")} />}
+</AbsoluteFill>;

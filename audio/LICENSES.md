@@ -15,6 +15,10 @@ Source: BigSoundBank (recordings by Joseph Sardin), https://bigsoundbank.com/lic
 | metal-box-lid_s0053.ogg | https://bigsoundbank.com/metal-box-lid-s0053.html | 0:06 |
 | steps-slipper-tiles_s0179.ogg | https://bigsoundbank.com/steps-slipper-on-tiling-s0179.html | 0:17 |
 | window-open-close_s0039.ogg | https://bigsoundbank.com/window-s0039.html | 0:05 |
+| chalk-on-blackboard_s0541.ogg | https://bigsoundbank.com/chalk-on-blackboard-s0541.html | 0:24 | Grampsake Short #4 (downloaded 2026-12-28 with the owner's OK, CC0) |
+| doorbell-6_s2365.ogg | https://bigsoundbank.com/doorbell-6-s2365.html | 0:07 | Grampsake Short #4 (CC0) |
+| small-bell-1_s0292.ogg | https://bigsoundbank.com/small-bell-1-s0292.html | 0:06 | Grampsake Short #4, the teacher's hand bell (CC0) |
+| drawers-of-a-dresser_s0772.ogg | https://bigsoundbank.com/drawers-of-a-dresser-s0772.html | 0:41 | Grampsake Short #4, the wooden desk lids (CC0) |
 | sewing-machine-fast_s1116.flac | https://bigsoundbank.com/sewing-machine-fast-speed-s1116.html | 10.6 s |
 | sewing-machine-slow_s1115.flac | https://bigsoundbank.com/sewing-machine-slow-speed-s1115.html | 26.1 s |
 | fire-big-branching_s0987.flac | https://bigsoundbank.com/big-branching-fire-1-s0987.html | 38.4 s |
