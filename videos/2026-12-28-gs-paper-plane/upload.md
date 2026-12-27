@@ -1,6 +1,8 @@
 # Upload sheet: Grampsake Short #3 "The Paper Plane"
 
-**Status:** DRAFT, waiting for owner review of the render.
+**Status:** APPROVED for upload by owner 2026-12-27 (v1 render, commit e6308d1).
+
+**Cover image:** `out/cover.png` (frame at 0:00.6: the kid holding plane No. 100)
 
 **File:** `out/grampsake-03-paper-plane-1080p60.mp4` (1080x1920, 60 fps, 47.8 s)
 **Music:** in the Shorts editor, Add sound -> **ELECTROSOULS** (HARDX, NX!ZE, HRXSTAL) -> start at **0:15.1**
