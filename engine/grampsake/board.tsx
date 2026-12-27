@@ -56,3 +56,16 @@ export const GsBoard4: React.FC<{ i: number; u: number }> = ({ i, u }) => {
       <text x={30} y={1888} fontFamily={fontFamily} fontWeight={600} fontSize={28} fill="#DDE5F2">{`song ${ts(s0 + LB.TRACK_OFFSET)} | ${LUNCH_LINES[i]}`}</text>
     </svg></AbsoluteFill>;
 };
+
+import { HarmSvg, HARM_LINES } from "./harmonica";
+import * as HB5 from "./harmonica-beat";
+export const GsBoard5: React.FC<{ i: number; u: number }> = ({ i, u }) => {
+  const s0 = HB5.STARTS[i], d = HB5.DUR_S[i], part = s0 >= HB5.DROP_S - 0.01 ? "DROP" : "RISER";
+  return <AbsoluteFill style={{ background: "#000" }}>
+    <HarmSvg i={i} t={u * d * HB5.FPS} d={d * HB5.FPS} />
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <rect x={0} y={1790} width={1080} height={130} fill="#0B1528" opacity={0.88} />
+      <text x={30} y={1842} fontFamily={fontFamily} fontWeight={700} fontSize={34} fill={SH.amber}>{`${i + 1}.  ${ts(s0)}-${ts(s0 + d)}  bar ${((s0 - HB5.LEAD) / (4 * HB5.BEAT) + 1).toFixed(1)}  ${part}`}</text>
+      <text x={30} y={1888} fontFamily={fontFamily} fontWeight={600} fontSize={28} fill="#DDE5F2">{`PULSE ${ts(s0)} | ${HARM_LINES[i]}`}</text>
+    </svg></AbsoluteFill>;
+};

@@ -1,6 +1,6 @@
 # Grampsake Short #5: "His Enemy Answered His Song Every Night 🎶😢"
 
-Status: **Script v2, waiting for owner approval** (v2 2026-12-28: re-cut on the owner's track PULSE, 53.6 s) (story picked by the owner 2026-12-28: "The Harmonica"; brief: a war story that
+Status: **Script v2 APPROVED by owner 2026-12-28 ("Approve, make stills")** (v2 2026-12-28: re-cut on the owner's track PULSE, 53.6 s) (story picked by the owner 2026-12-28: "The Harmonica"; brief: a war story that
 hits a straight dopamine rush).
 Type: **STORY**, a made-up family, our own original story (no real event, no real people, nothing copied). The description says
 "A short animated story." No flags, no country names, no gore and nobody shoots: the two sides are only "our line" and "their line".
