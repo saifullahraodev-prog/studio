@@ -65,6 +65,10 @@ import { Day11Flash } from "../engine/quiet/day11-flash";
 import { Day12Sets } from "../engine/quiet/day12-sets";
 import { D12M, Day12Motion } from "../engine/quiet/day12-motion";
 import { LAB, LAB_FRAMES, LabShot, LabReel } from "../engine/quiet/lab-camera";
+import { LAB2, LAB2_FRAMES, Lab2Shot, Lab2Reel } from "../engine/quiet/lab-camera2";
+import { D13CS_H, D13CS_W, Day13CastSheet } from "../engine/quiet/day13-cast";
+import { Day13Set, Day13BlastTest } from "../engine/quiet/day13-sets";
+import { D13M, Day13Motion } from "../engine/quiet/day13-motion";
 import { D12CS_H, D12CS_W, Day12CastSheet, D12CC_W, D12CC_H, Day12CastCompare } from "../engine/quiet/day12-cast";
 import { D10PB_H, D10PB_W, Day10PropsBoard } from "../engine/quiet/day10-props";
 import { D10CS_H, D10CS_W, Day10CastSheet } from "../engine/quiet/day10-cast";
@@ -310,7 +314,13 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Day11End" component={Day11End} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ i: 0 }} />
       <Composition id="Day11Flash" component={Day11Flash} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ i: 0 }} />
       <Composition id="Day12CastCompare" component={Day12CastCompare} durationInFrames={1} fps={30} width={D12CC_W} height={D12CC_H} />
+      {D13M.map((m, i) => <Composition key={m.id} id={`Day13Motion-${m.id}`} component={Day13Motion} durationInFrames={m.frames * 2} fps={60} width={1080} height={1920} defaultProps={{ i }} />)}
+      <Composition id="Day13BlastTest" component={Day13BlastTest} durationInFrames={1} fps={30} width={2400} height={900} />
+      <Composition id="Day13Set" component={Day13Set} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ i: 0 }} />
+      <Composition id="Day13Cast" component={Day13CastSheet} durationInFrames={1} fps={30} width={D13CS_W} height={D13CS_H} />
       <Composition id="Day12Cast" component={Day12CastSheet} durationInFrames={1} fps={30} width={D12CS_W} height={D12CS_H} />
+      <Composition id="Lab2Reel" component={Lab2Reel} durationInFrames={LAB2_FRAMES} fps={60} width={1080} height={1920} />
+      {LAB2.map((m, i) => <Composition key={m.id} id={`Lab2-${m.id}`} component={Lab2Shot} durationInFrames={Math.round(m.secs * 60)} fps={60} width={1080} height={1920} defaultProps={{ i }} />)}
       <Composition id="LabReel" component={LabReel} durationInFrames={LAB_FRAMES} fps={60} width={1080} height={1920} />
       {LAB.map((m, i) => <Composition key={m.id} id={`Lab-${m.id}`} component={LabShot} durationInFrames={Math.round(m.secs * 60)} fps={60} width={1080} height={1920} defaultProps={{ i }} />)}
       {D12M.map((m, i) => <Composition key={m.id} id={`Day12Motion-${m.id}`} component={Day12Motion} durationInFrames={m.frames * 2} fps={60} width={1080} height={1920} defaultProps={{ i }} />)}
