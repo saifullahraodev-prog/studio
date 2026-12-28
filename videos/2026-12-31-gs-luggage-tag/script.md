@@ -1,6 +1,6 @@
 # Grampsake Short #6: "They Sent Him Away With Only a Number 🏷️😢"
 
-Status: **Script v1, waiting for the owner's approval** (story picked by the owner 2026-12-28: "The Luggage Tag"; brief: a war /
+Status: **Script v1 APPROVED by owner 2026-12-28 ("Approve, make stills")** (story picked by the owner 2026-12-28: "The Luggage Tag"; brief: a war /
 childhood-trauma story, cut to the owner's song "Amour plastique" from 1:43, 50-55 s).
 Type: **STORY**, a made-up family, our own original story (no real people, nothing copied). Background is real history: in
 1939-1940 millions of British city children were sent to strangers in the countryside to escape the bombing, each with a brown

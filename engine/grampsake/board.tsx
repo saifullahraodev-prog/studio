@@ -69,3 +69,16 @@ export const GsBoard5: React.FC<{ i: number; u: number }> = ({ i, u }) => {
       <text x={30} y={1888} fontFamily={fontFamily} fontWeight={600} fontSize={28} fill="#DDE5F2">{`PULSE ${ts(s0)} | ${HARM_LINES[i]}`}</text>
     </svg></AbsoluteFill>;
 };
+
+import { TagSvg, TAG_LINES } from "./tag";
+import * as TB6 from "./tag-beat";
+export const GsBoard6: React.FC<{ i: number; u: number }> = ({ i, u }) => {
+  const s0 = TB6.STARTS[i], d = TB6.DUR_S[i], part = i >= TB6.LIFT_I ? "LIFT" : i >= TB6.QUIET_I ? "QUIET" : i >= TB6.FILL_I ? "FILL" : i >= TB6.CHORUS_I ? "CHORUS" : "VERSE";
+  return <AbsoluteFill style={{ background: "#000" }}>
+    <TagSvg i={i} t={u * d * TB6.FPS} d={d * TB6.FPS} />
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <rect x={0} y={1790} width={1080} height={130} fill="#0B1528" opacity={0.88} />
+      <text x={30} y={1842} fontFamily={fontFamily} fontWeight={700} fontSize={34} fill={SH.amber}>{`${i + 1}.  ${ts(s0)}-${ts(s0 + d)}  ${part}`}</text>
+      <text x={30} y={1888} fontFamily={fontFamily} fontWeight={600} fontSize={28} fill="#DDE5F2">{`song ${ts(TB6.SONG_AT + s0)} | ${TAG_LINES[i]}`}</text>
+    </svg></AbsoluteFill>;
+};
