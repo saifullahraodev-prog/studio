@@ -20,8 +20,12 @@ export type ShotP = { t: number; d: number; u: number };
 const ink = INKC.ink, sn = Math.sin;
 const G = 1500;
 const pop = (u: number, at: number) => (u >= at ? Math.exp(-(u - at) * 30) : 0);
-type Grip = "rest" | "open" | "fist" | "pinch" | "hold" | "point" | "thumb";
+type Grip = "rest" | "open" | "fist" | "pinch" | "hold" | "point" | "thumb" | "none";
 // kneeling: hips low, the front knee up, the back knee on the floor
+// a hand resting on the back of someone being hugged: the hugger's arm runs behind that body, only the hand shows
+const BackHand: React.FC<{ p: V2; a: number; s: number; grip?: "rest" | "fist" }> = ({ p, a, s, grip = "rest" }) =>
+  <g transform={`translate(${p[0]} ${p[1]}) rotate(${a}) scale(${s * 0.98})`}><InkHand grip={grip} /></g>;
+const backOf = (x: number, y: number, s: number, d: number, lean: number, hy: number, dy = 0): V2 => [x + d * s * (0.9 * lean * (1 - dy / 220) - 14), y - s * (212 + hy - dy)];
 const KNEEL = (t: number, ph = 0, o: InkPose = {}): InkPose => ({ ...inkStand(t, ph, { lean: 8, hipY: -78, ...o }), footR: [74, 0], footL: [-34, -2], ...o });
 // crouching small (hiding)
 const CROUCH = (t: number, ph = 0, o: InkPose = {}): InkPose => ({ ...inkStand(t, ph, { lean: 26, hipY: -92, tilt: 8, ...o }), footR: [44, 0], footL: [10, -2], ...o });
@@ -61,8 +65,8 @@ const S1: React.FC<ShotP> = ({ t, u }) => <g><Soft id="s1" c="#5A4632" o={0.55} 
 const GX = 700, GS = 1.5;
 const gpaFrame = (t: number, keys: [number, InkExpr][], o: { talk?: number; tilt?: number; look?: V2 } = {}) => { const c: V2 = [96, -156];
   return <g><Armchair x={GX} y={G} s={GS} />
-    <Ink id="gpa" x={GX} y={G} s={GS} t={t} flip kit={GRANDPA} pose={SEAT(t, { tilt: o.tilt ?? 8, tR: [c[0] - 30, c[1] + 4], tL: [c[0] + 30, c[1] + 6] })} {...face(t, keys, 1)} talk={o.talk ?? 0} look={o.look ?? [-6, 4]}
-      gripR="hold" gripL="hold" mid={<g transform={`translate(${c[0]} ${c[1]}) scale(-0.42 0.42)`}><Frame /></g>} />
+    <Ink id="gpa" x={GX} y={G} s={GS} t={t} flip kit={GRANDPA} pose={SEAT(t, { tilt: o.tilt ?? 8, tR: [c[0] - 48, c[1] + 6], tL: [c[0] + 48, c[1] + 8] })} {...face(t, keys, 1)} talk={o.talk ?? 0} look={o.look ?? [-6, 4]}
+      gripR="pinch" gripL="pinch" mid={<g transform={`translate(${c[0]} ${c[1]}) scale(-0.42 0.42)`}><Frame /></g>} />
     <Armchair x={GX} y={G} s={GS} front /></g>; };
 const KidStand: React.FC<{ t: number; keys: [number, InkExpr][]; x?: number; s?: number; look?: V2; talk?: number }> = ({ t, keys, x = 300, s = 1.25, look = [6, -1], talk = 0 }) =>
   <Ink id="kid" x={x} y={G} s={s} t={t} kit={KID} pose={{ ...inkStand(t, 0, { lean: 4, tilt: -5 }), tR: dr([40, -150], t, 1, 3), tL: dr([20, -150], t, 2, 3) }} {...face(t, keys)} look={look} talk={talk} />;
@@ -77,10 +81,11 @@ const S2: React.FC<ShotP> = ({ t, u }) => { const up = sm(0.45, 0.6, u);
 
 // ---------- 3-7: 1940 ----------
 // 3. night: searchlights over the city; Billy and Mum hide under the kitchen table
-const S3: React.FC<ShotP> = ({ t, u }) => { const mx = 360, ms = 1.35, bx = 600, bs = 0.95;
+const S3: React.FC<ShotP> = ({ t, u }) => { const mx = 400, ms = 1.35, bx = 605, bs = 0.95, br = 2 * sn(t * 0.08), b1 = backOf(bx, G, bs, -1, 20, -92, -40 + br), b2 = backOf(bx, G, bs, -1, 20, -92, 10 + br);
   return <g><Cam u={u} t={t} k={[[0, 520, 1140, 1.35], [1, 520, 1160, 1.5]]} bg={<CityRoom G={G} t={t} id="c3" />}>
-      <Ink id="mum3" x={mx} y={G} s={ms} t={t} kit={MUM} pose={KNEEL(t, 2, { lean: 22, tilt: 6, tR: bt(mx, G, ms, [bx - 20, G - 230]), tL: dr([40, -170], t, 2, 3) })} {...face(t, [[0, "scared"]], 2)} look={[7, -4]} gripR="open" />
-      <Lad id="b3" x={bx} s={bs} t={t} flip pose={CROUCH(t, 0)} keys={[[0, "scared"]]} look={[-5, -6]} gripR="fist" gripL="fist" tR={[30, -170]} tL={[20, -160]} noTag />
+      <Ink id="mum3" x={mx} y={G} s={ms} t={t} kit={MUM} pose={KNEEL(t, 2, { lean: 18, tilt: 8, tR: bt(mx, G, ms, b1), tL: bt(mx, G, ms, b2) })} {...face(t, [[0, "scared"]], 2)} look={[6, 5]} gripR="none" gripL="none" />
+      <Lad id="b3" x={bx} s={bs} t={t} flip pose={CROUCH(t, 0, { lean: 20, tilt: -4 })} keys={[[0, "scared"]]} look={[-3, -7]} gripR="fist" gripL="fist" tR={[44, -150]} tL={[38, -132]} noTag />
+      <BackHand p={b1} a={78} s={ms} /><BackHand p={b2} a={92} s={ms} />
     </Cam>
     <NameTag x={640} y={1040} label="BILLY, 8" o={tag(u, 0.1)} s={1.1} /><NameTag x={330} y={900} label="MUM" o={tag(u, 0.2)} s={1.0} /></g>; };
 // 4. morning, the station: Mum kneels and ties the label to his coat
@@ -148,13 +153,13 @@ const S12: React.FC<ShotP> = ({ t, u }) => { const sq = 0.5 + 0.5 * sn(t * 0.35)
       <Lad id="b12" x={bx} s={bs} t={t} keys={[[0, "curious"], [0.55 * 124, "shocked"]]} pose={inkStand(t, 0, { lean: 14 })} tR={bt(bx, G, bs, [ud[0] + 4, ud[1] + 14 + 6 * sq])} tL={bt(bx, G, bs, [ud[0] - 26, ud[1] + 16 - 6 * sq])} gripR="fist" gripL="fist" look={[6, 6]} />
     </Cam><DaysCounter n={20} pop={pop(u, 0)} /></g>; };
 // 13. by the fire the farmer hammers a new sole on Billy's shoe; Billy watches from the doorway
-const S13: React.FC<ShotP> = ({ t, u }) => { const hit = Math.abs(sn(t * 0.2)), hx = 620, hs = 1.55, sh: V2 = [hx + 120, G - 300];
+const S13: React.FC<ShotP> = ({ t, u }) => { const hit = Math.abs(sn(t * 0.2)), hx = 640, hs = 1.55, sh: V2 = [96, -118];
   return <g><Cam u={u} t={t} k={[[0, 520, 1160, 1.35], [1, 520, 1150, 1.45]]} bg={<Hearth G={G} t={t} id="h13" night />}>
-      <Lad id="b13" x={150} s={1.0} t={t} keys={[[0, "curious"]]} look={[7, 2]} tR={[30, -200]} gripR="open" />
-      <rect x={hx - 60} y={G - 200} width={140} height={200} fill="#6A4628" stroke={ink} strokeWidth={5} />
-      <Harlow id="h13" x={hx} s={hs} t={t} flip keys={[[0, "calm"]]} pose={SEAT(t, { lean: 22 })} tL={bt(hx, G, hs, [sh[0] - 50, sh[1] + 10], true)} tR={bt(hx, G, hs, [sh[0] - 10 + 20 * hit, sh[1] - 40 - 60 * hit], true)} gripL="hold" gripR="hold"
-        hold={<g transform="rotate(90) translate(-10 -40)"><Hammer s={0.6} /></g>} look={[6, 6]} />
-      <g transform={`translate(${sh[0] - 40} ${sh[1]}) scale(-1 1)`}><Shoe s={0.8} /></g>
+      <Lad id="b13" x={170} s={1.0} t={t} keys={[[0, "curious"]]} look={[7, 2]} />
+      <rect x={hx - 80} y={G - 170} width={150} height={170} fill="#6A4628" stroke={ink} strokeWidth={5} />
+      <Harlow id="h13" x={hx} s={hs} t={t} flip keys={[[0, "calm"]]} pose={SEAT(t, { lean: 20, tilt: 10 })} tL={[sh[0] - 30, sh[1] + 4]} gripL="hold" tR={[sh[0] + 34, sh[1] - 34 - 34 * hit]} gripR="hold"
+        mid={<g transform={`translate(${sh[0]} ${sh[1]}) rotate(180) scale(1 -1)`}><Shoe s={0.6} /></g>}
+        hold={<g transform="rotate(90) translate(-10 -40)"><Hammer s={0.6} /></g>} look={[6, 7]} />
     </Cam><DaysCounter n={34} pop={pop(u, 0)} /></g>; };
 // 14. night: the farmer sets a lamp by Billy's door and leaves it burning
 const S14: React.FC<ShotP> = ({ t, u }) => { const put = sm(0.05, 0.45, u), go = sm(0.55, 1, u), hx = 720 + 300 * go, lamp: V2 = [520, G - 10];
@@ -193,19 +198,20 @@ const S18: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 620, 1000
 const S19: React.FC<ShotP> = ({ t, u }) => { const hx = 860, hs = 1.55, reach = sm(0.1, 0.45, u);
   return <g><Cam u={u} t={t} k={[[0, 520, 1220, 1.4], [1, 540, 1240, 1.5]]} bg={<Room G={G} t={t} id="r19" night={1} view={<Bombers t={t} />} />}>
       <Bed x={300} G={G} s={1.2} /><UnderBed x={300} t={t} keys={[[0, "scared"], [0.6 * 124, "worried"]]} look={[6, -2]} /><Bed x={300} G={G} s={1.2} front />
-      <Harlow id="h19" x={hx} s={hs} t={t} flip keys={[[0, "worried"], [0.45 * 124, "warm"]]} pose={KNEEL(t, 1, { lean: 28 })} tL={dr([40, -170], t, 1, 3)} gripL="fist"
-        tR={bt(hx, G, hs, L2([hx - 120, G - 220], [560, G - 70], reach), true)} gripR="open" look={[6, 6]} talk={tk(u, t, 0.5, 0.8)}
-        mid={<g transform="translate(50 -170)"><OilLamp t={t} id="l19" s={0.6} /></g>} />
+      <Harlow id="h19" x={hx} s={hs} t={t} flip keys={[[0, "worried"], [0.45 * 124, "warm"]]} pose={KNEEL(t, 1, { lean: 28 })} tR={dr([70, -120], t, 1, 3)} gripR="fist" hold={<g transform="translate(6 4)"><OilLamp t={t} id="l19" s={0.55} /></g>}
+        tL={bt(hx, G, hs, L2([hx - 120, G - 220], [560, G - 70], reach), true)} gripL="open" look={[6, 6]} talk={tk(u, t, 0.5, 0.8)} />
     </Cam><Line u={u} at={0.5} y={330} lines={["I'VE GOT YOU."]} c={SH.amberHi} who="MR HARLOW" /></g>; };
 // 20. the cellar by lamplight: the farmer holds Billy wrapped in a blanket; dust drifts down at each far boom
-const S20: React.FC<ShotP> = ({ t, u }) => { const boom = Math.exp(-(((t / 60) % (BEAT * 2)) / (BEAT * 2)) * 5), hx = 540, hs = 1.55;
+const S20: React.FC<ShotP> = ({ t, u }) => { const boom = Math.exp(-(((t / 60) % (BEAT * 2)) / (BEAT * 2)) * 5), hx = 450, hs = 1.55, bx = hx + 175, by = G - 92, bs = 0.86,
+    br = 2 * sn(t * 0.08), b1 = backOf(bx, by, bs, -1, 6, -43, -20 + br), b2 = backOf(bx, by, bs, -1, 6, -43, 30 + br);
   return <g><Cam u={u} t={t} k={[[0, 540, 1180, 1.45], [1, 540, 1170, 1.55]]} bg={<Cellar G={G} t={t} id="c20" shake={boom} />}>
-      <g transform="translate(760 520)"><path d="M0 -300 V 0" stroke="#3A3430" strokeWidth={4} /><OilLamp t={t} id="l20" s={0.9} /></g>
-      <rect x={hx - 90} y={G - 120} width={200} height={120} fill="#6A5038" stroke={ink} strokeWidth={5} />
-      <Harlow id="h20" x={hx} y={G - 60} s={hs} t={t} keys={[[0, "worried"]]} pose={SEAT(t, { lean: 4, tilt: 10 })} tR={[110, -170]} tL={[96, -200]} gripR="open" gripL="open" look={[6, 7]} />
-      <Lad id="b20" x={hx + 140} y={G - 60 - hs * 106} s={0.78} t={t} pose={SEAT(t, { lean: -6, tilt: -10 })} keys={[[0, "scared"], [0.5 * 124, "worried"]]} look={[-6, -6]} tR={[30, -170]} tL={[20, -166]} gripR="fist" gripL="fist" noTag />
-      <path d={`M${hx + 110} ${G - 60 - hs * 106 - 150} Q ${hx + 250} ${G - 60 - hs * 106 - 170} ${hx + 230} ${G - 60 - hs * 106} Q ${hx + 160} ${G - 60 - hs * 106 + 30} ${hx + 90} ${G - 60 - hs * 106} Z`} fill="#8A3A3A" stroke={ink} strokeWidth={5} opacity={0.95} />
-      <path d={`M${hx + 130} ${G - 60 - hs * 106 - 110} l 80 70 M ${hx + 120} ${G - 60 - hs * 106 - 60} l 90 40`} stroke="#E8D040" strokeWidth={4} opacity={0.6} />
+      <g transform="translate(820 520)"><path d="M0 -300 V 0" stroke="#3A3430" strokeWidth={4} /><OilLamp t={t} id="l20" s={0.9} /></g>
+      <rect x={hx - 100} y={G - 170} width={210} height={170} fill="#6A5038" stroke={ink} strokeWidth={5} />
+      <Harlow id="h20" x={hx} s={hs} t={t} keys={[[0, "worried"], [0.5 * 124, "warm"]]} pose={SEAT(t, { lean: 6, tilt: 16 })} tR={bt(hx, G, hs, b1)} tL={bt(hx, G, hs, b2)} gripR="none" gripL="none" look={[5, 8]} />
+      <Lad id="b20" x={bx} y={by} s={bs} t={t} flip pose={SEAT(t, { lean: 6, tilt: -12 })} keys={[[0, "scared"], [0.5 * 124, "worried"]]} look={[-2, -4]} tR={[42, -168]} tL={[36, -150]} gripR="fist" gripL="fist" noTag />
+      <path d={`M${bx - 6} ${by - bs * 250} Q ${bx + 30} ${by - bs * 268} ${bx + 50} ${by - bs * 220} L ${bx + 46} ${by - bs * 90} Q ${bx + 20} ${by - bs * 80} ${bx + 4} ${by - bs * 110} Z`} fill="#8A3A3A" stroke={ink} strokeWidth={5} />
+      <path d={`M${bx + 10} ${by - bs * 230} L ${bx + 44} ${by - bs * 210} M ${bx + 10} ${by - bs * 170} L ${bx + 46} ${by - bs * 150}`} stroke="#E8D040" strokeWidth={4} opacity={0.6} />
+      <BackHand p={b1} a={84} s={hs} /><BackHand p={b2} a={96} s={hs} />
     </Cam><Dust t={t} k={0.4 + 0.6 * boom} /></g>; };
 // 21. grey morning: the postman at the gate hands the farmer a letter from London; the farmer's face falls
 const S21: React.FC<ShotP> = ({ t, u }) => { const give = sm(0.1, 0.4, u), px = 760, ps = 1.45, hx = 360, hs = 1.6, L: V2 = L2([px - 110, G - 230], [560, G - 240], give);
@@ -218,11 +224,11 @@ const S21: React.FC<ShotP> = ({ t, u }) => { const give = sm(0.1, 0.4, u), px = 
 
 // ---------- 22-25: the letter, the label ----------
 // 22. the kitchen table: the farmer reads; Billy looks up and understands
-const S22: React.FC<ShotP> = ({ t, u }) => { const hx = 360, hs = 1.55, c: V2 = [100, -200];
+const S22: React.FC<ShotP> = ({ t, u }) => { const hx = 360, hs = 1.55, c: V2 = [104, -168];
   return <g><Cam u={u} t={t} k={[[0, 540, 1140, 1.4], [1, 540, 1130, 1.5]]} bg={<Hearth G={G} t={t} id="h22" />}>
-      <Harlow id="h22" x={hx} s={hs} t={t} keys={[[0, "sad"]]} pose={SEAT(t, { lean: 6, tR: [c[0] + 26, c[1]], tL: [c[0] - 26, c[1] + 4] })} gripR="hold" gripL="hold" look={[6, 6]} blink={0.4}
-        mid={<g transform={`translate(${c[0]} ${c[1]}) rotate(4) scale(0.55)`}><Letter open={1} /></g>} />
-      <Table x={480} G={G} w={520} h={300} />
+      <Table x={600} G={G} w={420} h={300} />
+      <Harlow id="h22" x={hx} s={hs} t={t} keys={[[0, "sad"]]} pose={SEAT(t, { lean: 6, tR: [c[0] + 44, c[1] + 10], tL: [c[0] - 44, c[1] + 14] })} gripR="pinch" gripL="pinch" look={[6, 6]} blink={0.4}
+        mid={<g transform={`translate(${c[0]} ${c[1]}) rotate(4) scale(0.4)`}><Letter open={1} /></g>} />
       <Lad id="b22" x={760} s={1.05} t={t} flip keys={[[0, "worried"], [0.4 * 124, "sad"]]} look={[-6, -5]} tR={[44, -170]} tL={[30, -160]} gripR="fist" gripL="fist" talk={tk(u, t, 0.05, 0.9)} blink={0.3} />
     </Cam>
     <Line u={u} at={0.05} out={0.48} y={330} lines={["MUM AND DAD..."]} who="BILLY" />
@@ -241,11 +247,14 @@ const S24: React.FC<ShotP> = ({ t, u }) => { const k = sm(0.05, 0.9, u), lx = k 
     <g transform="translate(560 1000) rotate(-6)"><Pencil p={[lx * 4.6, ly * 4.6 - 12]} t={t} /></g>
   </g>; };
 // 25. the farmer holds his shoulders, then hugs him: YOU'RE NOT A NUMBER. / YOU'RE MY SON.
-const S25: React.FC<ShotP> = ({ t, u }) => { const hug = sm(0.48, 0.62, u), bx = 600 - 50 * hug, bs = 1.15, hx = 380 + 40 * hug, hs = 1.55;
+const S25: React.FC<ShotP> = ({ t, u }) => { const hug = sm(0.46, 0.6, u), hx = 400, hs = 1.6, bs = 1.0, bx = hx + 320 - 60 * hug, ln = 4 + 12 * hug,
+    br = 2 * sn(t * 0.08), b1 = backOf(bx, G, bs, -1, ln, 0, -40 + br), b2 = backOf(bx, G, bs, -1, ln, 0, 6 + br), sho: V2 = [hx + 96, G - 318];
   return <g><Cam u={u} t={t} k={[[0, 520, 1140, 1.55], [1, 520, 1130, 1.7]]} bg={<Hearth G={G} t={t} id="h25" />}>
-      <Lad id="b25" x={bx} s={bs} t={t} flip keys={[[0, "sad"], [0.55 * 124, "moved"]]} look={[-6, 0]} tagK={1} tR={hug > 0.5 ? [80, -230] : [20, -150]} tL={hug > 0.5 ? [70, -216] : [14, -146]} gripR={hug > 0.5 ? "open" : "rest"} gripL={hug > 0.5 ? "open" : "rest"} blink={0.3} />
-      <Harlow id="h25" x={hx} s={hs} t={t} keys={[[0, "moved"], [0.5 * 124, "warm"]]} pose={KNEEL(t, 1, { lean: 12 + 8 * hug })} look={[7, 0]} talk={tk(u, t, 0.05, 0.45) + tk(u, t, 0.5, 0.9)}
-        tR={bt(hx, G, hs, hug > 0.5 ? [bx + 30, G - bs * 230] : [bx - 6, G - bs * 250])} tL={bt(hx, G, hs, hug > 0.5 ? [bx + 10, G - bs * 200] : [bx - 20, G - bs * 244])} gripR="open" gripL="open" />
+      <Harlow id="h25" x={hx} s={hs} t={t} keys={[[0, "moved"], [0.5 * 124, "warm"]]} pose={KNEEL(t, 1, { lean: 6 + 4 * hug, tilt: 6 * hug })} look={[7, 3]} talk={tk(u, t, 0.05, 0.45) + tk(u, t, 0.5, 0.9)} blink={0.4 * hug}
+        tR={hug > 0.5 ? bt(hx, G, hs, b1) : bt(hx, G, hs, [bx - 30, G - bs * 220])} tL={hug > 0.5 ? bt(hx, G, hs, b2) : bt(hx, G, hs, [bx - 40, G - bs * 200])} gripR={hug > 0.5 ? "none" : "rest"} gripL={hug > 0.5 ? "none" : "rest"} />
+      <Lad id="b25" x={bx} s={bs} t={t} flip keys={[[0, "sad"], [0.55 * 124, "moved"]]} look={[-6, 2]} tagK={1} pose={inkStand(t, 0, { lean: ln, tilt: 8 * hug })}
+        tR={hug > 0.5 ? bt(bx, G, bs, sho, true) : [20, -150]} tL={hug > 0.5 ? [34, -196] : [14, -146]} gripR="rest" gripL="rest" blink={0.3 + 0.5 * hug} />
+      {hug > 0.5 && <><BackHand p={b1} a={84} s={hs} /><BackHand p={b2} a={96} s={hs} /></>}
     </Cam>
     <Line u={u} at={0.05} out={0.46} y={330} lines={["YOU'RE NOT", "A NUMBER."]} who="MR HARLOW" />
     <Line u={u} at={0.5} y={330} lines={["YOU'RE MY SON."]} c={SH.amberHi} who="MR HARLOW" /></g>; };
