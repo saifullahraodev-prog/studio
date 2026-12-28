@@ -66,3 +66,17 @@ export const GsShort5: React.FC<{ sfx?: boolean }> = ({ sfx = true }) => <Absolu
     return <Sequence key={i} from={a} durationInFrames={b - a} layout="none"><Shot5 i={i} /></Sequence>; })}
   {sfx && <Audio src={staticFile("grampsake/harmonica/mix.wav")} />}
 </AbsoluteFill>;
+
+// Grampsake Short #6 "The Luggage Tag": 29 shots on tag-beat.ts. mix.wav = song "Amour plastique" 1:43.5 baked in + effects;
+// mix-sfx.wav = effects only (for adding the song in the Shorts editor instead).
+import * as TGB from "./tag-beat";
+import { TagSvg } from "./tag";
+export const GS6_FRAMES = Math.round(TGB.TOTAL_S * TGB.FPS);
+const Shot6: React.FC<{ i: number }> = ({ i }) => { const f = useCurrentFrame(), d = TGB.DUR_S[i] * TGB.FPS, last = TGB.UNITS.length - 1;
+  const loop = i === last ? Math.max(0, Math.min(1, (f - (d - 27)) / 27)) : 0;
+  return <AbsoluteFill><TagSvg i={i} t={f} d={d} />{loop > 0 && <AbsoluteFill style={{ opacity: loop }}><TagSvg i={0} t={0} d={TGB.DUR_S[0] * TGB.FPS} /></AbsoluteFill>}</AbsoluteFill>; };
+export const GsShort6: React.FC<{ song?: boolean }> = ({ song = true }) => <AbsoluteFill style={{ background: "#000" }}>
+  {TGB.STARTS.map((s, i) => { const a = Math.round(s * TGB.FPS), b = Math.round((s + TGB.DUR_S[i]) * TGB.FPS);
+    return <Sequence key={i} from={a} durationInFrames={b - a} layout="none"><Shot6 i={i} /></Sequence>; })}
+  <Audio src={staticFile(song ? "grampsake/tag/mix.wav" : "grampsake/tag/mix-sfx.wav")} />
+</AbsoluteFill>;

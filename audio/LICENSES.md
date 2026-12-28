@@ -20,6 +20,15 @@ Source: BigSoundBank (recordings by Joseph Sardin), https://bigsoundbank.com/lic
 | small-bell-1_s0292.ogg | https://bigsoundbank.com/small-bell-1-s0292.html | 0:06 | Grampsake Short #4, the teacher's hand bell (CC0) |
 | drawers-of-a-dresser_s0772.ogg | https://bigsoundbank.com/drawers-of-a-dresser-s0772.html | 0:41 | Grampsake Short #4, the wooden desk lids (CC0) |
 | step-wooden-staircase-1_s3212.ogg | https://bigsoundbank.com/step-wooden-staircase-1-s3212.html | 0:11 | Grampsake Short #5, the trench ladder (downloaded 2026-12-28 with the owner's OK, CC0) |
+| national-alert-signal-remalard-61_s3257.ogg | https://bigsoundbank.com/national-alert-signal-remalard-61-s3257.html | 1:33 | Grampsake Short #6, the air-raid siren (downloaded 2026-12-28 with the owner's OK, CC0) |
+| steam-locomotive-passage_s3009.ogg | https://bigsoundbank.com/steam-locomotive-passage-s3009.html | 0:40 | Grampsake Short #6, the evacuation train (downloaded 2026-12-28 with the owner's OK, CC0) |
+| cow-moos-1_s0546.ogg | https://bigsoundbank.com/cow-moos-s0546.html | 0:14 | Grampsake Short #6, the farm cow (downloaded 2026-12-28 with the owner's OK, CC0) |
+| nail-and-hammer-1_s0005.ogg | https://bigsoundbank.com/nail-and-hammer-1-s0005.html | 0:11 | Grampsake Short #6, mending the shoe (downloaded 2026-12-28 with the owner's OK, CC0) |
+| horse-walking-on-a-path_s1854.ogg | https://bigsoundbank.com/horse-walking-on-a-path-s1854.html | 0:47 | Grampsake Short #6, the horse and cart (downloaded 2026-12-28 with the owner's OK, CC0) |
+| sheep-1_s2343.ogg | https://bigsoundbank.com/sheep-1-s2343.html | 0:01 | Grampsake Short #6, the lamb (downloaded 2026-12-28 with the owner's OK, CC0) |
+| bell-bike-1_s0028.ogg | https://bigsoundbank.com/bell-bike-1-s0028.html | 0:05 | Grampsake Short #6, the postman's bicycle (downloaded 2026-12-28 with the owner's OK, CC0) |
+| passage-of-small-propeller-plane_s2478.ogg | https://bigsoundbank.com/passage-of-small-propeller-plane-s2478.html | 0:16 | Grampsake Short #6, the bombers (layered, pitched down) (downloaded 2026-12-28 with the owner's OK, CC0) |
+| song-of-rooster_s0283.ogg | https://bigsoundbank.com/song-of-rooster-s0283.html | 0:02 | Grampsake Short #6, farm morning (downloaded 2026-12-28 with the owner's OK, CC0) |
 | sewing-machine-fast_s1116.flac | https://bigsoundbank.com/sewing-machine-fast-speed-s1116.html | 10.6 s |
 | sewing-machine-slow_s1115.flac | https://bigsoundbank.com/sewing-machine-slow-speed-s1115.html | 26.1 s |
 | fire-big-branching_s0987.flac | https://bigsoundbank.com/big-branching-fire-1-s0987.html | 38.4 s |
@@ -89,3 +98,5 @@ Owner-approved 2026-12-15. Licence summary: https://pixabay.com/service/license-
 | `audio/library/howwe/curious-Behold The Mystery - Asher Fulero.mp3`: Behold The Mystery / Asher Fulero (YouTube Audio Library licence, no attribution; re-downloaded 2026-12-21 from the owner's Studio Audio Library with the owner's OK; file git-ignored) | YouTube Studio > Audio library (track id xX76V7QJz-Q) | 3:17 | Short #23 (Teflon) first cut; replaced (owner: too sad, too loud) |
 
 | `music/PULSE.mp3`: PULSE (YouTube Audio Library, per the owner 2026-12-28; supplied by the owner) | YouTube Studio > Audio library | 1:34 | Grampsake Short #5 (The Harmonica), 0:00-0:53.64 baked into the mix. The harmonica in that Short is code-built (tools/grampsake_harmonica_sfx.py, owner OK: no CC0 harmonica on BigSoundBank) |
+
+| `music/VIDEOCLUB - Amour plastique (clip officiel) (1).mp3`: Amour plastique / Videoclub (commercial label release, supplied by the owner 2026-12-28; a Content ID claim is likely if baked in) | owner's file | 3:52 | Grampsake Short #6 (The Luggage Tag), song 1:43.5-2:37.3; also rendered SFX-only so the owner can add the song in the Shorts editor |
