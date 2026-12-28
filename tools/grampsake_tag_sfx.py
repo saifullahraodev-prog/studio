@@ -97,6 +97,19 @@ put(dbell, at(27, 0.02), 0.42, -0.6)
 put(fade(norm(door), 0.0, 0.8), at(27, 0.12), 0.3, -0.6)
 put(bed(clock, 30, D[28] + 0.1, 0.3, 0.6), ST[28], 0.05, 0.3)
 
+# ---------------- voices (ElevenLabs premade voices, free plan: Grandpa = George, Mr Harlow = Daniel) ----------------
+VDIR = ROOT / "videos" / "2026-12-31-gs-luggage-tag" / "voices"
+VOICES = [("02-grandpa", ST[1] + 0.1), ("07-harlow", ST[6] + 0.05), ("17-grandpa", at(16, 0.1)), ("19-harlow", at(18, 0.45)),
+          ("25-harlow", at(24, 0.05)), ("29-grandpa", at(28, 0.15))]
+vox = np.zeros(int(END * SR) + SR)
+for nm, t0 in VOICES:
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(VDIR / f"{nm}.mp3"), "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(pcm, np.int16).astype(np.float64) / 32768.0
+    x = filt(x, 90, 12000); x = x / max(1e-9, np.abs(x).max())
+    i0 = int(t0 * SR); vox[i0: i0 + len(x)] += x[: len(vox) - i0]
+    duck(t0 - 0.05, t0 + len(x) / SR + 0.1, -9)
+vox = vox[: int(END * SR)]
+
 # ---------------- music + mixes ----------------
 def lufs(path):
     m = subprocess.run(["ffmpeg", "-v", "info", "-nostats", "-i", str(path), "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
@@ -126,5 +139,11 @@ mus[: int(0.03 * SR)] *= np.linspace(0, 1, int(0.03 * SR))[:, None]
 mus[-int(0.6 * SR):] *= np.linspace(1, 0, int(0.6 * SR))[:, None]
 sfx = np.stack([_bus["L"], _bus["R"]], 1)[:N]
 sfx = sfx / max(1e-9, np.abs(sfx).max())
-write(0.42 * mus / max(1e-9, np.abs(mus).max()) + 0.40 * sfx, "mix")
-write(sfx, "mix-sfx", "acompressor=threshold=-30dB:ratio=5:attack=4:release=160:makeup=6,alimiter=limit=0.7:level=disabled")
+gv = np.zeros(N)                                                              # effects step back under the voices too
+for nm, t0 in VOICES:
+    ia = int((t0 - 0.05) * SR); ib = ia + int(3.3 * SR); gv[max(0, ia): ib] = -6
+gv = np.convolve(gv, np.ones(int(0.25 * SR)) / int(0.25 * SR), "same")
+sfx = sfx * (10 ** (gv / 20))[:, None]
+V = np.stack([vox, vox], 1)
+write(0.40 * mus / max(1e-9, np.abs(mus).max()) + 0.36 * sfx + 0.62 * V, "mix")
+write(0.7 * sfx + 0.75 * V, "mix-sfx", "acompressor=threshold=-30dB:ratio=5:attack=4:release=160:makeup=6,alimiter=limit=0.7:level=disabled")

@@ -12,6 +12,8 @@
    "Amour plastique VIDEOCLUB" and start it at **1:43** (if YouTube offers it). Songs added there are licensed by YouTube, so no claim.
    <- recommended if the song is in the Shorts library.
 
+Both files have the spoken lines (ElevenLabs): Grandpa (voice "George") and Mr Harlow (voice "Daniel"). The kid's and
+Billy's lines stay as text only (the free plan has no child voices).
 Both: 1080x1920, 60 fps, 53.8 s. The shots are cut on the song's beat (115.9 BPM): the DAYS counter starts on the chorus,
 the night raid on the fill at 0:31, the quiet part at 0:39, the photos on the lift at 0:47.6.
 
@@ -37,7 +39,10 @@ New story every day: subscribe to Grampsake.
 
 Music: Amour plastique - VIDEOCLUB
 Some sound effects: BigSoundBank.com (CC0)
+Voices: ElevenLabs (elevenlabs.io)
 ```
+(The "Voices: ElevenLabs" line is REQUIRED: the voices were made on the ElevenLabs free plan, which requires this credit and
+does not allow commercial use. Before the channel is monetised, these voices need an ElevenLabs paid plan (Starter or above).)
 (If you upload the effects-only file and add the song in the Shorts editor, delete the "Music:" line: YouTube shows it for you.)
 (Only the first 3 hashtags show above the title: #shorts #grandpa #ww2.)
 This is a made-up story, inspired by the real 1939-1945 evacuation of British children (Operation Pied Piper), when children
