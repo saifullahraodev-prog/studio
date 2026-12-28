@@ -1,6 +1,6 @@
 # Upload sheet: Grampsake Short #6 "The Luggage Tag"
 
-**Status:** draft, waiting for the owner's review of the v1 render.
+**Status:** APPROVED by the owner 2026-12-28 ("Ready to upload"): v1 with ElevenLabs voices (Grandpa + Mr Harlow).
 
 **Cover image:** `cover.png` (frame at 0:46.5: Mr Harlow hugs Billy, "YOU'RE MY SON.")
 
