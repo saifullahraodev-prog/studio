@@ -85,17 +85,54 @@ export const Bicycle: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, 
   <circle cx={-110} cy={-80} r={78} strokeWidth={8} /><circle cx={110} cy={-80} r={78} strokeWidth={8} /><path d="M-110 -80 L -20 -80 L 50 -190 L -60 -190 Z M 50 -190 L 110 -80 M -60 -190 L -70 -220 M 40 -210 L 70 -230" stroke="#2E3A5A" strokeWidth={10} />
   <rect x={60} y={-250} width={90} height={60} fill="#7A5A3A" stroke={ink} strokeWidth={4} /></g>;
 // a horse (side view, facing right) pulling a cart; (0,0) = ground under the horse
-export const HorseCart: React.FC<{ x: number; y: number; t: number; s?: number; children?: React.ReactNode }> = ({ x, y, t, s = 1, children }) => { const st = sn(t * 0.16), bob = 4 * Math.abs(sn(t * 0.16));
+export const HorseCart: React.FC<{ x: number; y: number; t: number; s?: number; children?: React.ReactNode; reins?: V2 }> = ({ x, y, t, s = 1, children, reins = [-365, -475] }) => {
+  const ph = t * 0.16, bob = 5 * Math.abs(sn(ph)), wr = t * 2.2, hd = 8 * sn(ph * 2);
+  // walking legs: upper joint, knee/hock, hoof; k swings the leg
+  const leg = (lx: number, top: number, k: number, hind: boolean, far: boolean, key: number) => { const kx = lx + (hind ? -18 : 10) + 18 * k, hx = lx + 34 * k, lift = Math.max(0, k) * 22;
+    const c = far ? "#6E4526" : "#8A5A34";
+    return <g key={key}><path d={`M${lx} ${top} Q ${lx + 6} ${(top - 130) / 2} ${kx} -120 L ${hx} ${-14 - lift}`} fill="none" stroke={ink} strokeWidth={30} /><path d={`M${lx} ${top} Q ${lx + 6} ${(top - 130) / 2} ${kx} -120 L ${hx} ${-14 - lift}`} fill="none" stroke={c} strokeWidth={21} />
+      <path d={`M${hx - 15} ${-22 - lift} h 32 l 4 22 h -40 Z`} transform={`translate(0 ${0})`} fill="#2A201A" stroke={ink} strokeWidth={4} /></g>; };
+  const sw = sn(ph);
   return <g transform={`translate(${x} ${y}) scale(${s})`} strokeLinejoin="round" strokeLinecap="round">
-    {/* cart behind */}
-    <g transform="translate(-520 0)"><circle cx={0} cy={-110} r={110} fill="none" stroke={ink} strokeWidth={14} /><circle cx={0} cy={-110} r={110} fill="none" stroke="#8A6038" strokeWidth={8} />
-      {[0, 45, 90, 135].map((a) => <path key={a} d={`M${-110 * Math.cos((a + t * 2) * Math.PI / 180)} ${-110 - 110 * Math.sin((a + t * 2) * Math.PI / 180)} L ${110 * Math.cos((a + t * 2) * Math.PI / 180)} ${-110 + 110 * Math.sin((a + t * 2) * Math.PI / 180)}`} stroke="#6A4628" strokeWidth={8} />)}
-      <rect x={-220} y={-260} width={420} height={110} fill="#9A6A3A" stroke={ink} strokeWidth={6} /><path d="M-220 -230 H 200" stroke="#7A4A28" strokeWidth={4} /><path d="M200 -200 L 420 -260" stroke="#6A4628" strokeWidth={12} />{children}</g>
-    {[[-120, st], [-70, -st], [90, -st], [140, st]].map(([lx, k], i) => <path key={i} d={`M${lx} -230 L ${lx + 22 * k} -110 L ${lx + 10 * k} 0`} stroke="#6A4A30" strokeWidth={22} />)}
-    <g transform={`translate(0 ${-bob})`}><path d="M-170 -340 Q -180 -220 -110 -210 H 120 Q 190 -220 180 -320 Q 160 -380 0 -380 Q -150 -380 -170 -340 Z" fill="#8A5A34" stroke={ink} strokeWidth={6} />
-      <path d="M140 -340 Q 210 -420 230 -500 L 300 -470 Q 320 -420 300 -400 Q 250 -380 220 -300 Z" fill="#8A5A34" stroke={ink} strokeWidth={6} /><circle cx={268} cy={-458} r={7} fill={ink} />
-      <path d="M150 -360 Q 190 -440 220 -500" fill="none" stroke="#3A2418" strokeWidth={16} /><path d={`M-170 -330 Q -220 -280 ${-210 + 6 * st} -200`} fill="none" stroke="#3A2418" strokeWidth={16} />
-      <path d="M90 -360 Q 140 -330 180 -340" stroke="#3A2A1A" strokeWidth={8} fill="none" /></g></g>; };
+    {/* far legs */}
+    {leg(150, -250, -sw, false, true, 0)}{leg(-130, -260, sw, true, true, 1)}
+    {/* the cart: plank box on a big iron-tyred wheel, a bench across it */}
+    <g transform="translate(-560 0)">
+      <rect x={-250} y={-290} width={470} height={130} rx={6} fill="#9A6A3A" stroke={ink} strokeWidth={6} />
+      {[-250, -205, -160].map((yy) => <path key={yy} d={`M-244 ${yy} H 214`} stroke="#6E4626" strokeWidth={4} />)}
+      {[-160, 0, 150].map((xx) => <path key={xx} d={`M${xx} -288 V -162`} stroke="#6E4626" strokeWidth={6} />)}
+      <rect x={190} y={-340} width={34} height={180} rx={4} fill="#8A5A30" stroke={ink} strokeWidth={5} />
+      <rect x={-200} y={-318} width={330} height={26} rx={5} fill="#7A4E2A" stroke={ink} strokeWidth={5} />
+      <path d="M-180 -292 V -250 M 110 -292 V -250" stroke="#5A3A20" strokeWidth={10} />
+      {children}
+      <g transform="translate(-40 -125)"><circle r={125} fill="none" stroke={ink} strokeWidth={22} /><circle r={125} fill="none" stroke="#4A4A4E" strokeWidth={12} /><circle r={112} fill="none" stroke="#7A5232" strokeWidth={8} />
+        {Array.from({ length: 10 }).map((_, i) => { const an = (i * 36 + wr) * Math.PI / 180; return <path key={i} d={`M${18 * Math.cos(an)} ${18 * Math.sin(an)} L ${110 * Math.cos(an)} ${110 * Math.sin(an)}`} stroke="#7A5232" strokeWidth={9} />; })}
+        <circle r={24} fill="#5A3A22" stroke={ink} strokeWidth={5} /><circle r={8} fill="#3A3A3E" /></g>
+    </g>
+    {/* the horse */}
+    <g transform={`translate(0 ${-bob})`}>
+      <path d={`M-205 -330 Q -262 ${-300 + 6 * sw} ${-246 + 10 * sw} -180`} fill="none" stroke={ink} strokeWidth={34} /><path d={`M-205 -330 Q -262 ${-300 + 6 * sw} ${-246 + 10 * sw} -180`} fill="none" stroke="#3A2418" strokeWidth={24} />
+      <path d="M-210 -300 Q -214 -392 -120 -398 Q 10 -380 130 -405 Q 205 -405 220 -322 Q 222 -252 172 -236 L -150 -236 Q -212 -240 -210 -300 Z" fill="#8A5A34" stroke={ink} strokeWidth={6} />
+      <g transform={`rotate(${hd} 190 -390)`}>
+        <path d="M118 -398 Q 170 -472 226 -548 L 292 -522 Q 262 -440 218 -322 Z" fill="#8A5A34" stroke={ink} strokeWidth={6} />
+        <path d="M226 -552 Q 250 -590 284 -576 L 362 -486 Q 372 -458 344 -452 Q 322 -450 292 -470 L 246 -500 Z" fill="#8A5A34" stroke={ink} strokeWidth={6} />
+        <path d="M238 -566 l 4 -42 l 22 32 Z" fill="#7A4E2C" stroke={ink} strokeWidth={5} />
+        <path d="M122 -404 Q 176 -486 232 -560" fill="none" stroke="#2E1C12" strokeWidth={22} />
+        <circle cx={272} cy={-528} r={7} fill={ink} /><circle cx={346} cy={-470} r={4} fill={ink} />
+        {/* bridle */}
+        <path d="M262 -560 L 300 -470 M 252 -520 L 340 -500" stroke="#2A1A10" strokeWidth={7} fill="none" /><circle cx={330} cy={-468} r={7} fill="#C8B070" stroke={ink} strokeWidth={3} />
+        {/* collar */}
+        <path d="M168 -462 Q 248 -440 236 -330" fill="none" stroke={ink} strokeWidth={34} /><path d="M168 -462 Q 248 -440 236 -330" fill="none" stroke="#3A2418" strokeWidth={24} /><path d="M176 -450 Q 236 -432 228 -350" fill="none" stroke="#C8A060" strokeWidth={5} />
+      </g>
+      {/* saddle pad + belly band */}
+      <path d="M-40 -398 Q 20 -406 70 -400 L 66 -372 Q 16 -376 -36 -370 Z" fill="#3A2418" stroke={ink} strokeWidth={4} /><path d="M20 -380 V -238" stroke="#3A2418" strokeWidth={14} />
+    </g>
+    {/* near legs in front of the body */}
+    {leg(176, -250, sw, false, false, 2)}{leg(-150, -260, -sw, true, false, 3)}
+    {/* shaft along the near flank to the collar, and the reins from the bit back to the driver's hands */}
+    <path d={`M-340 -230 L 210 ${-356 - bob}`} stroke={ink} strokeWidth={18} /><path d={`M-340 -230 L 210 ${-356 - bob}`} stroke="#9A6A3A" strokeWidth={11} />
+    <path d={`M${reins[0]} ${reins[1]} Q -40 ${-372 - bob + 10 * sw} ${330} ${-470 - bob}`} fill="none" stroke="#2A1A10" strokeWidth={6} />
+  </g>; };
 export const Lamb: React.FC<{ x: number; y: number; t: number; s?: number; flip?: boolean }> = ({ x, y, t, s = 1, flip }) => { const wag = 10 * sn(t * 0.5);
   return <g transform={`translate(${x} ${y}) scale(${(flip ? -1 : 1) * s} ${s})`} strokeLinejoin="round" strokeLinecap="round">
     {[-50, -24, 34, 58].map((lx, i) => <path key={i} d={`M${lx} -60 V 0`} stroke="#3A3030" strokeWidth={12} />)}

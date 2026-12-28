@@ -169,10 +169,10 @@ const S14: React.FC<ShotP> = ({ t, u }) => { const put = sm(0.05, 0.45, u), go =
       <Harlow id="h14" x={hx} t={t} flip keys={[[0, "calm"], [0.5 * 124, "warm"]]} pose={inkStand(t, 1, { lean: 30 * put * (1 - go) + 4 })} tR={go < 0.1 ? bt(hx, G, 1.65, L2([hx - 100, G - 230], lamp, put), true) : [30, -150]} gripR={go < 0.1 ? "fist" : "rest"} look={[6, 5]} />
     </Cam><DaysCounter n={51} pop={pop(u, 0)} /></g>; };
 // 15. on the horse cart beside the farmer: his first small smile
-const S15: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 380, 1180, 0.92], [1, 400, 1170, 0.98]]} bg={<Lane G={G + 200} t={t} id="ln15" k={u} />}>
-    <HorseCart x={720} y={G + 200} t={t} s={0.8}>
-      <Ink id="h15" x={-40} y={-250} s={1.5} t={t} kit={HARLOW} pose={SEAT(t, { tR: [130, -150], tL: [120, -140] })} {...face(t, [[0, "calm"]], 1)} look={[6, 0]} gripR="fist" gripL="fist" headProp={CAP} />
-      <Lad id="b15" x={-200} y={-250} s={1.0} t={t} pose={SEAT(t, {})} keys={[[0, "calm"], [0.4 * 124, "happy"]]} look={[6, -2]} />
+const S15: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 470, 1200, 0.86], [1, 490, 1190, 0.92]]} bg={<Lane G={G + 200} t={t} id="ln15" k={u} />}>
+    <HorseCart x={760} y={G + 200} t={t} s={0.74} reins={[-560 + 1.5 * 128, -275 - 1.5 * 152]}>
+      <Ink id="h15" x={0} y={-275} s={1.5} t={t} kit={HARLOW} pose={SEAT(t, { lean: 8, tR: [128, -152], tL: [116, -144] })} {...face(t, [[0, "calm"]], 1)} look={[6, 0]} gripR="fist" gripL="fist" headProp={CAP} />
+      <Lad id="b15" x={-150} y={-275} s={1.0} t={t} pose={SEAT(t, { tR: [44, -120], tL: [30, -118] })} keys={[[0, "calm"], [0.4 * 124, "happy"]]} look={[7, -4]} />
     </HorseCart>
   </Cam><DaysCounter n={80} pop={pop(u, 0)} /></g>;
 // 16. Billy feeds a lamb from a bottle; the farmer leans on the fence
@@ -262,11 +262,31 @@ const S25: React.FC<ShotP> = ({ t, u }) => { const hug = sm(0.46, 0.6, u), hx = 
 // ---------- 26-29: a life, today ----------
 const GP = 1290;
 const PhotoCam: React.FC<{ u: number; t: number; children: React.ReactNode }> = ({ u, t, children }) => <Cam u={u} t={t} k={[[0, 540, 960, 1.0], [1, 540, 950, 1.07]]} hand={0.5}><Photo k={sm(0, 0.16, u)}>{children}</Photo></Cam>;
-const Tractor: React.FC<{ x: number; y: number }> = ({ x, y }) => <g transform={`translate(${x} ${y})`} strokeLinejoin="round"><rect x={-120} y={-200} width={200} height={110} fill="#B83A2A" stroke={ink} strokeWidth={5} /><rect x={-40} y={-300} width={100} height={110} fill="none" stroke={ink} strokeWidth={6} />
-  <circle cx={-80} cy={-80} r={80} fill="#2E2A28" stroke={ink} strokeWidth={5} /><circle cx={-80} cy={-80} r={34} fill="#C8A040" /><circle cx={70} cy={-46} r={46} fill="#2E2A28" stroke={ink} strokeWidth={5} /><path d="M60 -200 V -250" stroke={ink} strokeWidth={10} /></g>;
+const Tractor: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => { const lug = (cx: number, cy: number, r: number, n: number) => Array.from({ length: n }).map((_, i) => { const a = i * 2 * Math.PI / n;
+    return <path key={i} d={`M${cx + (r - 4) * Math.cos(a)} ${cy + (r - 4) * Math.sin(a)} L ${cx + (r + 9) * Math.cos(a + 0.08)} ${cy + (r + 9) * Math.sin(a + 0.08)}`} stroke={ink} strokeWidth={10} />; });
+  return <g transform={`translate(${x} ${y}) scale(${s})`} strokeLinejoin="round" strokeLinecap="round">
+    {/* engine block + chassis */}
+    <path d="M-60 -150 H 196 V -96 H -40 Z" fill="#3A3A3E" stroke={ink} strokeWidth={5} />
+    {/* bonnet with grille */}
+    <path d="M-40 -250 H 186 Q 214 -250 214 -222 V -150 H -40 Z" fill="#C0392B" stroke={ink} strokeWidth={6} />
+    <path d="M-30 -236 H 180" stroke="#E86A5A" strokeWidth={6} /><rect x={188} y={-238} width={20} height={80} rx={4} fill="#8A8A8E" stroke={ink} strokeWidth={4} />
+    {[-224, -208, -192, -176].map((yy) => <path key={yy} d={`M192 ${yy} H 204`} stroke={ink} strokeWidth={3} />)}
+    {/* exhaust + air intake */}
+    <path d="M150 -250 V -336" stroke={ink} strokeWidth={14} /><path d="M150 -250 V -336" stroke="#55555A" strokeWidth={8} /><path d="M108 -250 V -290" stroke={ink} strokeWidth={14} /><path d="M108 -250 V -290" stroke="#C8A040" strokeWidth={8} />
+    {/* steering column + wheel, seat */}
+    <path d="M-10 -250 L -66 -330" stroke={ink} strokeWidth={10} /><ellipse cx={-70} cy={-336} rx={40} ry={10} transform="rotate(-24 -70 -336)" fill="none" stroke={ink} strokeWidth={8} />
+    <path d="M-176 -300 Q -170 -328 -128 -326 L -110 -300 Z" fill="#2E2A28" stroke={ink} strokeWidth={5} /><path d="M-140 -300 V -250" stroke={ink} strokeWidth={12} />
+    {/* front wheel */}
+    <circle cx={150} cy={-62} r={60} fill="#2E2A28" stroke={ink} strokeWidth={5} />{lug(150, -62, 58, 14)}<circle cx={150} cy={-62} r={30} fill="#C0392B" stroke={ink} strokeWidth={4} /><circle cx={150} cy={-62} r={9} fill="#3A3A3E" />
+    {/* big rear wheel with tread lugs, red hub, fender */}
+    <circle cx={-140} cy={-128} r={128} fill="#2E2A28" stroke={ink} strokeWidth={5} />{lug(-140, -128, 124, 22)}
+    <circle cx={-140} cy={-128} r={72} fill="#C0392B" stroke={ink} strokeWidth={5} />{[0, 60, 120].map((a) => <path key={a} d={`M${-140 + 66 * Math.cos(a * Math.PI / 180)} ${-128 + 66 * Math.sin(a * Math.PI / 180)} L ${-140 - 66 * Math.cos(a * Math.PI / 180)} ${-128 - 66 * Math.sin(a * Math.PI / 180)}`} stroke="#8A2A20" strokeWidth={8} />)}
+    <circle cx={-140} cy={-128} r={18} fill="#3A3A3E" stroke={ink} strokeWidth={4} />
+    <path d="M-290 -150 Q -290 -286 -140 -288 Q 4 -286 10 -170 L -14 -170 Q -20 -262 -140 -264 Q -262 -262 -266 -150 Z" fill="#C0392B" stroke={ink} strokeWidth={5} />
+  </g>; };
 const S26: React.FC<ShotP> = ({ t, u }) => <g><PhotoCam u={u} t={t}><rect x={110} y={460} width={860} height={900} fill="#CFE0C0" /><rect x={110} y={GP} width={860} height={80} fill="#9AB07A" />
-    <Tractor x={420} y={GP} /><Ink id="p26t" x={620} y={GP} s={1.0} t={t} kit={TEEN_LAD} pose={{ ...inkStand(t, 0), tR: [60, -230], tL: [20, -140] }} face="happy" look={[-4, 0]} gripR="open" />
-    <Ink id="p26h" x={790} y={GP} s={1.05} t={t} flip kit={OLD_HARLOW} pose={inkStand(t, 1)} face="warm" look={[-6, 0]} headProp={CAP} />
+    <Tractor x={380} y={GP} s={0.9} /><Ink id="p26t" x={680} y={GP} s={1.0} t={t} flip kit={TEEN_LAD} pose={{ ...inkStand(t, 0, { lean: 6 }), tR: bt(680, GP, 1.0, [566, GP - 196], true), tL: [20, -140] }} face="happy" look={[-3, 0]} gripR="rest" />
+    <Ink id="p26h" x={820} y={GP} s={1.05} t={t} flip kit={OLD_HARLOW} pose={inkStand(t, 1)} face="warm" look={[-6, 0]} headProp={CAP} />
   </PhotoCam><Line u={u} at={0.1} y={330} lines={["1950."]} /></g>;
 const S27: React.FC<ShotP> = ({ t, u }) => <g><PhotoCam u={u} t={t}><PhotoBg kind="church" G={GP} />
     <Ink id="p27g" x={420} y={GP} s={1.0} t={t} kit={GROOM_LAD} pose={{ ...inkStand(t, 0), tR: [60, -150], tL: [20, -140] }} face="happy" look={[6, 0]} />
