@@ -3,7 +3,7 @@ import React from "react";
 import { Composition, registerRoot } from "remotion";
 import { GrampsakeBrand, GrampsakeCast, GrampsakeFrame } from "./brand";
 import { GsBoard, GsBoard2, GsBoard3, GsBoard4, GsBoard5 } from "./board";
-import { GS_FRAMES, GS2_FRAMES, GS3_FRAMES, GS4_FRAMES, GsShort, GsShort2, GsShort3, GsShort4 } from "./short";
+import { GS_FRAMES, GS2_FRAMES, GS3_FRAMES, GS4_FRAMES, GS5_FRAMES, GsShort, GsShort2, GsShort3, GsShort4, GsShort5 } from "./short";
 registerRoot(() => <>
   <Composition id="ShIcon" component={GrampsakeBrand as any} defaultProps={{ v: "icon" }} durationInFrames={1} fps={30} width={800} height={800} />
   <Composition id="ShMark" component={GrampsakeBrand as any} defaultProps={{ v: "mark" }} durationInFrames={1} fps={30} width={150} height={150} />
@@ -19,5 +19,6 @@ registerRoot(() => <>
   <Composition id="GsShort" component={GsShort as any} defaultProps={{ sfx: true }} durationInFrames={GS_FRAMES} fps={60} width={1080} height={1920} />
   <Composition id="GsShort2" component={GsShort2 as any} defaultProps={{ sfx: true }} durationInFrames={GS2_FRAMES} fps={60} width={1080} height={1920} />
   <Composition id="GsShort3" component={GsShort3 as any} defaultProps={{ sfx: true }} durationInFrames={GS3_FRAMES} fps={60} width={1080} height={1920} />
+  <Composition id="GsShort5" component={GsShort5 as any} defaultProps={{ sfx: true }} durationInFrames={GS5_FRAMES} fps={60} width={1080} height={1920} />
   <Composition id="GsShort4" component={GsShort4 as any} defaultProps={{ sfx: true }} durationInFrames={GS4_FRAMES} fps={60} width={1080} height={1920} />
 </>);

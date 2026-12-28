@@ -53,3 +53,16 @@ export const GsShort4: React.FC<{ sfx?: boolean }> = ({ sfx = true }) => <Absolu
     return <Sequence key={i} from={a} durationInFrames={b - a} layout="none"><Shot4 i={i} /></Sequence>; })}
   {sfx && <Audio src={staticFile("grampsake/lunch/sfx.wav")} />}
 </AbsoluteFill>;
+
+// Grampsake Short #5 "The Harmonica": 31 shots on harmonica-beat.ts; the owner's song PULSE is baked into mix.wav (0:00-0:53.64).
+import * as HAB from "./harmonica-beat";
+import { HarmSvg } from "./harmonica";
+export const GS5_FRAMES = Math.round(HAB.TOTAL_S * HAB.FPS);
+const Shot5: React.FC<{ i: number }> = ({ i }) => { const f = useCurrentFrame(), d = HAB.DUR_S[i] * HAB.FPS, last = HAB.UNITS.length - 1;
+  const loop = i === last ? Math.max(0, Math.min(1, (f - (d - 27)) / 27)) : 0;
+  return <AbsoluteFill><HarmSvg i={i} t={f} d={d} />{loop > 0 && <AbsoluteFill style={{ opacity: loop }}><HarmSvg i={0} t={0} d={HAB.DUR_S[0] * HAB.FPS} /></AbsoluteFill>}</AbsoluteFill>; };
+export const GsShort5: React.FC<{ sfx?: boolean }> = ({ sfx = true }) => <AbsoluteFill style={{ background: "#000" }}>
+  {HAB.STARTS.map((s, i) => { const a = Math.round(s * HAB.FPS), b = Math.round((s + HAB.DUR_S[i]) * HAB.FPS);
+    return <Sequence key={i} from={a} durationInFrames={b - a} layout="none"><Shot5 i={i} /></Sequence>; })}
+  {sfx && <Audio src={staticFile("grampsake/harmonica/mix.wav")} />}
+</AbsoluteFill>;

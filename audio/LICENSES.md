@@ -19,6 +19,7 @@ Source: BigSoundBank (recordings by Joseph Sardin), https://bigsoundbank.com/lic
 | doorbell-6_s2365.ogg | https://bigsoundbank.com/doorbell-6-s2365.html | 0:07 | Grampsake Short #4 (CC0) |
 | small-bell-1_s0292.ogg | https://bigsoundbank.com/small-bell-1-s0292.html | 0:06 | Grampsake Short #4, the teacher's hand bell (CC0) |
 | drawers-of-a-dresser_s0772.ogg | https://bigsoundbank.com/drawers-of-a-dresser-s0772.html | 0:41 | Grampsake Short #4, the wooden desk lids (CC0) |
+| step-wooden-staircase-1_s3212.ogg | https://bigsoundbank.com/step-wooden-staircase-1-s3212.html | 0:11 | Grampsake Short #5, the trench ladder (downloaded 2026-12-28 with the owner's OK, CC0) |
 | sewing-machine-fast_s1116.flac | https://bigsoundbank.com/sewing-machine-fast-speed-s1116.html | 10.6 s |
 | sewing-machine-slow_s1115.flac | https://bigsoundbank.com/sewing-machine-slow-speed-s1115.html | 26.1 s |
 | fire-big-branching_s0987.flac | https://bigsoundbank.com/big-branching-fire-1-s0987.html | 38.4 s |
@@ -86,3 +87,5 @@ Owner-approved 2026-12-15. Licence summary: https://pixabay.com/service/license-
 | Cartoon Bouncy Chase Antics / alex-morgan (Pixabay Content License; not Content ID registered; marked AI generated on Pixabay) | https://pixabay.com/music/cartoons-cartoon-bouncy-chase-antics-578472/ | 1:17 | Short #21 (Emu War) |
 | Space Suspense - Cinematic Orchestral / Luis_Humanoide (Pixabay Content License; not Content ID registered) | https://pixabay.com/music/orchestral-space-suspense-cinematic-orchestral-582938/ | 3:18 | Short #22 (Apollo 13) |
 | `audio/library/howwe/curious-Behold The Mystery - Asher Fulero.mp3`: Behold The Mystery / Asher Fulero (YouTube Audio Library licence, no attribution; re-downloaded 2026-12-21 from the owner's Studio Audio Library with the owner's OK; file git-ignored) | YouTube Studio > Audio library (track id xX76V7QJz-Q) | 3:17 | Short #23 (Teflon) first cut; replaced (owner: too sad, too loud) |
+
+| `music/PULSE.mp3`: PULSE (YouTube Audio Library, per the owner 2026-12-28; supplied by the owner) | YouTube Studio > Audio library | 1:34 | Grampsake Short #5 (The Harmonica), 0:00-0:53.64 baked into the mix. The harmonica in that Short is code-built (tools/grampsake_harmonica_sfx.py, owner OK: no CC0 harmonica on BigSoundBank) |
