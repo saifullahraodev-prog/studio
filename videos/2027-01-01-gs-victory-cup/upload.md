@@ -1,6 +1,6 @@
 # Upload sheet: Grampsake Short #7 "The Victory Cup"
 
-**Status:** DRAFT, v2 (owner notes 2026-12-29: pour fixed, kid voice added, bomber scene rebuilt, still shots given motion), waiting for the owner's OK.
+**Status:** APPROVED by the owner 2026-12-29 ("Ready to upload"): v2 (pour fixed, kid voice added, bomber scene rebuilt, still shots given motion).
 
 **Cover image:** `cover.png` (frame at 0:18.6: five tin cups clink by the bonfire, the star cup in the middle)
 
