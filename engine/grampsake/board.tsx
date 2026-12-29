@@ -82,3 +82,16 @@ export const GsBoard6: React.FC<{ i: number; u: number }> = ({ i, u }) => {
       <text x={30} y={1888} fontFamily={fontFamily} fontWeight={600} fontSize={28} fill="#DDE5F2">{`song ${ts(TB6.SONG_AT + s0)} | ${TAG_LINES[i]}`}</text>
     </svg></AbsoluteFill>;
 };
+
+import { CupSvg, CUP_LINES } from "./cup";
+import * as CB7 from "./cup-beat";
+export const GsBoard7: React.FC<{ i: number; u: number }> = ({ i, u }) => {
+  const s0 = CB7.STARTS[i], d = CB7.DUR_S[i], part = i >= CB7.BACK_I ? "MUFFLED" : i >= CB7.BOMB_I ? "SILENCE" : i >= CB7.DRONE_I ? "DRONE" : i >= CB7.DROP_I ? "DROP" : "BUILD";
+  return <AbsoluteFill style={{ background: "#000" }}>
+    <CupSvg i={i} t={u * d * CB7.FPS} d={d * CB7.FPS} />
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <rect x={0} y={1790} width={1080} height={130} fill="#0B1528" opacity={0.88} />
+      <text x={30} y={1842} fontFamily={fontFamily} fontWeight={700} fontSize={34} fill={SH.amber}>{`${i + 1}.  ${ts(s0)}-${ts(s0 + d)}  ${part}`}</text>
+      <text x={30} y={1888} fontFamily={fontFamily} fontWeight={600} fontSize={28} fill="#DDE5F2">{`song ${ts(CB7.SONG_AT + s0)} | ${CUP_LINES[i]}`}</text>
+    </svg></AbsoluteFill>;
+};

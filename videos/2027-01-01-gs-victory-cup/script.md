@@ -1,6 +1,6 @@
 # Grampsake Short #7: "They Celebrated Too Early 🍻💥"
 
-Status: **Script v1, waiting for the owner's OK** (story picked by the owner 2026-12-29: "A: The Victory Cup"; brief: an army
+Status: **Script v1 APPROVED by owner 2026-12-29 ("Approve, make stills")**; stills v1 in `storyboard/`, waiting for the owner's OK (story picked by the owner 2026-12-29: "A: The Victory Cup"; brief: an army
 celebrates victory with drinks, a bomber appears and the bomb lands on the party; moral "never lose your guard even if you think
 you've won"; cut to the owner's song "smezir_2 (Slowed)" by ilyhiryu, best 50-55 s).
 Type: **STORY**, made up (no real people, no real unit). Background: late WWII, 1944, a generic army: **no flags, no national
