@@ -1,0 +1,12 @@
+[
+ {"name": "01-kid", "voice": "cgSgspJ2msm6clMCkdW9", "text": "Grandpa... why do you always make two?", "stability": 0.5, "style": 0.3, "speed": 1.05, "note": "Jessica +3 semitones in the mixer (the channel's kid)"},
+ {"name": "02-grandpa", "voice": "JBFqnCBsd6RMkjVDRZzb", "text": "Because in 1952... someone made one for me.", "stability": 0.5, "style": 0.25, "speed": 1.1},
+ {"name": "03-walt", "voice": "FGY2WhTYpPnrIDTdsKH5", "text": "No lunch. Again.", "stability": 0.55, "style": 0.2, "speed": 0.95, "note": "Laura +3.5 semitones = young Walt (10)"},
+ {"name": "18-walt", "voice": "FGY2WhTYpPnrIDTdsKH5", "text": "Half... every day?", "stability": 0.55, "style": 0.3, "speed": 0.95},
+ {"name": "19-benny", "voice": "EXAVITQu4vr4xnSDxMaL", "text": "Half is enough.", "stability": 0.6, "style": 0.2, "speed": 0.95, "note": "Sarah +3 semitones = young Benny (10), quiet"},
+ {"name": "25-grandpa", "voice": "JBFqnCBsd6RMkjVDRZzb", "text": "He never let me pay him back.", "stability": 0.55, "style": 0.25},
+ {"name": "26-oldbenny", "voice": "pqHfZKP75CvOlQylNhV4", "text": "Still making two, Walt?", "stability": 0.5, "style": 0.3, "note": "Bill (old, wise) = old Benny"},
+ {"name": "27-kid", "voice": "cgSgspJ2msm6clMCkdW9", "text": "Wait... that's Benny?", "stability": 0.45, "style": 0.4, "speed": 1.05},
+ {"name": "27-oldbenny", "voice": "pqHfZKP75CvOlQylNhV4", "text": "Half is still enough.", "stability": 0.55, "style": 0.25},
+ {"name": "30-grandpa", "voice": "JBFqnCBsd6RMkjVDRZzb", "text": "One sandwich... a lifetime.", "stability": 0.55, "style": 0.25}
+]

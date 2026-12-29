@@ -19,6 +19,10 @@ import { AGE_LINES, BENNY, Bench, Bread, BRIDE, Cane, Classroom, Desk, DESK_TOP,
 export type ShotP = { t: number; d: number; u: number; g: number };
 const ink = INKC.ink, sn = Math.sin;
 const G = 1500;
+// slow push-in + handheld drift for close-ups drawn without a Cam (so they never sit still)
+const Push: React.FC<{ t: number; u: number; z0?: number; z1?: number; cx?: number; cy?: number; children: React.ReactNode }> = ({ t, u, z0 = 1, z1 = 1.08, cx = 540, cy = 1080, children }) => {
+  const z = z0 + (z1 - z0) * sm(0, 1, u), dx = 6 * sn(t * 0.031) + 3 * sn(t * 0.071), dy = 5 * sn(t * 0.027 + 1) + 2 * sn(t * 0.083);
+  return <g transform={`translate(${cx + dx} ${cy + dy}) scale(${z}) translate(${-cx} ${-cy})`}>{children}</g>; };
 // the front edge of a desk lid (desk space) for lid opening k (0..1), as a body-space hand target for the pupil at that desk
 const lidEdge = (k: number): V2 => { const th = (78 * k * Math.PI) / 180, r = 118; return [230 - r * Math.cos(th) - 4, -DESK_TOP - r * Math.sin(th) + 2]; };
 const ON_DESK_R: V2 = [92, -140], ON_DESK_L: V2 = [128, -138];
@@ -52,7 +56,7 @@ const S1: React.FC<ShotP> = ({ t, u }) => { const lift = 30 * (1 - sm(0.12, 0.5,
   return <g><Cam u={u} t={t} k={[[0, 400, 1120, 1.7], [1, 420, 1100, 1.82]]} bg={<Kitchen G={G} t={t} />}>
       <KTable />{DONE}<g transform={`translate(${sx} ${sy})`}><Bread s={1.3} lift={lift / 1.3} /></g>
       {GPA(t, [[0, "warm"]], [sx - 68, by], [sx + 68, by], { tilt: 6 + nod(u, t, 0.6, 0.95, 2), look: [6, 8] })}
-      <KidAt t={t} u={u} keys={[[0, "curious"]]} talk={tk(u, t, 0.04, 0.85)} />
+      <KidAt t={t} u={u} keys={[[0, "curious"]]} talk={tk(u, t, 0.04, 0.97)} />
     </Cam>
     <NameTag x={190} y={720} label="KID" o={tag(u)} s={1.2} />
     <Line u={u} at={0.02} y={300} lines={["GRANDPA... WHY DO YOU", "ALWAYS MAKE TWO?"]} s={0.85} /></g>; };
@@ -61,7 +65,7 @@ const held = (u: number, k: number): V2 => [490, TB - 36 - 14 * k + 2 * Math.sin
 const S2: React.FC<ShotP> = ({ t, u }) => { const up = sm(0.45, 0.6, u), k = sm(0.05, 0.35, u), c = held(u, k);
   return <g><Cam u={u} t={t} k={[[0, 440, 1000, 1.75], [1, 460, 980, 1.9]]} bg={<Kitchen G={G} t={t} />}>
       <KTable />{DONE}<g transform={`translate(${c[0]} ${c[1]})`}><Parcel s={1.0} /></g>
-      {GPA(t, [[0, "warm"], [0.5 * 112, "moved"]], [c[0] - 58, c[1] + 12], [c[0] + 58, c[1] + 12], { grip: "hold", tilt: 12 - 14 * up, look: [6, 6 - 10 * up], talk: tk(u, t, 0.08, 0.42) + tk(u, t, 0.56, 0.95) })}
+      {GPA(t, [[0, "warm"], [0.5 * 112, "moved"]], [c[0] - 58, c[1] + 12], [c[0] + 58, c[1] + 12], { grip: "hold", tilt: 12 - 14 * up, look: [6, 6 - 10 * up], talk: tk(u, t, 0.02, 0.5) + tk(u, t, 0.55, 0.96) })}
       <KidAt t={t} u={u} keys={[[0, "curious"]]} />
     </Cam>
     <NameTag x={760} y={560} label="GRANDPA" o={tag(u)} s={1.2} />
@@ -76,7 +80,7 @@ const S3: React.FC<ShotP> = ({ t, u }) => { const k = sm(0.12, 0.25, u) * (1 - s
       <Pupil id="w3" x={WX} s={WS} t={t} kit={WALT} keys={[[0, "sad"], [0.75 * 112, "worried"]]} ph={1} top={tinTop(k)} tR={L2([78, -152], [96, -166], k)} tL={[132, -150]} look={[6, 4]} tilt={6 + 4 * sm(0.7, 0.8, u)} />
     </Cam>
     <NameTag x={360} y={760} label="WALT, 1952" o={tag(u, 0.02)} s={1.1} />
-    <Line u={u} at={0.3} y={380} lines={["NO LUNCH.", "AGAIN."]} s={1.05} /></g>; };
+    <Line u={u} at={0.2} y={380} lines={["NO LUNCH.", "AGAIN."]} s={1.05} /></g>; };
 // 4. around him the others unwrap their lunches; Walt puts his head down on his arms
 const S4: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 700, 1150, 1.05], [1, 660, 1150, 1.1]]} bg={<Classroom G={G} t={t} />}>
     <Pupil id="b4" x={180} t={t} kit={BENNY} keys={[[0, "calm"]]} ph={2} look={[6, 6]} tilt={10} top={<g transform={`translate(120 ${-DESK_TOP - 18})`}><Bread s={0.6} half /></g>} />
@@ -125,15 +129,16 @@ const S10: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 720, 1150
 // 11. snow, the stove glowing: insert, he pencils "THANK YOU" on the brown paper. 98
 const S11: React.FC<ShotP> = ({ t, u }) => { const rv = sm(0.05, 0.8, u), n = Math.floor(rv * 9);
   return <g><Soft id="s11" c="#B89878" o={0.4} /><g transform="translate(540 900)"><circle r={600} fill="#F0A050" opacity={0.08} /></g>
-    <rect x={-100} y={1250} width={1300} height={800} fill="#9A7048" stroke={ink} strokeWidth={6} />
+    <Push t={t} u={u} z0={1} z1={1.1} cy={1150}><rect x={-100} y={1250} width={1300} height={800} fill="#9A7048" stroke={ink} strokeWidth={6} />
     <g transform="translate(540 1080) rotate(-4)"><Parcel s={5} half={false} /><text x={-200} y={120} fontFamily={fontFamily} fontWeight={800} fontSize={70} fill="#4A3A2A">{"THANK YOU".slice(0, n)}</text></g>
-    <Pencil p={[540 - 200 * 0.996 + 38 * n, 1080 + 120 - 16 + 4 * Math.abs(sn(t * 0.8))]} t={t} />
+    <Pencil p={[540 - 200 * 0.996 + 38 * n, 1080 + 120 - 16 + 4 * Math.abs(sn(t * 0.8))]} t={t} c="#8C8F96" c2="#6E7178" /></Push>
     <LunchCounter n={98} pop={pop(u, 0)} /></g>; };
 // 12. next lid: under his "THANK YOU" someone drew a small smile. 140
-const S12: React.FC<ShotP> = ({ t, u }) => <g><Soft id="s12" c="#8A6446" o={0.35} />
-    <rect x={-100} y={1250} width={1300} height={800} fill="#2E2218" />
+const S12: React.FC<ShotP> = ({ t, u }) => <g><Soft id="s12" c="#8A6446" o={0.35} /><g transform="translate(540 1050)"><circle r={520} fill="#F0B060" opacity={0.10 + 0.04 * sn(t * 0.2)} /></g>
+    <Push t={t} u={u} z0={0.98} z1={1.14} cy={1120}><rect x={-100} y={1250} width={1300} height={800} fill="#2E2218" />
     <g transform={`translate(540 ${1100 + 4 * sn(t * 0.05)}) rotate(-3)`}><Parcel s={5} half={false} /><text x={-200} y={110} fontFamily={fontFamily} fontWeight={800} fontSize={70} fill="#4A3A2A">THANK YOU</text>
       <path d={`M-40 150 q 40 ${30 * sm(0.1, 0.5, u)} 80 0`} stroke="#4A3A2A" strokeWidth={8} fill="none" strokeLinecap="round" /><circle cx={-24} cy={128} r={5} fill="#4A3A2A" /><circle cx={24} cy={128} r={5} fill="#4A3A2A" /></g>
+      {u < 0.55 && <Pencil p={[540 - 40 + 80 * sm(0.1, 0.5, u), 1100 + 150 - 3 + 30 * Math.sin(Math.PI * sm(0.1, 0.5, u)) + 4 * Math.abs(sn(t * 0.8)) + 400 * sm(0.45, 0.55, u)]} t={t} c="#F2EEE4" c2="#D8D2C4" />}</Push>
     <LunchCounter n={140} pop={pop(u, 0)} /></g>;
 // 13. the chalkboard: LAST DAY OF SCHOOL (the teacher's chalk). 179
 const S13: React.FC<ShotP> = ({ t, u }) => { const k = sm(0.02, 0.7, u), txt = "LAST DAY OF SCHOOL", n = Math.ceil(k * txt.length);
@@ -169,23 +174,20 @@ const S15: React.FC<ShotP> = ({ t, u }) => { const bx = 100 + 330 * sm(0.1, 0.9,
 const BArm: React.FC<{ w: V2; side: 1 | -1; part: "back" | "front" | "sleeve" }> = ({ w, side, part }) => part === "sleeve"
   ? <g transform={`translate(${w[0]} ${w[1]}) scale(${side} 1)`}><path d="M-56 -42 L -776 558 L -684 662 L 16 42 Z" fill="#F2EEE4" stroke={ink} strokeWidth={6} strokeLinejoin="round" /><path d="M-52 -14 L 10 14" stroke="#D8D2C4" strokeWidth={12} strokeLinecap="round" /><path d="M-300 200 L -230 280 M -520 390 L -450 470" stroke="#D8D2C4" strokeWidth={4} opacity={0.6} /></g>
   : <g transform={`translate(${w[0]} ${w[1]}) scale(${6 * side} 6)`}><InkHand grip="hold" part={part} /></g>;
-const S16: React.FC<ShotP> = ({ t, u }) => { const tear = sm(0.06, 0.3, u), away = sm(0.32, 0.46, u), wrap = sm(0.46, 0.62, u), wr = sm(0.66, 0.95, u), BS = 3.1, hw = 61.5 * BS / 2;
+const S16: React.FC<ShotP> = ({ t, u }) => { const tear = sm(0.04, 0.24, u), away = sm(0.28, 0.48, u), BS = 3.1, hw = 61.5 * BS / 2;
   const ap = 70 * tear, lift = -30 * Math.sin(Math.PI * tear), y0 = 1080 + 3 * sn(t * 0.1);
-  const cL: V2 = [540 - hw - ap, y0 + lift], cR: V2 = [540 + hw + ap + 520 * away, y0 + lift + 160 * away], rot = 7 * tear;
+  const cL: V2 = [540 - hw - ap + 40 * away, y0 + lift + 10 * away], cR: V2 = [540 + hw + ap + 620 * away, y0 + lift + 260 * away], rot = 7 * tear * (1 - away) + 18 * away;
   const wL: V2 = [cL[0] - hw - 70, cL[1] + 6], wR: V2 = [cR[0] + hw + 70, cR[1] + 6];
-  const crumbs = tear > 0.1 && tear < 1 ? Array.from({ length: 7 }).map((_, i) => <circle key={i} cx={540 + ((i * 37) % 60) - 30} cy={y0 + 20 + (u - 0.1) * 900 * (0.6 + (i % 3) * 0.3)} r={5 + (i % 3) * 2} fill="#E2B56E" stroke={ink} strokeWidth={2} />) : null;
-  const halves = (o: number) => <g opacity={o}>
-    <g transform={`translate(${cL[0]} ${cL[1]}) rotate(${-rot})`}><Bread s={BS} half /></g>
-    <g transform={`translate(${cR[0]} ${cR[1]}) rotate(${rot}) scale(-1 1)`}><Bread s={BS} half /></g></g>;
-  const handsOn = 1 - sm(0.42, 0.5, u);
-  return <g><Soft id="s16" c="#B8A078" o={0.5} /><rect x={-100} y={1250} width={1300} height={800} fill="#B8875A" stroke={ink} strokeWidth={6} />
-    {wrap < 1 && <g>
-      {handsOn > 0 && <g opacity={handsOn}><BArm w={wL} side={1} part="sleeve" /><BArm w={wR} side={-1} part="sleeve" /><BArm w={wL} side={1} part="back" /><BArm w={wR} side={-1} part="back" /></g>}
-      {halves(1 - wrap)}{crumbs}
-      {handsOn > 0 && <g opacity={handsOn}><BArm w={wL} side={1} part="front" /><BArm w={wR} side={-1} part="front" /></g>}</g>}
-    {wrap > 0 && <g opacity={wrap} transform={`translate(${L2([cL[0], 0], [540, 0], wrap)[0]} ${1090})`}><Parcel s={4} half word="EAT." reveal={wr} /></g>}
-    {wr > 0 && wr < 1 && <Pencil p={[540 - 60 + 120 * wr, 1090 + 116 + 4 * Math.abs(sn(t * 0.8))]} t={t} />}
-  </g>; };
+  const crumbs = tear > 0.1 && u < 0.5 ? Array.from({ length: 7 }).map((_, i) => <circle key={i} cx={540 + ((i * 37) % 60) - 30} cy={y0 + 20 + (u - 0.06) * 1300 * (0.6 + (i % 3) * 0.3)} r={5 + (i % 3) * 2} fill="#E2B56E" stroke={ink} strokeWidth={2} />) : null;
+  const wr = sm(0.56, 0.92, u);
+  if (u < 0.5) return <g><Soft id="s16" c="#B8A078" o={0.5} /><Push t={t} u={u * 2} z0={1.4} z1={1.5} cy={1070}><rect x={-100} y={1250} width={1300} height={800} fill="#B8875A" stroke={ink} strokeWidth={6} />
+      <BArm w={wL} side={1} part="sleeve" /><BArm w={wR} side={-1} part="sleeve" /><BArm w={wL} side={1} part="back" /><BArm w={wR} side={-1} part="back" />
+      <g transform={`translate(${cL[0]} ${cL[1]}) rotate(${-rot * 0.5})`}><Bread s={BS} half /></g>
+      <g transform={`translate(${cR[0]} ${cR[1]}) rotate(${rot}) scale(-1 1)`}><Bread s={BS} half /></g>{crumbs}
+      <BArm w={wL} side={1} part="front" /><BArm w={wR} side={-1} part="front" /></Push></g>;
+  return <g><Soft id="s16b" c="#B8A078" o={0.5} /><Push t={t} u={(u - 0.5) * 2} z0={1.45} z1={1.58} cy={1120}><rect x={-100} y={1250} width={1300} height={800} fill="#B8875A" stroke={ink} strokeWidth={6} />
+      <g transform={`translate(540 ${1090 + 2 * sn(t * 0.07)})`}><Parcel s={4} half word="EAT." reveal={wr} /></g>
+      {u < 0.97 && <Pencil p={[540 - 60 + 120 * wr, 1090 + 116 + 4 * Math.abs(sn(t * 0.8)) + 420 * sm(0.92, 1, u)]} t={t} c="#F2EEE4" c2="#D8D2C4" />}</Push></g>; };
 // 17. Walt steps out from behind the door. Benny freezes with the desk lid open
 const S17: React.FC<ShotP> = ({ t, u }) => { const wx = 1240 - 160 * sm(0.15, 0.6, u);
   return <g><Cam u={u} t={t} k={[[0, 860, 1150, 1.05], [1, 820, 1150, 1.12]]} bg={<Classroom G={G} t={t} empty light={1.4} />}>
@@ -199,7 +201,7 @@ const S17: React.FC<ShotP> = ({ t, u }) => { const wx = 1240 - 160 * sm(0.15, 0.
 const BX = 470, WX2 = 860, S2S = 1.35;
 const S18: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 660, 1100, 1.4], [1, 660, 1080, 1.5]]} bg={<Classroom G={G} t={t} empty light={1.4} />}>
     <Ink id="b18" x={BX} y={G} s={S2S} t={t} kit={BENNY} pose={{ ...inkStand(t, 2, { lean: 2, tilt: 8 + nod(u, t, 0.55, 0.9, 6) }), tR: dr([40, -170], t, 1, 2), tL: dr([20, -160], t, 2, 2) }} {...face(t, [[0, "worried"], [0.55 * 112, "sad"]], 2)} look={[6, 8]} />
-    <Ink id="w18" x={WX2} y={G} s={S2S} t={t} flip kit={WALT} pose={{ ...inkStand(t, 1, { lean: 4, tilt: 2 }), tR: dr([30, -160], t, 1, 2), tL: dr([10, -150], t, 2, 2) }} {...face(t, [[0, "moved"]], 1)} talk={tk(u, t, 0.05, 0.5)} look={[6, 2]} />
+    <Ink id="w18" x={WX2} y={G} s={S2S} t={t} flip kit={WALT} pose={{ ...inkStand(t, 1, { lean: 4, tilt: 2 }), tR: dr([30, -160], t, 1, 2), tL: dr([10, -150], t, 2, 2) }} {...face(t, [[0, "moved"]], 1)} talk={tk(u, t, 0.05, 0.74)} look={[6, 2]} />
   </Cam>
   <Line u={u} at={0.05} y={400} lines={["HALF...", "EVERY DAY?"]} who="WALT" /></g>;
 
@@ -208,7 +210,7 @@ const S18: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 660, 1100
 const S19: React.FC<ShotP> = ({ t, u }) => { const out = sm(0.02, 0.2, u), take = sm(0.55, 0.75, u) * (1 - 0.5 * sm(0.82, 0.97, u)), given = u > 0.74, M: V2 = [665 + 3 * sn(t * 0.05), 1210];
   const gone = sm(0.8, 0.95, u), bR = L2(dr([40, -170], t, 1, 2), bt(BX, G, S2S, [M[0] - 34, M[1]]), out * (1 - gone)), wR = L2(dr([30, -160], t, 1, 2), bt(WX2, G, S2S, [M[0] + 34, M[1]], true), take);
   return <g><Cam u={u} t={t} k={[[0, 660, 1100, 1.6], [1, 665, 1090, 1.75]]} bg={<Classroom G={G} t={t} light={1.6} />}>
-      <Ink id="b19" x={BX} y={G} s={S2S} t={t} kit={BENNY} pose={{ ...inkStand(t, 2, { lean: 6, tilt: 2 }), tR: bR, tL: dr([20, -160], t, 2, 2) }} {...face(t, [[0, "sad"], [0.2 * 112, "warm"]], 2)} talk={tk(u, t, 0.08, 0.5)} look={[6, 0]} gripR={given ? "rest" : "pinch"}
+      <Ink id="b19" x={BX} y={G} s={S2S} t={t} kit={BENNY} pose={{ ...inkStand(t, 2, { lean: 6, tilt: 2 }), tR: bR, tL: dr([20, -160], t, 2, 2) }} {...face(t, [[0, "sad"], [0.2 * 112, "warm"]], 2)} talk={tk(u, t, 0.08, 0.63)} look={[6, 0]} gripR={given ? "rest" : "pinch"}
         hold={given ? undefined : <g transform="translate(18 0) scale(0.55)"><g transform="translate(34 0)"><Parcel half word="EAT." /></g></g>} />
       <Ink id="w19" x={WX2} y={G} s={S2S} t={t} flip kit={WALT} pose={{ ...inkStand(t, 1, { lean: 6, tilt: 2 }), tR: wR, tL: dr([10, -150], t, 2, 2) }} {...face(t, [[0, "moved"]], 1)} look={[6, 1]} gripR={given ? "pinch" : "open"}
         hold={given ? <g transform="translate(18 0) scale(0.55)"><g transform="translate(34 0) scale(-1 1)"><Parcel half word="EAT." /></g></g> : undefined} />
@@ -226,7 +228,7 @@ const S20: React.FC<ShotP> = ({ t, u }) => { const stepY = G - 140, s = 1.2, bx 
     <LunchCounter n={u > 0.4 ? 180 : 179} pop={pop(u, 0.4)} /></g>; };
 // 21-24. four photos of a lifetime
 const GP = 1290;
-const PhotoCam: React.FC<{ u: number; t: number; children: React.ReactNode }> = ({ u, t, children }) => <Cam u={u} t={t} k={[[0, 540, 960, 1.0], [1, 540, 950, 1.06]]} hand={0.5}><Photo k={sm(0, 0.2, u)}>{children}</Photo></Cam>;
+const PhotoCam: React.FC<{ u: number; t: number; children: React.ReactNode }> = ({ u, t, children }) => <Cam u={u} t={t} k={[[0, 540, 960, 1.0], [1, 540, 925, 1.14]]} hand={0.9}><Photo k={sm(0, 0.2, u)}>{children}</Photo></Cam>;
 const S21: React.FC<ShotP> = ({ t, u }) => <g><PhotoCam u={u} t={t}><PhotoBg kind="dock" G={GP - 100} />
     <Ink id="p21w" x={300} y={GP} s={1.0} t={t} kit={TEEN_WALT} pose={SEAT(t, { tR: [90, -200], tL: [70, -110] })} {...face(t, [[0, "happy"]], 1)} look={[6, 0]} gripR="fist" />
     <Ink id="p21b" x={520} y={GP} s={1.0} t={t} kit={TEEN_BENNY} pose={SEAT(t, { tR: [90, -200], tL: [70, -110] })} {...face(t, [[0, "happy"]], 2)} look={[6, 0]} gripR="fist" />
@@ -261,20 +263,20 @@ const oldBenny = (t: number, u: number, keys: [number, InkExpr][], tR: V2, o: { 
   return <g><Cane a={ca} b={cb} /><Ink id="ob" x={BOX} y={G} s={BOS} t={t} kit={OLD_BENNY} headProp={<g>{FLAT_CAP}{AGE_LINES}</g>} pose={{ ...inkStand(t, 2, { lean: 8, tilt: 4 }), tR, tL: bt(BOX, G, BOS, ca) }} {...face(t, keys, 2)} talk={o.talk ?? 0} look={[6, 0]} gripR="pinch" gripL="fist"
     hold={o.parcel !== false ? <g transform="translate(18 0) scale(0.75)"><g transform="translate(50 0)"><Parcel tie="#5A8AC8" /></g></g> : undefined} /></g>; };
 const S26: React.FC<ShotP> = ({ t, u }) => { const door = sm(0.12, 0.3, u), hold = sm(0.4, 0.6, u), gx = 300 - 80 * sm(0, 0.15, u);
-  return <g><Cam u={u} t={t} k={[[0, -120, 1060, 1.25], [1, -60, 1040, 1.4]]} bg={<Kitchen G={G} t={t} door={door} outside={door > 0.3 ? oldBenny(t, u, [[0, "warm"]], L2([60, -180], [110, -210], hold), { talk: tk(u, t, 0.6, 0.95) }) : undefined} />}>
+  return <g><Cam u={u} t={t} k={[[0, -120, 1060, 1.25], [1, -60, 1040, 1.4]]} bg={<Kitchen G={G} t={t} door={door} outside={door > 0.3 ? oldBenny(t, u, [[0, "warm"]], L2([60, -180], [110, -210], hold), { talk: tk(u, t, 0.5, 0.98) }) : undefined} />}>
       <Ink id="g26" x={gx} y={G} s={1.45} t={t} flip kit={GRANDPA} pose={{ ...inkStand(t, 1, { lean: 4 }), tR: door < 1 ? L2([60, -200], [110, -210], sm(0.05, 0.15, u)) : dr([40, -160], t, 1, 2) }} {...face(t, [[0, "curious"], [0.4 * 168, "moved"]], 1)} look={[6, 0]} gripR="fist" />
     </Cam>
     <NameTag x={260} y={620} label="BENNY" o={tag(u, 0.4)} s={1.1} />
-    <Line u={u} at={0.62} y={330} lines={["STILL MAKING", "TWO, WALT?"]} who="BENNY" /></g>; };
+    <Line u={u} at={0.5} y={330} lines={["STILL MAKING", "TWO, WALT?"]} who="BENNY" /></g>; };
 // 27. inside: they swap sandwiches the way they always do; the kid between them looks from one to the other
 const S27: React.FC<ShotP> = ({ t, u }) => { const meet = sm(0.15, 0.3, u) * (1 - sm(0.42, 0.55, u)), swap = u > 0.36, M: V2 = [460, 1180];
   const bxR = L2(dr([60, -180], t, 1, 2), bt(260, G, 1.4, [M[0] - 46, M[1]]), meet), gR = L2(dr([40, -170], t, 1, 2), bt(680, G, 1.45, [M[0] + 46, M[1]], true), meet);
   const parcel = (blue: boolean) => <g transform="translate(18 0) scale(0.75)"><g transform="translate(50 0)"><Parcel tie={blue ? "#5A8AC8" : "#EDE4D0"} /></g></g>;
   return <g><Cam u={u} t={t} k={[[0, 540, 1060, 1.22], [1, 540, 1040, 1.3]]} bg={<Kitchen G={G} t={t} />}>
       <Cane a={[260 + 40 * 1.4, G - 150 * 1.4]} b={[260 + 90 * 1.4, G]} />
-      <Ink id="b27" x={260} y={G} s={1.4} t={t} kit={OLD_BENNY} headProp={<g>{FLAT_CAP}{AGE_LINES}</g>} pose={{ ...inkStand(t, 2, { lean: 6 }), tR: bxR, tL: bt(260, G, 1.4, [260 + 40 * 1.4, G - 150 * 1.4]) }} {...face(t, [[0, "warm"], [0.55 * 225, "moved"]], 2)} talk={tk(u, t, 0.58, 0.95)} look={[6, 0]} gripR="pinch" gripL="fist" hold={parcel(!swap)} />
+      <Ink id="b27" x={260} y={G} s={1.4} t={t} kit={OLD_BENNY} headProp={<g>{FLAT_CAP}{AGE_LINES}</g>} pose={{ ...inkStand(t, 2, { lean: 6 }), tR: bxR, tL: bt(260, G, 1.4, [260 + 40 * 1.4, G - 150 * 1.4]) }} {...face(t, [[0, "warm"], [0.55 * 225, "moved"]], 2)} talk={tk(u, t, 0.55, 0.95)} look={[6, 0]} gripR="pinch" gripL="fist" hold={parcel(!swap)} />
       <Ink id="g27" x={680} y={G} s={1.45} t={t} flip kit={GRANDPA} pose={{ ...inkStand(t, 1, { lean: 4 }), tR: gR }} {...face(t, [[0, "warm"], [0.55 * 225, "moved"]], 1)} look={[6, 0]} gripR="pinch" hold={parcel(swap)} />
-      <KidAt t={t} u={u} keys={[[0, "shocked"], [0.45 * 225, "moved"]]} talk={tk(u, t, 0.05, 0.4)} x={830} s={1.2} look={[-6, -3 + 2 * sn(t * 0.05)]} />
+      <KidAt t={t} u={u} keys={[[0, "shocked"], [0.45 * 225, "moved"]]} talk={tk(u, t, 0.04, 0.45)} x={830} s={1.2} look={[-6, -3 + 2 * sn(t * 0.05)]} />
     </Cam>
     <Line u={u} at={0.04} out={0.45} y={330} lines={["...WAIT.", "THAT'S BENNY?"]} c={SH.amberHi} />
     <Line u={u} at={0.55} y={330} lines={["HALF IS STILL", "ENOUGH."]} who="BENNY" /></g>; };
@@ -287,17 +289,17 @@ const S28: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 520, 1150
 // 29. close: the kid's hands lift the new kid's desk lid (the desk is empty)
 const S29: React.FC<ShotP> = ({ t, u }) => { const k = 0.3 * sm(0.05, 0.5, u);
   return <g><Cam u={u} t={t} k={[[0, 700, 1240, 2.3], [1, 700, 1230, 2.4]]} bg={<Classroom G={G} t={t} modern />}>
-      <Pupil id="k29" x={WX} s={WS} t={t} kit={KID} keys={[[0, "determined"]]} open={k} tR={k > 0 ? lidEdge(k) : [96, -150]} gripR="fist" look={[6, 6]} modern />
+      <Pupil id="k29" x={WX} s={WS} t={t} kit={KID} keys={[[0, "warm"]]} open={k} tR={k > 0 ? lidEdge(k) : [96, -150]} gripR="fist" look={[6, 6]} modern />
     </Cam></g>; };
 // 30. end: he lays a wrapped sandwich in the desk, "EAT." on it, and smiles at the camera; loop to frame 0
 const S30: React.FC<ShotP> = ({ t, u }) => { const lay = sm(0.05, 0.35, u), c: V2 = L2([86, -230], [150, -112], lay);
   return <g><Cam u={u} t={t} k={[[0, 640, 1180, 2.1], [1, 600, 1160, 1.9]]} bg={<Classroom G={G} t={t} modern />}>
-      <Pupil id="k30" x={WX} s={WS} t={t} kit={KID} keys={[[0, "determined"], [0.5 * 168, "warm"]]} open={0.3 * (1 - sm(0.55, 0.7, u))} tR={u < 0.4 ? [c[0] - 30, c[1]] : u < 0.55 ? lidEdge(0.3) : dr([60, -150], t, 1, 2)} tL={u < 0.4 ? [c[0] + 30, c[1] + 2] : dr([60, -140], t, 2, 2)}
+      <Pupil id="k30" x={WX} s={WS} t={t} kit={KID} keys={[[0, "moved"], [0.5 * 168, "warm"]]} open={0.3 * (1 - sm(0.55, 0.7, u))} tR={u < 0.4 ? [c[0] - 30, c[1]] : u < 0.55 ? lidEdge(0.3) : dr([60, -150], t, 1, 2)} tL={u < 0.4 ? [c[0] + 30, c[1] + 2] : dr([60, -140], t, 2, 2)}
         gripR={u < 0.4 ? "hold" : "fist"} gripL={u < 0.4 ? "hold" : "rest"} look={u > 0.7 ? [-2, -2] : [6, 6]} modern
         mid={u < 0.4 ? <g transform={`translate(${c[0]} ${c[1]}) scale(0.62)`}><Parcel half={false} word="EAT." /></g> : undefined} inside={u >= 0.4 ? <InDesk half={false} /> : undefined} />
     </Cam>
-    <Line u={u} at={0.08} out={0.52} y={330} lines={["ONE SANDWICH."]} />
-    <Line u={u} at={0.55} y={330} lines={["A LIFETIME."]} c={SH.amberHi} /></g>; };
+    <Line u={u} at={0.08} out={0.4} y={330} lines={["ONE SANDWICH."]} who="GRANDPA" />
+    <Line u={u} at={0.42} y={330} lines={["A LIFETIME."]} c={SH.amberHi} /></g>; };
 
 export const LUNCH_SHOTS: React.FC<ShotP>[] = [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24, S25, S26, S27, S28, S29, S30];
 export const LUNCH_LINES = ["GRANDPA... WHY DO YOU ALWAYS MAKE TWO?", "BECAUSE IN 1952... SOMEONE MADE ONE FOR ME.", "NO LUNCH. AGAIN. (1952)", "(the others eat)", "(the desk lid: EAT. 1)", "(he looks round: Benny)",

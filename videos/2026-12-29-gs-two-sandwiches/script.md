@@ -1,6 +1,6 @@
 # Grampsake Short #4: "Every Day, Half a Sandwich Was Waiting in His Desk 🥪😢"
 
-Status: **Script APPROVED by owner 2026-12-28 ("Approve, make stills")** (story picked by the owner 2026-12-27: "Two Sandwiches").
+Status: **Script APPROVED by owner 2026-12-28 ("Approve, make stills")**; **v3 remake 2026-12-30** (owner: voices + the song baked in + better animation; shots 1-2 now 3 units, song from 0:13.185, 49.7 s) (story picked by the owner 2026-12-27: "Two Sandwiches").
 Type: **STORY**, a made-up family, our own original story (no real event, nothing copied). The description says "A short animated story."
 Setting: a small-town school, 1952. Period details: wooden lift-lid desks, a chalkboard, a pot-belly stove, dented tin lunch boxes,
 sandwiches wrapped in brown paper and string, patched sweaters, a hand bell.

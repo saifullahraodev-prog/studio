@@ -26,5 +26,6 @@ registerRoot(() => <>
   <Composition id="GsShort7" component={GsShort7 as any} defaultProps={{ song: true }} durationInFrames={GS7_FRAMES} fps={60} width={1080} height={1920} />
   <Composition id="GsShort7Sfx" component={GsShort7 as any} defaultProps={{ song: false }} durationInFrames={GS7_FRAMES} fps={60} width={1080} height={1920} />
   <Composition id="GsShort6Sfx" component={GsShort6 as any} defaultProps={{ song: false }} durationInFrames={GS6_FRAMES} fps={60} width={1080} height={1920} />
-  <Composition id="GsShort4" component={GsShort4 as any} defaultProps={{ sfx: true }} durationInFrames={GS4_FRAMES} fps={60} width={1080} height={1920} />
+  <Composition id="GsShort4" component={GsShort4 as any} defaultProps={{ song: true }} durationInFrames={GS4_FRAMES} fps={60} width={1080} height={1920} />
+  <Composition id="GsShort4Sfx" component={GsShort4 as any} defaultProps={{ song: false }} durationInFrames={GS4_FRAMES} fps={60} width={1080} height={1920} />
 </>);

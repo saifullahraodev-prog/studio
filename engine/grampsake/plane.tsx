@@ -53,9 +53,9 @@ const roseCard = (k: number, t: number): { tR?: V2; tL?: V2 } => (k > 0 ? { tR: 
 // an insert background: soft wall + window light
 const Soft: React.FC<{ c?: string; id: string; o?: number }> = ({ c = "#9AB098", id, o = 0.6 }) => <g><rect x={-200} y={-200} width={1500} height={2400} fill={c} /><g transform="translate(540 880)"><Glow id={id} r={900} c="#FFF6DC" o={o} /></g></g>;
 // a big hand holding a pencil, its tip at p (insert scale)
-const Pencil: React.FC<{ p: V2; t: number }> = ({ p, t }) => <g transform={`translate(${p[0]} ${p[1]}) rotate(${-62 + 3 * sn(t * 0.6)})`}>
-  <path d="M150 26 Q 210 330 260 760 L 400 720 Q 330 300 205 8 Z" fill="#DCE4EC" stroke={ink} strokeWidth={6} strokeLinejoin="round" />
-  <path d="M164 50 Q 220 300 270 720 M 196 24 Q 270 280 340 700" stroke="#C4CED8" strokeWidth={6} fill="none" />
+const Pencil: React.FC<{ p: V2; t: number; c?: string; c2?: string }> = ({ p, t, c = "#DCE4EC", c2 = "#C4CED8" }) => <g transform={`translate(${p[0]} ${p[1]}) rotate(${-62 + 3 * sn(t * 0.6)})`}>
+  <path d="M150 26 Q 210 330 260 760 L 400 720 Q 330 300 205 8 Z" fill={c} stroke={ink} strokeWidth={6} strokeLinejoin="round" />
+  <path d="M164 50 Q 220 300 270 720 M 196 24 Q 270 280 340 700" stroke={c2} strokeWidth={6} fill="none" />
   <path d="M0 0 L 20 -8 L 250 -8 L 250 8 L 20 8 Z" fill="#E9C46A" stroke={ink} strokeWidth={5} strokeLinejoin="round" /><path d="M0 0 L 20 -8 L 20 8 Z" fill="#E8D8B8" stroke={ink} strokeWidth={3} /><path d="M0 0 L 7 -3 L 7 3 Z" fill="#3A3A3A" />
   <rect x={250} y={-8} width={34} height={16} fill="#E8A0A0" stroke={ink} strokeWidth={4} />
   <g transform="translate(150 0) rotate(-90) scale(4.2) translate(-13 0)"><InkHand grip="hold" part="back" /></g>
