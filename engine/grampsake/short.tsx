@@ -80,3 +80,17 @@ export const GsShort6: React.FC<{ song?: boolean }> = ({ song = true }) => <Abso
     return <Sequence key={i} from={a} durationInFrames={b - a} layout="none"><Shot6 i={i} /></Sequence>; })}
   <Audio src={staticFile(song ? "grampsake/tag/mix.wav" : "grampsake/tag/mix-sfx.wav")} />
 </AbsoluteFill>;
+
+// Grampsake Short #7 "The Victory Cup": 26 shots on cup-beat.ts. mix.wav = song "smezir_2 (Slowed)" 0:03.03 baked in (cut to silence on
+// the bomb, muffled after) + effects + voices; mix-sfx.wav = effects + voices only (to add the song in the Shorts editor instead).
+import * as CPB from "./cup-beat";
+import { CupSvg } from "./cup";
+export const GS7_FRAMES = Math.round(CPB.TOTAL_S * CPB.FPS);
+const Shot7: React.FC<{ i: number }> = ({ i }) => { const f = useCurrentFrame(), d = CPB.DUR_S[i] * CPB.FPS, last = CPB.UNITS.length - 1;
+  const loop = i === last ? Math.max(0, Math.min(1, (f - (d - 27)) / 27)) : 0;
+  return <AbsoluteFill><CupSvg i={i} t={f} d={d} />{loop > 0 && <AbsoluteFill style={{ opacity: loop }}><CupSvg i={0} t={0} d={CPB.DUR_S[0] * CPB.FPS} /></AbsoluteFill>}</AbsoluteFill>; };
+export const GsShort7: React.FC<{ song?: boolean }> = ({ song = true }) => <AbsoluteFill style={{ background: "#000" }}>
+  {CPB.STARTS.map((s, i) => { const a = Math.round(s * CPB.FPS), b = Math.round((s + CPB.DUR_S[i]) * CPB.FPS);
+    return <Sequence key={i} from={a} durationInFrames={b - a} layout="none"><Shot7 i={i} /></Sequence>; })}
+  <Audio src={staticFile(song ? "grampsake/cup/mix.wav" : "grampsake/cup/mix-sfx.wav")} />
+</AbsoluteFill>;

@@ -29,6 +29,15 @@ Source: BigSoundBank (recordings by Joseph Sardin), https://bigsoundbank.com/lic
 | bell-bike-1_s0028.ogg | https://bigsoundbank.com/bell-bike-1-s0028.html | 0:05 | Grampsake Short #6, the postman's bicycle (downloaded 2026-12-28 with the owner's OK, CC0) |
 | passage-of-small-propeller-plane_s2478.ogg | https://bigsoundbank.com/passage-of-small-propeller-plane-s2478.html | 0:16 | Grampsake Short #6, the bombers (layered, pitched down) (downloaded 2026-12-28 with the owner's OK, CC0) |
 | song-of-rooster_s0283.ogg | https://bigsoundbank.com/song-of-rooster-s0283.html | 0:02 | Grampsake Short #6, farm morning (downloaded 2026-12-28 with the owner's OK, CC0) |
+| airplane-pass-1_s3004.ogg | https://bigsoundbank.com/airplane-pass-1-s3004.html | 0:11 | Grampsake Short #7, bomber drone layer 1 (pitched down) (downloaded 2026-12-29 with the owner's OK, CC0) |
+| airplane-pass-5_s3008.ogg | https://bigsoundbank.com/airplane-pass-5-s3008.html | 0:10 | Grampsake Short #7, bomber drone layer 2 (downloaded 2026-12-29 with the owner's OK, CC0) |
+| gasoline-fire-2_s1341.ogg | https://bigsoundbank.com/gasoline-fire-2-s1341.html | 0:29 | Grampsake Short #7, bonfire whoosh at the drop (downloaded 2026-12-29 with the owner's OK, CC0) |
+| shouts-and-applauses-of-teens-2_s0237.ogg | https://bigsoundbank.com/shouts-and-applauses-of-teens-2-s0237.html | 0:06 | Grampsake Short #7, soldiers' 'yeah!' cheers (pitched down) (downloaded 2026-12-29 with the owner's OK, CC0) |
+| applause-from-40-people-7_s3523.ogg | https://bigsoundbank.com/applause-from-40-people-7-s3523.html | 0:16 | Grampsake Short #7, party cheering bed (downloaded 2026-12-29 with the owner's OK, CC0) |
+| brooklet_s0864.ogg | https://bigsoundbank.com/brooklet-s0864.html | 1:25 | Grampsake Short #7, the stream (downloaded 2026-12-29 with the owner's OK, CC0) |
+| tin-can-1_s0246.ogg | https://bigsoundbank.com/tin-1-s0246.html | 0:03 | Grampsake Short #7, tin cups clinking (downloaded 2026-12-29 with the owner's OK, CC0) |
+| cold-water-in-mug-1_s1156.ogg | https://bigsoundbank.com/cold-water-in-mug-s1156.html | 0:07 | Grampsake Short #7, the pour into the cup (downloaded 2026-12-29 with the owner's OK, CC0) |
+| plastic-whistle-1_s1017.ogg | https://bigsoundbank.com/plastic-whistle-s1017.html | 0:13 | Grampsake Short #7, falling-bomb whistle (pitch glide down) (downloaded 2026-12-29 with the owner's OK, CC0) |
 | sewing-machine-fast_s1116.flac | https://bigsoundbank.com/sewing-machine-fast-speed-s1116.html | 10.6 s |
 | sewing-machine-slow_s1115.flac | https://bigsoundbank.com/sewing-machine-slow-speed-s1115.html | 26.1 s |
 | fire-big-branching_s0987.flac | https://bigsoundbank.com/big-branching-fire-1-s0987.html | 38.4 s |
@@ -101,3 +110,5 @@ Owner-approved 2026-12-15. Licence summary: https://pixabay.com/service/license-
 
 | `music/VIDEOCLUB - Amour plastique (clip officiel) (1).mp3`: Amour plastique / Videoclub (commercial label release, supplied by the owner 2026-12-28; a Content ID claim is likely if baked in) | owner's file | 3:52 | Grampsake Short #6 (The Luggage Tag), song 1:43.5-2:37.3; also rendered SFX-only so the owner can add the song in the Shorts editor |
 | `videos/2026-12-31-gs-luggage-tag/voices/*.mp3`: spoken lines, ElevenLabs premade voices George (JBFqnCBsd6RMkjVDRZzb) and Daniel (onwK4e9ZLuTAKqWW03F9), generated 2026-12-28 on the owner's FREE plan (attribution 'elevenlabs.io' required; no commercial use until upgraded) | https://elevenlabs.io | 0:14 total | Grampsake Short #6 (Grandpa + Mr Harlow lines) |
+
+| `music/ilyhiryu - smezir_2 (Slowed).mp3`: smezir_2 (Slowed) / ilyhiryu (a slowed edit of a released track, supplied by the owner 2026-12-29; a Content ID claim is possible if baked in) | owner's file | 4:00 | Grampsake Short #7 (The Victory Cup), song 0:03.03-0:58.04; also rendered SFX-only |

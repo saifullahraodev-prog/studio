@@ -67,12 +67,12 @@ const gpaCup = (t: number, keys: [number, InkExpr][], o: { talk?: number; tilt?:
 const KidStand: React.FC<{ t: number; keys: [number, InkExpr][]; x?: number; s?: number; look?: V2; lean?: number; tR?: V2 }> = ({ t, keys, x = 300, s = 1.25, look = [6, -1], lean = 4, tR }) =>
   <Ink id="kid" x={x} y={G} s={s} t={t} kit={KID} pose={{ ...inkStand(t, 0, { lean, tilt: -5 }), tR: tR ?? dr([40, -150], t, 1, 3), tL: dr([20, -150], t, 2, 3) }} {...face(t, keys)} look={look} />;
 const S2: React.FC<ShotP> = ({ t, u, d }) => <g><Cam u={u} t={t} k={[[0, 560, 1120, 1.45], [1, 580, 1100, 1.6]]} bg={<Home G={G} t={t} />}>
-    {gpaCup(t, [[0, "warm"], [0.5 * d, "moved"]], { tilt: 12 - 10 * sm(0.45, 0.6, u), talk: tk(u, t, 0.06, 0.45) + tk(u, t, 0.55, 0.95) })}
+    {gpaCup(t, [[0, "warm"], [0.5 * d, "moved"]], { tilt: 12 - 10 * sm(0.45, 0.6, u), talk: tk(u, t, 0.03, 0.44) + tk(u, t, 0.57, 1.0) })}
     <KidStand t={t} keys={[[0, "curious"]]} />
   </Cam>
   <NameTag x={760} y={600} label="GRANDPA" o={tag(u)} s={1.2} />
-  <Line u={u} at={0.05} out={0.5} y={330} lines={["BECAUSE THE LAST", "TIME I RAISED IT..."]} />
-  <Line u={u} at={0.54} y={330} lines={["...I WAS THE ONLY ONE", "WHO LOWERED IT."]} c={SH.amberHi} s={0.9} /></g>;
+  <Line u={u} at={0.03} out={0.55} y={330} lines={["BECAUSE THE LAST", "TIME I RAISED IT..."]} />
+  <Line u={u} at={0.57} y={330} lines={["...I WAS THE ONLY ONE", "WHO LOWERED IT."]} c={SH.amberHi} s={0.9} /></g>;
 
 // ===================== 3-7: 1944, the won field (the build) =====================
 const LIP = 1380;
@@ -204,7 +204,7 @@ const S15: React.FC<ShotP> = ({ t, u, d }) => { const tx = 330, ts = 1.35, ex0 =
       {!give && <Hang x={tx} y={G} s={ts} tR={hold}><Bucket s={0.75} swingA={4 * sn(t * 0.1)} /></Hang>}
       <Man id="e15" x={ex} s={es} t={t} flip={walk < 0.01} kit={bare(EDDIE)} keys={[[0, "happy"], [0.55 * d, "warm"]]} pose={ep} tR={give ? (walk > 0.01 ? [44, -134] : hold) : dr([30, -150], t, 0, 3)} gripR={give ? "fist" : "rest"} look={walk > 0.01 ? [-6, 0] : [6, 0]} />
       {give && <Hang x={ex} y={G} s={es} tR={walk > 0.01 ? [44, -134] : hold} flip={walk < 0.01}><Bucket s={0.75} swingA={6 * sn(t * 0.15)} /></Hang>}
-    </Cam><Line u={u} at={0.04} out={0.55} y={330} lines={["GO FETCH MORE", "WATER!"]} who="TOMMY" /></g>; };
+    </Cam><Line u={u} at={0.04} out={0.55} y={330} lines={["EDDIE, GO FETCH", "MORE WATER!"]} who="TOMMY" /></g>; };
 
 // ===================== 16-21: the stream, the bomber =====================
 const S16: React.FC<ShotP> = ({ t, u }) => { const ex = 470, es = 1.3, dip = sm(0.3, 0.6, u), tR: V2 = L2([80, -96], [90, -36], dip), bk: V2 = [ex + (tR[0] + 6) * es, G + (tR[1] - 4) * es];
@@ -271,10 +271,10 @@ const S25: React.FC<ShotP> = ({ t, u, d }) => <g><Cam u={u} t={t} k={[[0, 560, 1
     <KidStand t={t} keys={[[0, "sad"]]} x={330} s={1.15} lean={8} tR={[96, -176]} look={[6, -3]} />
   </Cam><Line u={u} at={0.1} y={330} lines={["WE CELEBRATED", "TOO EARLY."]} who="GRANDPA" /></g>;
 const S26: React.FC<ShotP> = ({ t, u, d }) => <g><Cam u={u} t={t} k={[[0, 660, 1100, 1.7], [1, 680, 1060, 2.0]]} bg={<Home G={G} t={t} />}>
-    {gpaCup(t, [[0, "moved"], [0.5 * d, "warm"]], { tilt: 2, look: [-3, 0], talk: tk(u, t, 0.05, 0.45) + tk(u, t, 0.52, 0.9) })}
+    {gpaCup(t, [[0, "moved"], [0.5 * d, "warm"]], { tilt: 2, look: [-3, 0], talk: tk(u, t, 0.02, 0.33) + tk(u, t, 0.44, 0.88) })}
   </Cam>
-  <Line u={u} at={0.05} out={0.48} y={330} lines={["NEVER LOWER", "YOUR GUARD..."]} who="GRANDPA" />
-  <Line u={u} at={0.52} y={330} lines={["...EVEN WHEN YOU", "THINK YOU'VE WON."]} c={SH.amberHi} /></g>;
+  <Line u={u} at={0.02} out={0.42} y={330} lines={["NEVER LOWER", "YOUR GUARD..."]} who="GRANDPA" />
+  <Line u={u} at={0.44} y={330} lines={["...EVEN WHEN YOU", "THINK YOU'VE WON."]} c={SH.amberHi} /></g>;
 
 export const CUP_SHOTS: React.FC<ShotP>[] = [S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24, S25, S26];
 export const CUP_LINES = ["GRANDPA... WHY DO YOU NEVER DRINK FROM THIS CUP?", "BECAUSE THE LAST TIME I RAISED IT... I WAS THE ONLY ONE WHO LOWERED IT.", "(1944: the trench)", "(the enemy runs)",
