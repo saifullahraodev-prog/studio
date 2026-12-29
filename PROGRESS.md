@@ -735,3 +735,30 @@ File: `videos/2026-11-08-titanic-lifeboats-v2/out/preview-v2b-720p.mp4`.
 - DONE 2026-12-04: Salamis REMAKE in look v2 (`videos/2026-12-03-salamis-v2/`, slug salamis2): owner's CapCut "Dan Dan" voice (4 pauses >1.1 s trimmed, +9 s silence for the end card), 143 shots (avg 3.9 s) from templates10/10b/10c/10d + ships10 (natural trireme, clipped at the waterline, calm 2 s stroke) + old maps/diagrams on a candle-lit table (table10). Owner fixes along the way: full beards, expression brows in hair colour, overhead ram shot, dramatic burning-Athens silhouettes, quiet ambience beds (soft sea, no hiss) and near-silent cut whooshes. Final `out/salamis-remake-final.mp4` (1080p30, 9:20, -16.1 LUFS, peak -2.1; 0 black, 0 frozen; render ~35 min in 4 parts). Kit: `salamis.en.srt` (219 cues), `youtube-upload.txt` (new chapter times; thumbnails from video #9).
 - DONE 2026-12-04 (v2 of the remake final): owner fixes: no noses on any character; procedural ambience beds removed (sounded "electric"); varied look-v2 transitions (Video.tsx v2Trans: plain cut / zoom-in / zoom-out / slide, ~40% of cuts, same scene = plain cut, quiet war shots = soft cut) with matching randomised sounds (shipguy_mix.py trans_track). `out/salamis-remake-final.mp4` 9:20, -16.1 LUFS, peak -2.2, 0 black, 0 frozen.
 - DONE 2026-12-10: Ship Guy #10 "China Built Ships 7× Bigger Than Columbus's. Then It Stopped." (Zheng He), look v2. Owner's CapCut "Dan Dan" voice 8:11 (+5 s for the end card), 98 shots (templates11/11b/11c + ships11: Ming treasure ship, Santa María caravel, Wyoming; Ming robes/hats in guy/looks). Final `videos/2026-12-05-zheng-he/out/zheng-he-final.mp4` (1080p30, 8:17, -16.1 LUFS, peak -2.3, 0 black, 0 frozen; render ~42 min in 4 parts). Kit: thumbnails ZA "7×?" (recommended) / ZB "THEN IT VANISHED" / ZC "A GIRAFFE?!", `zheng-he.en.srt` (169 cues, checked), `youtube-upload.txt` (10 chapters; end screen -> Salamis).
+- 2026-12-27 Unsaid Stories Day 15 "Two Dog Tags": pitch picked, production pack approved (55.0 s, 111.77 BPM, drop at 17.178 s;
+  `D:/New Studio/Day15_DogTags/1_script/Day15_Pack_v1.md`). Sets built in `engine/quiet/day15-sets.tsx` (`Day15Set` i=0..9):
+  night kitchen with one bulb + the empty chair behind the table, landing craft in true perspective with a lowering ramp,
+  side-on beach (deep sea, surf, hedgehogs, stakes, crater with a far rim, shattered sea wall, bluff fires). Boards in
+  `Day15_DogTags/2_assets/`. Waiting for owner OK on the sets (gate 3).
+- DONE 2026-12-27 Day 15 "Two Dog Tags" (all gates approved by owner): sets -> brighter colours + 60 fps keyframes -> hook v2
+  (MCU, continuous hand paths, `leanFor`) -> 8 scenes rendered and approved one by one (`Day15Hook`, `Day15Scene2..8` in
+  `engine/quiet/day15-scenes.tsx`, beats in `day15-beats.ts`, beats-check OK) -> full `Day15Full` (55.0 s, 3300 frames, 60 fps,
+  0 black, 0 frozen) -> sound `audio/quiet_day15_mix.py` (song + 24 Pixabay SFX in `D:/New Studio/_SoundLibrary/`, listed in
+  audio/LICENSES.md; slow-mo muffle on the hit, ear ring after the big blast, battle hard-cut at the kitchen; -14.0 LUFS) ->
+  `Day15_DogTags/Day15_DogTags_FINAL_1080p.mp4` + `Day15_DogTags_UPLOAD.md`. Committed 2026-12-30 with Days 16-18.
+  Note: the old library path `D:/shorts/_SoundLibrary/` does not exist on this PC; Day 15 uses `D:/New Studio/_SoundLibrary/`.
+- DONE 2026-12-28 Day 16 "I Won't Let Go" (all gates approved): code `engine/quiet/day16-*.tsx`, sound `audio/quiet_day16_mix.py`
+  (15 new Pixabay SFX, listed in audio/LICENSES.md). Final `D:/New Studio/Day16_LetGo/5_final/Day16_LetGo_FINAL_1080p.mp4`
+  (58.1 s, 60 fps) + `Day16_LetGo_UPLOAD.md`.
+- DONE 2026-12-28 Day 17 "The Last Dance" (all gates approved): code `engine/quiet/day17-*.tsx`, sound `audio/quiet_day17_mix.py`
+  (song VIDEOCLUB "Amour plastique", owner's file; Content ID claim likely). Final
+  `D:/New Studio/Day17_LastDance/5_final/Day17_LastDance_FINAL_1080p.mp4` (53.9 s, 60 fps) + `Day17_LastDance_UPLOAD.md`.
+- DONE 2026-12-29 Day 18 "Not One Arrow" (all gates approved): two armies, an old man opens his arms and no arrow hits him;
+  he taught every archer. Song ilyhiryu "smezir_2 (Slowed)" 0:02.54-0:55.28 (100.1 BPM, 22 bars, drop 16.78 s, cymbal 26.37 s).
+  22 shots in `engine/quiet/day18-scenes.tsx` (`Day18Shot`, `Day18Scene` a..b), beats `day18-beats.ts` (beats-check OK).
+  Owner rules from this episode: armies are distinct real men (`ArcherSil18` via `gearOf`), never silhouettes; full frames;
+  every background figure sized by depth (pF/pR/pV); foot-locked walk `backWalk18`. Rendered scene by scene (4 scenes).
+  First episode WITH VOICES: 10 ElevenLabs lines (owner's free account; voices Grampsake Boy, Grampsake Grandpa, Final Boss)
+  in `D:/New Studio/Day18_NotOneArrow/3_audio/voices/`, placed + trimmed/sped per line (`VOPT`) in `audio/quiet_day18_mix.py`
+  (music ducks under voices; -14 LUFS). Final `Day18_NotOneArrow/5_final/Day18_NotOneArrow_FINAL_1080p.mp4` (52.7 s, 60 fps,
+  0 black, 0 frozen) + `Day18_NotOneArrow_UPLOAD.md`. Note: built-in browser downloads need the owner to answer the save box.

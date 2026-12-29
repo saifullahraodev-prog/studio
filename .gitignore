@@ -34,3 +34,8 @@ public/howwe/*/voice.wav
 # How We Ended Up: YouTube Audio Library tracks (licence + track ids in audio/LICENSES.md; re-download from Studio)
 audio/library/howwe/*.mp3
 public/howwe/*/built.json
+
+# Unsaid Stories: song cuts from the owner's licensed tracks stay on the PC (public repo)
+public/quiet/day1[5-9]/music.wav
+public/quiet/day2*/music.wav
+videos/*/music.wav

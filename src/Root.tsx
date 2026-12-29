@@ -22,7 +22,7 @@ import { ShipGuyThumb } from "../engine/shipguy/Thumb";
 import { ShipLook } from "../engine/shipguy/ships_hd";
 import { GuyLab, GuyLabProps, guyLabLength } from "../engine/shipguy/guyLab";
 import { calcShipGuyShort, ShipGuyShort, ShortProps as ShipGuyShortProps } from "../engine/shipguy/Short";
-import { BackLab, BackLabProps } from "../engine/backwards/lab";
+// missing from repo: import { BackLab, BackLabProps } from "../engine/backwards/lab";
 import { HowLab, HowLabProps } from "../engine/howwe/lab";
 import { EATING_PLACEHOLDER, HowFrames, HowFramesProps } from "../engine/howwe/frames";
 import { calcHowVideo, HowVideo, howVideoLength, HowVideoProps, Scene as HowScene } from "../engine/howwe/video";
@@ -68,6 +68,22 @@ import { LAB, LAB_FRAMES, LabShot, LabReel } from "../engine/quiet/lab-camera";
 import { LAB2, LAB2_FRAMES, Lab2Shot, Lab2Reel } from "../engine/quiet/lab-camera2";
 import { D13CS_H, D13CS_W, Day13CastSheet } from "../engine/quiet/day13-cast";
 import { Day13Set, Day13BlastTest } from "../engine/quiet/day13-sets";
+import { Day15Set } from "../engine/quiet/day15-sets";
+import { Day16Set } from "../engine/quiet/day16-sets";
+import { Day16Props } from "../engine/quiet/day16-props";
+import { Day16Cast } from "../engine/quiet/day16-castboard";
+import { Day16Shot, Day16Scene, sceneFrames16 } from "../engine/quiet/day16-scenes";
+import { Day17Set } from "../engine/quiet/day17-sets";
+import { Day18Set } from "../engine/quiet/day18-sets";
+import { Day18Props } from "../engine/quiet/day18-props";
+import { Day18Cast } from "../engine/quiet/day18-castboard";
+import { ArrowTest18, ARROW_TEST_FRAMES18 } from "../engine/quiet/day18-arrowtest";
+import { Day18Shot, Day18Scene, sceneFrames18 } from "../engine/quiet/day18-scenes";
+import { Day17Props } from "../engine/quiet/day17-props";
+import { Day17Cast } from "../engine/quiet/day17-castboard";
+import { DanceTest17, DANCE_TEST_FRAMES17 } from "../engine/quiet/day17-dance";
+import { Day17Shot, Day17Scene, sceneFrames17 } from "../engine/quiet/day17-scenes";
+import { Day15Key, Day15Hook, D15_HOOK_FRAMES, Day15Scene2, D15_S2_FRAMES, Day15Scene3, D15_S3_FRAMES, Day15Scene4, D15_S4_FRAMES, Day15Scene5, D15_S5_FRAMES, Day15Scene6, D15_S6_FRAMES, Day15Scene7, D15_S7_FRAMES, Day15Scene8, D15_S8_FRAMES, Day15Full, D15_FULL_FRAMES } from "../engine/quiet/day15-scenes";
 import { D13M, Day13Motion } from "../engine/quiet/day13-motion";
 import { D12CS_H, D12CS_W, Day12CastSheet, D12CC_W, D12CC_H, Day12CastCompare } from "../engine/quiet/day12-cast";
 import { D10PB_H, D10PB_W, Day10PropsBoard } from "../engine/quiet/day10-props";
@@ -260,7 +276,7 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ demo: "hello" } as GuyLabProps}
         calculateMetadata={async ({ props }) => ({ durationInFrames: props.sheet || props.demo === "model" ? 1 : guyLabLength(props.demo) })} />
       <Composition id="ShipLook" component={ShipLook} durationInFrames={1} fps={30} width={1920} height={1080} />
-      <Composition id="BackLab" component={BackLab} durationInFrames={90} fps={30} width={1920} height={1080} defaultProps={{ view: "sheet" } as BackLabProps} />
+      {/* missing from repo: <Composition id="BackLab" component={BackLab} durationInFrames={90} fps={30} width={1920} height={1080} defaultProps={{ view: "sheet" } as BackLabProps} /> */}
       <Composition id="QuietShot" component={QuietShot} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ shot: 1 } as QuietShotProps} />
       <Composition id="QuietBoard" component={QuietBoard} durationInFrames={1} fps={30} width={QBW} height={QBH} />
       <Composition id="StepsShot" component={StepsShot} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ shot: 1 } as StepsShotProps} />
@@ -317,6 +333,37 @@ export const RemotionRoot: React.FC = () => {
       {D13M.map((m, i) => <Composition key={m.id} id={`Day13Motion-${m.id}`} component={Day13Motion} durationInFrames={m.frames * 2} fps={60} width={1080} height={1920} defaultProps={{ i }} />)}
       <Composition id="Day13BlastTest" component={Day13BlastTest} durationInFrames={1} fps={30} width={2400} height={900} />
       <Composition id="Day13Set" component={Day13Set} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ i: 0 }} />
+      <Composition id="Day15Set" component={Day15Set} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={{ i: 0, scale: false }} />
+      <Composition id="Day16Set" component={Day16Set} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={{ i: 0, scale: false }} />
+      <Composition id="Day18Set" component={Day18Set} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={{ i: 0, scale: false, f: 30, label: false, close: false }} />
+      <Composition id="Day18Props" component={Day18Props} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={{ f: 30 }} />
+      <Composition id="Day18Cast" component={Day18Cast} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={{ page: 0, f: 30 }} />
+      <Composition id="ArrowTest18" component={ArrowTest18} durationInFrames={ARROW_TEST_FRAMES18} fps={60} width={1080} height={1920} />
+      <Composition id="Day18Shot" component={Day18Shot} durationInFrames={144} fps={60} width={1080} height={1920} defaultProps={{ i: 0, label: false } as { i: number; t?: number; label?: boolean }} />
+      <Composition id="Day18Scene" component={Day18Scene} fps={60} width={1080} height={1920} durationInFrames={900} defaultProps={{ a: 0, b: 6 }}
+        calculateMetadata={({ props }) => ({ durationInFrames: sceneFrames18(props.a, props.b) })} />
+      <Composition id="Day17Set" component={Day17Set} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={{ i: 0, scale: false, f: 30, label: false, close: false }} />
+      <Composition id="Day17Props" component={Day17Props} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={{ f: 30 }} />
+      <Composition id="Day17Cast" component={Day17Cast} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={{ page: 0, f: 30 }} />
+      <Composition id="Day17Shot" component={Day17Shot} durationInFrames={240} fps={60} width={1080} height={1920} defaultProps={{ i: 0, label: false } as { i: number; t?: number; label?: boolean }} />
+      <Composition id="Day17Scene" component={Day17Scene} fps={60} width={1080} height={1920} durationInFrames={900} defaultProps={{ a: 0, b: 6 }}
+        calculateMetadata={({ props }) => ({ durationInFrames: sceneFrames17(props.a, props.b) })} />
+      <Composition id="DanceTest17" component={DanceTest17} durationInFrames={DANCE_TEST_FRAMES17} fps={60} width={1080} height={1920} />
+      <Composition id="Day16Props" component={Day16Props} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={{ f: 30, page: 0 }} />
+      <Composition id="Day16Shot" component={Day16Shot} durationInFrames={225} fps={60} width={1080} height={1920} defaultProps={{ i: 0, label: false } as { i: number; t?: number; label?: boolean }} />
+      <Composition id="Day16Scene" component={Day16Scene} fps={60} width={1080} height={1920} durationInFrames={900} defaultProps={{ a: 0, b: 5 }}
+        calculateMetadata={({ props }) => ({ durationInFrames: sceneFrames16(props.a, props.b) })} />
+      <Composition id="Day16Cast" component={Day16Cast} durationInFrames={60} fps={30} width={1080} height={1920} defaultProps={{ page: 0, f: 30 }} />
+      <Composition id="Day15Key" component={Day15Key} durationInFrames={1} fps={60} width={1080} height={1920} defaultProps={{ i: 0 }} />
+      <Composition id="Day15Hook" component={Day15Hook} durationInFrames={D15_HOOK_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="Day15Scene2" component={Day15Scene2} durationInFrames={D15_S2_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="Day15Scene3" component={Day15Scene3} durationInFrames={D15_S3_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="Day15Scene4" component={Day15Scene4} durationInFrames={D15_S4_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="Day15Scene5" component={Day15Scene5} durationInFrames={D15_S5_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="Day15Scene6" component={Day15Scene6} durationInFrames={D15_S6_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="Day15Scene7" component={Day15Scene7} durationInFrames={D15_S7_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="Day15Scene8" component={Day15Scene8} durationInFrames={D15_S8_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="Day15Full" component={Day15Full} durationInFrames={D15_FULL_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="Day13Cast" component={Day13CastSheet} durationInFrames={1} fps={30} width={D13CS_W} height={D13CS_H} />
       <Composition id="Day12Cast" component={Day12CastSheet} durationInFrames={1} fps={30} width={D12CS_W} height={D12CS_H} />
       <Composition id="Lab2Reel" component={Lab2Reel} durationInFrames={LAB2_FRAMES} fps={60} width={1080} height={1920} />
