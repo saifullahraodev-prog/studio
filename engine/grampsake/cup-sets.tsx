@@ -25,7 +25,7 @@ export const bare = (k: InkKit): InkKit => ({ ...k, wear: k.wear ? { ...k.wear, 
 export const TinCup: React.FC<{ s?: number; star?: boolean; dent?: number; fill?: number; glint?: number; soot?: number; handle?: boolean }> = ({ s = 1, star = true, dent = 0, fill = 0, glint = -1, soot = 0, handle = true }) => {
   const d = dent, top = -25, bot = 25;
   return <g transform={`scale(${s})`} strokeLinejoin="round" strokeLinecap="round">
-    <defs><linearGradient id="tcup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#7E8894" /><stop offset="0.35" stopColor="#D4DAE2" /><stop offset="0.6" stopColor="#A9B2BC" /><stop offset="1" stopColor="#6E7884" /></linearGradient><clipPath id="tcupc"><path d="M-23 -25 L 23 -25 L 20 25 Q 0 29 -20 25 Z" /></clipPath></defs>
+    <defs><linearGradient id="tcup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#7E8894" /><stop offset="0.35" stopColor="#D4DAE2" /><stop offset="0.6" stopColor="#A9B2BC" /><stop offset="1" stopColor="#6E7884" /></linearGradient><clipPath id={`tcupc${Math.round(d * 100)}`}><path d={`M${-23 + 6 * d} ${top + 4 * d} Q ${-14} ${top + 10 * d} ${-4 + 2 * d} ${top + 2 * d} L 23 ${top} L 20 ${bot} Q 0 ${bot + 4} -20 ${bot} Z`} /></clipPath></defs>
     {/* handle */}
     {handle && <><path d="M21 -14 Q 40 -14 40 2 Q 40 16 21 14" fill="none" stroke={ink} strokeWidth={9} /><path d="M21 -14 Q 40 -14 40 2 Q 40 16 21 14" fill="none" stroke="#9AA4AE" strokeWidth={4.5} /></>}
     {/* body (the dent pushes the left of the rim in) */}
@@ -38,7 +38,7 @@ export const TinCup: React.FC<{ s?: number; star?: boolean; dent?: number; fill?
     {d > 0 && <path d="M-12 -12 L -4 2 M -8 -18 L 2 -6" stroke="#4A525C" strokeWidth={2} opacity={0.8} />}
     {star && <path d="M4 -10 L 6.6 -2.4 L 14.6 -2.4 L 8.2 2.4 L 10.6 10 L 4 5.4 L -2.6 10 L -0.2 2.4 L -6.6 -2.4 L 1.4 -2.4 Z" fill="none" stroke="#4A525C" strokeWidth={1.8} />}
     {soot > 0 && <g fill="#1E1C1C" opacity={0.55 * soot}><ellipse cx={-6} cy={12} rx={12} ry={7} /><ellipse cx={12} cy={-6} rx={7} ry={5} /></g>}
-    {glint >= 0 && glint <= 1 && <g clipPath="url(#tcupc)"><rect x={-30 + 60 * glint} y={top - 6} width={7} height={58} fill="#FFFFFF" opacity={0.6} transform="skewX(-16)" /></g>}
+    {glint >= 0 && glint <= 1 && <g clipPath={`url(#tcupc${Math.round(d * 100)})`}><rect x={-30 + 60 * glint} y={top - 6} width={7} height={58} fill="#FFFFFF" opacity={0.6} transform="skewX(-16)" /></g>}
   </g>; };
 // green glass bottle (origin = centre of the body, neck up, ~30 x 110 at s = 1)
 export const BottleG: React.FC<{ s?: number; label?: boolean }> = ({ s = 1, label = true }) => <g transform={`scale(${s})`} strokeLinejoin="round">
@@ -75,10 +75,11 @@ export const Bomb: React.FC<{ s?: number }> = ({ s = 1 }) => <g transform={`scal
 // the bomber seen from below (planform; nose toward -y), no markings. doors = bomb-bay doors open 0..1; t spins the propellers
 export const Bomber: React.FC<{ s?: number; t: number; doors?: number; rim?: string }> = ({ s = 1, t, doors = 0, rim = "#6A84B0" }) => { const D = "#16181F";
   const eng = (x: number) => <g key={x}><path d={`M${x - 24} -80 Q ${x - 26} -150 ${x} -160 Q ${x + 26} -150 ${x + 24} -80 L ${x + 18} 40 H ${x - 18} Z`} fill={D} stroke={rim} strokeWidth={3} />
-    <ellipse cx={x} cy={-166} rx={92} ry={10} fill="#2A2E38" opacity={0.55} transform={`rotate(${(t * 37) % 180} ${x} -166) scale(1 1)`} /><circle cx={x} cy={-166} r={10} fill="#2A2E38" stroke={rim} strokeWidth={2} /></g>;
+    <ellipse cx={x} cy={-166} rx={96} ry={8} fill="#3A4252" opacity={0.42 + 0.12 * Math.sin(t * 2.3 + x)} /><path d={`M${x - 92} -166 H ${x + 92}`} stroke={rim} strokeWidth={2.5} opacity={0.2 + 0.25 * Math.abs(Math.sin(t * 1.7 + x))} />
+    <circle cx={x} cy={46} r={7} fill="#FF9A4A" opacity={0.5 + 0.3 * Math.abs(Math.sin(t * 0.9 + x))} /><circle cx={x} cy={-166} r={10} fill="#2A2E38" stroke={rim} strokeWidth={2} /></g>;
   return <g transform={`scale(${s})`} strokeLinejoin="round">
     {/* wings */}
-    <path d="M-560 -20 Q -300 -86 -40 -96 L 40 -96 Q 300 -86 560 -20 L 560 4 Q 300 -10 40 2 L -40 2 Q -300 -10 -560 4 Z" fill={D} stroke={rim} strokeWidth={4} />
+    <path d="M-540 -30 Q -300 -102 -40 -114 L 40 -114 Q 300 -102 540 -30 L 548 12 Q 300 6 40 22 L -40 22 Q -300 6 -548 12 Z" fill={D} stroke={rim} strokeWidth={4} />
     {/* tail plane */}
     <path d="M-200 330 Q -100 300 -30 300 H 30 Q 100 300 200 330 L 196 352 H -196 Z" fill={D} stroke={rim} strokeWidth={4} />
     <path d="M-196 300 V 370 M 196 300 V 370" stroke={rim} strokeWidth={8} />

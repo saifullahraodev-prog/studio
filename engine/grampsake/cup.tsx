@@ -47,6 +47,10 @@ const HandAt: React.FC<{ w: V2; a: number; k?: number; grip?: Grip; part?: "all"
 // a cup at c held by one hand from direction a (degrees: where the arm comes FROM), k = hand scale, cs = cup scale
 const cupHand = (c: V2, from: number, k: number, cs: number): { w: V2; a: number } => { const r = (from * Math.PI) / 180, R = 23 * cs + 6 * k; return { w: [c[0] + Math.cos(r) * R, c[1] + Math.sin(r) * R], a: from + 180 }; };
 
+// slow push-in + handheld drift for the close-ups drawn without a Cam (so they never sit still)
+const Push: React.FC<{ t: number; u: number; z0?: number; z1?: number; cx?: number; cy?: number; children: React.ReactNode }> = ({ t, u, z0 = 1, z1 = 1.08, cx = 540, cy = 1080, children }) => {
+  const z = z0 + (z1 - z0) * sm(0, 1, u), dx = 6 * sn(t * 0.031) + 3 * sn(t * 0.071), dy = 5 * sn(t * 0.027 + 1) + 2 * sn(t * 0.083);
+  return <g transform={`translate(${cx + dx} ${cy + dy}) scale(${z}) translate(${-cx} ${-cy})`}>{children}</g>; };
 // ===================== 1-2: today, the cup =====================
 const OLIVE = "#6E7244", BLUE = "#3F7FB8";
 const TwoHandsCup: React.FC<{ t: number; u: number; c: V2; sleeve: string; check?: string; cs?: number; dent?: number; soot?: number; glint?: number; rot?: number }> = ({ t, c, sleeve, cs = 7, dent = 0, soot = 0, glint = -1, rot = 0 }) => {
@@ -56,7 +60,7 @@ const TwoHandsCup: React.FC<{ t: number; u: number; c: V2; sleeve: string; check
     <g transform={`translate(${c[0]} ${c[1] + 3 * sn(t * 0.06)}) rotate(${rot})`}><TinCup s={cs} dent={dent} soot={soot} glint={glint} handle={false} /></g>
     <HandAt w={wL} a={rot - 10} part="front" /><HandAt w={wR} a={rot + 190} part="front" flipY /></g>; };
 const S1: React.FC<ShotP> = ({ t, u }) => <g><Soft id="s1" c="#4A3A2C" o={0.55} /><g transform="translate(540 1040)"><Glow id="s1g" r={520} o={0.7} /></g>
-  <TwoHandsCup t={t} u={u} c={[540, 1060]} sleeve={BLUE} rot={-3 + 6 * sm(0.1, 0.9, u) + 1.2 * sn(t * 0.05)} glint={sm(0.2, 0.75, u)} dent={1} soot={0.25} />
+  <Push t={t} u={u} z0={1} z1={1.12} cy={1060}><TwoHandsCup t={t} u={u} c={[540, 1060 - 30 * sm(0, 1, u)]} sleeve={BLUE} rot={-4 + 8 * sm(0.05, 0.95, u) + 1.6 * sn(t * 0.05)} glint={sm(0.15, 0.8, u)} dent={1} soot={0.25} /></Push>
   <Line u={u} at={0.04} y={330} lines={["GRANDPA... WHY DO YOU", "NEVER DRINK FROM", "THIS CUP?"]} s={0.86} /></g>;
 const GX = 700, GS = 1.5;
 const gpaCup = (t: number, keys: [number, InkExpr][], o: { talk?: number; tilt?: number; look?: V2 } = {}) => { const c: V2 = [92, -150];
@@ -132,15 +136,15 @@ const S8: React.FC<ShotP> = ({ t, u, d }) => { const fx = 540, k = 0.3 + 0.9 * s
 // 9. close: five tin cups clink in the firelight; each hand grips its cup by the handle from outside; Eddie's has the star
 const S9: React.FC<ShotP> = ({ t, u }) => { const c: V2 = [540, 1080], clink = sm(0.15, 0.38, u) * (1 - 0.4 * sm(0.45, 0.8, u)), R = 300 - 110 * clink, cs = 3.4, k = 4.6, hit = pop(u, 0.38);
   const arms = [{ a: 190, c: "#74784A" }, { a: 140, c: "#6A6E42" }, { a: 90, c: OLIVE, star: true }, { a: 40, c: "#7E824E" }, { a: -10, c: "#62663E" }];
-  const P = arms.map((m) => { const r = (m.a * Math.PI) / 180, side = Math.cos(r) < -0.01 ? -1 : 1, p: V2 = [c[0] + Math.cos(r) * R, c[1] + Math.sin(r) * R * 0.7],
+  const P = arms.map((m, i) => { const r = (m.a * Math.PI) / 180, side = Math.cos(r) < -0.01 ? -1 : 1, bob = (1 - 0.7 * clink) * 10, p: V2 = [c[0] + Math.cos(r) * R + bob * 0.6 * sn(t * 0.06 + i * 1.3), c[1] + Math.sin(r) * R * 0.7 + bob * sn(t * 0.075 + i * 2.1)],
     hdl: V2 = [p[0] + side * 40 * cs, p[1] + 2 * cs], w: V2 = [hdl[0] + Math.cos(r) * 11 * k, hdl[1] + Math.sin(r) * 11 * k]; return { ...m, p, side, w }; });
-  return <g><Soft id="s9" c="#3A2018" o={0.3} /><g transform="translate(540 1300)"><Glow id="s9f" r={900} c="#FF8A2A" o={0.8} /></g>
+  return <g><Soft id="s9" c="#3A2018" o={0.3} /><g transform="translate(540 1300)"><Glow id="s9f" r={900} c="#FF8A2A" o={0.8 + 0.08 * sn(t * 0.4)} /></g><Push t={t} u={u} z0={0.96} z1={1.08}>
     {Array.from({ length: 14 }).map((_, i) => { const q = ((t / 90 + i * 0.13) % 1); return <circle key={i} cx={100 + ((i * 137) % 900)} cy={1700 - 1400 * q} r={5 * (1 - q) + 2} fill="#FFC05A" opacity={(1 - q) * 0.8} />; })}
     {P.map((m, i) => <ArmIn key={i} w={m.w} a={m.a + 180} c={m.c} k={k} />)}
     {P.map((m, i) => <g key={i} transform={`translate(${m.p[0]} ${m.p[1]}) rotate(${-m.side * 5 * clink}) scale(${m.side} 1)`}><TinCup s={cs} star={!!m.star} fill={0.7} glint={m.star ? sm(0.3, 0.7, u) : -1} /></g>)}
     {P.map((m, i) => <HandAt key={i} w={m.w} a={m.a + 180} k={k} grip="fist" flipY={Math.cos((m.a * Math.PI) / 180) < 0} />)}
     {hit > 0.05 && Array.from({ length: 10 }).map((_, i) => { const a = -Math.PI * (0.1 + 0.8 * i / 9), r = 60 + 200 * (1 - hit); return <circle key={i} cx={c[0] + Math.cos(a) * r} cy={c[1] - 140 + Math.sin(a) * r * 0.7} r={7} fill="#E8A040" opacity={hit} />; })}
-  </g>; };
+  </Push></g>; };
 // 10. dancing round the fire, one soldier plays the accordion
 const S10: React.FC<ShotP> = ({ t, u }) => { const fx = 540;
   const ring = [0, 1, 2, 3].map((i) => { const th = t * 0.022 + (i * Math.PI) / 2, x = fx + 290 * Math.cos(th), z = Math.sin(th), s = 1.05 + 0.18 * z, flip = Math.sin(th) > 0; return { i, x, z, s, flip, y: G + 40 + 70 * z, th }; });
@@ -165,17 +169,29 @@ const S11: React.FC<ShotP> = ({ t, u }) => { const cx = 540, top = G - 118, wob 
       <g transform={`translate(${cx} ${G})`}><Crate s={1.1} /></g>
     </Cam></g>; };
 // 12. close: a bottle pours into Eddie's cup
-const S12: React.FC<ShotP> = ({ t, u }) => { const fill = sm(0.1, 0.9, u), cup: V2 = [470, 1240], cs = 4.2, k = 5, h = cupHand(cup, 160, k, cs), tilt = 118 + 6 * sn(t * 0.08), b: V2 = [700, 760];
-  const r = (tilt * Math.PI) / 180, mouth: V2 = [b[0] + Math.sin(r) * 64 * 2.6, b[1] - Math.cos(r) * 64 * 2.6];
-  return <g><Soft id="s12" c="#3A2018" o={0.3} /><g transform="translate(540 1300)"><Glow id="s12f" r={900} c="#FF8A2A" o={0.75} /></g>
+// 12. the pour: a hand from the upper right holds the bottle by its BODY, the neck tipped down over the cup; the drink falls straight down
+// (it leaves the mouth along the neck, then gravity bends it) and disappears behind the cup's front rim. At the end the bottle tips back up.
+const S12: React.FC<ShotP> = ({ t, u }) => { const fill = sm(0.08, 0.9, u), cup: V2 = [470 + 4 * sn(t * 0.04), 1240 + 7 * sn(t * 0.055)], cs = 4.2, k = 5, h = cupHand(cup, 160, k, cs);
+  const back = sm(0.86, 1, u), th = -122 + 4 * sn(t * 0.07) + 40 * back, r = (th * Math.PI) / 180, bs = 3.3, b: V2 = [665 + 5 * sn(t * 0.05 + 2), 880 - 30 * back + 6 * sn(t * 0.065 + 1)];
+  const rot = (x: number, y: number): V2 => [b[0] + (x * Math.cos(r) - y * Math.sin(r)) * bs, b[1] + (x * Math.sin(r) + y * Math.cos(r)) * bs];
+  const m = rot(0, -68), body = rot(0, 14), dir: V2 = [Math.sin(r), -Math.cos(r)], flow = sm(0.0, 0.06, u) * (1 - sm(0.84, 0.92, u));
+  const land: V2 = [m[0] + dir[0] * 26 - 6, cup[1] - 60], wob = 3 * sn(t * 0.45);
+  const P = `M${m[0]} ${m[1]} Q ${m[0] + dir[0] * 34 + wob} ${m[1] + 40} ${land[0] + wob * 0.5} ${land[1]}`;
+  const wr: V2 = [body[0] + 40, body[1] - 36];
+  return <g><Soft id="s12" c="#3A2018" o={0.3} /><g transform="translate(540 1300)"><Glow id="s12f" r={900} c="#FF8A2A" o={0.75 + 0.08 * sn(t * 0.4)} /></g>
+    {Array.from({ length: 12 }).map((_, i) => { const q = ((t / 90 + i * 0.13) % 1); return <circle key={i} cx={100 + ((i * 151) % 900)} cy={1800 - 1500 * q} r={5 * (1 - q) + 2} fill="#FFC05A" opacity={(1 - q) * 0.7} />; })}
+    <Push t={t} u={u} z0={1} z1={1.1} cx={500} cy={1100}>
     <ArmIn w={h.w} a={h.a} c={OLIVE} k={k} /><HandAt w={h.w} a={h.a} k={k} part="back" flipY />
-    <path d={`M${mouth[0]} ${mouth[1]} Q ${mouth[0] - 30} ${(mouth[1] + cup[1]) / 2} ${cup[0] + 10} ${cup[1] - 90}`} stroke="#D89A40" strokeWidth={14} fill="none" opacity={0.9} strokeLinecap="round" />
+    {flow > 0.01 && <g strokeLinecap="round" fill="none"><path d={P} stroke="#9A5A1E" strokeWidth={16 * flow} opacity={0.95} /><path d={P} stroke="#E8A848" strokeWidth={9 * flow} />
+      <path d={P} stroke="#FFE2A0" strokeWidth={3 * flow} opacity={0.8} strokeDasharray="30 46" strokeDashoffset={-t * 9} /></g>}
     <g transform={`translate(${cup[0]} ${cup[1]})`}><TinCup s={cs} fill={fill} /></g>
+    {flow > 0.3 && [0, 1, 2, 3].map((i) => { const ph = ((t * 0.07 + i * 0.25) % 1), a = (i % 2 ? 1 : -1) * (20 + 14 * i);
+      return <circle key={i} cx={land[0] + a * ph} cy={cup[1] - 112 - 46 * Math.sin(Math.PI * ph)} r={4.5 * (1 - ph)} fill="#F0B860" opacity={0.9 * (1 - ph)} />; })}
     <HandAt w={h.w} a={h.a} k={k} part="front" flipY />
-    <ArmIn w={[b[0] + 150, b[1] - 40]} a={190} c="#62663E" k={k} />
-    <g transform={`translate(${b[0]} ${b[1]}) rotate(${tilt})`}><BottleG s={2.6} /></g>
-    <HandAt w={[b[0] + 150, b[1] - 40]} a={190} k={k} grip="fist" flipY />
-  </g>; };
+    <ArmIn w={wr} a={140} c="#62663E" k={k} />
+    <g transform={`translate(${b[0]} ${b[1]}) rotate(${th})`}><BottleG s={bs} /></g>
+    <HandAt w={wr} a={140} k={k} grip="fist" />
+  </Push></g>; };
 // 13. the Sarge on a crate, cup up: TO VICTORY! every cup goes up
 const S13: React.FC<ShotP> = ({ t, u, d }) => { const sx = 560, top = G - 118, up = sm(0.08, 0.3, u), R: V2 = L2(TOAST, [84, -318], up);
   return <g><Cam u={u} t={t} k={[[0, 540, 1140, 1.12], [1, 540, 1120, 1.24]]} bg={<Camp G={G} t={t} id="c13" warm={1} fx={140} />}>
@@ -219,17 +235,19 @@ const S17: React.FC<ShotP> = ({ t, u, d }) => { const ex = 470, es = 1.7, up = s
       <Man id="e17" x={ex} s={es} t={t} kit={bare(EDDIE)} keys={[[0, "calm"], [0.3 * d, "curious"], [0.55 * d, "worried"], [0.8 * d, "scared"]]} pose={KNEEL(t, 0, { lean: 12 - 14 * up, tilt: -18 * up })} tR={[70, -140]} gripR="fist" look={[4, -2 - 7 * up]} />
       <g transform={`translate(${ex + 170} ${G + 30})`}><Bucket s={0.8} water={1} /></g>
     </Cam></g>; };
-const S18: React.FC<ShotP> = ({ t, u }) => { const k = sm(0, 1, u), s = 0.62 + 0.5 * k, y = 640 + 360 * k;
-  return <g><Cam u={u} t={t} k={[[0, 540, 960, 1.0], [1, 540, 960, 1.06]]} jolt={0.25}>
-      <SkyBg id="sk18" sky="night" y={2200} moon={[880, 260]} />
-      <Clouds t={t} y={200} o={1} sp={0.6} lit="#9AB0D8" n={7} />
-      <g transform={`translate(${520 + 30 * k} ${y}) rotate(${-14 + 4 * k})`}><Bomber s={s} t={t} doors={sm(0.45, 0.85, u)} /></g>
-      <g opacity={1 - sm(0.1, 0.45, u)}><Clouds t={t + 200} y={y - 80} o={1} c="#22304E" sp={0.9} n={6} /></g>
+// 18. the bomber: we look straight up. It comes out of the low cloud bottom-left and flies across the moon to the top right, nose first,
+// steady (a heavy plane does not spin), growing as it passes over; the bomb-bay doors open as it crosses the moon.
+const S18: React.FC<ShotP> = ({ t, u }) => { const k = u, x = -220 + 1180 * k, y = 1700 - 1240 * k, s = 0.72 + 0.4 * k, bank = 2.5 * sn(t * 0.04);
+  return <g><Cam u={u} t={t} k={[[0, 540, 960, 1.0], [1, 540, 960, 1.05]]} jolt={0.12}>
+      <SkyBg id="sk18" sky="night" y={2400} moon={[430, 1000]} />
+      <Clouds t={t} y={160} o={0.95} sp={0.6} lit="#9AB0D8" n={6} />
+      <g transform={`translate(${x} ${y}) rotate(${50 + bank})`}><Bomber s={s} t={t} doors={sm(0.35, 0.7, u)} /></g>
+      <Clouds t={t * 3 + 200} y={1560} o={0.95} c="#22304E" lit="#7A90BC" sp={0.8} n={6} />
     </Cam></g>; };
 // 19. nobody hears: the Sarge mid-toast, Tommy raises his cup toward the stream, smiling
 const S19: React.FC<ShotP> = ({ t, u, d }) => { const fx = 240;
   return <g><Cam u={u} t={t} k={[[0, 560, 1160, 1.3], [1, 580, 1150, 1.42]]} bg={<Camp G={G} t={t} id="c19" warm={1} fx={fx} />}>
-      <g transform={`translate(700 ${300 + 40 * u}) rotate(-8)`} opacity={0.55}><Bomber s={0.16} t={t} doors={1} rim="#2A3450" /></g>
+      <g transform={`translate(${520 + 260 * u} ${360 - 60 * u}) rotate(50)`} opacity={0.85}><Bomber s={0.14} t={t} doors={1} rim="#5A6E98" /></g>
       <g transform={`translate(${fx} ${G - 40})`}><Bonfire t={t} k={1} id="bf19" s={0.9} /></g>
       <Man id="sg19" x={470} y={G - 30} s={1.2} t={t} kit={bare(SARGE)} keys={[[0, "laugh"]]} tR={[84, -318]} cup talk={tk(u, t, 0.05, 0.95)} look={[6, -3]} ph={2} />
       <Man id="t19" x={760} y={G + 110} s={1.45} t={t} kit={bare(TOMMY)} keys={[[0, "happy"], [0.4 * d, "warm"]]} tR={L2([60, -200], TOAST, sm(0.1, 0.4, u))} cup look={[6, -2]} ph={1} />

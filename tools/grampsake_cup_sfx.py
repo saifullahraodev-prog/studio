@@ -12,7 +12,7 @@ from grampsake_sfx import _bus
 import numpy as np
 
 BEAT = 60 / 100.35; HB = 2 * BEAT; SONG_AT = 3.028
-UNITS = [2, 3, 2, 1, 2, 2, 2, 1, 1, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 2, 2, 3]
+UNITS = [3, 3, 2, 1, 2, 1, 2, 1, 1, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 2, 2, 2, 2, 3]
 D = [u * HB for u in UNITS]; ST = [sum(D[:i]) for i in range(len(D))]; END = sum(D)
 DROP, BOMB, BACK = ST[7], ST[21], ST[23]
 at = lambda i, u: ST[i] + u * D[i]
@@ -96,13 +96,14 @@ put(fade(filt(seg(cup, 0.0, 0.4), 100, 5000), 0.002, 0.2), at(23, 0.15), 0.2, 0.
 # ---------------- 25-26 today ----------------
 put(bed(clock, 10, D[24] + D[25] + 0.2, 0.6, 0.8), ST[24], 0.06, 0.3)
 
-# ---------------- voices (ElevenLabs premade, free plan): Grandpa = George, Sarge = Harry, Tommy = Liam, Eddie = Will ----------------
+# ---------------- voices (ElevenLabs premade, free plan): the kid = Jessica pitched up, Grandpa = George, Sarge = Harry, Tommy = Liam, Eddie = Will ----------------
 VDIR = ROOT / "videos" / "2027-01-01-gs-victory-cup" / "voices"
-VOICES = [("02-grandpa", ST[1] + 0.05, 0), ("05-sarge", ST[4] + 0.08, 1), ("13-sarge", at(12, 0.12), 1), ("14-tommy", at(13, 0.22), 1),
+VOICES = [("01-kid", 0.2, 0), ("02-grandpa", ST[1] + 0.05, 0), ("05-sarge", ST[4] + 0.08, 1), ("13-sarge", at(12, 0.12), 1), ("14-tommy", at(13, 0.22), 1),
           ("15-tommy", at(14, 0.04), 1), ("21-eddie", at(20, 0.22), 1), ("25-grandpa", at(24, 0.1), 0), ("26-grandpa", at(25, 0.02), 0)]
 vox = np.zeros(int(END * SR) + 4 * SR)
 for nm, t0, out in VOICES:
-    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(VDIR / f"{nm}.mp3"), "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+    kid = ["-af", f"asetrate={round(44100 * 2 ** (3 / 12))},aresample={SR},atempo={1 / 2 ** (3 / 12):.4f}"] if nm.endswith("kid") else []   # Jessica +3 semitones = a child
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(VDIR / f"{nm}.mp3"), *kid, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
     x = np.frombuffer(pcm, np.int16).astype(np.float64) / 32768.0
     x = filt(x, 90, 12000); x = x / max(1e-9, np.abs(x).max())
     if out: x = verb(x, 0.7, 0.12, 200, 6000)                                               # outdoors: a touch of open air

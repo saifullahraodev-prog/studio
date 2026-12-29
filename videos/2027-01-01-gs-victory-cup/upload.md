@@ -1,6 +1,6 @@
 # Upload sheet: Grampsake Short #7 "The Victory Cup"
 
-**Status:** DRAFT, waiting for the owner's OK on the render (v1 with ElevenLabs voices: Grandpa, the Sarge, Tommy, Eddie).
+**Status:** DRAFT, v2 (owner notes 2026-12-29: pour fixed, kid voice added, bomber scene rebuilt, still shots given motion), waiting for the owner's OK.
 
 **Cover image:** `cover.png` (frame at 0:18.6: five tin cups clink by the bonfire, the star cup in the middle)
 
@@ -12,8 +12,8 @@
    "smezir" and start it at **0:03** (if YouTube offers it). Songs added there are licensed by YouTube, so no claim. But the silent
    bomb moment only works in file 1 (the editor plays the song straight through), so file 1 is recommended unless a claim appears.
 
-Both files have the spoken lines (ElevenLabs premade voices): Grandpa ("George"), the Sarge ("Harry"), Tommy ("Liam"), Eddie
-("Will"). The kid's line stays as text only (the free plan has no child voices).
+Both files have the spoken lines (ElevenLabs premade voices): the kid ("Jessica", pitched up to sound like a child), Grandpa
+("George"), the Sarge ("Harry"), Tommy ("Liam"), Eddie ("Will"). (The real boy voice "Teddy Twinkle" needs a paid ElevenLabs plan.)
 Both: 1080x1920, 60 fps, 56.2 s. Cut on the song's beat (100.35 BPM): the bonfire roars up on the drop at 0:16.7, the bomber's
 drone creeps in at 0:33.5, the bomb lands at 0:43.1.
 
