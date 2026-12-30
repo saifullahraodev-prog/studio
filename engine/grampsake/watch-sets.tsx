@@ -11,9 +11,11 @@ export const sm = (a: number, b: number, x: number) => { const k = cl((x - a) / 
 // beat pulse (0..1, set per frame from the music grid): a small zoom kick on every beat of the drop
 export const PulseCtx = createContext(0);
 // camera: keys [u, x, y, zoom]; the point (x, y) is centred on screen. Gentle handheld drift on top.
-export const Cam: React.FC<{ u: number; t: number; k: [number, number, number, number][]; hand?: number; jolt?: number; bg?: React.ReactNode; children: React.ReactNode }> = ({ u, t, k, hand = 1, jolt = 0, bg, children }) => {
+export const Cam: React.FC<{ u: number; t: number; k: [number, number, number, number][]; hand?: number; jolt?: number; bg?: React.ReactNode; children: React.ReactNode; ease?: number }> = ({ u, t, k, hand = 1, jolt = 0, bg, children, ease = 1 }) => {
   let p = k[0].slice(1);
-  for (let i = 1; i < k.length; i++) if (u >= k[i - 1][0]) { const a = k[i - 1], b = k[i], e = sm(a[0], b[0], u); p = [a[1] + (b[1] - a[1]) * e, a[2] + (b[2] - a[2]) * e, a[3] + (b[3] - a[3]) * e]; }
+  for (let i = 1; i < k.length; i++) if (u >= k[i - 1][0]) { const a = k[i - 1], b = k[i], x = cl((u - a[0]) / (b[0] - a[0])), s0 = i === 1, s1 = i === k.length - 1;
+    // ease < 1: the camera is already moving at the cut and still moving at the next one; holds inside the shot still ease in/out
+    const free = s0 && s1 ? x : s0 ? 1 - (1 - x) * (1 - x) : s1 ? x * x : sm(0, 1, x), e = ease * sm(0, 1, x) + (1 - ease) * free; p = [a[1] + (b[1] - a[1]) * e, a[2] + (b[2] - a[2]) * e, a[3] + (b[3] - a[3]) * e]; }
   const pz = 1 + useContext(PulseCtx);
   const dx = hand * (3 * sn(t * 0.031) + 1.6 * sn(t * 0.077)) + jolt * 14 * sn(t * 1.7), dy = hand * (2.2 * sn(t * 0.043 + 1) + 1.2 * sn(t * 0.09)) + jolt * 10 * sn(t * 2.3);
   return <g transform={`translate(${540 + dx} ${960 + dy}) scale(${p[2] * pz}) translate(${-p[0]} ${-p[1]})`}>{bg}{children}</g>;

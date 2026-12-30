@@ -196,17 +196,63 @@ export const Flat: React.FC<{ G: number; t: number; id: string; smoke?: number; 
     {burn > 0 && <rect x={-700} y={-900} width={2500} height={3200} fill="#FF6A1A" opacity={0.18 * burn * (0.85 + 0.15 * sn(t * 0.5))} />}
   </g>; };
 // the fire truck (side view, no names or numbers); origin = rear wheel line on the ground at x
-export const Truck: React.FC<{ x: number; G: number; t: number }> = ({ x, G, t }) => { const red = 0.5 + 0.5 * sn(t * 0.32);
-  return <g>
-    <g transform={`translate(${x} ${G})`} strokeLinejoin="round"><rect x={-260} y={-300} width={620} height={240} rx={14} fill="#B8342A" stroke={ink} strokeWidth={7} />
-      <rect x={-250} y={-380} width={200} height={90} rx={10} fill="#C0463A" stroke={ink} strokeWidth={6} /><rect x={-232} y={-366} width={160} height={58} fill="#9AB0D0" stroke={ink} strokeWidth={4} />
-      <path d="M-20 -330 H 340 M -20 -350 H 340" stroke="#D8DCE0" strokeWidth={10} /><path d="M-20 -330 V -350 M 80 -330 V -350 M 180 -330 V -350 M 280 -330 V -350" stroke="#D8DCE0" strokeWidth={6} />
-      <path d="M-260 -150 H 360" stroke="#F2D24A" strokeWidth={10} />
-      {[-160, 240].map((x) => <circle key={x} cx={x} cy={-50} r={56} fill="#1E1E22" stroke={ink} strokeWidth={6} />)}
-      <rect x={-240} y={-410} width={50} height={26} rx={8} fill="#FF3A2A" opacity={0.5 + 0.5 * red} /></g>
+// a full-size fire engine, side view (origin = ground under its middle; the cab faces +x, dir -1 turns it round). ~8.5 m long, 3.1 m tall
+// against a 1.75 m man (~400 px at s 1). dist = how far it has rolled (turns the wheels, no sliding tyres), pitch = body tilt in degrees
+// (+ = nose dips when braking, - = squats when pulling away), bob = suspension bounce from the road
+export const Truck: React.FC<{ x: number; G: number; t: number; dist?: number; pitch?: number; dir?: number; s?: number; id?: string }> = ({ x, G, t, dist = 0, pitch = 0, dir = -1, s = 1, id = "tk" }) => {
+  const R = 118, rot = (dist / (R * s)) * (180 / Math.PI), bob = 3 * sn(dist * 0.045) * Math.min(1, Math.abs(dist) / 200), on = (k: number) => (Math.floor(t / 7 + k) % 2 === 0 ? 1 : 0.18);
+  const Wheel = ({ cx }: { cx: number }) => <g transform={`translate(${cx} ${-R})`}>
+    <circle r={R} fill="#17171B" stroke={ink} strokeWidth={6} /><circle r={R - 20} fill="none" stroke="#2A2A30" strokeWidth={6} />
+    <g transform={`rotate(${rot})`}><circle r={62} fill="#B8BCC4" stroke={ink} strokeWidth={5} /><circle r={44} fill="#8A9098" stroke="#5A6068" strokeWidth={3} />
+      {Array.from({ length: 8 }).map((_, i) => { const a = (i * 45 * Math.PI) / 180; return <circle key={i} cx={34 * Math.cos(a)} cy={34 * Math.sin(a)} r={5} fill="#D8DCE2" stroke="#4A5058" strokeWidth={2} />; })}
+      <circle r={16} fill="#D8DCE2" stroke={ink} strokeWidth={3} /><path d="M-56 0 A 56 56 0 0 1 0 -56" fill="none" stroke="#FFFFFF" strokeWidth={4} opacity={0.35} /></g></g>;
+  const arch = (cx: number) => `M${cx - R - 26} -70 V -150 A ${R + 26} ${R + 26} 0 0 1 ${cx + R + 26} -150 V -70`;
+  return <g transform={`translate(${x} ${G}) scale(${dir * s} ${s})`} strokeLinejoin="round">
+    <defs><linearGradient id={`${id}red`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#D8463A" /><stop offset="0.55" stopColor="#B32E24" /><stop offset="1" stopColor="#7E1C16" /></linearGradient>
+      <linearGradient id={`${id}gl`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#9FB6D2" /><stop offset="1" stopColor="#3A4A62" /></linearGradient></defs>
+    <ellipse cx={0} cy={4} rx={980} ry={22} fill="#000" opacity={0.35} />
+    <g transform={`translate(0 ${-bob}) rotate(${pitch} 0 -200)`}>
+      {/* chassis rail + rear step */}
+      <rect x={-905} y={-120} width={1700} height={40} fill="#26262C" stroke={ink} strokeWidth={5} />
+      {/* body: equipment lockers with roller shutters */}
+      <path d={`M-900 -650 H 300 V -110 H ${-480 + R + 26} V -150 A ${R + 26} ${R + 26} 0 0 0 ${-480 - R - 26} -150 V -110 H -900 Z`} fill={`url(#${id}red)`} stroke={ink} strokeWidth={7} />
+      {[[-880, -660], [-650, -430], [-300, -80], [90, 290]].map(([a, b], i) => <g key={i}><rect x={a} y={-620} width={b - a} height={i === 1 ? 300 : 420} rx={6} fill="#C9CDD4" stroke={ink} strokeWidth={5} />
+        {Array.from({ length: i === 1 ? 11 : 15 }).map((_, j) => <path key={j} d={`M${a + 6} ${-600 + j * 27} H ${b - 6}`} stroke="#8E949C" strokeWidth={4} />)}
+        <rect x={(a + b) / 2 - 26} y={i === 1 ? -334 : -214} width={52} height={12} rx={5} fill="#5A6068" /></g>)}
+      <path d="M-900 -250 H 300 M -900 -232 H 300" stroke="#F4F0DC" strokeWidth={14} /><path d="M-900 -241 H 300" stroke="#E8C23A" strokeWidth={6} />
+      <g transform={`translate(-20 -160) scale(${dir} 1)`}><text x={0} y={0} fontFamily="Arial, sans-serif" fontWeight={900} fontSize={54} fill="#F4F0DC" letterSpacing={6} textAnchor="middle" stroke={ink} strokeWidth={2}>FIRE RESCUE</text></g>
+      {/* rear lights + rear step */}
+      <rect x={-912} y={-560} width={16} height={60} rx={4} fill="#FF2A1A" stroke={ink} strokeWidth={3} /><rect x={-912} y={-480} width={16} height={34} rx={4} fill="#FFB02A" stroke={ink} strokeWidth={3} />
+      {/* ladder on the roof, resting on a support over the cab */}
+      <path d="M-860 -650 V -690 M 150 -650 V -690 M 560 -735 V -768" stroke="#5A6068" strokeWidth={14} />
+      <g><path d="M-900 -690 L 640 -770 M -900 -720 L 640 -800" stroke="#C9CDD4" strokeWidth={12} strokeLinecap="round" />
+        {Array.from({ length: 22 }).map((_, j) => { const x2 = -880 + j * 70, y2 = -690 - (80 * (x2 + 900)) / 1540; return <path key={j} d={`M${x2} ${y2} V ${y2 - 30}`} stroke="#9AA0A8" strokeWidth={6} />; })}</g>
+      {/* cab */}
+      <path d={`M300 -700 H 700 Q 760 -700 772 -640 L 800 -300 V -110 H ${560 + R + 26} V -150 A ${R + 26} ${R + 26} 0 0 0 ${560 - R - 26} -150 V -110 H 300 Z`} fill={`url(#${id}red)`} stroke={ink} strokeWidth={7} />
+      <path d="M318 -680 H 500 V -470 H 318 Z" fill={`url(#${id}gl)`} stroke={ink} strokeWidth={5} /><path d="M520 -680 H 700 Q 740 -680 748 -630 L 762 -470 H 520 Z" fill={`url(#${id}gl)`} stroke={ink} strokeWidth={5} />
+      <g opacity={0.85}><circle cx={640} cy={-560} r={34} fill="#1A1E2A" /><path d="M596 -470 Q 600 -520 640 -526 Q 680 -520 690 -470 Z" fill="#1A1E2A" /><path d="M612 -600 Q 640 -628 668 -600" fill="#3A2A1E" />
+        <circle cx={410} cy={-556} r={30} fill="#1A1E2A" /><path d="M372 -470 Q 376 -514 410 -520 Q 446 -514 452 -470 Z" fill="#1A1E2A" /></g>
+      <path d="M330 -660 L 400 -680 M 540 -660 L 640 -680" stroke="#FFFFFF" strokeWidth={6} opacity={0.3} />
+      <path d="M510 -700 V -110 M 300 -460 H 800" stroke={ink} strokeWidth={4} opacity={0.6} /><rect x={440} y={-440} width={44} height={12} rx={5} fill="#D8DCE2" stroke={ink} strokeWidth={2} /><rect x={650} y={-440} width={44} height={12} rx={5} fill="#D8DCE2" stroke={ink} strokeWidth={2} />
+      <path d="M330 -250 H 790 M 330 -232 H 790" stroke="#F4F0DC" strokeWidth={14} /><path d="M330 -241 H 790" stroke="#E8C23A" strokeWidth={6} />
+      {/* steps, mirror, bumper, headlight */}
+      <rect x={330} y={-140} width={160} height={22} fill="#C9CDD4" stroke={ink} strokeWidth={4} />
+      <path d="M770 -640 L 830 -660 V -520" stroke="#26262C" strokeWidth={8} fill="none" /><rect x={818} y={-620} width={26} height={110} rx={6} fill="#26262C" stroke={ink} strokeWidth={4} />
+      <rect x={790} y={-150} width={60} height={70} rx={8} fill="#C9CDD4" stroke={ink} strokeWidth={5} />
+      <rect x={784} y={-330} width={30} height={56} rx={8} fill="#FFF4C8" stroke={ink} strokeWidth={4} /><rect x={790} y={-264} width={20} height={24} rx={5} fill="#FFB02A" stroke={ink} strokeWidth={3} />
+      <g transform="translate(814 -302)"><Glow id={`${id}hl`} r={220} c="#FFF4C8" o={0.45} /></g>
+      {/* light bar: red / white rotating beacons */}
+      <rect x={330} y={-736} width={370} height={36} rx={14} fill="#2A2A30" stroke={ink} strokeWidth={5} />
+      {[0, 1, 2, 3, 4].map((i) => <g key={i}><rect x={344 + i * 70} y={-732} width={56} height={28} rx={10} fill={i % 2 ? "#F4F4FF" : "#FF2A1A"} opacity={on(i % 2 ? 0 : 1)} />
+        <g transform={`translate(${372 + i * 70} -718)`}><Glow id={`${id}lb${i}`} r={170} c={i % 2 ? "#E8EEFF" : "#FF2A1A"} o={0.55 * on(i % 2 ? 0 : 1)} /></g></g>)}
+      <path d={arch(560)} fill="#141418" /><path d={arch(-480)} fill="#141418" />
+    </g>
+    <Wheel cx={560} /><Wheel cx={-480} />
+    <path d={`M${560 - R - 30} ${-R - 28 - bob} A ${R + 30} ${R + 30} 0 0 1 ${560 + R + 30} ${-R - 28 - bob}`} fill="none" stroke="#26262C" strokeWidth={14} />
+    <path d={`M${-480 - R - 30} ${-R - 28 - bob} A ${R + 30} ${R + 30} 0 0 1 ${-480 + R + 30} ${-R - 28 - bob}`} fill="none" stroke="#26262C" strokeWidth={14} />
   </g>; };
 // 2018 outside: the building alight behind, the fire truck and ambulance lights flashing red / blue
-export const Street18: React.FC<{ G: number; t: number; id: string; tx?: number }> = ({ G, t, id, tx = 0 }) => { const red = 0.5 + 0.5 * sn(t * 0.32), blue = 0.5 + 0.5 * sn(t * 0.32 + Math.PI);
+export const Street18: React.FC<{ G: number; t: number; id: string; tx?: number; pitch?: number }> = ({ G, t, id, tx = 0, pitch = 0 }) => { const red = 0.5 + 0.5 * sn(t * 0.32), blue = 0.5 + 0.5 * sn(t * 0.32 + Math.PI);
   return <g>
     <defs><linearGradient id={`${id}sky`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0B1528" /><stop offset="1" stopColor="#3A2A44" /></linearGradient></defs>
     <rect x={-700} y={-900} width={2500} height={G + 900} fill={`url(#${id}sky)`} /><Stars n={20} />
@@ -214,8 +260,8 @@ export const Street18: React.FC<{ G: number; t: number; id: string; tx?: number 
     {[[-220, G - 1000], [60, G - 1000], [-220, G - 700], [60, G - 700]].map(([x, y], i) => <g key={i}><rect x={x} y={y} width={140} height={180} fill={i === 1 ? "#FF9A3A" : "#2A2E44"} stroke={ink} strokeWidth={6} />
       {i === 1 && <g transform={`translate(${x + 70} ${y + 180})`}><Flame t={t} k={0.8} w={1.1} /></g>}</g>)}
     <SmokeRoof t={t} y={G - 1300} o={0.7} c="#2A2830" n={6} />
-    <Truck x={900 + tx} G={G} t={t} />
-    <g transform={`translate(${680 + tx} ${G - 400})`}><Glow id={`${id}r`} r={700} c="#FF2A2A" o={0.45 * red} /></g>
+    <Truck x={900 + tx} G={G} t={t} dist={-tx} pitch={pitch} dir={-1} id={`${id}t`} />
+    <g transform={`translate(${385 + tx} ${G - 718})`}><Glow id={`${id}r`} r={700} c="#FF2A2A" o={0.35 * red} /></g>
     <g transform={`translate(160 ${G - 380})`}><Glow id={`${id}b`} r={700} c="#3A6AFF" o={0.45 * blue} /></g>
     <rect x={-700} y={G} width={2500} height={1200} fill="#24222C" /><path d={`M-700 ${G + 90} H1800`} stroke="#F2F2E8" strokeWidth={6} strokeDasharray="60 50" opacity={0.3} />
     <rect x={-700} y={-900} width={2500} height={3200} fill="#3A6AFF" opacity={0.06 * blue} /><rect x={-700} y={-900} width={2500} height={3200} fill="#FF2A2A" opacity={0.06 * red} />
@@ -326,15 +372,15 @@ export const Hallway: React.FC<{ G: number; t: number; id: string; smoke?: numbe
     {Array.from({ length: 5 }).map((_, i) => <path key={i} d={`M-700 ${G + 40 + i * i * 26} H1800`} stroke="#3A2C2E" strokeWidth={3} opacity={0.6} />)}
   </g>; };
 // the fire station at night: the open bay door; the truck rolls out (tx = its offset), its lights sweeping the walls
-export const Station: React.FC<{ G: number; t: number; id: string; tx?: number }> = ({ G, t, id, tx = 0 }) => { const red = 0.5 + 0.5 * sn(t * 0.32);
+export const Station: React.FC<{ G: number; t: number; id: string; tx?: number; pitch?: number }> = ({ G, t, id, tx = 0, pitch = 0 }) => { const red = 0.5 + 0.5 * sn(t * 0.32);
   return <g>
     <rect x={-700} y={-900} width={2500} height={3200} fill="#0B1528" /><Stars n={16} />
     <Bricks x={-700} y={G - 1300} w={2500} h={1300} c="#5A3A34" id={`${id}b`} />
     <rect x={-60} y={G - 760} width={1200} height={760} fill="#1A1A22" stroke={ink} strokeWidth={8} />
     <rect x={-60} y={G - 760} width={1200} height={760} fill="#FFE8B0" opacity={0.12} />
     {Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M-60 ${G - 800 - i * 22} H 1140`} stroke="#2A2A32" strokeWidth={10} />)}
-    <Truck x={200 + tx} G={G} t={t} />
-    <g transform={`translate(${-20 + tx} ${G - 400})`}><Glow id={`${id}r`} r={800} c="#FF2A2A" o={0.5 * red} /></g>
+    <Truck x={tx} G={G} t={t} dist={tx} pitch={pitch} dir={1} s={0.62} id={`${id}t`} />
+    <g transform={`translate(${tx + 320} ${G - 445})`}><Glow id={`${id}r`} r={800} c="#FF2A2A" o={0.5 * red} /></g>
     <rect x={-700} y={G} width={2500} height={1200} fill="#2A2A30" /><path d={`M-60 ${G + 6} H 1140`} stroke="#F2D24A" strokeWidth={8} opacity={0.6} />
     <rect x={-700} y={-900} width={2500} height={3200} fill="#FF2A2A" opacity={0.07 * red} />
   </g>; };

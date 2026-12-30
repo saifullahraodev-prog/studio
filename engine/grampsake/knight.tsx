@@ -2,13 +2,13 @@
 // v2 (script-v2.md): 39 shots on "X-COOL! (Instrumental Ultra Slowed)" from 0:20.204 (knight-beat.ts). Shot props: t = frames into the shot, d = length, u = t / d.
 import React from "react";
 import type { InkExpr, InkKit, InkPose } from "../stick/ink";
-import { Ink, INKC, InkHand, inkStand } from "../stick/ink";
+import { Ink, INKC, InkHand } from "../stick/ink";
 import { WDefs } from "../stick/ink-world";
-import { gait } from "../stick/motion";
-import { dr, face, Hang, nod, SEAT, tag, tk } from "./life";
+import { gait, stand } from "../stick/motion";
+import { dr as dr0, face, Hang, nod, tag, tk } from "./life";
 import { Glow, GRANDPA, KID, NameTag, SH } from "./kit";
 import { BACK_I, BEAT, COIL_I, DIP_I, DUR_S, FPS, OUT_I, SIL_I, STARTS, TODAY_I } from "./knight-beat";
-import { Armchair, Cam, cl, Flash, Home, Line, PulseCtx, sm } from "./watch-sets";
+import { Armchair, Cam as Cam0, cl, Flash, Home, Line, PulseCtx, sm } from "./watch-sets";
 import type { V2 } from "./watch-sets";
 import { Doorway, Prone } from "./skate-sets";
 import { Soft } from "./plane";
@@ -17,11 +17,26 @@ import { Axe, Bag, Beam, Blanket, CAPT_LEO, Curtain, FIRE_LEO, FireHelmet, FireR
 export type ShotP = { t: number; d: number; u: number };
 const ink = INKC.ink, sn = Math.sin;
 const G = 1500;
+const fr = (x: number) => x - Math.floor(x);
+const hashS = (id: string) => { let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 1000; return h / 97; };
+// travel that starts from rest and then keeps a steady speed (runs and drags don't slow to a stop at every cut)
+const go2 = (a: number, b: number, u: number, p = 0.25) => { const x = cl((u - a) / (b - a)), v = 1 / (1 - p / 2); return x < p ? (v * x * x) / (2 * p) : v * (x - p / 2); };
+const lin = (u: number) => cl(u);
 const pop = (u: number, at: number) => (u >= at ? Math.exp(-(u - at) * 30) : 0);
 const L2 = (a: V2, b: V2, k: number): V2 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
 // world point -> hand target in body space
 const bt = (x: number, y: number, s: number, w: V2, flip?: boolean): V2 => [((flip ? -1 : 1) * (w[0] - x)) / s - 6, (w[1] - y) / s + 4];
 type Grip = "rest" | "open" | "fist" | "pinch" | "hold" | "point" | "thumb" | "none";
+// v2.1 (owner: "too motionless"): every body breathes and shifts its weight visibly, hands never park, eyes keep looking,
+// and the camera keeps travelling through the cut (near-linear moves, no ease-to-a-stop at both ends of every shot)
+const inkStand = (t: number, ph = 0, base: InkPose = {}): InkPose => { const br = 2.6 * sn(t * 0.034 + ph * 2.1);  // a slow breath (~3 s)
+  return stand(t, ph, { ...base, hipY: (base.hipY ?? 0) + 3 + br, tilt: (base.tilt ?? 0) - 0.8 * br }, 1.9, 0.62) as InkPose; };
+const SEAT = (t: number, o: InkPose = {}): InkPose => ({ ...inkStand(t, 0.4, { lean: 10, tilt: 4, hipY: -43, ...o }), footR: [78, 0], footL: [64, -2], tR: [84, -116], tL: [74, -110], ...o });
+const dr = (p: V2, t: number, ph = 0, a = 6): V2 => dr0(p, t, ph, Math.max(a, 5) * 1.4);
+// eyes: a slow drift plus a small quick re-fixation every ~1.6 s (people never stare frozen)
+const eyes = (l: V2, t: number, ph = 0): V2 => { const n = Math.floor(t / 97 + ph), f = t / 97 + ph - n, j = sm(0, 0.08, f), r = (k: number) => fr(Math.sin(k * 12.9898 + ph * 78.233) * 43758.5453) - 0.5;
+  const a: V2 = [r(n) * 3, r(n + 0.5) * 2], b: V2 = [r(n + 1) * 3, r(n + 1.5) * 2]; return [l[0] + a[0] + (b[0] - a[0]) * j + 0.8 * sn(t * 0.05 + ph), l[1] + a[1] + (b[1] - a[1]) * j]; };
+const Cam: typeof Cam0 = (p) => <Cam0 ease={0.3} hand={1.5} {...p} />;
 const KNEEL = (t: number, ph = 0, o: InkPose = {}): InkPose => ({ ...inkStand(t, ph, { lean: 8, hipY: -78, ...o }), footR: [74, 0], footL: [-34, -2], ...o });
 const run = (dist: number, s: number): InkPose => gait(Math.abs(dist) / s, { run: true }) as InkPose;
 const walk = (dist: number, s: number): InkPose => gait(Math.abs(dist) / s, {}) as InkPose;
@@ -30,7 +45,7 @@ type ManP = { id: string; x: number; y?: number; s?: number; t: number; kit: Ink
   look?: V2; hold?: React.ReactNode; mid?: React.ReactNode; talk?: number; blink?: number; headProp?: React.ReactNode; shadow?: boolean };
 const Man: React.FC<ManP> = ({ id, x, y = G, s = 1.3, t, kit, keys, ph = 0, flip, pose, tR, tL, gripR = "rest", gripL = "rest", look = [6, 0], hold, mid, talk = 0, blink = 0, headProp, shadow }) => {
   const P = pose ?? inkStand(t, ph, { lean: 3 });
-  return <Ink id={id} x={x} y={y} s={s} t={t} flip={flip} kit={kit} pose={{ ...P, tR: tR ?? P.tR ?? dr([30, -150], t, ph, 3), tL: tL ?? P.tL ?? dr([14, -144], t, ph + 1, 3) }} {...face(t, keys, ph)} look={look}
+  return <Ink id={id} x={x} y={y} s={s} t={t} flip={flip} kit={kit} pose={{ ...P, tR: tR ?? P.tR ?? dr([30, -150], t, ph, 3), tL: tL ?? P.tL ?? dr([14, -144], t, ph + 1, 3) }} {...face(t, keys, ph)} look={eyes(look, t, ph + hashS(id))}
     gripR={gripR} gripL={gripL} hold={hold} mid={mid} talk={talk} blink={blink} headProp={headProp} shadow={shadow} />; };
 
 // close-up arms and hands (sleeve from off screen; wrist w; fingers along angle a)
@@ -92,8 +107,7 @@ const A1: React.FC<ShotP> = ({ t, u }) => { const b = pop(u, 0.04), wx = 830, wy
       {Array.from({ length: 14 }).map((_, i) => { const vx = (fr(i * 0.37) - 0.5) * 520, vy = -120 - 200 * fr(i * 0.61), x = wx + vx * q, y = wy + vy * q + 1500 * q * q, r = 30 * fr(i * 0.53) + 200 * q * (i % 2 ? 1 : -1);
         return <path key={i} d={`M0 -${10 + 8 * (i % 3)} L ${8 + (i % 4) * 3} 8 L -9 6 Z`} transform={`translate(${x} ${y}) rotate(${r})`} fill="#CFE4F4" opacity={0.85} stroke="#5A7A9A" strokeWidth={1.5} />; })}
     </Cam><Flash k={0.45 * b} /><Line u={u} at={0} y={330} lines={["1968"]} s={0.85} c={SH.amberHi} /></g>; };
-const fr = (x: number) => x - Math.floor(x);
-const A2: React.FC<ShotP> = ({ t, u, d }) => { const r1 = sm(0, 1, u), r2 = sm(0, 1, cl(u + 0.3)), cg = (ph: number) => Math.abs(sn(t * 0.3 + ph)) * 0.7;
+const A2: React.FC<ShotP> = ({ t, u, d }) => { const r1 = lin(u), r2 = lin(u + 0.3), cg = (ph: number) => Math.abs(sn(t * 0.3 + ph)) * 0.7;
   return <g><Cam u={u} t={t} k={[[0, 600, 1100, 0.95], [1, 520, 1130, 1.02]]} jolt={0.15} bg={<Street G={G} t={t} id="a2" />}>
       <Man id="a2c" x={600 - 520 * r1} y={G + 40 + 220 * r1} s={1.05 + 0.4 * r1} t={t} flip kit={NEIGH_C} keys={[[0, "alarm"]]} pose={run(520 * r1 + 200, 1.2)} look={[6, -2]} ph={1} />
       <Man id="a2b" x={560 + 430 * r2} y={G + 20 + 180 * r2} s={1.0 + 0.3 * r2} t={t} kit={NEIGH_B} keys={[[0, "alarm"]]} pose={run(430 * r2 + 300, 1.1)} look={[6, -2]} ph={2} />
@@ -108,7 +122,7 @@ const A3: React.FC<ShotP> = ({ t, u, d }) => { const sx = 690, ss = 1.3, mx = 46
         tL={dr([-110, -392], t, 1, 6)} gripL="point" talk={tk(u, t, 0.05, 1.02)} look={[6, -3]} />
     </Cam><Line u={u} at={0.05} y={330} lines={["MY BOY...", "HE'S STILL IN THERE."]} who="MOTHER" /></g>; };
 // Sam lets the bag go (apples roll) and sprints for the doorway
-const A4: React.FC<ShotP> = ({ t, u, d }) => { const s = 1.3, go = sm(0.12, 1, u), x = 180 + 560 * go, drop = sm(0, 0.22, u), hand: V2 = [44, -134], bx0 = 180 + 6 + 44 * s;
+const A4: React.FC<ShotP> = ({ t, u, d }) => { const s = 1.3, go = go2(0.12, 1, u), x = 180 + 560 * go, drop = sm(0, 0.22, u), hand: V2 = [44, -134], bx0 = 180 + 6 + 44 * s;
   const p = go > 0.01 ? run(560 * go, s) : inkStand(t, 0, { lean: 10 });
   return <g><Cam u={u} t={t} k={[[0, 380, 1180, 1.1], [1, 640, 1150, 1.18]]} jolt={0.2} bg={<Street G={G} t={t} id="a4" bx={480} />}>
       {drop < 1 ? <Hang x={180} y={G} s={s} tR={hand}><g transform={`translate(0 ${150 * drop * drop}) rotate(${40 * drop})`}><Bag s={0.9} /></g></Hang>
@@ -118,7 +132,7 @@ const A4: React.FC<ShotP> = ({ t, u, d }) => { const s = 1.3, go = sm(0.12, 1, u
     </Cam><NameTag x={420} y={760} label="SAM, 20" o={tag(u, 0.05)} s={1.15} /><Line u={u} at={0} y={330} lines={["MY BOY...", "HE'S STILL IN THERE."]} who="MOTHER" /></g>; };
 
 // ===================== montage B: inside =====================
-const B1: React.FC<ShotP> = ({ t, u }) => { const s = 1.3, x = 900 - 420 * sm(0, 1, u), y = stairY(x, G), rail: V2 = [x + 50, stairY(x + 50, G) - 230];
+const B1: React.FC<ShotP> = ({ t, u }) => { const s = 1.3, x = 900 - 420 * lin(u), y = stairY(x, G), rail: V2 = [x + 50, stairY(x + 50, G) - 230];
   return <g><Cam u={u} t={t} k={[[0, 820, y - 140, 1.15], [1, 560, stairY(560, G) - 140, 1.15]]} jolt={0.15} bg={<Stairs G={G} t={t} id="b1" />}>
       <Man id="sam_b1" x={x} y={y} s={s} t={t} flip kit={SAM} keys={[[0, "resolve"]]} pose={{ ...run(420 * u + 30, s * 0.9), lean: 22, tilt: 8 }} tR={bt(x, y, s, rail, true)} gripR="hold" look={[6, -5]} />
     </Cam><FireWash t={t} id="b1w" k={0.35} /><Line u={u} at={-1} out={0.42} y={330} lines={["MY BOY...", "HE'S STILL IN THERE."]} who="MOTHER" /></g>; };
@@ -137,7 +151,7 @@ const B3: React.FC<ShotP> = ({ t, u, d }) => { const sx = 300, ss = 1.35, reach 
       <Man id="sam_b3" x={sx} s={ss} t={t} kit={SAM} keys={[[0, "resolve"], [0.5 * d, "solemn"]]} pose={KNEEL(t, 0, { lean: 28 - 10 * pull })} tR={L2(dr([40, -160], t, 0, 3), bt(sx, G, ss, back), reach)} gripR={reach > 0.6 ? "hold" : "open"} tL={L2(dr([20, -150], t, 1, 3), bt(sx, G, ss, [lx - 20, G - 70]), pull)} gripL="hold" look={[6, 4]} headProp={SOOT} />
     </Cam><FgFire t={t} y={G + 400} seed={2} /></g>; };
 // the beam comes down where they just were
-const B4: React.FC<ShotP> = ({ t, u, d }) => { const s = 1.35, x = 880 - 560 * sm(0, 1, u), bm = 0.1 + u * 1.15, hit = pop(bm, 0.55);
+const B4: React.FC<ShotP> = ({ t, u, d }) => { const s = 1.35, x = 880 - 560 * lin(u), bm = 0.1 + u * 1.15, hit = pop(bm, 0.55);
   return <g><Cam u={u} t={t} k={[[0, 740, 1160, 1.05], [1, 460, 1170, 1.1]]} jolt={1.3 * hit + 0.15} bg={<FireRoom G={G} t={t} id="b4" beam={bm} bx={720} />}>
       <Man id="sam_b4" x={x} s={s} t={t} flip kit={SAM} keys={[[0, "resolve"]]} pose={run(560 * u + 60, s)} tR={CR_R} tL={CR_L} gripR="hold" gripL="hold" look={[6, -1]} headProp={SOOT}
         mid={<Carry t={t} id="leo_b4" kit={LEO_KID} keys={[[0, "worried"]]} at={[60, -204]} s={0.56} wrap soot look={[3, -6]} hold={<TinKnight s={0.9} melt={0} />} />} />
@@ -147,7 +161,7 @@ const B5: React.FC<ShotP> = ({ t, u, d }) => { const out = sm(0, 0.55, u), fall 
   return <g><Cam u={u} t={t} k={[[0, 560, 1160, 0.9], [1, 540, 1260, 1.0]]} jolt={0.9 * pop(u, 0.3) + 0.1} bg={<Street G={G} t={t} id="b5" fall={fall} />}>
       <Man id="b5a" x={130} y={G + 240} s={1.35} t={t} kit={NEIGH_A} keys={[[0, "worried"], [0.65 * d, "relief"]]} pose={inkStand(t, 1, { lean: 6 })} tR={cheer > 0.5 ? dr([96, -312], t, 1, 6) : undefined} tL={cheer > 0.5 ? dr([-90, -316], t, 2, 6) : undefined} look={[6, -2]} ph={1} />
       <Man id="b5c" x={1000} y={G + 230} s={1.3} t={t} flip kit={NEIGH_C} keys={[[0, "alarm"], [0.65 * d, "relief"]]} pose={inkStand(t, 2, { lean: 6 })} tR={cheer > 0.5 ? dr([96, -312], t, 2, 6) : undefined} tL={cheer > 0.5 ? dr([-90, -316], t, 3, 6) : undefined} look={[-6, -2]} ph={2} />
-      <Man id="sam_b5" x={x} y={y} s={s} t={t} kit={SAM} keys={[[0, "resolve"], [0.6 * d, "relief"]]} pose={out < 1 ? run(160 * out + 40, s * 0.5) : inkStand(t, 0, { lean: 8 })} tR={CR_R} tL={CR_L} gripR="hold" gripL="hold" look={[6, 2]} headProp={SOOT}
+      <Man id="sam_b5" x={x} y={y} s={s} t={t} flip kit={SAM} keys={[[0, "resolve"], [0.6 * d, "relief"]]} pose={out < 1 ? run(160 * out + 40, s * 0.5) : inkStand(t, 0, { lean: 8 })} tR={CR_R} tL={CR_L} gripR="hold" gripL="hold" look={[6, 2]} headProp={SOOT}
         mid={<Carry t={t} id="leo_b5" kit={LEO_KID} keys={[[0, "worried"], [0.7 * d, "relief"]]} at={[60, -204]} s={0.56} wrap soot look={[3, -6]} hold={<TinKnight s={0.9} />} />} />
       <Sparks t={t * 2} x0={300} x1={900} y={G} h={700} n={16} k={fall} />
     </Cam><Flash k={0.3 * pop(u, 0.3)} /></g>; };
@@ -158,7 +172,7 @@ const SX = 700, SS = 1.3, LXG = 420, LS = 1.15, MX = 210;
 const D1: React.FC<ShotP> = ({ t, u, d }) => { const set = sm(0, 0.4, u), cough = sm(0.45, 0.55, u) * (1 - sm(0.9, 1, u)), cg = Math.abs(sn(t * 0.35)) * cough, run1 = sm(0.1, 0.65, u), mx = -180 + (MX + 180) * run1;
   const shoulder: V2 = [LXG + 30 * LS, G - 236 * LS];
   return <g><Cam u={u} t={t} k={[[0, 520, 1210, 1.4], [1, 520, 1200, 1.5]]} bg={<Street G={G} t={t} id="d1" bx={-260} fire={0.6} />}>
-      <Man id="mo_d1" x={mx} s={1.25} t={t} kit={MOTHER} keys={[[0, "alarm"], [0.7 * d, "moved"]]} pose={run1 < 1 ? run(MX + 180 * run1 + 180, 1.25) : KNEEL(t, 1, { lean: 16 })} tR={run1 >= 1 ? bt(MX, G, 1.25, [LXG - 34, G - 190]) : undefined} gripR="open" look={[6, -2]} ph={1} />
+      <Man id="mo_d1" x={mx} s={1.25} t={t} kit={MOTHER} keys={[[0, "alarm"], [0.7 * d, "moved"]]} pose={run1 < 1 ? run((MX + 180) * run1 + 180, 1.25) : KNEEL(t, 1, { lean: 16 })} tR={run1 >= 1 ? bt(MX, G, 1.25, [LXG - 34, G - 190]) : undefined} gripR="open" look={[6, -2]} ph={1} />
       <Man id="leo_d1" x={LXG} s={LS} t={t} kit={LEO_KID} keys={[[0, "worried"], [0.6 * d, "solemn"]]} pose={inkStand(t, 2, { lean: 6, tilt: -4 })} tR={dr([44, -150], t, 2, 2)} gripR="fist" hold={<TinKnight s={0.62} />} look={[6, -3]} headProp={SOOT} ph={2} />
       <Man id="sam_d1" x={SX} s={SS} t={t} flip kit={SAM} keys={[[0, "solemn"], [0.45 * d, "pain"], [0.9 * d, "relief"]]} pose={KNEEL(t, 0, { lean: 14 + 10 * cg, tilt: 6 * cg })} tR={L2(bt(SX, G, SS, shoulder, true), dr([40, -150], t, 0, 3), set)} gripR={set < 0.5 ? "hold" : "rest"} tL={L2(bt(SX, G, SS, [shoulder[0] + 10, shoulder[1] + 30], true), [40, -200], sm(0.4, 0.55, u))} gripL="fist" talk={cg} look={[-6, 4]} headProp={SOOT} />
     </Cam></g>; };
@@ -252,9 +266,13 @@ const N1: React.FC<ShotP> = ({ t, u, d }) => { const nx = 250, ns = 1.35;
   return <g><Cam u={u} t={t} k={[[0, 420, 1150, 1.25], [1, 460, 1140, 1.35]]} bg={<Hallway G={G} t={t} id="n1" smoke={0.8} />}>
       <Man id="ng_n1" x={nx} s={ns} t={t} kit={NEIGH_B} keys={[[0, "alarm"], [0.3 * d, "worried"]]} pose={inkStand(t, 1, { lean: 6 })} tR={[-52, -318]} gripR="hold" hold={<g transform="rotate(40)"><Phone s={1.2} /></g>} tL={dr([40, -170], t, 1, 3)} gripL="fist" talk={tk(u, t, 0.02, 1.02)} look={[6, 2]} />
     </Cam><Line u={u} at={0.02} y={330} lines={["FIRE. APARTMENT 3B.", "THERE'S AN OLD MAN IN THERE."]} s={0.85} who="NEIGHBOUR" /></g>; };
-const N2: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 520, 1150, 0.8], [1, 600, 1150, 0.86]]} jolt={0.15} bg={<Station G={G} t={t} id="n2" tx={-300 + 700 * sm(0, 1, u)} />}><g /></Cam><Line u={u} at={-1} y={330} lines={["FIRE. APARTMENT 3B.", "THERE'S AN OLD MAN IN THERE."]} s={0.85} who="NEIGHBOUR" /></g>;
-const N3: React.FC<ShotP> = ({ t, u }) => { const e = sm(0, 0.7, u), k = pop(u, 0.7);
-  return <g><Cam u={u} t={t} k={[[0, 560, 1150, 0.95], [1, 580, 1160, 1.0]]} jolt={0.8 * k + 0.1} bg={<Street18 G={G} t={t} id="n3" tx={800 * (1 - e)} />}><g /></Cam><Line u={u} at={-1} y={330} lines={["FIRE. APARTMENT 3B.", "THERE'S AN OLD MAN IN THERE."]} s={0.85} who="NEIGHBOUR" /></g>; };
+// the bell: the engine rolls out of the bay, pulling away (it squats on its rear wheels, then levels), the wheels turning with the road
+const N2: React.FC<ShotP> = ({ t, u }) => { const k = Math.pow(u, 1.7), tx = 540 + 900 * k, pitch = -0.9 * sm(0, 0.25, u) * (1 - sm(0.5, 0.9, u));
+  return <g><Cam u={u} t={t} k={[[0, 560, 1170, 0.86], [1, 760, 1160, 0.9]]} jolt={0.12} bg={<Station G={G} t={t} id="n2" tx={tx} pitch={pitch} />}><g /></Cam><Line u={u} at={-1} y={330} lines={["FIRE. APARTMENT 3B.", "THERE'S AN OLD MAN IN THERE."]} s={0.85} who="NEIGHBOUR" /></g>; };
+// it arrives: braking hard (the nose dips, then rocks back as it stops)
+const N3: React.FC<ShotP> = ({ t, u }) => { const k = cl(u / 0.72), e = 1 - Math.pow(1 - k, 2.2), q = u - 0.72;
+  const pitch = k < 1 ? 1.4 * sm(0.4, 1, k) : 1.4 * Math.exp(-q * 16) * Math.cos(q * 42);
+  return <g><Cam u={u} t={t} k={[[0, 760, 1020, 0.62], [1, 640, 1060, 0.68]]} jolt={0.5 * pop(u, 0.72) + 0.1} bg={<Street18 G={G} t={t} id="n3" tx={1100 * (1 - e)} pitch={pitch} />}><g /></Cam><Line u={u} at={-1} y={330} lines={["FIRE. APARTMENT 3B.", "THERE'S AN OLD MAN IN THERE."]} s={0.85} who="NEIGHBOUR" /></g>; };
 // Leo (46) pulls his helmet on and looks up at the window
 const N4: React.FC<ShotP> = ({ t, u, d }) => { const lx = 600, ls = 1.75, land = sm(0.1, 0.5, u), on = land >= 1, hy = -470 + 110 * land;
   return <g><Cam u={u} t={t} k={[[0, 560, 1080, 1.45], [1, 560, 1060, 1.55]]} bg={<Street18 G={G} t={t} id="n4" />}>
@@ -271,7 +289,7 @@ const R1: React.FC<ShotP> = ({ t, u, d }) => { const burst = u >= 0.36, step = s
       <Room t={t} drift={20} burn={1} alarm={blinkOn(t)} />
       {burst && <g transform={`translate(1310 ${G - 300})`}><Glow id="r1b" r={700} c="#FFB040" o={0.5} /></g>}
       {blade && <g transform={`translate(${FL.door + 150} ${G - 420}) rotate(-80) scale(1.1)`}><g transform="translate(0 150)"><Axe /></g></g>}
-      {step > 0 && <Man id="fl_r1" x={fx} y={G - 24} s={fs} t={t} flip kit={FIRE_LEO} keys={[[0, "resolve"]]} pose={walk(140 * step + 10, fs)} tR={[26, -136]} gripR="fist" hold={<g transform="rotate(90)"><Axe s={1.0} /></g>} look={[6, 3]} headProp={<FireHelmet />} />}
+      {step > 0 && <Man id="fl_r1" x={fx} y={G - 24} s={fs} t={t} flip kit={FIRE_LEO} keys={[[0, "resolve"]]} pose={walk(120 * step + 10, fs)} tR={[26, -136]} gripR="fist" hold={<g transform="rotate(90)"><Axe s={1.0} /></g>} look={[6, 3]} headProp={<FireHelmet />} />}
       <Prone id="os_r1" x={FALL_X} y={G} s={OS} t={t} kit={OLD_SAM} keys={[[0, "exhausted"]]} reach={0.5} up={8} skates="none" gripR="hold" hold={<g transform="translate(0 30)"><TinKnight s={0.55} /></g>} />
       <Debris u={u} at={0.36} x={1300} y={G - 380} />
       <SmokeRoof t={t * 3} y={900} o={0.5} c="#2E2A30" n={8} />
@@ -286,11 +304,11 @@ const R2: React.FC<ShotP> = ({ t, u, d }) => { const fs = 1.5, fx = 1290 - 60 * 
       <Beam p={hw} a={a} L={900} w={12} o={0.6} id="r2b" />
     </Cam><Line u={u} at={0.1} y={330} lines={["FIRE BRIGADE.", "CAN YOU HEAR ME?"]} who="LEO" /></g>; };
 // he finds him, checks his breathing, hooks him under the arms and drags him back toward the door
-const R3: React.FC<ShotP> = ({ t, u, d }) => { const fs = 1.5, drag = sm(0.55, 1, u), dx = 300 * drag, px = FALL_X + dx, head: V2 = [px + 440, G - 60];
+const R3: React.FC<ShotP> = ({ t, u, d }) => { const fs = 1.5, drag = go2(0.55, 1, u), dx = 300 * drag, px = FALL_X + dx, head: V2 = [px + 440, G - 60];
   const kneel = u < 0.5, lx = kneel ? head[0] + 120 : head[0] + 140 + 10 * sn(t * 0.2), check = sm(0.1, 0.3, u) * (1 - sm(0.4, 0.5, u));
   return <g><Cam u={u} t={t} k={[[0, 1050, 1200, 1.2], [1, 1250, 1200, 1.2]]} bg={<Flat G={G} t={t} id="r3" dx={FL.door} smoke={1} burn={1} door={1} />}>
       <Room t={t} drift={20} burn={1} alarm={blinkOn(t)} />
-      <Man id="fl_r3" x={lx} y={G - 24} s={fs} t={t} flip kit={FIRE_LEO} keys={[[0, "resolve"], [0.5 * d, "solemn"]]} pose={kneel ? KNEEL(t, 0, { lean: 30 }) : { ...walk(300 * drag + 20, fs), lean: -6, hipY: -40 }}
+      <Man id="fl_r3" x={lx} y={G - 24} s={fs} t={t} flip kit={FIRE_LEO} keys={[[0, "resolve"], [0.5 * d, "solemn"]]} pose={kneel ? KNEEL(t, 0, { lean: 30 }) : { ...(gait(-(300 * drag) / fs, { step: 70 }) as InkPose), lean: -8, hipY: -40 }}
         tR={kneel ? L2(dr([40, -150], t, 0, 3), bt(lx, G, fs, [head[0] - 70, G - 70], true), check) : bt(lx, G, fs, [head[0] - 40, G - 90], true)} gripR={kneel ? "open" : "fist"}
         tL={kneel ? [60, -120] : bt(lx, G, fs, [head[0] - 10, G - 100], true)} gripL={kneel ? "hold" : "fist"} hold={kneel ? <Torch s={1.1} /> : undefined} look={[6, 6]} headProp={<FireHelmet />} />
       <Prone id="os_r3" x={px} y={G} s={1.35} t={t} kit={OLD_SAM} keys={[[0, "exhausted"]]} reach={0.5 - 0.3 * drag} up={8 + 18 * drag} skates="none" gripR="hold" hold={u < 0.9 ? <g transform="translate(0 30)"><TinKnight s={0.55} /></g> : undefined} />
@@ -326,10 +344,10 @@ const Q2: React.FC<ShotP> = ({ t, u }) => { const sw: V2 = [430 + 4 * sn(t * 0.0
     </Push><Line u={u} at={0.5} y={330} lines={["I'VE GOT YOU."]} who="LEO" s={0.9} /></g>; };
 
 // ===================== the beat back: out =====================
-const O1: React.FC<ShotP> = ({ t, u, d }) => { const fs = 1.5, go = sm(0, 1, u), lx = 560 + 520 * go, head: V2 = [lx - 140, G - 60], px = head[0] - 440;
+const O1: React.FC<ShotP> = ({ t, u, d }) => { const fs = 1.5, go = lin(u), lx = 560 + 520 * go, head: V2 = [lx - 140, G - 60], px = head[0] - 440;
   return <g><Cam u={u} t={t} k={[[0, 560, 1180, 1.05], [1, 820, 1180, 1.1]]} jolt={0.2} bg={<Hallway G={G} t={t} id="o1" broken={1} smoke={1} x={420} />}>
       <Man id="ng_o1" x={60} s={1.25} t={t} kit={NEIGH_B} keys={[[0, "worried"]]} pose={inkStand(t, 1, { lean: 4 })} tR={dr([40, -160], t, 1, 3)} gripR="hold" hold={<Phone s={1.1} />} look={[6, 2]} />
-      <Man id="fl_o1" x={lx} y={G - 24} s={fs} t={t} flip kit={FIRE_LEO} keys={[[0, "resolve"]]} pose={{ ...walk(520 * go + 20, fs), lean: -6, hipY: -40 }} tR={bt(lx, G, fs, [head[0] + 30, G - 90], true)} gripR="fist" tL={bt(lx, G, fs, [head[0] + 60, G - 100], true)} gripL="fist" look={[6, 6]} headProp={<FireHelmet />} />
+      <Man id="fl_o1" x={lx} y={G - 24} s={fs} t={t} flip kit={FIRE_LEO} keys={[[0, "resolve"]]} pose={{ ...(gait(-(520 * go) / fs, { step: 70 }) as InkPose), lean: -8, hipY: -40 }} tR={bt(lx, G, fs, [head[0] + 30, G - 90], true)} gripR="fist" tL={bt(lx, G, fs, [head[0] + 60, G - 100], true)} gripL="fist" look={[6, 6]} headProp={<FireHelmet />} />
       <Prone id="os_o1" x={px} y={G} s={1.35} t={t} kit={OLD_SAM} keys={[[0, "exhausted"]]} reach={0.2} up={26} skates="none" gripR="hold" hold={<g transform="translate(0 30)"><TinKnight s={0.55} /></g>} />
       <FgFire t={t} y={G + 420} seed={4} />
     </Cam></g>; };
