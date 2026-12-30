@@ -1,6 +1,6 @@
 # Grampsake Short #8: "He Ran Into The Fire... Twice 🔥🛡️"
 
-Status: **Script v1 APPROVED by owner 2026-12-30 ("Approve, make stills")**; stills v2 (owner 2026-12-30: more natural scenes and motion, mature serious faces; shot 13 restaged as a supported walk) waiting for the owner's OK (story picked by the owner 2026-12-30: "A: The Tin Knight"; brief: a
+Status: **Script v1 APPROVED by owner 2026-12-30 ("Approve, make stills")**; stills v2 APPROVED ("Stills OK, continue"; owner 2026-12-30 asked for natural scenes and motion, mature serious faces; shot 13 restaged as a supported walk); v1 render waiting for the owner's OK (story picked by the owner 2026-12-30: "A: The Tin Knight"; brief: a
 dopamine-hit, unique story with brave chivalry and a twisting hook, cut to the owner's song "X-COOL! (Instrumental Ultra Slowed)",
 from 0:20 to at most 0:55).
 Type: **STORY**, made up (no real people, no real fire, no named city or fire brigade). Background: a generic city, 1968 and 2018.
