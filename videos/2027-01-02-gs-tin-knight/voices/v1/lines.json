@@ -1,0 +1,70 @@
+[
+ {
+  "name": "01-kid",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "Grandpa... why is his shield melted?",
+  "stability": 0.5,
+  "style": 0.3,
+  "speed": 1.2,
+  "note": "Jessica +3 semitones (the channel's kid)"
+ },
+ {
+  "name": "02-grandpa",
+  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "text": "Because he walked into fire... twice.",
+  "stability": 0.55,
+  "style": 0.3,
+  "speed": 1.1
+ },
+ {
+  "name": "03-mother",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "My boy is still in there!",
+  "stability": 0.35,
+  "style": 0.6,
+  "speed": 1.15,
+  "note": "Sarah = the mother, frightened"
+ },
+ {
+  "name": "08-leo",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "You're a real knight.",
+  "stability": 0.55,
+  "style": 0.3,
+  "speed": 1.0,
+  "note": "Jessica +4 semitones = little Leo (6), quiet and sincere"
+ },
+ {
+  "name": "15-leo",
+  "voice": "nPczCjzI2devNBz1zQrb",
+  "text": "My turn... Sir Knight.",
+  "stability": 0.6,
+  "style": 0.25,
+  "speed": 1.0,
+  "note": "Brian = grown Leo, firefighter, warm and steady"
+ },
+ {
+  "name": "18-grandpa",
+  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "text": "I saved him once... he never stopped saving people.",
+  "stability": 0.55,
+  "style": 0.25,
+  "speed": 1.12
+ },
+ {
+  "name": "19-kid",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "Uncle Leo!",
+  "stability": 0.45,
+  "style": 0.45,
+  "speed": 1.05
+ },
+ {
+  "name": "20-grandpa",
+  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "text": "Be someone's knight.",
+  "stability": 0.6,
+  "style": 0.25,
+  "speed": 0.95
+ }
+]

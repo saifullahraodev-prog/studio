@@ -3,68 +3,117 @@
   "name": "01-kid",
   "voice": "cgSgspJ2msm6clMCkdW9",
   "text": "Grandpa... why is his shield melted?",
-  "stability": 0.5,
-  "style": 0.3,
-  "speed": 1.2,
-  "note": "Jessica +3 semitones (the channel's kid)"
+  "stability": 0.45,
+  "style": 0.25,
+  "speed": 1.05,
+  "note": "kid: hushed, curious, held breath after Grandpa (+3 st)"
  },
  {
   "name": "02-grandpa",
   "voice": "JBFqnCBsd6RMkjVDRZzb",
   "text": "Because he walked into fire... twice.",
-  "stability": 0.55,
-  "style": 0.3,
-  "speed": 1.1
+  "stability": 0.6,
+  "style": 0.2,
+  "speed": 1.0,
+  "note": "warm, quiet; pause before twice, nearly a whisper"
  },
  {
-  "name": "03-mother",
+  "name": "05-mother",
   "voice": "EXAVITQu4vr4xnSDxMaL",
-  "text": "My boy is still in there!",
-  "stability": 0.35,
-  "style": 0.6,
-  "speed": 1.15,
-  "note": "Sarah = the mother, frightened"
+  "text": "My boy... he's still in there.",
+  "stability": 0.3,
+  "style": 0.55,
+  "speed": 1.1,
+  "note": "strained, cracked, held down, not a scream"
  },
  {
-  "name": "08-leo",
+  "name": "13-leo",
   "voice": "cgSgspJ2msm6clMCkdW9",
   "text": "You're a real knight.",
-  "stability": 0.55,
-  "style": 0.3,
-  "speed": 1.0,
-  "note": "Jessica +4 semitones = little Leo (6), quiet and sincere"
+  "stability": 0.6,
+  "style": 0.2,
+  "speed": 0.95,
+  "note": "little Leo (+4 st): small and sure, even"
  },
  {
-  "name": "15-leo",
+  "name": "22-neighbour",
+  "voice": "XrExE9yKIg1WjnnlVkGX",
+  "text": "Fire. Apartment three-B. There's an old man in there.",
+  "stability": 0.5,
+  "style": 0.2,
+  "speed": 1.15,
+  "note": "low, urgent, clipped, on the phone, no shouting"
+ },
+ {
+  "name": "25-captain",
+  "voice": "pNInz6obpgDQGcFmaJgB",
+  "text": "Three-B. One inside. Go.",
+  "stability": 0.75,
+  "style": 0.05,
+  "speed": 1.0,
+  "note": "flat, certain, radio"
+ },
+ {
+  "name": "27-leo",
+  "voice": "nPczCjzI2devNBz1zQrb",
+  "text": "Fire brigade. Can you hear me?",
+  "stability": 0.55,
+  "style": 0.25,
+  "speed": 1.0,
+  "note": "firm, controlled, mid level, searching"
+ },
+ {
+  "name": "31-leo",
+  "voice": "nPczCjzI2devNBz1zQrb",
+  "text": "I've got you.",
+  "stability": 0.5,
+  "style": 0.35,
+  "speed": 0.85,
+  "note": "near-whisper, slow, breath catches"
+ },
+ {
+  "name": "34-leo",
   "voice": "nPczCjzI2devNBz1zQrb",
   "text": "My turn... Sir Knight.",
-  "stability": 0.6,
-  "style": 0.25,
-  "speed": 1.0,
-  "note": "Brian = grown Leo, firefighter, warm and steady"
- },
- {
-  "name": "18-grandpa",
-  "voice": "JBFqnCBsd6RMkjVDRZzb",
-  "text": "I saved him once... he never stopped saving people.",
   "stability": 0.55,
-  "style": 0.25,
-  "speed": 1.12
+  "style": 0.3,
+  "speed": 0.95,
+  "note": "warm, quiet, half-smile, pause after turn"
  },
  {
-  "name": "19-kid",
+  "name": "35-kid",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "So the boy... was the fireman?",
+  "stability": 0.45,
+  "style": 0.3,
+  "speed": 1.05,
+  "note": "kid: hushed wonder (+3 st)"
+ },
+ {
+  "name": "36-kid",
   "voice": "cgSgspJ2msm6clMCkdW9",
   "text": "Uncle Leo!",
   "stability": 0.45,
-  "style": 0.45,
-  "speed": 1.05
+  "style": 0.35,
+  "speed": 1.0,
+  "note": "kid: bright, warm, not loud (+3 st)"
  },
  {
-  "name": "20-grandpa",
-  "voice": "JBFqnCBsd6RMkjVDRZzb",
-  "text": "Be someone's knight.",
+  "name": "37-leo",
+  "voice": "nPczCjzI2devNBz1zQrb",
+  "text": "Same day every year, Sir Knight.",
   "stability": 0.6,
   "style": 0.25,
-  "speed": 0.95
+  "speed": 0.95,
+  "note": "older Leo: warm, low, unhurried"
+ },
+ {
+  "name": "38-grandpa",
+  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "text": "Be someone's knight.",
+  "stability": 0.65,
+  "style": 0.15,
+  "speed": 0.9,
+  "note": "quiet, flat, certain, each word placed"
  }
 ]

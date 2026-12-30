@@ -74,6 +74,11 @@ Source: BigSoundBank (recordings by Joseph Sardin), https://bigsoundbank.com/lic
 | wooden-chair-falling-on-carpet_s0516.ogg | https://bigsoundbank.com/wooden-chair-falling-on-carpet-s0516.html | 28 s |
 | vehicle-siren_s2731.ogg | https://bigsoundbank.com/vehicle-siren-s2731.html | 1:37 |
 | man-cough-1_s0488.ogg | https://bigsoundbank.com/man-cough-s0488.html | 7 s |
+| glass-burst_s0148.ogg | https://bigsoundbank.com/glass-burst-s0148.html | 2 s |
+| smoke-detector-alarm_s0800.ogg | https://bigsoundbank.com/smoke-detector-alarm-s0800.html | 12 s |
+| french-dial-tone-call_s0767.ogg | https://bigsoundbank.com/french-dial-tone-call-s0767.html | - |
+| truck-engine-2_s1443.ogg | https://bigsoundbank.com/truck-engine-2-s1443.html | 1:04 |
+| industrial-doorbell-3_s1923.ogg | https://bigsoundbank.com/industrial-doorbell-3-s1923.html | 8 s |
 Optional credit line for descriptions: "Some sound effects: BigSoundBank.com (CC0)".
 
 ## How We Ended Up: YouTube Audio Library music (downloaded 2026-11-15)
@@ -119,5 +124,5 @@ Owner-approved 2026-12-15. Licence summary: https://pixabay.com/service/license-
 | `music/ilyhiryu - smezir_2 (Slowed).mp3`: smezir_2 (Slowed) / ilyhiryu (a slowed edit of a released track, supplied by the owner 2026-12-29; a Content ID claim is possible if baked in) | owner's file | 4:00 | Grampsake Short #7 (The Victory Cup), song 0:03.03-0:58.04; also rendered SFX-only |
 | `music/HARDX, NX!ZE, HRXSTAL - ELECTROSOULS.mp3`: ELECTROSOULS / HARDX, NX!ZE, HRXSTAL (supplied by the owner from their sound library 2026-12-30; a released track, a Content ID claim is possible if baked in) | owner's file | 2:20 | Grampsake Short #4 (Two Sandwiches) v3, song 0:13.19-1:02.9 baked into mix.wav; also rendered SFX-only |
 | `videos/2026-12-29-gs-two-sandwiches/voices/*.mp3`: spoken lines, ElevenLabs premade voices (free plan): George (Grandpa), Bill (old Benny), Jessica/Laura/Sarah pitched up for the children, generated 2026-12-30 (attribution 'elevenlabs.io' required; no commercial use until upgraded) | https://elevenlabs.io | - | Grampsake Short #4 v3 |
-| `music/X-COOL! (Instrumental Ultra Slowed).mp3`: slowed instrumental edit of a released track (owner's file, from D:/New Studio/_SoundLibrary) | owner | 2:39 | Grampsake Short #8 (The Tin Knight), 0:20.204-0:55.38 baked into mix.wav. Content ID claim possible; mix-sfx.wav has effects + voices only |
-| Grampsake #8 voices (ElevenLabs free plan, premade Jessica, George, Sarah, Brian) | elevenlabs.io | - | videos/2027-01-02-gs-tin-knight/voices/. Credit required: "Voices: ElevenLabs (elevenlabs.io)"; no commercial use until the plan is upgraded |
+| `music/X-COOL! (Instrumental Ultra Slowed).mp3`: slowed instrumental edit of a released track (owner's file, from D:/New Studio/_SoundLibrary) | owner | 2:39 | Grampsake Short #8 (The Tin Knight), v1 0:20.204-0:55.38, v2 0:20.204-1:18.83 baked into mix.wav. Content ID claim possible; mix-sfx.wav has effects + voices only |
+| Grampsake #8 voices (ElevenLabs free plan, premade Jessica, George, Sarah, Brian; v2 adds Matilda, Adam) | elevenlabs.io | - | videos/2027-01-02-gs-tin-knight/voices/. Credit required: "Voices: ElevenLabs (elevenlabs.io)"; no commercial use until the plan is upgraded |
