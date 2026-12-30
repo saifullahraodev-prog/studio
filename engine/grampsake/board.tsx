@@ -99,7 +99,7 @@ export const GsBoard7: React.FC<{ i: number; u: number }> = ({ i, u }) => {
 import { KnightSvg, KNIGHT_LINES } from "./knight";
 import * as KB8 from "./knight-beat";
 export const GsBoard8: React.FC<{ i: number; u: number }> = ({ i, u }) => {
-  const s0 = KB8.STARTS[i], d = KB8.DUR_S[i], part = i >= KB8.TODAY_I ? "GROOVE" : i >= KB8.BACK_I ? "SLAM BACK" : i >= KB8.FALL_I ? "SILENCE" : i >= KB8.DIP_I ? "DIP" : "FULL";
+  const s0 = KB8.STARTS[i], d = KB8.DUR_S[i], part = KB8.PART(i);
   return <AbsoluteFill style={{ background: "#000" }}>
     <KnightSvg i={i} t={u * d * KB8.FPS} d={d * KB8.FPS} />
     <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>

@@ -36,7 +36,7 @@ export const FireHelmet: React.FC<{ visor?: number }> = ({ visor = 0 }) => <g st
 export const HelmetHeld: React.FC<{ s?: number }> = ({ s = 1 }) => <g transform={`scale(${s}) translate(10 60)`}><FireHelmet /></g>;
 
 // ---------- the hero object: a tiny tin knight (origin = his feet). melt 0..1 = the round shield sags and drips ----------
-export const TinKnight: React.FC<{ s?: number; melt?: number; glint?: number; soot?: number }> = ({ s = 1, melt = 0, glint = -1, soot = 0 }) => { const m = melt;
+export const TinKnight: React.FC<{ s?: number; melt?: number; glint?: number; soot?: number; scorch?: number }> = ({ s = 1, melt = 0, glint = -1, soot = 0, scorch = 1 }) => { const m = melt;
   const tin = "#B8BCC4", tinD = "#8A8E98", tinL = "#E4E8EE";
   return <g transform={`scale(${s})`} strokeLinejoin="round" strokeLinecap="round">
     <ellipse cx={0} cy={0} rx={26} ry={6} fill={tinD} stroke={ink} strokeWidth={2.6} />
@@ -54,6 +54,7 @@ export const TinKnight: React.FC<{ s?: number; melt?: number; glint?: number; so
     {m > 0.2 && <path d={`M-22 ${-26 + 26 * m} q 3 ${10 * m} 0 ${16 * m}`} stroke="#C9A24A" strokeWidth={5} />}
     <path d="M-34 -70 Q -26 -76 -18 -70" fill="none" stroke="#FFF2C4" strokeWidth={2.4} opacity={0.8} />
     {m > 0.1 && <path d={`M-40 -60 Q -30 ${-50 + 6 * m} -16 -58`} fill="none" stroke="#6A4A20" strokeWidth={2} opacity={0.6 * m} />}
+    {scorch > 0 && <path d={`M-40 -66 Q -30 -74 -22 -66 Q -16 -58 -24 ${-50 + 4 * m} Q -36 ${-46 + 4 * m} -42 -56 Z`} fill="#1E1814" opacity={0.8 * scorch} />}
     {soot > 0 && <g fill="#2A2420" opacity={0.35 * soot}><circle cx={-4} cy={-44} r={8} /><circle cx={6} cy={-82} r={5} /><circle cx={-34} cy={-50} r={6} /></g>}
     {glint >= 0 && glint <= 1 && <path d={`M${-12 + 24 * glint} -64 l 5 -12 l 5 12 l -5 4 Z`} fill="#FFFFFF" opacity={Math.sin(Math.PI * glint)} />}
   </g>; };
@@ -194,8 +195,18 @@ export const Flat: React.FC<{ G: number; t: number; id: string; smoke?: number; 
     <rect x={-700} y={G} width={2500} height={1200} fill="#2A2230" /><path d={`M-700 ${G} H1800`} stroke="#3E3246" strokeWidth={8} />
     {burn > 0 && <rect x={-700} y={-900} width={2500} height={3200} fill="#FF6A1A" opacity={0.18 * burn * (0.85 + 0.15 * sn(t * 0.5))} />}
   </g>; };
+// the fire truck (side view, no names or numbers); origin = rear wheel line on the ground at x
+export const Truck: React.FC<{ x: number; G: number; t: number }> = ({ x, G, t }) => { const red = 0.5 + 0.5 * sn(t * 0.32);
+  return <g>
+    <g transform={`translate(${x} ${G})`} strokeLinejoin="round"><rect x={-260} y={-300} width={620} height={240} rx={14} fill="#B8342A" stroke={ink} strokeWidth={7} />
+      <rect x={-250} y={-380} width={200} height={90} rx={10} fill="#C0463A" stroke={ink} strokeWidth={6} /><rect x={-232} y={-366} width={160} height={58} fill="#9AB0D0" stroke={ink} strokeWidth={4} />
+      <path d="M-20 -330 H 340 M -20 -350 H 340" stroke="#D8DCE0" strokeWidth={10} /><path d="M-20 -330 V -350 M 80 -330 V -350 M 180 -330 V -350 M 280 -330 V -350" stroke="#D8DCE0" strokeWidth={6} />
+      <path d="M-260 -150 H 360" stroke="#F2D24A" strokeWidth={10} />
+      {[-160, 240].map((x) => <circle key={x} cx={x} cy={-50} r={56} fill="#1E1E22" stroke={ink} strokeWidth={6} />)}
+      <rect x={-240} y={-410} width={50} height={26} rx={8} fill="#FF3A2A" opacity={0.5 + 0.5 * red} /></g>
+  </g>; };
 // 2018 outside: the building alight behind, the fire truck and ambulance lights flashing red / blue
-export const Street18: React.FC<{ G: number; t: number; id: string }> = ({ G, t, id }) => { const red = 0.5 + 0.5 * sn(t * 0.32), blue = 0.5 + 0.5 * sn(t * 0.32 + Math.PI);
+export const Street18: React.FC<{ G: number; t: number; id: string; tx?: number }> = ({ G, t, id, tx = 0 }) => { const red = 0.5 + 0.5 * sn(t * 0.32), blue = 0.5 + 0.5 * sn(t * 0.32 + Math.PI);
   return <g>
     <defs><linearGradient id={`${id}sky`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0B1528" /><stop offset="1" stopColor="#3A2A44" /></linearGradient></defs>
     <rect x={-700} y={-900} width={2500} height={G + 900} fill={`url(#${id}sky)`} /><Stars n={20} />
@@ -203,16 +214,128 @@ export const Street18: React.FC<{ G: number; t: number; id: string }> = ({ G, t,
     {[[-220, G - 1000], [60, G - 1000], [-220, G - 700], [60, G - 700]].map(([x, y], i) => <g key={i}><rect x={x} y={y} width={140} height={180} fill={i === 1 ? "#FF9A3A" : "#2A2E44"} stroke={ink} strokeWidth={6} />
       {i === 1 && <g transform={`translate(${x + 70} ${y + 180})`}><Flame t={t} k={0.8} w={1.1} /></g>}</g>)}
     <SmokeRoof t={t} y={G - 1300} o={0.7} c="#2A2830" n={6} />
-    {/* the fire truck (side, no names or numbers) */}
-    <g transform={`translate(900 ${G})`} strokeLinejoin="round"><rect x={-260} y={-300} width={620} height={240} rx={14} fill="#B8342A" stroke={ink} strokeWidth={7} />
-      <rect x={-250} y={-380} width={200} height={90} rx={10} fill="#C0463A" stroke={ink} strokeWidth={6} /><rect x={-232} y={-366} width={160} height={58} fill="#9AB0D0" stroke={ink} strokeWidth={4} />
-      <path d="M-20 -330 H 340 M -20 -350 H 340" stroke="#D8DCE0" strokeWidth={10} /><path d="M-20 -330 V -350 M 80 -330 V -350 M 180 -330 V -350 M 280 -330 V -350" stroke="#D8DCE0" strokeWidth={6} />
-      <path d="M-260 -150 H 360" stroke="#F2D24A" strokeWidth={10} />
-      {[-160, 240].map((x) => <circle key={x} cx={x} cy={-50} r={56} fill="#1E1E22" stroke={ink} strokeWidth={6} />)}
-      <rect x={-240} y={-410} width={50} height={26} rx={8} fill="#FF3A2A" opacity={0.5 + 0.5 * red} /></g>
-    <g transform={`translate(680 ${G - 400})`}><Glow id={`${id}r`} r={700} c="#FF2A2A" o={0.45 * red} /></g>
+    <Truck x={900 + tx} G={G} t={t} />
+    <g transform={`translate(${680 + tx} ${G - 400})`}><Glow id={`${id}r`} r={700} c="#FF2A2A" o={0.45 * red} /></g>
     <g transform={`translate(160 ${G - 380})`}><Glow id={`${id}b`} r={700} c="#3A6AFF" o={0.45 * blue} /></g>
     <rect x={-700} y={G} width={2500} height={1200} fill="#24222C" /><path d={`M-700 ${G + 90} H1800`} stroke="#F2F2E8" strokeWidth={6} strokeDasharray="60 50" opacity={0.3} />
     <rect x={-700} y={-900} width={2500} height={3200} fill="#3A6AFF" opacity={0.06 * blue} /><rect x={-700} y={-900} width={2500} height={3200} fill="#FF2A2A" opacity={0.06 * red} />
+  </g>; };
+
+// ===================== v2 props and sets =====================
+// old Sam's flat layout (2008), the same in every shot: window 60-390, curtain 300-400, heater at 330, armchair at 680 (the knight on its right arm), door at 1180
+export const FL = { heater: 330, curtL: 300, curtW: 100, chair: 680, door: 1180, s: 1.3 } as const;
+// the knight's place on the right armrest of old Sam's chair (world)
+export const ARM_K: V2 = [680 + 186 * 1.3, 1500 - 232 * 1.3 - 2];
+// an old electric bar heater (origin = floor centre). g = how hot the bars glow (0..1)
+export const Heater: React.FC<{ x: number; G: number; t: number; g?: number; s?: number }> = ({ x, G, t, g = 1, s = 1 }) => { const f = g * (0.85 + 0.15 * sn(t * 0.21));
+  return <g transform={`translate(${x} ${G}) scale(${s})`} strokeLinejoin="round">
+    <path d="M-62 0 V -10 M 62 0 V -10" stroke={ink} strokeWidth={10} />
+    <rect x={-78} y={-150} width={156} height={140} rx={12} fill="#CBBE9C" stroke={ink} strokeWidth={6} />
+    <rect x={-64} y={-136} width={128} height={98} rx={6} fill="#3A2A22" stroke={ink} strokeWidth={4} />
+    {[-118, -98, -78, -58].map((y, i) => <g key={i}><path d={`M-56 ${y} H 56`} stroke="#5A2A1A" strokeWidth={10} strokeLinecap="round" />
+      <path d={`M-56 ${y} H 56`} stroke="#FF5A2A" strokeWidth={7} strokeLinecap="round" opacity={f} /><path d={`M-50 ${y} H 50`} stroke="#FFC07A" strokeWidth={2.5} opacity={f * 0.8} /></g>)}
+    {[-40, -20, 0, 20, 40].map((x2) => <path key={x2} d={`M${x2} -136 V -38`} stroke="#8A7A62" strokeWidth={3} />)}
+    <circle cx={50} cy={-24} r={7} fill="#8A3A2A" stroke={ink} strokeWidth={2.5} /><path d="M-70 -146 Q 0 -156 70 -146" fill="none" stroke="#FFFFFF" strokeWidth={4} opacity={0.3} />
+    <g transform="translate(0 -90)"><Glow id={`ht${x}`} r={260} c="#FF6A2A" o={0.45 * f} /></g></g>; };
+// a long curtain on a rod (top-left at x, top). drift = how far the hem has swung right (px); burn 0..1 = flames climbing from the hem, fabric charring
+export const Curtain: React.FC<{ x: number; top: number; G: number; w: number; t: number; drift?: number; burn?: number }> = ({ x, top, G, w, t, drift = 0, burn = 0 }) => { const h = G - 12 - top, sw = 6 * sn(t * 0.03) + drift;
+  const edge = (k: number) => `${x + w + sw * k * k} ${top + h * k}`;
+  return <g strokeLinejoin="round">
+    <path d={`M${x - 30} ${top - 8} H ${x + w + 60}`} stroke="#6A5A44" strokeWidth={12} strokeLinecap="round" />
+    <path d={`M${x} ${top} L ${x + sw * 0.3} ${top + h} L ${edge(1)} Q ${x + w + sw * 0.6} ${top + h * 0.5} ${x + w} ${top} Z`} fill="#8A4A4A" stroke={ink} strokeWidth={5} />
+    {[0.25, 0.5, 0.75].map((k) => <path key={k} d={`M${x + w * k} ${top + 4} Q ${x + w * k + sw * 0.4} ${top + h * 0.6} ${x + w * k + sw * 0.7} ${top + h - 4}`} stroke="#6A3434" strokeWidth={6} fill="none" opacity={0.7} />)}
+    {burn > 0 && <g><path d={`M${x + sw * 0.3} ${top + h} L ${edge(1)} L ${x + w + sw * (1 - burn) ** 2} ${top + h * (1 - burn)} L ${x} ${top + h * (1 - burn)} Z`} fill="#1E1614" opacity={0.85} />
+      <FlameRow t={t} x0={x - 10} x1={x + w + sw + 10} y={top + h * (1 - 0.8 * burn) + 60} k={0.5 + 1.1 * burn} n={3} seed={4} />
+      <g transform={`translate(${x + w / 2} ${top + h * (1 - burn * 0.7)})`}><Glow id={`cb${x}`} r={500} c="#FF7A2A" o={0.6 * Math.min(1, burn * 2)} /></g></g>}
+  </g>; };
+// a small round side table (origin = floor centre)
+export const SideTable: React.FC<{ x: number; G: number; children?: React.ReactNode }> = ({ x, G, children }) => <g transform={`translate(${x} ${G})`} strokeLinejoin="round">
+  <path d="M-36 0 L -18 -200 M 36 0 L 18 -200" stroke={ink} strokeWidth={12} /><path d="M-36 0 L -18 -200 M 36 0 L 18 -200" stroke="#6A4A30" strokeWidth={6} />
+  <ellipse cx={0} cy={-206} rx={70} ry={14} fill="#7A5638" stroke={ink} strokeWidth={5} /><g transform="translate(6 -208)">{children}</g></g>;
+// a smoke alarm on the ceiling (origin = centre). on = the red light (0..1)
+export const SmokeAlarm: React.FC<{ s?: number; on?: number }> = ({ s = 1, on = 0 }) => <g transform={`scale(${s})`} strokeLinejoin="round">
+  <path d="M-80 -16 H 80 V 0 Q 80 26 0 30 Q -80 26 -80 0 Z" fill="#E8E4DA" stroke={ink} strokeWidth={5} />
+  {[-40, -20, 0, 20, 40].map((x) => <path key={x} d={`M${x} 6 V 18`} stroke="#9A968C" strokeWidth={4} strokeLinecap="round" />)}
+  <circle cx={56} cy={8} r={7} fill={on > 0.5 ? "#FF3A2A" : "#5A2A24"} stroke={ink} strokeWidth={2} />
+  {on > 0.5 && <g transform="translate(56 8)"><Glow id="alm" r={70} c="#FF2A2A" o={0.8} /></g>}</g>;
+// a 2000s cordless phone (origin = the grip, in the hand)
+export const Phone: React.FC<{ s?: number }> = ({ s = 1 }) => <g transform={`scale(${s}) rotate(-20)`} strokeLinejoin="round">
+  <rect x={-12} y={-70} width={24} height={86} rx={8} fill="#2A2C32" stroke={ink} strokeWidth={3.5} /><rect x={-7} y={-60} width={14} height={18} fill="#8AC0A0" />
+  <path d="M8 -70 V -86" stroke={ink} strokeWidth={5} strokeLinecap="round" /></g>;
+// a firefighter's torch (origin = the grip; it points along +x)
+export const Torch: React.FC<{ s?: number }> = ({ s = 1 }) => <g transform={`scale(${s})`} strokeLinejoin="round">
+  <rect x={-24} y={-12} width={58} height={24} rx={5} fill="#2A2A2E" stroke={ink} strokeWidth={3.5} /><path d="M34 -16 L 52 -20 V 20 L 34 16 Z" fill="#3A3A40" stroke={ink} strokeWidth={3.5} />
+  <path d="M52 -16 V 16" stroke="#FFF6D0" strokeWidth={5} /></g>;
+// a soft cone of torch light from p, pointing at angle a (degrees), length L, half-angle w
+export const Beam: React.FC<{ p: V2; a: number; L?: number; w?: number; o?: number; id: string }> = ({ p, a, L = 900, w = 14, o = 0.55, id }) => { const r = (a * Math.PI) / 180, r1 = ((a - w) * Math.PI) / 180, r2 = ((a + w) * Math.PI) / 180;
+  return <g><defs><linearGradient id={id} gradientUnits="userSpaceOnUse" x1={p[0]} y1={p[1]} x2={p[0] + L * Math.cos(r)} y2={p[1] + L * Math.sin(r)}><stop offset="0" stopColor="#FFF4C8" stopOpacity={o} /><stop offset="1" stopColor="#FFF4C8" stopOpacity={0} /></linearGradient></defs>
+    <path d={`M${p[0]} ${p[1]} L ${p[0] + L * Math.cos(r1)} ${p[1] + L * Math.sin(r1)} L ${p[0] + L * Math.cos(r2)} ${p[1] + L * Math.sin(r2)} Z`} fill={`url(#${id})`} filter="url(#kb10)" /></g>; };
+// an oxygen mask over nose and mouth (head frame, face toward +x) with its tube
+export const OxyMask = <g strokeLinejoin="round"><path d="M30 34 Q 40 80 -20 140" fill="none" stroke="#9AC8D8" strokeWidth={7} opacity={0.8} />
+  <ellipse cx={34} cy={24} rx={26} ry={22} fill="#D8EEF4" opacity={0.75} stroke={ink} strokeWidth={3.5} /><path d="M10 14 Q -30 0 -60 10" stroke="#5A8A9A" strokeWidth={3} fill="none" /></g>;
+// 1968 stairwell inside the burning building: the stairs rise to the left. stairY(x) = the tread line under x
+export const stairY = (x: number, G: number) => G - 0.62 * (1000 - x);
+export const Stairs: React.FC<{ G: number; t: number; id: string }> = ({ G, t, id }) => <g>
+  <defs><linearGradient id={`${id}w`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2A1A1A" /><stop offset="1" stopColor="#5A2A1E" /></linearGradient></defs>
+  <rect x={-700} y={-900} width={2500} height={3200} fill={`url(#${id}w)`} />
+  <g transform="translate(-100 -200)"><Glow id={`${id}up`} r={900} c="#FF6A1A" o={0.5 + 0.1 * sn(t * 0.4)} /></g>
+  {Array.from({ length: 24 }).map((_, i) => { const x = 1300 - i * 70; return <path key={i} d={`M${x} ${stairY(x, G)} V ${stairY(x - 70, G)} H ${x - 70}`} fill="none" stroke="#2A140E" strokeWidth={6} />; })}
+  <path d={`M1400 ${stairY(1400, G)} L -400 ${stairY(-400, G)} L -400 2400 L 1400 2400 Z`} fill="#3A2218" opacity={0.95} />
+  {Array.from({ length: 24 }).map((_, i) => { const x = 1300 - i * 70; return <path key={i} d={`M${x} ${stairY(x, G)} H ${x - 70}`} stroke="#5A3A26" strokeWidth={5} />; })}
+  <path d={`M1400 ${stairY(1400, G) - 230} L -400 ${stairY(-400, G) - 230}`} stroke={ink} strokeWidth={16} strokeLinecap="round" /><path d={`M1400 ${stairY(1400, G) - 230} L -400 ${stairY(-400, G) - 230}`} stroke="#6A4430" strokeWidth={8} />
+  {Array.from({ length: 12 }).map((_, i) => { const x = 1300 - i * 140; return <path key={i} d={`M${x} ${stairY(x, G)} V ${stairY(x, G) - 230}`} stroke="#4A2E20" strokeWidth={8} />; })}
+  <SmokeRoof t={t} y={0} o={0.9} c="#3A2A2A" n={10} /><SmokeRoof t={t + 300} y={260} o={0.5} c="#4A3430" n={8} />
+  <Sparks t={t} x0={-100} x1={1100} y={1600} h={1300} n={14} k={0.7} />
+</g>;
+// a door on a smoky landing that bursts open onto the burning room. open 0..1
+export const InnerDoor: React.FC<{ G: number; t: number; id: string; open?: number; x?: number }> = ({ G, t, id, open = 0, x = 520 }) => { const w = 260, h = 640;
+  return <g>
+    <rect x={-700} y={-900} width={2500} height={3200} fill="#2E1E1C" />
+    {Array.from({ length: 12 }).map((_, i) => <path key={i} d={`M${-500 + i * 160} -900 V${G}`} stroke="#000" strokeWidth={14} opacity={0.12} />)}
+    <rect x={x - 22} y={G - h - 22} width={w + 44} height={h + 22} fill="#3A2620" stroke={ink} strokeWidth={6} />
+    <rect x={x} y={G - h} width={w} height={h} fill="#FF8A2A" /><rect x={x} y={G - h} width={w} height={h} fill="#FFE08A" opacity={0.25 + 0.2 * sn(t * 0.5)} />
+    <g transform={`translate(${x + w / 2} ${G})`}><Flame t={t} k={1.4} w={1.6} /></g>
+    <g transform={`translate(${x + w / 2} ${G - 300})`}><Glow id={`${id}g`} r={700} c="#FF7A2A" o={0.8 * open} /></g>
+    <path d={`M${x + w} ${G - h} L${x + w - w * (1 - 0.9 * open)} ${G - h + 30 * open} V ${G + 10 * open} L${x + w} ${G}`} fill="#5A3E2C" stroke={ink} strokeWidth={5} />
+    <rect x={-700} y={G} width={2500} height={1200} fill="#2A1A16" /><path d={`M-700 ${G} H1800`} stroke="#4A2E22" strokeWidth={8} />
+    <SmokeRoof t={t} y={60} o={0.85} c="#3A2A2A" n={9} />
+  </g>; };
+// 2008: the hallway outside old Sam's flat (door 3B at x, the neighbour's open door on the left). smoke = under 3B, broken = door 3B broken in
+export const Hallway: React.FC<{ G: number; t: number; id: string; smoke?: number; broken?: number; x?: number }> = ({ G, t, id, smoke = 0, broken = 0, x = 560 }) => { const w = 260, h = 640;
+  return <g>
+    <defs><linearGradient id={`${id}w`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3A3A4A" /><stop offset="1" stopColor="#5A5664" /></linearGradient></defs>
+    <rect x={-700} y={-900} width={2500} height={G + 900} fill={`url(#${id}w)`} />
+    <rect x={-700} y={G - 160} width={2500} height={14} fill="#2E2C3A" />
+    <circle cx={x - 220} cy={160} r={40} fill="#F2E6C0" /><g transform={`translate(${x - 220} 170)`}><Glow id={`${id}lp`} r={420} c="#F2E0B0" o={0.35} /></g>
+    {/* the neighbour's door, open, warm light inside */}
+    <rect x={-120} y={G - h - 20} width={w + 40} height={h + 20} fill="#4A4456" stroke={ink} strokeWidth={6} /><rect x={-100} y={G - h} width={w} height={h} fill="#FFD9A0" />
+    <path d={`M-100 ${G - h} L -40 ${G - h + 26} V ${G + 6} L -100 ${G}`} fill="#6A5A48" stroke={ink} strokeWidth={5} />
+    {/* door 3B */}
+    <rect x={x - 20} y={G - h - 20} width={w + 40} height={h + 20} fill="#4A4456" stroke={ink} strokeWidth={6} />
+    {broken < 0.5 ? <g><rect x={x} y={G - h} width={w} height={h} fill="#5A4636" stroke={ink} strokeWidth={5} /><circle cx={x + 36} cy={G - 320} r={10} fill="#C9A24A" stroke={ink} strokeWidth={3} />
+      <rect x={x + 90} y={G - h + 60} width={80} height={44} rx={6} fill="#C9A24A" stroke={ink} strokeWidth={3} /><text x={x + 130} y={G - h + 94} textAnchor="middle" fontFamily="sans-serif" fontWeight={800} fontSize={32} fill="#2A2018">3B</text>
+      <rect x={x} y={G - 10} width={w} height={10} fill="#FF8A2A" opacity={0.5 + 0.4 * smoke} /></g>
+      : <g><rect x={x} y={G - h} width={w} height={h} fill="#FF8A2A" /><rect x={x} y={G - h} width={w} height={h} fill="#FFE08A" opacity={0.3 + 0.2 * sn(t * 0.5)} />
+        <g transform={`translate(${x + w / 2} ${G})`}><Flame t={t} k={1.5} w={1.7} /></g>
+        <path d={`M${x + w} ${G - h} L ${x + w + 90} ${G - h + 30} L ${x + w + 100} ${G + 10} L ${x + w} ${G}`} fill="#5A4636" stroke={ink} strokeWidth={5} />
+        <g transform={`translate(${x + w / 2} ${G - 300})`}><Glow id={`${id}fg`} r={800} c="#FF7A2A" o={0.7} /></g></g>}
+    {smoke > 0 && <g filter="url(#kb20)">{Array.from({ length: 10 }).map((_, i) => { const q = fr(t / 220 + i / 10), sx = x + w / 2 + (i % 2 ? 1 : -1) * (60 + 500 * q), sy = G - 20 - 60 * q - 420 * q * q * smoke;
+      return <circle key={i} cx={sx + 30 * sn(q * 6 + i)} cy={sy} r={30 + 110 * q} fill="#4A4448" opacity={0.65 * (1 - q) * smoke} />; })}</g>}
+    {(smoke > 0.5 || broken > 0) && <SmokeRoof t={t} y={40} o={0.6 * Math.max(smoke - 0.4, broken)} c="#3A3438" n={8} />}
+    <rect x={-700} y={G} width={2500} height={1200} fill="#4A3A3A" /><path d={`M-700 ${G} H1800`} stroke="#2E2428" strokeWidth={8} />
+    {Array.from({ length: 5 }).map((_, i) => <path key={i} d={`M-700 ${G + 40 + i * i * 26} H1800`} stroke="#3A2C2E" strokeWidth={3} opacity={0.6} />)}
+  </g>; };
+// the fire station at night: the open bay door; the truck rolls out (tx = its offset), its lights sweeping the walls
+export const Station: React.FC<{ G: number; t: number; id: string; tx?: number }> = ({ G, t, id, tx = 0 }) => { const red = 0.5 + 0.5 * sn(t * 0.32);
+  return <g>
+    <rect x={-700} y={-900} width={2500} height={3200} fill="#0B1528" /><Stars n={16} />
+    <Bricks x={-700} y={G - 1300} w={2500} h={1300} c="#5A3A34" id={`${id}b`} />
+    <rect x={-60} y={G - 760} width={1200} height={760} fill="#1A1A22" stroke={ink} strokeWidth={8} />
+    <rect x={-60} y={G - 760} width={1200} height={760} fill="#FFE8B0" opacity={0.12} />
+    {Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M-60 ${G - 800 - i * 22} H 1140`} stroke="#2A2A32" strokeWidth={10} />)}
+    <Truck x={200 + tx} G={G} t={t} />
+    <g transform={`translate(${-20 + tx} ${G - 400})`}><Glow id={`${id}r`} r={800} c="#FF2A2A" o={0.5 * red} /></g>
+    <rect x={-700} y={G} width={2500} height={1200} fill="#2A2A30" /><path d={`M-60 ${G + 6} H 1140`} stroke="#F2D24A" strokeWidth={8} opacity={0.6} />
+    <rect x={-700} y={-900} width={2500} height={3200} fill="#FF2A2A" opacity={0.07 * red} />
   </g>; };
 export { sm, SH };
