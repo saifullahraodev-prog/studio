@@ -94,3 +94,17 @@ export const GsShort7: React.FC<{ song?: boolean }> = ({ song = true }) => <Abso
     return <Sequence key={i} from={a} durationInFrames={b - a} layout="none"><Shot7 i={i} /></Sequence>; })}
   <Audio src={staticFile(song ? "grampsake/cup/mix.wav" : "grampsake/cup/mix-sfx.wav")} />
 </AbsoluteFill>;
+
+// Grampsake Short #8 "The Tin Knight": 21 shots on knight-beat.ts. mix.wav = song "X-COOL!" 0:20.2 baked in + effects + voices;
+// mix-sfx.wav = effects + voices only.
+import * as KNB from "./knight-beat";
+import { KnightSvg } from "./knight";
+export const GS8_FRAMES = Math.round(KNB.TOTAL_S * KNB.FPS);
+const Shot8: React.FC<{ i: number }> = ({ i }) => { const f = useCurrentFrame(), d = KNB.DUR_S[i] * KNB.FPS, last = KNB.UNITS.length - 1;
+  const loop = i === last ? Math.max(0, Math.min(1, (f - (d - 27)) / 27)) : 0;
+  return <AbsoluteFill><KnightSvg i={i} t={f} d={d} />{loop > 0 && <AbsoluteFill style={{ opacity: loop }}><KnightSvg i={0} t={0} d={KNB.DUR_S[0] * KNB.FPS} /></AbsoluteFill>}</AbsoluteFill>; };
+export const GsShort8: React.FC<{ song?: boolean }> = ({ song = true }) => <AbsoluteFill style={{ background: "#000" }}>
+  {KNB.STARTS.map((s, i) => { const a = Math.round(s * KNB.FPS), b = Math.round((s + KNB.DUR_S[i]) * KNB.FPS);
+    return <Sequence key={i} from={a} durationInFrames={b - a} layout="none"><Shot8 i={i} /></Sequence>; })}
+  <Audio src={staticFile(song ? "grampsake/knight/mix.wav" : "grampsake/knight/mix-sfx.wav")} />
+</AbsoluteFill>;

@@ -95,3 +95,16 @@ export const GsBoard7: React.FC<{ i: number; u: number }> = ({ i, u }) => {
       <text x={30} y={1888} fontFamily={fontFamily} fontWeight={600} fontSize={28} fill="#DDE5F2">{`song ${ts(CB7.SONG_AT + s0)} | ${CUP_LINES[i]}`}</text>
     </svg></AbsoluteFill>;
 };
+
+import { KnightSvg, KNIGHT_LINES } from "./knight";
+import * as KB8 from "./knight-beat";
+export const GsBoard8: React.FC<{ i: number; u: number }> = ({ i, u }) => {
+  const s0 = KB8.STARTS[i], d = KB8.DUR_S[i], part = i >= KB8.TODAY_I ? "GROOVE" : i >= KB8.BACK_I ? "SLAM BACK" : i >= KB8.FALL_I ? "SILENCE" : i >= KB8.DIP_I ? "DIP" : "FULL";
+  return <AbsoluteFill style={{ background: "#000" }}>
+    <KnightSvg i={i} t={u * d * KB8.FPS} d={d * KB8.FPS} />
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <rect x={0} y={1790} width={1080} height={130} fill="#0B1528" opacity={0.88} />
+      <text x={30} y={1842} fontFamily={fontFamily} fontWeight={700} fontSize={34} fill={SH.amber}>{`${i + 1}.  ${ts(s0)}-${ts(s0 + d)}  ${part}`}</text>
+      <text x={30} y={1888} fontFamily={fontFamily} fontWeight={600} fontSize={28} fill="#DDE5F2">{`song ${ts(KB8.SONG_AT + s0)} | ${KNIGHT_LINES[i]}`}</text>
+    </svg></AbsoluteFill>;
+};
