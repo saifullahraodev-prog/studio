@@ -66,8 +66,8 @@ export const Axe: React.FC<{ s?: number }> = ({ s = 1 }) => <g transform={`scale
 export const Bag: React.FC<{ s?: number }> = ({ s = 1 }) => <g transform={`scale(${s})`} strokeLinejoin="round"><path d="M-40 0 Q -44 -70 0 -72 Q 44 -70 40 0 Z" fill="#9A8A5A" stroke={ink} strokeWidth={4} />
   <path d="M-30 -50 Q 0 -60 30 -50 L 30 -30 Q 0 -40 -30 -30 Z" fill="#8A7A4A" stroke={ink} strokeWidth={3} /><path d="M-10 -10 H 10" stroke={ink} strokeWidth={2} opacity={0.4} /></g>;
 // the brown jacket wrapped round little Leo (drawn in the carried child's frame: feet at 0,0, head up at about -300)
-export const Wrap: React.FC = () => <g strokeLinejoin="round"><path d="M-40 -40 Q -70 -150 -50 -250 Q 0 -270 50 -250 Q 70 -150 40 -40 Q 0 -20 -40 -40 Z" fill="#7A5434" stroke={ink} strokeWidth={6} />
-  <path d="M-46 -240 Q 0 -222 46 -240" fill="none" stroke="#5E3E24" strokeWidth={8} /><path d="M6 -230 L 0 -60" stroke={ink} strokeWidth={3} opacity={0.4} /><path d="M-30 -200 Q -40 -150 -28 -90" fill="none" stroke="#9A7454" strokeWidth={5} opacity={0.6} /></g>;
+export const Wrap: React.FC = () => <g strokeLinejoin="round"><path d="M-44 -120 Q -68 -190 -50 -252 Q 0 -272 50 -252 Q 68 -190 44 -120 Q 0 -100 -44 -120 Z" fill="#7A5434" stroke={ink} strokeWidth={6} />
+  <path d="M-46 -240 Q 0 -222 46 -240" fill="none" stroke="#5E3E24" strokeWidth={8} /><path d="M6 -230 L 0 -118" stroke={ink} strokeWidth={3} opacity={0.4} /><path d="M-30 -220 Q -40 -180 -30 -130" fill="none" stroke="#9A7454" strokeWidth={5} opacity={0.6} /></g>;
 export const Stretcher: React.FC<{ x: number; y: number; w?: number }> = ({ x, y, w = 520 }) => <g transform={`translate(${x} ${y})`} strokeLinejoin="round">
   <path d={`M${-w / 2 + 30} 0 V 110 M${w / 2 - 30} 0 V 110`} stroke={ink} strokeWidth={10} /><circle cx={-w / 2 + 30} cy={120} r={16} fill="#2A2A30" stroke={ink} strokeWidth={4} /><circle cx={w / 2 - 30} cy={120} r={16} fill="#2A2A30" stroke={ink} strokeWidth={4} />
   <rect x={-w / 2} y={-20} width={w} height={34} rx={10} fill="#E8EEF4" stroke={ink} strokeWidth={5} /><path d={`M${-w / 2} 60 H ${w / 2}`} stroke="#9AA4B0" strokeWidth={8} /></g>;
@@ -75,9 +75,13 @@ export const Blanket: React.FC<{ x: number; y: number; w?: number }> = ({ x, y, 
 
 // ---------- fire ----------
 // a tongue of flame (origin = base). k = size
-export const Flame: React.FC<{ t: number; k?: number; ph?: number; w?: number }> = ({ t, k = 1, ph = 0, w = 1 }) => { const h = 160 * k * (0.82 + 0.22 * sn(t * 0.45 + ph)), x = 8 * sn(t * 0.37 + ph);
+export const Flame: React.FC<{ t: number; k?: number; ph?: number; w?: number }> = ({ t, k = 1, ph = 0, w = 1 }) => { const h = 160 * k * (0.82 + 0.16 * sn(t * 0.45 + ph) + 0.08 * sn(t * 1.13 + ph * 2)), x = 10 * sn(t * 0.37 + ph) + 5 * sn(t * 0.91 + ph);
+  const hs = (q: number) => h * (0.45 + 0.2 * sn(t * (0.7 + 0.1 * q) + ph + q * 2)), wisp = fr(t / 40 + ph * 0.3);
   return <g>
-    <path d={`M${-50 * w} 0 Q ${-46 * w} ${-h * 0.55} ${x} ${-h} Q ${46 * w} ${-h * 0.55} ${50 * w} 0 Z`} fill="#FF6A1A" />
+    <path d={`M${-56 * w} 0 Q ${-60 * w} ${-hs(1) * 0.5} ${-38 * w + x * 0.5} ${-hs(1)} Q ${-20 * w} ${-hs(1) * 0.5} ${-14 * w} ${-h * 0.25} Z`} fill="#E8501A" />
+    <path d={`M${56 * w} 0 Q ${62 * w} ${-hs(2) * 0.5} ${40 * w + x * 0.6} ${-hs(2) * 0.9} Q ${22 * w} ${-hs(2) * 0.45} ${14 * w} ${-h * 0.2} Z`} fill="#E8501A" />
+    <path d={`M${-50 * w} 0 Q ${-52 * w} ${-h * 0.5} ${x - 6 * w} ${-h * 0.82} Q ${x} ${-h * 0.92} ${x + 4} ${-h} Q ${x + 14 * w} ${-h * 0.7} ${30 * w} ${-h * 0.5} Q ${48 * w} ${-h * 0.3} ${50 * w} 0 Z`} fill="#FF6A1A" stroke="#C0401A" strokeWidth={3} />
+    <path d={`M${x * 1.4} ${-h - 20 - 60 * wisp} q ${8 * w} -10 0 -22`} stroke="#FF9A3A" strokeWidth={8 * (1 - wisp)} fill="none" strokeLinecap="round" opacity={1 - wisp} />
     <path d={`M${-32 * w} 0 Q ${-28 * w} ${-h * 0.4} ${x * 0.6 + 4} ${-h * 0.72} Q ${30 * w} ${-h * 0.4} ${32 * w} 0 Z`} fill="#FFA22A" />
     <path d={`M${-14 * w} 0 Q ${-12 * w} ${-h * 0.25} ${x * 0.3} ${-h * 0.4} Q ${12 * w} ${-h * 0.25} ${14 * w} 0 Z`} fill="#FFF0B0" /></g>; };
 export const FlameRow: React.FC<{ t: number; x0: number; x1: number; y: number; k?: number; n?: number; seed?: number }> = ({ t, x0, x1, y, k = 1, n = 7, seed = 1 }) =>
@@ -87,8 +91,13 @@ export const Sparks: React.FC<{ t: number; x0: number; x1: number; y: number; h?
     return <circle key={i} cx={x} cy={y - h * q} r={4.5 * (1 - q) + 1.5} fill={i % 3 ? "#FFC05A" : "#FFE6A0"} opacity={1 - q} />; })}</g>;
 // rolling smoke over the top of the frame (o = thickness)
 export const SmokeRoof: React.FC<{ t: number; y: number; o?: number; c?: string; n?: number }> = ({ t, y, o = 1, c = "#3A3034", n = 9 }) =>
-  <g opacity={o}>{Array.from({ length: n }).map((_, i) => { const x = fr(i / n + t / 1400) * 1700 - 300, r = 150 + 60 * sn(i * 2.1);
+  <g opacity={o} filter="url(#kb28)">{Array.from({ length: n }).map((_, i) => { const x = fr(i / n + t / 1400) * 1700 - 300, r = 150 + 60 * sn(i * 2.1);
     return <circle key={i} cx={x} cy={y + 40 * sn(t * 0.01 + i)} r={r} fill={c} opacity={0.75} />; })}</g>;
+// near-lens foreground fire: charred beams + irregular flames, softly blurred (depth)
+export const FgFire: React.FC<{ t: number; y: number; seed?: number }> = ({ t, y, seed = 1 }) => <g filter="url(#kb10)">
+  {[[-120, 40, -8], [520, 70, 6], [980, 30, -4]].map(([x, dy, a], i) => <g key={i} transform={`translate(${x} ${y + dy}) rotate(${a})`}><rect x={-260} y={-30} width={520} height={70} rx={14} fill="#1A100C" /><path d="M-240 -6 H 240" stroke="#FF6A1A" strokeWidth={4} opacity={0.5 + 0.3 * sn(t * 0.4 + i)} strokeDasharray="40 60" /></g>)}
+  {Array.from({ length: 9 }).map((_, i) => { const x = -200 + ((i * 197 * seed) % 1500), k = 0.8 + 1.1 * fr(i * 0.53 * seed + 0.1); return <g key={i} transform={`translate(${x} ${y + 10 + 30 * fr(i * 0.71)})`}><Flame t={t} k={k} ph={i * 2.3 + seed} w={0.8 + 0.6 * fr(i * 0.37)} /></g>; })}
+</g>;
 // ember glow wash over a whole frame (screen blend)
 export const FireWash: React.FC<{ t: number; k?: number; x?: number; y?: number; id: string }> = ({ t, k = 1, x = 540, y = 1300, id }) =>
   <g transform={`translate(${x} ${y})`}><Glow id={id} r={1300} c="#FF6A1A" o={(0.55 + 0.08 * sn(t * 0.5) + 0.05 * sn(t * 1.3)) * k} /></g>;
@@ -115,7 +124,7 @@ export const Street: React.FC<{ G: number; t: number; id: string; fire?: number;
       <rect x={x} y={y} width={140} height={190} fill="#FFE08A" opacity={0.35 + 0.3 * sn(t * 0.35 + i * 1.7)} />
       <g transform={`translate(${x + 70} ${y + 190})`}><Flame t={t} k={0.9 * fire} ph={i * 2} w={1.2} /></g>
       <path d={`M${x + 70} ${y} V ${y + 190} M${x} ${y + 95} H ${x + 140}`} stroke="#3A1A14" strokeWidth={8} />
-      {Array.from({ length: 4 }).map((_, j) => { const q = fr(t / 160 + j * 0.25 + i * 0.13); return <circle key={j} cx={x + 70 + 60 * q + 20 * sn(q * 5)} cy={y - 40 - 380 * q} r={40 + 90 * q} fill="#2E2630" opacity={0.6 * (1 - q)} />; })}</g>)}
+      {Array.from({ length: 4 }).map((_, j) => { const q = fr(t / 160 + j * 0.25 + i * 0.13); return <circle filter="url(#kb20)" key={j} cx={x + 70 + 60 * q + 20 * sn(q * 5)} cy={y - 40 - 380 * q} r={40 + 90 * q} fill="#2E2630" opacity={0.6 * (1 - q)} />; })}</g>)}
     {/* the doorway: fire inside, and the lintel falling */}
     <rect x={dx} y={G - 400} width={dw} height={400} fill="#FF8A2A" stroke={ink} strokeWidth={7} />
     <rect x={dx} y={G - 400} width={dw} height={400} fill="#FFE08A" opacity={0.3 + 0.25 * sn(t * 0.5)} />
@@ -138,7 +147,10 @@ export const FireRoom: React.FC<{ G: number; t: number; id: string; beam?: numbe
   {Array.from({ length: 10 }).map((_, i) => <path key={i} d={`M${-500 + i * 240} -800 V${G}`} stroke="#000" strokeWidth={18} opacity={0.12} />)}
   {/* a window with the night outside, a picture frame, wallpaper going */}
   <rect x={700} y={500} width={300} height={380} fill="#16284A" stroke="#2A1A14" strokeWidth={18} /><path d="M850 500 V880 M700 690 H1000" stroke="#2A1A14" strokeWidth={10} />
-  <rect x={120} y={620} width={170} height={130} fill="#C9A26A" stroke={ink} strokeWidth={6} transform="rotate(-6 205 685)" />
+  <g transform="rotate(-7 205 600)"><path d="M150 620 L 205 590 L 260 620" fill="none" stroke="#2A1A14" strokeWidth={3} /><circle cx={205} cy={590} r={5} fill="#2A2A2A" />
+    <rect x={120} y={620} width={170} height={130} fill="#6A4A2A" stroke={ink} strokeWidth={5} /><rect x={136} y={636} width={138} height={98} fill="#C8B48A" />
+    <path d="M150 712 Q 180 670 205 700 Q 230 660 262 708 Z" fill="#7A8A6A" opacity={0.8} /><path d="M232 736 Q 262 720 274 690 V 734 Z" fill="#2A1A14" opacity={0.85} /></g>
+  <rect x={-260} y={G - 700} width={300} height={700} fill="#2A1A14" opacity={0.55} /><rect x={-240} y={G - 680} width={260} height={680} fill="none" stroke="#3A2418" strokeWidth={14} />
   <FlameRow t={t} x0={-300} x1={260} y={G - 10} k={0.9 * k} n={5} seed={2} /><FlameRow t={t + 40} x0={900} x1={1500} y={G - 10} k={1.0 * k} n={5} seed={3} />
   <g transform={`translate(1000 ${G - 120})`}><Flame t={t} k={2.2 * k} ph={1} w={1.6} /></g><g transform={`translate(40 ${G - 60})`}><Flame t={t} k={1.8 * k} ph={3} w={1.4} /></g>
   <SmokeRoof t={t} y={60} o={0.9} c="#3A2A2A" n={10} /><SmokeRoof t={t + 500} y={300} o={0.55} c="#5A3A30" n={8} />
@@ -149,7 +161,10 @@ export const FireRoom: React.FC<{ G: number; t: number; id: string; beam?: numbe
   {table && <g transform={`translate(560 ${G})`} strokeLinejoin="round"><rect x={-260} y={-220} width={520} height={34} fill="#6A4430" stroke={ink} strokeWidth={6} />
     <path d="M-230 -186 V0 M230 -186 V0 M-200 -186 V-10 M200 -186 V-10" stroke={ink} strokeWidth={16} /><path d="M-230 -186 V0 M230 -186 V0" stroke="#5A3A26" strokeWidth={9} />
     <path d="M-280 -250 Q -200 -270 -150 -224 H 230 Q 290 -270 290 -220" fill="#E8DCC4" stroke={ink} strokeWidth={5} opacity={0.95} /></g>}
+  <rect x={-700} y={G - 40} width={2500} height={40} fill="#4A2A1C" stroke={ink} strokeWidth={4} />
   <rect x={-700} y={G} width={2500} height={1200} fill="#3A2420" /><path d={`M-700 ${G} H1800`} stroke="#5A3A2A" strokeWidth={8} />
+  {Array.from({ length: 6 }).map((_, i) => <path key={i} d={`M-700 ${G + 40 + i * i * 22} H1800`} stroke="#24140E" strokeWidth={3} opacity={0.6} />)}
+  {Array.from({ length: 14 }).map((_, i) => <path key={i} d={`M${-600 + i * 170} ${G} L ${-900 + i * 240} ${G + 900}`} stroke="#24140E" strokeWidth={3} opacity={0.4} />)}
   <rect x={-700} y={-900} width={2500} height={3200} fill="#FF7A2A" opacity={0.08 + 0.04 * sn(t * 0.45)} />
   <Sparks t={t} x0={-100} x1={1200} y={G} h={1200} n={20} k={0.8} />
 </g>;
@@ -173,8 +188,8 @@ export const Flat: React.FC<{ G: number; t: number; id: string; smoke?: number; 
         <path d={`M${dx + dw - 40} ${G - dh + 50} l 30 70 M${dx + 40} ${G - 200} l -30 50`} stroke="#3A2A1E" strokeWidth={10} /></g>}
     <g transform={`translate(${dx + dw / 2} ${G - 10})`}><Glow id={`${id}dg`} r={300 + 500 * burn} c="#FF6A1A" o={0.7 * Math.max(smoke * 0.5, burn)} /></g>
     {/* smoke curling in under the door, rolling along the floor and up */}
-    {smoke > 0 && Array.from({ length: 12 }).map((_, i) => { const q = fr(t / 200 + i / 12), x = dx + dw / 2 - (80 + 700 * q) * (i % 2 ? 1 : 0.7), y = G - 20 - 40 * q - 500 * q * q * smoke;
-      return <circle key={i} cx={x + 30 * sn(q * 6 + i)} cy={y} r={30 + 120 * q} fill="#4A4448" opacity={0.6 * (1 - q) * smoke} />; })}
+    {smoke > 0 && <g filter="url(#kb20)">{Array.from({ length: 12 }).map((_, i) => { const q = fr(t / 200 + i / 12), x = dx + dw / 2 - (80 + 700 * q) * (i % 2 ? 1 : 0.7), y = G - 20 - 40 * q - 500 * q * q * smoke;
+      return <circle key={i} cx={x + 30 * sn(q * 6 + i)} cy={y} r={30 + 120 * q} fill="#4A4448" opacity={0.7 * (1 - q) * smoke} />; })}</g>}
     {burn > 0 && <SmokeRoof t={t} y={80} o={0.85 * burn} c="#3A3034" />}
     <rect x={-700} y={G} width={2500} height={1200} fill="#2A2230" /><path d={`M-700 ${G} H1800`} stroke="#3E3246" strokeWidth={8} />
     {burn > 0 && <rect x={-700} y={-900} width={2500} height={3200} fill="#FF6A1A" opacity={0.18 * burn * (0.85 + 0.15 * sn(t * 0.5))} />}

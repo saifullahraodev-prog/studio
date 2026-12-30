@@ -80,6 +80,10 @@ export const FACES = {
   // Grampsake (2026-12-27): quiet emotional smiles, never comedic. warm = soft closed smile; moved = eyes heavy, small brave smile
   warm: FN({ lid: 0.22, brow: 3, arc: 4, w: 12, smile: 0.6, open: 0, tilt: 3 }),
   moved: FN({ lid: 0.34, slant: -0.7, brow: 3, arc: 3, w: 11, smile: 0.32, open: 0, tilt: 7 }),
+  // Grampsake #8 (owner 2026-12-30: "more mature and serious that reflect chivalry"): resolve = brave steady look; solemn = quiet gravity; alarm = worry without the cartoon O-mouth
+  resolve: FN({ lid: 0.3, slant: 0.4, brow: -1, arc: 1, w: 11, smile: -0.12, tilt: 1 }),
+  solemn: FN({ lid: 0.4, slant: -0.35, brow: 1, arc: 2, w: 10, smile: -0.22, tilt: 5 }),
+  alarm: FN({ lid: 0.04, size: 1.05, slant: -0.65, brow: 6, arc: 3, w: 12, smile: -0.45, open: 0.22, tilt: -2 }),
 } satisfies Record<string, FaceN>;
 export type InkExpr = keyof typeof FACES;
 export const mixF = (a: FaceN, b: FaceN, k: number): FaceN => { const o = { ...a }; (Object.keys(a) as (keyof FaceN)[]).forEach((q) => { o[q] = a[q] + (b[q] - a[q]) * k; }); return o; };
