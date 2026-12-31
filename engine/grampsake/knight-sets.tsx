@@ -73,6 +73,29 @@ export const Wrap: React.FC = () => <g strokeLinejoin="round"><path d="M-44 -120
 export const Stretcher: React.FC<{ x: number; y: number; w?: number }> = ({ x, y, w = 520 }) => <g transform={`translate(${x} ${y})`} strokeLinejoin="round">
   <path d={`M${-w / 2 + 30} 0 V 110 M${w / 2 - 30} 0 V 110`} stroke={ink} strokeWidth={10} /><circle cx={-w / 2 + 30} cy={120} r={16} fill="#2A2A30" stroke={ink} strokeWidth={4} /><circle cx={w / 2 - 30} cy={120} r={16} fill="#2A2A30" stroke={ink} strokeWidth={4} />
   <rect x={-w / 2} y={-20} width={w} height={34} rx={10} fill="#E8EEF4" stroke={ink} strokeWidth={5} /><path d={`M${-w / 2} 60 H ${w / 2}`} stroke="#9AA4B0" strokeWidth={8} /></g>;
+// an ambulance stretcher (gurney) in side view, on the ground: mattress top at G - 190 s (about 0.8 m), 2 m long, scissor legs,
+// four casters (two seen). cx = centre, s = the scale of the people beside it. Returns nothing else; lie the patient on top with lieY().
+export const gurneyTop = (G: number, s: number) => G - 190 * s;
+export const Gurney: React.FC<{ cx: number; G: number; s: number; id: string }> = ({ cx, G, s, id }) => { const L = 457 * s, yT = gurneyTop(G, s), th = 30 * s, fy = yT + th + 12 * s, by = G - 30 * s, r = 13 * s;
+  const lx = cx - L * 0.34, rx = cx + L * 0.34;
+  return <g strokeLinejoin="round" strokeLinecap="round">
+    <ellipse cx={cx} cy={G - 2} rx={L * 0.5} ry={10 * s} fill="#000" opacity={0.35} />
+    {/* scissor legs + base */}
+    <path d={`M${lx} ${fy} L ${rx} ${by} M${rx} ${fy} L ${lx} ${by}`} stroke="#5C6470" strokeWidth={9 * s} /><path d={`M${lx} ${fy} L ${rx} ${by} M${rx} ${fy} L ${lx} ${by}`} stroke="#9AA3AE" strokeWidth={4 * s} />
+    <circle cx={cx} cy={(fy + by) / 2} r={6 * s} fill="#5C6470" stroke={ink} strokeWidth={2.5 * s} />
+    <rect x={lx - 26 * s} y={by - 7 * s} width={rx - lx + 52 * s} height={14 * s} rx={6 * s} fill="#7E8792" stroke={ink} strokeWidth={4 * s} />
+    {[lx - 14 * s, rx + 14 * s].map((x, i) => <g key={i}><path d={`M${x} ${by} V ${G - 2 * r}`} stroke={ink} strokeWidth={5 * s} /><circle cx={x} cy={G - r} r={r} fill="#22242A" stroke={ink} strokeWidth={4 * s} /><circle cx={x} cy={G - r} r={r * 0.35} fill="#8A929C" /></g>)}
+    {/* frame under the mattress, head end raised a little */}
+    <rect x={cx - L / 2 + 6 * s} y={yT + th} width={L - 12 * s} height={13 * s} rx={5 * s} fill="#B4BCC6" stroke={ink} strokeWidth={4 * s} />
+    <path d={`M${cx + L / 2 - 6 * s} ${yT + th + 6 * s} h ${22 * s} v ${-60 * s}`} fill="none" stroke="#9AA3AE" strokeWidth={7 * s} />
+    <path d={`M${cx - L / 2 + 6 * s} ${yT + th + 6 * s} h ${-22 * s} v ${-60 * s}`} fill="none" stroke="#9AA3AE" strokeWidth={7 * s} />
+    {/* mattress + pillow */}
+    <rect x={cx - L / 2} y={yT} width={L} height={th} rx={12 * s} fill="#E4EAF0" stroke={ink} strokeWidth={5 * s} />
+    <path d={`M${cx - L / 2 + 14 * s} ${yT + th * 0.62} H ${cx + L / 2 - 14 * s}`} stroke="#B8C2CC" strokeWidth={3 * s} />
+    <path d={`M${cx - L / 2 + 10 * s} ${yT + 4 * s} Q ${cx - L / 2 + 14 * s} ${yT - 26 * s} ${cx - L / 2 + 70 * s} ${yT - 24 * s} Q ${cx - L / 2 + 110 * s} ${yT - 20 * s} ${cx - L / 2 + 112 * s} ${yT + 4 * s} Z`} fill="#F4F6F8" stroke={ink} strokeWidth={4 * s} />
+    {/* strap across the legs */}
+    <rect x={cx + L * 0.2} y={yT - 4 * s} width={22 * s} height={th + 8 * s} rx={4 * s} fill="#2E3440" stroke={ink} strokeWidth={3 * s} opacity={0.9} id={`${id}st`} />
+  </g>; };
 export const Blanket: React.FC<{ x: number; y: number; w?: number }> = ({ x, y, w = 360 }) => <path transform={`translate(${x} ${y})`} d={`M${-w / 2} 0 Q ${-w / 2 + 10} -56 ${-w / 4} -62 Q 0 -70 ${w / 2 - 20} -48 Q ${w / 2} -30 ${w / 2} 0 Z`} fill="#C0463A" stroke={ink} strokeWidth={5} strokeLinejoin="round" />;
 
 // ---------- fire ----------
