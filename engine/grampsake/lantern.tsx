@@ -130,11 +130,11 @@ const HouseSet: React.FC<{ id: string; t: number; wl: number; night?: number; da
   <Water id={`${id}w`} t={t * 2} y={wl} />
 </g>;
 // Rosie on the roof by the chimney (feet on the near slope)
-const RS = 1.08, RX = HG.chim[0] - 120, RY = HG.ridge + 210;
+const RS = 1.08, RX = HG.chim[0] - 178, RY = HG.ridge + 210, BRACE: V2 = [HG.chim[0] - 60, HG.ridge + 210 - 168 * 1.08];
 const S7: React.FC<ShotP> = ({ t, u, d }) => { const wl = G - 1.35 * M, shout = sm(bAt(0, d), bAt(0.3, d), u), sw = 16 * sn(t * 0.09) + 8 * sn(t * 0.21);
   return <g><Cam u={u} t={t} k={[[0, 900, 860, 0.78], [1, 920, 800, 0.86]]} jolt={0.2} bg={<HouseSet id="s7" t={t} wl={wl} />}>
       <g transform={`translate(${HG.hook[0]} ${HG.hook[1]}) rotate(${sw})`}><StormLantern s={1.6} lit={0} id="l7" /></g>
-      <Man id="ro7" x={RX} y={RY} s={RS} t={t} kit={ROSIE} keys={[[0, "alarm"]]} pose={{ ...inkStand(t, 0, { lean: 10 + 6 * shout, tilt: -6 }), footR: [30, 10], footL: [-26, -8] }} tR={bt(RX, RY, RS, [HG.chim[0] - 60, HG.ridge - 60])} gripR="fist" tL={L2([20, -150], [80, -330], shout)} gripL="open" look={[6, 6]} talk={tk(u, t, 0, 0.6)} />
+      <Man id="ro7" x={RX} y={RY} s={RS} t={t} kit={ROSIE} keys={[[0, "alarm"]]} pose={{ ...inkStand(t, 0, { lean: 10 + 6 * shout, tilt: -6 }), footR: [30, 10], footL: [-26, -8] }} tR={bt(RX, RY, RS, dr(BRACE, t, 0, 1))} gripR="hold" tL={L2([20, -150], [80, -330], shout)} gripL="open" look={[6, 6]} talk={tk(u, t, 0, 0.6)} />
       <WaterFront t={t * 2} y={wl} o={0.7} /><RainW t={t} k={1.1} />
     </Cam><Line u={u} at={0.02} y={330} lines={["TOM!"]} who="ROSIE" s={1.3} /></g>; };
 // Tom in the boat at the wall, standing, holding the gutter
@@ -168,20 +168,20 @@ const S10: React.FC<ShotP> = ({ t, u, d }) => { const wl = G - 1.5 * M, look = s
       <WaterFront t={t * 2} y={wl} o={0.7} /><RainW t={t} k={1} />
     </Cam><Line u={u} at={0.15} y={330} lines={["I CAN'T...", "I CAN'T LEAVE YOU."]} who="TOM" s={0.95} /></g>; };
 const S11: React.FC<ShotP> = ({ t, u, d }) => { const wl = G - 1.55 * M, set = sm(bAt(1, d), bAt(2.5, d), u);
-  return <g><Cam u={u} t={t} k={[[0, RX + 40, RY - 300, 1.9], [1, RX + 30, RY - 320, 2.1]]} bg={<HouseSet id="s11" t={t} wl={wl} />}>
-      <Man id="ro11" x={RX} y={RY} s={RS} t={t} kit={ROSIE} keys={[[0, "worried"], [0.5 * d, "resolve"]]} pose={{ ...inkStand(t, 0, { lean: 6, tilt: -4 + 6 * set }), footR: [30, 10], footL: [-26, -8] }} tR={bt(RX, RY, RS, [HG.chim[0] - 60, HG.ridge - 60])} gripR="fist" look={L2([-8, 2], [6, 8], set)} />
+  return <g><Cam u={u} t={t} k={[[0, RX + 90, RY - 300, 1.8], [1, RX + 80, RY - 320, 2.0]]} bg={<HouseSet id="s11" t={t} wl={wl} />}>
+      <Man id="ro11" x={RX} y={RY} s={RS} t={t} kit={ROSIE} keys={[[0, "worried"], [0.5 * d, "resolve"]]} pose={{ ...inkStand(t, 0, { lean: 6, tilt: -4 + 6 * set }), footR: [30, 10], footL: [-26, -8] }} tR={bt(RX, RY, RS, dr(BRACE, t, 0, 1))} gripR="hold" tL={dr([-6, -128], t, 1, 2)} gripL="rest" look={L2([-8, 2], [6, 8], set)} />
       <RainW t={t} k={0.9} />
     </Cam></g>; };
 // THE KICK: she sits on the eave edge (facing the boat), hands planted behind her; the boot goes onto the bow (wind-up beats 0-4),
 // SHOVE on beat 4 = the drop: the leg straightens, the boat spins away into the current, Tom's grip rips off the gutter.
 const S12: React.FC<ShotP> = ({ t, u, d }) => { const wl = G - 1.95 * M, kick = bAt(4, d), plant = sm(0.04, 0.32, u), coil = sm(0.4, kick, u), away = go2(kick, 1, u, 0.12);
-  const dx = 26 * coil * (1 - sm(kick, kick + 0.05, u)) - 900 * away, sx = 1352, hipY = HG.eave - 8, fy = hipY + 109 * RS, bow = boatGeo(BX + dx, wl + 10, 1).bow;
+  const dx = 26 * coil * (1 - sm(kick, kick + 0.05, u)) - 900 * away, sx = 1352, hipY = HG.eave - 24, fy = hipY + 109 * RS, bow = boatGeo(BX + dx, wl + 10, 1).bow;
   const onBow: V2 = bt(sx, fy, RS, [bow[0] + 6, bow[1] + 2], true), rest: V2 = [70, 34];
   const foot: V2 = L2(rest, onBow, plant);   // the boot rides the bow; the IK reach clamp straightens the leg as the boat leaves
   return <g><Cam u={u} t={t} k={[[0, 1200, 800, 1.35], [kick, 1210, 810, 1.45], [1, 1100, 860, 1.15]]} jolt={1.6 * pop(u, kick)} bg={<HouseSet id="s12" t={t} wl={wl} />}>
       <TomAtWall t={t} id="s12" wl={wl} boatDx={dx} rot={-14 * away} grip={u < kick ? 1 : 0} fall={sm(kick, kick + 0.1, u)} look={[6, -8]} keys={[[0, "pain"], [kick * d, "alarm"]]} />
       <Man id="ro12" x={sx} y={fy} s={RS} t={t} flip kit={ROSIE} keys={[[0, "resolve"], [kick * d, "pain"]]} pose={{ ...SEAT(t, { lean: -18 - 10 * coil + 8 * sm(kick, kick + 0.06, u), tilt: -6 }), footR: foot, footL: [58, 22] }}
-        tR={[-58, -104]} tL={[-46, -100]} gripR="open" gripL="open" look={[6, 10]} talk={tk(u, t, kick, 1)} />
+        tR={bt(sx, fy, RS, [sx + 66, HG.eave - 18], true)} tL={bt(sx, fy, RS, [sx + 44, HG.eave - 16], true)} gripR="rest" gripL="rest" look={[6, 10]} talk={tk(u, t, kick, 1)} />
       <WaterFront t={t * 2} y={wl} o={0.7} /><RainW t={t} k={1.2} />
     </Cam><Flash k={0.25 * pop(u, kick)} /><Line u={u} at={kick} y={330} lines={["GO!", "THEY'RE CHILDREN!"]} who="ROSIE" s={1.15} /></g>; };
 const S13: React.FC<ShotP> = ({ t, u, d }) => { const wl = WLK, unhook = sm(0, 0.25, u), strike = bAt(3, d), lit = sm(strike, strike + 0.08, u), lift = sm(strike + 0.05, 0.95, u);
@@ -202,11 +202,15 @@ const S14: React.FC<ShotP> = ({ t, u }) => { const wl = WL0, ph = beatsIn(t);
       <WaterFront t={t * 2} y={wl + 10} o={0.75} /><RainW t={t} k={1.1} />
     </Cam></g>; };
 const SX0 = -40;
-const S15: React.FC<ShotP> = ({ t, u, d }) => { const wl = G - 1.35 * M, land = bAt(1, d), k = sm(0, land, u), wx = SX0 + 6 * M * 0.56 + 6 * M * 0.15, sill = G - 0.8 * M;
-  const c0: V2 = [wx - 30, wl - 30], c1: V2 = [wx + 170, wl + 30], cx = L2(c0, c1, k), cy = cx[1] - 50 * sn(Math.PI * k), hold = 1 - sm(land - 0.15, land, u);
-  return <g><Cam u={u} t={t} k={[[0, 1360, 1060, 0.95], [1, 1380, 1050, 1.0]]} bg={<g><StormSky id="s15" t={t} G={G} /><School x={SX0} G={G} id="s15s" t={t} faces={0.8} inside={(x0, y0, w0) => x0 > SX0 + 400 ? <Man id="te15" x={x0 + w0 * 0.45} y={y0 + 440} s={1.2} t={t} kit={TEACHER} keys={[[0, "alarm"]]} pose={inkStand(t, 0, { lean: 18 })} tR={L2([40, -160], bt(x0 + w0 * 0.45, y0 + 440, 1.2, [cx[0] - 20, cy - 150]), hold)} tL={L2([30, -150], bt(x0 + w0 * 0.45, y0 + 440, 1.2, [cx[0] + 10, cy - 140]), hold)} gripR="hold" gripL="hold" look={[6, 6]} talk={tk(u, t, 0.05, 0.6)} /> : null} /><Water id="s15w" t={t * 2} y={wl} /></g>}>
-      <RowBoat id="b15" x={wx + 330} y={wl + 10} dir={-1} t={t} ph={0.6} kids={2} keys={[[0, "resolve"]]} look={[6, -6]} />
-      <Man id="kd15" x={cx[0]} y={cy} s={0.8} t={t} kit={KIDS[2]} keys={[[0, "alarm"]]} pose={inkStand(t, 1, { lean: 4 })} tR={[20, -250]} tL={[10, -240]} gripR="open" gripL="open" look={[6, 4]} />
+const S15: React.FC<ShotP> = ({ t, u, d }) => { const wl = G - 1.35 * M, land = bAt(1, d), x0 = SX0 + 6 * M * 0.56, w0 = 6 * M * 0.3, wy = G - 2.1 * M, bx = x0 + w0 / 2 + 330;
+  const up = sm(land - 0.42, land - 0.22, u), arc = sm(land - 0.22, land, u), seat: V2 = [bx - 280, wl + 10 + 24], inWin: V2 = [x0 + w0 * 0.42, wy + 300 - 150 * up];
+  const kp: V2 = L2(inWin, seat, arc), ky = kp[1] - 110 * sn(Math.PI * arc), landed = u >= land, out = arc > 0 && !landed;
+  const kid = (y: number) => <Man id="kd15" x={kp[0]} y={y} s={KIDS_S[2] * 0.78} t={t} kit={KIDS[2]} keys={[[0, "alarm"]]} pose={arc > 0.5 ? SEAT(t, { lean: 8 }) : inkStand(t, 1, { lean: 4 })} tR={[46, -330]} tL={[-14, -322]} gripR="hold" gripL="hold" look={[6, 4]} />;
+  return <g><Cam u={u} t={t} k={[[0, 1360, 1060, 0.95], [1, 1380, 1050, 1.0]]} bg={<g><StormSky id="s15" t={t} G={G} /><School x={SX0} G={G} id="s15s" t={t} faces={0.8} inside={(xx, yy, ww) => xx > SX0 + 400 ? <g>
+          <Man id="te15" x={xx + ww * 0.62} y={yy + 440} s={1.2} t={t} flip kit={TEACHER} keys={[[0, "alarm"]]} pose={inkStand(t, 0, { lean: 14 })} tR={[60, -250 + 60 * up]} tL={[40, -240 + 60 * up]} gripR="hold" gripL="hold" look={[6, 4]} talk={tk(u, t, 0.05, 0.6)} />
+          {!out && !landed && kid(ky)}</g> : null} /><Water id="s15w" t={t * 2} y={wl} /></g>}>
+      <RowBoat id="b15" x={bx} y={wl + 10} dir={-1} t={t} ph={0.6} kids={landed ? 3 : 2} keys={[[0, "resolve"]]} look={[6, -6]} />
+      {out && kid(ky)}
       <WaterFront t={t * 2} y={wl + 10} o={0.75} /><RainW t={t} k={1.1} />
     </Cam><Line u={u} at={0.05} y={330} lines={["ONE AT A TIME!"]} who="TEACHER" /></g>; };
 const S16: React.FC<ShotP> = ({ t, u, d }) => { const catchU = bAt(1, d), slip = sm(0, catchU, u), held = u >= catchU, w: V2 = held ? [520 + 6 * sn(t * 0.2), 1080 - 80 * sm(catchU, 1, u)] : [520 + 60 * slip, 1000 + 200 * slip];

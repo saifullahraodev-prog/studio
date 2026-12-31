@@ -122,6 +122,8 @@ export const House: React.FC<{ x: number; G: number; id: string; t: number; lamp
     <rect x={g.chim[0] - 60} y={g.ridge - 0.75 * M} width={120} height={0.75 * M + 30} fill="#5A3A30" stroke={ink} strokeWidth={6} />
     <rect x={g.chim[0] - 72} y={g.ridge - 0.75 * M - 22} width={144} height={26} fill="#4A3028" stroke={ink} strokeWidth={5} />
     {Array.from({ length: 5 }).map((_, i) => <path key={i} d={`M${g.chim[0] - 60} ${g.ridge - 0.75 * M + 20 + i * 40} H ${g.chim[0] + 60}`} stroke="#000" strokeWidth={2} opacity={0.2} />)}
+    {/* the fascia board: a real ledge at the roof edge (people sit on it) */}
+    <rect x={x - 40} y={g.eave - 16} width={W + 80} height={22} fill="#4A3A30" stroke={ink} strokeWidth={5} /><path d={`M${x - 36} ${g.eave - 12} H ${x + W + 36}`} stroke="#8A7060" strokeWidth={3} opacity={0.6} />
     {/* gutter along the eave */}
     <path d={`M${g.gutterX[0]} ${g.eave + 6} H ${g.gutterX[1]}`} stroke={ink} strokeWidth={16} strokeLinecap="round" /><path d={`M${g.gutterX[0]} ${g.eave + 4} H ${g.gutterX[1]}`} stroke="#6A7078" strokeWidth={8} strokeLinecap="round" />
     {/* the lantern hook under the eave */}
