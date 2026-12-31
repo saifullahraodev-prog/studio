@@ -108,3 +108,16 @@ export const GsBoard8: React.FC<{ i: number; u: number }> = ({ i, u }) => {
       <text x={30} y={1888} fontFamily={fontFamily} fontWeight={600} fontSize={28} fill="#DDE5F2">{`song ${ts(KB8.SONG_AT + s0)} | ${KNIGHT_LINES[i]}`}</text>
     </svg></AbsoluteFill>;
 };
+
+import { LanternSvg, LANTERN_LINES } from "./lantern";
+import * as LB9 from "./lantern-beat";
+export const GsBoard9: React.FC<{ i: number; u: number }> = ({ i, u }) => {
+  const s0 = LB9.STARTS[i], d = LB9.DUR_S[i], part = LB9.PART(i);
+  return <AbsoluteFill style={{ background: "#000" }}>
+    <LanternSvg i={i} t={u * d * LB9.FPS} d={d * LB9.FPS} />
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      <rect x={0} y={1790} width={1080} height={130} fill="#0B1528" opacity={0.88} />
+      <text x={30} y={1842} fontFamily={fontFamily} fontWeight={700} fontSize={34} fill={SH.amber}>{`${i + 1}.  ${ts(s0)}-${ts(s0 + d)}  ${part}`}</text>
+      <text x={30} y={1888} fontFamily={fontFamily} fontWeight={600} fontSize={28} fill="#DDE5F2">{`song ${ts(LB9.songTime(s0 / LB9.BEAT))} | ${LANTERN_LINES[i]}`}</text>
+    </svg></AbsoluteFill>;
+};
