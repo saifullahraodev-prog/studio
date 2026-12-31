@@ -1,0 +1,173 @@
+[
+ {
+  "name": "01-kid",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "Grandpa... why do you light it every time it rains?",
+  "stability": 0.45,
+  "style": 0.3,
+  "speed": 1.1,
+  "note": "kid (Jessica +3 st): hushed, curious"
+ },
+ {
+  "name": "02-grandpa",
+  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "text": "Because once... it was the only light on the river.",
+  "stability": 0.6,
+  "style": 0.2,
+  "speed": 1.0,
+  "note": "warm, low, a pause after once"
+ },
+ {
+  "name": "07-rosie",
+  "voice": "FGY2WhTYpPnrIDTdsKH5",
+  "text": "Tom!",
+  "stability": 0.3,
+  "style": 0.6,
+  "speed": 1.0,
+  "note": "Rosie 12 (Laura +3 st): a scared call across the storm"
+ },
+ {
+  "name": "10-tom",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "I can't... I can't leave you.",
+  "stability": 0.35,
+  "style": 0.5,
+  "speed": 0.95,
+  "note": "Tom 18: breaking, near a whisper, the second 'I can't' cracks"
+ },
+ {
+  "name": "12-rosie",
+  "voice": "FGY2WhTYpPnrIDTdsKH5",
+  "text": "GO! They're children!",
+  "stability": 0.25,
+  "style": 0.7,
+  "speed": 1.05,
+  "note": "fierce, crying, the GO hard"
+ },
+ {
+  "name": "13-rosie",
+  "voice": "FGY2WhTYpPnrIDTdsKH5",
+  "text": "Follow the light back!",
+  "stability": 0.4,
+  "style": 0.5,
+  "speed": 1.0,
+  "note": "steady now, brave, shouted over wind"
+ },
+ {
+  "name": "15-teacher",
+  "voice": "XrExE9yKIg1WjnnlVkGX",
+  "text": "One at a time!",
+  "stability": 0.5,
+  "style": 0.3,
+  "speed": 1.05,
+  "note": "urgent, firm, calm for the children"
+ },
+ {
+  "name": "24-kids-a",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "Rosie!",
+  "stability": 0.3,
+  "style": 0.6,
+  "speed": 1.0,
+  "note": "children together: take A (+4 st)"
+ },
+ {
+  "name": "24-kids-b",
+  "voice": "FGY2WhTYpPnrIDTdsKH5",
+  "text": "Rosie!",
+  "stability": 0.3,
+  "style": 0.6,
+  "speed": 1.0,
+  "note": "take B (+4 st)"
+ },
+ {
+  "name": "24-kids-c",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "Rosie!",
+  "stability": 0.3,
+  "style": 0.6,
+  "speed": 1.0,
+  "note": "take C (+4 st)"
+ },
+ {
+  "name": "25-kids-a",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "ROSIE!",
+  "stability": 0.2,
+  "style": 0.8,
+  "speed": 1.0,
+  "note": "louder, desperate (+4 st)"
+ },
+ {
+  "name": "25-kids-b",
+  "voice": "FGY2WhTYpPnrIDTdsKH5",
+  "text": "ROSIE!",
+  "stability": 0.2,
+  "style": 0.8,
+  "speed": 1.0,
+  "note": "(+4 st)"
+ },
+ {
+  "name": "25-kids-c",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "text": "ROSIE!",
+  "stability": 0.2,
+  "style": 0.8,
+  "speed": 1.0,
+  "note": "(+4 st)"
+ },
+ {
+  "name": "26-rosie",
+  "voice": "FGY2WhTYpPnrIDTdsKH5",
+  "text": "Here!",
+  "stability": 0.4,
+  "style": 0.4,
+  "speed": 1.0,
+  "note": "faint, far, exhausted (mixed far away)"
+ },
+ {
+  "name": "29-rosie",
+  "voice": "FGY2WhTYpPnrIDTdsKH5",
+  "text": "You found it.",
+  "stability": 0.55,
+  "style": 0.3,
+  "speed": 0.9,
+  "note": "weak, a small smile"
+ },
+ {
+  "name": "29-tom",
+  "voice": "TX3LPaxmHKxFdv7VOQHJ",
+  "text": "I found you.",
+  "stability": 0.5,
+  "style": 0.4,
+  "speed": 0.85,
+  "note": "soft, relief, breath catches"
+ },
+ {
+  "name": "31-kid",
+  "voice": "cgSgspJ2msm6clMCkdW9",
+  "text": "Where is she now?",
+  "stability": 0.45,
+  "style": 0.3,
+  "speed": 1.05,
+  "note": "kid: quiet"
+ },
+ {
+  "name": "32-grandpa",
+  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "text": "Every storm... she lights one back.",
+  "stability": 0.6,
+  "style": 0.25,
+  "speed": 0.95,
+  "note": "warm, a smile in it"
+ },
+ {
+  "name": "33-grandpa",
+  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "text": "Be someone's light.",
+  "stability": 0.65,
+  "style": 0.15,
+  "speed": 0.9,
+  "note": "quiet, certain, each word placed"
+ }
+]

@@ -73,10 +73,11 @@ const S2: React.FC<ShotP> = ({ t, u, d }) => { const turn = sm(bAt(2, d) - 0.1, 
       <g transform={`translate(${WIN.x + 170} ${sill - 2 - 122 * 1.25})`}><StormLantern s={1.25} lit={1} t={t * 0.2} id="l2" /></g>
       <Man id="gp2" x={GX} y={G} s={GS} t={t} flip kit={OLD_TOM} keys={[[0, "solemn"], [0.5 * d, "warm"]]} pose={inkStand(t, 0, { lean: 6 + 4 * turn, tilt: 4 })} tR={dr([34, -170], t, 0, 2)} look={[6 - 12 * turn, -4 + 4 * turn]} talk={tk(u, t, 0.3, 0.95)} />
       <Man id="kid2" x={380} y={G} s={1.1} t={t} kit={BOY} keys={[[0, "warm"]]} pose={inkStand(t, 1, { lean: 2 })} look={[6, -4]} ph={1} />
-    </Cam><Line u={u} at={0.28} y={330} lines={["BECAUSE ONCE... IT WAS THE", "ONLY LIGHT ON THE RIVER."]} who="GRANDPA" s={0.85} /></g>; };
+    </Cam><Line u={u} at={-1} out={0.8} y={330} lines={["GRANDPA... WHY DO YOU LIGHT IT", "EVERY TIME IT RAINS?"]} who="KID" s={0.85} /><Line u={u} at={0.87} y={330} lines={GP_LINE} who="GRANDPA" s={0.85} /></g>; };
 
 // ========================= 1962: the flood =========================
-const Cap1962: React.FC<{ u: number }> = ({ u }) => <Line u={u} at={0.05} out={2} y={250} lines={["1962"]} c={SH.amberHi} s={0.9} />;
+const GP_LINE = ["BECAUSE ONCE... IT WAS THE", "ONLY LIGHT ON THE RIVER."];
+const Cap1962: React.FC<{ u: number; gp?: number }> = ({ u, gp = 2 }) => <g><Line u={u} at={0.05} out={2} y={225} lines={["1962"]} c={SH.amberHi} s={0.9} />{gp > 0 && <Line u={u} at={-1} out={gp} y={360} lines={GP_LINE} who="GRANDPA" s={0.85} />}</g>;
 const S3: React.FC<ShotP> = ({ t, u, d }) => { const wl = G - 280 + 330 * (1 - sm(0, bAt(1, d) + 0.2, u)), hit = pop(u, bAt(1, d));
   return <g><Cam u={u} t={t} k={[[0, 600, 900, 0.72], [1, 600, 1150, 0.8]]} jolt={0.4 * hit} bg={<g><StormSky id="s3" t={t} G={G} /><Hill id="s3h" G={G - 300} x={1500} t={t} /></g>}>
       <Bank id="s3b" G={G} x={-200} />
@@ -86,7 +87,7 @@ const S3: React.FC<ShotP> = ({ t, u, d }) => { const wl = G - 280 + 330 * (1 - s
       <path d={`M${560 - 700 * sm(0, 0.9, u)} ${G - 300} Q ${360 - 700 * sm(0, 0.9, u)} ${G - 340} ${200 - 800 * sm(0, 0.9, u)} ${G - 300}`} fill="none" stroke="#C8D8EA" strokeWidth={10} opacity={sm(0.1, 0.3, u)} />
       <WaterFront t={t * 2} y={wl + 40} o={0.6} />
       <RainW t={t} k={1.1} />
-    </Cam><Cap1962 u={u} /></g>; };
+    </Cam><Cap1962 u={u} gp={2} /></g>; };
 const S4: React.FC<ShotP> = ({ t, u, d }) => { const jump = sm(bAt(0.3, d), bAt(1, d), u), wl = G - 300 + 10, bx = 1060, by = wl + 20, tx = 760 + 330 * jump, ty = G - 312 + (by - 18 - (G - 312)) * jump - 160 * sn(Math.PI * jump);
   const tug = sm(0, bAt(0.25, d), u) * (1 - jump);
   return <g><Cam u={u} t={t} k={[[0, 900, 1150, 1.1], [1, 960, 1150, 1.14]]} jolt={0.5 * pop(u, bAt(1, d))} bg={<g><StormSky id="s4" t={t} G={G} /></g>}>
@@ -99,7 +100,7 @@ const S4: React.FC<ShotP> = ({ t, u, d }) => { const jump = sm(bAt(0.3, d), bAt(
       <Boat x={bx} y={by + 4 * sn(t * 0.08)} dir={1} id="s4bf" />
       <WaterFront t={t * 2} y={wl} o={0.7} />
       <RainW t={t} k={1.1} />
-    </Cam><Cap1962 u={u} /></g>; };
+    </Cam><Cap1962 u={u} gp={2} /></g>; };
 const StreetFlood: React.FC<{ id: string; t: number; wl: number; dx?: number; lean?: number; fence?: number }> = ({ id, t, wl, dx = 0, lean = 0, fence = 0 }) => <g>
   <StormSky id={id} t={t} G={G} />
   <g transform={`translate(${-dx * 0.3} 0)`}>{Array.from({ length: 6 }).map((_, i) => <g key={i} transform={`translate(${-900 + i * 700} 0) scale(0.6) translate(0 ${G * 0.66})`}><House x={0} G={G} id={`${id}h${i}`} t={t} lamp={i % 2 === 0} /></g>)}</g>
@@ -112,7 +113,7 @@ const StreetFlood: React.FC<{ id: string; t: number; wl: number; dx?: number; le
 const S5: React.FC<ShotP> = ({ t, u, d }) => { const fence = sm(bAt(0.2, d), bAt(0.6, d), u);
   return <g><Cam u={u} t={t} k={[[0, 600, 1080, 0.62], [1, 640, 1100, 0.66]]} bg={<StreetFlood id="s5" t={t} wl={G - 0.6 * M - 120 * sm(0, 1, u)} fence={fence} lean={-14 * sm(0.3, 1, u)} />}>
       <WaterFront t={t * 2} y={G - 0.6 * M - 120 * sm(0, 1, u) + 60} o={0.55} /><RainW t={t} k={1.2} x0={-1200} w={3500} />
-    </Cam><Cap1962 u={u} /></g>; };
+    </Cam><Cap1962 u={u} gp={0.58} /></g>; };
 const S6: React.FC<ShotP> = ({ t, u, d }) => { const wl = WL0 + 60, x = 300 + 520 * go2(0, 1, u, 0.1), ph = beatsIn(t);
   return <g><Cam u={u} t={t} k={[[0, 420, 1080, 0.95], [1, 760, 1080, 0.98]]} bg={<StreetFlood id="s6" t={t} wl={wl} dx={-200 * u} />}>
       <RowBoat id="b6" x={x} y={wl + 10} dir={1} t={t} ph={ph} rock={1.5 * sn(t * 0.09)} keys={[[0, "resolve"]]} />
@@ -296,7 +297,7 @@ const S27: React.FC<ShotP> = ({ t, u }) => { const wl = WL0, x = 200 + 760 * go2
   return <g><Cam u={u} t={t} k={[[0, 380, 1080, 1.05], [1, 860, 1080, 1.1]]} jolt={1.0 * pop(u, 0)} bg={<g><rect x={-1500} y={-1500} width={5000} height={5000} fill="#0A1020" /><Water id="s27w" t={t * 2} y={wl} dark={0.8} /></g>}>
       <RowBoat id="b27" x={x} y={wl + 10} dir={1} t={t} ph={ph} rock={1.5 * sn(t * 0.12)} keys={[[0, "resolve"]]} look={[-6, -2]} />
       <WaterFront t={t * 2} y={wl + 10} o={0.8} />
-    </Cam><Line u={u} at={-1} out={0.25} y={330} lines={["ROSIE!!"]} who="CHILDREN" s={1.45} /></g>; };
+    </Cam></g>; };
 const DawnSet: React.FC<{ id: string; t: number; wl: number; k?: number }> = ({ id, t, wl, k = 1 }) => <g><StormSky id={id} t={t * 0.3} G={G} k={0.6} dawn={k} /><House x={HX} G={G} id={`${id}h`} t={t} dawn={k} /><Water id={`${id}w`} t={t} y={wl} light="#8A8AA0" /></g>;
 const S28: React.FC<ShotP> = ({ t, u, d }) => { const wl = WLE + 30, rx = HG.chim[0] - 100, ry = HG.ridge + 110;
   return <g><Cam u={u} t={t} k={[[0, HG.chim[0] - 60, HG.ridge - 20, 1.25], [1, HG.chim[0] - 70, HG.ridge - 40, 1.45]]} bg={<DawnSet id="s28" t={t} wl={wl} k={sm(0, 0.6, u)} />}>
@@ -308,7 +309,7 @@ const S29: React.FC<ShotP> = ({ t, u, d }) => { const wl = WLE + 30, rx = HG.chi
   return <g><Cam u={u} t={t} k={[[0, rx + 120, ry - 220, 1.6], [1, rx + 110, ry - 250, 1.8]]} bg={<DawnSet id="s29" t={t} wl={wl} />}>
       <Man id="ro29" x={rx} y={ry} s={RS} t={t * 0.5} kit={ROSIE} keys={[[0, "calm"], [0.45 * d, "warm"]]} pose={{ ...SEAT(t * 0.5, { lean: -16 + 6 * open, tilt: 14 - 8 * open }), footR: [96, 10], footL: [84, 4] }} tR={[50, -190]} tL={[40, -180]} gripR="hold" hold={<g transform="translate(-10 -20)"><StormLantern s={0.8} lit={0} id="l29" soot={1} /></g>} blink={1 - open} look={[8, -2]} talk={tk(u, t, 0.4, 0.62)} />
       <Man id="tm29" x={tx} y={ty} s={1.3} t={t} flip kit={TOM} keys={[[0, "exhausted"], [0.5 * d, "moved"]]} pose={climb < 1 ? { ...walk(80 * climb, 1.3), lean: 20 } : KNEEL(t, 0, { lean: 18 })} tR={L2([40, -200], bt(tx, ty, 1.3, [rx + 40, ry - 200], true), wrap)} tL={L2([20, -160], bt(tx, ty, 1.3, [rx + 70, ry - 120], true), wrap)} gripR="open" gripL="open" look={[6, 4]} talk={tk(u, t, 0.7, 0.95)} />
-    </Cam><Line u={u} at={0.4} out={0.66} y={330} lines={["YOU FOUND IT."]} who="ROSIE" /><Line u={u} at={0.7} y={330} lines={["I FOUND YOU."]} who="TOM" /></g>; };
+    </Cam><Line u={u} at={0.31} out={0.64} y={330} lines={["YOU FOUND IT."]} who="ROSIE" /><Line u={u} at={0.7} y={330} lines={["I FOUND YOU."]} who="TOM" /></g>; };
 const S30: React.FC<ShotP> = ({ t, u }) => <g><Cam u={u} t={t} k={[[0, 420, 1180, 0.78], [1, 440, 1170, 0.82]]} bg={<g><StormSky id="s30" t={t * 0.3} G={G} k={0.4} dawn={1} /><Water id="s30w" t={t} y={G - 20} light="#9A9AB0" /><Hill id="s30h" G={G} x={-500} t={t} dawn={1} /></g>}>
     <Kids t={t} shout={0} id="k30" x={-260} y={G - 330} dawn={1} />
     <g transform={`translate(1050 ${G * 0.45}) scale(0.55)`}><House x={0} G={G} id="s30hh" t={t} dawn={1} /></g>

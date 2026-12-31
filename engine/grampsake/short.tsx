@@ -108,3 +108,17 @@ export const GsShort8: React.FC<{ song?: boolean }> = ({ song = true }) => <Abso
     return <Sequence key={i} from={a} durationInFrames={b - a} layout="none"><Shot8 i={i} /></Sequence>; })}
   <Audio src={staticFile(song ? "grampsake/knight/mix.wav" : "grampsake/knight/mix-sfx.wav")} />
 </AbsoluteFill>;
+
+// Grampsake Short #9 "The Storm Lantern": 33 shots on lantern-beat.ts. mix.wav = song "MALEMO (Slowed)" cut on bar lines + effects + voices;
+// mix-sfx.wav = effects + voices only.
+import * as LNB from "./lantern-beat";
+import { LanternSvg } from "./lantern";
+export const GS9_FRAMES = Math.round(LNB.TOTAL_S * LNB.FPS);
+const Shot9: React.FC<{ i: number }> = ({ i }) => { const f = useCurrentFrame(), d = LNB.DUR_S[i] * LNB.FPS, last = LNB.UNITS.length - 1;
+  const loop = i === last ? Math.max(0, Math.min(1, (f - (d - 27)) / 27)) : 0;
+  return <AbsoluteFill><LanternSvg i={i} t={f} d={d} />{loop > 0 && <AbsoluteFill style={{ opacity: loop }}><LanternSvg i={0} t={0} d={LNB.DUR_S[0] * LNB.FPS} /></AbsoluteFill>}</AbsoluteFill>; };
+export const GsShort9: React.FC<{ song?: boolean }> = ({ song = true }) => <AbsoluteFill style={{ background: "#000" }}>
+  {LNB.STARTS.map((s, i) => { const a = Math.round(s * LNB.FPS), b = Math.round((s + LNB.DUR_S[i]) * LNB.FPS);
+    return <Sequence key={i} from={a} durationInFrames={b - a} layout="none"><Shot9 i={i} /></Sequence>; })}
+  <Audio src={staticFile(song ? "grampsake/lantern/mix.wav" : "grampsake/lantern/mix-sfx.wav")} />
+</AbsoluteFill>;
