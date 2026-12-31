@@ -2,7 +2,9 @@
 // v2 (script-v2.md): 39 shots on "X-COOL! (Instrumental Ultra Slowed)" from 0:20.204 (knight-beat.ts). Shot props: t = frames into the shot, d = length, u = t / d.
 import React from "react";
 import type { InkExpr, InkKit, InkPose } from "../stick/ink";
-import { Ink, INKC, InkHand } from "../stick/ink";
+import { Ink as Ink0, INKC, InkHand } from "../stick/ink";
+import { FilmFinish, LightCtx, LIGHTS, Lit, WhipBlur } from "./finish";
+import type { Light } from "./finish";
 import { WDefs } from "../stick/ink-world";
 import { gait, stand } from "../stick/motion";
 import { dr as dr0, face, Hang, nod, tag, tk } from "./life";
@@ -15,6 +17,8 @@ import { Soft } from "./plane";
 import { Axe, Bag, Beam, Blanket, CAPT_LEO, Curtain, FIRE_LEO, FireHelmet, FireRoom, FireWash, FgFire, FL, Flame, Flat, Hallway, Heater, InnerDoor, LEO_KID, MOTHER, NEIGH_A, NEIGH_B, NEIGH_C, OLD_SAM, OxyMask, Phone, SAM, SideTable, SmokeAlarm, SmokeRoof, SOOT, Sparks, Stairs, ARM_K, stairY, Station, Street, Street18, Stretcher, TinKnight, Torch, Wrap } from "./knight-sets";
 
 export type ShotP = { t: number; d: number; u: number };
+// v2.2 finish (Unsaid Stories lighting kit): every figure is lit by its shot's one key light; the drawing itself is unchanged
+const Ink: typeof Ink0 = (p) => <Lit id={`l${p.id}`}><Ink0 {...p} /></Lit>;
 const ink = INKC.ink, sn = Math.sin;
 const G = 1500;
 const fr = (x: number) => x - Math.floor(x);
@@ -267,12 +271,12 @@ const N1: React.FC<ShotP> = ({ t, u, d }) => { const nx = 250, ns = 1.35;
       <Man id="ng_n1" x={nx} s={ns} t={t} kit={NEIGH_B} keys={[[0, "alarm"], [0.3 * d, "worried"]]} pose={inkStand(t, 1, { lean: 6 })} tR={[-52, -318]} gripR="hold" hold={<g transform="rotate(40)"><Phone s={1.2} /></g>} tL={dr([40, -170], t, 1, 3)} gripL="fist" talk={tk(u, t, 0.02, 1.02)} look={[6, 2]} />
     </Cam><Line u={u} at={0.02} y={330} lines={["FIRE. APARTMENT 3B.", "THERE'S AN OLD MAN IN THERE."]} s={0.85} who="NEIGHBOUR" /></g>; };
 // the bell: the engine rolls out of the bay, pulling away (it squats on its rear wheels, then levels), the wheels turning with the road
-const N2: React.FC<ShotP> = ({ t, u }) => { const k = Math.pow(u, 1.7), tx = 540 + 900 * k, pitch = -0.9 * sm(0, 0.25, u) * (1 - sm(0.5, 0.9, u));
-  return <g><Cam u={u} t={t} k={[[0, 560, 1170, 0.86], [1, 760, 1160, 0.9]]} jolt={0.12} bg={<Station G={G} t={t} id="n2" tx={tx} pitch={pitch} />}><g /></Cam><Line u={u} at={-1} y={330} lines={["FIRE. APARTMENT 3B.", "THERE'S AN OLD MAN IN THERE."]} s={0.85} who="NEIGHBOUR" /></g>; };
+const N2: React.FC<ShotP> = ({ t, u, d }) => { const k = Math.pow(u, 1.7), tx = 540 + 900 * k, vx = (900 * 1.7 * Math.pow(u, 0.7)) / d, pitch = -0.9 * sm(0, 0.25, u) * (1 - sm(0.5, 0.9, u));
+  return <g><Cam u={u} t={t} k={[[0, 560, 1170, 0.86], [1, 760, 1160, 0.9]]} jolt={0.12} bg={<Station G={G} t={t} id="n2" tx={tx} pitch={pitch} vx={vx} />}><g /></Cam><Line u={u} at={-1} y={330} lines={["FIRE. APARTMENT 3B.", "THERE'S AN OLD MAN IN THERE."]} s={0.85} who="NEIGHBOUR" /></g>; };
 // it arrives: braking hard (the nose dips, then rocks back as it stops)
-const N3: React.FC<ShotP> = ({ t, u }) => { const k = cl(u / 0.72), e = 1 - Math.pow(1 - k, 2.2), q = u - 0.72;
+const N3: React.FC<ShotP> = ({ t, u, d }) => { const k = cl(u / 0.72), e = 1 - Math.pow(1 - k, 2.2), q = u - 0.72, vx = k < 1 ? (-1100 * 2.2 * Math.pow(1 - k, 1.2)) / (0.72 * d) : 0;
   const pitch = k < 1 ? 1.4 * sm(0.4, 1, k) : 1.4 * Math.exp(-q * 16) * Math.cos(q * 42);
-  return <g><Cam u={u} t={t} k={[[0, 760, 1020, 0.62], [1, 640, 1060, 0.68]]} jolt={0.5 * pop(u, 0.72) + 0.1} bg={<Street18 G={G} t={t} id="n3" tx={1100 * (1 - e)} pitch={pitch} />}><g /></Cam><Line u={u} at={-1} y={330} lines={["FIRE. APARTMENT 3B.", "THERE'S AN OLD MAN IN THERE."]} s={0.85} who="NEIGHBOUR" /></g>; };
+  return <g><Cam u={u} t={t} k={[[0, 760, 1020, 0.62], [1, 640, 1060, 0.68]]} jolt={0.5 * pop(u, 0.72) + 0.1} bg={<Street18 G={G} t={t} id="n3" tx={1100 * (1 - e)} pitch={pitch} vx={vx} />}><g /></Cam><Line u={u} at={-1} y={330} lines={["FIRE. APARTMENT 3B.", "THERE'S AN OLD MAN IN THERE."]} s={0.85} who="NEIGHBOUR" /></g>; };
 // Leo (46) pulls his helmet on and looks up at the window
 const N4: React.FC<ShotP> = ({ t, u, d }) => { const lx = 600, ls = 1.75, land = sm(0.1, 0.5, u), on = land >= 1, hy = -470 + 110 * land;
   return <g><Cam u={u} t={t} k={[[0, 560, 1080, 1.45], [1, 560, 1060, 1.55]]} bg={<Street18 G={G} t={t} id="n4" />}>
@@ -416,6 +420,24 @@ export const KNIGHT_LINES = ["GRANDPA... WHY IS HIS SHIELD MELTED?", "BECAUSE HE
 // beat pulse: a zoom kick on each beat while the song is full; none on the coil, none in the silence
 export const pulseAt = (i: number, t: number) => { if (i === COIL_I || i === SIL_I || i === SIL_I + 1) return 0; const g = STARTS[i] + t / FPS, q = (((g % BEAT) + BEAT) % BEAT) / BEAT;
   return (i < DIP_I || (i >= BACK_I && i < SIL_I) || (i >= OUT_I && i < TODAY_I) ? 0.014 : 0.006) * Math.exp(-q * 7); };
+// the one key light of every shot (finish.tsx presets): where the fire, lamp, moon or siren is in that set
+const LT = LIGHTS, KNIGHT_LIGHT: (Light | null)[] = [
+  LT.lamp, LT.lamp,                                   // S1 S2   today, the lamp
+  LT.fireR, LT.fireR, LT.fire, LT.fire,               // A1-A4   1968 street: the window (right), then the burning door (left)
+  LT.fire, LT.fire, LT.fire, LT.fire, LT.fire,        // B1-B5   inside the fire
+  LT.fireR, LT.fireR,                                 // D1 D2   outside, the building burning
+  LT.lamp, LT.lamp,                                   // E1 E2   2008 flat, heater glow
+  LT.fire, LT.fire, LT.fire, LT.fire, LT.fire, LT.fire, // C1-C4 F1 F2   the flat burning
+  LT.street, LT.siren, LT.siren, LT.fire,             // N1-N4   phone, truck, arrival
+  LT.fire, LT.fire, LT.fire, LT.fire,                 // R1-R4   the rescue
+  LT.lamp, LT.lamp,                                   // Q1 Q2   scorch mark, "I've got you"
+  LT.siren, LT.siren, LT.siren,                       // O1-O3   out, stretcher
+  LT.lamp, LT.lamp, LT.lamp, LT.lamp, LT.lamp,        // T1-T5   today
+];
+// hard action cuts get a 4-frame whip smear on arrival (the burst, the run in, the beam, the flare, the truck, the axe, out)
+const WHIP = new Set([2, 5, 6, 9, 10, 15, 20, 22, 23, 25, 31]);
 export const KnightSvg: React.FC<{ i: number; t: number; d: number }> = ({ i, t, d }) => { const S = KNIGHT_SHOTS[i];
-  return <PulseCtx.Provider value={pulseAt(i, t)}><svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}><WDefs /><defs>{[10, 20, 28].map((b) => <filter key={b} id={`kb${b}`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={b} /></filter>)}</defs><S t={t} d={d} u={cl(t / d)} /></svg></PulseCtx.Provider>; };
+  return <PulseCtx.Provider value={pulseAt(i, t)}><LightCtx.Provider value={KNIGHT_LIGHT[i] ?? null}><svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}><WDefs /><defs>{[10, 20, 28].map((b) => <filter key={b} id={`kb${b}`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={b} /></filter>)}</defs>
+    <WhipBlur id={`kw${i}`} t={t} on={WHIP.has(i)} amount={14}><S t={t} d={d} u={cl(t / d)} /></WhipBlur>
+    <FilmFinish id={`kf${i}`} frame={Math.round(STARTS[i] * FPS + t)} vignette={0.38} grain={0.045} top={0.18} /></svg></LightCtx.Provider></PulseCtx.Provider>; };
 export { DUR_S, STARTS };

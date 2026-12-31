@@ -37,6 +37,13 @@ Self-check every rule on stills BEFORE showing anything to the owner.
 ## Design quality
 - No sloppy shapes: clean outlines, objects held with real grip contact, props at believable sizes.
 - Check hands, feet, sync and continuity on a contact sheet (3 frames per shot) before the full render.
+- Sets (new sets from 2026-12-31): fill the whole 9:16 frame; at least four depth layers including a dark, slightly blurred
+  foreground; far layers lighter and hazier; the area behind the characters clearly lighter or darker than they are; real
+  sizes (a car is bigger than a person, a child reaches an adult's waist or chest). When the camera moves, no layer edge may
+  enter the frame on the first or last frame.
+- Acting: wind-up -> action -> settle; hips lead, then chest, head and hands, loose cloth last; about two clear actions per
+  2 seconds; eyes first, then head, then body when someone looks; fear is stillness, a held breath, a step back - never a
+  shaking body; a hit gets 2-4 frames of hit-stop, the head snaps first and the camera punches briefly.
 
 ## Pipeline for a new Short
 1. Creative pitch (2-3 original options) -> owner picks.
@@ -44,9 +51,28 @@ Self-check every rule on stills BEFORE showing anything to the owner.
 3. Beat grid in `beat.ts`-style units; shots built from `engine/grampsake/life.tsx` helpers + set kits.
 4. Storyboard stills: `node tools/grampsake-board.mjs <outDir>` -> contact sheet -> owner check.
 5. Sound: `python -I tools/grampsake_<slug>_sfx.py` (uses `tools/grampsake_sfx.py`).
-6. Render: bundle `engine/grampsake/entry.tsx`, render the Short composition at 1080p60, QC (blackdetect/freezedetect,
-   ebur128), contact sheet, then send.
+6. Render: bundle `engine/grampsake/entry.tsx`, then render in parts and join with a frame check:
+   `node tools/gs-parts.mjs <Comp> <out-vN.mp4> --frames=<N> --audio=public/grampsake/<slug>/mix.wav` (resumes a stopped
+   render, never overwrites: every version gets a new name). QC: `python -I tools/gs_qc.py <out.mp4> --frames=<N>`
+   (format, black, frozen, -14 LUFS / peak, whole-film sheet + a close sheet around every cut), then crop hands, feet,
+   faces and captions at full size by eye, then send.
 7. Upload sheet `videos/<...>/upload.md` (title, description, tags, hashtags, pinned comment).
+
+## Finish: light, lens and grade (from 2026-12-31, ported from the Unsaid Stories kit; `engine/grampsake/finish.tsx`)
+Character designs never change; the finish only lights, blurs and grades what the shot already draws.
+- **One key light per shot** (`LightCtx` + a per-shot table such as `KNIGHT_LIGHT` in `knight.tsx`): the moon, the fire, the
+  lamp, a street light or the siren, from `LIGHTS`. It must match where that light really is in the set (fire on the left =
+  `fire`, on the right = `fireR`). Every figure is wrapped in `Lit`: soft form shade away from the light, a thin rim of the
+  light's colour on the near side (kept inside the ink outline), a faint bloom. The hero gets the most light.
+- `Cam` publishes its zoom (`ZoomCtx`), so rims and blurs keep the same width on screen at every zoom.
+- **Motion blur** (`MoBlur`, velocity in px per frame) on anything faster than ~6 px a frame on screen (vehicles, a thrown
+  object, a fast fall); nothing below that, so steady frames stay sharp.
+- **Whip smear** (`WhipBlur`) on the first 4 frames of a hard action cut only (a burst, a run in, an impact), never on the
+  quiet cuts.
+- **Film finish** (`FilmFinish`) over every frame: oval vignette, soft top/bottom falloff, fine grain seeded by the frame
+  number (repeatable renders). Keep captions inside the safe area above it.
+- Traps: give every filter id a per-figure / per-shot prefix; `colorInterpolationFilters="sRGB"` on every filter; check faces
+  close up (glow near the eyes reads as sore eyes); if a figure does not stand out in a grey copy, fix the values.
 
 ## Upload sheet (SEO) for every Short: `videos/<...>/upload.md`
 - Before writing it, search YouTube for the topic: avoid titles that are already used; find the angle nobody uses.

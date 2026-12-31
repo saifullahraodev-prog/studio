@@ -1,5 +1,6 @@
 // Grampsake Short #1 (pocket watch): sets, props and small helpers. Night-blue world, ONE warm colour (amber) on the watch.
 import React, { createContext, useContext } from "react";
+import { ZoomCtx } from "./finish";
 import { INKC } from "../stick/ink";
 import { fontFamily, Glow, SH } from "./kit";
 
@@ -18,7 +19,7 @@ export const Cam: React.FC<{ u: number; t: number; k: [number, number, number, n
     const free = s0 && s1 ? x : s0 ? 1 - (1 - x) * (1 - x) : s1 ? x * x : sm(0, 1, x), e = ease * sm(0, 1, x) + (1 - ease) * free; p = [a[1] + (b[1] - a[1]) * e, a[2] + (b[2] - a[2]) * e, a[3] + (b[3] - a[3]) * e]; }
   const pz = 1 + useContext(PulseCtx);
   const dx = hand * (3 * sn(t * 0.031) + 1.6 * sn(t * 0.077)) + jolt * 14 * sn(t * 1.7), dy = hand * (2.2 * sn(t * 0.043 + 1) + 1.2 * sn(t * 0.09)) + jolt * 10 * sn(t * 2.3);
-  return <g transform={`translate(${540 + dx} ${960 + dy}) scale(${p[2] * pz}) translate(${-p[0]} ${-p[1]})`}>{bg}{children}</g>;
+  return <ZoomCtx.Provider value={p[2] * pz}><g transform={`translate(${540 + dx} ${960 + dy}) scale(${p[2] * pz}) translate(${-p[0]} ${-p[1]})`}>{bg}{children}</g></ZoomCtx.Provider>;
 };
 
 // one line of dialogue: pops in at u0 (scale 0.86 -> 1), speaker optional (small tag under the line, for voices off screen)

@@ -176,3 +176,6 @@ Commit and push at every gate. Private repo: https://github.com/saifullahraodev-
 - **QUALITY RULES (owner 2026-12-26, permanent): `docs/grampsake/production-rules.md`**: 1080x1920 60 fps; sets inside `Cam bg=`;
   constant natural motion via `engine/grampsake/life.tsx` (`dr`, `tk`, `nod`, `Hang`, `SEAT`, `winder`); arms never cross faces;
   real CC0 recordings only via `tools/grampsake_sfx.py`; upload sheet `videos/<...>/upload.md` for every Short.
+- **FINISH + PIPELINE (2026-12-31, ported from the owner's unsaid-stories-shorts repo):** one key light per shot + `Lit` on every
+  figure, `MoBlur` on fast objects, `WhipBlur` on hard action cuts, `FilmFinish` grade (`engine/grampsake/finish.tsx`); render in
+  parts with a frame-checked join (`node tools/gs-parts.mjs`), QC with `python -I tools/gs_qc.py`. Character designs unchanged.
