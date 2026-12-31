@@ -15,7 +15,8 @@ const total = Number(opt("frames", 0)), parts = Number(opt("parts", 6)), jobs = 
 const audio = opt("audio", ""), bundle = opt("bundle", ".cache/bundle-grampsake");
 if (!comp || !out || !total) { console.error("usage: node tools/gs-parts.mjs <CompId> <out.mp4> --frames=N --audio=public/... [--parts=6 --jobs=2 --scale=1 --crf=16]"); process.exit(2); }
 if (existsSync(path.join(root, out))) { console.error(`${out} exists, not overwriting (use a new name: v2, v3 ...)`); process.exit(1); }
-const dir = path.join(root, ".cache", "parts", `${comp}-s${scale}`); mkdirSync(dir, { recursive: true });
+// parts belong to ONE output file (a new version name = fresh parts; re-running the same name resumes)
+const dir = path.join(root, ".cache", "parts", path.basename(out, ".mp4")); mkdirSync(dir, { recursive: true });
 const ranges = Array.from({ length: parts }, (_, i) => [Math.round((i * total) / parts), Math.round(((i + 1) * total) / parts) - 1]);
 const count = (f) => Number(spawnSync("ffprobe", ["-v", "error", "-count_packets", "-select_streams", "v", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", f], { encoding: "utf8" }).stdout.trim().replace(/,/g, "")) || 0;
 
